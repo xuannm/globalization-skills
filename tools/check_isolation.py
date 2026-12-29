@@ -23,6 +23,7 @@ SECRET = [("a private key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY")), ("a G
           ("a private address", re.compile(r"\b(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b|https?://[\w.-]+\.(?:internal|corp|intranet|local|lan)\b")),
           ("a mail address", re.compile(r"\b[\w.+-]+@(?!(?:[\w-]+\.)*example\.(?:com|org|net)\b)[A-Za-z][\w-]*(?:\.[\w-]+)*\.[a-z]{2,}\b"))]
 PROJECT_FILE = re.compile(r"^(?:l10n-project|request[\w-]*|result[\w-]*)\.json$|^(?:tm|strings|context|terms|translations|work|exceptions|review_queue|candidates)[\w-]*\.(?:csv|xlsx|tsv)$|\.(?:xlsx|xliff|xlf|tmx|tbx)$", re.I)
+ICONS = ("sources/xnm-globalization/src/icon.png", "plugins/process/xnm-globalization/.claude-plugin/icon.png")     # the one picture: Claude's directory asks for it
 ALLOWED_FILES = ("evals/check-spreadsheet/files/", "evals/ask/")
 
 
@@ -103,6 +104,8 @@ def main(argv=None):
     names, files, faults = own_names(ROOT), taken(ROOT), []
     for f in files:
         try:
+            if f in ICONS and (ROOT / f).read_bytes()[:8] == b"\x89PNG\r\n\x1a\n":
+                continue
             text = (ROOT / f).read_text(encoding="utf-8")
         except UnicodeDecodeError:
             faults.append("%s is not a text file; this library holds text only" % f)

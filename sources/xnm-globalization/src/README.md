@@ -2,7 +2,11 @@
 
 A plugin of 19 AI agent skills that take a product to any market and any language: choose markets, prepare screens, name features, translate, check, and see what is left before a launch. It works alone, and presets neither market nor language.
 
-See [Getting started](../../../README.md#getting-started) for how to add it. If you do not know what to do next, attach the files you have and ask "Where am I and what do I do next?"
+```
+/plugin install xnm-globalization --marketplace xuannm/globalization-skills
+```
+
+Other assistants: [getting started](https://github.com/xuannm/globalization-skills#getting-started). If you do not know what to do next, attach the files you have and ask "Where am I and what do I do next?"
 
 | Skill | What it does |
 | --- | --- |
@@ -31,6 +35,24 @@ See [Getting started](../../../README.md#getting-started) for how to add it. If 
 - **Independent checks** need separate sessions. Where the assistant cannot start them, it tells you which chat to open and which file to attach.
 - **Nothing is approved by the AI.** The highest status it can give is `AI_CHECKED`.
 - **Industry knowledge** plugs in as a pack: name the field (`--fintech`, `Industry: health`).
+
+## Try it
+- "We sell in France, Canada and Vietnam. What is different there, and what is left before we open?"
+- "Translate this file into Vietnamese, German and Thai, and check the result."
+- "Check this translated spreadsheet against the source: what is missing, too long or wrong?"
+- "Will these screens still work in Arabic and German?"
+
+## What it runs, reads and sends
+- **No server, account, hook or connector of its own.** The plugin is instructions, Python scripts, two scripts for Figma, and data files. It sends nothing to its author and has no telemetry.
+- **Scripts** run on your computer, or where your assistant runs code, when a skill needs them. They read the files you name and write results into your project. They do not open the network.
+- **Connected tools**, such as Figma or web search, are the ones you have connected yourself. A skill writes to a design file only after you say yes.
+- **Your data:** texts, terms and translation memories stay in your project until you delete them. They can contain personal data if your files do.
+- **What it needs:** Python for the scripts; Figma only for work on designs.
+
+[Privacy policy](https://github.com/xuannm/globalization-skills/blob/main/PRIVACY.md) · [Terms](https://github.com/xuannm/globalization-skills/blob/main/TERMS.md)
+
+## Help
+If a skill does not start, name it: `/xnm-globalization:xnm-glob`. For anything else, [open an issue](https://github.com/xuannm/globalization-skills/issues), without confidential material.
 
 ---
 

@@ -161,6 +161,7 @@ def build():
     claude = json.loads((SRC / "claude-plugin.json").read_text(encoding="utf-8"))
     (DIST / ".claude-plugin").mkdir()
     (DIST / ".claude-plugin" / "plugin.json").write_text(json.dumps(claude, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    shutil.copy(SRC / "icon.png", DIST / ".claude-plugin" / "icon.png")     # the picture of the listing in Claude's directory
     for extra in ("README.md", "CHANGELOG.md", "LICENSE"):
         if (SRC / extra).exists():
             shutil.copy(SRC / extra, DIST / extra)
