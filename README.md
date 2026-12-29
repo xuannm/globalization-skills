@@ -50,6 +50,8 @@ Design work belongs to a separate library, Product Design Skills. Use the librar
 - **A clear end.** For each language: how many texts are done, by which checks, what is open and who decides.
 
 ## Getting started
+This public repository serves as a community marketplace for Claude, separate from the Anthropic-curated directory.
+
 ### Claude Code
 ```
 /plugin marketplace add xuannm/globalization-skills
@@ -60,13 +62,16 @@ Design work belongs to a separate library, Product Design Skills. Use the librar
 codex plugin marketplace add xuannm/globalization-skills
 codex plugin add xnm-globalization@globalization-skills
 ```
+### Claude app: web and desktop
+In Customize → Plugins, select **Add** → **Add marketplace** → **Add from a repository**. Enter `https://github.com/xuannm/globalization-skills` and install `xnm-globalization`. Availability depends on the workspace's plugin settings. The archive option below is an alternative.
+
 ### Claude and ChatGPT, other assistants
 | Where | How |
 | --- | --- |
 | Claude, ChatGPT | Upload the archive for the platform, `xnm-globalization-claude.zip` or `xnm-globalization-chatgpt.zip`, from the [latest release](https://github.com/xuannm/globalization-skills/releases/latest) |
 | Any chat | Upload one file from [`bundles/`](bundles): each is a complete skill |
 
-The repository is private: whoever installs from it needs read access. Coming from an older version of the design library: [moving over](docs/migration.md).
+No repository-specific invitation is needed for public access. Coming from an older version of the design library: [moving over](docs/migration.md).
 
 ## First steps
 | You say | You get |
