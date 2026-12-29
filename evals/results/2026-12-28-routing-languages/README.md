@@ -16,6 +16,8 @@ One session of Claude Opus 5.6 decided every request, without seeing the outcome
 
 After the run the fields `intent`, `domain` and `strategy` were taken out of the requests: their words were not those that the scorer knows, so it could not read the file. The accepted cases and skills were not changed. `check_requests.py` now finds such a fault before a run.
 
+In the stored answer to L19 the name of a plugin that is not published was replaced by a description. Nothing else in the answers was changed.
+
 ---
 
 © 2026 xuannm. Localization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5

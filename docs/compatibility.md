@@ -5,7 +5,7 @@
 | --- | --- |
 | This library alone | everything described here |
 | With Product Design Skills | its skills write and review source texts and hand over a request |
-| With HMI Design Skills | it adds facts about the vehicle and judges the result for its field |
+| With a library for one field | it adds facts of the field and judges the result for it |
 | With both | the same, in this order |
 
 No order of installation matters. Results of real installations: [migration](migration.md#what-was-tested).

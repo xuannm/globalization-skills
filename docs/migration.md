@@ -88,7 +88,7 @@ Only named folders were copied: twelve skills, their references, scripts and inv
 Older measurements stay in Product Design Skills under `evals/results/`, unchanged: `2026-12-27-seeded-translations`, `2026-12-27-seeded-translations-vi`, `2026-12-27-seeded-consistency`. They were made with the skills as they were at that time.
 
 ## What was tested
-The seven combinations of the three libraries, and the update of an older one, are installed by a script in HMI Design Skills (`tools/install_matrix.py`), because that library is the only one that may know both others. This library's own test (`tools/install_test.py`) installs it alone.
+This library was installed alone and together with Product Design Skills, and as the update of an older one. Its own test (`tools/install_test.py`) installs it alone.
 
 ## Going back
 Nothing here has to be undone for the others to work: each library is taken back by itself.

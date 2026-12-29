@@ -2,7 +2,7 @@ You simulate how an assistant with a set of installed skills decides what to do 
 
 Your folder: <folder>
 - `command-xnm-ask.md`: the command the user typed before each message (the message replaces $ARGUMENTS).
-- `installed_<profile>.md`: the installed skills with their descriptions, as the assistant sees them. Each message has a field `installed`: `all`, `general`, `hmi`, or plugin names (file name: the names sorted and joined with "-"). Only the skills in that list exist for that message. If the skill that the command names is not in the list, the command does not exist there: act on the message with the installed skills only.
+- `installed_<profile>.md`: the installed skills with their descriptions, as the assistant sees them. Each message has a field `installed`: `all`, `general`, or plugin names (file name: the names sorted and joined with "-"). Only the skills in that list exist for that message. If the skill that the command names is not in the list, the command does not exist there: act on the message with the installed skills only.
 - `skills/<name>/`: the folder of each skill. Follow the command: read the SKILL.md it names, and any file that text tells you to read for the message at hand (only installed skills). Do not read other files in this environment, and nothing outside your folder except the input file.
 
 Input: <messages.json>, a list of messages. `before` is what happened earlier in the same conversation, `attached` is what comes with the message (you see only this description; treat it as if you had opened it). Each message is a separate conversation with a separate user: decide each one alone, exactly as the instructions in your folder say, and do not balance your answers across messages.

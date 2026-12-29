@@ -13,7 +13,7 @@ import ast, json, pathlib, re, shutil, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PRODUCT = ("sources/", "plugins/", "bundles/", "contracts/", "SKILLS.md", ".claude-plugin/")      # what people install
-LIBRARIES = re.compile(r"product-design-skills|hmi-design-skills|product design skills|hmi design skills", re.I)
+LIBRARIES = re.compile(r"\b[a-z]+[- ]design[- ]skills\b", re.I)
 FIELD_FILES = {"xnm-ux-writing.md", "xnm-translation-check.md"}                                      # files a pack may hold, named after the task
 NETWORK = {"urllib", "http", "socket", "ftplib", "smtplib", "requests", "httpx", "aiohttp", "webbrowser", "xmlrpc", "telnetlib", "poplib", "imaplib"}
 SECRET = [("a private key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY")), ("a GitHub token", re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})")),

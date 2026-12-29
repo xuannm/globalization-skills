@@ -1,11 +1,10 @@
 # Architecture
 
-## Three libraries, each alone
+## Each library alone
 ```mermaid
 flowchart TD
   P["Product Design Skills<br/>design, writing source texts"] -. "may hand over texts" .-> L["Globalization Skills<br/>any language, any field"]
-  H["HMI Design Skills<br/>vehicle knowledge"] -. "may hand over texts and facts" .-> L
-  H -. "may use" .-> P
+  F["A library or people of one field"] -. "may hand over texts and facts" .-> L
 ```
 
 A dashed line is optional. Nothing points out of this library: it does not know who sent a request, and it works the same without the others. Only formats are shared, never a program.
@@ -14,7 +13,7 @@ A dashed line is optional. Nothing points out of this library: it does not know 
 | --- | --- |
 | Is the source text good? | whoever writes it, with a skill for writing |
 | Does the translation mean the same, is it complete, does it fit? | this library |
-| Is the message right for a vehicle, a payment, a patient? | the library or the people of that field |
+| Is the message right for a payment, a contract, a patient? | the library or the people of that field |
 | May it be released? | people |
 
 ## Inside

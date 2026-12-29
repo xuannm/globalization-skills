@@ -39,7 +39,7 @@ Search for **XNM Globalization** or **XNM** in your host's plugin picker, where 
 
 On Cursor or another Markdown-capable assistant, load the relevant SKILL.md and its references using the host's supported mechanism, then ask in plain language. These conversational commands do not require native slash commands. Native autocomplete and installation support vary by host; the catalogue is not proof of installation.
 
-The XNM family also includes other separately installed libraries. Use the library that owns the task.
+Design work belongs to a separate library, Product Design Skills. Use the library that owns the task.
 
 ## What you get
 - **Your markets, not ours.** No market is preset. The usual formats of 257 countries and areas are known from a public standard; ready groups are only a start. You add, change or drop markets, groups and rules in a file of your own, and an update never touches it: [your markets](docs/languages-and-markets.md#a-market).
