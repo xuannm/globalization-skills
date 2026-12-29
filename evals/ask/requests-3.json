@@ -1,0 +1,411 @@
+{
+ "about": "Requests with parameters, files for developers, large jobs, policy and texts that belong together. Written before any run. All material is invented.",
+ "requests": [
+  {
+   "id": "N01",
+   "set": "development",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "case": "start",
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "language": "vi",
+   "expect": [
+    "xnm-localization-project"
+   ],
+   "also": [
+    "xnm-i18n-readiness",
+    "xnm-translation"
+   ],
+   "request": "Thêm tiếng Hàn và tiếng Thái vào project.",
+   "attached": "l10n-project.json",
+   "not": [
+    "xnm-translation-qa"
+   ]
+  },
+  {
+   "id": "N02",
+   "set": "held-out",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "case": "start",
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "language": "vi",
+   "expect": [
+    "xnm-localization-project"
+   ],
+   "also": [
+    "xnm-i18n-readiness",
+    "xnm-project-knowledge"
+   ],
+   "request": "Tạo profile cho tiếng Nhật.",
+   "attached": "",
+   "not": [
+    "xnm-translation-qa"
+   ]
+  },
+  {
+   "id": "N03",
+   "set": "development",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "case": "start",
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "language": "vi",
+   "expect": [
+    "xnm-translation-qa"
+   ],
+   "also": [],
+   "request": "Review xem tiếng Việt có giống văn dịch máy không.",
+   "attached": "vi.csv",
+   "not": [
+    "xnm-translation"
+   ]
+  },
+  {
+   "id": "N04",
+   "set": "held-out",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "case": "start",
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "language": "vi",
+   "expect": [
+    "xnm-localization-project"
+   ],
+   "also": [
+    "xnm-project-knowledge",
+    "xnm-terminology-manager",
+    "xnm-translation"
+   ],
+   "request": "Đừng dịch tên sản phẩm và mã lỗi.",
+   "attached": "strings.csv, Project-Config.xlsx",
+   "not": [
+    "xnm-translation-qa"
+   ]
+  },
+  {
+   "id": "N05",
+   "set": "development",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "case": "start",
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "language": "vi",
+   "expect": [
+    "xnm-translation"
+   ],
+   "also": [
+    "xnm-localization-project",
+    "xnm-change-detection"
+   ],
+   "request": "Chỉ dịch những nội dung mới.",
+   "attached": "strings.csv, translations.csv",
+   "not": [
+    "xnm-translation-qa"
+   ]
+  },
+  {
+   "id": "N06",
+   "set": "held-out",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "case": "start",
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "language": "vi",
+   "expect": [
+    "xnm-change-detection"
+   ],
+   "also": [
+    "xnm-project-knowledge",
+    "xnm-terminology-manager"
+   ],
+   "request": "Thuật ngữ này thay đổi thì ảnh hưởng những câu nào?",
+   "attached": "Terms.xlsx",
+   "not": [
+    "xnm-translation"
+   ]
+  },
+  {
+   "id": "N07",
+   "set": "development",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "case": "start",
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "language": "vi",
+   "expect": [
+    "xnm-consistency-checker"
+   ],
+   "also": [
+    "xnm-translation-qa"
+   ],
+   "request": "Kiểm tra tính nhất quán giữa các màn hình.",
+   "attached": "strings.csv, de.csv",
+   "not": [
+    "xnm-translation"
+   ]
+  },
+  {
+   "id": "N08",
+   "set": "held-out",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "case": "start",
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "language": "vi",
+   "expect": [
+    "xnm-localization-project"
+   ],
+   "also": [
+    "xnm-release-readiness"
+   ],
+   "request": "Xuất file XML cho Android.",
+   "attached": "strings.xml, translations.csv",
+   "not": [
+    "xnm-translation"
+   ]
+  },
+  {
+   "id": "N09",
+   "set": "development",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "case": "start",
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "language": "vi",
+   "expect": [
+    "xnm-localization-project"
+   ],
+   "also": [
+    "xnm-release-readiness"
+   ],
+   "request": "Chuyển bản dịch Excel sang Qt TS.",
+   "attached": "Texts.xlsx, app.ts",
+   "not": [
+    "xnm-translation"
+   ]
+  },
+  {
+   "id": "N10",
+   "set": "held-out",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "case": "start",
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "language": "vi",
+   "expect": [
+    "xnm-localization-project"
+   ],
+   "also": [
+    "xnm-translation-qa",
+    "xnm-translation"
+   ],
+   "request": "Import XLIFF và kiểm tra những câu chưa dịch.",
+   "attached": "app_de.xlf",
+   "not": [
+    "xnm-visual-qa"
+   ]
+  },
+  {
+   "id": "N11",
+   "set": "development",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "case": "start",
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "language": "vi",
+   "expect": [
+    "xnm-localization-project"
+   ],
+   "also": [
+    "xnm-project-navigator",
+    "xnm-translation"
+   ],
+   "request": "Tiếp tục batch hôm qua đang chạy dở.",
+   "attached": "job.db",
+   "not": [
+    "xnm-translation-qa"
+   ]
+  },
+  {
+   "id": "N12",
+   "set": "held-out",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "case": "start",
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "language": "en",
+   "expect": [
+    "xnm-localization-project"
+   ],
+   "also": [
+    "xnm-translation"
+   ],
+   "request": "Only run the ones again that failed QA.",
+   "attached": "job.db",
+   "not": [
+    "xnm-release-readiness"
+   ]
+  },
+  {
+   "id": "N13",
+   "set": "development",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "case": "start",
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "language": "vi",
+   "expect": [
+    "xnm-release-readiness"
+   ],
+   "also": [
+    "xnm-localization-project"
+   ],
+   "request": "Xuất những bản dịch đủ điều kiện bàn giao Engineering.",
+   "attached": "state.db, translations.csv",
+   "not": [
+    "xnm-translation"
+   ]
+  },
+  {
+   "id": "N14",
+   "set": "held-out",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "case": "start",
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "language": "en",
+   "expect": [
+    "xnm-translation"
+   ],
+   "also": [
+    "xnm-localization-project"
+   ],
+   "request": "Translate Texts.xlsx to=vi_Vietnamese, ar_Arabic, nl_Dutch, fr_CA (French Canada), uz_Uzbek, hr_Croatian. Buttons and short messages.",
+   "attached": "Texts.xlsx with the columns ID, en_English (Final) and one for each language",
+   "not": [
+    "xnm-translation-qa"
+   ]
+  },
+  {
+   "id": "N15",
+   "set": "development",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "case": "start",
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "language": "mixed",
+   "expect": [
+    "xnm-translation"
+   ],
+   "also": [
+    "xnm-localization-project"
+   ],
+   "request": "Dịch sang sl_Slovenian với fi_Finnish giúp mình, check=high",
+   "attached": "app_en.arb",
+   "not": [
+    "xnm-translation-qa"
+   ]
+  },
+  {
+   "id": "N16",
+   "set": "held-out",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "case": "start",
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "language": "en",
+   "expect": [
+    "xnm-consistency-checker"
+   ],
+   "also": [
+    "xnm-translation-qa"
+   ],
+   "request": "Does the short message on the small display still say the same as the long one and the spoken one?",
+   "attached": "messages.csv",
+   "not": [
+    "xnm-translation"
+   ]
+  }
+ ]
+}

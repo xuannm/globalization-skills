@@ -1,0 +1,78 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "localization-context/1",
+ "description": "What a team knows about a product before anything is translated.",
+ "type": "object",
+ "required": [
+  "contract",
+  "project_id"
+ ],
+ "properties": {
+  "contract": {
+   "const": "localization-context/1"
+  },
+  "project_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "product": {
+   "type": "string"
+  },
+  "feature": {
+   "type": "string"
+  },
+  "product_version": {
+   "type": "string"
+  },
+  "platform": {
+   "type": "string"
+  },
+  "market": {
+   "type": "string"
+  },
+  "audience": {
+   "type": "string"
+  },
+  "tone": {
+   "type": "string"
+  },
+  "domain": {
+   "type": "string"
+  },
+  "formatting_syntax": {
+   "enum": [
+    "none",
+    "printf",
+    "icu",
+    "mixed",
+    ""
+   ]
+  },
+  "references": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "kind",
+     "name"
+    ],
+    "properties": {
+     "kind": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "version": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "extensions": {
+   "type": "object",
+   "description": "Anything a sender adds. A reader keeps what it does not know."
+  }
+ }
+}

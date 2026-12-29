@@ -1,0 +1,5350 @@
+{
+ "T0001": {
+  "Key": "t16",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t16",
+  "Words": 13,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0002": {
+  "Key": "t02",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t02",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0003": {
+  "Key": "t23",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t23",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way",
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0004": {
+  "Key": "t11",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t11",
+  "Words": 9,
+  "labels": {
+   "A": [
+    "new_way",
+    "old_way",
+    "old_draft",
+    "new_draft"
+   ]
+  }
+ },
+ "T0005": {
+  "Key": "t19",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t19",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0006": {
+  "Key": "t02",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t02",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0007": {
+  "Key": "t04",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t04",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0008": {
+  "Key": "t34",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t34",
+  "Words": 11,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0009": {
+  "Key": "t25",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t25",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_way",
+    "old_way",
+    "old_draft",
+    "new_draft"
+   ]
+  }
+ },
+ "T0010": {
+  "Key": "t37",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t37",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "new_way",
+    "old_draft",
+    "new_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0011": {
+  "Key": "t05",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t05",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0012": {
+  "Key": "t23",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t23",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0013": {
+  "Key": "t22",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t22",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "new_draft",
+    "old_way",
+    "new_way"
+   ],
+   "B": [
+    "old_draft"
+   ]
+  }
+ },
+ "T0014": {
+  "Key": "t26",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t26",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0015": {
+  "Key": "t36",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t36",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0016": {
+  "Key": "t04",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t04",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0017": {
+  "Key": "t13",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t13",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_draft",
+    "old_way",
+    "old_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0018": {
+  "Key": "t37",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t37",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0019": {
+  "Key": "t44",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t44",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0020": {
+  "Key": "t28",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t28",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_way"
+   ],
+   "C": [
+    "old_draft"
+   ]
+  }
+ },
+ "T0021": {
+  "Key": "t26",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t26",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "new_draft",
+    "old_way",
+    "old_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0022": {
+  "Key": "t38",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t38",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0023": {
+  "Key": "t20",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t20",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "old_way"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ],
+   "C": [
+    "old_draft"
+   ]
+  }
+ },
+ "T0024": {
+  "Key": "t09",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t09",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0025": {
+  "Key": "t38",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t38",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0026": {
+  "Key": "t02",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t02",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0027": {
+  "Key": "t38",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t38",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0028": {
+  "Key": "t20",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t20",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft"
+   ],
+   "C": [
+    "old_way"
+   ]
+  }
+ },
+ "T0029": {
+  "Key": "t40",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t40",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft",
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0030": {
+  "Key": "t10",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t10",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0031": {
+  "Key": "t08",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t08",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0032": {
+  "Key": "t24",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t24",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way",
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0033": {
+  "Key": "t22",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t22",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0034": {
+  "Key": "t14",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t14",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0035": {
+  "Key": "t41",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t41",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0036": {
+  "Key": "t10",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t10",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0037": {
+  "Key": "t16",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t16",
+  "Words": 13,
+  "labels": {
+   "A": [
+    "new_draft",
+    "old_way",
+    "new_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0038": {
+  "Key": "t03",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t03",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0039": {
+  "Key": "t18",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t18",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ],
+   "C": [
+    "old_way"
+   ]
+  }
+ },
+ "T0040": {
+  "Key": "t17",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t17",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0041": {
+  "Key": "t13",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t13",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0042": {
+  "Key": "t01",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t01",
+  "Words": 11,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0043": {
+  "Key": "t27",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t27",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "old_draft",
+    "new_draft",
+    "old_way",
+    "new_way"
+   ]
+  }
+ },
+ "T0044": {
+  "Key": "t36",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t36",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0045": {
+  "Key": "t35",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t35",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ],
+   "C": [
+    "old_way"
+   ]
+  }
+ },
+ "T0046": {
+  "Key": "t11",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t11",
+  "Words": 9,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0047": {
+  "Key": "t36",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t36",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0048": {
+  "Key": "t44",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t44",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0049": {
+  "Key": "t31",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t31",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0050": {
+  "Key": "t03",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t03",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0051": {
+  "Key": "t17",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t17",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "old_draft",
+    "new_way",
+    "old_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0052": {
+  "Key": "t02",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t02",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way",
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0053": {
+  "Key": "t43",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t43",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0054": {
+  "Key": "t28",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t28",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0055": {
+  "Key": "t02",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t02",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft"
+   ],
+   "C": [
+    "old_way"
+   ]
+  }
+ },
+ "T0056": {
+  "Key": "t41",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t41",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0057": {
+  "Key": "t27",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t27",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0058": {
+  "Key": "t21",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t21",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way",
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0059": {
+  "Key": "t12",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t12",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "old_draft",
+    "new_draft",
+    "new_way",
+    "old_way"
+   ]
+  }
+ },
+ "T0060": {
+  "Key": "t48",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t48",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0061": {
+  "Key": "t43",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t43",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "old_way",
+    "new_way",
+    "old_draft",
+    "new_draft"
+   ]
+  }
+ },
+ "T0062": {
+  "Key": "t47",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t47",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_way",
+    "old_way",
+    "old_draft",
+    "new_draft"
+   ]
+  }
+ },
+ "T0063": {
+  "Key": "t21",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t21",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0064": {
+  "Key": "t21",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t21",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0065": {
+  "Key": "t35",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t35",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft"
+   ],
+   "C": [
+    "old_way"
+   ]
+  }
+ },
+ "T0066": {
+  "Key": "t33",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t33",
+  "Words": 11,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0067": {
+  "Key": "t41",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t41",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0068": {
+  "Key": "t25",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t25",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0069": {
+  "Key": "t16",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t16",
+  "Words": 13,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0070": {
+  "Key": "t13",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t13",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0071": {
+  "Key": "t46",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t46",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft",
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0072": {
+  "Key": "t24",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t24",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "new_draft",
+    "old_way",
+    "new_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0073": {
+  "Key": "t41",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t41",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0074": {
+  "Key": "t24",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t24",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0075": {
+  "Key": "t04",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t04",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "new_draft",
+    "old_way",
+    "new_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0076": {
+  "Key": "t42",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t42",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0077": {
+  "Key": "t31",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t31",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0078": {
+  "Key": "t17",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t17",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "new_way",
+    "old_draft",
+    "old_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0079": {
+  "Key": "t33",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t33",
+  "Words": 11,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft",
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0080": {
+  "Key": "t44",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t44",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "old_draft",
+    "new_way",
+    "old_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0081": {
+  "Key": "t29",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t29",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0082": {
+  "Key": "t18",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t18",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0083": {
+  "Key": "t43",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t43",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "old_way",
+    "new_draft",
+    "old_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0084": {
+  "Key": "t04",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t04",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "new_draft",
+    "old_way",
+    "old_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0085": {
+  "Key": "t07",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t07",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0086": {
+  "Key": "t07",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t07",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "old_draft",
+    "new_draft",
+    "old_way",
+    "new_way"
+   ]
+  }
+ },
+ "T0087": {
+  "Key": "t23",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t23",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0088": {
+  "Key": "t31",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t31",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way"
+   ],
+   "C": [
+    "old_draft"
+   ]
+  }
+ },
+ "T0089": {
+  "Key": "t34",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t34",
+  "Words": 11,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0090": {
+  "Key": "t05",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t05",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0091": {
+  "Key": "t03",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t03",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "old_draft",
+    "new_draft",
+    "old_way",
+    "new_way"
+   ]
+  }
+ },
+ "T0092": {
+  "Key": "t40",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t40",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "new_draft",
+    "old_draft",
+    "new_way",
+    "old_way"
+   ]
+  }
+ },
+ "T0093": {
+  "Key": "t42",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t42",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0094": {
+  "Key": "t32",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t32",
+  "Words": 14,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0095": {
+  "Key": "t09",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t09",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0096": {
+  "Key": "t38",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t38",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "new_draft",
+    "old_way",
+    "old_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0097": {
+  "Key": "t35",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t35",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "new_way",
+    "old_draft",
+    "new_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0098": {
+  "Key": "t38",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t38",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0099": {
+  "Key": "t18",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t18",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0100": {
+  "Key": "t20",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t20",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way"
+   ],
+   "C": [
+    "old_draft"
+   ]
+  }
+ },
+ "T0101": {
+  "Key": "t43",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t43",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_draft",
+    "old_draft",
+    "old_way",
+    "new_way"
+   ]
+  }
+ },
+ "T0102": {
+  "Key": "t15",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t15",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0103": {
+  "Key": "t39",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t39",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft",
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0104": {
+  "Key": "t16",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t16",
+  "Words": 13,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0105": {
+  "Key": "t28",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t28",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ],
+   "C": [
+    "old_way"
+   ]
+  }
+ },
+ "T0106": {
+  "Key": "t08",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t08",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft",
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0107": {
+  "Key": "t22",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t22",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0108": {
+  "Key": "t09",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t09",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0109": {
+  "Key": "t42",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t42",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "new_way",
+    "old_way",
+    "old_draft",
+    "new_draft"
+   ]
+  }
+ },
+ "T0110": {
+  "Key": "t21",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t21",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way",
+    "old_draft"
+   ],
+   "B": [
+    "old_way"
+   ]
+  }
+ },
+ "T0111": {
+  "Key": "t16",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t16",
+  "Words": 13,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft",
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0112": {
+  "Key": "t37",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t37",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0113": {
+  "Key": "t41",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t41",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0114": {
+  "Key": "t05",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t05",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0115": {
+  "Key": "t01",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t01",
+  "Words": 11,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0116": {
+  "Key": "t46",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t46",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "old_draft",
+    "new_draft",
+    "new_way",
+    "old_way"
+   ]
+  }
+ },
+ "T0117": {
+  "Key": "t26",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t26",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "old_draft",
+    "new_draft",
+    "old_way",
+    "new_way"
+   ]
+  }
+ },
+ "T0118": {
+  "Key": "t46",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t46",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "old_way",
+    "new_draft",
+    "new_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0119": {
+  "Key": "t38",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t38",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0120": {
+  "Key": "t12",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t12",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0121": {
+  "Key": "t48",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t48",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0122": {
+  "Key": "t01",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t01",
+  "Words": 11,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0123": {
+  "Key": "t25",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t25",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft"
+   ],
+   "C": [
+    "new_way"
+   ]
+  }
+ },
+ "T0124": {
+  "Key": "t24",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t24",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft",
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0125": {
+  "Key": "t06",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t06",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "old_way",
+    "new_way",
+    "old_draft",
+    "new_draft"
+   ]
+  }
+ },
+ "T0126": {
+  "Key": "t48",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t48",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0127": {
+  "Key": "t32",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t32",
+  "Words": 14,
+  "labels": {
+   "A": [
+    "old_draft",
+    "new_way",
+    "new_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0128": {
+  "Key": "t47",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t47",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0129": {
+  "Key": "t31",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t31",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0130": {
+  "Key": "t14",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t14",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0131": {
+  "Key": "t34",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t34",
+  "Words": 11,
+  "labels": {
+   "A": [
+    "new_way"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ],
+   "C": [
+    "new_draft"
+   ]
+  }
+ },
+ "T0132": {
+  "Key": "t24",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t24",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "new_way",
+    "old_way",
+    "old_draft",
+    "new_draft"
+   ]
+  }
+ },
+ "T0133": {
+  "Key": "t34",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t34",
+  "Words": 11,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0134": {
+  "Key": "t30",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t30",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "new_way",
+    "old_way",
+    "old_draft",
+    "new_draft"
+   ]
+  }
+ },
+ "T0135": {
+  "Key": "t40",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t40",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "old_draft",
+    "new_way",
+    "new_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0136": {
+  "Key": "t08",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t08",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0137": {
+  "Key": "t17",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t17",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0138": {
+  "Key": "t18",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t18",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0139": {
+  "Key": "t36",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t36",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0140": {
+  "Key": "t22",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t22",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "old_way",
+    "new_way",
+    "new_draft",
+    "old_draft"
+   ]
+  }
+ },
+ "T0141": {
+  "Key": "t32",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t32",
+  "Words": 14,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way",
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0142": {
+  "Key": "t05",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t05",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0143": {
+  "Key": "t28",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t28",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft",
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0144": {
+  "Key": "t41",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t41",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft",
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0145": {
+  "Key": "t31",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t31",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft"
+   ],
+   "C": [
+    "old_way"
+   ]
+  }
+ },
+ "T0146": {
+  "Key": "t06",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t06",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0147": {
+  "Key": "t07",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t07",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0148": {
+  "Key": "t30",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t30",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0149": {
+  "Key": "t17",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t17",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0150": {
+  "Key": "t31",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t31",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "old_way",
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft"
+   ]
+  }
+ },
+ "T0151": {
+  "Key": "t12",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t12",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0152": {
+  "Key": "t05",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t05",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0153": {
+  "Key": "t45",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t45",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "new_way",
+    "old_draft",
+    "new_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0154": {
+  "Key": "t12",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t12",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0155": {
+  "Key": "t35",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t35",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft"
+   ],
+   "C": [
+    "old_way"
+   ]
+  }
+ },
+ "T0156": {
+  "Key": "t08",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t08",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0157": {
+  "Key": "t36",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t36",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0158": {
+  "Key": "t23",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t23",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0159": {
+  "Key": "t14",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t14",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0160": {
+  "Key": "t19",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t19",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0161": {
+  "Key": "t25",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t25",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_draft",
+    "old_way",
+    "old_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0162": {
+  "Key": "t10",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t10",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0163": {
+  "Key": "t47",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t47",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft",
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0164": {
+  "Key": "t40",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t40",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "old_draft",
+    "new_draft",
+    "new_way",
+    "old_way"
+   ]
+  }
+ },
+ "T0165": {
+  "Key": "t33",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t33",
+  "Words": 11,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0166": {
+  "Key": "t33",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t33",
+  "Words": 11,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft",
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0167": {
+  "Key": "t14",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t14",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0168": {
+  "Key": "t43",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t43",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_draft",
+    "old_way",
+    "old_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0169": {
+  "Key": "t12",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t12",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0170": {
+  "Key": "t03",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t03",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0171": {
+  "Key": "t18",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t18",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0172": {
+  "Key": "t48",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t48",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0173": {
+  "Key": "t15",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t15",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0174": {
+  "Key": "t42",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t42",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0175": {
+  "Key": "t27",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t27",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0176": {
+  "Key": "t06",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t06",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0177": {
+  "Key": "t03",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t03",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "old_way"
+   ],
+   "B": [
+    "new_draft"
+   ],
+   "C": [
+    "new_way"
+   ],
+   "D": [
+    "old_draft"
+   ]
+  }
+ },
+ "T0178": {
+  "Key": "t15",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t15",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0179": {
+  "Key": "t06",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t06",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0180": {
+  "Key": "t44",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t44",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_draft",
+    "old_draft",
+    "old_way",
+    "new_way"
+   ]
+  }
+ },
+ "T0181": {
+  "Key": "t13",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t13",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "old_draft",
+    "new_draft",
+    "old_way",
+    "new_way"
+   ]
+  }
+ },
+ "T0182": {
+  "Key": "t16",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t16",
+  "Words": 13,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way",
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0183": {
+  "Key": "t42",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t42",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft"
+   ],
+   "C": [
+    "new_way"
+   ]
+  }
+ },
+ "T0184": {
+  "Key": "t39",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t39",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way",
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0185": {
+  "Key": "t30",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t30",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0186": {
+  "Key": "t47",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t47",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0187": {
+  "Key": "t44",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t44",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0188": {
+  "Key": "t30",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t30",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "new_way",
+    "old_draft",
+    "new_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0189": {
+  "Key": "t01",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t01",
+  "Words": 11,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0190": {
+  "Key": "t18",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t18",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0191": {
+  "Key": "t10",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t10",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0192": {
+  "Key": "t09",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t09",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0193": {
+  "Key": "t04",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t04",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0194": {
+  "Key": "t11",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t11",
+  "Words": 9,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way",
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0195": {
+  "Key": "t45",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t45",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0196": {
+  "Key": "t36",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t36",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0197": {
+  "Key": "t32",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t32",
+  "Words": 14,
+  "labels": {
+   "A": [
+    "old_way",
+    "new_way"
+   ],
+   "B": [
+    "new_draft",
+    "old_draft"
+   ]
+  }
+ },
+ "T0198": {
+  "Key": "t37",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t37",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0199": {
+  "Key": "t19",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t19",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0200": {
+  "Key": "t25",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t25",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_draft",
+    "old_way",
+    "new_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0201": {
+  "Key": "t32",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t32",
+  "Words": 14,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0202": {
+  "Key": "t01",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t01",
+  "Words": 11,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0203": {
+  "Key": "t48",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t48",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "old_draft",
+    "new_way",
+    "old_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0204": {
+  "Key": "t39",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t39",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft",
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0205": {
+  "Key": "t34",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t34",
+  "Words": 11,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0206": {
+  "Key": "t28",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t28",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0207": {
+  "Key": "t30",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t30",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0208": {
+  "Key": "t37",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t37",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0209": {
+  "Key": "t40",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t40",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "new_way",
+    "old_draft",
+    "new_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0210": {
+  "Key": "t07",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t07",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0211": {
+  "Key": "t23",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t23",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0212": {
+  "Key": "t34",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t34",
+  "Words": 11,
+  "labels": {
+   "A": [
+    "new_draft",
+    "old_way",
+    "new_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0213": {
+  "Key": "t14",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t14",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft",
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0214": {
+  "Key": "t32",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t32",
+  "Words": 14,
+  "labels": {
+   "A": [
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ],
+   "C": [
+    "new_draft"
+   ]
+  }
+ },
+ "T0215": {
+  "Key": "t27",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t27",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0216": {
+  "Key": "t46",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t46",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0217": {
+  "Key": "t19",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t19",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0218": {
+  "Key": "t09",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t09",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0219": {
+  "Key": "t30",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t30",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft",
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0220": {
+  "Key": "t06",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t06",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0221": {
+  "Key": "t08",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t08",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0222": {
+  "Key": "t29",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t29",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0223": {
+  "Key": "t22",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t22",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "old_way"
+   ],
+   "B": [
+    "old_draft",
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0224": {
+  "Key": "t07",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t07",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0225": {
+  "Key": "t29",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t29",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0226": {
+  "Key": "t39",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t39",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "new_way",
+    "old_draft",
+    "new_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0227": {
+  "Key": "t27",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t27",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0228": {
+  "Key": "t26",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t26",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0229": {
+  "Key": "t21",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t21",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0230": {
+  "Key": "t20",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t20",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ],
+   "C": [
+    "old_way"
+   ]
+  }
+ },
+ "T0231": {
+  "Key": "t25",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t25",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_way",
+    "old_way",
+    "old_draft",
+    "new_draft"
+   ]
+  }
+ },
+ "T0232": {
+  "Key": "t11",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t11",
+  "Words": 9,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0233": {
+  "Key": "t39",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t39",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0234": {
+  "Key": "t45",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t45",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "old_way",
+    "new_draft",
+    "old_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0235": {
+  "Key": "t21",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t21",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way",
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0236": {
+  "Key": "t20",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t20",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "old_way"
+   ],
+   "B": [
+    "old_draft"
+   ],
+   "C": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0237": {
+  "Key": "t13",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t13",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0238": {
+  "Key": "t08",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t08",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way",
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0239": {
+  "Key": "t15",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t15",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0240": {
+  "Key": "t06",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t06",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "new_draft",
+    "old_draft",
+    "new_way",
+    "old_way"
+   ]
+  }
+ },
+ "T0241": {
+  "Key": "t20",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t20",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "new_draft",
+    "old_way",
+    "new_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0242": {
+  "Key": "t45",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t45",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "old_draft",
+    "new_draft",
+    "new_way",
+    "old_way"
+   ]
+  }
+ },
+ "T0243": {
+  "Key": "t09",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t09",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0244": {
+  "Key": "t02",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t02",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0245": {
+  "Key": "t05",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t05",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0246": {
+  "Key": "t46",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t46",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "new_way",
+    "old_draft",
+    "new_draft"
+   ],
+   "B": [
+    "old_way"
+   ]
+  }
+ },
+ "T0247": {
+  "Key": "t03",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t03",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft"
+   ],
+   "C": [
+    "old_way"
+   ]
+  }
+ },
+ "T0248": {
+  "Key": "t26",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t26",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0249": {
+  "Key": "t10",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t10",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft",
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0250": {
+  "Key": "t19",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t19",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0251": {
+  "Key": "t15",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t15",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "new_draft",
+    "old_draft",
+    "new_way",
+    "old_way"
+   ]
+  }
+ },
+ "T0252": {
+  "Key": "t14",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t14",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0253": {
+  "Key": "t47",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t47",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0254": {
+  "Key": "t29",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t29",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0255": {
+  "Key": "t33",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t33",
+  "Words": 11,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0256": {
+  "Key": "t24",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t24",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0257": {
+  "Key": "t12",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t12",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0258": {
+  "Key": "t40",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t40",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0259": {
+  "Key": "t15",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t15",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "new_way",
+    "old_draft",
+    "new_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0260": {
+  "Key": "t04",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t04",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way",
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0261": {
+  "Key": "t19",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t19",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft",
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0262": {
+  "Key": "t26",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t26",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0263": {
+  "Key": "t48",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t48",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0264": {
+  "Key": "t42",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t42",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0265": {
+  "Key": "t46",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t46",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "new_way",
+    "old_way",
+    "old_draft",
+    "new_draft"
+   ]
+  }
+ },
+ "T0266": {
+  "Key": "t35",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t35",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "new_way"
+   ],
+   "B": [
+    "old_way"
+   ],
+   "C": [
+    "old_draft"
+   ],
+   "D": [
+    "new_draft"
+   ]
+  }
+ },
+ "T0267": {
+  "Key": "t45",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t45",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "old_way",
+    "new_way",
+    "new_draft",
+    "old_draft"
+   ]
+  }
+ },
+ "T0268": {
+  "Key": "t11",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t11",
+  "Words": 9,
+  "labels": {
+   "A": [
+    "new_way",
+    "old_draft",
+    "old_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0269": {
+  "Key": "t11",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t11",
+  "Words": 9,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0270": {
+  "Key": "t29",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t29",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0271": {
+  "Key": "t23",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t23",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0272": {
+  "Key": "t29",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t29",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0273": {
+  "Key": "t35",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t35",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0274": {
+  "Key": "t07",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t07",
+  "Words": 16,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0275": {
+  "Key": "t17",
+  "Locale": "vi-VN",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t17",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0276": {
+  "Key": "t22",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t22",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "new_draft",
+    "new_way"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0277": {
+  "Key": "t47",
+  "Locale": "th-TH",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t47",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft",
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0278": {
+  "Key": "t37",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t37",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_way",
+    "old_draft"
+   ]
+  }
+ },
+ "T0279": {
+  "Key": "t10",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t10",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way",
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0280": {
+  "Key": "t28",
+  "Locale": "fr-FR",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t28",
+  "Words": 15,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0281": {
+  "Key": "t01",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t01",
+  "Words": 11,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0282": {
+  "Key": "t45",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t45",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ },
+ "T0283": {
+  "Key": "t39",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t39",
+  "Words": 6,
+  "labels": {
+   "A": [
+    "old_draft",
+    "old_way"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0284": {
+  "Key": "t44",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t44",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0285": {
+  "Key": "t33",
+  "Locale": "ar",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t33",
+  "Words": 11,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_draft",
+    "new_way"
+   ]
+  }
+ },
+ "T0286": {
+  "Key": "t13",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t13",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "new_way",
+    "new_draft"
+   ],
+   "B": [
+    "old_draft",
+    "old_way"
+   ]
+  }
+ },
+ "T0287": {
+  "Key": "t27",
+  "Locale": "ja-JP",
+  "Risk": "",
+  "Type": "meaning",
+  "Set": "held-out",
+  "Screen": "t27",
+  "Words": 12,
+  "labels": {
+   "A": [
+    "old_way",
+    "new_way",
+    "old_draft",
+    "new_draft"
+   ]
+  }
+ },
+ "T0288": {
+  "Key": "t43",
+  "Locale": "de-DE",
+  "Risk": "",
+  "Type": "naturalness",
+  "Set": "held-out",
+  "Screen": "t43",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "old_way",
+    "old_draft"
+   ],
+   "B": [
+    "new_way",
+    "new_draft"
+   ]
+  }
+ }
+}

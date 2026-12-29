@@ -1,0 +1,13 @@
+{
+ "loan.start.button": "Borrow the drill",
+ "loan.done.title": "Your loan has started",
+ "loan.done.body": "The tool is in shelf {shelf}. Bring it back by {date}, 18:00.",
+ "loan.late.title": "Your loan is late",
+ "loan.late.body": "{days, plural, one {The tool is # day late, and somebody else is waiting for it.} other {The tool is # days late, and somebody else is waiting for it.}} Bring it back today, or ask for more time in the app.",
+ "deposit.kept.body": "Your deposit of {amount} has not been given back yet, because the tool has not been checked. We will check the tool within 2 working days.",
+ "shelf.warning": "Do not reach in while the shelf door is closing. The door locks by itself 30 seconds after opening.",
+ "loan.delete.title": "{loan_count, plural, one {Permanently delete # past loan?} other {Permanently delete # past loans?}}",
+ "loan.delete.confirm": "Delete loan history",
+ "loan.delete.keep": "Keep loan history",
+ "account.block.body": "You have three late loans, so you cannot borrow anything new until all tools are back. The tools you have borrowed stay on loan to you."
+}

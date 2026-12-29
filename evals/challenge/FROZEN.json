@@ -1,0 +1,16 @@
+{
+ "cases.json": "38d5ee849bc0fa14afb02f02889d6f2d3833cfac2154a1091c589fcb43d6c82b",
+ "design.json": "f46eea725b7fa272a94d2e08b620cc5afcb27837b33cbc81301b034a4b980364",
+ "criteria": {
+  "applies_to": "the held-out texts only; the development texts may be used to try things",
+  "main_measure": "texts with at least one Critical or Major fault, found by nameless judging against `must`, for each language apart",
+  "full_way_critical": "0 for each language after the last check",
+  "full_way_critical_or_major": "at most 5 of 100 texts for each language",
+  "design_helps": "design and strings against strings alone: the interval of the paired difference in weighted errors ends below 0, languages apart",
+  "finding_wrong_translations": "at least 90 of 100 planted wrong translations rejected, and at most 15 of 100 right ones rejected",
+  "margin_for_not_worse": "5 weighted errors for each 100 texts; weights 25, 5, 1",
+  "what_no_result_here_can_show": "that the translations equal those of a professional agency: texts, answers and judges are made by assistants"
+ },
+ "frozen_on": "2026-12-28",
+ "note": "written before any translation or judging of these texts"
+}

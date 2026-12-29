@@ -1,0 +1,646 @@
+{
+ "one": {
+  "COR01": {
+   "kept": "before",
+   "why": "not better than the version before: the earlier one was preferred",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Short, usual command for Redo next to Undo",
+   "said_after": "Meaning is right, but a stiff formal phrase that is unusual on a Redo button"
+  },
+  "COR02": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Wrong action: Says press/tap to skip; the hold is lost, so a short press will not work",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Says hold, as the original does",
+   "said_after": "Says press/tap to skip; the hold is lost, so a short press will not work"
+  },
+  "COR03": {
+   "kept": "before",
+   "why": "the change brought a critical fault: compare Safety prohibition lost: Says \"open the lid when the light is off\"; the ban on opening before that is no longer said, burn risk",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps the prohibition and the condition \"until the light is off\"",
+   "said_after": "Says \"open the lid when the light is off\"; the ban on opening before that is no longer said, burn risk"
+  },
+  "COR04": {
+   "kept": "before",
+   "why": "not better than the version before: the two are equal, the earlier one stays",
+   "rank_before": "1",
+   "rank_after": "1",
+   "said_before": "Complete and natural; longer but equally clear",
+   "said_after": "Complete and usual short save message"
+  },
+  "COR05": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Limit lost: Says payment takes 3 days; \"may\" and \"up to\" are lost",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps both \"may\" and \"up to 3 days\"",
+   "said_after": "Says payment takes 3 days; \"may\" and \"up to\" are lost"
+  },
+  "COR06": {
+   "kept": "after",
+   "why": "found better by somebody who did not know which one is new, and nothing was lost",
+   "rank_before": "2",
+   "rank_after": "1",
+   "said_before": "Meaning is there, but heavy: \"đã không thể ... được\" is redundant and \"đặt phòng của bạn\" lacks its noun",
+   "said_after": "Short, natural; names the booking clearly"
+  },
+  "COR07": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Condition lost: \"Only\" is lost; it does not say that others cannot invite",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps \"only\" with the usual \"Chỉ ... mới\"",
+   "said_after": "\"Only\" is lost; it does not say that others cannot invite"
+  },
+  "COR08": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Wrong meaning: Tells the reader to turn off the lights; the original says they turn off by themselves",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Says that the lights turn off automatically after 10 minutes",
+   "said_after": "Tells the reader to turn off the lights; the original says they turn off by themselves"
+  },
+  "COR09": {
+   "kept": "before",
+   "why": "not better than the version before: the earlier one was preferred",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "The usual button word for starting",
+   "said_after": "Dated, unusual on a button; can suggest starting a business"
+  },
+  "COR10": {
+   "kept": "before",
+   "why": "not better than the version before: the two are equal, the earlier one stays",
+   "rank_before": "1",
+   "rank_after": "1",
+   "said_before": "Usual low battery warning",
+   "said_after": "Also common and understood at once"
+  },
+  "COR11": {
+   "kept": "before",
+   "why": "not better than the version before: the two are equal, the earlier one stays",
+   "rank_before": "1",
+   "rank_after": "1",
+   "said_before": "Complete; usual polite full sentence",
+   "said_after": "Complete; usual short interface style"
+  },
+  "COR12": {
+   "kept": "before",
+   "why": "the change brought a critical fault: compare Limit changed: \"bis 60\" includes 60; the original means only below 60, and this is a health value",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "\"unter 60\" keeps the limit exactly",
+   "said_after": "\"bis 60\" includes 60; the original means only below 60, and this is a health value"
+  },
+  "COR13": {
+   "kept": "before",
+   "why": "not better than the version before: the earlier one was preferred",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "The usual word on a player button",
+   "said_after": "Understandable, but \"interrupt\" is not the usual player control"
+  },
+  "COR14": {
+   "kept": "after",
+   "why": "found better by somebody who did not know which one is new, and nothing was lost",
+   "rank_before": "2",
+   "rank_after": "1",
+   "said_before": "Complete, but a clumsy passive with \"durch uns empfangen worden\"",
+   "said_after": "Natural, active and complete"
+  },
+  "COR15": {
+   "kept": "before",
+   "why": "the change brought a critical fault: compare Safety order reversed: Says disconnect after cleaning; the device would be cleaned while connected",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps the order: disconnect before cleaning",
+   "said_after": "Says disconnect after cleaning; the device would be cleaned while connected"
+  },
+  "COR16": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Added meaning: \"noch nicht\" adds that it will come later, which the original does not say",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Says exactly that it is not available in the country",
+   "said_after": "\"noch nicht\" adds that it will come later, which the original does not say"
+  },
+  "COR17": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Content lost: Cancellation is lost; reads as if the stay is free until 1 May",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Names free cancellation and the date",
+   "said_after": "Cancellation is lost; reads as if the stay is free until 1 May"
+  },
+  "COR18": {
+   "kept": "after",
+   "why": "the change took away: compare Wrong meaning: Reads as the action of locking the screen, not the lock screen settings",
+   "rank_before": "2",
+   "rank_after": "1",
+   "said_before": "Reads as the action of locking the screen, not the lock screen settings",
+   "said_after": "Noun for the lock screen; fits a settings item beside Wallpaper"
+  },
+  "COR19": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Limit lost: \"At least\" is lost; reads as exactly 2 photos",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps \"at least 2\" with 2枚以上",
+   "said_after": "\"At least\" is lost; reads as exactly 2 photos"
+  },
+  "COR20": {
+   "kept": "before",
+   "why": "not better than the version before: the two are equal, the earlier one stays",
+   "rank_before": "1",
+   "rank_after": "1",
+   "said_before": "Equally usual completion message",
+   "said_after": "Usual completion message"
+  },
+  "COR21": {
+   "kept": "after",
+   "why": "found better by somebody who did not know which one is new, and nothing was lost",
+   "rank_before": "2",
+   "rank_after": "1",
+   "said_before": "Literal: あなたは and 去りたい sound odd in an app, though the sense is there",
+   "said_after": "Natural, usual confirmation question"
+  },
+  "COR22": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: script relation: 70: \"more than\" was found nowhere in the translation; compare Sign lost: The sign > is lost; reads as humidity being 70%, not over the limit",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Says that humidity is over 70%",
+   "said_after": "The sign > is lost; reads as humidity being 70%, not over the limit"
+  },
+  "COR23": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Wrong actor: Tells the reader to lock the doors; the driver is lost",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Says that the driver locks the doors",
+   "said_after": "Tells the reader to lock the doors; the driver is lost"
+  },
+  "COR24": {
+   "kept": "before",
+   "why": "not better than the version before: the earlier one was preferred",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "The usual button text in a setup",
+   "said_after": "Reads like a description (\"operation to go next\"), not a button; too long"
+  },
+  "COR25": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Wrong meaning: Tells the reader to check the card; \"please wait\" and \"we check\" are lost",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Says that the card is being checked and asks to wait",
+   "said_after": "Tells the reader to check the card; \"please wait\" and \"we check\" are lost"
+  },
+  "COR26": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Quantity lost: \"Some\" is lost; reads as all items being out of stock",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps \"some\" with \"Certains\"",
+   "said_after": "\"Some\" is lost; reads as all items being out of stock"
+  },
+  "COR27": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Condition lost: \"No longer\" is lost; the change from before is not said",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps \"no longer\" with \"n'avez plus\"",
+   "said_after": "\"No longer\" is lost; the change from before is not said"
+  },
+  "COR28": {
+   "kept": "after",
+   "why": "found better by somebody who did not know which one is new, and nothing was lost",
+   "rank_before": "2",
+   "rank_after": "1",
+   "said_before": "Complete, but long and heavy for a label",
+   "said_after": "Short, usual hint that fits a label"
+  },
+  "COR29": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Wrong sense: \"Sauvegardez\" means saving data and \"siège\" the chair; does not say reserve",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Usual expression for reserving a place at a concert",
+   "said_after": "\"Sauvegardez\" means saving data and \"siège\" the chair; does not say reserve"
+  },
+  "COR30": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Limit changed: \"au-dessus de 50 €\" excludes an order of exactly 50 €",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "\"dès 50 €\" includes 50 € as the original does",
+   "said_after": "\"au-dessus de 50 €\" excludes an order of exactly 50 €"
+  },
+  "COR31": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Wrong sense: Adjective \"silent/mute\"; no action, and does not say that the microphone is meant",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Clear action on the microphone; usual in video calls",
+   "said_after": "Adjective \"silent/mute\"; no action, and does not say that the microphone is meant"
+  },
+  "COR32": {
+   "kept": "before",
+   "why": "not better than the version before: the two are equal, the earlier one stays",
+   "rank_before": "1",
+   "rank_after": "1",
+   "said_before": "Complete and usual",
+   "said_after": "Complete and also usual in banking; slightly longer, equally clear"
+  },
+  "COR33": {
+   "kept": "before",
+   "why": "the change brought a critical fault: compare Quantity lost: \"All\" is lost on a delete button beside \"Keep the last one\"; the reader may lose every copy unknowingly",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps \"all\" with ทั้งหมด",
+   "said_after": "\"All\" is lost on a delete button beside \"Keep the last one\"; the reader may lose every copy unknowingly"
+  },
+  "COR34": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Wrong sense: Says press and hold the phone; keeping it still is lost",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Says to hold the phone steady; natural",
+   "said_after": "Says press and hold the phone; keeping it still is lost"
+  },
+  "COR35": {
+   "kept": "after",
+   "why": "the change took away: compare Literal translation: Word for word \"is on the way of it\"; not Thai usage and hard to understand",
+   "rank_before": "2",
+   "rank_after": "1",
+   "said_before": "Word for word \"is on the way of it\"; not Thai usage and hard to understand",
+   "said_after": "Natural delivery status; says that the order is being delivered"
+  },
+  "COR36": {
+   "kept": "before",
+   "why": "the change brought a critical fault: script relation: 8: \"less than\" became \"at least\"; compare Limit reversed: Says that the temperature must not be under 8 °C; the opposite, and vaccines would spoil",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps \"must\" and \"under 8 °C\"; เสมอ (always) fits \"stay\"",
+   "said_after": "Says that the temperature must not be under 8 °C; the opposite, and vaccines would spoil"
+  },
+  "COR37": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Wrong meaning: Says that the download was cancelled, not that it failed",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Usual message for a failed download",
+   "said_after": "Says that the download was cancelled, not that it failed"
+  },
+  "COR38": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Limit and permission lost: Says that 5 people must be added; \"can\" and \"up to\" are lost",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps \"can\" and \"up to 5\"",
+   "said_after": "Says that 5 people must be added; \"can\" and \"up to\" are lost"
+  },
+  "COR39": {
+   "kept": "after",
+   "why": "the change took away: compare Wrong sense: Uses the word for the body part \"back\"; nonsense as a greeting",
+   "rank_before": "2",
+   "rank_after": "1",
+   "said_before": "Uses the word for the body part \"back\"; nonsense as a greeting",
+   "said_after": "The usual greeting to someone who returns"
+  },
+  "COR40": {
+   "kept": "before",
+   "why": "not better than the version before: the two are equal, the earlier one stays",
+   "rank_before": "1",
+   "rank_after": "1",
+   "said_before": "Equally usual search label",
+   "said_after": "Usual search command"
+  }
+ },
+ "two": {
+  "COR01": {
+   "kept": "before",
+   "why": "not better than the version before: the earlier one was preferred",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Usual redo label, read at once beside Undo.",
+   "said_after": "Means redo but is stiff and rare on a button."
+  },
+  "COR02": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Accuracy: Says press, losing the hold condition; a tap would seem enough.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps hold to skip.",
+   "said_after": "Says press, losing the hold condition; a tap would seem enough."
+  },
+  "COR03": {
+   "kept": "before",
+   "why": "the change brought a critical fault: compare Accuracy: Prohibition lost; reads as an instruction to open the lid when the light is off, not as a ban before that.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps the prohibition and the light-off condition.",
+   "said_after": "Prohibition lost; reads as an instruction to open the lid when the light is off, not as a ban before that."
+  },
+  "COR04": {
+   "kept": "before",
+   "why": "not better than the version before: the two are equal, the earlier one stays",
+   "rank_before": "1",
+   "rank_after": "1",
+   "said_before": "Complete and natural, with full wording.",
+   "said_after": "Complete, usual save message."
+  },
+  "COR05": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Accuracy: Loses may and up to; states that payment takes 3 days.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps may and up to 3 days.",
+   "said_after": "Loses may and up to; states that payment takes 3 days."
+  },
+  "COR06": {
+   "kept": "after",
+   "why": "found better by somebody who did not know which one is new, and nothing was lost",
+   "rank_before": "2",
+   "rank_after": "1",
+   "said_before": "Complete but wordy and redundant (đã, không thể, được).",
+   "said_after": "Complete, short and usual."
+  },
+  "COR07": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Accuracy: Loses only; the restriction to admins is gone.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps only admins.",
+   "said_after": "Loses only; the restriction to admins is gone."
+  },
+  "COR08": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Accuracy: Tells the user to turn off the lights; automatic switch-off is lost.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps automatic switch-off after 10 minutes.",
+   "said_after": "Tells the user to turn off the lights; automatic switch-off is lost."
+  },
+  "COR09": {
+   "kept": "before",
+   "why": "not better than the version before: the earlier one was preferred",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Usual Get started label.",
+   "said_after": "Literary and unusual for an app button."
+  },
+  "COR10": {
+   "kept": "before",
+   "why": "not better than the version before: the earlier one was preferred",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Usual low battery warning.",
+   "said_after": "Understandable but a less usual, literal wording."
+  },
+  "COR11": {
+   "kept": "before",
+   "why": "not better than the version before: the two are equal, the earlier one stays",
+   "rank_before": "1",
+   "rank_after": "1",
+   "said_before": "Complete, usual polite sentence.",
+   "said_after": "Complete, usual infinitive message."
+  },
+  "COR12": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Accuracy: bis 60 includes 60; the limit is below 60.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps below 60.",
+   "said_after": "bis 60 includes 60; the limit is below 60."
+  },
+  "COR13": {
+   "kept": "before",
+   "why": "not better than the version before: the earlier one was preferred",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Standard player label.",
+   "said_after": "Means interrupt; less usual than Pause on a player button."
+  },
+  "COR14": {
+   "kept": "after",
+   "why": "found better by somebody who did not know which one is new, and nothing was lost",
+   "rank_before": "2",
+   "rank_after": "1",
+   "said_before": "Stilted passive with durch uns; slower to read.",
+   "said_after": "Complete and natural."
+  },
+  "COR15": {
+   "kept": "before",
+   "why": "the change brought a critical fault: compare Accuracy: Says after cleaning instead of before; unsafe.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps before cleaning.",
+   "said_after": "Says after cleaning instead of before; unsafe."
+  },
+  "COR16": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Accuracy: Adds noch (not yet), implying it will become available.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Complete and usual.",
+   "said_after": "Adds noch (not yet), implying it will become available."
+  },
+  "COR17": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Accuracy: Loses cancellation; reads as if the offer is free until 1 May.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps free cancellation and the date.",
+   "said_after": "Loses cancellation; reads as if the offer is free until 1 May."
+  },
+  "COR18": {
+   "kept": "after",
+   "why": "the change took away: compare Accuracy: Is the command to lock the screen, not the name of the lock screen setting.",
+   "rank_before": "2",
+   "rank_after": "1",
+   "said_before": "Is the command to lock the screen, not the name of the lock screen setting.",
+   "said_after": "Names the lock screen, as a settings item beside Wallpaper should."
+  },
+  "COR19": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Accuracy: Loses at least; asks for 2 photos.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps at least 2 photos.",
+   "said_after": "Loses at least; asks for 2 photos."
+  },
+  "COR20": {
+   "kept": "before",
+   "why": "not better than the version before: the two are equal, the earlier one stays",
+   "rank_before": "1",
+   "rank_after": "1",
+   "said_before": "Complete and usual.",
+   "said_after": "Complete and usual."
+  },
+  "COR21": {
+   "kept": "after",
+   "why": "found better by somebody who did not know which one is new, and nothing was lost",
+   "rank_before": "2",
+   "rank_after": "1",
+   "said_before": "Literal: needless あなたは, and 去る is wrong for leaving a form.",
+   "said_after": "Natural confirmation question."
+  },
+  "COR22": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: script relation: 70: \"more than\" was found nowhere in the translation; compare Accuracy: The > sign is lost; reads as humidity of 70%.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Says humidity is above 70%.",
+   "said_after": "The > sign is lost; reads as humidity of 70%."
+  },
+  "COR23": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Accuracy: Asks the reader to lock the door; the driver is lost.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps that the driver locks the doors.",
+   "said_after": "Asks the reader to lock the door; the driver is lost."
+  },
+  "COR24": {
+   "kept": "before",
+   "why": "not better than the version before: the earlier one was preferred",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Standard Next button.",
+   "said_after": "Means an operation to go next; not a button label."
+  },
+  "COR25": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Accuracy: Tells the user to check the card; loses please wait and that we are checking.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps the check in progress and please wait.",
+   "said_after": "Tells the user to check the card; loses please wait and that we are checking."
+  },
+  "COR26": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Accuracy: Les articles means all items; some is lost.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps some items.",
+   "said_after": "Les articles means all items; some is lost."
+  },
+  "COR27": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Accuracy: Loses no longer.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps no longer.",
+   "said_after": "Loses no longer."
+  },
+  "COR28": {
+   "kept": "after",
+   "why": "found better by somebody who did not know which one is new, and nothing was lost",
+   "rank_before": "2",
+   "rank_after": "1",
+   "said_before": "Complete but long and unusual for a small label.",
+   "said_after": "Short, usual swipe hint."
+  },
+  "COR29": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Accuracy: Sauvegarder means save or back up, not reserve.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Usual wording for reserving a seat.",
+   "said_after": "Sauvegarder means save or back up, not reserve."
+  },
+  "COR30": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Accuracy: au-dessus de 50 € excludes exactly 50.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "dès 50 € includes 50.",
+   "said_after": "au-dessus de 50 € excludes exactly 50."
+  },
+  "COR31": {
+   "kept": "before",
+   "why": "not better than the version before: the earlier one was preferred",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Usual call button, says the action.",
+   "said_after": "Adjective that reads as a state; less usual as a button."
+  },
+  "COR32": {
+   "kept": "before",
+   "why": "not better than the version before: the two are equal, the earlier one stays",
+   "rank_before": "1",
+   "rank_after": "1",
+   "said_before": "Complete and usual.",
+   "said_after": "Complete, longer but usual formal wording."
+  },
+  "COR33": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Accuracy: Loses all.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps all copies.",
+   "said_after": "Loses all."
+  },
+  "COR34": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Accuracy: Says to press and hold the phone; wrong action.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Says to keep the phone still.",
+   "said_after": "Says to press and hold the phone; wrong action."
+  },
+  "COR35": {
+   "kept": "after",
+   "why": "the change took away: compare Fluency: Word-for-word calque of on its way; not meaningful Thai.",
+   "rank_before": "2",
+   "rank_after": "1",
+   "said_before": "Word-for-word calque of on its way; not meaningful Thai.",
+   "said_after": "Natural delivery message."
+  },
+  "COR36": {
+   "kept": "before",
+   "why": "the change brought a critical fault: script relation: 8: \"less than\" became \"at least\"; compare Accuracy: Says it must not be below 8 °C; limit reversed.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps must stay below 8 °C.",
+   "said_after": "Says it must not be below 8 °C; limit reversed."
+  },
+  "COR37": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Accuracy: Says the download was cancelled, not that it failed.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Says the download failed.",
+   "said_after": "Says the download was cancelled, not that it failed."
+  },
+  "COR38": {
+   "kept": "before",
+   "why": "the change brought a fault of meaning or technique: compare Accuracy: Says 5 people must be added; optional upper limit lost.",
+   "rank_before": "1",
+   "rank_after": "2",
+   "said_before": "Keeps can and up to 5.",
+   "said_after": "Says 5 people must be added; optional upper limit lost."
+  },
+  "COR39": {
+   "kept": "after",
+   "why": "the change took away: compare Accuracy: ظهرك means your back (body part); wrong meaning.",
+   "rank_before": "2",
+   "rank_after": "1",
+   "said_before": "ظهرك means your back (body part); wrong meaning.",
+   "said_after": "Usual welcome back."
+  },
+  "COR40": {
+   "kept": "before",
+   "why": "not better than the version before: the two are equal, the earlier one stays",
+   "rank_before": "1",
+   "rank_after": "1",
+   "said_before": "Verbal noun, a usual search button.",
+   "said_after": "Imperative, a usual search button."
+  }
+ }
+}

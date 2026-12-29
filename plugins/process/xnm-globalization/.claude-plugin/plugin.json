@@ -1,0 +1,24 @@
+{
+  "name": "xnm-globalization",
+  "description": "XNM Globalization: take a product to any market and any language, with AI: markets as data of the project, screens ready for other languages, names of features, translation in separate steps with context, terms and memory, independent and script checks, visual fit, change detection, what is left before a launch. No market or language is preset. Works alone. Knowledge of an industry plugs in as a separate pack.",
+  "author": {
+    "name": "xuannm",
+    "url": "https://github.com/xuannm"
+  },
+  "license": "CC-BY-ND-4.0",
+  "repository": "https://github.com/xuannm/globalization-skills",
+  "homepage": "https://github.com/xuannm/globalization-skills",
+  "keywords": [
+    "xnm",
+    "xnm-glob",
+    "globalization",
+    "localization",
+    "markets",
+    "internationalization",
+    "translation",
+    "terminology",
+    "translation-memory",
+    "qa",
+    "industry-packs"
+  ]
+}

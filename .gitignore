@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+dist/
+.DS_Store
+.env*
+# files of a project never belong here
+l10n-project.json
+/strings*.csv
+/context*.csv
+/terms*.csv
+/translations*.csv
+/tm*.csv
+/work*.csv
+/exceptions*.csv
+/request*.json
+/result*.json
+*.xlsx
+*.xliff
+*.xlf
+*.tmx
+*.tbx

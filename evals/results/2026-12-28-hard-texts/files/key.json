@@ -1,0 +1,6685 @@
+{
+"case_of_key": {
+"s001": "ACT02",
+"s002": "VIS11",
+"s003": "ACT18",
+"s004": "TRM04",
+"s005": "TRM18",
+"s006": "ACT06",
+"s007": "ACT11",
+"s008": "NUM10",
+"s009": "VIS10",
+"s010": "AUT12",
+"s011": "PLH04",
+"s012": "NEG23",
+"s013": "NEG13",
+"s014": "VIS01",
+"s015": "AUT13",
+"s016": "CUL10",
+"s017": "PLH08",
+"s018": "NEG14",
+"s019": "AMB24",
+"s020": "CRS09",
+"s021": "NAT14",
+"s022": "NUM02",
+"s023": "VIS13",
+"s024": "CUL09",
+"s025": "CUL13",
+"s026": "TRM13",
+"s027": "TRM15",
+"s028": "CUL02",
+"s029": "AMB20",
+"s030": "ACT19",
+"s031": "NEG09",
+"s032": "AMB02",
+"s033": "ACT14",
+"s034": "AMB30",
+"s035": "CUL05",
+"s036": "TRM10",
+"s037": "ACT17",
+"s038": "CRS02",
+"s039": "NAT15",
+"s040": "AMB18",
+"s041": "VIS09",
+"s042": "AUT07",
+"s043": "AMB25",
+"s044": "AUT15",
+"s045": "NUM14",
+"s046": "NAT05",
+"s047": "TRM03",
+"s048": "VIS03",
+"s049": "NEG16",
+"s050": "AMB13",
+"s051": "CRS03",
+"s052": "CUL08",
+"s053": "NAT07",
+"s054": "NEG15",
+"s055": "NUM04",
+"s056": "TRM16",
+"s057": "AUT17",
+"s058": "AUT11",
+"s059": "VIS06",
+"s060": "NAT09",
+"s061": "AMB21",
+"s062": "PLH11",
+"s063": "ACT08",
+"s064": "AMB11",
+"s065": "NEG20",
+"s066": "NUM03",
+"s067": "ACT03",
+"s068": "AMB14",
+"s069": "NEG12",
+"s070": "NEG02",
+"s071": "AMB22",
+"s072": "PLH13",
+"s073": "NUM08",
+"s074": "CUL12",
+"s075": "AMB28",
+"s076": "TRM11",
+"s077": "AUT06",
+"s078": "AMB19",
+"s079": "NEG18",
+"s080": "VIS12",
+"s081": "AUT20",
+"s082": "AMB12",
+"s083": "NAT04",
+"s084": "AMB26",
+"s085": "AMB15",
+"s086": "NAT02",
+"s087": "NAT11",
+"s088": "PLH06",
+"s089": "NEG25",
+"s090": "CRS01",
+"s091": "ACT13",
+"s092": "NUM06",
+"s093": "NEG08",
+"s094": "TRM02",
+"s095": "AMB08",
+"s096": "PLH07",
+"s097": "NEG24",
+"s098": "AMB07",
+"s099": "VIS14",
+"s100": "NUM15",
+"s101": "NUM07",
+"s102": "VIS15",
+"s103": "ACT04",
+"s104": "CUL11",
+"s105": "ACT05",
+"s106": "PLH15",
+"s107": "CUL15",
+"s108": "AUT10",
+"s109": "NEG10",
+"s110": "NEG22",
+"s111": "ACT15",
+"s112": "AUT09"
+},
+"key": {
+"T0001": {
+"Key": "s029",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Weather tonight 1:248",
+"Words": 1,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"text_only",
+"stand_in"
+]
+}
+},
+"T0002": {
+"Key": "s004",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Kitchen, product list 1:747",
+"Words": 3,
+"labels": {
+"A": [
+"with_design",
+"text_only",
+"full_way",
+"stand_in"
+]
+}
+},
+"T0003": {
+"Key": "s012",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Double payment 1:451",
+"Words": 4,
+"labels": {
+"A": [
+"stand_in",
+"with_design",
+"full_way",
+"text_only"
+]
+}
+},
+"T0004": {
+"Key": "s041",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Editor 1:1256",
+"Words": 3,
+"labels": {
+"A": [
+"with_design",
+"text_only",
+"full_way",
+"stand_in"
+]
+}
+},
+"T0005": {
+"Key": "s086",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Newsletter 1:957",
+"Words": 12,
+"labels": {
+"A": [
+"with_design",
+"text_only"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"full_way"
+]
+}
+},
+"T0006": {
+"Key": "s007",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Bank order status 1:534",
+"Words": 2,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"stand_in",
+"text_only"
+]
+}
+},
+"T0007": {
+"Key": "s039",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Flat search 1:1037",
+"Words": 8,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"text_only"
+],
+"C": [
+"with_design"
+],
+"D": [
+"full_way"
+]
+}
+},
+"T0008": {
+"Key": "s077",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Cluster 1:633",
+"Words": 3,
+"labels": {
+"A": [
+"with_design"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"text_only",
+"full_way"
+]
+}
+},
+"T0009": {
+"Key": "s107",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Hotline, voice 1:945",
+"Words": 4,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"full_way",
+"with_design"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0010": {
+"Key": "s086",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Newsletter 1:957",
+"Words": 12,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"stand_in",
+"text_only"
+]
+}
+},
+"T0011": {
+"Key": "s006",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Fraud report 1:499",
+"Words": 8,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"with_design"
+],
+"D": [
+"full_way"
+]
+}
+},
+"T0012": {
+"Key": "s099",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Security 1:1286",
+"Words": 3,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"with_design"
+],
+"C": [
+"text_only",
+"full_way"
+]
+}
+},
+"T0013": {
+"Key": "s084",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Shop banner 1:291",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"full_way",
+"text_only"
+],
+"B": [
+"with_design"
+]
+}
+},
+"T0014": {
+"Key": "s027",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Taxi app 1:819",
+"Words": 5,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"text_only",
+"with_design"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0015": {
+"Key": "s048",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Product tile 1:1220",
+"Words": 3,
+"labels": {
+"A": [
+"stand_in",
+"full_way",
+"text_only",
+"with_design"
+]
+}
+},
+"T0016": {
+"Key": "s112",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Centre display 1:651",
+"Words": 7,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"with_design",
+"full_way",
+"text_only"
+]
+}
+},
+"T0017": {
+"Key": "s022",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Banner 1:1131",
+"Words": 4,
+"labels": {
+"A": [
+"text_only",
+"full_way",
+"with_design",
+"stand_in"
+]
+}
+},
+"T0018": {
+"Key": "s066",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Climbing hall 1:1137",
+"Words": 7,
+"labels": {
+"A": [
+"stand_in",
+"with_design",
+"text_only"
+],
+"B": [
+"full_way"
+]
+}
+},
+"T0019": {
+"Key": "s069",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Marathon plan 1:389",
+"Words": 8,
+"labels": {
+"A": [
+"with_design"
+],
+"B": [
+"full_way"
+],
+"C": [
+"text_only"
+],
+"D": [
+"stand_in"
+]
+}
+},
+"T0020": {
+"Key": "s042",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Cluster 1:639",
+"Words": 1,
+"labels": {
+"A": [
+"text_only",
+"stand_in",
+"full_way",
+"with_design"
+]
+}
+},
+"T0021": {
+"Key": "s038",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "CRS",
+"Set": "held-out",
+"Screen": "Travel app, trip page 1:1303",
+"Words": 2,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"text_only"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0022": {
+"Key": "s036",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Checkout 1:787",
+"Words": 3,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"full_way",
+"with_design"
+]
+}
+},
+"T0023": {
+"Key": "s056",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Insurance app 1:826",
+"Words": 5,
+"labels": {
+"A": [
+"full_way",
+"stand_in",
+"text_only",
+"with_design"
+]
+}
+},
+"T0024": {
+"Key": "s004",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Kitchen, product list 1:747",
+"Words": 3,
+"labels": {
+"A": [
+"with_design",
+"text_only",
+"full_way",
+"stand_in"
+]
+}
+},
+"T0025": {
+"Key": "s105",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Rent contract 1:493",
+"Words": 7,
+"labels": {
+"A": [
+"with_design",
+"full_way"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"text_only"
+]
+}
+},
+"T0026": {
+"Key": "s084",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Shop banner 1:291",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"text_only"
+],
+"B": [
+"with_design",
+"full_way"
+]
+}
+},
+"T0027": {
+"Key": "s047",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Kitchen display 1:740",
+"Words": 4,
+"labels": {
+"A": [
+"full_way",
+"stand_in",
+"with_design",
+"text_only"
+]
+}
+},
+"T0028": {
+"Key": "s098",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Garage overview 1:149",
+"Words": 1,
+"labels": {
+"A": [
+"text_only",
+"with_design"
+],
+"B": [
+"full_way"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0029": {
+"Key": "s030",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Bus app 1:588",
+"Words": 1,
+"labels": {
+"A": [
+"with_design",
+"full_way"
+],
+"B": [
+"text_only",
+"stand_in"
+]
+}
+},
+"T0030": {
+"Key": "s087",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Phone, during a call 1:1012",
+"Words": 9,
+"labels": {
+"A": [
+"with_design"
+],
+"B": [
+"text_only",
+"stand_in"
+],
+"C": [
+"full_way"
+]
+}
+},
+"T0031": {
+"Key": "s041",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Editor 1:1256",
+"Words": 3,
+"labels": {
+"A": [
+"full_way",
+"text_only",
+"with_design"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0032": {
+"Key": "s009",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Mail 1:1262",
+"Words": 3,
+"labels": {
+"A": [
+"text_only",
+"stand_in",
+"with_design",
+"full_way"
+]
+}
+},
+"T0033": {
+"Key": "s076",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Checkout 1:794",
+"Words": 6,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"stand_in",
+"full_way"
+],
+"C": [
+"with_design"
+]
+}
+},
+"T0034": {
+"Key": "s062",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "Set-up 1:1098",
+"Words": 3,
+"labels": {
+"A": [
+"with_design",
+"full_way",
+"text_only"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0035": {
+"Key": "s063",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "My document 1:513",
+"Words": 1,
+"labels": {
+"A": [
+"with_design",
+"text_only",
+"stand_in",
+"full_way"
+]
+}
+},
+"T0036": {
+"Key": "s057",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Cluster 1:701",
+"Words": 2,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"full_way"
+],
+"C": [
+"text_only"
+],
+"D": [
+"with_design"
+]
+}
+},
+"T0037": {
+"Key": "s054",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Smoke alarm 1:405",
+"Words": 11,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"with_design"
+],
+"D": [
+"full_way"
+]
+}
+},
+"T0038": {
+"Key": "s008",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Speed camera report 1:1174",
+"Words": 8,
+"labels": {
+"A": [
+"with_design",
+"stand_in",
+"text_only",
+"full_way"
+]
+}
+},
+"T0039": {
+"Key": "s059",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Phone, lock screen 1:1238",
+"Words": 2,
+"labels": {
+"A": [
+"stand_in",
+"text_only"
+],
+"B": [
+"full_way",
+"with_design"
+]
+}
+},
+"T0040": {
+"Key": "s067",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Neighbour lending 1:481",
+"Words": 5,
+"labels": {
+"A": [
+"full_way",
+"text_only",
+"with_design"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0041": {
+"Key": "s056",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Insurance app 1:826",
+"Words": 5,
+"labels": {
+"A": [
+"with_design"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"full_way"
+],
+"D": [
+"text_only"
+]
+}
+},
+"T0042": {
+"Key": "s106",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "Bike share 1:1120",
+"Words": 4,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"with_design"
+],
+"C": [
+"stand_in"
+],
+"D": [
+"full_way"
+]
+}
+},
+"T0043": {
+"Key": "s016",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Restaurant, offer 1:913",
+"Words": 3,
+"labels": {
+"A": [
+"full_way",
+"with_design",
+"text_only",
+"stand_in"
+]
+}
+},
+"T0044": {
+"Key": "s015",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Centre display 1:676",
+"Words": 4,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"with_design"
+],
+"D": [
+"text_only"
+]
+}
+},
+"T0045": {
+"Key": "s023",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Head-up display 1:1280",
+"Words": 3,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"full_way"
+],
+"B": [
+"with_design"
+]
+}
+},
+"T0046": {
+"Key": "s006",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Fraud report 1:499",
+"Words": 8,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"text_only"
+],
+"D": [
+"with_design"
+]
+}
+},
+"T0047": {
+"Key": "s110",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Clinic portal 1:444",
+"Words": 9,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"full_way"
+],
+"C": [
+"with_design"
+],
+"D": [
+"text_only"
+]
+}
+},
+"T0048": {
+"Key": "s108",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Centre display 1:657",
+"Words": 3,
+"labels": {
+"A": [
+"stand_in",
+"full_way",
+"text_only",
+"with_design"
+]
+}
+},
+"T0049": {
+"Key": "s081",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Centre display 1:720",
+"Words": 12,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"text_only",
+"with_design",
+"full_way"
+]
+}
+},
+"T0050": {
+"Key": "s025",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Task app, message 1:933",
+"Words": 5,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"with_design"
+],
+"C": [
+"stand_in"
+],
+"D": [
+"full_way"
+]
+}
+},
+"T0051": {
+"Key": "s052",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Free vegetables, notice 1:901",
+"Words": 4,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"full_way"
+],
+"B": [
+"with_design"
+]
+}
+},
+"T0052": {
+"Key": "s073",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Radio alarm, UK, voice 1:1164",
+"Words": 3,
+"labels": {
+"A": [
+"full_way",
+"text_only",
+"with_design",
+"stand_in"
+]
+}
+},
+"T0053": {
+"Key": "s004",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Kitchen, product list 1:747",
+"Words": 3,
+"labels": {
+"A": [
+"stand_in",
+"full_way",
+"with_design",
+"text_only"
+]
+}
+},
+"T0054": {
+"Key": "s049",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Holiday flat 1:411",
+"Words": 7,
+"labels": {
+"A": [
+"text_only",
+"full_way",
+"with_design"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0055": {
+"Key": "s112",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Centre display 1:651",
+"Words": 7,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"with_design"
+],
+"C": [
+"full_way"
+],
+"D": [
+"text_only"
+]
+}
+},
+"T0056": {
+"Key": "s070",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Ride booking 1:333",
+"Words": 14,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"full_way"
+],
+"D": [
+"with_design"
+]
+}
+},
+"T0057": {
+"Key": "s011",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "Restaurant 1:1060",
+"Words": 10,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"with_design"
+],
+"D": [
+"full_way"
+]
+}
+},
+"T0058": {
+"Key": "s014",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Mail footer 1:1207",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"full_way"
+],
+"B": [
+"text_only",
+"with_design"
+]
+}
+},
+"T0059": {
+"Key": "s075",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Race timing 1:305",
+"Words": 1,
+"labels": {
+"A": [
+"with_design",
+"full_way"
+],
+"B": [
+"stand_in",
+"text_only"
+]
+}
+},
+"T0060": {
+"Key": "s082",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Rent contract 1:189",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"text_only",
+"with_design",
+"full_way"
+]
+}
+},
+"T0061": {
+"Key": "s103",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Neighbour lending 1:487",
+"Words": 3,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"text_only",
+"with_design",
+"stand_in"
+]
+}
+},
+"T0062": {
+"Key": "s045",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Holiday flat 1:1196",
+"Words": 6,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"full_way",
+"text_only"
+],
+"C": [
+"with_design"
+]
+}
+},
+"T0063": {
+"Key": "s020",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "CRS",
+"Set": "held-out",
+"Screen": "Hotel app, button 1:1349",
+"Words": 2,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"text_only"
+],
+"C": [
+"with_design",
+"full_way"
+]
+}
+},
+"T0064": {
+"Key": "s040",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "App update page 1:232",
+"Words": 1,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"text_only"
+],
+"C": [
+"stand_in"
+],
+"D": [
+"with_design"
+]
+}
+},
+"T0065": {
+"Key": "s002",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Navigation 1:1268",
+"Words": 2,
+"labels": {
+"A": [
+"with_design",
+"stand_in",
+"full_way",
+"text_only"
+]
+}
+},
+"T0066": {
+"Key": "s087",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Phone, during a call 1:1012",
+"Words": 9,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"text_only"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0067": {
+"Key": "s101",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Medicine plan 1:1158",
+"Words": 6,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"full_way"
+],
+"B": [
+"with_design"
+]
+}
+},
+"T0068": {
+"Key": "s040",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "App update page 1:232",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"full_way",
+"with_design"
+],
+"C": [
+"text_only"
+]
+}
+},
+"T0069": {
+"Key": "s083",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Town hall appointment 1:969",
+"Words": 14,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"text_only"
+],
+"D": [
+"with_design"
+]
+}
+},
+"T0070": {
+"Key": "s072",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "News 1:1109",
+"Words": 3,
+"labels": {
+"A": [
+"stand_in",
+"with_design",
+"text_only",
+"full_way"
+]
+}
+},
+"T0071": {
+"Key": "s052",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Free vegetables, notice 1:901",
+"Words": 4,
+"labels": {
+"A": [
+"text_only",
+"stand_in"
+],
+"B": [
+"with_design",
+"full_way"
+]
+}
+},
+"T0072": {
+"Key": "s111",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Expense report 1:559",
+"Words": 6,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"with_design",
+"full_way"
+]
+}
+},
+"T0073": {
+"Key": "s015",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Centre display 1:676",
+"Words": 4,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"with_design"
+],
+"C": [
+"text_only",
+"stand_in"
+]
+}
+},
+"T0074": {
+"Key": "s065",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "E-bike battery 1:434",
+"Words": 12,
+"labels": {
+"A": [
+"with_design",
+"full_way",
+"text_only"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0075": {
+"Key": "s027",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Taxi app 1:819",
+"Words": 5,
+"labels": {
+"A": [
+"text_only",
+"full_way",
+"with_design",
+"stand_in"
+]
+}
+},
+"T0076": {
+"Key": "s107",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Hotline, voice 1:945",
+"Words": 4,
+"labels": {
+"A": [
+"text_only",
+"full_way"
+],
+"B": [
+"with_design",
+"stand_in"
+]
+}
+},
+"T0077": {
+"Key": "s065",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "E-bike battery 1:434",
+"Words": 12,
+"labels": {
+"A": [
+"with_design"
+],
+"B": [
+"full_way"
+],
+"C": [
+"text_only",
+"stand_in"
+]
+}
+},
+"T0078": {
+"Key": "s020",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "CRS",
+"Set": "held-out",
+"Screen": "Hotel app, button 1:1349",
+"Words": 2,
+"labels": {
+"A": [
+"full_way",
+"with_design",
+"text_only",
+"stand_in"
+]
+}
+},
+"T0079": {
+"Key": "s099",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Security 1:1286",
+"Words": 3,
+"labels": {
+"A": [
+"text_only",
+"stand_in",
+"with_design",
+"full_way"
+]
+}
+},
+"T0080": {
+"Key": "s058",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Centre display 1:664",
+"Words": 2,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"full_way"
+],
+"B": [
+"with_design"
+]
+}
+},
+"T0081": {
+"Key": "s102",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Article menu 1:1292",
+"Words": 2,
+"labels": {
+"A": [
+"with_design",
+"text_only",
+"full_way",
+"stand_in"
+]
+}
+},
+"T0082": {
+"Key": "s072",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "News 1:1109",
+"Words": 3,
+"labels": {
+"A": [
+"full_way",
+"with_design",
+"stand_in",
+"text_only"
+]
+}
+},
+"T0083": {
+"Key": "s095",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Hotel bill 1:157",
+"Words": 1,
+"labels": {
+"A": [
+"text_only",
+"stand_in"
+],
+"B": [
+"with_design",
+"full_way"
+]
+}
+},
+"T0084": {
+"Key": "s026",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Support page 1:807",
+"Words": 5,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"full_way",
+"with_design"
+],
+"C": [
+"text_only"
+]
+}
+},
+"T0085": {
+"Key": "s024",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Hotline, voice 1:907",
+"Words": 6,
+"labels": {
+"A": [
+"full_way",
+"text_only",
+"with_design",
+"stand_in"
+]
+}
+},
+"T0086": {
+"Key": "s015",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Centre display 1:676",
+"Words": 4,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"with_design"
+],
+"C": [
+"full_way"
+],
+"D": [
+"text_only"
+]
+}
+},
+"T0087": {
+"Key": "s011",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "Restaurant 1:1060",
+"Words": 10,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"with_design",
+"full_way"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0088": {
+"Key": "s112",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Centre display 1:651",
+"Words": 7,
+"labels": {
+"A": [
+"text_only",
+"full_way",
+"with_design"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0089": {
+"Key": "s023",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Head-up display 1:1280",
+"Words": 3,
+"labels": {
+"A": [
+"stand_in",
+"text_only"
+],
+"B": [
+"with_design"
+],
+"C": [
+"full_way"
+]
+}
+},
+"T0090": {
+"Key": "s061",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Sunscreen guide 1:255",
+"Words": 1,
+"labels": {
+"A": [
+"text_only",
+"stand_in"
+],
+"B": [
+"full_way"
+],
+"C": [
+"with_design"
+]
+}
+},
+"T0091": {
+"Key": "s079",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Phone plan 1:422",
+"Words": 9,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"text_only"
+],
+"C": [
+"with_design"
+],
+"D": [
+"stand_in"
+]
+}
+},
+"T0092": {
+"Key": "s103",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Neighbour lending 1:487",
+"Words": 3,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"with_design"
+],
+"B": [
+"full_way"
+]
+}
+},
+"T0093": {
+"Key": "s050",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Washing machine remote 1:196",
+"Words": 1,
+"labels": {
+"A": [
+"full_way",
+"text_only",
+"with_design"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0094": {
+"Key": "s002",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Navigation 1:1268",
+"Words": 2,
+"labels": {
+"A": [
+"stand_in",
+"with_design",
+"full_way",
+"text_only"
+]
+}
+},
+"T0095": {
+"Key": "s036",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Checkout 1:787",
+"Words": 3,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"with_design",
+"full_way"
+]
+}
+},
+"T0096": {
+"Key": "s003",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Contact card 1:581",
+"Words": 1,
+"labels": {
+"A": [
+"full_way",
+"stand_in",
+"with_design",
+"text_only"
+]
+}
+},
+"T0097": {
+"Key": "s056",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Insurance app 1:826",
+"Words": 5,
+"labels": {
+"A": [
+"stand_in",
+"full_way",
+"text_only",
+"with_design"
+]
+}
+},
+"T0098": {
+"Key": "s070",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Ride booking 1:333",
+"Words": 14,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"text_only"
+],
+"C": [
+"with_design"
+],
+"D": [
+"full_way"
+]
+}
+},
+"T0099": {
+"Key": "s053",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Forum 1:988",
+"Words": 6,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"text_only"
+],
+"C": [
+"with_design"
+],
+"D": [
+"stand_in"
+]
+}
+},
+"T0100": {
+"Key": "s028",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Insurance, death of a relative 1:865",
+"Words": 6,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"text_only",
+"with_design"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0101": {
+"Key": "s100",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Museum 1:1202",
+"Words": 5,
+"labels": {
+"A": [
+"stand_in",
+"text_only"
+],
+"B": [
+"full_way"
+],
+"C": [
+"with_design"
+]
+}
+},
+"T0102": {
+"Key": "s109",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Software update 1:378",
+"Words": 5,
+"labels": {
+"A": [
+"stand_in",
+"full_way"
+],
+"B": [
+"text_only"
+],
+"C": [
+"with_design"
+]
+}
+},
+"T0103": {
+"Key": "s068",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Boat dashboard 1:203",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"with_design",
+"full_way"
+],
+"B": [
+"text_only"
+]
+}
+},
+"T0104": {
+"Key": "s097",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Family account 1:457",
+"Words": 8,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"full_way"
+],
+"C": [
+"with_design"
+],
+"D": [
+"stand_in"
+]
+}
+},
+"T0105": {
+"Key": "s093",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Mower manual 1:367",
+"Words": 7,
+"labels": {
+"A": [
+"with_design",
+"stand_in",
+"full_way"
+],
+"B": [
+"text_only"
+]
+}
+},
+"T0106": {
+"Key": "s016",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Restaurant, offer 1:913",
+"Words": 3,
+"labels": {
+"A": [
+"text_only",
+"with_design",
+"full_way"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0107": {
+"Key": "s017",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "Messages 1:1080",
+"Words": 12,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"with_design"
+],
+"C": [
+"stand_in"
+],
+"D": [
+"full_way"
+]
+}
+},
+"T0108": {
+"Key": "s058",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Centre display 1:664",
+"Words": 2,
+"labels": {
+"A": [
+"with_design",
+"stand_in",
+"full_way",
+"text_only"
+]
+}
+},
+"T0109": {
+"Key": "s083",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Town hall appointment 1:969",
+"Words": 14,
+"labels": {
+"A": [
+"with_design",
+"text_only",
+"full_way"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0110": {
+"Key": "s010",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Centre display 1:670",
+"Words": 2,
+"labels": {
+"A": [
+"full_way",
+"with_design",
+"stand_in"
+],
+"B": [
+"text_only"
+]
+}
+},
+"T0111": {
+"Key": "s051",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "CRS",
+"Set": "held-out",
+"Screen": "Electric installation, breaker 1:1310",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"text_only"
+],
+"B": [
+"with_design"
+],
+"C": [
+"full_way"
+]
+}
+},
+"T0112": {
+"Key": "s084",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Shop banner 1:291",
+"Words": 1,
+"labels": {
+"A": [
+"with_design",
+"full_way"
+],
+"B": [
+"text_only",
+"stand_in"
+]
+}
+},
+"T0113": {
+"Key": "s064",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Solar system 1:181",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"text_only"
+],
+"B": [
+"with_design",
+"full_way"
+]
+}
+},
+"T0114": {
+"Key": "s104",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Bank for companies, first login 1:920",
+"Words": 6,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"with_design"
+],
+"C": [
+"full_way"
+],
+"D": [
+"text_only"
+]
+}
+},
+"T0115": {
+"Key": "s110",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Clinic portal 1:444",
+"Words": 9,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"with_design"
+],
+"C": [
+"full_way"
+],
+"D": [
+"stand_in"
+]
+}
+},
+"T0116": {
+"Key": "s055",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "City council, UK 1:1142",
+"Words": 8,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"text_only"
+],
+"C": [
+"full_way",
+"with_design"
+]
+}
+},
+"T0117": {
+"Key": "s064",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Solar system 1:181",
+"Words": 1,
+"labels": {
+"A": [
+"with_design",
+"full_way"
+],
+"B": [
+"stand_in",
+"text_only"
+]
+}
+},
+"T0118": {
+"Key": "s026",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Support page 1:807",
+"Words": 5,
+"labels": {
+"A": [
+"with_design",
+"full_way",
+"text_only",
+"stand_in"
+]
+}
+},
+"T0119": {
+"Key": "s090",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "CRS",
+"Set": "held-out",
+"Screen": "Travel app, planner 1:1298",
+"Words": 2,
+"labels": {
+"A": [
+"with_design",
+"text_only",
+"stand_in",
+"full_way"
+]
+}
+},
+"T0120": {
+"Key": "s042",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Cluster 1:639",
+"Words": 1,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"text_only",
+"stand_in"
+]
+}
+},
+"T0121": {
+"Key": "s080",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Snackbar 1:1274",
+"Words": 1,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"stand_in",
+"text_only",
+"with_design"
+]
+}
+},
+"T0122": {
+"Key": "s025",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Task app, message 1:933",
+"Words": 5,
+"labels": {
+"A": [
+"full_way",
+"text_only",
+"with_design"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0123": {
+"Key": "s065",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "E-bike battery 1:434",
+"Words": 12,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"with_design",
+"full_way"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0124": {
+"Key": "s095",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Hotel bill 1:157",
+"Words": 1,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"text_only",
+"stand_in"
+]
+}
+},
+"T0125": {
+"Key": "s043",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Alarm clock 1:284",
+"Words": 1,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"text_only"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0126": {
+"Key": "s076",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Checkout 1:794",
+"Words": 6,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"text_only"
+],
+"C": [
+"stand_in"
+],
+"D": [
+"with_design"
+]
+}
+},
+"T0127": {
+"Key": "s079",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Phone plan 1:422",
+"Words": 9,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"text_only"
+]
+}
+},
+"T0128": {
+"Key": "s060",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Map app 1:1000",
+"Words": 6,
+"labels": {
+"A": [
+"stand_in",
+"full_way",
+"text_only"
+],
+"B": [
+"with_design"
+]
+}
+},
+"T0129": {
+"Key": "s013",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Shared tablet 1:395",
+"Words": 8,
+"labels": {
+"A": [
+"text_only",
+"with_design",
+"full_way"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0130": {
+"Key": "s029",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Weather tonight 1:248",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"text_only"
+],
+"B": [
+"full_way"
+],
+"C": [
+"with_design"
+]
+}
+},
+"T0131": {
+"Key": "s029",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Weather tonight 1:248",
+"Words": 1,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"with_design",
+"full_way"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0132": {
+"Key": "s098",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Garage overview 1:149",
+"Words": 1,
+"labels": {
+"A": [
+"with_design"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"text_only"
+],
+"D": [
+"full_way"
+]
+}
+},
+"T0133": {
+"Key": "s099",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Security 1:1286",
+"Words": 3,
+"labels": {
+"A": [
+"full_way",
+"text_only",
+"stand_in",
+"with_design"
+]
+}
+},
+"T0134": {
+"Key": "s038",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "CRS",
+"Set": "held-out",
+"Screen": "Travel app, trip page 1:1303",
+"Words": 2,
+"labels": {
+"A": [
+"text_only",
+"full_way",
+"with_design",
+"stand_in"
+]
+}
+},
+"T0135": {
+"Key": "s039",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Flat search 1:1037",
+"Words": 8,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"with_design"
+],
+"C": [
+"text_only"
+],
+"D": [
+"full_way"
+]
+}
+},
+"T0136": {
+"Key": "s012",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Double payment 1:451",
+"Words": 4,
+"labels": {
+"A": [
+"full_way",
+"text_only"
+],
+"B": [
+"with_design",
+"stand_in"
+]
+}
+},
+"T0137": {
+"Key": "s061",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Sunscreen guide 1:255",
+"Words": 1,
+"labels": {
+"A": [
+"with_design"
+],
+"B": [
+"stand_in",
+"text_only"
+],
+"C": [
+"full_way"
+]
+}
+},
+"T0138": {
+"Key": "s087",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Phone, during a call 1:1012",
+"Words": 9,
+"labels": {
+"A": [
+"stand_in",
+"full_way"
+],
+"B": [
+"with_design"
+],
+"C": [
+"text_only"
+]
+}
+},
+"T0139": {
+"Key": "s011",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "Restaurant 1:1060",
+"Words": 10,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"with_design"
+],
+"C": [
+"stand_in"
+],
+"D": [
+"full_way"
+]
+}
+},
+"T0140": {
+"Key": "s035",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Clinic, letter 1:883",
+"Words": 5,
+"labels": {
+"A": [
+"stand_in",
+"full_way",
+"with_design"
+],
+"B": [
+"text_only"
+]
+}
+},
+"T0141": {
+"Key": "s106",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "Bike share 1:1120",
+"Words": 4,
+"labels": {
+"A": [
+"with_design",
+"text_only",
+"stand_in",
+"full_way"
+]
+}
+},
+"T0142": {
+"Key": "s049",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Holiday flat 1:411",
+"Words": 7,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"with_design"
+],
+"C": [
+"stand_in",
+"text_only"
+]
+}
+},
+"T0143": {
+"Key": "s089",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Voucher 1:462",
+"Words": 5,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"full_way",
+"text_only",
+"with_design"
+]
+}
+},
+"T0144": {
+"Key": "s109",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Software update 1:378",
+"Words": 5,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"with_design",
+"full_way"
+]
+}
+},
+"T0145": {
+"Key": "s044",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Cluster 1:689",
+"Words": 3,
+"labels": {
+"A": [
+"text_only",
+"with_design",
+"full_way",
+"stand_in"
+]
+}
+},
+"T0146": {
+"Key": "s057",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Cluster 1:701",
+"Words": 2,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"with_design",
+"full_way"
+]
+}
+},
+"T0147": {
+"Key": "s066",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Climbing hall 1:1137",
+"Words": 7,
+"labels": {
+"A": [
+"with_design"
+],
+"B": [
+"text_only"
+],
+"C": [
+"stand_in"
+],
+"D": [
+"full_way"
+]
+}
+},
+"T0148": {
+"Key": "s001",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Support page 1:475",
+"Words": 5,
+"labels": {
+"A": [
+"with_design",
+"full_way",
+"text_only"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0149": {
+"Key": "s010",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Centre display 1:670",
+"Words": 2,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"full_way",
+"with_design",
+"text_only"
+]
+}
+},
+"T0150": {
+"Key": "s091",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Taxi arrival 1:547",
+"Words": 7,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"full_way"
+],
+"D": [
+"with_design"
+]
+}
+},
+"T0151": {
+"Key": "s097",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Family account 1:457",
+"Words": 8,
+"labels": {
+"A": [
+"with_design",
+"text_only",
+"stand_in"
+],
+"B": [
+"full_way"
+]
+}
+},
+"T0152": {
+"Key": "s013",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Shared tablet 1:395",
+"Words": 8,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"text_only",
+"with_design",
+"full_way"
+]
+}
+},
+"T0153": {
+"Key": "s044",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Cluster 1:689",
+"Words": 3,
+"labels": {
+"A": [
+"text_only",
+"full_way",
+"stand_in",
+"with_design"
+]
+}
+},
+"T0154": {
+"Key": "s049",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Holiday flat 1:411",
+"Words": 7,
+"labels": {
+"A": [
+"text_only",
+"stand_in"
+],
+"B": [
+"with_design",
+"full_way"
+]
+}
+},
+"T0155": {
+"Key": "s079",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Phone plan 1:422",
+"Words": 9,
+"labels": {
+"A": [
+"text_only",
+"with_design"
+],
+"B": [
+"full_way"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0156": {
+"Key": "s003",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Contact card 1:581",
+"Words": 1,
+"labels": {
+"A": [
+"with_design",
+"text_only",
+"full_way"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0157": {
+"Key": "s074",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Donation for an animal home 1:926",
+"Words": 3,
+"labels": {
+"A": [
+"full_way",
+"with_design",
+"stand_in",
+"text_only"
+]
+}
+},
+"T0158": {
+"Key": "s081",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Centre display 1:720",
+"Words": 12,
+"labels": {
+"A": [
+"with_design",
+"text_only",
+"full_way"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0159": {
+"Key": "s109",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Software update 1:378",
+"Words": 5,
+"labels": {
+"A": [
+"with_design",
+"stand_in",
+"full_way"
+],
+"B": [
+"text_only"
+]
+}
+},
+"T0160": {
+"Key": "s105",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Rent contract 1:493",
+"Words": 7,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"text_only"
+]
+}
+},
+"T0161": {
+"Key": "s075",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Race timing 1:305",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"text_only"
+],
+"B": [
+"with_design",
+"full_way"
+]
+}
+},
+"T0162": {
+"Key": "s048",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Product tile 1:1220",
+"Words": 3,
+"labels": {
+"A": [
+"stand_in",
+"with_design",
+"text_only",
+"full_way"
+]
+}
+},
+"T0163": {
+"Key": "s030",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Bus app 1:588",
+"Words": 1,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"text_only",
+"stand_in"
+]
+}
+},
+"T0164": {
+"Key": "s024",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Hotline, voice 1:907",
+"Words": 6,
+"labels": {
+"A": [
+"stand_in",
+"text_only"
+],
+"B": [
+"full_way",
+"with_design"
+]
+}
+},
+"T0165": {
+"Key": "s007",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Bank order status 1:534",
+"Words": 2,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"text_only",
+"stand_in"
+]
+}
+},
+"T0166": {
+"Key": "s018",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Parcel tracking 1:400",
+"Words": 7,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"with_design"
+],
+"D": [
+"full_way"
+]
+}
+},
+"T0167": {
+"Key": "s059",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Phone, lock screen 1:1238",
+"Words": 2,
+"labels": {
+"A": [
+"text_only",
+"with_design",
+"stand_in",
+"full_way"
+]
+}
+},
+"T0168": {
+"Key": "s047",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Kitchen display 1:740",
+"Words": 4,
+"labels": {
+"A": [
+"text_only",
+"with_design",
+"full_way",
+"stand_in"
+]
+}
+},
+"T0169": {
+"Key": "s104",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Bank for companies, first login 1:920",
+"Words": 6,
+"labels": {
+"A": [
+"with_design"
+],
+"B": [
+"text_only"
+],
+"C": [
+"stand_in"
+],
+"D": [
+"full_way"
+]
+}
+},
+"T0170": {
+"Key": "s100",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Museum 1:1202",
+"Words": 5,
+"labels": {
+"A": [
+"with_design",
+"full_way",
+"stand_in",
+"text_only"
+]
+}
+},
+"T0171": {
+"Key": "s085",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Podcast player 1:210",
+"Words": 1,
+"labels": {
+"A": [
+"with_design",
+"full_way"
+],
+"B": [
+"text_only",
+"stand_in"
+]
+}
+},
+"T0172": {
+"Key": "s034",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Sales overview 1:320",
+"Words": 1,
+"labels": {
+"A": [
+"text_only",
+"full_way",
+"with_design",
+"stand_in"
+]
+}
+},
+"T0173": {
+"Key": "s037",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Event list 1:573",
+"Words": 1,
+"labels": {
+"A": [
+"full_way",
+"with_design",
+"text_only",
+"stand_in"
+]
+}
+},
+"T0174": {
+"Key": "s078",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Calculator 1:240",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"with_design",
+"text_only"
+],
+"C": [
+"full_way"
+]
+}
+},
+"T0175": {
+"Key": "s100",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Museum 1:1202",
+"Words": 5,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"full_way",
+"with_design"
+]
+}
+},
+"T0176": {
+"Key": "s096",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "Wiki page 1:1075",
+"Words": 4,
+"labels": {
+"A": [
+"stand_in",
+"text_only"
+],
+"B": [
+"full_way",
+"with_design"
+]
+}
+},
+"T0177": {
+"Key": "s046",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Recipe app, empty list 1:975",
+"Words": 11,
+"labels": {
+"A": [
+"text_only",
+"with_design"
+],
+"B": [
+"stand_in",
+"full_way"
+]
+}
+},
+"T0178": {
+"Key": "s059",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Phone, lock screen 1:1238",
+"Words": 2,
+"labels": {
+"A": [
+"text_only",
+"stand_in",
+"full_way",
+"with_design"
+]
+}
+},
+"T0179": {
+"Key": "s106",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "Bike share 1:1120",
+"Words": 4,
+"labels": {
+"A": [
+"with_design",
+"text_only"
+],
+"B": [
+"full_way"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0180": {
+"Key": "s064",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Solar system 1:181",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"text_only"
+],
+"B": [
+"full_way",
+"with_design"
+]
+}
+},
+"T0181": {
+"Key": "s068",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Boat dashboard 1:203",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"with_design",
+"full_way"
+],
+"B": [
+"text_only"
+]
+}
+},
+"T0182": {
+"Key": "s088",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "Rental 1:1070",
+"Words": 8,
+"labels": {
+"A": [
+"text_only",
+"with_design",
+"full_way"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0183": {
+"Key": "s058",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Centre display 1:664",
+"Words": 2,
+"labels": {
+"A": [
+"text_only",
+"with_design",
+"stand_in",
+"full_way"
+]
+}
+},
+"T0184": {
+"Key": "s088",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "Rental 1:1070",
+"Words": 8,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"with_design"
+],
+"C": [
+"text_only"
+],
+"D": [
+"stand_in"
+]
+}
+},
+"T0185": {
+"Key": "s102",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Article menu 1:1292",
+"Words": 2,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"text_only",
+"stand_in",
+"with_design"
+]
+}
+},
+"T0186": {
+"Key": "s063",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "My document 1:513",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"text_only"
+],
+"B": [
+"full_way",
+"with_design"
+]
+}
+},
+"T0187": {
+"Key": "s018",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Parcel tracking 1:400",
+"Words": 7,
+"labels": {
+"A": [
+"text_only",
+"full_way",
+"with_design",
+"stand_in"
+]
+}
+},
+"T0188": {
+"Key": "s092",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Medicine plan 1:1152",
+"Words": 3,
+"labels": {
+"A": [
+"with_design",
+"full_way",
+"text_only"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0189": {
+"Key": "s077",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Cluster 1:633",
+"Words": 3,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"text_only"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0190": {
+"Key": "s017",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "Messages 1:1080",
+"Words": 12,
+"labels": {
+"A": [
+"with_design",
+"text_only",
+"full_way"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0191": {
+"Key": "s090",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "CRS",
+"Set": "held-out",
+"Screen": "Travel app, planner 1:1298",
+"Words": 2,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"full_way",
+"with_design",
+"stand_in"
+]
+}
+},
+"T0192": {
+"Key": "s044",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Cluster 1:689",
+"Words": 3,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"with_design",
+"full_way"
+]
+}
+},
+"T0193": {
+"Key": "s091",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Taxi arrival 1:547",
+"Words": 7,
+"labels": {
+"A": [
+"with_design"
+],
+"B": [
+"text_only"
+],
+"C": [
+"stand_in"
+],
+"D": [
+"full_way"
+]
+}
+},
+"T0194": {
+"Key": "s014",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Mail footer 1:1207",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"full_way",
+"with_design"
+]
+}
+},
+"T0195": {
+"Key": "s035",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Clinic, letter 1:883",
+"Words": 5,
+"labels": {
+"A": [
+"full_way",
+"stand_in"
+],
+"B": [
+"text_only",
+"with_design"
+]
+}
+},
+"T0196": {
+"Key": "s069",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Marathon plan 1:389",
+"Words": 8,
+"labels": {
+"A": [
+"with_design",
+"full_way"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"text_only"
+]
+}
+},
+"T0197": {
+"Key": "s020",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "CRS",
+"Set": "held-out",
+"Screen": "Hotel app, button 1:1349",
+"Words": 2,
+"labels": {
+"A": [
+"full_way",
+"stand_in",
+"with_design",
+"text_only"
+]
+}
+},
+"T0198": {
+"Key": "s033",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Flat visit 1:553",
+"Words": 4,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"text_only"
+],
+"C": [
+"with_design",
+"full_way"
+]
+}
+},
+"T0199": {
+"Key": "s038",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "CRS",
+"Set": "held-out",
+"Screen": "Travel app, trip page 1:1303",
+"Words": 2,
+"labels": {
+"A": [
+"with_design",
+"full_way"
+],
+"B": [
+"text_only",
+"stand_in"
+]
+}
+},
+"T0200": {
+"Key": "s010",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Centre display 1:670",
+"Words": 2,
+"labels": {
+"A": [
+"stand_in",
+"full_way",
+"with_design",
+"text_only"
+]
+}
+},
+"T0201": {
+"Key": "s027",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Taxi app 1:819",
+"Words": 5,
+"labels": {
+"A": [
+"with_design"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"full_way",
+"text_only"
+]
+}
+},
+"T0202": {
+"Key": "s076",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Checkout 1:794",
+"Words": 6,
+"labels": {
+"A": [
+"with_design"
+],
+"B": [
+"text_only"
+],
+"C": [
+"stand_in",
+"full_way"
+]
+}
+},
+"T0203": {
+"Key": "s021",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Import 1:1031",
+"Words": 11,
+"labels": {
+"A": [
+"stand_in",
+"full_way",
+"text_only",
+"with_design"
+]
+}
+},
+"T0204": {
+"Key": "s023",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Head-up display 1:1280",
+"Words": 3,
+"labels": {
+"A": [
+"full_way",
+"text_only"
+],
+"B": [
+"with_design"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0205": {
+"Key": "s080",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Snackbar 1:1274",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"with_design",
+"text_only"
+],
+"B": [
+"full_way"
+]
+}
+},
+"T0206": {
+"Key": "s111",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Expense report 1:559",
+"Words": 6,
+"labels": {
+"A": [
+"with_design"
+],
+"B": [
+"text_only"
+],
+"C": [
+"full_way"
+],
+"D": [
+"stand_in"
+]
+}
+},
+"T0207": {
+"Key": "s047",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Kitchen display 1:740",
+"Words": 4,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"with_design"
+],
+"B": [
+"full_way"
+]
+}
+},
+"T0208": {
+"Key": "s093",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Mower manual 1:367",
+"Words": 7,
+"labels": {
+"A": [
+"stand_in",
+"with_design"
+],
+"B": [
+"text_only"
+],
+"C": [
+"full_way"
+]
+}
+},
+"T0209": {
+"Key": "s082",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Rent contract 1:189",
+"Words": 1,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"text_only"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0210": {
+"Key": "s053",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Forum 1:988",
+"Words": 6,
+"labels": {
+"A": [
+"with_design",
+"stand_in",
+"text_only",
+"full_way"
+]
+}
+},
+"T0211": {
+"Key": "s071",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Scholarship page 1:262",
+"Words": 1,
+"labels": {
+"A": [
+"full_way",
+"stand_in",
+"with_design"
+],
+"B": [
+"text_only"
+]
+}
+},
+"T0212": {
+"Key": "s043",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Alarm clock 1:284",
+"Words": 1,
+"labels": {
+"A": [
+"with_design",
+"full_way"
+],
+"B": [
+"text_only",
+"stand_in"
+]
+}
+},
+"T0213": {
+"Key": "s048",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Product tile 1:1220",
+"Words": 3,
+"labels": {
+"A": [
+"text_only",
+"with_design",
+"full_way",
+"stand_in"
+]
+}
+},
+"T0214": {
+"Key": "s046",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Recipe app, empty list 1:975",
+"Words": 11,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"full_way"
+],
+"D": [
+"with_design"
+]
+}
+},
+"T0215": {
+"Key": "s074",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Donation for an animal home 1:926",
+"Words": 3,
+"labels": {
+"A": [
+"stand_in",
+"full_way",
+"with_design",
+"text_only"
+]
+}
+},
+"T0216": {
+"Key": "s028",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Insurance, death of a relative 1:865",
+"Words": 6,
+"labels": {
+"A": [
+"text_only",
+"stand_in",
+"with_design"
+],
+"B": [
+"full_way"
+]
+}
+},
+"T0217": {
+"Key": "s034",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Sales overview 1:320",
+"Words": 1,
+"labels": {
+"A": [
+"with_design",
+"full_way",
+"stand_in"
+],
+"B": [
+"text_only"
+]
+}
+},
+"T0218": {
+"Key": "s069",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Marathon plan 1:389",
+"Words": 8,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"text_only"
+],
+"C": [
+"with_design"
+],
+"D": [
+"stand_in"
+]
+}
+},
+"T0219": {
+"Key": "s046",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Recipe app, empty list 1:975",
+"Words": 11,
+"labels": {
+"A": [
+"with_design",
+"text_only",
+"full_way"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0220": {
+"Key": "s061",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Sunscreen guide 1:255",
+"Words": 1,
+"labels": {
+"A": [
+"text_only",
+"stand_in"
+],
+"B": [
+"with_design",
+"full_way"
+]
+}
+},
+"T0221": {
+"Key": "s025",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Task app, message 1:933",
+"Words": 5,
+"labels": {
+"A": [
+"with_design"
+],
+"B": [
+"text_only"
+],
+"C": [
+"full_way"
+],
+"D": [
+"stand_in"
+]
+}
+},
+"T0222": {
+"Key": "s022",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Banner 1:1131",
+"Words": 4,
+"labels": {
+"A": [
+"text_only",
+"with_design",
+"full_way"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0223": {
+"Key": "s090",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "CRS",
+"Set": "held-out",
+"Screen": "Travel app, planner 1:1298",
+"Words": 2,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"full_way",
+"with_design",
+"stand_in"
+]
+}
+},
+"T0224": {
+"Key": "s001",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Support page 1:475",
+"Words": 5,
+"labels": {
+"A": [
+"text_only",
+"stand_in",
+"with_design",
+"full_way"
+]
+}
+},
+"T0225": {
+"Key": "s072",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "News 1:1109",
+"Words": 3,
+"labels": {
+"A": [
+"text_only",
+"full_way",
+"stand_in",
+"with_design"
+]
+}
+},
+"T0226": {
+"Key": "s078",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Calculator 1:240",
+"Words": 1,
+"labels": {
+"A": [
+"full_way",
+"text_only",
+"with_design"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0227": {
+"Key": "s007",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Bank order status 1:534",
+"Words": 2,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"stand_in",
+"text_only"
+],
+"C": [
+"with_design"
+]
+}
+},
+"T0228": {
+"Key": "s094",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Bank partner, app 1:733",
+"Words": 5,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"full_way"
+],
+"C": [
+"with_design"
+],
+"D": [
+"stand_in"
+]
+}
+},
+"T0229": {
+"Key": "s085",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Podcast player 1:210",
+"Words": 1,
+"labels": {
+"A": [
+"with_design",
+"full_way"
+],
+"B": [
+"stand_in",
+"text_only"
+]
+}
+},
+"T0230": {
+"Key": "s031",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Software update 1:372",
+"Words": 6,
+"labels": {
+"A": [
+"full_way",
+"text_only",
+"stand_in",
+"with_design"
+]
+}
+},
+"T0231": {
+"Key": "s032",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Climb assist 1:112",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"text_only"
+],
+"B": [
+"with_design"
+],
+"C": [
+"full_way"
+]
+}
+},
+"T0232": {
+"Key": "s101",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Medicine plan 1:1158",
+"Words": 6,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"full_way"
+],
+"B": [
+"with_design"
+]
+}
+},
+"T0233": {
+"Key": "s022",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Banner 1:1131",
+"Words": 4,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"text_only",
+"full_way",
+"with_design"
+]
+}
+},
+"T0234": {
+"Key": "s053",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Forum 1:988",
+"Words": 6,
+"labels": {
+"A": [
+"stand_in",
+"full_way",
+"with_design",
+"text_only"
+]
+}
+},
+"T0235": {
+"Key": "s005",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Restaurant plan 1:840",
+"Words": 4,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"text_only",
+"stand_in"
+]
+}
+},
+"T0236": {
+"Key": "s104",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Bank for companies, first login 1:920",
+"Words": 6,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"full_way"
+],
+"C": [
+"with_design",
+"text_only"
+]
+}
+},
+"T0237": {
+"Key": "s005",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Restaurant plan 1:840",
+"Words": 4,
+"labels": {
+"A": [
+"with_design",
+"full_way"
+],
+"B": [
+"text_only",
+"stand_in"
+]
+}
+},
+"T0238": {
+"Key": "s071",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Scholarship page 1:262",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"with_design",
+"full_way"
+],
+"C": [
+"text_only"
+]
+}
+},
+"T0239": {
+"Key": "s051",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "CRS",
+"Set": "held-out",
+"Screen": "Electric installation, breaker 1:1310",
+"Words": 1,
+"labels": {
+"A": [
+"text_only",
+"with_design"
+],
+"B": [
+"full_way"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0240": {
+"Key": "s052",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Free vegetables, notice 1:901",
+"Words": 4,
+"labels": {
+"A": [
+"with_design",
+"text_only",
+"stand_in",
+"full_way"
+]
+}
+},
+"T0241": {
+"Key": "s050",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Washing machine remote 1:196",
+"Words": 1,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"text_only",
+"with_design"
+]
+}
+},
+"T0242": {
+"Key": "s032",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Climb assist 1:112",
+"Words": 1,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"text_only"
+]
+}
+},
+"T0243": {
+"Key": "s108",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Centre display 1:657",
+"Words": 3,
+"labels": {
+"A": [
+"text_only",
+"stand_in",
+"with_design"
+],
+"B": [
+"full_way"
+]
+}
+},
+"T0244": {
+"Key": "s103",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Neighbour lending 1:487",
+"Words": 3,
+"labels": {
+"A": [
+"full_way",
+"text_only",
+"with_design",
+"stand_in"
+]
+}
+},
+"T0245": {
+"Key": "s005",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Restaurant plan 1:840",
+"Words": 4,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"with_design",
+"full_way"
+]
+}
+},
+"T0246": {
+"Key": "s016",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Restaurant, offer 1:913",
+"Words": 3,
+"labels": {
+"A": [
+"text_only",
+"stand_in",
+"full_way",
+"with_design"
+]
+}
+},
+"T0247": {
+"Key": "s045",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Holiday flat 1:1196",
+"Words": 6,
+"labels": {
+"A": [
+"with_design",
+"stand_in",
+"full_way",
+"text_only"
+]
+}
+},
+"T0248": {
+"Key": "s012",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Double payment 1:451",
+"Words": 4,
+"labels": {
+"A": [
+"full_way",
+"text_only",
+"with_design"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0249": {
+"Key": "s060",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Map app 1:1000",
+"Words": 6,
+"labels": {
+"A": [
+"text_only",
+"with_design"
+],
+"B": [
+"full_way",
+"stand_in"
+]
+}
+},
+"T0250": {
+"Key": "s033",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Flat visit 1:553",
+"Words": 4,
+"labels": {
+"A": [
+"with_design",
+"text_only",
+"full_way"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0251": {
+"Key": "s074",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Donation for an animal home 1:926",
+"Words": 3,
+"labels": {
+"A": [
+"full_way",
+"text_only",
+"with_design",
+"stand_in"
+]
+}
+},
+"T0252": {
+"Key": "s098",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Garage overview 1:149",
+"Words": 1,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"with_design",
+"text_only"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0253": {
+"Key": "s085",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Podcast player 1:210",
+"Words": 1,
+"labels": {
+"A": [
+"with_design",
+"full_way"
+],
+"B": [
+"text_only",
+"stand_in"
+]
+}
+},
+"T0254": {
+"Key": "s030",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Bus app 1:588",
+"Words": 1,
+"labels": {
+"A": [
+"with_design"
+],
+"B": [
+"text_only",
+"stand_in"
+],
+"C": [
+"full_way"
+]
+}
+},
+"T0255": {
+"Key": "s054",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Smoke alarm 1:405",
+"Words": 11,
+"labels": {
+"A": [
+"with_design",
+"full_way"
+],
+"B": [
+"stand_in",
+"text_only"
+]
+}
+},
+"T0256": {
+"Key": "s054",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Smoke alarm 1:405",
+"Words": 11,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"text_only",
+"with_design"
+],
+"C": [
+"full_way"
+]
+}
+},
+"T0257": {
+"Key": "s045",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Holiday flat 1:1196",
+"Words": 6,
+"labels": {
+"A": [
+"full_way",
+"text_only",
+"with_design",
+"stand_in"
+]
+}
+},
+"T0258": {
+"Key": "s041",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Editor 1:1256",
+"Words": 3,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"full_way",
+"with_design"
+]
+}
+},
+"T0259": {
+"Key": "s092",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Medicine plan 1:1152",
+"Words": 3,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"full_way",
+"with_design"
+]
+}
+},
+"T0260": {
+"Key": "s088",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "Rental 1:1070",
+"Words": 8,
+"labels": {
+"A": [
+"full_way",
+"text_only",
+"stand_in"
+],
+"B": [
+"with_design"
+]
+}
+},
+"T0261": {
+"Key": "s062",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "Set-up 1:1098",
+"Words": 3,
+"labels": {
+"A": [
+"stand_in",
+"full_way",
+"with_design",
+"text_only"
+]
+}
+},
+"T0262": {
+"Key": "s037",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Event list 1:573",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"text_only"
+],
+"B": [
+"with_design",
+"full_way"
+]
+}
+},
+"T0263": {
+"Key": "s002",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Navigation 1:1268",
+"Words": 2,
+"labels": {
+"A": [
+"text_only",
+"full_way",
+"stand_in",
+"with_design"
+]
+}
+},
+"T0264": {
+"Key": "s107",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Hotline, voice 1:945",
+"Words": 4,
+"labels": {
+"A": [
+"with_design",
+"text_only",
+"stand_in"
+],
+"B": [
+"full_way"
+]
+}
+},
+"T0265": {
+"Key": "s026",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Support page 1:807",
+"Words": 5,
+"labels": {
+"A": [
+"text_only",
+"full_way",
+"stand_in",
+"with_design"
+]
+}
+},
+"T0266": {
+"Key": "s068",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Boat dashboard 1:203",
+"Words": 1,
+"labels": {
+"A": [
+"full_way",
+"stand_in",
+"with_design"
+],
+"B": [
+"text_only"
+]
+}
+},
+"T0267": {
+"Key": "s096",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "Wiki page 1:1075",
+"Words": 4,
+"labels": {
+"A": [
+"text_only",
+"full_way",
+"with_design"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0268": {
+"Key": "s040",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "App update page 1:232",
+"Words": 1,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"text_only"
+]
+}
+},
+"T0269": {
+"Key": "s050",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Washing machine remote 1:196",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"with_design",
+"full_way",
+"text_only"
+]
+}
+},
+"T0270": {
+"Key": "s095",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Hotel bill 1:157",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"text_only"
+],
+"B": [
+"with_design",
+"full_way"
+]
+}
+},
+"T0271": {
+"Key": "s028",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Insurance, death of a relative 1:865",
+"Words": 6,
+"labels": {
+"A": [
+"stand_in",
+"text_only"
+],
+"B": [
+"with_design"
+],
+"C": [
+"full_way"
+]
+}
+},
+"T0272": {
+"Key": "s013",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Shared tablet 1:395",
+"Words": 8,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"text_only",
+"full_way"
+],
+"C": [
+"with_design"
+]
+}
+},
+"T0273": {
+"Key": "s092",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Medicine plan 1:1152",
+"Words": 3,
+"labels": {
+"A": [
+"full_way",
+"text_only",
+"with_design",
+"stand_in"
+]
+}
+},
+"T0274": {
+"Key": "s021",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Import 1:1031",
+"Words": 11,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"stand_in",
+"text_only"
+]
+}
+},
+"T0275": {
+"Key": "s006",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Fraud report 1:499",
+"Words": 8,
+"labels": {
+"A": [
+"text_only",
+"stand_in"
+],
+"B": [
+"with_design"
+],
+"C": [
+"full_way"
+]
+}
+},
+"T0276": {
+"Key": "s111",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Expense report 1:559",
+"Words": 6,
+"labels": {
+"A": [
+"with_design"
+],
+"B": [
+"text_only"
+],
+"C": [
+"full_way"
+],
+"D": [
+"stand_in"
+]
+}
+},
+"T0277": {
+"Key": "s101",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Medicine plan 1:1158",
+"Words": 6,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"text_only",
+"with_design",
+"full_way"
+]
+}
+},
+"T0278": {
+"Key": "s024",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Hotline, voice 1:907",
+"Words": 6,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"text_only"
+],
+"C": [
+"full_way"
+],
+"D": [
+"with_design"
+]
+}
+},
+"T0279": {
+"Key": "s078",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Calculator 1:240",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"full_way",
+"text_only",
+"with_design"
+]
+}
+},
+"T0280": {
+"Key": "s066",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Climbing hall 1:1137",
+"Words": 7,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"stand_in",
+"text_only"
+]
+}
+},
+"T0281": {
+"Key": "s036",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Checkout 1:787",
+"Words": 3,
+"labels": {
+"A": [
+"with_design",
+"stand_in",
+"full_way",
+"text_only"
+]
+}
+},
+"T0282": {
+"Key": "s031",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Software update 1:372",
+"Words": 6,
+"labels": {
+"A": [
+"with_design",
+"text_only"
+],
+"B": [
+"full_way"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0283": {
+"Key": "s009",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Mail 1:1262",
+"Words": 3,
+"labels": {
+"A": [
+"text_only",
+"with_design",
+"full_way"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0284": {
+"Key": "s083",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Town hall appointment 1:969",
+"Words": 14,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"full_way"
+],
+"C": [
+"text_only"
+],
+"D": [
+"with_design"
+]
+}
+},
+"T0285": {
+"Key": "s077",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Cluster 1:633",
+"Words": 3,
+"labels": {
+"A": [
+"text_only",
+"stand_in",
+"with_design"
+],
+"B": [
+"full_way"
+]
+}
+},
+"T0286": {
+"Key": "s070",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Ride booking 1:333",
+"Words": 14,
+"labels": {
+"A": [
+"with_design",
+"text_only"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"full_way"
+]
+}
+},
+"T0287": {
+"Key": "s014",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Mail footer 1:1207",
+"Words": 1,
+"labels": {
+"A": [
+"full_way",
+"with_design",
+"stand_in",
+"text_only"
+]
+}
+},
+"T0288": {
+"Key": "s019",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Tennis score 1:276",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"text_only"
+],
+"B": [
+"with_design",
+"full_way"
+]
+}
+},
+"T0289": {
+"Key": "s060",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Map app 1:1000",
+"Words": 6,
+"labels": {
+"A": [
+"stand_in",
+"full_way",
+"with_design",
+"text_only"
+]
+}
+},
+"T0290": {
+"Key": "s075",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Race timing 1:305",
+"Words": 1,
+"labels": {
+"A": [
+"text_only",
+"stand_in"
+],
+"B": [
+"full_way",
+"with_design"
+]
+}
+},
+"T0291": {
+"Key": "s009",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Mail 1:1262",
+"Words": 3,
+"labels": {
+"A": [
+"text_only",
+"full_way",
+"with_design",
+"stand_in"
+]
+}
+},
+"T0292": {
+"Key": "s094",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Bank partner, app 1:733",
+"Words": 5,
+"labels": {
+"A": [
+"with_design",
+"text_only"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"full_way"
+]
+}
+},
+"T0293": {
+"Key": "s105",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Rent contract 1:493",
+"Words": 7,
+"labels": {
+"A": [
+"with_design",
+"stand_in"
+],
+"B": [
+"text_only"
+],
+"C": [
+"full_way"
+]
+}
+},
+"T0294": {
+"Key": "s034",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Sales overview 1:320",
+"Words": 1,
+"labels": {
+"A": [
+"text_only",
+"stand_in",
+"full_way"
+],
+"B": [
+"with_design"
+]
+}
+},
+"T0295": {
+"Key": "s019",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Tennis score 1:276",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"text_only"
+],
+"B": [
+"with_design",
+"full_way"
+]
+}
+},
+"T0296": {
+"Key": "s055",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "City council, UK 1:1142",
+"Words": 8,
+"labels": {
+"A": [
+"with_design",
+"text_only"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"full_way"
+]
+}
+},
+"T0297": {
+"Key": "s086",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Newsletter 1:957",
+"Words": 12,
+"labels": {
+"A": [
+"with_design"
+],
+"B": [
+"full_way",
+"text_only"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0298": {
+"Key": "s008",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Speed camera report 1:1174",
+"Words": 8,
+"labels": {
+"A": [
+"stand_in"
+],
+"B": [
+"with_design",
+"full_way"
+],
+"C": [
+"text_only"
+]
+}
+},
+"T0299": {
+"Key": "s067",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Neighbour lending 1:481",
+"Words": 5,
+"labels": {
+"A": [
+"stand_in",
+"full_way",
+"text_only"
+],
+"B": [
+"with_design"
+]
+}
+},
+"T0300": {
+"Key": "s019",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Tennis score 1:276",
+"Words": 1,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"text_only",
+"stand_in"
+]
+}
+},
+"T0301": {
+"Key": "s071",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Scholarship page 1:262",
+"Words": 1,
+"labels": {
+"A": [
+"with_design",
+"full_way"
+],
+"B": [
+"text_only"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0302": {
+"Key": "s051",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "CRS",
+"Set": "held-out",
+"Screen": "Electric installation, breaker 1:1310",
+"Words": 1,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"text_only"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0303": {
+"Key": "s063",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "My document 1:513",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"with_design",
+"text_only"
+],
+"B": [
+"full_way"
+]
+}
+},
+"T0304": {
+"Key": "s067",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Neighbour lending 1:481",
+"Words": 5,
+"labels": {
+"A": [
+"full_way",
+"text_only",
+"stand_in"
+],
+"B": [
+"with_design"
+]
+}
+},
+"T0305": {
+"Key": "s021",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Import 1:1031",
+"Words": 11,
+"labels": {
+"A": [
+"full_way",
+"text_only",
+"with_design",
+"stand_in"
+]
+}
+},
+"T0306": {
+"Key": "s055",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "City council, UK 1:1142",
+"Words": 8,
+"labels": {
+"A": [
+"with_design"
+],
+"B": [
+"text_only"
+],
+"C": [
+"full_way"
+],
+"D": [
+"stand_in"
+]
+}
+},
+"T0307": {
+"Key": "s003",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Contact card 1:581",
+"Words": 1,
+"labels": {
+"A": [
+"full_way",
+"text_only",
+"stand_in",
+"with_design"
+]
+}
+},
+"T0308": {
+"Key": "s073",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Radio alarm, UK, voice 1:1164",
+"Words": 3,
+"labels": {
+"A": [
+"full_way",
+"stand_in",
+"with_design",
+"text_only"
+]
+}
+},
+"T0309": {
+"Key": "s043",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Alarm clock 1:284",
+"Words": 1,
+"labels": {
+"A": [
+"with_design"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"full_way"
+],
+"D": [
+"text_only"
+]
+}
+},
+"T0310": {
+"Key": "s031",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Software update 1:372",
+"Words": 6,
+"labels": {
+"A": [
+"with_design",
+"full_way",
+"stand_in"
+],
+"B": [
+"text_only"
+]
+}
+},
+"T0311": {
+"Key": "s057",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Cluster 1:701",
+"Words": 2,
+"labels": {
+"A": [
+"with_design",
+"text_only"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"full_way"
+]
+}
+},
+"T0312": {
+"Key": "s094",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "TRM",
+"Set": "held-out",
+"Screen": "Bank partner, app 1:733",
+"Words": 5,
+"labels": {
+"A": [
+"with_design",
+"full_way",
+"text_only",
+"stand_in"
+]
+}
+},
+"T0313": {
+"Key": "s097",
+"Locale": "vi-VN",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Family account 1:457",
+"Words": 8,
+"labels": {
+"A": [
+"text_only",
+"with_design",
+"full_way"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0314": {
+"Key": "s035",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "CUL",
+"Set": "held-out",
+"Screen": "Clinic, letter 1:883",
+"Words": 5,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"with_design"
+],
+"B": [
+"full_way"
+]
+}
+},
+"T0315": {
+"Key": "s062",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "Set-up 1:1098",
+"Words": 3,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"with_design",
+"full_way"
+]
+}
+},
+"T0316": {
+"Key": "s089",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Voucher 1:462",
+"Words": 5,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"stand_in",
+"with_design",
+"text_only"
+]
+}
+},
+"T0317": {
+"Key": "s110",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Clinic portal 1:444",
+"Words": 9,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"full_way",
+"stand_in",
+"with_design"
+]
+}
+},
+"T0318": {
+"Key": "s096",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "Wiki page 1:1075",
+"Words": 4,
+"labels": {
+"A": [
+"stand_in",
+"full_way",
+"text_only",
+"with_design"
+]
+}
+},
+"T0319": {
+"Key": "s082",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Rent contract 1:189",
+"Words": 1,
+"labels": {
+"A": [
+"with_design",
+"full_way"
+],
+"B": [
+"text_only"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0320": {
+"Key": "s042",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Cluster 1:639",
+"Words": 1,
+"labels": {
+"A": [
+"stand_in",
+"text_only",
+"with_design"
+],
+"B": [
+"full_way"
+]
+}
+},
+"T0321": {
+"Key": "s032",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "AMB",
+"Set": "held-out",
+"Screen": "Climb assist 1:112",
+"Words": 1,
+"labels": {
+"A": [
+"text_only",
+"with_design",
+"full_way",
+"stand_in"
+]
+}
+},
+"T0322": {
+"Key": "s017",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "PLH",
+"Set": "held-out",
+"Screen": "Messages 1:1080",
+"Words": 12,
+"labels": {
+"A": [
+"with_design",
+"text_only",
+"full_way",
+"stand_in"
+]
+}
+},
+"T0323": {
+"Key": "s102",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Article menu 1:1292",
+"Words": 2,
+"labels": {
+"A": [
+"with_design",
+"text_only",
+"full_way",
+"stand_in"
+]
+}
+},
+"T0324": {
+"Key": "s073",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Radio alarm, UK, voice 1:1164",
+"Words": 3,
+"labels": {
+"A": [
+"stand_in",
+"with_design",
+"text_only"
+],
+"B": [
+"full_way"
+]
+}
+},
+"T0325": {
+"Key": "s018",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Parcel tracking 1:400",
+"Words": 7,
+"labels": {
+"A": [
+"with_design",
+"full_way",
+"text_only"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0326": {
+"Key": "s091",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Taxi arrival 1:547",
+"Words": 7,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"stand_in"
+],
+"C": [
+"with_design"
+],
+"D": [
+"text_only"
+]
+}
+},
+"T0327": {
+"Key": "s080",
+"Locale": "de-DE",
+"Risk": "2",
+"Type": "VIS",
+"Set": "held-out",
+"Screen": "Snackbar 1:1274",
+"Words": 1,
+"labels": {
+"A": [
+"full_way",
+"with_design",
+"stand_in",
+"text_only"
+]
+}
+},
+"T0328": {
+"Key": "s008",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "NUM",
+"Set": "held-out",
+"Screen": "Speed camera report 1:1174",
+"Words": 8,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"with_design"
+],
+"C": [
+"stand_in"
+],
+"D": [
+"full_way"
+]
+}
+},
+"T0329": {
+"Key": "s039",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "NAT",
+"Set": "held-out",
+"Screen": "Flat search 1:1037",
+"Words": 8,
+"labels": {
+"A": [
+"text_only",
+"full_way"
+],
+"B": [
+"with_design"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0330": {
+"Key": "s108",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Centre display 1:657",
+"Words": 3,
+"labels": {
+"A": [
+"full_way",
+"with_design"
+],
+"B": [
+"text_only"
+],
+"C": [
+"stand_in"
+]
+}
+},
+"T0331": {
+"Key": "s093",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Mower manual 1:367",
+"Words": 7,
+"labels": {
+"A": [
+"stand_in",
+"with_design",
+"text_only",
+"full_way"
+]
+}
+},
+"T0332": {
+"Key": "s089",
+"Locale": "ja-JP",
+"Risk": "1",
+"Type": "NEG",
+"Set": "held-out",
+"Screen": "Voucher 1:462",
+"Words": 5,
+"labels": {
+"A": [
+"full_way",
+"with_design",
+"text_only"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0333": {
+"Key": "s033",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Flat visit 1:553",
+"Words": 4,
+"labels": {
+"A": [
+"text_only"
+],
+"B": [
+"full_way"
+],
+"C": [
+"with_design"
+],
+"D": [
+"stand_in"
+]
+}
+},
+"T0334": {
+"Key": "s001",
+"Locale": "ja-JP",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Support page 1:475",
+"Words": 5,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"stand_in",
+"with_design",
+"text_only"
+]
+}
+},
+"T0335": {
+"Key": "s081",
+"Locale": "de-DE",
+"Risk": "1",
+"Type": "AUT",
+"Set": "held-out",
+"Screen": "Centre display 1:720",
+"Words": 12,
+"labels": {
+"A": [
+"with_design",
+"text_only",
+"full_way"
+],
+"B": [
+"stand_in"
+]
+}
+},
+"T0336": {
+"Key": "s037",
+"Locale": "vi-VN",
+"Risk": "2",
+"Type": "ACT",
+"Set": "held-out",
+"Screen": "Event list 1:573",
+"Words": 1,
+"labels": {
+"A": [
+"full_way"
+],
+"B": [
+"with_design"
+],
+"C": [
+"stand_in",
+"text_only"
+]
+}
+}
+},
+"plan": {
+"arms": [
+"stand_in",
+"text_only",
+"with_design",
+"full_way"
+],
+"reference": "stand_in",
+"margin": 5.0,
+"measure": "weighted errors for each 100 texts",
+"weights": {
+"Critical": 25,
+"Major": 5,
+"Minor": 1
+},
+"category_weights": {
+"style": 0.5,
+"punctuation": 0.5,
+"accuracy": 1,
+"domain": 2
+},
+"texts": 336,
+"left_out": 0,
+"enough_for_a_claim": 100,
+"claim_needs": [
+"held-out texts only",
+"at least one qualified person",
+"at least 100 texts for each language",
+"upper end of the interval below the margin"
+],
+"input_sha256": "12eccb5d0bc59ae92841e168c90930201669b9a24b6c1204d5e3353a665675c7",
+"seed": 77
+}
+}

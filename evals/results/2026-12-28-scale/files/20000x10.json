@@ -1,0 +1,23 @@
+{
+ "texts": 20000,
+ "locales": 10,
+ "terms": 3000,
+ "size": 100,
+ "plan the job, s": 12.72,
+ "all batches with the simulated translator, s": 106.94,
+ "translations": 200000,
+ "batches": 3405,
+ "second tries": 2030,
+ "given out twice": 3854,
+ "record 200000 translations, s": 3.15,
+ "find what the change reaches, s": 2.4,
+ "touched": 335,
+ "words to look at": 315,
+ "single checks": 2500,
+ "single checks if everything were repeated": 1600000,
+ "work the change in, s": 3.32,
+ "read an Android file with 20000 texts, s": 5.72,
+ "write and compare it, s": 16.99,
+ "peak memory, MB": 494,
+ "kind": "SIMULATED: no model was asked, no cost is known"
+}

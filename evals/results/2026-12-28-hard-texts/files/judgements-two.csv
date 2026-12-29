@@ -1,0 +1,509 @@
+﻿Item,Label,Severity,Category,Reason,Choice
+T0004,best,,,,A
+T0005,A,Preference,naturalness,Object of 'thay đổi' is left out; understandable but slightly incomplete.,
+T0005,best,,,,B
+T0009,best,,,,B
+T0014,C,Preference,naturalness,'còn cách 2 phút' without 'bạn' sounds a little clipped.,
+T0014,best,,,,equal
+T0015,best,,,,A
+T0022,best,,,,A
+T0026,A,Major,accuracy,"'Tắt' means switched off, not a price reduction.",
+T0026,best,,,,B
+T0028,C,Major,accuracy,"'Thu phí' means collect a fee, not charge the battery.",
+T0028,best,,,,equal
+T0032,best,,,,A
+T0033,C,Minor,naturalness,'Trả nhanh' is clipped and less natural for paying.,
+T0033,best,,,,B
+T0035,best,,,,A
+T0041,best,,,,equal
+T0043,best,,,,A
+T0046,B,Minor,accuracy,"'chưa' means not yet, which implies contact was still to come.",
+T0046,D,Minor,accuracy,"'chưa' means not yet, and 'bạn' is dropped, so it is unclear who was not contacted.",
+T0046,best,,,,equal
+T0047,A,Preference,naturalness,Opening 'Không có biểu mẫu đã ký' follows the English structure.,
+T0047,C,Minor,terminology,'mẫu đơn' suggests an application template rather than the form to be signed.,
+T0047,best,,,,equal
+T0050,best,,,,equal
+T0053,best,,,,A
+T0054,best,,,,equal
+T0055,best,,,,equal
+T0057,B,Major,grammar,"'bàn của bạn cho {guests}' has no unit such as 'người', so the number is hard to understand.",
+T0057,best,,,,D
+T0058,best,,,,equal
+T0061,best,,,,equal
+T0063,B,Minor,naturalness,"English 'Check-in' is left, although a Vietnamese wording is usual.",
+T0063,best,,,,equal
+T0068,A,Major,accuracy,"'Nhả ra' means let go, not a published version.",
+T0068,C,Major,accuracy,"'Giải phóng' means liberate or free up, not a published version.",
+T0068,best,,,,B
+T0069,B,Minor,naturalness,'đến chỗ chúng tôi' is colloquial and follows the English wording.,
+T0069,best,,,,A
+T0071,A,Minor,naturalness,Not the usual short phrase; 'phục vụ' suggests being served rather than taking free goods.,
+T0071,best,,,,B
+T0074,best,,,,equal
+T0082,best,,,,A
+T0086,A,Minor,accuracy,'không sạc' does not show that charging is only waiting and can suggest a problem.,
+T0086,D,Major,accuracy,"'nhưng không sạc' reads as a fault, although charging is just scheduled for later.",
+T0086,best,,,,C
+T0090,A,Major,accuracy,"'Áp dụng' means apply a rule or setting, not put cream on the skin.",
+T0090,best,,,,equal
+T0091,best,,,,equal
+T0096,best,,,,A
+T0100,B,Minor,voice,'bạn' is too familiar for a formal condolence to a bereaved family.,
+T0100,C,Minor,voice,'bạn' is too familiar and the usual 'chân thành' is missing.,
+T0100,best,,,,A
+T0102,best,,,,equal
+T0105,best,,,,equal
+T0108,best,,,,A
+T0111,A,Major,accuracy,"'Chuyến đi' means a journey, not a tripped breaker.",
+T0111,B,Minor,accuracy,'Đã ngắt' does not say the breaker switched off by itself.,
+T0111,best,,,,C
+T0114,A,Major,voice,"'Hãy cùng thiết lập cho bạn' is chummy, ungrammatical in sense and unsuited to a company bank.",
+T0114,B,Preference,voice,'Hãy' is a little direct for a company bank.,
+T0114,D,Major,voice,'Cùng ... nhé' is chummy and far too casual for a company bank.,
+T0114,best,,,,C
+T0119,best,,,,A
+T0120,best,,,,equal
+T0121,A,Minor,terminology,'Lấy lại' is not the usual word for undo and reads as retrieve.,
+T0121,best,,,,B
+T0129,best,,,,equal
+T0131,A,Major,accuracy,"'Xoá' means delete, not a cloudless sky.",
+T0131,C,Major,accuracy,"'Xóa' means delete, not a cloudless sky.",
+T0131,best,,,,B
+T0133,best,,,,A
+T0134,best,,,,A
+T0138,A,Minor,naturalness,'Khó nghe người gọi' is awkward; 'khó nghe' can mean unpleasant to hear.,
+T0138,C,Minor,naturalness,'Khó nghe đầu dây bên kia' is awkward; 'khó nghe' can mean unpleasant to hear.,
+T0138,best,,,,B
+T0143,best,,,,equal
+T0146,best,,,,A
+T0147,B,Minor,terminology,'dây an toàn' is a safety line or seat belt rather than a climbing harness.,
+T0147,C,Minor,terminology,'dây an toàn' is a safety line or seat belt rather than a climbing harness.,
+T0147,best,,,,equal
+T0157,best,,,,A
+T0158,best,,,,equal
+T0164,A,Minor,voice,"A hotline prompt usually addresses the caller as 'quý khách', not 'bạn'.",
+T0164,best,,,,B
+T0165,B,Critical,accuracy,"Says the transferred money has been received, while the bank has only accepted the order.",
+T0165,best,,,,A
+T0166,best,,,,equal
+T0171,best,,,,A
+T0174,A,Major,accuracy,"'Thông suốt' means clear as in unobstructed, not delete the entry.",
+T0174,best,,,,equal
+T0175,best,,,,A
+T0176,best,,,,equal
+T0178,A,Minor,context,'Không sạc' alone can be read as the order not to charge.,
+T0178,best,,,,A
+T0179,best,,,,equal
+T0180,A,Major,accuracy,"'Hiện tại' means present, not electric current.",
+T0180,best,,,,B
+T0181,B,Major,accuracy,"'Nguồn' means power source or switch, not motor output.",
+T0181,best,,,,A
+T0182,best,,,,equal
+T0185,B,Minor,context,'Đọc to' can be read as asking the person to read aloud.,
+T0185,best,,,,A
+T0188,best,,,,B
+T0189,C,Preference,accuracy,Does not stress that the vehicle brakes by itself.,
+T0189,best,,,,equal
+T0190,B,Minor,grammar,'Họ' reads as plural for one person of unstated gender.,
+T0190,best,,,,A
+T0192,best,,,,A
+T0193,best,,,,equal
+T0200,best,,,,A
+T0204,A,Preference,accuracy,"Hands, and both of them, are only implied.",
+T0204,B,Preference,accuracy,"Hands, and both of them, are only implied.",
+T0204,C,Major,grammar,'Đặt tay lên lái' is broken; the steering wheel is 'vô lăng' or 'tay lái'.,
+T0204,best,,,,equal
+T0207,best,,,,equal
+T0209,C,Major,accuracy,"'Dòng điện' means electric current, not contracts now running.",
+T0209,best,,,,A
+T0212,best,,,,equal
+T0214,best,,,,equal
+T0218,best,,,,equal
+T0222,B,Minor,format,Vietnamese writes the percent sign without a space: 30%.,
+T0222,best,,,,A
+T0224,best,,,,A
+T0234,best,,,,A
+T0241,B,Minor,accuracy,"'Nguồn điện' means power supply, not the on/off button.",
+T0241,best,,,,A
+T0242,B,Major,accuracy,"'Giữ máy' means hold the phone line or keep the machine, not hold the car.",
+T0242,C,Minor,context,'Giữ' alone does not say what is held.,
+T0242,best,,,,A
+T0243,A,Minor,accuracy,"Reads as advice not to use it while driving, not that the function is locked.",
+T0243,best,,,,B
+T0245,best,,,,A
+T0247,best,,,,A
+T0248,best,,,,equal
+T0249,best,,,,equal
+T0254,B,Major,accuracy,"'Dừng' reads as an order to stop, not a bus stop.",
+T0254,best,,,,A
+T0256,A,Major,domain,"'Báo thức' is a wake-up alarm, not a smoke alarm; the percent sign also has an unwanted space.",
+T0256,best,,,,B
+T0261,best,,,,A
+T0263,best,,,,A
+T0265,best,,,,A
+T0270,A,Major,accuracy,"'Sạc' means electric charging, not a billed amount.",
+T0270,best,,,,B
+T0276,best,,,,equal
+T0277,best,,,,equal
+T0286,best,,,,equal
+T0290,A,Minor,context,'Bắt đầu' reads as the order or action to begin rather than the race start.,
+T0290,best,,,,B
+T0292,B,Minor,format,"Vietnamese writes the percent sign without a space: 3,9%.",
+T0292,best,,,,equal
+T0293,A,Preference,naturalness,Passive 'đã được đề nghị' is a little stiff.,
+T0293,best,,,,equal
+T0294,best,,,,equal
+T0295,A,Major,accuracy,"'Đặt' means to set or place, not a tennis set.",
+T0295,best,,,,B
+T0299,best,,,,equal
+T0301,B,Major,accuracy,"'Áp dụng' means apply a setting or rule, not send an application.",
+T0301,C,Minor,terminology,"'Ứng tuyển' is mainly used for job applications, not scholarships.",
+T0301,best,,,,A
+T0305,best,,,,A
+T0306,best,,,,A
+T0308,best,,,,A
+T0310,best,,,,equal
+T0313,B,Preference,naturalness,'không còn cần' is slightly stiffer than 'không cần ... nữa'.,
+T0313,best,,,,A
+T0314,B,Minor,voice,"'chị' is too familiar for a formal clinic letter, and the name lacks diacritics.",
+T0314,best,,,,A
+T0328,A,Minor,context,'Bạn đang chạy' speaks of current driving in what is a report of a recorded speed.,
+T0328,best,,,,equal
+T0329,C,Minor,naturalness,'Không có gì khớp với nội dung' follows the English sentence word for word.,
+T0329,best,,,,equal
+T0333,A,Major,accuracy,"'Xác minh giấy tờ' tells the person to verify an ID, not to have their own checked.",
+T0333,D,Major,accuracy,Reads as go and check the ID yourself.,
+T0333,best,,,,B
+T0336,C,Major,accuracy,'Đã mời' says the person invited others.,
+T0336,best,,,,equal
+T0001,B,Major,context,"'Löschen' means delete, not a cloudless sky.",
+T0001,best,,,,A
+T0002,best,,,,A
+T0003,best,,,,A
+T0006,B,Major,accuracy,'Überweisung eingegangen' says the money has arrived; only the bank has received the order.,
+T0006,best,,,,A
+T0007,A,Minor,naturalness,'Nichts entspricht Ihrer Suche' follows the English pattern and sounds stiff.,
+T0007,best,,,,equal
+T0010,best,,,,equal
+T0016,best,,,,equal
+T0017,best,,,,A
+T0019,best,,,,equal
+T0020,best,,,,A
+T0027,best,,,,A
+T0030,best,,,,equal
+T0031,B,Major,accuracy,'Als Entwurf' has no verb; it does not say that the text is saved and could be read as publishing as a draft.,
+T0031,best,,,,A
+T0036,D,Minor,terminology,'Haftung' can be read as liability; less clear than a Traktion wording for a cluster warning.,
+T0036,best,,,,equal
+T0040,B,Minor,naturalness,'an Sie verliehen' is correct but stiff and long for a label.,
+T0040,best,,,,A
+T0045,B,Minor,accuracy,'Lenkrad halten' does not mention the hands and reads less clearly as an order to put them on the wheel.,
+T0045,best,,,,A
+T0048,best,,,,A
+T0051,B,Major,accuracy,"'Solange der Vorrat reicht' means while stocks last, not first come, first served.",
+T0051,best,,,,A
+T0052,best,,,,A
+T0060,A,Major,context,"'Stromstärke' is electric current, not contracts running now.",
+T0060,best,,,,B
+T0064,B,Major,context,"'Freigeben' is an action to release, not a published version.",
+T0064,C,Major,context,'Loslassen' means to let go.,
+T0064,D,Minor,naturalness,English 'Release' is understood mainly by technical users.,
+T0064,best,,,,A
+T0070,best,,,,A
+T0072,best,,,,A
+T0073,C,Minor,accuracy,"Without 'noch', 'lädt nicht' can suggest a fault although charging starts later.",
+T0073,best,,,,B
+T0076,best,,,,equal
+T0077,best,,,,equal
+T0078,best,,,,A
+T0079,best,,,,A
+T0085,best,,,,A
+T0087,B,Minor,naturalness,'für {guests} um {time}' without 'Personen' and 'Uhr' reads incomplete.,
+T0087,C,Minor,voice,Addresses the guest with 'dein'; a restaurant booking message normally uses 'Sie'.,
+T0087,C,Minor,naturalness,'für {guests} um {time}' without 'Personen' and 'Uhr' reads incomplete.,
+T0087,best,,,,A
+T0093,B,Major,context,"'Strom' means electricity, not an on/off button.",
+T0093,best,,,,A
+T0094,A,Minor,naturalness,'Ankunft ca.' is clipped; 'Voraussichtliche Ankunft' is the usual label.,
+T0094,best,,,,A
+T0095,best,,,,A
+T0097,best,,,,A
+T0098,best,,,,B
+T0103,B,Major,context,"'Ein/Aus' is a switch, not motor output.",
+T0103,best,,,,A
+T0109,best,,,,equal
+T0110,best,,,,equal
+T0112,B,Major,context,"'Aus' reads as switched off or over, not as a discount.",
+T0112,best,,,,A
+T0113,A,Major,context,"'Aktuell' means up to date, not electric current.",
+T0113,best,,,,B
+T0116,A,Major,format,'03/04' is not a German date form and leaves day and month open to doubt.,
+T0116,A,Minor,naturalness,'kann zum letzten Mal abgestimmt werden' is unclear phrasing for the last day to vote.,
+T0116,best,,,,equal
+T0118,best,,,,A
+T0122,best,,,,equal
+T0124,B,Major,context,"'Laden' means charging electricity or shop, not an amount billed.",
+T0124,best,,,,A
+T0125,B,Minor,naturalness,'Festlegen' is vague for setting an alarm.,
+T0125,C,Minor,naturalness,'Setzen' is a literal rendering and unidiomatic for an alarm.,
+T0125,best,,,,A
+T0126,D,Minor,naturalness,'Schnell zahlen: gespeicherte Karte' is telegraphic and stiff.,
+T0126,best,,,,equal
+T0128,best,,,,equal
+T0141,best,,,,A
+T0142,best,,,,equal
+T0148,best,,,,A
+T0151,best,,,,equal
+T0153,best,,,,A
+T0155,best,,,,equal
+T0159,B,Minor,naturalness,'keinen Neustart durchführen' is stiff officialese.,
+T0159,best,,,,A
+T0160,C,Minor,accuracy,"Adds 'Wir' as the one who asked, which the source does not say.",
+T0160,best,,,,equal
+T0161,A,Major,context,"'Starten' is a verb or command, not the start line or start time.",
+T0161,best,,,,B
+T0162,best,,,,A
+T0163,B,Major,context,"'Stopp' reads as an order to halt, not a bus stop.",
+T0163,best,,,,A
+T0167,best,,,,A
+T0169,best,,,,A
+T0170,best,,,,A
+T0172,best,,,,A
+T0173,best,,,,A
+T0183,best,,,,A
+T0187,best,,,,A
+T0195,A,Minor,style,A German salutation uses the family name; the full name after 'Frau' is unusual.,
+T0195,best,,,,B
+T0199,B,Major,consistency,"'Fahrt' is a ride, not the planned journey.",
+T0199,best,,,,A
+T0201,A,Minor,accuracy,Speaks of the taxi instead of the driver.,
+T0201,C,Minor,grammar,Article or possessive missing before 'Fahrer'.,
+T0201,best,,,,B
+T0210,best,,,,A
+T0215,best,,,,A
+T0219,best,,,,equal
+T0220,A,Minor,naturalness,'Anwenden' is vague for putting cream on the skin; 'Auftragen' is the usual word.,
+T0220,best,,,,B
+T0223,A,Major,consistency,"'Fahrt' is a ride, not the planned journey.",
+T0223,best,,,,B
+T0229,best,,,,equal
+T0230,best,,,,A
+T0232,best,,,,equal
+T0235,best,,,,A
+T0238,C,Major,context,"'Anwenden' means to use or apply a setting, not to send an application.",
+T0238,best,,,,A
+T0244,best,,,,A
+T0246,best,,,,A
+T0250,best,,,,equal
+T0252,C,Major,context,"'Belasten' means to debit or burden, not to charge a battery.",
+T0252,best,,,,A
+T0255,B,Minor,terminology,'Akkustand' implies a rechargeable pack; a smoke alarm battery is 'Batterie'.,
+T0255,best,,,,A
+T0257,best,,,,A
+T0260,best,,,,equal
+T0267,best,,,,equal
+T0271,best,,,,equal
+T0272,C,Minor,grammar,"'nicht nur, sondern' without 'auch' is an incomplete construction.",
+T0272,best,,,,equal
+T0273,best,,,,A
+T0274,best,,,,equal
+T0275,B,Minor,voice,'durch uns' on a button the person presses leaves unclear who speaks.,
+T0275,C,Minor,accuracy,Drops the act of confirming that the button asks for.,
+T0275,best,,,,A
+T0279,A,Major,context,'Frei' does not say that the entry is deleted.,
+T0279,best,,,,B
+T0280,B,Minor,terminology,'Auffanggurt' is a fall-arrest harness for work safety; climbing uses 'Klettergurt'.,
+T0280,best,,,,A
+T0283,A,Minor,naturalness,'An alle' omits the act of replying.,
+T0283,B,Minor,fit,The abbreviation 'antw.' is clumsy.,
+T0283,best,,,,B
+T0285,best,,,,equal
+T0287,best,,,,A
+T0288,A,Major,context,"'Festlegen' means to set or define, not a tennis set.",
+T0288,best,,,,B
+T0298,A,Minor,accuracy,'Sie fahren' states that the person is driving now; this is a report of a measured speed.,
+T0298,C,Minor,accuracy,'Sie fahren' states that the person is driving now; this is a report of a measured speed.,
+T0298,best,,,,B
+T0302,B,Major,context,"'Fahrt' is a journey, not a tripped breaker.",
+T0302,C,Major,context,"'Reise' is a journey, not a tripped breaker.",
+T0302,best,,,,A
+T0303,best,,,,equal
+T0307,best,,,,A
+T0312,best,,,,A
+T0315,best,,,,A
+T0316,best,,,,equal
+T0317,best,,,,equal
+T0321,best,,,,A
+T0322,best,,,,A
+T0323,best,,,,A
+T0326,C,Minor,accuracy,Does not say that the driver is the one told.,
+T0326,D,Minor,naturalness,"Long, and mixes an infinitive label with 'Sie'; heavy for a button.",
+T0326,best,,,,A
+T0327,best,,,,A
+T0331,best,,,,A
+T0335,best,,,,A
+T0008,B,Minor,naturalness,"車両がブレーキをかけます is a literal, stiff warning and does not clearly say it is automatic.",
+T0008,best,,,,equal
+T0011,A,Minor,fit,"A polite request sentence on a button; reads as an instruction to go and check, not the user's own confirmation.",
+T0011,B,Minor,fit,"A polite request sentence on a button; reads as an instruction to go and check, not the user's own confirmation.",
+T0011,C,Minor,accuracy,ないことを確認 loses the past: that there was no contact.,
+T0011,best,,,,D
+T0012,best,,,,equal
+T0013,best,,,,equal
+T0018,best,,,,equal
+T0021,B,Minor,terminology,トリップ is less natural than 旅行 for a planned journey and can sound odd.,
+T0021,C,Major,accuracy,"乗車状況 means ride status, not the planned trip.",
+T0021,best,,,,A
+T0023,best,,,,A
+T0024,best,,,,A
+T0025,best,,,,equal
+T0029,B,Major,accuracy,"停止 means stopping or halt, not a bus stop.",
+T0029,best,,,,A
+T0034,best,,,,equal
+T0037,best,,,,equal
+T0038,best,,,,A
+T0039,B,Minor,accuracy,充電停止中 suggests charging was halted rather than simply not charging.,
+T0039,best,,,,A
+T0042,A,Minor,naturalness,現在地から followed by the < sign reads awkwardly.,
+T0042,B,Major,placeholder,The sign and its code &lt; are dropped.,
+T0042,D,Major,placeholder,The sign and its code &lt; are dropped.,
+T0042,best,,,,C
+T0044,best,,,,C
+T0049,best,,,,equal
+T0056,best,,,,equal
+T0059,B,Minor,context,"開始 is a generic start or begin, not the usual race start label.",
+T0059,best,,,,A
+T0062,best,,,,equal
+T0065,best,,,,A
+T0066,C,Minor,naturalness,The question followed by an order copies the English sentence pattern.,
+T0066,best,,,,A
+T0067,best,,,,equal
+T0075,best,,,,A
+T0080,best,,,,equal
+T0081,best,,,,A
+T0083,A,Major,accuracy,"充電 means charging electricity, not the billed amount.",
+T0083,best,,,,B
+T0084,best,,,,equal
+T0088,best,,,,equal
+T0089,B,Minor,voice,Noun phrase reads as a function name rather than an order.,
+T0089,C,Minor,naturalness,保持 without a request form is stiff and weak as an order.,
+T0089,best,,,,A
+T0092,best,,,,equal
+T0099,best,,,,B
+T0101,A,Minor,domain,休業 is for businesses; a museum uses 休館.,
+T0101,best,,,,B
+T0104,best,,,,equal
+T0106,best,,,,equal
+T0107,A,Minor,accuracy,Drops who replied.,
+T0107,C,Minor,naturalness,彼女/彼 is unnatural in a UI message and can read as girlfriend or boyfriend.,
+T0107,best,,,,equal
+T0115,C,Minor,naturalness,用紙 means a sheet of paper and is slightly odd for a signed form.,
+T0115,best,,,,B
+T0117,B,Major,accuracy,"現在 means present time, not electric current.",
+T0117,best,,,,A
+T0123,best,,,,equal
+T0127,C,Minor,terminology,無料時間 is unclear for free call minutes; reads as free time.,
+T0127,best,,,,equal
+T0130,A,Major,accuracy,クリア is not a weather term and reads as clear or delete.,
+T0130,C,Minor,accuracy,晴れ allows some cloud; cloudless is 快晴.,
+T0130,best,,,,B
+T0132,B,Critical,accuracy,請求する means to demand payment.,
+T0132,best,,,,equal
+T0135,best,,,,B
+T0136,best,,,,equal
+T0137,B,Major,accuracy,"適用 means apply a rule or setting, not put on cream.",
+T0137,best,,,,equal
+T0139,A,Minor,grammar,{time}、 lacks a particle and reads disjointed.,
+T0139,D,Minor,naturalness,{time}から suggests a period start and the phrasing is slightly off.,
+T0139,best,,,,B
+T0140,best,,,,equal
+T0144,best,,,,A
+T0145,best,,,,A
+T0149,best,,,,equal
+T0150,C,Minor,naturalness,外にいると can be misread as 'if you are outside'.,
+T0150,best,,,,equal
+T0152,best,,,,B
+T0154,best,,,,equal
+T0156,best,,,,equal
+T0168,best,,,,A
+T0177,best,,,,A
+T0184,best,,,,equal
+T0186,best,,,,B
+T0191,A,Minor,consistency,トリップ is less natural than 旅行 for a planned journey.,
+T0191,best,,,,B
+T0194,best,,,,A
+T0196,best,,,,equal
+T0197,best,,,,A
+T0198,best,,,,equal
+T0202,best,,,,equal
+T0203,best,,,,A
+T0205,B,Minor,accuracy,戻す can read as go back rather than undo.,
+T0205,best,,,,A
+T0206,A,Minor,naturalness,自分が承認 is unnatural for addressing the user.,
+T0206,C,Minor,naturalness,ご自身で stresses 'by yourself' and is slightly off.,
+T0206,best,,,,D
+T0208,best,,,,equal
+T0211,B,Major,accuracy,"適用 means apply a setting, not submit an application.",
+T0211,best,,,,A
+T0213,best,,,,A
+T0216,best,,,,equal
+T0217,best,,,,A
+T0221,best,,,,equal
+T0225,best,,,,A
+T0226,B,Major,accuracy,"障害なし means no fault, not delete the entry.",
+T0226,best,,,,A
+T0227,B,Major,accuracy,"Says the transfer was received as money, not that the bank accepted the instruction.",
+T0227,C,Minor,grammar,振込依頼を受付済み misuses を with 受付済み.,
+T0227,best,,,,A
+T0228,best,,,,equal
+T0231,A,Major,accuracy,"保留 means put on hold or pending, not holding the car.",
+T0231,best,,,,B
+T0233,best,,,,equal
+T0236,best,,,,C
+T0237,best,,,,equal
+T0239,C,Major,accuracy,旅行 means a journey.,
+T0239,best,,,,equal
+T0240,best,,,,A
+T0251,best,,,,A
+T0253,best,,,,A
+T0258,best,,,,A
+T0259,best,,,,A
+T0262,A,Major,accuracy,"招待済み reads as the invitation already sent, as if the person invited others.",
+T0262,best,,,,B
+T0264,best,,,,equal
+T0266,B,Major,accuracy,"電源 means power supply or switch, not motor output.",
+T0266,best,,,,A
+T0268,B,Major,accuracy,放す means to let go.,
+T0268,C,Major,accuracy,"解除 means cancel or unlock, not a published version.",
+T0268,best,,,,A
+T0269,best,,,,A
+T0278,A,Minor,naturalness,大切に承ります is not the usual hotline phrase.,
+T0278,B,Minor,naturalness,大切なお電話として承ります is translation-like.,
+T0278,best,,,,D
+T0281,best,,,,A
+T0282,best,,,,equal
+T0284,A,Major,domain,ご来店 means visiting a shop; this is a town hall.,
+T0284,best,,,,equal
+T0289,best,,,,A
+T0291,best,,,,A
+T0296,B,Critical,format,"03/04 reads in Japanese as 4 March, so the voter gets the wrong date.",
+T0296,best,,,,equal
+T0297,C,Minor,naturalness,これは copies the English subject.,
+T0297,best,,,,equal
+T0300,B,Major,accuracy,"設定 means settings, not a tennis set.",
+T0300,best,,,,A
+T0304,best,,,,A
+T0309,best,,,,equal
+T0311,B,Minor,naturalness,トラクション低下 is jargon and could be read as reduced drive power.,
+T0311,best,,,,A
+T0318,best,,,,A
+T0319,B,Minor,context,現在 alone does not clearly mean contracts now running.,
+T0319,C,Major,accuracy,電流 means electric current.,
+T0319,best,,,,A
+T0320,best,,,,equal
+T0324,best,,,,B
+T0325,best,,,,equal
+T0330,best,,,,A
+T0332,best,,,,equal
+T0334,best,,,,equal

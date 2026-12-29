@@ -1,0 +1,140 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "translation-qa-report/1",
+ "description": "Findings about translations, and which checks were really made.",
+ "type": "object",
+ "required": [
+  "contract",
+  "project_id",
+  "checks",
+  "findings"
+ ],
+ "properties": {
+  "contract": {
+   "const": "translation-qa-report/1"
+  },
+  "project_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "checks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "locale",
+     "method",
+     "state",
+     "strings"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "locale": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+     },
+     "method": {
+      "enum": [
+       "another model, separate session",
+       "same model, separate session",
+       "same session",
+       "script",
+       "person",
+       "not run"
+      ]
+     },
+     "model": {
+      "type": "string"
+     },
+     "state": {
+      "enum": [
+       "passed",
+       "failed",
+       "partly",
+       "not run"
+      ]
+     },
+     "strings": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "withheld": {
+      "type": "string",
+      "description": "What the reviewer was not shown, for example the source."
+     }
+    }
+   }
+  },
+  "findings": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "string_id",
+     "locale",
+     "severity",
+     "category",
+     "evidence"
+    ],
+    "properties": {
+     "string_id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "locale": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+     },
+     "severity": {
+      "enum": [
+       "Critical",
+       "Major",
+       "Minor",
+       "Suggestion"
+      ]
+     },
+     "category": {
+      "enum": [
+       "meaning",
+       "role",
+       "urgency",
+       "terminology",
+       "grammar",
+       "style",
+       "format",
+       "culture",
+       "fit",
+       "source"
+      ]
+     },
+     "evidence": {
+      "type": "string",
+      "minLength": 1
+     },
+     "consequence": {
+      "type": "string"
+     },
+     "fix": {
+      "type": "string"
+     },
+     "state": {
+      "enum": [
+       "open",
+       "corrected, not checked again",
+       "resolved",
+       "accepted"
+      ]
+     }
+    }
+   }
+  },
+  "extensions": {
+   "type": "object",
+   "description": "Anything a sender adds. A reader keeps what it does not know."
+  }
+ }
+}

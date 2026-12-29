@@ -1,0 +1,3 @@
+﻿Priority,Kind,Changed,Field,Before,After,Key,Locale,Screen,Present_Text,Present_Status,Action,Check_Again,Approval
+1,terms,Shelf / de-DE,Target,Fach,Schließfach,shelf.warning,de-DE,Shelf,"Greif nicht hinein, während die Tür des Fachs zugeht. Die Tür verriegelt sich 30 Sekunden nach dem Öffnen automatisch.",AI_CHECKED,"translate the term again, then check","meaning, terms, length, fit",
+2,terms,Shelf / de-DE,Target,Fach,Schließfach,loan.done.body,de-DE,Loan confirmation,"Das Werkzeug liegt in Fach {shelf}. Bring es bis {date}, 18:00 Uhr zurück.",AI_CHECKED,"translate the term again, then check","meaning, terms, length, fit",

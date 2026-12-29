@@ -1,0 +1,184 @@
+{
+ "entry": "xnm-glob",
+ "confusable": [
+  [
+   "xnm-translation",
+   "xnm-translation-qa"
+  ],
+  [
+   "xnm-translation-check",
+   "xnm-translation-qa"
+  ],
+  [
+   "xnm-localization-project",
+   "xnm-translation"
+  ],
+  [
+   "xnm-localization-project",
+   "xnm-glob"
+  ],
+  [
+   "xnm-terminology-manager",
+   "xnm-competitor-benchmark"
+  ],
+  [
+   "xnm-visual-qa",
+   "xnm-translation-check"
+  ],
+  [
+   "xnm-project-knowledge",
+   "xnm-terminology-manager"
+  ],
+  [
+   "xnm-project-knowledge",
+   "xnm-localization-project"
+  ],
+  [
+   "xnm-i18n-readiness",
+   "xnm-release-readiness"
+  ],
+  [
+   "xnm-i18n-readiness",
+   "xnm-visual-qa"
+  ],
+  [
+   "xnm-market-profile",
+   "xnm-market-launch"
+  ],
+  [
+   "xnm-market-launch",
+   "xnm-release-readiness"
+  ],
+  [
+   "xnm-global-ui",
+   "xnm-visual-qa"
+  ],
+  [
+   "xnm-global-ui",
+   "xnm-i18n-readiness"
+  ],
+  [
+   "xnm-feature-naming",
+   "xnm-terminology-manager"
+  ],
+  [
+   "xnm-feature-naming",
+   "xnm-consistency-checker"
+  ],
+  [
+   "xnm-market-profile",
+   "xnm-localization-project"
+  ],
+  [
+   "xnm-market-launch",
+   "xnm-i18n-readiness"
+  ]
+ ],
+ "checks": [
+  [
+   "repository",
+   "Stands alone, nothing of a project, generated files are what the sources build",
+   "tools/check_isolation.py"
+  ],
+  [
+   "repository",
+   "Tests of this check",
+   "tools/test_check_isolation.py"
+  ],
+  [
+   "skills",
+   "The path of a project through the scripts, step by step",
+   "evals/scripts/run_path.py"
+  ],
+  [
+   "skills",
+   "Files, contradictions, memory, languages, markets, code: small situations with their outcome",
+   "evals/knowledge/run_knowledge.py"
+  ],
+  [
+   "routing",
+   "Form of the language cases, and stored marks counted again",
+   "evals/language/check_language.py"
+  ],
+  [
+   "repository",
+   "200 hard texts: form, sets kept apart, frozen criteria",
+   "evals/challenge/check_challenge.py"
+  ],
+  [
+   "skills",
+   "200 cases on corrections, sources, effort and signs: form, freeze, and the parts that need no model",
+   "evals/guard/check_guard.py"
+  ],
+  [
+   "skills",
+   "Language guidance in layers, eighteen languages by the names people write",
+   "sources/xnm-globalization/src/scripts/test_l10n_language.py"
+  ],
+  [
+   "skills",
+   "What stays untranslated, contradictions of policy and glossary",
+   "sources/xnm-globalization/src/scripts/test_l10n_policy.py"
+  ],
+  [
+   "skills",
+   "Texts that belong together",
+   "sources/xnm-globalization/src/scripts/test_l10n_flow.py"
+  ],
+  [
+   "skills",
+   "What a change reaches, check by check",
+   "sources/xnm-globalization/src/scripts/test_l10n_state.py"
+  ],
+  [
+   "skills",
+   "Twelve kinds of files, out and back",
+   "sources/xnm-globalization/src/scripts/test_l10n_files.py"
+  ],
+  [
+   "skills",
+   "Batches that stop and go on",
+   "sources/xnm-globalization/src/scripts/test_l10n_batch.py"
+  ],
+  [
+   "skills",
+   "1,000 texts in three languages, simulated: nothing lost, nothing done twice",
+   "evals/scale/run_scale.py"
+  ],
+  [
+   "skills",
+   "Markets of a project over the shipped ones, launch topics, store listing",
+   "sources/xnm-globalization/src/scripts/test_l10n_market.py"
+  ]
+ ],
+ "routing_cover": {
+  "tests": {
+   "several intents": 1,
+   "missing companion": 2,
+   "revision": 1,
+   "follow-up": 1,
+   "session card": 0,
+   "negative": 2,
+   "confusable": 4,
+   "workflow tempting": 0,
+   "wrong domain": 2
+  },
+  "language": {
+   "en": 10,
+   "vi": 6,
+   "vi-plain": 2,
+   "mixed": 2
+  },
+  "set": {
+   "development": 8,
+   "held-out": 8
+  }
+ },
+ "names_elsewhere": [
+  "xnm-ux-writing",
+  "xnm-review",
+  "xnm-writing-review",
+  "xnm-figma-english-editor",
+  "xnm-localization"
+ ]
+}

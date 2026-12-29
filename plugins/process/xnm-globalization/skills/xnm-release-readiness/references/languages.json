@@ -1,0 +1,1094 @@
+{
+ "about": "Generic guidance for writing in a language, for any product. No word list of a company. Basis: STANDARD (Unicode, CLDR, spelling), GUIDE (common practice of product writing), ASSISTANT (written by an assistant, not confirmed by speakers). RULE: a breach is a fault. ADVICE: a reason to look, never a fault by itself. A project overrides any of it on its sheet Languages.",
+ "checked_by_people": [],
+ "layers": {
+  "*": [
+   {
+    "topic": "sense",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Say what this text does at its place; follow the sentence pattern of the language, not of the source."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Use the word people know from other products for a usual command, also when it is longer than a rare one."
+   },
+   {
+    "topic": "person",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Leave out possessives and pronouns where the language would."
+   },
+   {
+    "topic": "passive",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Name who acts if it matters; otherwise the lightest form the language has, which is often no passive."
+   },
+   {
+    "topic": "politeness",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "One level of politeness across the product; errors and warnings stay calm and clear."
+   },
+   {
+    "topic": "form",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Unicode NFC; variables, tags and signs as in the source."
+   },
+   {
+    "topic": "plural",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Plural branches of the language as CLDR names them."
+   },
+   {
+    "topic": "length",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "From English, texts often grow in European languages and shrink in Chinese, Japanese and Korean, which need larger type: measure, do not guess."
+   },
+   {
+    "topic": "slash",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "No forms with a slash or brackets for the gender of a person (Spremio/la): say it about the thing, or put the name behind a colon."
+   }
+  ],
+  "vi": [
+   {
+    "topic": "marks",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Every syllable keeps its marks, in capitals too; one form of Unicode (NFC)."
+   },
+   {
+    "topic": "person",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "\"bạn\" once or not at all; \"của bạn\" only where whose it is matters."
+   },
+   {
+    "topic": "passive",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "No \"được ... bởi\": name who acts, or leave it out (\"Đã lưu thay đổi\")."
+   },
+   {
+    "topic": "state",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "A state needs đã, đang, chưa or không; without them it reads as a command."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Verb first, short: Lưu, Hủy, Hoàn tác."
+   },
+   {
+    "topic": "order",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "The describing word stands behind the noun; a counted thing takes its classifier."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"một cách\", \"các\" for every plural, \"sự/việc\" before verbs, \"vui lòng\" in every sentence."
+   },
+   {
+    "topic": "capitals",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Only the first word and names take a capital."
+   },
+   {
+    "topic": "space",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "No space before ? ! : ;"
+   },
+   {
+    "topic": "font",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "The font needs stacked marks (ế, ộ, Ữ), and lines enough height for them."
+   }
+  ],
+  "en": [
+   {
+    "topic": "variant",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "One spelling: colour and organise, or color and organize, by region."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons begin with a verb: Save changes."
+   },
+   {
+    "topic": "capitals",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Sentence case or title case, one of them throughout."
+   },
+   {
+    "topic": "person",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Speak to \"you\"; contractions fit a friendly product, not a legal text."
+   }
+  ],
+  "de": [
+   {
+    "topic": "address",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "Du or Sie, one of them in the whole product; possessives follow (dein, Ihr)."
+   },
+   {
+    "topic": "capitals",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Nouns take a capital, also in buttons."
+   },
+   {
+    "topic": "compound",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Compounds are one word or hyphenated, never two words: Software-Update, Kontoeinstellungen."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons in the infinitive: Änderungen speichern."
+   },
+   {
+    "topic": "length",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Often a third longer than English; look for a shorter verb before an abbreviation."
+   },
+   {
+    "topic": "nouns",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Verbs instead of chains of nouns with -ung."
+   },
+   {
+    "topic": "invitation",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "\"Lass uns\" or a plain imperative for \"Let's\"; \"Finden wir\" is no invitation."
+   },
+   {
+    "topic": "quotes",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Quotation marks „ “."
+   }
+  ],
+  "fr": [
+   {
+    "topic": "address",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "Vous or tu, one of them in the whole product."
+   },
+   {
+    "topic": "space",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "A narrow no-break space before ; ! ? and a no-break space before : and inside « »."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons in the infinitive: Enregistrer. Instructions in the imperative."
+   },
+   {
+    "topic": "capitals",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Only the first word; accents stay on capitals."
+   },
+   {
+    "topic": "apostrophe",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Elision before a vowel, also before a variable: rephrase if its first letter is unknown."
+   },
+   {
+    "topic": "gender",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Avoid forms that name the gender of the reader: \"Bienvenue\" instead of \"Vous êtes connecté\"."
+   },
+   {
+    "topic": "anglicism",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Avoid \"supporter\", \"digital\" for numérique, \"sauver\" for enregistrer."
+   }
+  ],
+  "ja": [
+   {
+    "topic": "politeness",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "です/ます in sentences; labels and buttons without. One level throughout."
+   },
+   {
+    "topic": "person",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "No あなた: leave the subject out or name the thing."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons as noun or plain verb: 保存, 保存する; requests with してください."
+   },
+   {
+    "topic": "width",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Katakana full width; Latin letters and digits half width."
+   },
+   {
+    "topic": "marks",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "。 and 、, 「 」 for quotes; no full stop on labels."
+   },
+   {
+    "topic": "signs",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "A limit keeps its edge: 未満 below, 以下 at most, 以上 at least, 超 above."
+   },
+   {
+    "topic": "break",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A line does not begin with 。、」 or a small kana."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: 〜することができます for every \"can\", あなたの, stacked の."
+   }
+  ],
+  "ko": [
+   {
+    "topic": "speech",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "One speech level: 합니다 style or 해요 style, not both."
+   },
+   {
+    "topic": "person",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "No 당신; leave the subject out."
+   },
+   {
+    "topic": "particle",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Particles after a variable need both forms, 을(를), or a sentence without one."
+   },
+   {
+    "topic": "space",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Words are separated by spaces, particles are not separated from their word."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons as noun: 저장, 취소."
+   },
+   {
+    "topic": "quotes",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Quotation marks “ ”; Western full stop and comma."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: 그것, 에 의해, -들 on every plural, 가지고 있다 for \"have\"."
+   }
+  ],
+  "zh": [
+   {
+    "topic": "marks",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Full-width ， 。 ？ ！ ： in sentences; no space between Chinese characters."
+   },
+   {
+    "topic": "person",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "你 or 您, one of them; leave it out where it is clear."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Short verb: 保存, 取消."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: 被 for every passive, 进行 before a verb, long chains with 的."
+   },
+   {
+    "topic": "latin",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Names and codes in Latin letters stay half width."
+   }
+  ],
+  "zh-Hans": [
+   {
+    "topic": "script",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Simplified characters only."
+   },
+   {
+    "topic": "words",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Words of the mainland: 软件, 信息, 默认, 登录, 视频, 网络."
+   },
+   {
+    "topic": "quotes",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Quotation marks “ ”."
+   }
+  ],
+  "zh-Hant": [
+   {
+    "topic": "script",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Traditional characters only."
+   },
+   {
+    "topic": "words",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Words of the region: Taiwan 軟體, 資訊, 預設, 登入, 影片, 網路; Hong Kong 軟件, 資訊, 預設, 登入, 影片, 網絡."
+   },
+   {
+    "topic": "quotes",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Quotation marks 「 」."
+   }
+  ],
+  "th": [
+   {
+    "topic": "clusters",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Vowel and tone marks stay with their consonant; none stands alone or twice."
+   },
+   {
+    "topic": "space",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "No space between words; a space between clauses. No full stop."
+   },
+   {
+    "topic": "break",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Lines break between words, which needs a dictionary: look at the picture."
+   },
+   {
+    "topic": "politeness",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "No ครับ or ค่ะ in an interface unless the voice wants it; โปรด or กรุณา, one of them."
+   },
+   {
+    "topic": "person",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "คุณ once or not at all."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: ถูก for every passive, มัน for things, ทำการ before a verb."
+   }
+  ],
+  "id": [
+   {
+    "topic": "person",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Anda with a capital; not mixed with kamu."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Verb stem on buttons: Simpan, Batalkan, Hapus."
+   },
+   {
+    "topic": "plural",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "No doubled noun after a number: 3 file."
+   },
+   {
+    "topic": "passive",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "di- passive is natural here where English has an active: Perubahan disimpan."
+   },
+   {
+    "topic": "loan",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Known loan words stay: file, email, password or kata sandi, one of them."
+   }
+  ],
+  "es": [
+   {
+    "topic": "address",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "Tú or usted, one of them; ustedes in Latin America, vosotros only in Spain."
+   },
+   {
+    "topic": "marks",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "¿ and ¡ open a question and an exclamation."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons in the infinitive: Guardar cambios."
+   },
+   {
+    "topic": "capitals",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Only the first word and names; months and weekdays in small letters."
+   },
+   {
+    "topic": "words",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Region: ordenador, móvil (Spain); computadora, celular (Latin America)."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: ser + participle for every passive, gerunds as titles, \"por favor\" everywhere."
+   }
+  ],
+  "pt": [
+   {
+    "topic": "address",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "Você in Brazil; in Portugal the third person without você."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons in the infinitive in Portugal, infinitive or imperative in Brazil; one of them."
+   },
+   {
+    "topic": "capitals",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Only the first word and names."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"seu/sua\" everywhere, passive with \"foi\", gerund in Portugal."
+   }
+  ],
+  "pt-BR": [
+   {
+    "topic": "words",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Words of Brazil: tela, arquivo, usuário, celular, baixar, senha."
+   }
+  ],
+  "pt-PT": [
+   {
+    "topic": "words",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Words of Portugal: ecrã, ficheiro, utilizador, telemóvel, transferir, palavra-passe."
+   }
+  ],
+  "ar": [
+   {
+    "topic": "gender",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons as verbal noun (حفظ) avoid the gender of the reader; imperatives otherwise in one form."
+   },
+   {
+    "topic": "agreement",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "After 3 to 10 the plural, from 11 the singular; six plural branches."
+   },
+   {
+    "topic": "marks",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "، ؛ ؟ instead of , ; ?"
+   },
+   {
+    "topic": "digits",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "One set of digits: 123 or ١٢٣, by region."
+   },
+   {
+    "topic": "mixed",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Latin names, numbers with units and variables may jump: look at the picture, isolate variables."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: تم + verbal noun in every sentence, قم بـ before a verb."
+   }
+  ],
+  "script:Arab": [
+   {
+    "topic": "direction",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Right to left; the layout is mirrored, digits and Latin run left to right."
+   },
+   {
+    "topic": "shaping",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Letters join: no letter spacing, no breaking inside of a word."
+   }
+  ],
+  "script:Hebr": [
+   {
+    "topic": "direction",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Right to left; the layout is mirrored."
+   }
+  ],
+  "script:Thai": [
+   {
+    "topic": "height",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Marks stand high and low: line height at least 1.4."
+   }
+  ],
+  "script:Jpan": [
+   {
+    "topic": "emphasis",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "No italics; emphasis by weight or 「 」."
+   }
+  ],
+  "nl": [
+   {
+    "topic": "address",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "je or u, one of them in the whole product; possessives follow (je, uw)."
+   },
+   {
+    "topic": "compound",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Compounds are one word or hyphenated: software-update, accountinstellingen."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons in the infinitive: Opslaan, Annuleren; with an object behind it: Wijzigingen opslaan."
+   },
+   {
+    "topic": "capitals",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Only the first word and names; IJ is one letter at the start: IJsland."
+   },
+   {
+    "topic": "order",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "In a subordinate clause the verb goes to the end; a separable verb is split: Meld je aan."
+   },
+   {
+    "topic": "apostrophe",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Plural of words ending in a vowel with an apostrophe: foto's."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"succesvol\" for every success, \"alstublieft\" in instructions, \"u kunt\" before every verb."
+   }
+  ],
+  "ru": [
+   {
+    "topic": "address",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "вы (small letter in interfaces) or ты, one of them in the whole product."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons in the infinitive: Сохранить. Instructions in the imperative: Нажмите."
+   },
+   {
+    "topic": "agreement",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "After a number the case changes: 1 файл, 2 файла, 5 файлов; variables with nouns need all branches."
+   },
+   {
+    "topic": "gender",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Avoid the past tense about the reader, it shows the gender; describe the state."
+   },
+   {
+    "topic": "quotes",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Quotation marks « »; a dash with spaces — not a hyphen."
+   },
+   {
+    "topic": "script",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "No Latin letters that look alike inside of a Russian word."
+   },
+   {
+    "topic": "yo",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "ё everywhere or only where it is needed to tell words apart, one of them."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: является, Ваш before every noun, chains of nouns in the genitive, успешно in every message."
+   }
+  ],
+  "hi": [
+   {
+    "topic": "address",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "आप throughout, with the verb that goes with it; not mixed with तुम."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons in the polite imperative: सेव करें; the same ending on every button."
+   },
+   {
+    "topic": "order",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "The verb stands at the end."
+   },
+   {
+    "topic": "gender",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Verbs show the gender of the person: prefer a sentence about the thing."
+   },
+   {
+    "topic": "loan",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Everyday English words in Devanagari (फ़ाइल, पासवर्ड) are usual; rare Sanskrit words are not clearer."
+   },
+   {
+    "topic": "clusters",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Vowel signs stay with their consonant; no word mixes Devanagari and Latin letters."
+   },
+   {
+    "topic": "marks",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "End of a sentence । or a full stop, one of them throughout."
+   },
+   {
+    "topic": "digits",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "123 or १२३, one of them; 123 is usual in products."
+   },
+   {
+    "topic": "font",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Marks stand above and below: line height at least 1.4."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: द्वारा for every \"by\", कृपया in every sentence, a passive for every message."
+   }
+  ],
+  "fi": [
+   {
+    "topic": "address",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "Sinä or te, one of them; often the verb alone says it."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons in the imperative: Tallenna, Peruuta."
+   },
+   {
+    "topic": "case",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Nouns take endings: a variable or name in a sentence needs one, so build the sentence so that it stands in its basic form."
+   },
+   {
+    "topic": "compound",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Compounds are one word: ohjelmistopäivitys; with a name a hyphen: Bluetooth-laite."
+   },
+   {
+    "topic": "capitals",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Only the first word and names; weekdays, months and languages in small letters."
+   },
+   {
+    "topic": "length",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Single words are long and do not break well: look at narrow buttons."
+   },
+   {
+    "topic": "number",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "After a number the noun stands in the singular partitive: 3 tiedostoa."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: sinun before every noun, toimesta for \"by\", onnistuneesti in every message."
+   }
+  ],
+  "it": [
+   {
+    "topic": "address",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "tu or Lei, one of them in the whole product."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons in the imperative (Salva) or the infinitive, one of them throughout."
+   },
+   {
+    "topic": "accents",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "perché, più, può, è with their accent, not with an apostrophe."
+   },
+   {
+    "topic": "apostrophe",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Article and preposition depend on the next letter (dell’app, dello schermo): rephrase before a variable."
+   },
+   {
+    "topic": "capitals",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Only the first word and names; months and weekdays in small letters."
+   },
+   {
+    "topic": "gender",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Avoid forms that show the gender of the reader: \"Accesso effettuato\" instead of \"Sei connesso\"."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"con successo\" in every message, possessives everywhere, \"è stato\" for every state, \"si prega di\"."
+   }
+  ],
+  "sl": [
+   {
+    "topic": "address",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "vi or ti, one of them in the whole product; vi in small letters."
+   },
+   {
+    "topic": "number",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Singular, dual, plural: 1 datoteka, 2 datoteki, 3 datoteke, 5 datotek. Four branches, also for a verb."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons in the imperative (Shrani) or as a noun, one of them throughout."
+   },
+   {
+    "topic": "case",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Nouns take endings: build sentences so that a variable stands in the basic form."
+   },
+   {
+    "topic": "marks",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "č, š, ž are kept; quotation marks „ “ or » «."
+   },
+   {
+    "topic": "space",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "A space between number and percent sign: 5 %."
+   },
+   {
+    "topic": "capitals",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Only the first word and names."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"s strani\" for \"by\", \"uspešno\" in every message, possessives before every noun."
+   }
+  ],
+  "uz": [
+   {
+    "topic": "script",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Latin or Cyrillic, one of them; Latin is the official one: name the script in the language code if it matters (uz-Latn, uz-Cyrl)."
+   },
+   {
+    "topic": "letters",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "oʻ and gʻ are letters with their own sign (U+02BB); ʼ (U+02BC) for the glottal stop. One way of writing them throughout."
+   },
+   {
+    "topic": "address",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "Siz throughout, with its verb ending; not mixed with sen."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons as a noun of the verb (Saqlash) or as polite imperative (Saqlang), one of them throughout."
+   },
+   {
+    "topic": "order",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "The verb stands at the end."
+   },
+   {
+    "topic": "number",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "After a number the noun stays in the singular: 3 ta fayl."
+   },
+   {
+    "topic": "case",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Endings are attached to the word: build sentences so that a variable needs none."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: tomonidan for every \"by\", muvaffaqiyatli in every message, Russian words where an Uzbek one is usual."
+   }
+  ],
+  "hr": [
+   {
+    "topic": "address",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "vi or ti, one of them in the whole product; Vi with a capital only in letters."
+   },
+   {
+    "topic": "number",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "1 datoteka, 2 datoteke, 5 datoteka: three branches, also for a verb."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons in the imperative (Spremi), one form throughout."
+   },
+   {
+    "topic": "case",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Nouns take endings: build sentences so that a variable stands in the basic form."
+   },
+   {
+    "topic": "marks",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "č, ć, đ, š, ž are kept; quotation marks „ ”."
+   },
+   {
+    "topic": "words",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Croatian words, not those of neighbouring languages: tisuća, opći, datoteka."
+   },
+   {
+    "topic": "capitals",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Only the first word and names."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"od strane\" for \"by\", \"uspješno\" in every message, \"vaš\" before every noun."
+   }
+  ],
+  "fr-CA": [
+   {
+    "topic": "space",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "No space before ; ! ?, a no-break space before : and inside « »."
+   },
+   {
+    "topic": "words",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Words of Canada: courriel, magasiner, fin de semaine, cellulaire, téléverser."
+   },
+   {
+    "topic": "anglicism",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "English words are avoided more strictly than in France: courriel, not e-mail; stationnement, not parking."
+   },
+   {
+    "topic": "money",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "The dollar sign stands behind the amount: 12,50 $."
+   }
+  ],
+  "en-GB": [
+   {
+    "topic": "variant",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "British spelling: colour, organise or organize (one of them), licence as a noun."
+   }
+  ],
+  "en-US": [
+   {
+    "topic": "variant",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "American spelling: color, organize, center, canceled."
+   }
+  ],
+  "script:Deva": [
+   {
+    "topic": "height",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Marks stand high and low: line height at least 1.4; letters join, no letter spacing."
+   }
+  ],
+  "script:Cyrl": [
+   {
+    "topic": "font",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Check that the font has the Cyrillic letters in every weight; otherwise another font appears."
+   }
+  ]
+ }
+}

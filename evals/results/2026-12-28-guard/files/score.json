@@ -1,0 +1,3651 @@
+{
+ "plan": {
+  "arms": [
+   "old_way",
+   "old_draft",
+   "new_draft",
+   "new_way"
+  ],
+  "reference": "old_way",
+  "margin": 5.0,
+  "measure": "weighted errors for each 100 texts",
+  "weights": {
+   "Critical": 25,
+   "Major": 5,
+   "Minor": 1
+  },
+  "category_weights": {
+   "style": 0.5,
+   "punctuation": 0.5,
+   "accuracy": 1,
+   "domain": 2
+  },
+  "texts": 288,
+  "left_out": 0,
+  "enough_for_a_claim": 100,
+  "claim_needs": [
+   "held-out texts only",
+   "at least one qualified person",
+   "at least 100 texts for each language",
+   "upper end of the interval below the margin"
+  ],
+  "input_sha256": "c87106f91f25faf7629bb9543e819aa6f4ffe471f8f11d9f8547e0236bd4eb3f",
+  "seed": 33,
+  "key_sha256": "224ee384667c9b167bd2c8e3faccb4e875249c084c79e6cfb5a3770018fb63e8",
+  "review_sha256": "eb06cdf5c33f3d08b93c080a810a8dbf288e4f1e9a382f0261eb222e7548d49c"
+ },
+ "reviewers": {
+  "opus": {
+   "kind": "AI",
+   "method": "SAME_MODEL_ISOLATED",
+   "model": "claude-opus-5-6",
+   "session": "judge-a-1",
+   "reviewer": "opus"
+  },
+  "sonnet": {
+   "kind": "AI",
+   "method": "CROSS_MODEL",
+   "model": "claude-sonnet-5-6",
+   "session": "judge-a-2",
+   "reviewer": "sonnet"
+  }
+ },
+ "groups": [
+  {
+   "group": "ar",
+   "texts": 48,
+   "screens": 48,
+   "reviewers": 2,
+   "arms": {
+    "old_way": {
+     "weighted_per_100": 5.7,
+     "per_1000_words": 6.2,
+     "critical": 0,
+     "major": 0,
+     "minor": 6,
+     "preference": 2,
+     "texts_to_rework": 4,
+     "by_category": {
+      "accuracy": 2,
+      "voice": 3,
+      "style": 1
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "old_draft": {
+     "weighted_per_100": 12.5,
+     "per_1000_words": 13.5,
+     "critical": 0,
+     "major": 1,
+     "minor": 7,
+     "preference": 3,
+     "texts_to_rework": 5,
+     "by_category": {
+      "naturalness": 1,
+      "voice": 2,
+      "context": 1,
+      "grammar": 2,
+      "accuracy": 2
+     },
+     "texts_with_critical_or_major": 1,
+     "difference_to_reference": {
+      "mean": 6.8,
+      "from": -0.5,
+      "to": 17.2
+     },
+     "choice": {
+      "same text": 88,
+      "preferred": 3,
+      "another preferred": 2,
+      "reference preferred": 1,
+      "equal": 2
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 48",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_draft": {
+     "weighted_per_100": 13.5,
+     "per_1000_words": 14.6,
+     "critical": 0,
+     "major": 1,
+     "minor": 9,
+     "preference": 6,
+     "texts_to_rework": 8,
+     "by_category": {
+      "naturalness": 2,
+      "style": 2,
+      "voice": 2,
+      "accuracy": 3,
+      "context": 1
+     },
+     "texts_with_critical_or_major": 1,
+     "difference_to_reference": {
+      "mean": 7.8,
+      "from": 1.0,
+      "to": 17.2
+     },
+     "choice": {
+      "equal": 50,
+      "reference preferred": 13,
+      "another preferred": 2,
+      "same text": 26,
+      "preferred": 5
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 48",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_way": {
+     "weighted_per_100": 13.0,
+     "per_1000_words": 14.0,
+     "critical": 0,
+     "major": 1,
+     "minor": 8,
+     "preference": 6,
+     "texts_to_rework": 7,
+     "by_category": {
+      "naturalness": 2,
+      "style": 1,
+      "voice": 2,
+      "accuracy": 3,
+      "context": 1
+     },
+     "texts_with_critical_or_major": 1,
+     "difference_to_reference": {
+      "mean": 7.3,
+      "from": 0.5,
+      "to": 16.7
+     },
+     "choice": {
+      "equal": 50,
+      "reference preferred": 13,
+      "another preferred": 1,
+      "same text": 26,
+      "preferred": 6
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 48",
+      "an interval that ends below the margin of 5.0"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "old_way",
+     "to": "old_draft",
+     "mean": 6.8,
+     "low": -0.5,
+     "high": 17.2,
+     "choices": {
+      "same": 44,
+      "reviewers disagree": 1,
+      "equal or another": 2,
+      "old_draft": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_draft",
+     "mean": 7.8,
+     "low": 1.0,
+     "high": 17.2,
+     "choices": {
+      "equal or another": 20,
+      "reviewers disagree": 12,
+      "old_way": 2,
+      "same": 13,
+      "new_draft": 1
+     },
+     "reads": "more errors with new_draft"
+    },
+    {
+     "from": "old_way",
+     "to": "new_way",
+     "mean": 7.3,
+     "low": 0.5,
+     "high": 16.7,
+     "choices": {
+      "equal or another": 19,
+      "reviewers disagree": 13,
+      "old_way": 2,
+      "same": 13,
+      "new_way": 1
+     },
+     "reads": "more errors with new_way"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_draft",
+     "mean": 1.0,
+     "low": -5.2,
+     "high": 6.8,
+     "choices": {
+      "equal or another": 20,
+      "reviewers disagree": 12,
+      "old_draft": 2,
+      "same": 14
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_way",
+     "mean": 0.5,
+     "low": -5.7,
+     "high": 5.7,
+     "choices": {
+      "equal or another": 19,
+      "reviewers disagree": 13,
+      "old_draft": 2,
+      "same": 14
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "new_draft",
+     "to": "new_way",
+     "mean": -0.5,
+     "low": -1.6,
+     "high": 0.0,
+     "choices": {
+      "same": 47,
+      "reviewers disagree": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "ar, type meaning",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "old_way": {
+     "weighted_per_100": 1.0,
+     "per_1000_words": 0.8,
+     "critical": 0,
+     "major": 0,
+     "minor": 1,
+     "preference": 1,
+     "texts_to_rework": 1,
+     "by_category": {
+      "style": 1
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "old_draft": {
+     "weighted_per_100": 6.2,
+     "per_1000_words": 4.9,
+     "critical": 0,
+     "major": 0,
+     "minor": 3,
+     "preference": 2,
+     "texts_to_rework": 2,
+     "by_category": {
+      "context": 1,
+      "grammar": 2
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 5.2,
+      "from": -2.1,
+      "to": 15.6
+     },
+     "choice": {
+      "same text": 42,
+      "another preferred": 2,
+      "preferred": 2,
+      "equal": 2
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_draft": {
+     "weighted_per_100": 1.0,
+     "per_1000_words": 0.8,
+     "critical": 0,
+     "major": 0,
+     "minor": 1,
+     "preference": 4,
+     "texts_to_rework": 1,
+     "by_category": {
+      "style": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 0.0,
+      "from": -3.1,
+      "to": 3.1
+     },
+     "choice": {
+      "equal": 32,
+      "same text": 8,
+      "preferred": 4,
+      "another preferred": 1,
+      "reference preferred": 3
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24"
+     ]
+    },
+    "new_way": {
+     "weighted_per_100": 0.0,
+     "per_1000_words": 0.0,
+     "critical": 0,
+     "major": 0,
+     "minor": 0,
+     "preference": 4,
+     "texts_to_rework": 0,
+     "by_category": {},
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": -1.0,
+      "from": -3.1,
+      "to": 0.0
+     },
+     "choice": {
+      "equal": 32,
+      "same text": 8,
+      "preferred": 5,
+      "reference preferred": 3
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "old_way",
+     "to": "old_draft",
+     "mean": 5.2,
+     "low": -2.1,
+     "high": 15.6,
+     "choices": {
+      "same": 21,
+      "equal or another": 2,
+      "old_draft": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_draft",
+     "mean": 0.0,
+     "low": -3.1,
+     "high": 3.1,
+     "choices": {
+      "equal or another": 14,
+      "reviewers disagree": 5,
+      "same": 4,
+      "new_draft": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_way",
+     "mean": -1.0,
+     "low": -3.1,
+     "high": 0.0,
+     "choices": {
+      "equal or another": 13,
+      "reviewers disagree": 6,
+      "same": 4,
+      "new_way": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_draft",
+     "mean": -5.2,
+     "low": -15.6,
+     "high": 2.1,
+     "choices": {
+      "equal or another": 14,
+      "reviewers disagree": 5,
+      "same": 5
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_way",
+     "mean": -6.2,
+     "low": -16.7,
+     "high": 0.0,
+     "choices": {
+      "equal or another": 13,
+      "reviewers disagree": 6,
+      "same": 5
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "new_draft",
+     "to": "new_way",
+     "mean": -1.0,
+     "low": -3.1,
+     "high": 0.0,
+     "choices": {
+      "same": 23,
+      "reviewers disagree": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "ar, type naturalness",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "old_way": {
+     "weighted_per_100": 10.4,
+     "per_1000_words": 18.0,
+     "critical": 0,
+     "major": 0,
+     "minor": 5,
+     "preference": 1,
+     "texts_to_rework": 3,
+     "by_category": {
+      "accuracy": 2,
+      "voice": 3
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "old_draft": {
+     "weighted_per_100": 18.8,
+     "per_1000_words": 32.4,
+     "critical": 0,
+     "major": 1,
+     "minor": 4,
+     "preference": 1,
+     "texts_to_rework": 3,
+     "by_category": {
+      "naturalness": 1,
+      "voice": 2,
+      "accuracy": 2
+     },
+     "texts_with_critical_or_major": 1,
+     "difference_to_reference": {
+      "mean": 8.3,
+      "from": 0.0,
+      "to": 25.0
+     },
+     "choice": {
+      "same text": 46,
+      "preferred": 1,
+      "reference preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_draft": {
+     "weighted_per_100": 26.0,
+     "per_1000_words": 45.0,
+     "critical": 0,
+     "major": 1,
+     "minor": 8,
+     "preference": 2,
+     "texts_to_rework": 7,
+     "by_category": {
+      "naturalness": 2,
+      "style": 1,
+      "voice": 2,
+      "accuracy": 3,
+      "context": 1
+     },
+     "texts_with_critical_or_major": 1,
+     "difference_to_reference": {
+      "mean": 15.6,
+      "from": 3.1,
+      "to": 34.4
+     },
+     "choice": {
+      "reference preferred": 10,
+      "another preferred": 1,
+      "equal": 18,
+      "same text": 18,
+      "preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_way": {
+     "weighted_per_100": 26.0,
+     "per_1000_words": 45.0,
+     "critical": 0,
+     "major": 1,
+     "minor": 8,
+     "preference": 2,
+     "texts_to_rework": 7,
+     "by_category": {
+      "naturalness": 2,
+      "style": 1,
+      "voice": 2,
+      "accuracy": 3,
+      "context": 1
+     },
+     "texts_with_critical_or_major": 1,
+     "difference_to_reference": {
+      "mean": 15.6,
+      "from": 3.1,
+      "to": 34.4
+     },
+     "choice": {
+      "reference preferred": 10,
+      "another preferred": 1,
+      "equal": 18,
+      "same text": 18,
+      "preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "old_way",
+     "to": "old_draft",
+     "mean": 8.3,
+     "low": 0.0,
+     "high": 25.0,
+     "choices": {
+      "same": 23,
+      "reviewers disagree": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_draft",
+     "mean": 15.6,
+     "low": 3.1,
+     "high": 34.4,
+     "choices": {
+      "reviewers disagree": 7,
+      "old_way": 2,
+      "equal or another": 6,
+      "same": 9
+     },
+     "reads": "more errors with new_draft"
+    },
+    {
+     "from": "old_way",
+     "to": "new_way",
+     "mean": 15.6,
+     "low": 3.1,
+     "high": 34.4,
+     "choices": {
+      "reviewers disagree": 7,
+      "old_way": 2,
+      "equal or another": 6,
+      "same": 9
+     },
+     "reads": "more errors with new_way"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_draft",
+     "mean": 7.3,
+     "low": 1.0,
+     "high": 14.6,
+     "choices": {
+      "reviewers disagree": 7,
+      "old_draft": 2,
+      "equal or another": 6,
+      "same": 9
+     },
+     "reads": "more errors with new_draft"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_way",
+     "mean": 7.3,
+     "low": 1.0,
+     "high": 14.6,
+     "choices": {
+      "reviewers disagree": 7,
+      "old_draft": 2,
+      "equal or another": 6,
+      "same": 9
+     },
+     "reads": "more errors with new_way"
+    },
+    {
+     "from": "new_draft",
+     "to": "new_way",
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "choices": {
+      "same": 24
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "de-DE",
+   "texts": 48,
+   "screens": 48,
+   "reviewers": 2,
+   "arms": {
+    "old_way": {
+     "weighted_per_100": 6.2,
+     "per_1000_words": 6.7,
+     "critical": 0,
+     "major": 0,
+     "minor": 6,
+     "preference": 0,
+     "texts_to_rework": 5,
+     "by_category": {
+      "context": 1,
+      "naturalness": 2,
+      "voice": 2,
+      "accuracy": 1
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "old_draft": {
+     "weighted_per_100": 13.5,
+     "per_1000_words": 14.6,
+     "critical": 0,
+     "major": 1,
+     "minor": 8,
+     "preference": 0,
+     "texts_to_rework": 6,
+     "by_category": {
+      "context": 1,
+      "naturalness": 5,
+      "voice": 2,
+      "accuracy": 1
+     },
+     "texts_with_critical_or_major": 1,
+     "difference_to_reference": {
+      "mean": 7.3,
+      "from": 0.0,
+      "to": 19.8
+     },
+     "choice": {
+      "same text": 88,
+      "reference preferred": 3,
+      "equal": 4,
+      "another preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 48",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_draft": {
+     "weighted_per_100": 5.2,
+     "per_1000_words": 5.6,
+     "critical": 0,
+     "major": 0,
+     "minor": 5,
+     "preference": 1,
+     "texts_to_rework": 4,
+     "by_category": {
+      "context": 1,
+      "naturalness": 2,
+      "voice": 2
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": -1.0,
+      "from": -5.2,
+      "to": 2.1
+     },
+     "choice": {
+      "equal": 51,
+      "same text": 34,
+      "reference preferred": 6,
+      "preferred": 4,
+      "another preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 48"
+     ]
+    },
+    "new_way": {
+     "weighted_per_100": 3.1,
+     "per_1000_words": 3.4,
+     "critical": 0,
+     "major": 0,
+     "minor": 3,
+     "preference": 1,
+     "texts_to_rework": 2,
+     "by_category": {
+      "context": 1,
+      "voice": 2
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": -3.1,
+      "from": -7.3,
+      "to": 0.0
+     },
+     "choice": {
+      "equal": 51,
+      "same text": 34,
+      "reference preferred": 6,
+      "preferred": 5
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 48"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "old_way",
+     "to": "old_draft",
+     "mean": 7.3,
+     "low": 0.0,
+     "high": 19.8,
+     "choices": {
+      "same": 44,
+      "reviewers disagree": 3,
+      "equal or another": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_draft",
+     "mean": -1.0,
+     "low": -5.2,
+     "high": 2.1,
+     "choices": {
+      "equal or another": 22,
+      "same": 17,
+      "reviewers disagree": 9
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_way",
+     "mean": -3.1,
+     "low": -7.3,
+     "high": 0.0,
+     "choices": {
+      "equal or another": 21,
+      "same": 17,
+      "reviewers disagree": 10
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_draft",
+     "mean": -8.3,
+     "low": -21.9,
+     "high": 0.0,
+     "choices": {
+      "equal or another": 23,
+      "same": 18,
+      "reviewers disagree": 7
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_way",
+     "mean": -10.4,
+     "low": -25.0,
+     "high": -1.0,
+     "choices": {
+      "equal or another": 22,
+      "same": 18,
+      "reviewers disagree": 8
+     },
+     "reads": "fewer errors with new_way"
+    },
+    {
+     "from": "new_draft",
+     "to": "new_way",
+     "mean": -2.1,
+     "low": -5.2,
+     "high": 0.0,
+     "choices": {
+      "same": 46,
+      "reviewers disagree": 1,
+      "equal or another": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "de-DE, type meaning",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "old_way": {
+     "weighted_per_100": 2.1,
+     "per_1000_words": 1.6,
+     "critical": 0,
+     "major": 0,
+     "minor": 1,
+     "preference": 0,
+     "texts_to_rework": 1,
+     "by_category": {
+      "naturalness": 1
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "old_draft": {
+     "weighted_per_100": 2.1,
+     "per_1000_words": 1.6,
+     "critical": 0,
+     "major": 0,
+     "minor": 1,
+     "preference": 0,
+     "texts_to_rework": 1,
+     "by_category": {
+      "naturalness": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 0.0,
+      "from": 0.0,
+      "to": 0.0
+     },
+     "choice": {
+      "same text": 46,
+      "reference preferred": 1,
+      "equal": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24"
+     ]
+    },
+    "new_draft": {
+     "weighted_per_100": 0.0,
+     "per_1000_words": 0.0,
+     "critical": 0,
+     "major": 0,
+     "minor": 0,
+     "preference": 0,
+     "texts_to_rework": 0,
+     "by_category": {},
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": -2.1,
+      "from": -6.2,
+      "to": 0.0
+     },
+     "choice": {
+      "equal": 31,
+      "same text": 14,
+      "reference preferred": 2,
+      "preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24"
+     ]
+    },
+    "new_way": {
+     "weighted_per_100": 0.0,
+     "per_1000_words": 0.0,
+     "critical": 0,
+     "major": 0,
+     "minor": 0,
+     "preference": 0,
+     "texts_to_rework": 0,
+     "by_category": {},
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": -2.1,
+      "from": -6.2,
+      "to": 0.0
+     },
+     "choice": {
+      "equal": 31,
+      "same text": 14,
+      "reference preferred": 2,
+      "preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "old_way",
+     "to": "old_draft",
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "choices": {
+      "same": 23,
+      "reviewers disagree": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_draft",
+     "mean": -2.1,
+     "low": -6.2,
+     "high": 0.0,
+     "choices": {
+      "equal or another": 14,
+      "same": 7,
+      "reviewers disagree": 3
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_way",
+     "mean": -2.1,
+     "low": -6.2,
+     "high": 0.0,
+     "choices": {
+      "equal or another": 14,
+      "same": 7,
+      "reviewers disagree": 3
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_draft",
+     "mean": -2.1,
+     "low": -6.2,
+     "high": 0.0,
+     "choices": {
+      "equal or another": 15,
+      "same": 7,
+      "reviewers disagree": 2
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_way",
+     "mean": -2.1,
+     "low": -6.2,
+     "high": 0.0,
+     "choices": {
+      "equal or another": 15,
+      "same": 7,
+      "reviewers disagree": 2
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "new_draft",
+     "to": "new_way",
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "choices": {
+      "same": 24
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "de-DE, type naturalness",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "old_way": {
+     "weighted_per_100": 10.4,
+     "per_1000_words": 18.0,
+     "critical": 0,
+     "major": 0,
+     "minor": 5,
+     "preference": 0,
+     "texts_to_rework": 4,
+     "by_category": {
+      "context": 1,
+      "naturalness": 1,
+      "voice": 2,
+      "accuracy": 1
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "old_draft": {
+     "weighted_per_100": 25.0,
+     "per_1000_words": 43.2,
+     "critical": 0,
+     "major": 1,
+     "minor": 7,
+     "preference": 0,
+     "texts_to_rework": 5,
+     "by_category": {
+      "context": 1,
+      "naturalness": 4,
+      "voice": 2,
+      "accuracy": 1
+     },
+     "texts_with_critical_or_major": 1,
+     "difference_to_reference": {
+      "mean": 14.6,
+      "from": 0.0,
+      "to": 39.6
+     },
+     "choice": {
+      "same text": 42,
+      "reference preferred": 2,
+      "equal": 3,
+      "another preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_draft": {
+     "weighted_per_100": 10.4,
+     "per_1000_words": 18.0,
+     "critical": 0,
+     "major": 0,
+     "minor": 5,
+     "preference": 1,
+     "texts_to_rework": 4,
+     "by_category": {
+      "context": 1,
+      "naturalness": 2,
+      "voice": 2
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 0.0,
+      "from": -6.2,
+      "to": 6.2
+     },
+     "choice": {
+      "same text": 20,
+      "reference preferred": 4,
+      "equal": 20,
+      "preferred": 3,
+      "another preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_way": {
+     "weighted_per_100": 6.2,
+     "per_1000_words": 10.8,
+     "critical": 0,
+     "major": 0,
+     "minor": 3,
+     "preference": 1,
+     "texts_to_rework": 2,
+     "by_category": {
+      "context": 1,
+      "voice": 2
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": -4.2,
+      "from": -10.4,
+      "to": 0.0
+     },
+     "choice": {
+      "same text": 20,
+      "reference preferred": 4,
+      "equal": 20,
+      "preferred": 4
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "old_way",
+     "to": "old_draft",
+     "mean": 14.6,
+     "low": 0.0,
+     "high": 39.6,
+     "choices": {
+      "same": 21,
+      "reviewers disagree": 2,
+      "equal or another": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_draft",
+     "mean": 0.0,
+     "low": -6.2,
+     "high": 6.2,
+     "choices": {
+      "same": 10,
+      "reviewers disagree": 6,
+      "equal or another": 8
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_way",
+     "mean": -4.2,
+     "low": -10.4,
+     "high": 0.0,
+     "choices": {
+      "same": 10,
+      "reviewers disagree": 7,
+      "equal or another": 7
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_draft",
+     "mean": -14.6,
+     "low": -41.7,
+     "high": 0.0,
+     "choices": {
+      "same": 11,
+      "reviewers disagree": 5,
+      "equal or another": 8
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_way",
+     "mean": -18.8,
+     "low": -47.9,
+     "high": 0.0,
+     "choices": {
+      "same": 11,
+      "reviewers disagree": 6,
+      "equal or another": 7
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "new_draft",
+     "to": "new_way",
+     "mean": -4.2,
+     "low": -10.4,
+     "high": 0.0,
+     "choices": {
+      "same": 22,
+      "reviewers disagree": 1,
+      "equal or another": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "fr-FR",
+   "texts": 48,
+   "screens": 48,
+   "reviewers": 2,
+   "arms": {
+    "old_way": {
+     "weighted_per_100": 5.2,
+     "per_1000_words": 5.6,
+     "critical": 0,
+     "major": 0,
+     "minor": 5,
+     "preference": 0,
+     "texts_to_rework": 4,
+     "by_category": {
+      "voice": 3,
+      "accuracy": 1,
+      "naturalness": 1
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "old_draft": {
+     "weighted_per_100": 4.7,
+     "per_1000_words": 5.1,
+     "critical": 0,
+     "major": 0,
+     "minor": 5,
+     "preference": 1,
+     "texts_to_rework": 4,
+     "by_category": {
+      "voice": 3,
+      "accuracy": 1,
+      "style": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": -0.5,
+      "from": -1.6,
+      "to": 0.0
+     },
+     "choice": {
+      "same text": 92,
+      "reference preferred": 2,
+      "equal": 1,
+      "another preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 48"
+     ]
+    },
+    "new_draft": {
+     "weighted_per_100": 16.7,
+     "per_1000_words": 18.0,
+     "critical": 0,
+     "major": 0,
+     "minor": 23,
+     "preference": 5,
+     "texts_to_rework": 19,
+     "by_category": {
+      "punctuation": 14,
+      "voice": 3,
+      "accuracy": 3,
+      "naturalness": 1,
+      "format": 1,
+      "grammar": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 11.5,
+      "from": 4.2,
+      "to": 19.8
+     },
+     "choice": {
+      "equal": 39,
+      "reference preferred": 24,
+      "preferred": 3,
+      "same text": 28,
+      "another preferred": 2
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 48",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_way": {
+     "weighted_per_100": 14.6,
+     "per_1000_words": 15.7,
+     "critical": 0,
+     "major": 0,
+     "minor": 21,
+     "preference": 4,
+     "texts_to_rework": 18,
+     "by_category": {
+      "punctuation": 14,
+      "voice": 3,
+      "accuracy": 3,
+      "format": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 9.4,
+      "from": 2.6,
+      "to": 16.7
+     },
+     "choice": {
+      "equal": 39,
+      "reference preferred": 24,
+      "preferred": 5,
+      "same text": 28
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 48",
+      "an interval that ends below the margin of 5.0"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "old_way",
+     "to": "old_draft",
+     "mean": -0.5,
+     "low": -1.6,
+     "high": 0.0,
+     "choices": {
+      "same": 46,
+      "reviewers disagree": 2
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_draft",
+     "mean": 11.5,
+     "low": 4.2,
+     "high": 19.8,
+     "choices": {
+      "equal or another": 8,
+      "reviewers disagree": 25,
+      "same": 14,
+      "old_way": 1
+     },
+     "reads": "more errors with new_draft"
+    },
+    {
+     "from": "old_way",
+     "to": "new_way",
+     "mean": 9.4,
+     "low": 2.6,
+     "high": 16.7,
+     "choices": {
+      "equal or another": 7,
+      "reviewers disagree": 26,
+      "same": 14,
+      "old_way": 1
+     },
+     "reads": "more errors with new_way"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_draft",
+     "mean": 12.0,
+     "low": 5.2,
+     "high": 20.3,
+     "choices": {
+      "equal or another": 10,
+      "reviewers disagree": 23,
+      "same": 14,
+      "old_draft": 1
+     },
+     "reads": "more errors with new_draft"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_way",
+     "mean": 9.9,
+     "low": 3.6,
+     "high": 17.2,
+     "choices": {
+      "equal or another": 8,
+      "reviewers disagree": 25,
+      "same": 14,
+      "old_draft": 1
+     },
+     "reads": "more errors with new_way"
+    },
+    {
+     "from": "new_draft",
+     "to": "new_way",
+     "mean": -2.1,
+     "low": -6.2,
+     "high": 0.0,
+     "choices": {
+      "same": 46,
+      "reviewers disagree": 2
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "fr-FR, type meaning",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "old_way": {
+     "weighted_per_100": 4.2,
+     "per_1000_words": 3.3,
+     "critical": 0,
+     "major": 0,
+     "minor": 2,
+     "preference": 0,
+     "texts_to_rework": 2,
+     "by_category": {
+      "accuracy": 1,
+      "naturalness": 1
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "old_draft": {
+     "weighted_per_100": 3.1,
+     "per_1000_words": 2.5,
+     "critical": 0,
+     "major": 0,
+     "minor": 2,
+     "preference": 0,
+     "texts_to_rework": 2,
+     "by_category": {
+      "accuracy": 1,
+      "style": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": -1.0,
+      "from": -3.1,
+      "to": 0.0
+     },
+     "choice": {
+      "same text": 46,
+      "reference preferred": 1,
+      "another preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24"
+     ]
+    },
+    "new_draft": {
+     "weighted_per_100": 12.5,
+     "per_1000_words": 9.8,
+     "critical": 0,
+     "major": 0,
+     "minor": 8,
+     "preference": 5,
+     "texts_to_rework": 7,
+     "by_category": {
+      "punctuation": 4,
+      "naturalness": 1,
+      "format": 1,
+      "accuracy": 1,
+      "grammar": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 8.3,
+      "from": -3.1,
+      "to": 20.8
+     },
+     "choice": {
+      "equal": 20,
+      "reference preferred": 11,
+      "same text": 14,
+      "another preferred": 2,
+      "preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_way": {
+     "weighted_per_100": 8.3,
+     "per_1000_words": 6.5,
+     "critical": 0,
+     "major": 0,
+     "minor": 6,
+     "preference": 4,
+     "texts_to_rework": 6,
+     "by_category": {
+      "punctuation": 4,
+      "format": 1,
+      "accuracy": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 4.2,
+      "from": -5.2,
+      "to": 12.5
+     },
+     "choice": {
+      "equal": 20,
+      "reference preferred": 11,
+      "same text": 14,
+      "preferred": 3
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "old_way",
+     "to": "old_draft",
+     "mean": -1.0,
+     "low": -3.1,
+     "high": 0.0,
+     "choices": {
+      "same": 23,
+      "reviewers disagree": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_draft",
+     "mean": 8.3,
+     "low": -3.1,
+     "high": 20.8,
+     "choices": {
+      "equal or another": 5,
+      "reviewers disagree": 12,
+      "same": 7
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_way",
+     "mean": 4.2,
+     "low": -5.2,
+     "high": 12.5,
+     "choices": {
+      "equal or another": 4,
+      "reviewers disagree": 13,
+      "same": 7
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_draft",
+     "mean": 9.4,
+     "low": -1.0,
+     "high": 20.8,
+     "choices": {
+      "equal or another": 6,
+      "reviewers disagree": 11,
+      "same": 7
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_way",
+     "mean": 5.2,
+     "low": -3.1,
+     "high": 13.5,
+     "choices": {
+      "equal or another": 4,
+      "reviewers disagree": 13,
+      "same": 7
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "new_draft",
+     "to": "new_way",
+     "mean": -4.2,
+     "low": -12.5,
+     "high": 0.0,
+     "choices": {
+      "same": 22,
+      "reviewers disagree": 2
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "fr-FR, type naturalness",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "old_way": {
+     "weighted_per_100": 6.2,
+     "per_1000_words": 10.8,
+     "critical": 0,
+     "major": 0,
+     "minor": 3,
+     "preference": 0,
+     "texts_to_rework": 2,
+     "by_category": {
+      "voice": 3
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "old_draft": {
+     "weighted_per_100": 6.2,
+     "per_1000_words": 10.8,
+     "critical": 0,
+     "major": 0,
+     "minor": 3,
+     "preference": 1,
+     "texts_to_rework": 2,
+     "by_category": {
+      "voice": 3
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 0.0,
+      "from": 0.0,
+      "to": 0.0
+     },
+     "choice": {
+      "same text": 46,
+      "reference preferred": 1,
+      "equal": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24"
+     ]
+    },
+    "new_draft": {
+     "weighted_per_100": 20.8,
+     "per_1000_words": 36.0,
+     "critical": 0,
+     "major": 0,
+     "minor": 15,
+     "preference": 0,
+     "texts_to_rework": 12,
+     "by_category": {
+      "punctuation": 10,
+      "voice": 3,
+      "accuracy": 2
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 14.6,
+      "from": 6.2,
+      "to": 26.0
+     },
+     "choice": {
+      "reference preferred": 13,
+      "equal": 19,
+      "preferred": 2,
+      "same text": 14
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_way": {
+     "weighted_per_100": 20.8,
+     "per_1000_words": 36.0,
+     "critical": 0,
+     "major": 0,
+     "minor": 15,
+     "preference": 0,
+     "texts_to_rework": 12,
+     "by_category": {
+      "punctuation": 10,
+      "voice": 3,
+      "accuracy": 2
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 14.6,
+      "from": 6.2,
+      "to": 26.0
+     },
+     "choice": {
+      "reference preferred": 13,
+      "equal": 19,
+      "preferred": 2,
+      "same text": 14
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "old_way",
+     "to": "old_draft",
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "choices": {
+      "same": 23,
+      "reviewers disagree": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_draft",
+     "mean": 14.6,
+     "low": 6.2,
+     "high": 26.0,
+     "choices": {
+      "reviewers disagree": 13,
+      "equal or another": 3,
+      "same": 7,
+      "old_way": 1
+     },
+     "reads": "more errors with new_draft"
+    },
+    {
+     "from": "old_way",
+     "to": "new_way",
+     "mean": 14.6,
+     "low": 6.2,
+     "high": 26.0,
+     "choices": {
+      "reviewers disagree": 13,
+      "equal or another": 3,
+      "same": 7,
+      "old_way": 1
+     },
+     "reads": "more errors with new_way"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_draft",
+     "mean": 14.6,
+     "low": 6.2,
+     "high": 26.0,
+     "choices": {
+      "reviewers disagree": 12,
+      "equal or another": 4,
+      "same": 7,
+      "old_draft": 1
+     },
+     "reads": "more errors with new_draft"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_way",
+     "mean": 14.6,
+     "low": 6.2,
+     "high": 26.0,
+     "choices": {
+      "reviewers disagree": 12,
+      "equal or another": 4,
+      "same": 7,
+      "old_draft": 1
+     },
+     "reads": "more errors with new_way"
+    },
+    {
+     "from": "new_draft",
+     "to": "new_way",
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "choices": {
+      "same": 24
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "ja-JP",
+   "texts": 48,
+   "screens": 48,
+   "reviewers": 2,
+   "arms": {
+    "old_way": {
+     "weighted_per_100": 2.1,
+     "per_1000_words": 2.2,
+     "critical": 0,
+     "major": 0,
+     "minor": 2,
+     "preference": 3,
+     "texts_to_rework": 1,
+     "by_category": {
+      "voice": 2
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "old_draft": {
+     "weighted_per_100": 14.6,
+     "per_1000_words": 15.7,
+     "critical": 0,
+     "major": 2,
+     "minor": 4,
+     "preference": 3,
+     "texts_to_rework": 3,
+     "by_category": {
+      "naturalness": 2,
+      "voice": 2,
+      "accuracy": 1,
+      "grammar": 1
+     },
+     "texts_with_critical_or_major": 1,
+     "difference_to_reference": {
+      "mean": 12.5,
+      "from": 0.0,
+      "to": 35.4
+     },
+     "choice": {
+      "reference preferred": 3,
+      "same text": 90,
+      "equal": 2,
+      "another preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 48",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_draft": {
+     "weighted_per_100": 12.5,
+     "per_1000_words": 13.5,
+     "critical": 0,
+     "major": 0,
+     "minor": 12,
+     "preference": 1,
+     "texts_to_rework": 8,
+     "by_category": {
+      "naturalness": 3,
+      "terminology": 4,
+      "accuracy": 2,
+      "voice": 2,
+      "grammar": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 10.4,
+      "from": 4.2,
+      "to": 18.8
+     },
+     "choice": {
+      "reference preferred": 17,
+      "same text": 28,
+      "equal": 42,
+      "preferred": 8,
+      "another preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 48",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_way": {
+     "weighted_per_100": 10.4,
+     "per_1000_words": 11.2,
+     "critical": 0,
+     "major": 0,
+     "minor": 10,
+     "preference": 1,
+     "texts_to_rework": 7,
+     "by_category": {
+      "naturalness": 3,
+      "terminology": 2,
+      "accuracy": 2,
+      "voice": 2,
+      "grammar": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 8.3,
+      "from": 2.1,
+      "to": 15.6
+     },
+     "choice": {
+      "reference preferred": 17,
+      "same text": 28,
+      "equal": 42,
+      "preferred": 9
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 48",
+      "an interval that ends below the margin of 5.0"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "old_way",
+     "to": "old_draft",
+     "mean": 12.5,
+     "low": 0.0,
+     "high": 35.4,
+     "choices": {
+      "reviewers disagree": 1,
+      "same": 45,
+      "old_way": 1,
+      "equal or another": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_draft",
+     "mean": 10.4,
+     "low": 4.2,
+     "high": 18.8,
+     "choices": {
+      "reviewers disagree": 16,
+      "same": 14,
+      "equal or another": 14,
+      "old_way": 4
+     },
+     "reads": "more errors with new_draft"
+    },
+    {
+     "from": "old_way",
+     "to": "new_way",
+     "mean": 8.3,
+     "low": 2.1,
+     "high": 15.6,
+     "choices": {
+      "reviewers disagree": 17,
+      "same": 14,
+      "equal or another": 13,
+      "old_way": 4
+     },
+     "reads": "more errors with new_way"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_draft",
+     "mean": -2.1,
+     "low": -28.1,
+     "high": 13.5,
+     "choices": {
+      "reviewers disagree": 16,
+      "same": 13,
+      "equal or another": 16,
+      "old_draft": 3
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_way",
+     "mean": -4.2,
+     "low": -29.2,
+     "high": 11.5,
+     "choices": {
+      "reviewers disagree": 17,
+      "same": 13,
+      "equal or another": 15,
+      "old_draft": 3
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "new_draft",
+     "to": "new_way",
+     "mean": -2.1,
+     "low": -6.2,
+     "high": 0.0,
+     "choices": {
+      "same": 47,
+      "reviewers disagree": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "ja-JP, type meaning",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "old_way": {
+     "weighted_per_100": 0.0,
+     "per_1000_words": 0.0,
+     "critical": 0,
+     "major": 0,
+     "minor": 0,
+     "preference": 1,
+     "texts_to_rework": 0,
+     "by_category": {},
+     "texts_with_critical_or_major": 0
+    },
+    "old_draft": {
+     "weighted_per_100": 4.2,
+     "per_1000_words": 3.3,
+     "critical": 0,
+     "major": 0,
+     "minor": 2,
+     "preference": 1,
+     "texts_to_rework": 1,
+     "by_category": {
+      "naturalness": 1,
+      "grammar": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 4.2,
+      "from": 0.0,
+      "to": 12.5
+     },
+     "choice": {
+      "reference preferred": 2,
+      "same text": 46
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_draft": {
+     "weighted_per_100": 20.8,
+     "per_1000_words": 16.3,
+     "critical": 0,
+     "major": 0,
+     "minor": 10,
+     "preference": 1,
+     "texts_to_rework": 7,
+     "by_category": {
+      "naturalness": 3,
+      "terminology": 4,
+      "accuracy": 2,
+      "grammar": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 20.8,
+      "from": 8.3,
+      "to": 35.4
+     },
+     "choice": {
+      "reference preferred": 12,
+      "equal": 26,
+      "preferred": 3,
+      "another preferred": 1,
+      "same text": 6
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_way": {
+     "weighted_per_100": 16.7,
+     "per_1000_words": 13.1,
+     "critical": 0,
+     "major": 0,
+     "minor": 8,
+     "preference": 1,
+     "texts_to_rework": 6,
+     "by_category": {
+      "naturalness": 3,
+      "terminology": 2,
+      "accuracy": 2,
+      "grammar": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 16.7,
+      "from": 6.2,
+      "to": 29.2
+     },
+     "choice": {
+      "reference preferred": 12,
+      "equal": 26,
+      "preferred": 4,
+      "same text": 6
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "old_way",
+     "to": "old_draft",
+     "mean": 4.2,
+     "low": 0.0,
+     "high": 12.5,
+     "choices": {
+      "old_way": 1,
+      "same": 23
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_draft",
+     "mean": 20.8,
+     "low": 8.3,
+     "high": 35.4,
+     "choices": {
+      "old_way": 4,
+      "equal or another": 10,
+      "reviewers disagree": 7,
+      "same": 3
+     },
+     "reads": "more errors with new_draft"
+    },
+    {
+     "from": "old_way",
+     "to": "new_way",
+     "mean": 16.7,
+     "low": 6.2,
+     "high": 29.2,
+     "choices": {
+      "old_way": 4,
+      "equal or another": 9,
+      "reviewers disagree": 8,
+      "same": 3
+     },
+     "reads": "more errors with new_way"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_draft",
+     "mean": 16.7,
+     "low": 6.2,
+     "high": 29.2,
+     "choices": {
+      "equal or another": 11,
+      "reviewers disagree": 7,
+      "old_draft": 3,
+      "same": 3
+     },
+     "reads": "more errors with new_draft"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_way",
+     "mean": 12.5,
+     "low": 2.1,
+     "high": 22.9,
+     "choices": {
+      "equal or another": 10,
+      "reviewers disagree": 8,
+      "old_draft": 3,
+      "same": 3
+     },
+     "reads": "more errors with new_way"
+    },
+    {
+     "from": "new_draft",
+     "to": "new_way",
+     "mean": -4.2,
+     "low": -12.5,
+     "high": 0.0,
+     "choices": {
+      "same": 23,
+      "reviewers disagree": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "ja-JP, type naturalness",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "old_way": {
+     "weighted_per_100": 4.2,
+     "per_1000_words": 7.2,
+     "critical": 0,
+     "major": 0,
+     "minor": 2,
+     "preference": 2,
+     "texts_to_rework": 1,
+     "by_category": {
+      "voice": 2
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "old_draft": {
+     "weighted_per_100": 25.0,
+     "per_1000_words": 43.2,
+     "critical": 0,
+     "major": 2,
+     "minor": 2,
+     "preference": 2,
+     "texts_to_rework": 2,
+     "by_category": {
+      "naturalness": 1,
+      "voice": 2,
+      "accuracy": 1
+     },
+     "texts_with_critical_or_major": 1,
+     "difference_to_reference": {
+      "mean": 20.8,
+      "from": 0.0,
+      "to": 62.5
+     },
+     "choice": {
+      "reference preferred": 1,
+      "same text": 44,
+      "equal": 2,
+      "another preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_draft": {
+     "weighted_per_100": 4.2,
+     "per_1000_words": 7.2,
+     "critical": 0,
+     "major": 0,
+     "minor": 2,
+     "preference": 0,
+     "texts_to_rework": 1,
+     "by_category": {
+      "voice": 2
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 0.0,
+      "from": 0.0,
+      "to": 0.0
+     },
+     "choice": {
+      "reference preferred": 5,
+      "same text": 22,
+      "equal": 16,
+      "preferred": 5
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24"
+     ]
+    },
+    "new_way": {
+     "weighted_per_100": 4.2,
+     "per_1000_words": 7.2,
+     "critical": 0,
+     "major": 0,
+     "minor": 2,
+     "preference": 0,
+     "texts_to_rework": 1,
+     "by_category": {
+      "voice": 2
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 0.0,
+      "from": 0.0,
+      "to": 0.0
+     },
+     "choice": {
+      "reference preferred": 5,
+      "same text": 22,
+      "equal": 16,
+      "preferred": 5
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "old_way",
+     "to": "old_draft",
+     "mean": 20.8,
+     "low": 0.0,
+     "high": 62.5,
+     "choices": {
+      "reviewers disagree": 1,
+      "same": 22,
+      "equal or another": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_draft",
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "choices": {
+      "reviewers disagree": 9,
+      "same": 11,
+      "equal or another": 4
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_way",
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "choices": {
+      "reviewers disagree": 9,
+      "same": 11,
+      "equal or another": 4
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_draft",
+     "mean": -20.8,
+     "low": -62.5,
+     "high": 0.0,
+     "choices": {
+      "reviewers disagree": 9,
+      "same": 10,
+      "equal or another": 5
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_way",
+     "mean": -20.8,
+     "low": -62.5,
+     "high": 0.0,
+     "choices": {
+      "reviewers disagree": 9,
+      "same": 10,
+      "equal or another": 5
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "new_draft",
+     "to": "new_way",
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "choices": {
+      "same": 24
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "th-TH",
+   "texts": 48,
+   "screens": 48,
+   "reviewers": 2,
+   "arms": {
+    "old_way": {
+     "weighted_per_100": 8.9,
+     "per_1000_words": 9.6,
+     "critical": 0,
+     "major": 0,
+     "minor": 9,
+     "preference": 2,
+     "texts_to_rework": 6,
+     "by_category": {
+      "terminology": 1,
+      "naturalness": 2,
+      "accuracy": 3,
+      "style": 1,
+      "voice": 2
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "old_draft": {
+     "weighted_per_100": 15.1,
+     "per_1000_words": 16.3,
+     "critical": 0,
+     "major": 1,
+     "minor": 10,
+     "preference": 4,
+     "texts_to_rework": 7,
+     "by_category": {
+      "naturalness": 4,
+      "accuracy": 3,
+      "style": 1,
+      "terminology": 1,
+      "voice": 2
+     },
+     "texts_with_critical_or_major": 1,
+     "difference_to_reference": {
+      "mean": 6.2,
+      "from": -2.1,
+      "to": 20.8
+     },
+     "choice": {
+      "same text": 84,
+      "preferred": 2,
+      "another preferred": 2,
+      "reference preferred": 3,
+      "equal": 5
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 48",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_draft": {
+     "weighted_per_100": 9.4,
+     "per_1000_words": 10.1,
+     "critical": 0,
+     "major": 0,
+     "minor": 9,
+     "preference": 3,
+     "texts_to_rework": 7,
+     "by_category": {
+      "terminology": 4,
+      "context": 1,
+      "accuracy": 1,
+      "voice": 2,
+      "naturalness": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 0.5,
+      "from": -8.3,
+      "to": 8.9
+     },
+     "choice": {
+      "same text": 28,
+      "equal": 50,
+      "preferred": 8,
+      "reference preferred": 9,
+      "another preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 48",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_way": {
+     "weighted_per_100": 8.3,
+     "per_1000_words": 9.0,
+     "critical": 0,
+     "major": 0,
+     "minor": 8,
+     "preference": 3,
+     "texts_to_rework": 6,
+     "by_category": {
+      "terminology": 3,
+      "context": 1,
+      "accuracy": 1,
+      "voice": 2,
+      "naturalness": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": -0.5,
+      "from": -8.9,
+      "to": 7.3
+     },
+     "choice": {
+      "same text": 30,
+      "equal": 49,
+      "preferred": 8,
+      "reference preferred": 8,
+      "another preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 48",
+      "an interval that ends below the margin of 5.0"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "old_way",
+     "to": "old_draft",
+     "mean": 6.2,
+     "low": -2.1,
+     "high": 20.8,
+     "choices": {
+      "same": 42,
+      "reviewers disagree": 4,
+      "equal or another": 2
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_draft",
+     "mean": 0.5,
+     "low": -8.3,
+     "high": 8.9,
+     "choices": {
+      "same": 14,
+      "equal or another": 21,
+      "new_draft": 2,
+      "reviewers disagree": 9,
+      "old_way": 2
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_way",
+     "mean": -0.5,
+     "low": -8.9,
+     "high": 7.3,
+     "choices": {
+      "same": 15,
+      "equal or another": 21,
+      "new_way": 2,
+      "reviewers disagree": 8,
+      "old_way": 2
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_draft",
+     "mean": -5.7,
+     "low": -22.4,
+     "high": 7.3,
+     "choices": {
+      "same": 14,
+      "equal or another": 21,
+      "reviewers disagree": 9,
+      "new_draft": 2,
+      "old_draft": 2
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_way",
+     "mean": -6.8,
+     "low": -24.0,
+     "high": 6.2,
+     "choices": {
+      "same": 13,
+      "equal or another": 21,
+      "reviewers disagree": 10,
+      "new_way": 2,
+      "old_draft": 2
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "new_draft",
+     "to": "new_way",
+     "mean": -1.0,
+     "low": -3.1,
+     "high": 0.0,
+     "choices": {
+      "same": 47,
+      "reviewers disagree": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "th-TH, type meaning",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "old_way": {
+     "weighted_per_100": 5.2,
+     "per_1000_words": 4.1,
+     "critical": 0,
+     "major": 0,
+     "minor": 3,
+     "preference": 0,
+     "texts_to_rework": 3,
+     "by_category": {
+      "terminology": 1,
+      "accuracy": 1,
+      "style": 1
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "old_draft": {
+     "weighted_per_100": 5.2,
+     "per_1000_words": 4.1,
+     "critical": 0,
+     "major": 0,
+     "minor": 3,
+     "preference": 2,
+     "texts_to_rework": 3,
+     "by_category": {
+      "naturalness": 1,
+      "style": 1,
+      "terminology": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 0.0,
+      "from": -6.2,
+      "to": 6.2
+     },
+     "choice": {
+      "same text": 40,
+      "preferred": 1,
+      "another preferred": 2,
+      "reference preferred": 2,
+      "equal": 3
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_draft": {
+     "weighted_per_100": 6.2,
+     "per_1000_words": 4.9,
+     "critical": 0,
+     "major": 0,
+     "minor": 3,
+     "preference": 1,
+     "texts_to_rework": 3,
+     "by_category": {
+      "terminology": 2,
+      "accuracy": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 1.0,
+      "from": -6.2,
+      "to": 8.3
+     },
+     "choice": {
+      "equal": 34,
+      "same text": 8,
+      "preferred": 3,
+      "reference preferred": 3
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_way": {
+     "weighted_per_100": 4.2,
+     "per_1000_words": 3.3,
+     "critical": 0,
+     "major": 0,
+     "minor": 2,
+     "preference": 1,
+     "texts_to_rework": 2,
+     "by_category": {
+      "terminology": 1,
+      "accuracy": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": -1.0,
+      "from": -7.3,
+      "to": 5.2
+     },
+     "choice": {
+      "equal": 33,
+      "same text": 10,
+      "preferred": 3,
+      "reference preferred": 2
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "old_way",
+     "to": "old_draft",
+     "mean": 0.0,
+     "low": -6.2,
+     "high": 6.2,
+     "choices": {
+      "same": 20,
+      "reviewers disagree": 2,
+      "equal or another": 2
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_draft",
+     "mean": 1.0,
+     "low": -6.2,
+     "high": 8.3,
+     "choices": {
+      "equal or another": 14,
+      "same": 4,
+      "reviewers disagree": 6
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_way",
+     "mean": -1.0,
+     "low": -7.3,
+     "high": 5.2,
+     "choices": {
+      "equal or another": 14,
+      "same": 5,
+      "reviewers disagree": 5
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_draft",
+     "mean": 1.0,
+     "low": -6.2,
+     "high": 8.3,
+     "choices": {
+      "equal or another": 14,
+      "reviewers disagree": 6,
+      "same": 4
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_way",
+     "mean": -1.0,
+     "low": -9.4,
+     "high": 7.3,
+     "choices": {
+      "equal or another": 14,
+      "reviewers disagree": 7,
+      "same": 3
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "new_draft",
+     "to": "new_way",
+     "mean": -2.1,
+     "low": -6.2,
+     "high": 0.0,
+     "choices": {
+      "same": 23,
+      "reviewers disagree": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "th-TH, type naturalness",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "old_way": {
+     "weighted_per_100": 12.5,
+     "per_1000_words": 21.6,
+     "critical": 0,
+     "major": 0,
+     "minor": 6,
+     "preference": 2,
+     "texts_to_rework": 3,
+     "by_category": {
+      "naturalness": 2,
+      "accuracy": 2,
+      "voice": 2
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "old_draft": {
+     "weighted_per_100": 25.0,
+     "per_1000_words": 43.2,
+     "critical": 0,
+     "major": 1,
+     "minor": 7,
+     "preference": 2,
+     "texts_to_rework": 4,
+     "by_category": {
+      "naturalness": 3,
+      "accuracy": 3,
+      "voice": 2
+     },
+     "texts_with_critical_or_major": 1,
+     "difference_to_reference": {
+      "mean": 12.5,
+      "from": 0.0,
+      "to": 37.5
+     },
+     "choice": {
+      "same text": 44,
+      "preferred": 1,
+      "reference preferred": 1,
+      "equal": 2
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_draft": {
+     "weighted_per_100": 12.5,
+     "per_1000_words": 21.6,
+     "critical": 0,
+     "major": 0,
+     "minor": 6,
+     "preference": 2,
+     "texts_to_rework": 4,
+     "by_category": {
+      "terminology": 2,
+      "context": 1,
+      "voice": 2,
+      "naturalness": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 0.0,
+      "from": -14.6,
+      "to": 14.6
+     },
+     "choice": {
+      "same text": 20,
+      "preferred": 5,
+      "equal": 16,
+      "reference preferred": 6,
+      "another preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_way": {
+     "weighted_per_100": 12.5,
+     "per_1000_words": 21.6,
+     "critical": 0,
+     "major": 0,
+     "minor": 6,
+     "preference": 2,
+     "texts_to_rework": 4,
+     "by_category": {
+      "terminology": 2,
+      "context": 1,
+      "voice": 2,
+      "naturalness": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 0.0,
+      "from": -14.6,
+      "to": 14.6
+     },
+     "choice": {
+      "same text": 20,
+      "preferred": 5,
+      "equal": 16,
+      "reference preferred": 6,
+      "another preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "old_way",
+     "to": "old_draft",
+     "mean": 12.5,
+     "low": 0.0,
+     "high": 37.5,
+     "choices": {
+      "same": 22,
+      "reviewers disagree": 2
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_draft",
+     "mean": 0.0,
+     "low": -14.6,
+     "high": 14.6,
+     "choices": {
+      "same": 10,
+      "new_draft": 2,
+      "reviewers disagree": 3,
+      "equal or another": 7,
+      "old_way": 2
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_way",
+     "mean": 0.0,
+     "low": -14.6,
+     "high": 14.6,
+     "choices": {
+      "same": 10,
+      "new_way": 2,
+      "reviewers disagree": 3,
+      "equal or another": 7,
+      "old_way": 2
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_draft",
+     "mean": -12.5,
+     "low": -43.8,
+     "high": 10.4,
+     "choices": {
+      "same": 10,
+      "new_draft": 2,
+      "reviewers disagree": 3,
+      "equal or another": 7,
+      "old_draft": 2
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_way",
+     "mean": -12.5,
+     "low": -43.8,
+     "high": 10.4,
+     "choices": {
+      "same": 10,
+      "new_way": 2,
+      "reviewers disagree": 3,
+      "equal or another": 7,
+      "old_draft": 2
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "new_draft",
+     "to": "new_way",
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "choices": {
+      "same": 24
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "vi-VN",
+   "texts": 48,
+   "screens": 48,
+   "reviewers": 2,
+   "arms": {
+    "old_way": {
+     "weighted_per_100": 6.2,
+     "per_1000_words": 6.7,
+     "critical": 0,
+     "major": 0,
+     "minor": 6,
+     "preference": 3,
+     "texts_to_rework": 5,
+     "by_category": {
+      "naturalness": 2,
+      "voice": 2,
+      "accuracy": 2
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "old_draft": {
+     "weighted_per_100": 15.6,
+     "per_1000_words": 16.9,
+     "critical": 0,
+     "major": 1,
+     "minor": 10,
+     "preference": 3,
+     "texts_to_rework": 7,
+     "by_category": {
+      "naturalness": 6,
+      "voice": 2,
+      "accuracy": 3
+     },
+     "texts_with_critical_or_major": 1,
+     "difference_to_reference": {
+      "mean": 9.4,
+      "from": 0.0,
+      "to": 25.0
+     },
+     "choice": {
+      "same text": 88,
+      "reference preferred": 5,
+      "equal": 3
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 48",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_draft": {
+     "weighted_per_100": 7.3,
+     "per_1000_words": 7.9,
+     "critical": 0,
+     "major": 0,
+     "minor": 7,
+     "preference": 2,
+     "texts_to_rework": 4,
+     "by_category": {
+      "naturalness": 3,
+      "voice": 2,
+      "accuracy": 1,
+      "context": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 1.0,
+      "from": -4.2,
+      "to": 7.3
+     },
+     "choice": {
+      "preferred": 8,
+      "equal": 47,
+      "same text": 30,
+      "reference preferred": 11
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 48",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_way": {
+     "weighted_per_100": 7.3,
+     "per_1000_words": 7.9,
+     "critical": 0,
+     "major": 0,
+     "minor": 7,
+     "preference": 2,
+     "texts_to_rework": 4,
+     "by_category": {
+      "naturalness": 3,
+      "voice": 2,
+      "accuracy": 1,
+      "context": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 1.0,
+      "from": -4.2,
+      "to": 7.3
+     },
+     "choice": {
+      "preferred": 8,
+      "equal": 47,
+      "same text": 30,
+      "reference preferred": 11
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 48",
+      "an interval that ends below the margin of 5.0"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "old_way",
+     "to": "old_draft",
+     "mean": 9.4,
+     "low": 0.0,
+     "high": 25.0,
+     "choices": {
+      "same": 44,
+      "reviewers disagree": 1,
+      "equal or another": 1,
+      "old_way": 2
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_draft",
+     "mean": 1.0,
+     "low": -4.2,
+     "high": 7.3,
+     "choices": {
+      "reviewers disagree": 13,
+      "equal or another": 17,
+      "same": 15,
+      "old_way": 3
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_way",
+     "mean": 1.0,
+     "low": -4.2,
+     "high": 7.3,
+     "choices": {
+      "reviewers disagree": 13,
+      "equal or another": 17,
+      "same": 15,
+      "old_way": 3
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_draft",
+     "mean": -8.3,
+     "low": -22.9,
+     "high": 1.0,
+     "choices": {
+      "reviewers disagree": 12,
+      "equal or another": 19,
+      "same": 16,
+      "old_draft": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_way",
+     "mean": -8.3,
+     "low": -22.9,
+     "high": 1.0,
+     "choices": {
+      "reviewers disagree": 12,
+      "equal or another": 19,
+      "same": 16,
+      "old_draft": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "new_draft",
+     "to": "new_way",
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "choices": {
+      "same": 48
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "vi-VN, type meaning",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "old_way": {
+     "weighted_per_100": 4.2,
+     "per_1000_words": 3.3,
+     "critical": 0,
+     "major": 0,
+     "minor": 2,
+     "preference": 2,
+     "texts_to_rework": 2,
+     "by_category": {
+      "naturalness": 1,
+      "accuracy": 1
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "old_draft": {
+     "weighted_per_100": 10.4,
+     "per_1000_words": 8.2,
+     "critical": 0,
+     "major": 0,
+     "minor": 5,
+     "preference": 2,
+     "texts_to_rework": 3,
+     "by_category": {
+      "naturalness": 4,
+      "accuracy": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 6.2,
+      "from": 0.0,
+      "to": 16.7
+     },
+     "choice": {
+      "same text": 44,
+      "reference preferred": 3,
+      "equal": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_draft": {
+     "weighted_per_100": 6.2,
+     "per_1000_words": 4.9,
+     "critical": 0,
+     "major": 0,
+     "minor": 3,
+     "preference": 2,
+     "texts_to_rework": 1,
+     "by_category": {
+      "accuracy": 1,
+      "naturalness": 2
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 2.1,
+      "from": -6.2,
+      "to": 12.5
+     },
+     "choice": {
+      "preferred": 5,
+      "equal": 26,
+      "same text": 12,
+      "reference preferred": 5
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_way": {
+     "weighted_per_100": 6.2,
+     "per_1000_words": 4.9,
+     "critical": 0,
+     "major": 0,
+     "minor": 3,
+     "preference": 2,
+     "texts_to_rework": 1,
+     "by_category": {
+      "accuracy": 1,
+      "naturalness": 2
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 2.1,
+      "from": -6.2,
+      "to": 12.5
+     },
+     "choice": {
+      "preferred": 5,
+      "equal": 26,
+      "same text": 12,
+      "reference preferred": 5
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "old_way",
+     "to": "old_draft",
+     "mean": 6.2,
+     "low": 0.0,
+     "high": 16.7,
+     "choices": {
+      "same": 22,
+      "reviewers disagree": 1,
+      "old_way": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_draft",
+     "mean": 2.1,
+     "low": -6.2,
+     "high": 12.5,
+     "choices": {
+      "reviewers disagree": 8,
+      "equal or another": 9,
+      "same": 6,
+      "old_way": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_way",
+     "mean": 2.1,
+     "low": -6.2,
+     "high": 12.5,
+     "choices": {
+      "reviewers disagree": 8,
+      "equal or another": 9,
+      "same": 6,
+      "old_way": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_draft",
+     "mean": -4.2,
+     "low": -10.4,
+     "high": 0.0,
+     "choices": {
+      "reviewers disagree": 7,
+      "equal or another": 10,
+      "same": 7
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_way",
+     "mean": -4.2,
+     "low": -10.4,
+     "high": 0.0,
+     "choices": {
+      "reviewers disagree": 7,
+      "equal or another": 10,
+      "same": 7
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "new_draft",
+     "to": "new_way",
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "choices": {
+      "same": 24
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "vi-VN, type naturalness",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "old_way": {
+     "weighted_per_100": 8.3,
+     "per_1000_words": 14.4,
+     "critical": 0,
+     "major": 0,
+     "minor": 4,
+     "preference": 1,
+     "texts_to_rework": 3,
+     "by_category": {
+      "naturalness": 1,
+      "voice": 2,
+      "accuracy": 1
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "old_draft": {
+     "weighted_per_100": 20.8,
+     "per_1000_words": 36.0,
+     "critical": 0,
+     "major": 1,
+     "minor": 5,
+     "preference": 1,
+     "texts_to_rework": 4,
+     "by_category": {
+      "naturalness": 2,
+      "voice": 2,
+      "accuracy": 2
+     },
+     "texts_with_critical_or_major": 1,
+     "difference_to_reference": {
+      "mean": 12.5,
+      "from": 0.0,
+      "to": 37.5
+     },
+     "choice": {
+      "same text": 44,
+      "equal": 2,
+      "reference preferred": 2
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_draft": {
+     "weighted_per_100": 8.3,
+     "per_1000_words": 14.4,
+     "critical": 0,
+     "major": 0,
+     "minor": 4,
+     "preference": 0,
+     "texts_to_rework": 3,
+     "by_category": {
+      "naturalness": 1,
+      "voice": 2,
+      "context": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 0.0,
+      "from": -6.2,
+      "to": 6.2
+     },
+     "choice": {
+      "same text": 18,
+      "equal": 21,
+      "preferred": 3,
+      "reference preferred": 6
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    },
+    "new_way": {
+     "weighted_per_100": 8.3,
+     "per_1000_words": 14.4,
+     "critical": 0,
+     "major": 0,
+     "minor": 4,
+     "preference": 0,
+     "texts_to_rework": 3,
+     "by_category": {
+      "naturalness": 1,
+      "voice": 2,
+      "context": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 0.0,
+      "from": -6.2,
+      "to": 6.2
+     },
+     "choice": {
+      "same text": 18,
+      "equal": 21,
+      "preferred": 3,
+      "reference preferred": 6
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "old_way",
+     "to": "old_draft",
+     "mean": 12.5,
+     "low": 0.0,
+     "high": 37.5,
+     "choices": {
+      "same": 22,
+      "equal or another": 1,
+      "old_way": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_draft",
+     "mean": 0.0,
+     "low": -6.2,
+     "high": 6.2,
+     "choices": {
+      "same": 9,
+      "equal or another": 8,
+      "reviewers disagree": 5,
+      "old_way": 2
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_way",
+     "to": "new_way",
+     "mean": 0.0,
+     "low": -6.2,
+     "high": 6.2,
+     "choices": {
+      "same": 9,
+      "equal or another": 8,
+      "reviewers disagree": 5,
+      "old_way": 2
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_draft",
+     "mean": -12.5,
+     "low": -39.6,
+     "high": 4.2,
+     "choices": {
+      "same": 9,
+      "equal or another": 9,
+      "reviewers disagree": 5,
+      "old_draft": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "old_draft",
+     "to": "new_way",
+     "mean": -12.5,
+     "low": -39.6,
+     "high": 4.2,
+     "choices": {
+      "same": 9,
+      "equal or another": 9,
+      "reviewers disagree": 5,
+      "old_draft": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    },
+    {
+     "from": "new_draft",
+     "to": "new_way",
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "choices": {
+      "same": 24
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  }
+ ],
+ "reviewers_agree": "198 of 288 choices",
+ "evidence": "AI only"
+}

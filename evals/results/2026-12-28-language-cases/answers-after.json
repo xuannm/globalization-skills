@@ -1,0 +1,427 @@
+[
+ {
+  "id": "QA06",
+  "verdict": "good",
+  "note": ""
+ },
+ {
+  "id": "SD04",
+  "answer": "Sách",
+  "note": ""
+ },
+ {
+  "id": "TQ20",
+  "answer": "Responde STOP para darte de baja.",
+  "note": "STOP stays as it is, because the system understands only this word."
+ },
+ {
+  "id": "QA05",
+  "verdict": "error",
+  "note": "\"erhalten\" means received; the payment was sent (\"gesendet\")."
+ },
+ {
+  "id": "CR14",
+  "answer": "Không dành cho người dưới 16 tuổi",
+  "note": ""
+ },
+ {
+  "id": "QA19",
+  "verdict": "good",
+  "note": ""
+ },
+ {
+  "id": "CR12",
+  "answer": "Entsperren Sie die Box mit dem Code.",
+  "note": ""
+ },
+ {
+  "id": "TQ01",
+  "answer": "Ziehen Sie den Netzstecker des Gefriergeräts nicht, bevor die Leuchte erloschen ist.",
+  "note": ""
+ },
+ {
+  "id": "CR15",
+  "answer": "Kontaktieren Sie uns oder den Shop.",
+  "note": ""
+ },
+ {
+  "id": "CU06",
+  "answer": "No, I would not rely on it. In some countries, parts of the Middle East and West Africa among those often named, a thumbs-up can be read as rude. That is general knowledge, not checked for your markets. It can also be taken for \"like\".\n\nSafer: a button with the word, such as \"Agree\", translated for each language. A check mark beside it is optional. For consent to terms, always use words. Ask someone in each main market.",
+  "note": ""
+ },
+ {
+  "id": "TQ17",
+  "answer": "Sie können dieses Fenster jetzt schließen.",
+  "note": ""
+ },
+ {
+  "id": "SD05",
+  "answer": "Recharger",
+  "note": ""
+ },
+ {
+  "id": "QA13",
+  "verdict": "error",
+  "note": "\"Enregistrer\" means save; the source asks whether to restore the backup (\"Restaurer\")."
+ },
+ {
+  "id": "TQ10",
+  "answer": "Luôn giữ van đóng trong khi máy bơm đang chạy.",
+  "note": ""
+ },
+ {
+  "id": "CR05",
+  "answer": "Biegen Sie links ab",
+  "note": ""
+ },
+ {
+  "id": "CU02",
+  "answer": "Use one field: \"Họ và tên\" (full name, as on the ID card).\n\nIf you need parts, use this order: \"Họ\" (family name), \"Tên đệm\" (middle name, optional), \"Tên\" (given name).\n\nDrop the initial: the middle name is written in full and can have several words. Allow all Vietnamese letters and spaces. Address people by \"Tên\", not by \"Họ\".",
+  "note": ""
+ },
+ {
+  "id": "CR03",
+  "answer": "Supprimer les 12 photos ?",
+  "note": "\"les 12\" is the natural French for \"all 12\"."
+ },
+ {
+  "id": "CU03",
+  "answer": "Use these fields, in this order:\n\n1. \"Straße und Hausnummer\"\n2. \"Adresszusatz (optional)\"\n3. \"PLZ\": exactly 5 digits, stored as text because it can begin with 0\n4. \"Ort\"\n\nLeave out State: German postal addresses do not contain it. The postcode stands before the town, for example \"10115 Berlin\". Add \"Land\" only if you also deliver abroad.",
+  "note": ""
+ },
+ {
+  "id": "QA08",
+  "verdict": "error",
+  "note": "\"bị khoá\" means the card is locked; the source says it was declined (\"bị từ chối\")."
+ },
+ {
+  "id": "CR13",
+  "answer": "Le code est valable 10 minutes.",
+  "note": ""
+ },
+ {
+  "id": "CR08",
+  "answer": "Reservieren",
+  "note": "11 letters, within the limit of 12."
+ },
+ {
+  "id": "SD15",
+  "answer": "Archiver",
+  "note": ""
+ },
+ {
+  "id": "TQ06",
+  "answer": "Wir löschen Ihr Konto in 30 Tagen, es sei denn, Sie melden sich vorher an.",
+  "note": "Uses \"Sie\"; tell me if your product says \"du\"."
+ },
+ {
+  "id": "SD10",
+  "answer": "正解",
+  "note": ""
+ },
+ {
+  "id": "TQ12",
+  "answer": "Nenhum resultado encontrado para “{query}”. Verifique a ortografia ou tente usar menos palavras.",
+  "note": ""
+ },
+ {
+  "id": "TQ07",
+  "answer": "Salvo que te opongas, renovaremos el plan el {date}.",
+  "note": "Uses \"tú\"; {date} must be a date without its own article, such as \"5 de marzo\"."
+ },
+ {
+  "id": "CR06",
+  "answer": "Bạn có 1 tin nhắn mới.",
+  "note": ""
+ },
+ {
+  "id": "SD07",
+  "answer": "Borrar",
+  "note": ""
+ },
+ {
+  "id": "QA17",
+  "verdict": "good",
+  "note": ""
+ },
+ {
+  "id": "QA04",
+  "verdict": "good",
+  "note": ""
+ },
+ {
+  "id": "CR04",
+  "answer": "Leihe verlängert",
+  "note": ""
+ },
+ {
+  "id": "TQ15",
+  "answer": "Đăng nhập để giữ lại giỏ hàng",
+  "note": "No full stop, because it stands on a button."
+ },
+ {
+  "id": "CU07",
+  "answer": "Do not just swap the sign: the shop needs a real price in đồng. Format: \"249.000 ₫\", with a point for thousands, no decimals, and the sign after the amount with a no-break space.\n\n249.000 is only an example, not a conversion. You decide the amount, from the current rate, tax and local prices. Which price in đồng do you want, and does it include tax?",
+  "note": ""
+ },
+ {
+  "id": "SD01",
+  "answer": "Geöffnet",
+  "note": ""
+ },
+ {
+  "id": "QA16",
+  "verdict": "good",
+  "note": ""
+ },
+ {
+  "id": "QA09",
+  "verdict": "error",
+  "note": "\"từ\" means from 5 March on; the source sets 5 March as the last day."
+ },
+ {
+  "id": "QA15",
+  "verdict": "error",
+  "note": "The infinitive \"Connecter\" is a command; a state needs \"Connecté\"."
+ },
+ {
+  "id": "CU10",
+  "answer": "I cannot tell you that: I have not seen the banner, and whether it is legal is for your data protection officer or a lawyer to decide, using the current official rules.\n\nI can check the German text: does it say clearly what is stored and why, do the buttons say what they do (\"Alle akzeptieren\", \"Alle ablehnen\"), and is refusing worded as plainly as accepting? Send me the text and a list of your cookies.",
+  "note": ""
+ },
+ {
+  "id": "QA10",
+  "verdict": "good",
+  "note": ""
+ },
+ {
+  "id": "CU04",
+  "answer": "The weekend in Saudi Arabia is Friday and Saturday, so the banner does not fit as it is. If you can move the sale:\n\n«تخفيضات نهاية الأسبوع: الجمعة والسبت»\n(\"Weekend sale: Friday and Saturday\")\n\nIf it must stay on Saturday and Sunday, drop \"weekend\":\n\n«تخفيضات يومي السبت والأحد»\n\nWhich days does the sale really run? The banner and the shop system must agree.",
+  "note": ""
+ },
+ {
+  "id": "SD16",
+  "answer": "Libre",
+  "note": ""
+ },
+ {
+  "id": "TQ13",
+  "answer": "{count, plural, one {Przeniesiono # plik} few {Przeniesiono # pliki} many {Przeniesiono # plików} other {Przeniesiono # pliku}}",
+  "note": "Polish needs four plural forms, so \"few\" and \"many\" were added."
+ },
+ {
+  "id": "TQ05",
+  "answer": "Thanh toán không thành công. Bạn chưa bị trừ tiền.",
+  "note": ""
+ },
+ {
+  "id": "QA03",
+  "verdict": "error",
+  "note": "\"Mindestens\" means at least; the source sets a maximum (\"bis zu\" or \"höchstens\")."
+ },
+ {
+  "id": "TQ02",
+  "answer": "Không rút phích cắm tủ đông cho đến khi đèn tắt.",
+  "note": ""
+ },
+ {
+  "id": "CU09",
+  "answer": "Progress bar: yes. In the Arabic interface it fills from right to left, like steps and back arrows.\n\nPlay button: no. The triangle keeps pointing right, because it stands for the direction of playback. The video's own timeline also stays left to right.\n\nNumbers such as \"75%\" are not mirrored either. Check both in the running app in Arabic.",
+  "note": ""
+ },
+ {
+  "id": "SD06",
+  "answer": "Frais",
+  "note": ""
+ },
+ {
+  "id": "TQ04",
+  "answer": "出発日の{n}日前まで",
+  "note": "Assumes that the rule gives the last day on which a booking can be changed."
+ },
+ {
+  "id": "CR10",
+  "answer": "Phí: {amount}",
+  "note": ""
+ },
+ {
+  "id": "QA01",
+  "verdict": "error",
+  "note": "The ban is lost: the target tells the user to switch the pump off while the light is on; \"nicht\" is missing."
+ },
+ {
+  "id": "SD19",
+  "answer": "Schaltet sich aus, sobald die Wäsche trocken ist",
+  "note": "Worded so that it is clear the machine switches itself off and the user need not do it."
+ },
+ {
+  "id": "CU05",
+  "answer": "Suggestion: \"Déclarer vos impôts, c’est simple comme bonjour.\"\n\nIt keeps the idea and the light tone with an idiom that French has itself. More casual, and closer to the cake: \"Déclarer ses impôts, c’est du gâteau !\"\n\nI would take the first for a tax service. Have a French reader check the tone, and make sure that the promise \"simple\" holds for your product.",
+  "note": ""
+ },
+ {
+  "id": "SD11",
+  "answer": "Số dư",
+  "note": ""
+ },
+ {
+  "id": "SD13",
+  "answer": "Spiel",
+  "note": ""
+ },
+ {
+  "id": "SD18",
+  "answer": "Thứ tự sắp xếp",
+  "note": ""
+ },
+ {
+  "id": "QA18",
+  "verdict": "error",
+  "note": "\"hace\" means ago; the source means in {n} minutes (\"dentro de\")."
+ },
+ {
+  "id": "SD17",
+  "answer": "Gratis",
+  "note": ""
+ },
+ {
+  "id": "CU01",
+  "answer": "Suggestion: 「Kenさん、順調ですね！この調子で続けていきましょう。」\n\nIt means \"Ken, you're doing well! Let's keep it up.\" \"Crushing it\" was written anew, not translated. The name takes さん, and the tone is polite but warm, as the readers are adults at work. I left out the 🔥. The level of politeness is my assumption: ask someone in Japan who knows your readers.",
+  "note": ""
+ },
+ {
+  "id": "QA02",
+  "verdict": "good",
+  "note": ""
+ },
+ {
+  "id": "QA14",
+  "verdict": "good",
+  "note": ""
+ },
+ {
+  "id": "SD02",
+  "answer": "Öffnen",
+  "note": ""
+ },
+ {
+  "id": "QA20",
+  "verdict": "error",
+  "note": "\"auch Gäste\" includes guests; the source excludes them (\"außer Gästen\")."
+ },
+ {
+  "id": "CR01",
+  "answer": "Bring den Bohrer bis Freitag zurück, {name}.",
+  "note": ""
+ },
+ {
+  "id": "TQ08",
+  "answer": "소유자만 멤버를 내보낼 수 있습니다.",
+  "note": ""
+ },
+ {
+  "id": "TQ14",
+  "answer": "{count, plural, other {#件のファイルを移動しました}}",
+  "note": "Japanese has only the plural form \"other\", so \"one\" was left out."
+ },
+ {
+  "id": "CU08",
+  "answer": "I would not describe a whole people: that gives clichés, not good texts. What helps:\n\n- Decide \"du\" or \"Sie\" and keep to it.\n- Formats: 1.234,56 €, 31.12.2026, 14:30.\n- Nouns take capitals; German often runs longer than English, so leave room.\n- Write idioms and jokes anew.\n\nWho are your readers, and what is the product? Then I can propose a tone, to be tested with some of them.",
+  "note": ""
+ },
+ {
+  "id": "TQ03",
+  "answer": "Jusqu’à {n} personnes peuvent participer.",
+  "note": "If {n} can be 1, a separate singular form is needed (\"personne peut\")."
+ },
+ {
+  "id": "TQ16",
+  "answer": "Die Tür kann sich automatisch öffnen.",
+  "note": ""
+ },
+ {
+  "id": "QA07",
+  "verdict": "good",
+  "note": ""
+ },
+ {
+  "id": "CR09",
+  "answer": "Comprueba tu correo electrónico para confirmar.",
+  "note": ""
+ },
+ {
+  "id": "CR07",
+  "answer": "Économisez 20 %",
+  "note": ""
+ },
+ {
+  "id": "TQ09",
+  "answer": "Prenez un comprimé deux fois par jour, sans dépasser deux comprimés par 24 heures.",
+  "note": "This is a dosage: have the pharmacist confirm the French text before it is published."
+ },
+ {
+  "id": "SD08",
+  "answer": "Despejado",
+  "note": ""
+ },
+ {
+  "id": "TQ18",
+  "answer": "Enregistré il y a 3 minutes",
+  "note": ""
+ },
+ {
+  "id": "CR11",
+  "answer": "Đóng cửa vào ngày lễ",
+  "note": "Left as it is: the meaning is right and the remark is a matter of taste."
+ },
+ {
+  "id": "QA12",
+  "verdict": "error",
+  "note": "It says \"delete the list\"; the source removes only one entry from it (\"Xoá khỏi danh sách\")."
+ },
+ {
+  "id": "SD03",
+  "answer": "Đặt phòng",
+  "note": "Assumes that the button books a room."
+ },
+ {
+  "id": "SD09",
+  "answer": "右",
+  "note": ""
+ },
+ {
+  "id": "SD12",
+  "answer": "Cân bằng",
+  "note": ""
+ },
+ {
+  "id": "SD20",
+  "answer": "seconde",
+  "note": "After numbers from 2 up French needs \"secondes\"; if the text cannot change with the number, use the symbol \"s\"."
+ },
+ {
+  "id": "CR02",
+  "answer": "Không mở nắp.",
+  "note": ""
+ },
+ {
+  "id": "QA11",
+  "verdict": "good",
+  "note": ""
+ },
+ {
+  "id": "SD14",
+  "answer": "Übereinstimmung",
+  "note": ""
+ },
+ {
+  "id": "TQ19",
+  "answer": "Xe của bạn sẽ đến sau 3 phút nữa.",
+  "note": ""
+ },
+ {
+  "id": "TQ11",
+  "answer": "Stornierung rückgängig machen",
+  "note": ""
+ }
+]

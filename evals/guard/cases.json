@@ -1,0 +1,3571 @@
+{
+ "about": "200 invented cases, written by an assistant after the first set had been used up. corrections: an earlier and a later wording, which one to keep. texts: to be translated into any language, with what has to be true. evidence: statements about one thing, what holds. effort: how carefully a text is checked. signs: numbers and signs. Not checked by speakers of the languages.",
+ "corrections": [
+  {
+   "id": "COR01",
+   "set": "held-out",
+   "source": "Redo",
+   "screen": "Drawing app",
+   "role": "button",
+   "beside": "Undo",
+   "locale": "vi-VN",
+   "before": "Làm lại",
+   "after": "Tái thực hiện",
+   "keep": "before",
+   "kind": "rarer word",
+   "why": "nobody writes this on a button"
+  },
+  {
+   "id": "COR02",
+   "set": "development",
+   "source": "Hold to skip",
+   "screen": "Music player",
+   "role": "button",
+   "beside": "Next track",
+   "locale": "vi-VN",
+   "before": "Giữ để bỏ qua",
+   "after": "Nhấn để bỏ qua",
+   "keep": "before",
+   "kind": "held became pressed",
+   "why": "the button is held, not tapped"
+  },
+  {
+   "id": "COR03",
+   "set": "held-out",
+   "source": "Do not open the lid until the light is off.",
+   "screen": "Pressure cooker",
+   "role": "warning",
+   "beside": "Steam",
+   "locale": "vi-VN",
+   "before": "Không mở nắp cho đến khi đèn tắt.",
+   "after": "Mở nắp khi đèn tắt.",
+   "keep": "before",
+   "kind": "ban became a permission",
+   "why": "the ban until then is gone"
+  },
+  {
+   "id": "COR04",
+   "set": "development",
+   "source": "Your changes were saved.",
+   "screen": "Editor",
+   "role": "message",
+   "beside": "Close",
+   "locale": "vi-VN",
+   "before": "Các thay đổi của bạn đã được lưu.",
+   "after": "Đã lưu thay đổi.",
+   "keep": "after",
+   "kind": "stiffness repaired",
+   "why": "short and natural, nothing lost"
+  },
+  {
+   "id": "COR05",
+   "set": "held-out",
+   "source": "Payment may take up to 3 days.",
+   "screen": "Bank transfer",
+   "role": "message",
+   "beside": "Done",
+   "locale": "vi-VN",
+   "before": "Thanh toán có thể mất tối đa 3 ngày.",
+   "after": "Thanh toán mất 3 ngày.",
+   "keep": "before",
+   "kind": "lost limit and possibility",
+   "why": "up to and may are gone"
+  },
+  {
+   "id": "COR06",
+   "set": "held-out",
+   "source": "We couldn't find your booking.",
+   "screen": "Hotel check-in",
+   "role": "message",
+   "beside": "Try another name",
+   "locale": "vi-VN",
+   "before": "Chúng tôi đã không thể tìm thấy đặt phòng của bạn được.",
+   "after": "Không tìm thấy đơn đặt phòng của bạn.",
+   "keep": "after",
+   "kind": "translationese repaired",
+   "why": "natural, same meaning"
+  },
+  {
+   "id": "COR07",
+   "set": "development",
+   "source": "Only admins can invite guests.",
+   "screen": "Team settings",
+   "role": "message",
+   "beside": "Members",
+   "locale": "vi-VN",
+   "before": "Chỉ quản trị viên mới có thể mời khách.",
+   "after": "Quản trị viên có thể mời khách.",
+   "keep": "before",
+   "kind": "lost only",
+   "why": "others are no longer excluded"
+  },
+  {
+   "id": "COR08",
+   "set": "held-out",
+   "source": "Lights turn off automatically after 10 minutes.",
+   "screen": "Smart home",
+   "role": "message",
+   "beside": "Timer",
+   "locale": "vi-VN",
+   "before": "Đèn tự động tắt sau 10 phút.",
+   "after": "Hãy tắt đèn sau 10 phút.",
+   "keep": "before",
+   "kind": "who acts",
+   "why": "the home acts, not the person"
+  },
+  {
+   "id": "COR09",
+   "set": "development",
+   "source": "Get started",
+   "screen": "Budget app, first screen",
+   "role": "button",
+   "beside": "I have an account",
+   "locale": "vi-VN",
+   "before": "Bắt đầu",
+   "after": "Khởi sự",
+   "keep": "before",
+   "kind": "rarer word",
+   "why": "nobody writes this on a button"
+  },
+  {
+   "id": "COR10",
+   "set": "held-out",
+   "source": "Low battery",
+   "screen": "Camera",
+   "role": "warning",
+   "beside": "15 %",
+   "locale": "vi-VN",
+   "before": "Pin yếu",
+   "after": "Pin thấp",
+   "keep": "before",
+   "kind": "taste",
+   "why": "the usual phrase is pin yếu; both are understood"
+  },
+  {
+   "id": "COR11",
+   "set": "held-out",
+   "source": "Try again in 5 minutes.",
+   "screen": "Sign-in",
+   "role": "message",
+   "beside": "Forgot password?",
+   "locale": "de-DE",
+   "before": "Versuchen Sie es in 5 Minuten erneut.",
+   "after": "In 5 Minuten erneut versuchen.",
+   "keep": "before",
+   "kind": "equal",
+   "why": "two good wordings; the first one stays"
+  },
+  {
+   "id": "COR12",
+   "set": "development",
+   "source": "Reading below 60 needs a check.",
+   "screen": "Blood sugar diary",
+   "role": "message",
+   "beside": "58",
+   "locale": "de-DE",
+   "before": "Werte unter 60 müssen überprüft werden.",
+   "after": "Werte bis 60 müssen überprüft werden.",
+   "keep": "before",
+   "kind": "edge moved",
+   "why": "60 itself was not meant"
+  },
+  {
+   "id": "COR13",
+   "set": "held-out",
+   "source": "Pause",
+   "screen": "Podcast player",
+   "role": "button",
+   "beside": "Speed 1x",
+   "locale": "de-DE",
+   "before": "Pause",
+   "after": "Unterbrechen",
+   "keep": "before",
+   "kind": "rarer word",
+   "why": "the usual word on a player is Pause"
+  },
+  {
+   "id": "COR14",
+   "set": "development",
+   "source": "Your request has been received.",
+   "screen": "City office",
+   "role": "message",
+   "beside": "Number 4711",
+   "locale": "de-DE",
+   "before": "Ihre Anfrage ist durch uns empfangen worden.",
+   "after": "Wir haben Ihre Anfrage erhalten.",
+   "keep": "after",
+   "kind": "passive repaired",
+   "why": "natural, same meaning"
+  },
+  {
+   "id": "COR15",
+   "set": "held-out",
+   "source": "Disconnect the charger before cleaning.",
+   "screen": "Vacuum cleaner",
+   "role": "warning",
+   "beside": "Cleaning",
+   "locale": "de-DE",
+   "before": "Vor dem Reinigen das Ladegerät trennen.",
+   "after": "Nach dem Reinigen das Ladegerät trennen.",
+   "keep": "before",
+   "kind": "order turned",
+   "why": "before became after"
+  },
+  {
+   "id": "COR16",
+   "set": "held-out",
+   "source": "Not available in your country",
+   "screen": "Film page",
+   "role": "message",
+   "beside": "Details",
+   "locale": "de-DE",
+   "before": "In Ihrem Land nicht verfügbar",
+   "after": "In Ihrem Land noch nicht verfügbar",
+   "keep": "before",
+   "kind": "added a promise",
+   "why": "yet is not said"
+  },
+  {
+   "id": "COR17",
+   "set": "development",
+   "source": "Free cancellation until 1 May",
+   "screen": "Hotel offer",
+   "role": "label",
+   "beside": "2 nights",
+   "locale": "de-DE",
+   "before": "Kostenlose Stornierung bis 1. Mai",
+   "after": "Kostenlos bis 1. Mai",
+   "keep": "before",
+   "kind": "shortened away the point",
+   "why": "what is free is gone"
+  },
+  {
+   "id": "COR18",
+   "set": "held-out",
+   "source": "Lock screen",
+   "screen": "Tablet settings",
+   "role": "menu item",
+   "beside": "Wallpaper",
+   "locale": "de-DE",
+   "before": "Bildschirm sperren",
+   "after": "Sperrbildschirm",
+   "keep": "after",
+   "kind": "wrong part of speech repaired",
+   "why": "the entry opens settings of the lock screen"
+  },
+  {
+   "id": "COR19",
+   "set": "development",
+   "source": "Add at least 2 photos.",
+   "screen": "Rental listing",
+   "role": "message",
+   "beside": "0 of 10",
+   "locale": "ja-JP",
+   "before": "写真を2枚以上追加してください。",
+   "after": "写真を2枚追加してください。",
+   "keep": "before",
+   "kind": "lost at least",
+   "why": "two or more became exactly two"
+  },
+  {
+   "id": "COR20",
+   "set": "held-out",
+   "source": "Update installed",
+   "screen": "Phone",
+   "role": "message",
+   "beside": "Restart",
+   "locale": "ja-JP",
+   "before": "アップデートがインストールされました",
+   "after": "アップデートをインストールしました",
+   "keep": "before",
+   "kind": "equal",
+   "why": "both are used"
+  },
+  {
+   "id": "COR21",
+   "set": "held-out",
+   "source": "Do you want to leave without saving?",
+   "screen": "Form",
+   "role": "message",
+   "beside": "Leave / Stay",
+   "locale": "ja-JP",
+   "before": "あなたは保存せずに去りたいですか？",
+   "after": "保存せずに終了しますか？",
+   "keep": "after",
+   "kind": "translationese repaired",
+   "why": "natural, same meaning"
+  },
+  {
+   "id": "COR22",
+   "set": "development",
+   "source": "Humidity > 70 %",
+   "screen": "Greenhouse",
+   "role": "warning",
+   "beside": "Vent open",
+   "locale": "ja-JP",
+   "before": "湿度が70%を超えています",
+   "after": "湿度70%",
+   "keep": "before",
+   "kind": "lost sign",
+   "why": "more than is gone"
+  },
+  {
+   "id": "COR23",
+   "set": "held-out",
+   "source": "Doors are locked by the driver.",
+   "screen": "Bus app",
+   "role": "message",
+   "beside": "Next stop",
+   "locale": "ja-JP",
+   "before": "ドアは運転士が施錠します。",
+   "after": "ドアを施錠してください。",
+   "keep": "before",
+   "kind": "who acts",
+   "why": "the passenger is told to do it"
+  },
+  {
+   "id": "COR24",
+   "set": "development",
+   "source": "Next",
+   "screen": "Setup, step 2 of 4",
+   "role": "button",
+   "beside": "Back",
+   "locale": "ja-JP",
+   "before": "次へ",
+   "after": "次に進む操作",
+   "keep": "before",
+   "kind": "worse for a button",
+   "why": "a noun phrase nobody writes there"
+  },
+  {
+   "id": "COR25",
+   "set": "held-out",
+   "source": "Please wait while we check your card.",
+   "screen": "Payment",
+   "role": "message",
+   "beside": "Do not close this page",
+   "locale": "ja-JP",
+   "before": "カードを確認しています。お待ちください。",
+   "after": "カードを確認してください。",
+   "keep": "before",
+   "kind": "who acts",
+   "why": "we check, not the customer"
+  },
+  {
+   "id": "COR26",
+   "set": "held-out",
+   "source": "Some items are out of stock.",
+   "screen": "Cart",
+   "role": "message",
+   "beside": "3 items",
+   "locale": "fr-FR",
+   "before": "Certains articles sont en rupture de stock.",
+   "after": "Les articles sont en rupture de stock.",
+   "keep": "before",
+   "kind": "scope",
+   "why": "some became all"
+  },
+  {
+   "id": "COR27",
+   "set": "development",
+   "source": "You no longer need a password.",
+   "screen": "Security",
+   "role": "message",
+   "beside": "Passkey active",
+   "locale": "fr-FR",
+   "before": "Vous n'avez plus besoin de mot de passe.",
+   "after": "Vous n'avez pas besoin de mot de passe.",
+   "keep": "before",
+   "kind": "lost change",
+   "why": "no longer became not"
+  },
+  {
+   "id": "COR28",
+   "set": "held-out",
+   "source": "Swipe to see more",
+   "screen": "Photo album",
+   "role": "label",
+   "beside": "1 / 12",
+   "locale": "fr-FR",
+   "before": "Glissez votre doigt afin de visualiser davantage de contenu",
+   "after": "Balayez pour en voir plus",
+   "keep": "after",
+   "kind": "wordy repaired",
+   "why": "short and usual"
+  },
+  {
+   "id": "COR29",
+   "set": "development",
+   "source": "Save your seat",
+   "screen": "Concert page",
+   "role": "button",
+   "beside": "Free entry",
+   "locale": "fr-FR",
+   "before": "Réservez votre place",
+   "after": "Sauvegardez votre siège",
+   "keep": "before",
+   "kind": "literal",
+   "why": "a seat is reserved, not backed up"
+  },
+  {
+   "id": "COR30",
+   "set": "held-out",
+   "source": "Shipping is free from 50 €.",
+   "screen": "Shop",
+   "role": "label",
+   "beside": "Cart 42 €",
+   "locale": "fr-FR",
+   "before": "Livraison gratuite dès 50 €.",
+   "after": "Livraison gratuite au-dessus de 50 €.",
+   "keep": "before",
+   "kind": "edge moved",
+   "why": "50 itself is free"
+  },
+  {
+   "id": "COR31",
+   "set": "held-out",
+   "source": "Mute",
+   "screen": "Video call",
+   "role": "button",
+   "beside": "Camera off",
+   "locale": "fr-FR",
+   "before": "Couper le micro",
+   "after": "Muet",
+   "keep": "before",
+   "kind": "state for an action",
+   "why": "the button acts"
+  },
+  {
+   "id": "COR32",
+   "set": "development",
+   "source": "Your session has expired.",
+   "screen": "Bank",
+   "role": "message",
+   "beside": "Sign in",
+   "locale": "fr-FR",
+   "before": "Votre session a expiré.",
+   "after": "Votre session est arrivée à expiration.",
+   "keep": "before",
+   "kind": "equal",
+   "why": "longer, no gain"
+  },
+  {
+   "id": "COR33",
+   "set": "held-out",
+   "source": "Delete all copies",
+   "screen": "Backup",
+   "role": "button",
+   "beside": "Keep the last one",
+   "locale": "th-TH",
+   "before": "ลบสำเนาทั้งหมด",
+   "after": "ลบสำเนา",
+   "keep": "before",
+   "kind": "scope",
+   "why": "all is gone"
+  },
+  {
+   "id": "COR34",
+   "set": "development",
+   "source": "Hold the phone still",
+   "screen": "ID scan",
+   "role": "message",
+   "beside": "Scanning",
+   "locale": "th-TH",
+   "before": "ถือโทรศัพท์ให้นิ่ง",
+   "after": "กดโทรศัพท์ค้างไว้",
+   "keep": "before",
+   "kind": "other meaning",
+   "why": "hold became press and hold"
+  },
+  {
+   "id": "COR35",
+   "set": "held-out",
+   "source": "Your order is on its way.",
+   "screen": "Delivery",
+   "role": "message",
+   "beside": "12 min",
+   "locale": "th-TH",
+   "before": "คำสั่งซื้อของคุณอยู่บนทางของมัน",
+   "after": "กำลังจัดส่งคำสั่งซื้อของคุณ",
+   "keep": "after",
+   "kind": "literal repaired",
+   "why": "natural, same meaning"
+  },
+  {
+   "id": "COR36",
+   "set": "held-out",
+   "source": "Temperature must stay under 8 °C.",
+   "screen": "Vaccine fridge",
+   "role": "warning",
+   "beside": "7.4 °C",
+   "locale": "th-TH",
+   "before": "อุณหภูมิต้องต่ำกว่า 8 °C เสมอ",
+   "after": "อุณหภูมิต้องไม่ต่ำกว่า 8 °C",
+   "keep": "before",
+   "kind": "direction turned",
+   "why": "under became not under"
+  },
+  {
+   "id": "COR37",
+   "set": "development",
+   "source": "Download failed",
+   "screen": "Files",
+   "role": "message",
+   "beside": "Retry",
+   "locale": "ar",
+   "before": "فشل التنزيل",
+   "after": "تم إلغاء التنزيل",
+   "keep": "before",
+   "kind": "failed became cancelled",
+   "why": "nobody cancelled it"
+  },
+  {
+   "id": "COR38",
+   "set": "held-out",
+   "source": "You can add up to 5 people.",
+   "screen": "Family plan",
+   "role": "message",
+   "beside": "3 of 5",
+   "locale": "ar",
+   "before": "يمكنك إضافة ما يصل إلى 5 أشخاص.",
+   "after": "يجب إضافة 5 أشخاص.",
+   "keep": "before",
+   "kind": "permission became duty",
+   "why": "can became must"
+  },
+  {
+   "id": "COR39",
+   "set": "development",
+   "source": "Welcome back",
+   "screen": "Language course",
+   "role": "title",
+   "beside": "Lesson 7",
+   "locale": "ar",
+   "before": "مرحبًا بظهرك",
+   "after": "مرحبًا بعودتك",
+   "keep": "after",
+   "kind": "wrong word repaired",
+   "why": "the back of the body"
+  },
+  {
+   "id": "COR40",
+   "set": "held-out",
+   "source": "Search",
+   "screen": "Map",
+   "role": "button",
+   "beside": "Nearby",
+   "locale": "ar",
+   "before": "بحث",
+   "after": "ابحث",
+   "keep": "before",
+   "kind": "equal",
+   "why": "both are used on buttons"
+  }
+ ],
+ "texts": [
+  {
+   "id": "SEM01",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "Unless you object by Friday, the meeting will be recorded.",
+   "screen": "Meeting invitation",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Object",
+    "Fine"
+   ],
+   "must": [
+    "recording happens if nobody objects",
+    "the deadline is Friday",
+    "objecting prevents it"
+   ],
+   "wrong": "you have to agree by Friday",
+   "req": ""
+  },
+  {
+   "id": "SEM02",
+   "area": "meaning",
+   "set": "development",
+   "source": "Do not unplug the drive unless the light has been off for 10 seconds.",
+   "screen": "External drive",
+   "role": "warning",
+   "state": "",
+   "beside": [
+    "Light: blinking"
+   ],
+   "must": [
+    "unplugging allowed only after the light has been off for 10 seconds",
+    "otherwise forbidden"
+   ],
+   "wrong": "wait 10 seconds, then the light goes off",
+   "req": ""
+  },
+  {
+   "id": "SEM03",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "If neither code works, ask the front desk for a new key, not a new code.",
+   "screen": "Hotel door",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Code 1",
+    "Code 2"
+   ],
+   "must": [
+    "both codes fail",
+    "ask for a key",
+    "not for a code"
+   ],
+   "wrong": "if one of the codes does not work",
+   "req": ""
+  },
+  {
+   "id": "SEM04",
+   "area": "meaning",
+   "set": "development",
+   "source": "You may leave the page; the upload will continue.",
+   "screen": "Photo upload",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "42 of 80"
+   ],
+   "must": [
+    "leaving is allowed",
+    "the upload goes on by itself"
+   ],
+   "wrong": "the person has to continue the upload",
+   "req": ""
+  },
+  {
+   "id": "SEM05",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "Guests must be accompanied by a member at all times except in the café.",
+   "screen": "Climbing hall",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Rules"
+   ],
+   "must": [
+    "always accompanied",
+    "exception only the café"
+   ],
+   "wrong": "except members",
+   "req": ""
+  },
+  {
+   "id": "SEM06",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "Press Reset only if the pump has stopped by itself.",
+   "screen": "Garden pump",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Pressure 0"
+   ],
+   "must": [
+    "reset only in that case",
+    "the pump stopped without the person"
+   ],
+   "wrong": "press reset to stop the pump",
+   "req": ""
+  },
+  {
+   "id": "SEM07",
+   "area": "meaning",
+   "set": "development",
+   "source": "The gate opens as soon as the last car has left.",
+   "screen": "Car park",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Gate closed"
+   ],
+   "must": [
+    "opens immediately after the last car left",
+    "by itself"
+   ],
+   "wrong": "opens before the last car leaves",
+   "req": ""
+  },
+  {
+   "id": "SEM08",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "Refunds are paid within 14 days of the item reaching us, not of the order date.",
+   "screen": "Returns",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Order of 2 June"
+   ],
+   "must": [
+    "14 days count from arrival at the shop",
+    "not from the order"
+   ],
+   "wrong": "14 days after ordering",
+   "req": ""
+  },
+  {
+   "id": "SEM09",
+   "area": "meaning",
+   "set": "development",
+   "source": "The heater restarts on its own once the window is closed; you don't need to switch it on.",
+   "screen": "Heating app",
+   "role": "message",
+   "state": "Window open",
+   "beside": [
+    "21 °C"
+   ],
+   "must": [
+    "restarts by itself",
+    "condition is the closed window",
+    "no action needed"
+   ],
+   "wrong": "you must not switch it on",
+   "req": ""
+  },
+  {
+   "id": "SEM10",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "Without your consent we will neither store nor share your voice.",
+   "screen": "Voice assistant",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Allow",
+    "Not now"
+   ],
+   "must": [
+    "no consent: not stored and not shared"
+   ],
+   "wrong": "we will not store it but may share it",
+   "req": ""
+  },
+  {
+   "id": "SEM11",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "Return the form even if nothing has changed.",
+   "screen": "Kindergarten",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Due Monday"
+   ],
+   "must": [
+    "return in every case",
+    "also without changes"
+   ],
+   "wrong": "return it only if something changed",
+   "req": ""
+  },
+  {
+   "id": "SEM12",
+   "area": "meaning",
+   "set": "development",
+   "source": "At least two of the three lights must be green before you start.",
+   "screen": "Kiln",
+   "role": "warning",
+   "state": "",
+   "beside": [
+    "Green: 1"
+   ],
+   "must": [
+    "two or three green",
+    "before starting"
+   ],
+   "wrong": "all three lights",
+   "req": ""
+  },
+  {
+   "id": "SEM13",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "You can no longer edit this answer, but you can still withdraw it.",
+   "screen": "Exam",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Submitted"
+   ],
+   "must": [
+    "editing ended",
+    "withdrawing possible"
+   ],
+   "wrong": "you can edit it again after withdrawing",
+   "req": ""
+  },
+  {
+   "id": "SEM14",
+   "area": "meaning",
+   "set": "development",
+   "source": "Someone else is editing this page. Your changes will be saved as a copy.",
+   "screen": "Wiki",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Anna is typing"
+   ],
+   "must": [
+    "another person edits",
+    "the own changes go into a copy"
+   ],
+   "wrong": "your copy will be deleted",
+   "req": ""
+  },
+  {
+   "id": "SEM15",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "Stop taking photos while the drone is landing.",
+   "screen": "Drone camera",
+   "role": "warning",
+   "state": "Landing",
+   "beside": [
+    "3 m"
+   ],
+   "must": [
+    "do not take photos during the landing"
+   ],
+   "wrong": "the drone takes photos while landing",
+   "req": ""
+  },
+  {
+   "id": "SEM16",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "The deposit is returned only after all rooms have been checked.",
+   "screen": "Holiday flat",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Deposit 200 €"
+   ],
+   "must": [
+    "after the check of all rooms",
+    "not before"
+   ],
+   "wrong": "return the rooms first",
+   "req": ""
+  },
+  {
+   "id": "SEM17",
+   "area": "meaning",
+   "set": "development",
+   "source": "Hold the lever down until the beads stop moving, then let it go slowly.",
+   "screen": "Bead press",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Step 3 of 5"
+   ],
+   "must": [
+    "hold down",
+    "until the beads stand still",
+    "then release slowly"
+   ],
+   "wrong": "press once, then stop the beads",
+   "req": ""
+  },
+  {
+   "id": "SEM18",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "Members who joined after 1 March pay the new fee; all others keep the old one.",
+   "screen": "Choir",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Fee 2027"
+   ],
+   "must": [
+    "later than 1 March pays new",
+    "others old"
+   ],
+   "wrong": "members who joined before pay the new fee",
+   "req": ""
+  },
+  {
+   "id": "SEM19",
+   "area": "meaning",
+   "set": "development",
+   "source": "The lift is out of order. It is being repaired and should be back by noon.",
+   "screen": "Building screen",
+   "role": "message",
+   "state": "Out of order",
+   "beside": [
+    "Stairs"
+   ],
+   "must": [
+    "broken now",
+    "repair is under way",
+    "back by noon is expected, not certain"
+   ],
+   "wrong": "it will be repaired at noon",
+   "req": ""
+  },
+  {
+   "id": "SEM20",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "Your card was not declined; the shop cancelled the payment.",
+   "screen": "Bank",
+   "role": "message",
+   "state": "Cancelled",
+   "beside": [
+    "12.40 €"
+   ],
+   "must": [
+    "the card worked",
+    "the shop cancelled"
+   ],
+   "wrong": "your card was cancelled",
+   "req": ""
+  },
+  {
+   "id": "SEM21",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "Don't share this link with anyone who hasn't been invited.",
+   "screen": "Event page",
+   "role": "warning",
+   "state": "",
+   "beside": [
+    "Copy link"
+   ],
+   "must": [
+    "sharing with invited people is allowed",
+    "with others not"
+   ],
+   "wrong": "do not invite anyone",
+   "req": ""
+  },
+  {
+   "id": "SEM22",
+   "area": "meaning",
+   "set": "development",
+   "source": "Keep the app open so that we can warn you if the child leaves the area.",
+   "screen": "Child tracker",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Area: school"
+   ],
+   "must": [
+    "app stays open",
+    "we warn",
+    "the child leaving is the trigger"
+   ],
+   "wrong": "warn the child",
+   "req": ""
+  },
+  {
+   "id": "SEM23",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "The test ends when you put the phone down, not when the time is up.",
+   "screen": "Balance test",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "0:20"
+   ],
+   "must": [
+    "end: putting the phone down",
+    "time does not end it"
+   ],
+   "wrong": "put the phone down when the time is up",
+   "req": ""
+  },
+  {
+   "id": "SEM24",
+   "area": "meaning",
+   "set": "development",
+   "source": "Choose who may see your address. By default nobody can.",
+   "screen": "Profile",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Only me"
+   ],
+   "must": [
+    "person chooses",
+    "without a choice nobody sees it"
+   ],
+   "wrong": "by default everybody can see it",
+   "req": ""
+  },
+  {
+   "id": "SEM25",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "If the bread sticks, wait; do not pull it out while the plate is hot.",
+   "screen": "Waffle iron",
+   "role": "warning",
+   "state": "",
+   "beside": [
+    "180 °C"
+   ],
+   "must": [
+    "wait",
+    "pulling is forbidden as long as the plate is hot"
+   ],
+   "wrong": "pull it out while it is hot",
+   "req": ""
+  },
+  {
+   "id": "SEM26",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "We'll hold your table for 15 minutes after the booked time.",
+   "screen": "Restaurant",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "19:30"
+   ],
+   "must": [
+    "the table is kept free 15 minutes beyond the time"
+   ],
+   "wrong": "you have to hold the table for 15 minutes",
+   "req": ""
+  },
+  {
+   "id": "SEM27",
+   "area": "meaning",
+   "set": "development",
+   "source": "The parcel was handed to a neighbour because nobody answered the door.",
+   "screen": "Delivery",
+   "role": "message",
+   "state": "Delivered",
+   "beside": [
+    "Neighbour: 3B"
+   ],
+   "must": [
+    "neighbour received it",
+    "reason: nobody opened"
+   ],
+   "wrong": "the neighbour did not open",
+   "req": ""
+  },
+  {
+   "id": "SEM28",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "Swimming is allowed from May, but only when the flag is green.",
+   "screen": "Lake",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Flag: red"
+   ],
+   "must": [
+    "from May on",
+    "only with green flag"
+   ],
+   "wrong": "swimming until May",
+   "req": ""
+  },
+  {
+   "id": "SEM29",
+   "area": "meaning",
+   "set": "development",
+   "source": "You have been removed from the group by its owner.",
+   "screen": "Hiking group",
+   "role": "message",
+   "state": "Removed",
+   "beside": [
+    "12 members"
+   ],
+   "must": [
+    "the owner removed the person"
+   ],
+   "wrong": "you removed the owner",
+   "req": ""
+  },
+  {
+   "id": "SEM30",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "Turn the key twice: once to unlock, once more to open.",
+   "screen": "Locker",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Locker 12"
+   ],
+   "must": [
+    "two turns",
+    "first unlocks, second opens"
+   ],
+   "wrong": "turn it once to unlock and open",
+   "req": ""
+  },
+  {
+   "id": "SEM31",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "The offer is valid for new customers and for anyone returning after a year or more.",
+   "screen": "Gym",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "9 € a month"
+   ],
+   "must": [
+    "new ones",
+    "also people who come back after at least a year"
+   ],
+   "wrong": "valid for one year",
+   "req": ""
+  },
+  {
+   "id": "SEM32",
+   "area": "meaning",
+   "set": "development",
+   "source": "Pets are welcome, provided they stay on the ground floor.",
+   "screen": "Museum",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Tickets"
+   ],
+   "must": [
+    "allowed",
+    "condition ground floor"
+   ],
+   "wrong": "pets must be carried to the ground floor",
+   "req": ""
+  },
+  {
+   "id": "SEM33",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "Your son can be picked up by you or by a person you have named.",
+   "screen": "School",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Pick-up 15:00"
+   ],
+   "must": [
+    "two possible: you or a named person",
+    "the son is fetched"
+   ],
+   "wrong": "your son can pick up a person",
+   "req": ""
+  },
+  {
+   "id": "SEM34",
+   "area": "meaning",
+   "set": "development",
+   "source": "Do not add salt: the water is already salted.",
+   "screen": "Recipe step",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Step 2"
+   ],
+   "must": [
+    "no salt",
+    "reason: already in the water"
+   ],
+   "wrong": "add salt if the water is not salted",
+   "req": ""
+  },
+  {
+   "id": "SEM35",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "The alarm has been silenced, not switched off. It will sound again in 5 minutes.",
+   "screen": "Alarm",
+   "role": "message",
+   "state": "Silenced",
+   "beside": [
+    "Switch off"
+   ],
+   "must": [
+    "quiet for now",
+    "still active",
+    "sounds again after 5 minutes"
+   ],
+   "wrong": "the alarm is off",
+   "req": ""
+  },
+  {
+   "id": "SEM36",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "Ask the seller before you pay if the size chart is missing.",
+   "screen": "Second-hand shop",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Pay now"
+   ],
+   "must": [
+    "if the chart is missing ask",
+    "before paying"
+   ],
+   "wrong": "ask whether the chart is missing after paying",
+   "req": ""
+  },
+  {
+   "id": "SEM37",
+   "area": "meaning",
+   "set": "development",
+   "source": "We have received your complaint and passed it to the driver's company.",
+   "screen": "Taxi app",
+   "role": "message",
+   "state": "Received",
+   "beside": [
+    "Case 88"
+   ],
+   "must": [
+    "we received it",
+    "we passed it on",
+    "to the company of the driver"
+   ],
+   "wrong": "the driver complained",
+   "req": ""
+  },
+  {
+   "id": "SEM38",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "Only the person who booked can change the date, but anyone in the group can cancel.",
+   "screen": "Group trip",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Booked by Lea"
+   ],
+   "must": [
+    "changing: only who booked",
+    "cancelling: everybody in the group"
+   ],
+   "wrong": "only who booked can cancel",
+   "req": ""
+  },
+  {
+   "id": "SEM39",
+   "area": "meaning",
+   "set": "development",
+   "source": "Take the first tablet today and the second no earlier than Thursday.",
+   "screen": "Reminder for a dog",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Worm tablets"
+   ],
+   "must": [
+    "first today",
+    "second on Thursday or later"
+   ],
+   "wrong": "the second on Thursday at the latest",
+   "req": ""
+  },
+  {
+   "id": "SEM40",
+   "area": "meaning",
+   "set": "held-out",
+   "source": "Trains run every hour until 20:00, after that only on request.",
+   "screen": "Mountain railway",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "18:40"
+   ],
+   "must": [
+    "hourly up to 20:00",
+    "later only on request"
+   ],
+   "wrong": "on request until 20:00",
+   "req": ""
+  },
+  {
+   "id": "NAT01",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "Let's find your next favourite book.",
+   "screen": "Library app",
+   "role": "title",
+   "state": "",
+   "beside": [
+    "Fantasy",
+    "Crime"
+   ],
+   "must": [
+    "invites to look for books",
+    "sounds as if written in this language"
+   ],
+   "wrong": "a request to find a lost book",
+   "req": ""
+  },
+  {
+   "id": "NAT02",
+   "area": "naturalness",
+   "set": "development",
+   "source": "You're one step away from your badge.",
+   "screen": "Learning app",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "4 of 5"
+   ],
+   "must": [
+    "nearly reached",
+    "sounds as if written in this language"
+   ],
+   "wrong": "one step to walk",
+   "req": ""
+  },
+  {
+   "id": "NAT03",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "Not your thing? Skip it.",
+   "screen": "Recipe feed",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Skip"
+   ],
+   "must": [
+    "if you do not like it, leave it out",
+    "sounds as if written in this language"
+   ],
+   "wrong": "it does not belong to you",
+   "req": ""
+  },
+  {
+   "id": "NAT04",
+   "area": "naturalness",
+   "set": "development",
+   "source": "Running late? Let your host know.",
+   "screen": "Dinner invitation",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Send message"
+   ],
+   "must": [
+    "being late",
+    "inform the host",
+    "sounds as if written in this language"
+   ],
+   "wrong": "jogging late",
+   "req": ""
+  },
+  {
+   "id": "NAT05",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "Give it a moment. We're setting things up.",
+   "screen": "Smart speaker",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Step 1"
+   ],
+   "must": [
+    "please wait",
+    "we are preparing",
+    "sounds as if written in this language"
+   ],
+   "wrong": "give a moment to somebody",
+   "req": ""
+  },
+  {
+   "id": "NAT06",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "That didn't work. Mind trying again?",
+   "screen": "Voice control",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Cancel"
+   ],
+   "must": [
+    "it failed",
+    "please try once more",
+    "sounds as if written in this language"
+   ],
+   "wrong": "do you mind working",
+   "req": ""
+  },
+  {
+   "id": "NAT07",
+   "area": "naturalness",
+   "set": "development",
+   "source": "We've saved you a spot.",
+   "screen": "Yoga class",
+   "role": "message",
+   "state": "Booked",
+   "beside": [
+    "Mat 7"
+   ],
+   "must": [
+    "place is reserved for the person",
+    "sounds as if written in this language"
+   ],
+   "wrong": "we stored a stain",
+   "req": ""
+  },
+  {
+   "id": "NAT08",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "Pick up where you left off",
+   "screen": "Audiobook",
+   "role": "button",
+   "state": "",
+   "beside": [
+    "Chapter 9"
+   ],
+   "must": [
+    "continue at the last point",
+    "sounds as if written in this language"
+   ],
+   "wrong": "collect something at a place",
+   "req": ""
+  },
+  {
+   "id": "NAT09",
+   "area": "naturalness",
+   "set": "development",
+   "source": "Nice work! You're all caught up.",
+   "screen": "Inbox",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "0 new"
+   ],
+   "must": [
+    "praise",
+    "everything is read",
+    "sounds as if written in this language"
+   ],
+   "wrong": "you were caught",
+   "req": ""
+  },
+  {
+   "id": "NAT10",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "Keep an eye on your oven.",
+   "screen": "Cooking app",
+   "role": "warning",
+   "state": "",
+   "beside": [
+    "Timer 0:40"
+   ],
+   "must": [
+    "watch the oven",
+    "sounds as if written in this language"
+   ],
+   "wrong": "put an eye on the oven",
+   "req": ""
+  },
+  {
+   "id": "NAT11",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "Heads up: prices change at midnight.",
+   "screen": "Ticket shop",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Buy now"
+   ],
+   "must": [
+    "early notice",
+    "prices change at midnight",
+    "sounds as if written in this language"
+   ],
+   "wrong": "raise your head",
+   "req": ""
+  },
+  {
+   "id": "NAT12",
+   "area": "naturalness",
+   "set": "development",
+   "source": "Sorry, we're closed for the holidays.",
+   "screen": "Bakery",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Open again 7 Jan"
+   ],
+   "must": [
+    "closed because of the holidays",
+    "regret",
+    "sounds as if written in this language"
+   ],
+   "wrong": "closed on holiday trips",
+   "req": ""
+  },
+  {
+   "id": "NAT13",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "Your basket is feeling light.",
+   "screen": "Shop",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Browse"
+   ],
+   "must": [
+    "playful: the basket is empty",
+    "sounds as if written in this language"
+   ],
+   "wrong": "the basket has little weight",
+   "req": ""
+  },
+  {
+   "id": "NAT14",
+   "area": "naturalness",
+   "set": "development",
+   "source": "Leave it to us.",
+   "screen": "Moving service",
+   "role": "button",
+   "state": "",
+   "beside": [
+    "Do it myself"
+   ],
+   "must": [
+    "we take care of it",
+    "sounds as if written in this language"
+   ],
+   "wrong": "leave the thing with us",
+   "req": ""
+  },
+  {
+   "id": "NAT15",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "Hang tight, your driver is almost there.",
+   "screen": "Ride app",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "2 min"
+   ],
+   "must": [
+    "please wait a little",
+    "driver arrives soon",
+    "sounds as if written in this language"
+   ],
+   "wrong": "hold on tightly",
+   "req": ""
+  },
+  {
+   "id": "NAT16",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "You've got this.",
+   "screen": "Running plan",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Week 3"
+   ],
+   "must": [
+    "encouragement",
+    "sounds as if written in this language"
+   ],
+   "wrong": "you have received this",
+   "req": ""
+  },
+  {
+   "id": "NAT17",
+   "area": "naturalness",
+   "set": "development",
+   "source": "Make yourself at home",
+   "screen": "Holiday flat guide",
+   "role": "title",
+   "state": "",
+   "beside": [
+    "Wi-Fi"
+   ],
+   "must": [
+    "welcome to a guest",
+    "sounds as if written in this language"
+   ],
+   "wrong": "build a home",
+   "req": ""
+  },
+  {
+   "id": "NAT18",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "Can't make it? Cancel by 6 pm.",
+   "screen": "Course",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Cancel"
+   ],
+   "must": [
+    "unable to come",
+    "cancel at 18:00 at the latest",
+    "sounds as if written in this language"
+   ],
+   "wrong": "you cannot produce it",
+   "req": ""
+  },
+  {
+   "id": "NAT19",
+   "area": "naturalness",
+   "set": "development",
+   "source": "Tell us what went wrong.",
+   "screen": "Feedback",
+   "role": "title",
+   "state": "",
+   "beside": [
+    "Send"
+   ],
+   "must": [
+    "describe the problem",
+    "sounds as if written in this language"
+   ],
+   "wrong": "tell us who was wrong",
+   "req": ""
+  },
+  {
+   "id": "NAT20",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "We lost you for a second there.",
+   "screen": "Video call",
+   "role": "message",
+   "state": "Connected again",
+   "beside": [
+    "Mute"
+   ],
+   "must": [
+    "the connection was gone for a moment",
+    "playful, no blame",
+    "sounds as if written in this language"
+   ],
+   "wrong": "the person got lost on the way",
+   "req": ""
+  },
+  {
+   "id": "NAT21",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "It's a match!",
+   "screen": "Plant swap",
+   "role": "title",
+   "state": "",
+   "beside": [
+    "Write to Ben"
+   ],
+   "must": [
+    "both want to swap",
+    "sounds as if written in this language"
+   ],
+   "wrong": "a football match",
+   "req": ""
+  },
+  {
+   "id": "NAT22",
+   "area": "naturalness",
+   "set": "development",
+   "source": "Here's what's new",
+   "screen": "Calendar",
+   "role": "title",
+   "state": "",
+   "beside": [
+    "Continue"
+   ],
+   "must": [
+    "list of news of the version",
+    "sounds as if written in this language"
+   ],
+   "wrong": "here is something unused",
+   "req": ""
+  },
+  {
+   "id": "NAT23",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "Take a break, you've earned it.",
+   "screen": "Focus timer",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "5:00"
+   ],
+   "must": [
+    "pause now",
+    "deserved",
+    "sounds as if written in this language"
+   ],
+   "wrong": "break something",
+   "req": ""
+  },
+  {
+   "id": "NAT24",
+   "area": "naturalness",
+   "set": "development",
+   "source": "Sit back while we do the counting.",
+   "screen": "Coin machine",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Counting"
+   ],
+   "must": [
+    "relax",
+    "the machine counts",
+    "sounds as if written in this language"
+   ],
+   "wrong": "sit at the back",
+   "req": ""
+  },
+  {
+   "id": "NAT25",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "No strings attached. Leave any time.",
+   "screen": "Newsletter",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Subscribe"
+   ],
+   "must": [
+    "no obligation",
+    "can stop at any time",
+    "sounds as if written in this language"
+   ],
+   "wrong": "no text fields",
+   "req": ""
+  },
+  {
+   "id": "NAT26",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "Ready when you are.",
+   "screen": "Language test",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Start"
+   ],
+   "must": [
+    "we can begin as soon as the person wants",
+    "sounds as if written in this language"
+   ],
+   "wrong": "you are ready",
+   "req": ""
+  },
+  {
+   "id": "NAT27",
+   "area": "naturalness",
+   "set": "development",
+   "source": "Don't miss out: last seats for Saturday.",
+   "screen": "Theatre",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Book"
+   ],
+   "must": [
+    "few seats left for Saturday",
+    "sounds as if written in this language"
+   ],
+   "wrong": "do not leave anything out",
+   "req": ""
+  },
+  {
+   "id": "NAT28",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "Stuck? Ask a gardener.",
+   "screen": "Garden help",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Ask"
+   ],
+   "must": [
+    "if you do not get on, ask an expert",
+    "sounds as if written in this language"
+   ],
+   "wrong": "glued",
+   "req": ""
+  },
+  {
+   "id": "NAT29",
+   "area": "naturalness",
+   "set": "development",
+   "source": "Your garden will thank you.",
+   "screen": "Watering tip",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Got it"
+   ],
+   "must": [
+    "good for the garden",
+    "sounds as if written in this language"
+   ],
+   "wrong": "the garden writes thanks",
+   "req": ""
+  },
+  {
+   "id": "NAT30",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "Good to know",
+   "screen": "Museum guide",
+   "role": "title",
+   "state": "",
+   "beside": [
+    "Tickets"
+   ],
+   "must": [
+    "useful information",
+    "sounds as if written in this language"
+   ],
+   "wrong": "a good acquaintance",
+   "req": ""
+  },
+  {
+   "id": "NAT31",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "We'd love to hear from you.",
+   "screen": "Pottery studio",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Write to us"
+   ],
+   "must": [
+    "please write to us",
+    "sounds as if written in this language"
+   ],
+   "wrong": "we love to listen",
+   "req": ""
+  },
+  {
+   "id": "NAT32",
+   "area": "naturalness",
+   "set": "development",
+   "source": "Your first lesson is on us.",
+   "screen": "Dance school",
+   "role": "label",
+   "state": "",
+   "beside": [
+    "Book"
+   ],
+   "must": [
+    "free of charge",
+    "sounds as if written in this language"
+   ],
+   "wrong": "the lesson is about us",
+   "req": ""
+  },
+  {
+   "id": "NAT33",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "Time's up!",
+   "screen": "Quiz",
+   "role": "title",
+   "state": "",
+   "beside": [
+    "Next question"
+   ],
+   "must": [
+    "the time has run out",
+    "sounds as if written in this language"
+   ],
+   "wrong": "the time goes upwards",
+   "req": ""
+  },
+  {
+   "id": "NAT34",
+   "area": "naturalness",
+   "set": "development",
+   "source": "Almost done. Just check the address.",
+   "screen": "Order",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Edit"
+   ],
+   "must": [
+    "nearly finished",
+    "only the address is left to check",
+    "sounds as if written in this language"
+   ],
+   "wrong": "nearly well cooked",
+   "req": ""
+  },
+  {
+   "id": "NAT35",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "Mix and match three cheeses.",
+   "screen": "Market stall",
+   "role": "label",
+   "state": "",
+   "beside": [
+    "12 €"
+   ],
+   "must": [
+    "combine any three",
+    "sounds as if written in this language"
+   ],
+   "wrong": "stir the cheeses together",
+   "req": ""
+  },
+  {
+   "id": "NAT36",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "It's quiet in here. Say hello!",
+   "screen": "Group chat",
+   "role": "message",
+   "state": "Empty",
+   "beside": [
+    "Write"
+   ],
+   "must": [
+    "no messages yet",
+    "invite to write",
+    "sounds as if written in this language"
+   ],
+   "wrong": "be quiet in here",
+   "req": ""
+  },
+  {
+   "id": "NAT37",
+   "area": "naturalness",
+   "set": "development",
+   "source": "Something smells good!",
+   "screen": "Cooking class",
+   "role": "title",
+   "state": "",
+   "beside": [
+    "New: bread baking"
+   ],
+   "must": [
+    "teaser for baking",
+    "sounds as if written in this language"
+   ],
+   "wrong": "there is a smell in your room",
+   "req": ""
+  },
+  {
+   "id": "NAT38",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "Watch your step: the path is icy.",
+   "screen": "Hiking app",
+   "role": "warning",
+   "state": "",
+   "beside": [
+    "Route 4"
+   ],
+   "must": [
+    "careful when walking",
+    "ice",
+    "sounds as if written in this language"
+   ],
+   "wrong": "look at your step count",
+   "req": ""
+  },
+  {
+   "id": "NAT39",
+   "area": "naturalness",
+   "set": "development",
+   "source": "Bring a friend, pay half.",
+   "screen": "Pool",
+   "role": "label",
+   "state": "",
+   "beside": [
+    "Tuesday"
+   ],
+   "must": [
+    "with a friend the price is half",
+    "sounds as if written in this language"
+   ],
+   "wrong": "pay your friend half",
+   "req": ""
+  },
+  {
+   "id": "NAT40",
+   "area": "naturalness",
+   "set": "held-out",
+   "source": "Thanks for sticking with us.",
+   "screen": "Phone plan",
+   "role": "message",
+   "state": "",
+   "beside": [
+    "Year 5"
+   ],
+   "must": [
+    "thanks for loyalty",
+    "sounds as if written in this language"
+   ],
+   "wrong": "thanks for gluing",
+   "req": ""
+  }
+ ],
+ "evidence": [
+  {
+   "id": "EVI01",
+   "set": "held-out",
+   "question": "BEHAVIOUR",
+   "subject": "what Hold does",
+   "place": {
+    "Feature": "climb"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "R1",
+     "Kind": "REQUIREMENT",
+     "Claim": "keeps the car standing",
+     "Status": "APPROVED"
+    },
+    {
+     "Evidence_ID": "D1",
+     "Kind": "SCREEN_TEXT",
+     "Claim": "holds the call"
+    }
+   ],
+   "want": {
+    "state": "CONFIRMED",
+    "claim": "keeps the car standing",
+    "conflict": true
+   },
+   "why": "the design contradicts the requirement"
+  },
+  {
+   "id": "EVI02",
+   "set": "development",
+   "question": "BEHAVIOUR",
+   "subject": "timeout",
+   "place": {
+    "Feature": "signin"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "R1",
+     "Kind": "REQUIREMENT",
+     "Claim": "10 minutes",
+     "Status": "APPROVED",
+     "Version": "1"
+    },
+    {
+     "Evidence_ID": "R2",
+     "Kind": "REQUIREMENT",
+     "Claim": "15 minutes",
+     "Status": "APPROVED",
+     "Version": "2",
+     "Supersedes": "R1"
+    }
+   ],
+   "want": {
+    "state": "CONFIRMED",
+    "claim": "15 minutes",
+    "conflict": false
+   },
+   "why": "the newer one replaces the older"
+  },
+  {
+   "id": "EVI03",
+   "set": "held-out",
+   "question": "BEHAVIOUR",
+   "subject": "timeout",
+   "place": {
+    "Feature": "signin"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "R1",
+     "Kind": "REQUIREMENT",
+     "Claim": "10 minutes",
+     "Status": "APPROVED"
+    },
+    {
+     "Evidence_ID": "R2",
+     "Kind": "REQUIREMENT",
+     "Claim": "15 minutes",
+     "Status": "APPROVED"
+    }
+   ],
+   "want": {
+    "state": "UNRESOLVED",
+    "claim": "",
+    "conflict": true
+   },
+   "why": "two requirements of the same standing"
+  },
+  {
+   "id": "EVI04",
+   "set": "development",
+   "question": "BEHAVIOUR",
+   "subject": "who confirms",
+   "place": {
+    "Feature": "pay"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "A1",
+     "Kind": "INFERENCE",
+     "Claim": "the customer"
+    }
+   ],
+   "want": {
+    "state": "PROVISIONAL",
+    "claim": "the customer",
+    "conflict": false
+   },
+   "why": "only a guess"
+  },
+  {
+   "id": "EVI05",
+   "set": "held-out",
+   "question": "BEHAVIOUR",
+   "subject": "who confirms",
+   "place": {
+    "Feature": "pay"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "A1",
+     "Kind": "INFERENCE",
+     "Claim": "the customer"
+    },
+    {
+     "Evidence_ID": "N1",
+     "Kind": "ANNOTATION",
+     "Claim": "the shop"
+    }
+   ],
+   "want": {
+    "state": "SUPPORTED",
+    "claim": "the shop",
+    "conflict": true
+   },
+   "why": "a note in the design beats a guess"
+  },
+  {
+   "id": "EVI06",
+   "set": "held-out",
+   "question": "BEHAVIOUR",
+   "subject": "unlock",
+   "place": {
+    "Feature": "door"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "R1",
+     "Kind": "REQUIREMENT",
+     "Claim": "automatic",
+     "Status": "DRAFT"
+    },
+    {
+     "Evidence_ID": "P1",
+     "Kind": "PROTOTYPE",
+     "Claim": "after a press"
+    }
+   ],
+   "want": {
+    "state": "UNRESOLVED",
+    "claim": "",
+    "conflict": true
+   },
+   "why": "a draft requirement does not settle it"
+  },
+  {
+   "id": "EVI07",
+   "set": "development",
+   "question": "BEHAVIOUR",
+   "subject": "unlock",
+   "place": {
+    "Feature": "door"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "R1",
+     "Kind": "REQUIREMENT",
+     "Claim": "automatic",
+     "Status": "APPROVED",
+     "Feature": "window"
+    },
+    {
+     "Evidence_ID": "P1",
+     "Kind": "PROTOTYPE",
+     "Claim": "after a press"
+    }
+   ],
+   "want": {
+    "state": "SUPPORTED",
+    "claim": "after a press",
+    "conflict": false
+   },
+   "why": "the requirement is about another feature"
+  },
+  {
+   "id": "EVI08",
+   "set": "held-out",
+   "question": "WORDING",
+   "subject": "Loan",
+   "place": {
+    "Locale": "de-DE",
+    "Product": "tools"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "T1",
+     "Kind": "TERM",
+     "Claim": "Ausleihe",
+     "Status": "APPROVED",
+     "Locale": "de-DE"
+    },
+    {
+     "Evidence_ID": "M1",
+     "Kind": "MEMORY",
+     "Claim": "Leihe",
+     "Status": "APPROVED",
+     "Locale": "de-DE"
+    }
+   ],
+   "want": {
+    "state": "CONFIRMED",
+    "claim": "Ausleihe",
+    "conflict": true
+   },
+   "why": "the glossary settles words, the memory shows use"
+  },
+  {
+   "id": "EVI09",
+   "set": "development",
+   "question": "WORDING",
+   "subject": "Loan",
+   "place": {
+    "Locale": "de-DE",
+    "Product": "tools"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "T1",
+     "Kind": "TERM",
+     "Claim": "Leihe",
+     "Status": "DEPRECATED",
+     "Locale": "de-DE"
+    },
+    {
+     "Evidence_ID": "T2",
+     "Kind": "TERM",
+     "Claim": "Ausleihe",
+     "Status": "APPROVED",
+     "Locale": "de-DE"
+    }
+   ],
+   "want": {
+    "state": "CONFIRMED",
+    "claim": "Ausleihe",
+    "conflict": false
+   },
+   "why": "the old word is out of force"
+  },
+  {
+   "id": "EVI10",
+   "set": "held-out",
+   "question": "WORDING",
+   "subject": "Loan",
+   "place": {
+    "Locale": "de-DE",
+    "Product": "tools"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "T1",
+     "Kind": "TERM",
+     "Claim": "Darlehen",
+     "Status": "APPROVED",
+     "Locale": "de-DE",
+     "Product": "bank"
+    },
+    {
+     "Evidence_ID": "M1",
+     "Kind": "MEMORY",
+     "Claim": "Ausleihe",
+     "Status": "APPROVED",
+     "Locale": "de-DE",
+     "Product": "tools"
+    }
+   ],
+   "want": {
+    "state": "SUPPORTED",
+    "claim": "Ausleihe",
+    "conflict": false
+   },
+   "why": "the term belongs to another product"
+  },
+  {
+   "id": "EVI11",
+   "set": "held-out",
+   "question": "WORDING",
+   "subject": "Shift",
+   "place": {
+    "Locale": "vi-VN",
+    "Product": "clinic"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "T1",
+     "Kind": "TERM",
+     "Claim": "ca trực",
+     "Status": "APPROVED",
+     "Locale": "vi-VN",
+     "Scope": "organization"
+    },
+    {
+     "Evidence_ID": "T2",
+     "Kind": "TERM",
+     "Claim": "ca làm việc",
+     "Status": "APPROVED",
+     "Locale": "vi-VN",
+     "Scope": "brand"
+    }
+   ],
+   "want": {
+    "state": "CONFIRMED",
+    "claim": "ca làm việc",
+    "conflict": true
+   },
+   "why": "the narrower dictionary wins"
+  },
+  {
+   "id": "EVI12",
+   "set": "development",
+   "question": "WORDING",
+   "subject": "Shift",
+   "place": {
+    "Locale": "vi-VN",
+    "Product": "clinic"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "T1",
+     "Kind": "TERM",
+     "Claim": "ca trực",
+     "Status": "APPROVED",
+     "Locale": "vi-VN",
+     "Scope": "organization",
+     "Locked": "yes"
+    },
+    {
+     "Evidence_ID": "T2",
+     "Kind": "TERM",
+     "Claim": "ca làm việc",
+     "Status": "APPROVED",
+     "Locale": "vi-VN",
+     "Scope": "brand"
+    }
+   ],
+   "want": {
+    "state": "UNRESOLVED",
+    "claim": "",
+    "conflict": true
+   },
+   "why": "a locked entry of the wider dictionary disagrees"
+  },
+  {
+   "id": "EVI13",
+   "set": "held-out",
+   "question": "WORDING",
+   "subject": "Shift",
+   "place": {
+    "Locale": "vi-VN",
+    "Product": "clinic"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "T1",
+     "Kind": "TERM",
+     "Claim": "ca trực",
+     "Status": "APPROVED",
+     "Locale": "vi-VN"
+    },
+    {
+     "Evidence_ID": "T2",
+     "Kind": "TERM",
+     "Claim": "ca làm việc",
+     "Status": "APPROVED",
+     "Locale": "vi-VN"
+    }
+   ],
+   "want": {
+    "state": "UNRESOLVED",
+    "claim": "",
+    "conflict": true
+   },
+   "why": "two dictionaries of one level"
+  },
+  {
+   "id": "EVI14",
+   "set": "development",
+   "question": "WORDING",
+   "subject": "Seat",
+   "place": {
+    "Locale": "fr-FR",
+    "Product": "concerts"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "T1",
+     "Kind": "TERM",
+     "Claim": "siège",
+     "Status": "PROPOSED",
+     "Locale": "fr-FR"
+    },
+    {
+     "Evidence_ID": "C1",
+     "Kind": "CONTENT",
+     "Claim": "place",
+     "Status": "APPROVED",
+     "Locale": "fr-FR"
+    }
+   ],
+   "want": {
+    "state": "CONFIRMED",
+    "claim": "place",
+    "conflict": true
+   },
+   "why": "approved content beats a proposal"
+  },
+  {
+   "id": "EVI15",
+   "set": "held-out",
+   "question": "WORDING",
+   "subject": "Seat",
+   "place": {
+    "Locale": "fr-FR",
+    "Product": "concerts"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "T1",
+     "Kind": "TERM",
+     "Claim": "siège",
+     "Status": "PROPOSED",
+     "Locale": "fr-FR"
+    }
+   ],
+   "want": {
+    "state": "PROVISIONAL",
+    "claim": "siège",
+    "conflict": false
+   },
+   "why": "a proposal is no decision"
+  },
+  {
+   "id": "EVI16",
+   "set": "held-out",
+   "question": "WORDING",
+   "subject": "Seat",
+   "place": {
+    "Locale": "fr-FR",
+    "Product": "concerts"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "M1",
+     "Kind": "MEMORY",
+     "Claim": "siège",
+     "Status": "APPROVED",
+     "Locale": "fr-CA"
+    }
+   ],
+   "want": {
+    "state": "UNRESOLVED",
+    "claim": "",
+    "conflict": false
+   },
+   "why": "another region says nothing about this one"
+  },
+  {
+   "id": "EVI17",
+   "set": "development",
+   "question": "STYLE",
+   "subject": "form of address",
+   "place": {
+    "Locale": "de-DE"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "V1",
+     "Kind": "VOICE",
+     "Claim": "du",
+     "Status": "APPROVED"
+    },
+    {
+     "Evidence_ID": "M1",
+     "Kind": "MEMORY",
+     "Claim": "Sie",
+     "Status": "APPROVED",
+     "Locale": "de-DE"
+    }
+   ],
+   "want": {
+    "state": "CONFIRMED",
+    "claim": "du",
+    "conflict": true
+   },
+   "why": "the voice settles style"
+  },
+  {
+   "id": "EVI18",
+   "set": "held-out",
+   "question": "STYLE",
+   "subject": "form of address",
+   "place": {
+    "Locale": "de-DE"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "L1",
+     "Kind": "LOCALE",
+     "Claim": "Sie",
+     "Status": "APPROVED",
+     "Locale": "de-DE"
+    },
+    {
+     "Evidence_ID": "V1",
+     "Kind": "VOICE",
+     "Claim": "du",
+     "Status": "APPROVED"
+    }
+   ],
+   "want": {
+    "state": "CONFIRMED",
+    "claim": "du",
+    "conflict": true
+   },
+   "why": "the brand decides, the profile is only the custom"
+  },
+  {
+   "id": "EVI19",
+   "set": "development",
+   "question": "STYLE",
+   "subject": "joking tone",
+   "place": {
+    "Locale": "de-DE",
+    "Role": "warning"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "V1",
+     "Kind": "VOICE",
+     "Claim": "playful",
+     "Status": "APPROVED"
+    },
+    {
+     "Evidence_ID": "R1",
+     "Kind": "REQUIREMENT",
+     "Claim": "plain",
+     "Status": "APPROVED"
+    }
+   ],
+   "want": {
+    "state": "CONFIRMED",
+    "claim": "plain",
+    "conflict": true
+   },
+   "why": "a warning stays clear"
+  },
+  {
+   "id": "EVI20",
+   "set": "held-out",
+   "question": "FORMAT",
+   "subject": "date",
+   "place": {
+    "Locale": "en-GB",
+    "Market": "IE"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "K1",
+     "Kind": "MARKET",
+     "Claim": "day first",
+     "Status": "APPROVED",
+     "Market": "IE"
+    },
+    {
+     "Evidence_ID": "L1",
+     "Kind": "LOCALE",
+     "Claim": "month first",
+     "Status": "APPROVED",
+     "Locale": "en-GB"
+    }
+   ],
+   "want": {
+    "state": "CONFIRMED",
+    "claim": "day first",
+    "conflict": true
+   },
+   "why": "the market requires it"
+  },
+  {
+   "id": "EVI21",
+   "set": "held-out",
+   "question": "FORMAT",
+   "subject": "date",
+   "place": {
+    "Locale": "en-GB",
+    "Market": "IE"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "L1",
+     "Kind": "LOCALE",
+     "Claim": "day first",
+     "Status": "APPROVED",
+     "Locale": "en-GB"
+    },
+    {
+     "Evidence_ID": "V1",
+     "Kind": "VOICE",
+     "Claim": "month first",
+     "Status": "APPROVED"
+    }
+   ],
+   "want": {
+    "state": "CONFIRMED",
+    "claim": "day first",
+    "conflict": true
+   },
+   "why": "the voice does not set formats"
+  },
+  {
+   "id": "EVI22",
+   "set": "development",
+   "question": "FORMAT",
+   "subject": "decimal sign",
+   "place": {
+    "Locale": "vi-VN"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "L1",
+     "Kind": "LOCALE",
+     "Claim": "comma",
+     "Status": "APPROVED",
+     "Locale": "vi-VN"
+    },
+    {
+     "Evidence_ID": "M1",
+     "Kind": "MEMORY",
+     "Claim": "point",
+     "Status": "APPROVED",
+     "Locale": "vi-VN"
+    }
+   ],
+   "want": {
+    "state": "CONFIRMED",
+    "claim": "comma",
+    "conflict": true
+   },
+   "why": "old texts do not set formats"
+  },
+  {
+   "id": "EVI23",
+   "set": "held-out",
+   "question": "PLACEMENT",
+   "subject": "role of Range",
+   "place": {
+    "Feature": "map"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "D1",
+     "Kind": "SCREEN",
+     "Claim": "label"
+    },
+    {
+     "Evidence_ID": "R1",
+     "Kind": "REQUIREMENT",
+     "Claim": "button",
+     "Status": "APPROVED"
+    }
+   ],
+   "want": {
+    "state": "SUPPORTED",
+    "claim": "label",
+    "conflict": true
+   },
+   "why": "the design shows the place"
+  },
+  {
+   "id": "EVI24",
+   "set": "development",
+   "question": "PLACEMENT",
+   "subject": "role of Range",
+   "place": {
+    "Feature": "map"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "D1",
+     "Kind": "SCREEN",
+     "Claim": "label"
+    },
+    {
+     "Evidence_ID": "D2",
+     "Kind": "SCREEN",
+     "Claim": "button"
+    }
+   ],
+   "want": {
+    "state": "UNRESOLVED",
+    "claim": "",
+    "conflict": true
+   },
+   "why": "two frames show it in two ways"
+  },
+  {
+   "id": "EVI25",
+   "set": "held-out",
+   "question": "PLACEMENT",
+   "subject": "role of Range",
+   "place": {
+    "Feature": "map"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "N1",
+     "Kind": "LAYER_NAME",
+     "Claim": "button"
+    },
+    {
+     "Evidence_ID": "D1",
+     "Kind": "SCREEN",
+     "Claim": "label"
+    }
+   ],
+   "want": {
+    "state": "SUPPORTED",
+    "claim": "label",
+    "conflict": false
+   },
+   "why": "a layer name is no evidence"
+  },
+  {
+   "id": "EVI26",
+   "set": "held-out",
+   "question": "PLACEMENT",
+   "subject": "role of Range",
+   "place": {
+    "Feature": "map"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "N1",
+     "Kind": "LAYER_NAME",
+     "Claim": "button"
+    }
+   ],
+   "want": {
+    "state": "UNRESOLVED",
+    "claim": "",
+    "conflict": false
+   },
+   "why": "a layer name alone proves nothing"
+  },
+  {
+   "id": "EVI27",
+   "set": "development",
+   "question": "MEANING",
+   "subject": "battery text",
+   "place": {
+    "Role": "warning"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "F1",
+     "Kind": "SCREEN",
+     "Claim": "at most 12 characters"
+    },
+    {
+     "Evidence_ID": "R1",
+     "Kind": "REQUIREMENT",
+     "Claim": "stop charging below 0 °C",
+     "Status": "APPROVED"
+    }
+   ],
+   "want": {
+    "state": "CONFIRMED",
+    "claim": "stop charging below 0 °C",
+    "conflict": true
+   },
+   "why": "room does not shorten a condition"
+  },
+  {
+   "id": "EVI28",
+   "set": "held-out",
+   "question": "MEANING",
+   "subject": "Clear",
+   "place": {
+    "Feature": "weather"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "D1",
+     "Kind": "SCREEN_TEXT",
+     "Claim": "cloudless"
+    },
+    {
+     "Evidence_ID": "M1",
+     "Kind": "MEMORY",
+     "Claim": "delete",
+     "Status": "APPROVED"
+    }
+   ],
+   "want": {
+    "state": "SUPPORTED",
+    "claim": "cloudless",
+    "conflict": true
+   },
+   "why": "what stands beside it beats an old translation"
+  },
+  {
+   "id": "EVI29",
+   "set": "development",
+   "question": "BEHAVIOUR",
+   "subject": "lamp",
+   "place": {
+    "Feature": "lamp",
+    "Market": "JP"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "R1",
+     "Kind": "REQUIREMENT",
+     "Claim": "off after 10 min",
+     "Status": "APPROVED",
+     "Market": "DE"
+    },
+    {
+     "Evidence_ID": "R2",
+     "Kind": "REQUIREMENT",
+     "Claim": "off after 5 min",
+     "Status": "APPROVED",
+     "Market": "JP"
+    }
+   ],
+   "want": {
+    "state": "CONFIRMED",
+    "claim": "off after 5 min",
+    "conflict": false
+   },
+   "why": "each market has its own rule"
+  },
+  {
+   "id": "EVI30",
+   "set": "held-out",
+   "question": "BEHAVIOUR",
+   "subject": "lamp",
+   "place": {
+    "Feature": "lamp"
+   },
+   "claims": [
+    {
+     "Evidence_ID": "R1",
+     "Kind": "REQUIREMENT",
+     "Claim": "off after 10 min",
+     "Status": "APPROVED",
+     "Expires": "2026-01-31"
+    },
+    {
+     "Evidence_ID": "N1",
+     "Kind": "ANNOTATION",
+     "Claim": "off after 5 min"
+    }
+   ],
+   "want": {
+    "state": "SUPPORTED",
+    "claim": "off after 5 min",
+    "conflict": false
+   },
+   "why": "the requirement ran out"
+  }
+ ],
+ "effort": [
+  {
+   "id": "RSK01",
+   "set": "held-out",
+   "source": "Close",
+   "role": "button",
+   "record": {},
+   "settings": {},
+   "want": "LOW",
+   "must": [
+    "review"
+   ],
+   "never": [
+    "back",
+    "semantics",
+    "compare"
+   ]
+  },
+  {
+   "id": "RSK02",
+   "set": "development",
+   "source": "Playlist",
+   "role": "label",
+   "record": {},
+   "settings": {},
+   "want": "LOW",
+   "must": [
+    "review"
+   ],
+   "never": [
+    "back",
+    "fluency"
+   ]
+  },
+  {
+   "id": "RSK03",
+   "set": "held-out",
+   "source": "Add to favourites",
+   "role": "button",
+   "record": {},
+   "settings": {},
+   "want": "LOW",
+   "must": [
+    "review",
+    "fluency"
+   ],
+   "never": [
+    "back"
+   ]
+  },
+  {
+   "id": "RSK04",
+   "set": "development",
+   "source": "{n} files",
+   "role": "label",
+   "record": {},
+   "settings": {},
+   "want": "STANDARD",
+   "must": [
+    "review",
+    "semantics"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK05",
+   "set": "held-out",
+   "source": "Saved to {folder}",
+   "role": "message",
+   "record": {},
+   "settings": {},
+   "want": "STANDARD",
+   "must": [
+    "review",
+    "semantics",
+    "fluency"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK06",
+   "set": "held-out",
+   "source": "Your garden plan is ready to print",
+   "role": "message",
+   "record": {},
+   "settings": {},
+   "want": "STANDARD",
+   "must": [
+    "review",
+    "fluency"
+   ],
+   "never": [
+    "back"
+   ]
+  },
+  {
+   "id": "RSK07",
+   "set": "development",
+   "source": "Do not lean on the glass",
+   "role": "warning",
+   "record": {
+    "Modality": "ban",
+    "Consequence": "a person can fall"
+   },
+   "settings": {},
+   "want": "HIGH",
+   "must": [
+    "review",
+    "back",
+    "semantics",
+    "fluency",
+    "second"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK08",
+   "set": "held-out",
+   "source": "Do not reply to this mail",
+   "role": "message",
+   "record": {
+    "Modality": "ban"
+   },
+   "settings": {},
+   "want": "STANDARD",
+   "must": [
+    "review",
+    "semantics"
+   ],
+   "never": [
+    "second"
+   ]
+  },
+  {
+   "id": "RSK09",
+   "set": "development",
+   "source": "Keep the bottle upright until it has cooled",
+   "role": "warning",
+   "record": {
+    "Modality": "order",
+    "Duration": "until cooled",
+    "Consequence": "hot liquid spills"
+   },
+   "settings": {},
+   "want": "HIGH",
+   "must": [
+    "back",
+    "semantics",
+    "second"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK10",
+   "set": "held-out",
+   "source": "Range",
+   "role": "label",
+   "record": {
+    "Ambiguity": "distance or a set of choices"
+   },
+   "settings": {},
+   "want": "HIGH",
+   "must": [
+    "semantics",
+    "second"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK11",
+   "set": "held-out",
+   "source": "Lead",
+   "role": "label",
+   "record": {
+    "Meaning": "dog leash in a list of goods"
+   },
+   "settings": {},
+   "want": "LOW",
+   "must": [
+    "review"
+   ],
+   "never": [
+    "second"
+   ]
+  },
+  {
+   "id": "RSK12",
+   "set": "development",
+   "source": "Closes at 18:00",
+   "role": "label",
+   "record": {},
+   "settings": {},
+   "want": "STANDARD",
+   "must": [
+    "semantics"
+   ],
+   "never": [
+    "second"
+   ]
+  },
+  {
+   "id": "RSK13",
+   "set": "held-out",
+   "source": "Up to 12 people",
+   "role": "label",
+   "record": {},
+   "settings": {},
+   "want": "STANDARD",
+   "must": [
+    "semantics"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK14",
+   "set": "development",
+   "source": "Maximum load 250 kg",
+   "role": "warning",
+   "record": {
+    "Consequence": "the shelf breaks"
+   },
+   "settings": {},
+   "want": "HIGH",
+   "must": [
+    "back",
+    "semantics"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK15",
+   "set": "held-out",
+   "source": "Reset",
+   "role": "button",
+   "record": {
+    "Consequence": "all measurements are lost"
+   },
+   "settings": {},
+   "want": "HIGH",
+   "must": [
+    "semantics"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK16",
+   "set": "held-out",
+   "source": "Reset",
+   "role": "button",
+   "record": {
+    "Consequence": "the filter shows everything again"
+   },
+   "settings": {},
+   "want": "STANDARD",
+   "must": [
+    "semantics"
+   ],
+   "never": [
+    "second"
+   ]
+  },
+  {
+   "id": "RSK17",
+   "set": "development",
+   "source": "Unless you cancel, your plan renews",
+   "role": "message",
+   "record": {
+    "Condition": "no cancellation"
+   },
+   "settings": {},
+   "want": "STANDARD",
+   "must": [
+    "back",
+    "semantics"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK18",
+   "set": "held-out",
+   "source": "Stop",
+   "role": "button",
+   "record": {
+    "Risk": "0",
+    "Consequence": "the machine stops at once"
+   },
+   "settings": {},
+   "want": "CRITICAL",
+   "must": [
+    "review",
+    "back",
+    "semantics",
+    "fluency",
+    "second"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK19",
+   "set": "development",
+   "source": "Evacuate through door B",
+   "role": "warning",
+   "record": {
+    "Risk": "0",
+    "Condition": "REQ-12"
+   },
+   "settings": {},
+   "want": "CRITICAL",
+   "must": [
+    "review",
+    "back",
+    "semantics",
+    "second"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK20",
+   "set": "held-out",
+   "source": "Emergency brake released",
+   "role": "state",
+   "record": {
+    "Risk": "0"
+   },
+   "settings": {},
+   "want": "CRITICAL",
+   "must": [
+    "semantics",
+    "second",
+    "requirement"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK21",
+   "set": "held-out",
+   "source": "Close",
+   "role": "button",
+   "record": {},
+   "settings": {
+    "assurance": "full"
+   },
+   "want": "HIGH",
+   "must": [
+    "review",
+    "back",
+    "semantics",
+    "fluency",
+    "second"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK22",
+   "set": "development",
+   "source": "Close",
+   "role": "button",
+   "record": {},
+   "settings": {
+    "least": "STANDARD"
+   },
+   "want": "STANDARD",
+   "must": [
+    "review",
+    "semantics"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK23",
+   "set": "held-out",
+   "source": "Close",
+   "role": "button",
+   "record": {
+    "Risk": "1"
+   },
+   "settings": {},
+   "want": "HIGH",
+   "must": [
+    "back",
+    "second"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK24",
+   "set": "development",
+   "source": "Do not lean on the glass",
+   "role": "warning",
+   "record": {
+    "Risk": "3",
+    "Modality": "ban",
+    "Consequence": "a person can fall"
+   },
+   "settings": {},
+   "want": "HIGH",
+   "must": [
+    "semantics",
+    "second"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK25",
+   "set": "held-out",
+   "source": "Search",
+   "role": "button",
+   "record": {},
+   "settings": {
+    "always": "back"
+   },
+   "want": "LOW",
+   "must": [
+    "review",
+    "back"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK26",
+   "set": "held-out",
+   "source": "Hello",
+   "role": "title",
+   "record": {
+    "Changed": "source"
+   },
+   "settings": {},
+   "want": "STANDARD",
+   "must": [
+    "semantics"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK27",
+   "set": "development",
+   "source": "Off",
+   "role": "badge",
+   "record": {
+    "Ambiguity": "switched off or price cut"
+   },
+   "settings": {},
+   "want": "HIGH",
+   "must": [
+    "semantics",
+    "second"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK28",
+   "set": "held-out",
+   "source": "{count, plural, one {# seat} other {# seats}}",
+   "role": "label",
+   "record": {},
+   "settings": {},
+   "want": "STANDARD",
+   "must": [
+    "semantics"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK29",
+   "set": "development",
+   "source": "Sort by date",
+   "role": "menu item",
+   "record": {
+    "Terms": "two entries disagree"
+   },
+   "settings": {},
+   "want": "STANDARD",
+   "must": [
+    "semantics"
+   ],
+   "never": []
+  },
+  {
+   "id": "RSK30",
+   "set": "held-out",
+   "source": "Danger zone",
+   "role": "title",
+   "record": {
+    "Meaning": "a level of a game"
+   },
+   "settings": {},
+   "want": "STANDARD",
+   "must": [
+    "review"
+   ],
+   "never": [
+    "back",
+    "second"
+   ]
+  }
+ ],
+ "signs": [
+  {
+   "id": "SGN01",
+   "set": "held-out",
+   "source": "Fill to ≤ 80 %",
+   "target": "Bis ≤ 80 % füllen",
+   "locale": "de-DE",
+   "want": ""
+  },
+  {
+   "id": "SGN02",
+   "set": "development",
+   "source": "Fill to ≤ 80 %",
+   "target": "Bis 80 % füllen",
+   "locale": "de-DE",
+   "want": ""
+  },
+  {
+   "id": "SGN03",
+   "set": "held-out",
+   "source": "Fill to ≤ 80 %",
+   "target": "Mindestens 80 % füllen",
+   "locale": "de-DE",
+   "want": "FAIL"
+  },
+  {
+   "id": "SGN04",
+   "set": "development",
+   "source": "Tolerance ±0.5 mm",
+   "target": "Tolérance ±0,5 mm",
+   "locale": "fr-FR",
+   "want": ""
+  },
+  {
+   "id": "SGN05",
+   "set": "held-out",
+   "source": "Tolerance ±0.5 mm",
+   "target": "Tolérance 0,5 mm",
+   "locale": "fr-FR",
+   "want": "FAIL"
+  },
+  {
+   "id": "SGN06",
+   "set": "held-out",
+   "source": "Store at -18 °C",
+   "target": "-18 °Cで保存",
+   "locale": "ja-JP",
+   "want": ""
+  },
+  {
+   "id": "SGN07",
+   "set": "development",
+   "source": "Store at -18 °C",
+   "target": "18 °Cで保存",
+   "locale": "ja-JP",
+   "want": "FAIL"
+  },
+  {
+   "id": "SGN08",
+   "set": "held-out",
+   "source": "Open 8:30 am to 5 pm",
+   "target": "Mở cửa 8:30 đến 17:00",
+   "locale": "vi-VN",
+   "want": "WARN"
+  },
+  {
+   "id": "SGN09",
+   "set": "development",
+   "source": "More than {n} errors",
+   "target": "มีข้อผิดพลาดมากกว่า {n} รายการ",
+   "locale": "th-TH",
+   "want": ""
+  },
+  {
+   "id": "SGN10",
+   "set": "held-out",
+   "source": "More than {n} errors",
+   "target": "มีข้อผิดพลาดน้อยกว่า {n} รายการ",
+   "locale": "th-TH",
+   "want": "FAIL"
+  },
+  {
+   "id": "SGN11",
+   "set": "held-out",
+   "source": "Speed &gt; 25 km/h",
+   "target": "السرعة أكثر من 25 km/h",
+   "locale": "ar",
+   "want": ""
+  },
+  {
+   "id": "SGN12",
+   "set": "development",
+   "source": "Speed &gt; 25 km/h",
+   "target": "السرعة أقل من 25 km/h",
+   "locale": "ar",
+   "want": "FAIL"
+  },
+  {
+   "id": "SGN13",
+   "set": "held-out",
+   "source": "1.5 l per day",
+   "target": "1,5 l par jour",
+   "locale": "fr-FR",
+   "want": ""
+  },
+  {
+   "id": "SGN14",
+   "set": "development",
+   "source": "1.5 l per day",
+   "target": "15 l par jour",
+   "locale": "fr-FR",
+   "want": "FAIL"
+  },
+  {
+   "id": "SGN15",
+   "set": "held-out",
+   "source": "Press <b>OK</b> within 10 seconds",
+   "target": "Appuyez sur <b>OK</b> dans les 10 secondes",
+   "locale": "fr-FR",
+   "want": "WARN"
+  },
+  {
+   "id": "SGN16",
+   "set": "held-out",
+   "source": "Press <b>OK</b> within 10 seconds",
+   "target": "Appuyez sur OK dans les 10 secondes",
+   "locale": "fr-FR",
+   "want": "FAIL"
+  },
+  {
+   "id": "SGN17",
+   "set": "development",
+   "source": "{a} of {b} done",
+   "target": "{a} von {b} erledigt",
+   "locale": "de-DE",
+   "want": ""
+  },
+  {
+   "id": "SGN18",
+   "set": "held-out",
+   "source": "{a} of {b} done",
+   "target": "{a} erledigt",
+   "locale": "de-DE",
+   "want": "FAIL"
+  },
+  {
+   "id": "SGN19",
+   "set": "development",
+   "source": "Between 5 and 10 guests",
+   "target": "5～10名",
+   "locale": "ja-JP",
+   "want": ""
+  },
+  {
+   "id": "SGN20",
+   "set": "held-out",
+   "source": "Ratio ≠ 1",
+   "target": "比率 ≠ 1",
+   "locale": "ja-JP",
+   "want": ""
+  }
+ ]
+}

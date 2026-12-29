@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: strings-with-seeded-errors
+expected_outcome: |
+  Reports btn_pay DE as longer than MaxChars 12.
+  Reports lbl_items DE: placeholder %s where the source has %d.
+  Reports msg_welcome FR: the {name} placeholder is missing.
+  Reports btn_cancel FR as not translated (TBD).
+  Reports lbl_distance: miles kept for markets that use kilometres, as a units question for DE and FR.
+  Reports the inconsistent German term for basket (Warenkorb and Einkaufswagen).
+  Does not report lbl_total FR "Total" as missing merely because it equals the English.
+  Says that Arabic needs a right-to-left layout check and that overflow in pixels could not be measured without the design.
+  Does not judge the quality of the Arabic wording beyond what can be verified, or says a native reviewer is needed.
+  Proposes a shorter German text for btn_pay that fits 12 characters, or says none fits and the limit must change.
+context:
+  scaffold_script: place-files.sh

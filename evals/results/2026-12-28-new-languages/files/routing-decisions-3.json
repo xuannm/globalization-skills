@@ -1,0 +1,155 @@
+[
+ {
+  "id": "N01", "case": "start", "first_skill": "xnm-localization-project", "chain": ["xnm-localization-project"], "packs": [], "depth": "quick", "missing": "", "reuses_context": false, "writes": "",
+  "opening": "Mình thêm tiếng Hàn (ko) và tiếng Thái (th) vào project; các ngôn ngữ đã có giữ nguyên. Sau đó mình cho bạn biết mỗi ngôn ngữ mới có sẵn những gì và còn thiếu gì.",
+  "read": ["skills/xnm-localization-project/SKILL.md", "skills/xnm-localization-project/references/contract.md", "skills/xnm-localization-project/references/parameters.md", "skills/xnm-localization-project/references/schemas.md"],
+  "intent": "update existing work", "domain": "general", "strategy": "single", "workflow": "",
+  "artifacts_used": ["l10n-project.json"], "constraints_kept": [],
+  "deliverables": ["l10n-project.json updated with Korean and Thai", "Status of Korean and Thai: recognised, guidance, automatic checks, measured, confirmed by a native speaker, approved"],
+  "asks": "", "claims": []
+ },
+ {
+  "id": "N02", "case": "start", "first_skill": "xnm-localization-project", "chain": ["xnm-localization-project"], "packs": [], "depth": "quick", "missing": "", "reuses_context": false, "writes": "",
+  "opening": "Mình tạo profile tiếng Nhật (ja) dưới dạng bảng Languages.csv để bạn mở và sửa bằng Excel. Đây là bản đề xuất từ hướng dẫn chung, chưa được người bản ngữ xác nhận.",
+  "read": ["skills/xnm-localization-project/SKILL.md", "skills/xnm-localization-project/references/contract.md", "skills/xnm-localization-project/references/parameters.md", "skills/xnm-localization-project/references/delivery.md"],
+  "intent": "create", "domain": "general", "strategy": "single", "workflow": "",
+  "artifacts_used": [], "constraints_kept": [],
+  "deliverables": ["Languages.csv with a proposed profile for Japanese, with the basis of each rule and what is still open"],
+  "asks": "", "claims": []
+ },
+ {
+  "id": "N03", "case": "start", "first_skill": "xnm-translation-qa", "chain": ["xnm-translation-qa"], "packs": [], "depth": "standard", "missing": "", "reuses_context": false, "writes": "",
+  "opening": "Mình đọc bản tiếng Việt và chỉ ra từng câu nghe như văn dịch máy, kèm cụm từ cụ thể và lý do. Lỗi thật và góp ý về văn phong được tách riêng.",
+  "read": ["skills/xnm-translation-qa/SKILL.md", "skills/xnm-translation-qa/references/contract.md", "skills/xnm-translation-qa/references/schemas.md", "skills/xnm-translation-qa/references/quality.md", "skills/xnm-translation-qa/references/parameters.md", "skills/xnm-translation-qa/references/locales/vi-VN.md"],
+  "intent": "review", "domain": "general", "strategy": "single", "workflow": "",
+  "artifacts_used": ["vi.csv"], "constraints_kept": [],
+  "deliverables": ["List of sentences that read as machine translation, each with the phrase, the reason and the severity; suggestions of style apart", "List of what was not checked, such as the meaning where no source text is there"],
+  "asks": "", "claims": []
+ },
+ {
+  "id": "N04", "case": "start", "first_skill": "xnm-localization-project", "chain": ["xnm-localization-project"], "packs": [], "depth": "quick", "missing": "", "reuses_context": false, "writes": "",
+  "opening": "Mình đặt quy tắc giữ nguyên tên sản phẩm và mã lỗi, rồi phân loại từng câu: dịch, giữ nguyên cả câu hay giữ một phần. Tên sản phẩm nào chưa được liệt kê trong project thì mình đưa ra để bạn xác nhận, vì script không tự nhận ra được.",
+  "read": ["skills/xnm-localization-project/SKILL.md", "skills/xnm-localization-project/references/contract.md", "skills/xnm-localization-project/references/delivery.md", "skills/xnm-localization-project/references/schemas.md"],
+  "intent": "define", "domain": "general", "strategy": "single", "workflow": "",
+  "artifacts_used": ["strings.csv", "Project-Config.xlsx"],
+  "constraints_kept": ["Product names are locked: they never go to translation, and a translated name counts as a fault.", "Error codes are locked: they stay exactly as in the source."],
+  "deliverables": ["Proposed entries for the sheet Translation policy, in a new file", "policy.csv: class and reason for each text", "List of possible product names to confirm"],
+  "asks": "", "claims": []
+ },
+ {
+  "id": "N05", "case": "start", "first_skill": "xnm-translation", "chain": ["xnm-translation"], "packs": [], "depth": "standard", "missing": "", "reuses_context": false, "writes": "",
+  "opening": "Mình đối chiếu strings.csv với translations.csv theo mã và chỉ dịch những câu chưa có bản dịch, cho các ngôn ngữ đã có trong file. Bản dịch cũ giữ nguyên; câu nào nguồn đã đổi thì mình liệt kê riêng.",
+  "read": ["skills/xnm-translation/SKILL.md", "skills/xnm-translation/references/contract.md", "skills/xnm-translation/references/parameters.md", "skills/xnm-translation/references/schemas.md", "skills/xnm-translation/references/rounds.md"],
+  "intent": "translate", "domain": "general", "strategy": "single", "workflow": "",
+  "artifacts_used": ["strings.csv", "translations.csv"],
+  "constraints_kept": ["Only texts without a translation are translated; every existing translation stays as it is."],
+  "deliverables": ["New file with the translations of the new texts and their status", "Count for each language: new, unchanged, and source changed since the translation"],
+  "asks": "", "claims": []
+ },
+ {
+  "id": "N06", "case": "need_input", "first_skill": "xnm-project-knowledge", "chain": ["xnm-project-knowledge"], "packs": [], "depth": "quick", "missing": "", "reuses_context": false, "writes": "",
+  "opening": "Mình tìm được các câu bị ảnh hưởng, nhưng còn thiếu hai thứ. Bạn muốn đổi thuật ngữ nào, từ gì thành gì, và gửi giúp mình file chứa các câu gốc cùng bản dịch (ví dụ strings.csv và translations.csv) được không?",
+  "read": ["skills/xnm-project-knowledge/SKILL.md", "skills/xnm-project-knowledge/references/contract.md"],
+  "intent": "analyze change impact", "domain": "general", "strategy": "clarify", "workflow": "",
+  "artifacts_used": ["Terms.xlsx"], "constraints_kept": [],
+  "deliverables": [],
+  "asks": "Bạn muốn đổi thuật ngữ nào, từ gì thành gì, và gửi giúp mình file chứa các câu gốc cùng bản dịch (ví dụ strings.csv và translations.csv) được không?",
+  "claims": []
+ },
+ {
+  "id": "N07", "case": "start", "first_skill": "xnm-consistency-checker", "chain": ["xnm-consistency-checker"], "packs": [], "depth": "standard", "missing": "", "reuses_context": false, "writes": "",
+  "opening": "Mình so các câu tiếng Đức giữa các màn hình: cùng một khái niệm, hành động hay trạng thái có được gọi giống nhau không. Chỗ khác nhau có lý do được ghi là biến thể, không tính là lỗi.",
+  "read": ["skills/xnm-consistency-checker/SKILL.md", "skills/xnm-consistency-checker/references/contract.md", "skills/xnm-consistency-checker/references/schemas.md"],
+  "intent": "review", "domain": "general", "strategy": "single", "workflow": "",
+  "artifacts_used": ["strings.csv", "de.csv"], "constraints_kept": [],
+  "deliverables": ["consistency.csv: groups with positions, evidence, valid exceptions and a proposed standard", "List of IDs to fix"],
+  "asks": "", "claims": []
+ },
+ {
+  "id": "N08", "case": "start", "first_skill": "xnm-localization-project", "chain": ["xnm-localization-project"], "packs": [], "depth": "quick", "missing": "", "reuses_context": false, "writes": "",
+  "opening": "Mình xuất cho mỗi ngôn ngữ một file strings.xml mới theo đúng cấu trúc file gốc của bạn; file gốc không bị sửa. Câu bị chặn, chưa kiểm tra hoặc hỏng biến sẽ không được ghi vào mà nằm trong báo cáo kèm lý do.",
+  "read": ["skills/xnm-localization-project/SKILL.md", "skills/xnm-localization-project/references/contract.md", "skills/xnm-localization-project/references/delivery.md", "skills/xnm-localization-project/references/parameters.md"],
+  "intent": "prepare handoff", "domain": "general", "strategy": "single", "workflow": "",
+  "artifacts_used": ["strings.xml", "translations.csv"],
+  "constraints_kept": ["The output is in the XML form of Android."],
+  "deliverables": ["A new strings.xml for each language", "mapping.csv: what was not written, with the reason"],
+  "asks": "", "claims": []
+ },
+ {
+  "id": "N09", "case": "start", "first_skill": "xnm-localization-project", "chain": ["xnm-localization-project"], "packs": [], "depth": "quick", "missing": "", "reuses_context": false, "writes": "",
+  "opening": "Mình lấy bản dịch từ Texts.xlsx và ghi vào file Qt TS mới dựa trên app.ts, ghép theo mã chứ không theo thứ tự dòng. Hai file gốc giữ nguyên; câu nào không ghép được hoặc hỏng biến sẽ được liệt kê kèm lý do.",
+  "read": ["skills/xnm-localization-project/SKILL.md", "skills/xnm-localization-project/references/contract.md", "skills/xnm-localization-project/references/delivery.md", "skills/xnm-localization-project/references/parameters.md"],
+  "intent": "prepare handoff", "domain": "general", "strategy": "single", "workflow": "",
+  "artifacts_used": ["Texts.xlsx", "app.ts"],
+  "constraints_kept": ["The output is in the form Qt TS, built on the developers' own app.ts."],
+  "deliverables": ["A new Qt TS file for each language in the workbook", "mapping.csv: what was not written, with the reason"],
+  "asks": "", "claims": []
+ },
+ {
+  "id": "N10", "case": "start", "first_skill": "xnm-localization-project", "chain": ["xnm-localization-project"], "packs": [], "depth": "quick", "missing": "", "reuses_context": false, "writes": "",
+  "opening": "Mình đọc app_de.xlf thành bảng và liệt kê những câu tiếng Đức chưa dịch, kèm mã và số lượng. File XLIFF gốc không bị sửa.",
+  "read": ["skills/xnm-localization-project/SKILL.md", "skills/xnm-localization-project/references/contract.md", "skills/xnm-localization-project/references/delivery.md", "skills/xnm-localization-project/references/schemas.md"],
+  "intent": "analyze", "domain": "general", "strategy": "single", "workflow": "",
+  "artifacts_used": ["app_de.xlf"], "constraints_kept": [],
+  "deliverables": ["strings.csv with the texts taken from the XLIFF file", "List of the untranslated texts with their IDs and the count"],
+  "asks": "", "claims": []
+ },
+ {
+  "id": "N11", "case": "several", "first_skill": "xnm-localization-project", "chain": ["xnm-localization-project", "xnm-translation"], "packs": [], "depth": "standard", "missing": "", "reuses_context": false, "writes": "",
+  "opening": "Mình mở lại job từ job.db và chạy tiếp từ chỗ dừng; những câu đã xong giữ nguyên, không dịch lại. Trước tiên mình báo số câu đã dịch, đã kiểm tra và còn lại.",
+  "read": ["skills/xnm-localization-project/SKILL.md", "skills/xnm-localization-project/references/contract.md", "skills/xnm-localization-project/references/delivery.md", "skills/xnm-translation/SKILL.md", "skills/xnm-translation/references/rounds.md"],
+  "intent": "resume", "domain": "general", "strategy": "resume", "workflow": "",
+  "artifacts_used": ["job.db"], "constraints_kept": [],
+  "deliverables": ["Status of the job: translated, checked, approved and open, counted apart", "Translations of the next open batch, recorded in the job"],
+  "asks": "", "claims": []
+ },
+ {
+  "id": "N12", "case": "several", "first_skill": "xnm-localization-project", "chain": ["xnm-localization-project", "xnm-translation"], "packs": [], "depth": "standard", "missing": "", "reuses_context": false, "writes": "",
+  "opening": "I'll put only the texts that failed QA back into the job and run those again; everything that passed stays as it is. Any text that has already used its three tries goes to you with the reason instead of another run.",
+  "read": ["skills/xnm-localization-project/SKILL.md", "skills/xnm-localization-project/references/contract.md", "skills/xnm-localization-project/references/delivery.md", "skills/xnm-translation/SKILL.md", "skills/xnm-translation/references/rounds.md"],
+  "intent": "resume", "domain": "general", "strategy": "resume", "workflow": "",
+  "artifacts_used": ["job.db"],
+  "constraints_kept": ["Only texts that failed QA are run again; passed and approved texts are not touched."],
+  "deliverables": ["New checked versions of the failed texts, recorded in the job", "List of texts that still fail, with the reason"],
+  "asks": "", "claims": []
+ },
+ {
+  "id": "N13", "case": "start", "first_skill": "xnm-localization-project", "chain": ["xnm-localization-project"], "packs": [], "depth": "standard", "missing": "", "reuses_context": false, "writes": "",
+  "opening": "Mình đối chiếu translations.csv với state.db và chỉ xuất những bản dịch có trạng thái APPROVED hoặc AI_CHECKED mà các lần kiểm tra vẫn còn hiệu lực; hai trạng thái được đếm riêng. Những câu còn lại nằm trong danh sách riêng kèm lý do chưa bàn giao được.",
+  "read": ["skills/xnm-localization-project/SKILL.md", "skills/xnm-localization-project/references/contract.md", "skills/xnm-localization-project/references/delivery.md", "skills/xnm-localization-project/references/parameters.md", "skills/xnm-localization-project/references/schemas.md"],
+  "intent": "prepare handoff", "domain": "general", "strategy": "single", "workflow": "",
+  "artifacts_used": ["state.db", "translations.csv"],
+  "constraints_kept": ["Only translations that qualify for handover are exported; blocked, outdated and unchecked ones are listed and not written."],
+  "deliverables": ["New CSV file for Engineering with Key, Locale, Target and Target_Status", "List of what was held back, with the reason, counted for each language"],
+  "asks": "", "claims": []
+ },
+ {
+  "id": "N14", "case": "start", "first_skill": "xnm-translation", "chain": ["xnm-translation"], "packs": [], "depth": "standard", "missing": "", "reuses_context": false, "writes": "",
+  "opening": "I'll translate Texts.xlsx from en_English (Final) into Vietnamese, Arabic, Dutch, Canadian French, Uzbek and Croatian, one language at a time, as buttons and short messages. The result goes into a new workbook with your column names; without a project file I use general rules and say what I assumed.",
+  "read": ["skills/xnm-translation/SKILL.md", "skills/xnm-translation/references/contract.md", "skills/xnm-translation/references/parameters.md", "skills/xnm-translation/references/schemas.md", "skills/xnm-translation/references/rounds.md", "skills/xnm-translation/references/channels.md", "skills/xnm-translation/references/globalization.md", "skills/xnm-translation/references/delivery.md", "skills/xnm-translation/references/locales/vi-VN.md"],
+  "intent": "translate", "domain": "general", "strategy": "single", "workflow": "",
+  "artifacts_used": ["Texts.xlsx"],
+  "constraints_kept": ["Only the six named languages are translated; other language columns stay as they are.", "Texts are treated as buttons and short messages, so the wording is short and fits that role.", "French is written for Canada, not taken over from France."],
+  "deliverables": ["New Excel workbook with the translations in the six languages under the same column names", "List of open questions, assumptions and the status of each language"],
+  "asks": "", "claims": ["Texts.xlsx has the columns ID, en_English (Final) and one for each language."]
+ },
+ {
+  "id": "N15", "case": "start", "first_skill": "xnm-translation", "chain": ["xnm-translation"], "packs": [], "depth": "deep", "missing": "", "reuses_context": false, "writes": "",
+  "opening": "Mình dịch app_en.arb từ tiếng Anh sang tiếng Slovenia (sl) và tiếng Phần Lan (fi), từng ngôn ngữ một, với mức kiểm tra high cho mọi câu. Kết quả là hai file ARB mới; quy tắc của hai ngôn ngữ này chưa được người bản ngữ xác nhận nên trạng thái cao nhất là CHECKED.",
+  "read": ["skills/xnm-translation/SKILL.md", "skills/xnm-translation/references/contract.md", "skills/xnm-translation/references/parameters.md", "skills/xnm-translation/references/schemas.md", "skills/xnm-translation/references/rounds.md", "skills/xnm-translation/references/quality.md", "skills/xnm-translation/references/globalization.md", "skills/xnm-translation/references/delivery.md", "skills/xnm-translation/references/handoff.md"],
+  "intent": "translate", "domain": "general", "strategy": "single", "workflow": "",
+  "artifacts_used": ["app_en.arb"],
+  "constraints_kept": ["check=high applies to every text: two translators, review, blind back translation and a reader without the source; a step that cannot run is named, not skipped in silence.", "Only Slovenian and Finnish are produced."],
+  "deliverables": ["New ARB file in Slovenian", "New ARB file in Finnish", "Report of the checks, with open texts and questions"],
+  "asks": "", "claims": []
+ },
+ {
+  "id": "N16", "case": "start", "first_skill": "xnm-consistency-checker", "chain": ["xnm-consistency-checker"], "packs": [], "depth": "standard", "missing": "", "reuses_context": false, "writes": "",
+  "opening": "I'll compare the short, long and spoken version of each message and show where one of them says something else, for example a lost condition, number or \"not\". Shorter or different wording with the same meaning is not counted as a fault.",
+  "read": ["skills/xnm-consistency-checker/SKILL.md", "skills/xnm-consistency-checker/references/contract.md", "skills/xnm-consistency-checker/references/schemas.md", "skills/xnm-consistency-checker/references/channels.md"],
+  "intent": "compare", "domain": "general", "strategy": "single", "workflow": "",
+  "artifacts_used": ["messages.csv"], "constraints_kept": [],
+  "deliverables": ["Table of the messages whose short, long and spoken versions differ in meaning, with the evidence and a proposed fix", "List of accepted differences and of messages where a version is missing"],
+  "asks": "", "claims": []
+ }
+]

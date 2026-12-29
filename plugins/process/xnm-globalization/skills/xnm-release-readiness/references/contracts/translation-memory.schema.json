@@ -1,0 +1,92 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "translation-memory/1",
+ "description": "Earlier translations of one project.",
+ "type": "object",
+ "required": [
+  "contract",
+  "project_id",
+  "entries"
+ ],
+ "properties": {
+  "contract": {
+   "const": "translation-memory/1"
+  },
+  "project_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "entries": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "source_text",
+     "source_locale",
+     "locale",
+     "target_text",
+     "approval_level"
+    ],
+    "properties": {
+     "source_text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "source_locale": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+     },
+     "locale": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+     },
+     "target_text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "approval_level": {
+      "enum": [
+       "HUMAN_APPROVED",
+       "AI_CHECKED",
+       "NONE"
+      ]
+     },
+     "status": {
+      "enum": [
+       "ACTIVE",
+       "REJECTED",
+       "SUPERSEDED",
+       "DEPRECATED",
+       ""
+      ]
+     },
+     "concept_id": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string"
+     },
+     "channel": {
+      "type": "string"
+     },
+     "condition": {
+      "type": "string"
+     },
+     "source_revision": {
+      "type": "string"
+     },
+     "approved_by": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "extensions": {
+   "type": "object",
+   "description": "Anything a sender adds. A reader keeps what it does not know."
+  }
+ }
+}

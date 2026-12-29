@@ -1,0 +1,35 @@
+{
+ "arms": [
+  "old_way",
+  "old_draft",
+  "new_draft",
+  "new_way"
+ ],
+ "reference": "old_way",
+ "margin": 5.0,
+ "measure": "weighted errors for each 100 texts",
+ "weights": {
+  "Critical": 25,
+  "Major": 5,
+  "Minor": 1
+ },
+ "category_weights": {
+  "style": 0.5,
+  "punctuation": 0.5,
+  "accuracy": 1,
+  "domain": 2
+ },
+ "texts": 288,
+ "left_out": 0,
+ "enough_for_a_claim": 100,
+ "claim_needs": [
+  "held-out texts only",
+  "at least one qualified person",
+  "at least 100 texts for each language",
+  "upper end of the interval below the margin"
+ ],
+ "input_sha256": "c87106f91f25faf7629bb9543e819aa6f4ffe471f8f11d9f8547e0236bd4eb3f",
+ "seed": 33,
+ "key_sha256": "224ee384667c9b167bd2c8e3faccb4e875249c084c79e6cfb5a3770018fb63e8",
+ "review_sha256": "eb06cdf5c33f3d08b93c080a810a8dbf288e4f1e9a382f0261eb222e7548d49c"
+}

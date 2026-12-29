@@ -1,0 +1,13 @@
+{
+ "loan.start.button": "Mượn máy khoan",
+ "loan.done.title": "Đã mượn thành công",
+ "loan.done.body": "Dụng cụ ở ngăn {shelf}. Hãy trả lại chậm nhất là {date}, lúc 18:00.",
+ "loan.late.title": "Phiếu mượn đã quá hạn",
+ "loan.late.body": "{days, plural, other {Dụng cụ đã quá hạn # ngày và đang có người khác chờ mượn.}} Hãy trả lại trong ngày hôm nay hoặc xin thêm thời gian trong ứng dụng.",
+ "deposit.kept.body": "Bạn chưa được trả lại tiền cọc {amount} vì dụng cụ chưa được kiểm tra. Chúng tôi sẽ kiểm tra dụng cụ trong vòng 2 ngày làm việc.",
+ "shelf.warning": "Không đưa tay vào khi cửa ngăn đang đóng lại. Cửa sẽ tự khóa 30 giây sau khi mở.",
+ "loan.delete.title": "{loan_count, plural, other {Xóa vĩnh viễn # phiếu mượn cũ?}}",
+ "loan.delete.confirm": "Xóa lịch sử mượn",
+ "loan.delete.keep": "Giữ lịch sử mượn",
+ "account.block.body": "Bạn có ba phiếu mượn quá hạn nên chưa thể mượn thêm cho đến khi tất cả dụng cụ được trả lại. Phiếu mượn của những dụng cụ bạn đang giữ vẫn có hiệu lực."
+}

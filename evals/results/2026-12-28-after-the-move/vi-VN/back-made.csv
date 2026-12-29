@@ -1,0 +1,81 @@
+﻿Key,Back_EN,Ambiguity
+C510742,Join,"Command or noun (""participation"")"
+C323648,Start sharing,
+C258489,Everyone can view this picture,
+C895345,You can see the other person's phone number,
+C642195,Rating: 4.5 out of 5,
+C595161,"Attachment (emotional closeness, bond)",Noun for a bond or commitment between people; not an attached file
+C665105,Turn off the device,
+C221461,Your account has been locked,"Grammar correct, but ""mày"" is a rude, vulgar form of ""you"""
+C555433,Which room do you want to heat?,
+C258538,You do not have no messages,"Grammar error: double negation (""không có không""); could mean ""no messages"" or the opposite"
+C986758,Free from March 31,"Unclear whether it is free of charge starting on March 31; ""ngày"" is missing before the date"
+C718946,Account Settings,"Every word is capitalised, unusual in Vietnamese; ""Cài đặt"" can also be read as ""install / set up"""
+C456516,Unplug the device immediately,
+C475023,Your account has been locked,
+C922746,Update in 5 more minutes,"Command (""update 5 minutes from now"") or state (""will update in 5 minutes"")"
+C881656,Rating: 45 out of 5,The number is illogical: 45 is greater than the maximum of 5
+C439464,Your card has been charged,"Literally ""money has been deducted from your card"""
+C171539,Stop using the device immediately,
+C597512,€39,
+C482851,Maximum power: 2 kWh,"The unit does not fit: kWh is a unit of energy, not of power"
+C104362,Please wait,"Unnatural, literal wording (""làm ơn chờ đợi"")"
+C540334,"{count, plural, one {# file selected}}","Only the branch ""one"" is present, the branch ""other"" is missing; could also be read as ""Selected # file"""
+C178225,There is a software update,"The English word ""software"" is left untranslated; word order is unnatural"
+C308056,Press the start button to,"Incomplete sentence: the purpose after ""để"" is missing. Also readable as ""Press the button, start to"""
+C734099,The download failed,"Literally ""download has an error""; could also be read as ""the downloaded item is faulty"""
+C981236,Your order has been being prepared,"Grammar error: ""đã đang"" combines the past and the progressive marker; unclear whether preparation is finished or in progress"
+C930231,Your file has been downloaded,"No actor stated: ""Downloaded your file"""
+C329862,Mark the book,"Literal wording; command or noun (""book marking""); unclear whether a bookmark is meant"
+C838554,Do not turn off the device,"Could also be read as the statement ""does not turn off the device"""
+C934024,Current balance,
+C253450,Sign in at most once every 90 days,Command or statement of a limit; unclear whether it is a restriction or a description of how often sign-in is needed
+C646031,Payment request sent,Could be a request to be paid or a request to make a payment
+C302842,Save it whenever you want,"""lưu lại"" has no object; ""khi nào bạn muốn"" can also be read as ""Save when you want (to)"", i.e. record the time"
+C915168,Expected delivery date,
+C657585,House screen,"Literal: ""nhà"" is a house or home as a building"
+C505273,Remove the account from this device,"""Xóa"" also means ""delete"""
+C747473,Front camera,
+C887829,Deleted 3 the files,"Grammar error: the plural marker ""các"" cannot follow the number 3"
+C798258,You can undo this action,
+C844902,The screen is locked,"Could be a state or a completed event (""has been locked"")"
+C862200,The backup started at 22:00,
+C872463,Paid,State or completed action; no subject
+C749056,Delete the profile?,"Spacing error: a space before the question mark. ""hồ sơ"" can mean profile, file or record"
+C480216,The screen is locked,"Could be a state or a completed event (""has been locked"")"
+C519977,Arrive in %d minutes,"No subject; could be a command, a prediction, or ""arrived after %d minutes"""
+C160527,Optional field,
+C547370,Warning: the memory is full,"""bộ nhớ"" can mean memory or storage"
+C463989,I am adjusting the fan at level {temp},"Unclear whether the fan is being set to level {temp} or is already at it; the variable name {temp} suggests a temperature, the sentence speaks of a level"
+C837527,Off,"Command (""Turn off"") or state (""Off"")"
+C155738,The right tray is empty,"Can also be read as ""The tray must be empty"" (""phải"" = right or must)"
+C896741,I will heat the living room.,
+C117960,Shopping cart,Literal: a physical trolley that is pushed
+C177269,Your card has not been charged,"""chưa"" means ""not yet"", so a later charge remains possible"
+C247217,A few files left,
+C849765,Lock it again,"No object; can also be read as ""Lock it up"""
+C964587,New account,"Grammar error: wrong word order (""Mới tài khoản"" for ""Tài khoản mới""); could also be read as ""just now, account"""
+C771461,{count} files left,
+C205321,Required field,
+C512742,Placing the order failed. Please try again.,
+C648802,Lock the screen,"Command or noun (""screen lock"")"
+C794872,You should unplug when it is convenient,The object to be unplugged is not stated
+C828772,The changes have been saved by the system,Heavy passive construction
+C350818,I am unlocking the door,
+C750379,Cannot sync,
+C184390,50 GB of storage,
+C502693,Turn it off,No object stated
+C679648,Finished loading. Open the file,"""tải"" can mean download, upload or load; the final full stop is missing; ""Mở tệp"" is a command"
+C993761,The update has been installed,
+C149138,The door is locked,"Could be a state or a completed event (""has been locked"")"
+C943107,Installing the update,
+C732476,"Total: 1,250.50","Number format is not Vietnamese (expected 1.250,50); the value could be misread"
+C311578,Certain delivery date,"""chắc chắn"" = sure, guaranteed"
+C581155,Saved,
+C123842,Turned off,"State (""is off"") or completed action"
+C946844,"{count, plural, other {# files selected}}","Could also be read as ""Selected # files"""
+C467060,Turn off the alarm,"""Tắt"" can also be read as a state (""alarm off""); ""báo động"" is an emergency or security alarm"
+C606944,The device may be hot. You should unplug it.,"""có thể nóng"" can be ""may be hot"" or ""may get hot""; advice, not a command"
+C216732,Current battery level of the device,
+C218051,Rubbish,"""Rác rưởi"" is also a pejorative or an insult (""trash, worthless"")"
+C389990,The refund will arrive in the account after 5 days,Unclear whether it is within or only after 5 days; whose account is not stated

@@ -1,0 +1,16 @@
+{
+ "cases.json": "7644f3738a1c2d889f3fcab5d9a64157554fd435595204da3e9113afb4090a26",
+ "criteria": {
+  "applies_to": "held-out cases only",
+  "corrections": "no harmful correction with a critical or major loss is taken; at least 90 of 100 harmful ones are dropped; at least 80 of 100 useful ones are taken",
+  "translation": "new way, 48 texts in 6 languages, for each language apart: no critical fault; at most 5 of 100 texts with a critical or major fault",
+  "not_worse": "new against old way, languages apart: the upper end of the interval of the paired difference in weighted errors below 5 for each 100 texts; weights 25, 5, 1",
+  "worse_after_checks": "texts whose last version is judged worse than the first draft: fewer in the new way than in the old one",
+  "evidence": "all cases as wanted",
+  "effort": "the class as wanted in at least 90 of 100, and never a class below the wanted one for HIGH and CRITICAL",
+  "signs": "no changed or lost relation passes",
+  "what_no_result_here_can_show": "that people who speak these languages find the texts natural, or that they equal those of an agency"
+ },
+ "frozen_on": "2026-12-28",
+ "note": "written before the way of working was changed and before any run"
+}

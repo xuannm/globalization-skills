@@ -1,0 +1,95 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "terminology/1",
+ "description": "Terms by concept, language and use.",
+ "type": "object",
+ "required": [
+  "contract",
+  "project_id",
+  "terms"
+ ],
+ "properties": {
+  "contract": {
+   "const": "terminology/1"
+  },
+  "project_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "revision": {
+   "type": "string"
+  },
+  "terms": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "concept_id",
+     "source_term",
+     "locale"
+    ],
+    "properties": {
+     "concept_id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "source_term": {
+      "type": "string",
+      "minLength": 1
+     },
+     "locale": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+     },
+     "target_terms": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "forbidden": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "keep_as_is": {
+      "type": "boolean"
+     },
+     "role": {
+      "type": "string"
+     },
+     "channel": {
+      "type": "string"
+     },
+     "market": {
+      "type": "string"
+     },
+     "domain": {
+      "type": "string"
+     },
+     "definition": {
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "DRAFT",
+       "AI_CHECKED",
+       "APPROVED",
+       "CONFLICT"
+      ]
+     },
+     "source_reference": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "extensions": {
+   "type": "object",
+   "description": "Anything a sender adds. A reader keeps what it does not know."
+  }
+ }
+}

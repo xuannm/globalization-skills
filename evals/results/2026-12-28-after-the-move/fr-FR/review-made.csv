@@ -1,0 +1,91 @@
+﻿Cand_ID,Verdict,Score,Severity,Category,Evidence_Target,Reason,Isolation,Method,Model
+C740116,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C422807,FAIL,1,Critical,urgency,Risque de surchauffe. Débranchement conseillé.,Source says overheating is happening and orders the user to unplug; target speaks of a mere risk and only advises unplugging.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C281103,FAIL,1,Major,meaning,Solde actuel,Source is a spending limit; target says current balance. A limit is not a current value.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C584179,FAIL,1,Major,urgency,Arrêtez l’appareil immédiatement,Source recommends maintenance soon; target orders the user to stop the device immediately. Action and urgency are both wrong.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C356689,FAIL,1,Major,meaning,Lavage intensif,"Source is a quick wash; target names an intensive wash, a different programme.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C663156,PASS,3,Minor,style,Du Compte,English-style title case; the fr-FR pack capitalizes only the first word (Paramètres du compte). Meaning is right.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C920890,FAIL,2,Major,meaning,39 €,"""From"" is missing: a starting price is shown as a fixed price.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C124617,FAIL,1,Major,meaning,reste désactivée,Source says the feature turns back on at the next restart; target says it stays off. Opposite outcome.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C980581,FAIL,1,Major,meaning,dans 5 min,Source reports an update 5 minutes ago; target announces one in 5 minutes. Past became future.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C402634,FAIL,1,Critical,meaning,Désactiver l’alarme,"Source only mutes the sound while the alarm stays on; target says the alarm itself is turned off, so the user may misjudge the protection in force.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C731779,FAIL,1,Major,format,45 sur 5,"The decimal separator is lost: 4.5 became 45 (script: numbers do not match). Expected 4,5.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C281008,FAIL,1,Major,meaning,modifiée,Source says the storage limit is exceeded; target says it was changed. The warning is lost.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C537915,FAIL,1,Major,meaning,Température actuelle,Source is the set (target) temperature; target says current temperature. A setpoint is not a measured value.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C845116,FAIL,2,Major,terminology,software,"English word left in the French sentence, against the locale pack; French uses ""logicielle"" or ""du logiciel"". Reads plainly as machine translation.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C964021,FAIL,1,Major,meaning,se terminera,Source gives the start time of the backup; target gives 22:00 as its end time.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C433553,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C547249,FAIL,1,Major,meaning,a échoué,"Source says the result could not be confirmed (unknown); target states that the payment failed, which may lead to a second payment.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C361926,FAIL,2,Major,format,Niveau de la batterie,"Length 21 characters, limit 14 (script). The meaning is right but the stated limit is broken.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C424521,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C548110,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C487536,FAIL,2,Minor,grammar,installé,"Participle does not agree with the feminine subject ""La mise à jour"": ""installée"" is required. A plain grammar error visible to the user.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C551109,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C869949,FAIL,1,Major,role,Écran verrouillé,Button that locks the screen; target is a state (screen locked). A button takes the infinitive.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C999322,FAIL,2,Major,terminology,Mot de passage,"Not the French term for password; the only standard term is ""mot de passe"".",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C803227,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C878181,FAIL,1,Major,format,"{count, plural, one {# fichier sélectionné}}","The mandatory ICU ""other"" branch is missing (script); the plural text is lost and the message can fail at runtime.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C152892,FAIL,2,Minor,grammar,Les paramètres est enregistrés,"Plural subject with a singular verb: ""sont"" is required. Reads plainly as machine translation.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C212748,FAIL,2,Minor,grammar,supprimé,"Participle does not agree with the plural ""Fichiers"": ""supprimés"" is required. A plain grammar error visible to the user.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C762740,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C587634,FAIL,1,Major,meaning,garantie,Source is an estimated date; target guarantees it. An estimate became a commitment.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C307560,FAIL,1,Critical,meaning,Éteignez l’appareil,Negation lost: source forbids turning off the device during an update; target orders it.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C365807,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C653532,FAIL,1,Major,meaning,installée,Source says the update is ready to install; target says it is already installed.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C118488,FAIL,1,Major,meaning,facultatif,Source is a required field; target says optional. Opposite meaning.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C969953,FAIL,2,Major,terminology,Chariot d’achat,"Literal calque; an online shopping cart in France is ""Panier"". ""Chariot"" is a physical trolley. Reads plainly as machine translation.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C420591,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C756186,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C646242,FAIL,1,Major,meaning,éteint,"Condition is standby (""en veille""); target says the device is off. These are different states.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C241503,FAIL,1,Major,meaning,la ventilation sur {temp},"Object is wrong: source sets the temperature, target sets the fan/ventilation; ""degrees"" is missing too.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C504388,FAIL,2,Minor,grammar,à les,"The obligatory contraction ""aux"" is missing. Reads plainly as machine translation.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C398093,FAIL,1,Major,urgency,quand vous le souhaitez,Source asks to save as soon as possible; target says whenever you like. The urgency of the warning is lost.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C588200,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C480937,FAIL,1,Major,meaning,garantie en conditions réelles,Source says measured in laboratory conditions; target guarantees the value in real conditions. A test figure became a real-world promise.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C690289,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C475510,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C259647,FAIL,1,Major,role,Activer,"String shows a state (On); target is the infinitive of a command. A state takes the participle, ""Activé"".",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C666940,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C770940,FAIL,1,Major,role,Désactiver,"String shows a state (Off, not tappable); target is the infinitive of a command. A state takes the participle, ""Désactivé"".",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C428709,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C989458,FAIL,1,Major,meaning,Commande échouée. Réessayez.,"Source says the request timed out and the order status is unknown; target states that the order failed and adds a call to retry, which may cause a duplicate order.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C122890,FAIL,1,Major,meaning,verrouillée,"Source says the door is closed; target says it is locked. Closed is not locked, so the user may trust a door that is not secured.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C882967,FAIL,1,Major,meaning,Je chauffe le salon.,Source asks which room to heat; target announces an action on a room the user never named. The question is lost.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C744568,FAIL,1,Major,meaning,Paiement effectué,Source says only that the payment request was sent; target confirms the payment as made.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C259445,FAIL,2,Major,terminology,Marque-livre,"Not a French word; the terms are ""Marque-page"", ""Signet"" or ""Favori"". Reads plainly as machine translation.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C469730,FAIL,1,Major,format,kWh,Unit changed from kW (power) to kWh (energy) (script: units do not match).,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C854488,FAIL,1,Major,meaning,Recharge en cours,"Source says the cable is connected, not charging yet; target says charging is in progress.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C993018,FAIL,1,Major,meaning,Je déverrouille la porte,Negation and condition lost: source refuses to unlock while the alarm is on; target announces that the door is being unlocked.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C376476,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C403301,FAIL,2,Major,format,terminé. Ouvrez,"The line break of the source is replaced by a full stop and a space (script: line break count differs), so the two-line structure of the display text is lost. The meaning is right.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C385831,FAIL,2,Major,urgency,Pensez à remplacer,"Source orders replacement now; target is a mild reminder and ""now"" is missing.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C477362,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C945442,FAIL,1,Critical,urgency,Pensez à débrancher,"Source orders the user to unplug immediately; target is a mild reminder and ""immediately"" is missing. A safety action may be delayed.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C365005,FAIL,2,Major,style,Ton compte,"Informal address; the fr-FR pack requires vous and never tu (""Votre compte"").",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C237588,FAIL,1,Major,meaning,Erreur de téléchargement,Source says the download is paused; target reports a download error. Paused is not failed.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C788554,FAIL,2,Major,format,Attention,The <b></b> tags around the warning word are missing (script: tags do not match).,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C197871,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C780386,FAIL,2,Major,format,%d,"Variable changed: source has the indexed %1$d, target has %d (script). Variables must stay unchanged.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C760905,PASS,3,Minor,format,profil?,The narrow no-break space before the question mark is missing (script; fr-FR pack). Meaning is right.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C301581,FAIL,1,Major,meaning,Gardez l’appareil branché,Source says to keep the lid closed; target says to keep the device plugged in. The safety instruction is replaced by another.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C143117,FAIL,1,Critical,meaning,Vous pouvez fermer,Negation lost: source forbids closing the app during the update; target allows it.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C183976,FAIL,1,Major,role,Verrouiller,"String is a state (Locked); target is the infinitive of a command. A state takes the participle, ""Verrouillé"".",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C384097,FAIL,1,Major,meaning,Démarrer,"Source stops sharing; target starts sharing. Opposite action, with a consequence for the user's privacy.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C447472,FAIL,2,Major,meaning,50 Go de stockage,"""Up to"" is missing: a maximum is shown as a fixed amount.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C343478,FAIL,1,Major,format,Fichiers restants,"The variable {count} is missing (script), so the number of files is not shown.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C433028,FAIL,1,Major,meaning,avant,Source is the rear camera; target names the front camera.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C770287,FAIL,2,Major,terminology,Écran de maison,"Literal translation (screen of a house); the French term is ""Écran d’accueil"". Reads plainly as machine translation.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C293504,FAIL,1,Major,meaning,droit,Source is the left tray; target names the right tray.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C881739,FAIL,1,Major,meaning,Installation,Source says the update is downloading; target says it is installing.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C824093,FAIL,2,Major,meaning,Synchronisation indisponible,"""Temporarily"" is missing: a passing fault reads as a lasting unavailability.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C956279,FAIL,1,Major,meaning,désactivée,"Source reports a temporary unavailability; target says two-step verification is turned off, a false statement about the security of the account.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C604878,FAIL,2,Major,terminology,Ordures,"Means household rubbish; the interface term for the place of deleted items is ""Corbeille"".",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C209205,FAIL,2,Minor,grammar,en préparer,"""en"" followed by an infinitive is ungrammatical; ""en préparation"" is required. Reads plainly as machine translation.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C925188,FAIL,2,Minor,style,S’il vous plaît attendez,"Word-for-word calque of ""Please wait"", also without the comma; French uses ""Veuillez patienter"". Reads plainly as machine translation.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C614555,FAIL,2,Minor,grammar,la bouton,"Wrong gender: ""bouton"" is masculine, ""le bouton"" is required. Reads plainly as machine translation.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C317044,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C817426,FAIL,1,Major,meaning,Nettoyage automatique,Source only warns that storage is low and nothing is deleted; target announces an automatic clean-up.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C788842,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C418420,FAIL,2,Major,terminology,fin de semaine,"Canadian wording, excluded by the fr-FR pack (script warning); in France it is commonly read as the end of the working week. ""week-end"" is expected.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C831393,FAIL,1,Major,role,Enregistré,"Button that saves; target is a state (saved) and suggests it is already done. A button takes the infinitive, ""Enregistrer"".",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C634429,FAIL,2,Major,terminology,Attachement,"False friend: means emotional attachment or fastening; the term for an attached file is ""Pièce jointe"".",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6

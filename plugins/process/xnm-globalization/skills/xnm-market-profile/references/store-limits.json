@@ -1,0 +1,16 @@
+{
+ "about": "How long the texts of a listing may be, as the page of the store said on the day it was read. Stores change this: look at the page before a release. A store that is not here, or another number, goes into a file of the project: store_check.py --limits my-limits.json, in the same form.",
+ "stores": {
+  "App Store": {
+   "source": "https://developer.apple.com/help/app-store-connect/reference/app-information/app-information/ and .../platform-version-information/", "read": "2026-12-29",
+   "fields": {
+    "name": {"max": 30, "min": 2}, "subtitle": {"max": 30}, "promotional text": {"max": 170}, "description": {"max": 4000}, "what's new": {"max": 4000},
+    "keywords": {"max": 100, "count": "bytes", "note": "Counted in bytes: a letter of Arabic takes two, of Hindi or Thai three. Do not repeat the name of the app"}
+   }
+  },
+  "Google Play": {
+   "source": "https://support.google.com/googleplay/android-developer/answer/9859152", "read": "2026-12-29",
+   "fields": {"name": {"max": 30}, "short description": {"max": 80}, "description": {"max": 4000}}
+  }
+ }
+}

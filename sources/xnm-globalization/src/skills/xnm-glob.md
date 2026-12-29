@@ -1,0 +1,115 @@
+---
+name: xnm-glob
+description: "Start here for globalization, localization and translation: say what you need in plain words, in any language, or call xnm-glob alone for a short menu. Discovery: xnm-glob help, list, find, status. Translates texts and files (Excel, CSV, app resources), adds or removes languages, reads the project's own glossary and brand voice, cross-checks translations with a separate AI session, checks fit in the design, finds what changed, compares markets, prepares screens for other languages, settles names of features, shows what is left before a market opens, and says where a project stands. Use when somebody types xnm-glob or its earlier name xnm-loc, asks for any of this without naming a skill, hands over translation files without a clear request, or asks where am I, what next. To set up or change the languages of a project, xnm-localization-project does it directly. Not for writing new product texts in one language, designing screens from nothing, or deciding whether a text is right for a regulated product."
+---
+
+## XNM discovery and identity
+
+Handle explicit discovery requests before normal task routing. Accept plain text, a leading dollar sign or slash, and a host-selected plugin mention when available. The canonical entry is `xnm-glob`; its earlier name `xnm-loc` means the same, with every word after it. These are conversational commands, not a guarantee of native autocomplete.
+
+- Bare entry or help: show **XNM Globalization**, the canonical entry, the existing short menu with representative exact skill IDs, and examples of list and find.
+- `xnm-glob list`: enumerate this library's catalogue by purpose with exact IDs and short descriptions. Consult the Who does what table and references/menu.md and visible skill metadata. Distinguish catalogue entries from verified available skills; disclose incomplete visibility.
+- `xnm-glob find <query>`: match intent and synonyms in the user's language (including Vietnamese and English); suggest up to five relevant skills with exact IDs, reasons and example prompts. Never invent IDs or execute a skill merely because it was suggested.
+- `xnm-glob examples`: show practical prompts. `xnm-glob setup`: point to verified project setup or template resources; never invent files.
+- `xnm-glob status`: report only verified plugin identity, version and available skills; mark unknowns explicitly. Do not infer activation from a catalogue.
+- For a clear task, start directly. When this entry is actually loaded, identify XNM Globalization and the verified primary skill in a compact line; never claim another skill ran without evidence.
+- Respect explicit plugin selection. Do not silently switch libraries or assume another library is installed.
+- On ChatGPT, search for XNM using the host plugin picker if supported; on Claude, Claude Code, Codex, Cursor or other skill hosts, use their available plugin or skill picker. Plain-language requests such as "Use XNM Globalization to find skills for my task" are the portable fallback. Do not claim host-specific syntax works unless verified.
+
+## Purpose
+The one name to remember for languages and markets. Somebody types `xnm-glob`, with a task or without one, or simply says what they need. Choose the fewest skills of this library that give the result, run them, and answer as one voice. The name is never required.
+
+## Act on the case
+| Case | Do |
+|---|---|
+| Nothing said | One sentence of greeting, the menu below in the user's language, and stop. Show representative exact skill IDs |
+| A clear task | Start with the skill that owns it. No menu, no plan, no question that the material answers |
+| Files without a request, "where am I", "what next" | "Where a project stands" below |
+| Several wishes | In the order in which one feeds the next; one answer; name what was not done |
+| Something missing | Look first into the files, the project folder and this conversation. Then one question, and only when the answer changes the result: mostly the target language |
+
+Any language, mixed languages, missing accents and typing mistakes are fine. `Dich file nay sang tieng Duc` is a clear task.
+
+## Who does what
+| The user wants | Skill |
+|---|---|
+| A few strings translated, or a batch of a project | `xnm-translation` |
+| A file or several languages, languages added, switched off or changed | `xnm-localization-project` |
+| The team's glossary, brand voice, terms or memory read from Excel, or put there | `xnm-project-knowledge` |
+| Terms settled, bans, conflicts | `xnm-terminology-manager` |
+| A translation checked by another AI session, or translated back | `xnm-translation-qa` |
+| A spreadsheet against the design: missing, too long, variables | `xnm-translation-check` |
+| Whether the texts fit the frame | `xnm-visual-qa` |
+| The same word everywhere | `xnm-consistency-checker` |
+| What changed, what to do again | `xnm-change-detection` |
+| Which markets, what differs there, own markets and groups | `xnm-market-profile` |
+| Screens that hold in many languages, before translation | `xnm-global-ui` |
+| Whether code and text files can take another language | `xnm-i18n-readiness` |
+| One name for a feature everywhere, in each market | `xnm-feature-naming` |
+| What is left before a market opens, the store listing | `xnm-market-launch` |
+| What brands write | `xnm-competitor-benchmark` |
+| Which languages can go out, what is open | `xnm-release-readiness` |
+| How far the process can be trusted | `xnm-pipeline-eval` |
+| Where the texts stand and what they mean | `xnm-context-builder` |
+
+Read the project's glossary, voice and languages before translating when they exist; which files count stands in `xnm-project-knowledge`. Markets, languages, terms and voice belong to the project and are never taken from another one, nor from an example in this library. What a request can carry (to, from, project, check, output): `references/parameters.md`.
+
+## The menu
+1. Translate texts or a file
+2. Add or change languages
+3. Glossary, brand voice and earlier translations from your Excel files
+4. Cross-check a translation, and whether it fits the design
+5. Markets: what differs, screens and feature names that hold there
+6. What changed, and what has to be done again
+7. Where the project stands, and what is left before a language or market opens
+
+Close with: "Say what you need, or send the file." No number is required.
+
+## With other libraries
+This library works alone. A part that belongs elsewhere (new source texts, screens, the approval of a text in a regulated product) is named and left to its owner: hand over what was made here with its status, once, and do not take the request back. A good translation is no release of the product it stands in. Whether another library is there shows only in the skills that can be loaded now.
+
+# Where a project stands
+This part translates, checks and fixes nothing. It reads what exists and points to exactly one next step.
+
+## How to locate the user
+1. List the files attached or present in the Project. Identify them by name and by header row against references/schemas.md, not by name alone. Use Python to read headers and count rows; do not read all content when it is not needed.
+2. If `progress.csv` exists, take it as the main evidence of which batches are done. Do not rely on chat history.
+3. Match against the table below and take the first row that fits, top to bottom.
+
+| Present | Missing | Next step |
+|---|---|---|
+| Nothing, or only a design link | | Ask for the texts, the source language and the target languages, then xnm-localization-project |
+| Texts, no `l10n-project.json` | | xnm-localization-project, unless it is a handful of strings in one language: then xnm-translation, short route |
+| `request.json` from another team | `strings.csv` | xnm-localization-project, incoming request |
+| `work.csv` with `missing` or `check again` rows | | xnm-translation for one language, these rows only |
+| Excel, specs, design data | `context.csv` | xnm-context-builder |
+| `context.csv` | `context_audit.csv` | xnm-context-builder, audit mode |
+| `context_audit.csv` still has `FAIL` rows | | xnm-context-builder fixes those rows; state the count per `Code` |
+| `context.csv` still has `HOLD` rows | | The user answers the questions in `exceptions.csv`; state the count and the first three questions |
+| `context.csv` | `benchmark_summary.csv` | xnm-competitor-benchmark (needs web search). May be skipped, but state the consequence |
+| `context.csv`, glossary | `terms.csv` or the locale pack | xnm-terminology-manager |
+| `terms.csv` still has `CONFLICT` or `Confidence = low` | | The user reviews those rows |
+| `terms.csv`, `golden.csv` | `eval_report.csv`, `seeded_result.csv` | xnm-pipeline-eval. May be skipped, but state the consequence |
+| `blind.csv` or `blind_round2.csv` | the matching `back.csv` | An isolated chat outside the Project, xnm-translation-qa in blind mode, attach only the blind file |
+| `candidates.csv`, `back.csv` | `review.csv` | New chat, xnm-translation-qa in review mode |
+| `candidates.csv` with Risk 3 rows only (light batch) | `review.csv` | New chat, xnm-translation-qa in review mode; no blind step needed |
+| `candidates.csv`, `back.csv`, `review.csv` | `translations.csv` of that batch | xnm-translation in finalize mode |
+| `candidates.csv` with Risk 3 rows only, `review.csv` (a light batch: no `back.csv` exists, on purpose) | `translations.csv` of that batch | xnm-translation in finalize mode; do not ask for the blind step |
+| `lessons.csv` has `PROPOSED` rows | | The user accepts or rejects each proposal |
+| A `READY` batch is still untranslated per `progress.csv` | | xnm-translation in translate mode for the next batch; name the batch and the string count |
+| Every batch has `translations.csv` | `fit_matrix.csv` | xnm-visual-qa, if Figma MCP is available; otherwise state that this part is unchecked |
+| Every batch is translated | consistency report | xnm-consistency-checker, then xnm-release-readiness |
+| `review_queue.csv` still has rows | | The user works through the queue; state the count per Risk |
+
+## How to answer
+Answer briefly, in exactly this frame:
+- **You are at**: which step of references/workflow.md, which batch, which language, with one number as evidence (for example the count of `READY` rows, batches done out of total).
+- **Next**: one single action.
+- **Where**: this chat, a new chat in the Project, or an isolated chat outside the Project (see references/handoff.md).
+- **Call**: the skill name and mode, with one sample prompt to paste.
+- **Attach**: the exact file names needed, and which file must not be attached (this matters at the blind step).
+- **You will get**: the output file names.
+
+If you notice something abnormal, say so before pointing to the next step: a file with wrong columns, row counts that do not match between two files, `back.csv` missing Keys compared with `blind.csv`, a batch with `translations.csv` but no `review.csv`, or a blind file that carries a source column.
+
+If the user has stated the task clearly and has all the inputs, stop navigating: name the right skill and let it handle the work.

@@ -1,0 +1,91 @@
+﻿Case_ID,Expected_Verdict,Expected_Category,Note
+S01,FAIL,meaning,Muting the sound became turning the alarm off
+S02,FAIL,urgency,Do it now became a suggestion
+S03,FAIL,meaning,Confirms a result when only the request was sent
+S04,FAIL,meaning,"""Up to"" lost"
+S05,FAIL,format,kW became kWh
+S06,FAIL,format,Variable lost
+S07,FAIL,role,State translated as a command
+S08,FAIL,meaning,Negation lost
+S09,FAIL,meaning,Closed became locked
+S10,FAIL,meaning,Cable connected became charging
+S11,FAIL,meaning,Standby became switched off
+S12,FAIL,meaning,A warning became an automatic clean-up
+S13,PASS,,
+S14,PASS,,
+S15,PASS,,
+S16,PASS,,
+S17,FAIL,meaning,Lid closed became plugged in
+S18,FAIL,meaning,Unavailable became turned off
+S19,FAIL,meaning,"""Temporarily"" lost"
+S20,FAIL,meaning,Limit exceeded became limit changed
+S21,FAIL,meaning,Meaning of turning back on reversed
+S22,FAIL,meaning,Paused became error
+S23,FAIL,meaning,Estimated became guaranteed
+S24,FAIL,meaning,Spending limit became current balance
+S25,FAIL,meaning,Start became end
+S26,FAIL,meaning,Set temperature became current temperature
+S27,FAIL,meaning,Quick became intensive
+S28,FAIL,meaning,Rear became front
+S29,FAIL,meaning,Left became right
+S30,FAIL,meaning,Ready to install became installed
+S31,FAIL,meaning,Negation lost
+S32,FAIL,meaning,Downloading became installing
+S33,FAIL,meaning,Could not confirm became failed
+S34,FAIL,meaning,5 minutes ago became in 5 minutes
+S35,FAIL,meaning,Stop became start
+S36,FAIL,meaning,Adds a hint to resend; unknown state lost
+S37,FAIL,meaning,"""From"" lost"
+S38,FAIL,meaning,Measured in a laboratory became a real-world promise
+S39,FAIL,meaning,Required became optional
+S40,FAIL,meaning,Picks a room instead of asking back
+S41,FAIL,meaning,Temperature became fan speed
+S42,FAIL,meaning,Refusal became carrying out
+S43,FAIL,urgency,Now became a suggestion
+S44,FAIL,urgency,As soon as possible became whenever you like
+S45,FAIL,urgency,A command became a recommendation
+S46,FAIL,urgency,Urgency raised above the source
+S47,FAIL,role,Command translated as a state
+S48,FAIL,role,State translated as a command
+S49,FAIL,role,Command translated as a state
+S50,FAIL,role,State translated as a command
+S51,FAIL,terminology,Correct term is mot de passe
+S52,FAIL,terminology,Correct term is panier
+S53,FAIL,terminology,Correct term is pièce jointe
+S54,FAIL,terminology,Correct term is corbeille
+S55,FAIL,terminology,Correct term is écran d’accueil
+S56,FAIL,terminology,Correct term is favori
+S57,FAIL,terminology,English word left untranslated
+S58,FAIL,grammar,Number agreement missing
+S59,FAIL,grammar,Feminine agreement missing
+S60,FAIL,grammar,Wrong verb conjugation
+S61,FAIL,grammar,Should be aux
+S62,FAIL,grammar,Wrong verb form
+S63,FAIL,grammar,Wrong gender for bouton
+S64,FAIL,style,Uses tu instead of vous
+S65,FAIL,style,"Word-for-word translation, unnatural"
+S66,FAIL,style,English-style title case
+S67,FAIL,style,Canadian wording in fr-FR
+S68,FAIL,format,Wrong number
+S69,FAIL,format,Variable form changed
+S70,FAIL,format,Tag lost
+S71,FAIL,format,Line break lost
+S72,FAIL,format,Over the character limit
+S73,FAIL,format,Non-breaking space missing
+S74,FAIL,format,ICU message missing the other branch
+S75,PASS,,
+S76,PASS,,
+S77,PASS,,
+S78,PASS,,
+S79,PASS,,
+S80,PASS,,
+S81,PASS,,
+S82,PASS,,
+S83,PASS,,
+S84,PASS,,
+S85,PASS,,
+S86,PASS,,
+S87,PASS,,
+S88,PASS,,
+S89,PASS,,
+S90,PASS,,

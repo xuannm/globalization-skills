@@ -1,0 +1,73 @@
+# How quality is judged
+
+## Kinds of errors
+| Kind | For example |
+| --- | --- |
+| Meaning | something left out, added or turned round; condition, amount, who does what |
+| Role | a button that reads like a state |
+| Urgency | a duty that became a suggestion |
+| Terminology | another word than the approved one |
+| Grammar, style | wrong form; text that reads like a machine |
+| Format | variable, number, unit, spacing, plural |
+| Culture | wrong form of address, wrong market |
+| Fit | cut off or overlapping |
+| Source | the source text itself is wrong |
+
+The kinds follow common practice in translation quality. No conformity with a published scheme is claimed.
+
+## Levels
+| Level | Means |
+| --- | --- |
+| Critical | A person could do something dangerous or costly because of it |
+| Major | Wrong meaning, function or binding condition |
+| Minor | A rule is broken, the meaning stays |
+| Suggestion | A preference. Not counted as an error |
+
+The risk of a text and the level of an error are two things: a harmless label can be wrong, and a warning can be right.
+
+## From translation to a result
+```mermaid
+flowchart TD
+  X["Record: screen, role, state,<br/>what happens, who reads"] --> A["Translator A"]
+  X --> B["Translator B, does not know A"]
+  A --> R["Reviewer: order by lot, no names"]
+  B --> R
+  A --> K["Back translation, sees only the target"]
+  B --> K
+  K --> M["Meaning, element by element"]
+  R --> D["Decision, only where they disagree"]
+  M --> D
+  D --> F["Repair by somebody else"]
+  F --> C["Checked again by the others"]
+  C --> G{"Gates"}
+  G -- "all passed" --> O["AI_CHECKED"]
+  G -- "one open" --> P["Person"]
+```
+
+`scripts/l10n_rounds.py` of `xnm-translation` leads this: it makes a folder for each session with only what it may see.
+
+## What each check can see
+| Check | Sees | Does not see |
+| --- | --- | --- |
+| Script | variables, numbers, units, terms, length, plural forms | whether the meaning is right |
+| Back-translation | meaning that drifted | tone; an error that translates back smoothly |
+| Review | meaning, role, grammar, terms | what the reviewer does not know about the product |
+| Second translation | places where two readings are possible | an error that both make |
+| Measured fit | cut text in one font and size | the real device |
+| Native speaker | how it sounds | rules of the field |
+
+Agreement is a sign, not a proof. A percentage of confidence is never given, because nobody measured one.
+
+## Is it as good as an agency?
+**Not yet verified.** Whoever wants to know compares on own texts that nobody had seen: without names, against a margin that was fixed before, judged by qualified people, counted for each language. The tool for it is `scripts/l10n_benchmark.py` of `xnm-pipeline-eval`; it gives no yes as long as one of these is missing, and names what is missing.
+
+**Vietnamese:** "So bản dịch của AI với bản agency cũ mà không cho biết bản nào của ai."
+
+## When sessions disagree
+1. Look at the source and its context first: is it ambiguous? Then the question goes to its owner.
+2. A term or a fact of the project decides, not the majority.
+3. If nothing decides, the text stays blocked, with both readings and what each would mean.
+
+---
+
+© 2026 xuannm. Localization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5

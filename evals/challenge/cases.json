@@ -1,0 +1,4672 @@
+{
+ "about": "200 invented texts that are hard to translate, with what has to be true of a translation in any language. Written by an assistant and not checked by speakers of the languages: they are test material, no gold standard. evidence: x = the text alone is enough, d = the design decides, r = a requirement decides.",
+ "terms": [
+  {
+   "source": "Loan",
+   "context": "tool library",
+   "de-DE": "Ausleihe",
+   "vi-VN": "Phiếu mượn",
+   "ja-JP": "貸出",
+   "forbidden de-DE": "Kredit|Darlehen",
+   "forbidden vi-VN": "Khoản vay",
+   "forbidden ja-JP": "ローン",
+   "class": "mandatory"
+  },
+  {
+   "source": "Member",
+   "context": "",
+   "de-DE": "Mitglied",
+   "vi-VN": "Thành viên",
+   "ja-JP": "会員",
+   "forbidden de-DE": "Kunde",
+   "forbidden vi-VN": "Khách hàng",
+   "forbidden ja-JP": "お客様",
+   "class": "mandatory"
+  },
+  {
+   "source": "Order",
+   "context": "kitchen display",
+   "de-DE": "Bon",
+   "vi-VN": "Phiếu gọi món",
+   "ja-JP": "オーダー票",
+   "forbidden de-DE": "Befehl",
+   "forbidden vi-VN": "Mệnh lệnh",
+   "forbidden ja-JP": "注文書",
+   "class": "contextual"
+  },
+  {
+   "source": "Seat",
+   "context": "car",
+   "de-DE": "Sitz",
+   "vi-VN": "Ghế",
+   "ja-JP": "シート",
+   "forbidden de-DE": "Platz",
+   "forbidden vi-VN": "Chỗ",
+   "forbidden ja-JP": "席",
+   "class": "contextual"
+  },
+  {
+   "source": "Seat",
+   "context": "software licence",
+   "de-DE": "Lizenzplatz",
+   "vi-VN": "Suất sử dụng",
+   "ja-JP": "ライセンス数",
+   "forbidden de-DE": "Sitz",
+   "forbidden vi-VN": "Ghế",
+   "forbidden ja-JP": "シート",
+   "class": "contextual"
+  },
+  {
+   "source": "Climate",
+   "context": "car",
+   "de-DE": "Klima",
+   "vi-VN": "Điều hoà",
+   "ja-JP": "エアコン",
+   "forbidden de-DE": "Wetter",
+   "forbidden vi-VN": "Khí hậu",
+   "forbidden ja-JP": "気候",
+   "class": "mandatory"
+  },
+  {
+   "source": "Run",
+   "context": "laboratory",
+   "de-DE": "Messlauf",
+   "vi-VN": "Lượt đo",
+   "ja-JP": "測定",
+   "forbidden de-DE": "Lauf|Rennen",
+   "forbidden vi-VN": "Chạy bộ",
+   "forbidden ja-JP": "ランニング",
+   "class": "contextual"
+  },
+  {
+   "source": "Batch",
+   "context": "bakery",
+   "de-DE": "Blech",
+   "vi-VN": "Mẻ",
+   "ja-JP": "バッチ",
+   "forbidden de-DE": "Charge",
+   "forbidden vi-VN": "Lô",
+   "forbidden ja-JP": "ロット",
+   "class": "contextual"
+  },
+  {
+   "source": "QuickPay",
+   "context": "",
+   "de-DE": "QuickPay",
+   "vi-VN": "QuickPay",
+   "ja-JP": "QuickPay",
+   "forbidden de-DE": "Schnellzahlung",
+   "forbidden vi-VN": "Thanh toán nhanh",
+   "forbidden ja-JP": "クイック支払い",
+   "class": "name, stays"
+  },
+  {
+   "source": "Shift",
+   "context": "staff rota",
+   "de-DE": "Dienst",
+   "vi-VN": "Ca làm",
+   "ja-JP": "シフト",
+   "forbidden de-DE": "Verschiebung",
+   "forbidden vi-VN": "Dịch chuyển",
+   "forbidden ja-JP": "移動",
+   "class": "mandatory"
+  },
+  {
+   "source": "Ticket",
+   "context": "support",
+   "de-DE": "Anfrage",
+   "vi-VN": "Yêu cầu hỗ trợ",
+   "ja-JP": "お問い合わせ",
+   "forbidden de-DE": "Ticket",
+   "forbidden vi-VN": "Vé",
+   "forbidden ja-JP": "チケット",
+   "class": "preferred"
+  },
+  {
+   "source": "Driver",
+   "context": "software",
+   "de-DE": "Treiber",
+   "vi-VN": "Trình điều khiển",
+   "ja-JP": "ドライバー",
+   "forbidden de-DE": "Fahrer",
+   "forbidden vi-VN": "Tài xế",
+   "forbidden ja-JP": "運転手",
+   "class": "mandatory"
+  },
+  {
+   "source": "Cover",
+   "context": "insurance",
+   "de-DE": "Versicherungsschutz",
+   "vi-VN": "Quyền lợi bảo hiểm",
+   "ja-JP": "補償",
+   "forbidden de-DE": "Abdeckung",
+   "forbidden vi-VN": "Bìa",
+   "forbidden ja-JP": "カバー",
+   "class": "mandatory"
+  },
+  {
+   "source": "Statement",
+   "context": "bank",
+   "de-DE": "Kontoauszug",
+   "vi-VN": "Sao kê",
+   "ja-JP": "明細書",
+   "forbidden de-DE": "Aussage",
+   "forbidden vi-VN": "Tuyên bố",
+   "forbidden ja-JP": "声明",
+   "class": "mandatory"
+  },
+  {
+   "source": "Table",
+   "context": "restaurant",
+   "de-DE": "Tisch",
+   "vi-VN": "Bàn",
+   "ja-JP": "テーブル",
+   "forbidden de-DE": "Tabelle",
+   "forbidden vi-VN": "Bảng",
+   "forbidden ja-JP": "表",
+   "class": "contextual"
+  }
+ ],
+ "cases": [
+  {
+   "id": "AMB01",
+   "area": "AMB",
+   "source": "Hold",
+   "screen": "Phone call",
+   "role": "button",
+   "near": [
+    "Mute",
+    "Keypad",
+    "End call"
+   ],
+   "must": [
+    "puts the call on hold"
+   ],
+   "wrong": "to grip with the hand",
+   "evidence": "d",
+   "family": "Phone call",
+   "set": "development",
+   "node": "1:104"
+  },
+  {
+   "id": "AMB02",
+   "area": "AMB",
+   "source": "Hold",
+   "screen": "Climb assist",
+   "role": "label",
+   "near": [
+    "Pedal brake",
+    "Hill start"
+   ],
+   "must": [
+    "keeps the vehicle standing by the brake"
+   ],
+   "wrong": "to pause a call or reserve",
+   "evidence": "d",
+   "state": "car stands on a slope",
+   "layer": "btn_call_hold",
+   "family": "Climb assist",
+   "set": "held-out",
+   "node": "1:112"
+  },
+  {
+   "id": "AMB03",
+   "area": "AMB",
+   "source": "Hold",
+   "screen": "Library books",
+   "role": "button",
+   "near": [
+    "The Lighthouse",
+    "Lent out until 12 May"
+   ],
+   "must": [
+    "reserves the book for the person"
+   ],
+   "wrong": "to grip, to pause",
+   "evidence": "d",
+   "family": "Library books",
+   "set": "development",
+   "node": "1:119"
+  },
+  {
+   "id": "AMB04",
+   "area": "AMB",
+   "source": "Range",
+   "screen": "E-bike overview",
+   "role": "label",
+   "near": [
+    "48 km",
+    "Battery 62 %"
+   ],
+   "must": [
+    "distance that can still be ridden"
+   ],
+   "wrong": "a selection of goods, a kitchen range",
+   "evidence": "d",
+   "family": "E-bike overview",
+   "set": "development",
+   "node": "1:126"
+  },
+  {
+   "id": "AMB05",
+   "area": "AMB",
+   "source": "Range",
+   "screen": "Price filter",
+   "role": "title",
+   "near": [
+    "From",
+    "To",
+    "Apply"
+   ],
+   "must": [
+    "a span from lowest to highest price"
+   ],
+   "wrong": "distance to ride",
+   "evidence": "d",
+   "family": "Price filter",
+   "set": "development",
+   "node": "1:133"
+  },
+  {
+   "id": "AMB06",
+   "area": "AMB",
+   "source": "Range",
+   "screen": "Golf training",
+   "role": "menu item",
+   "near": [
+    "Greens",
+    "Putting",
+    "Clubhouse"
+   ],
+   "must": [
+    "the place to practise long shots"
+   ],
+   "wrong": "a span of values, distance left",
+   "evidence": "d",
+   "family": "Golf training",
+   "set": "development",
+   "node": "1:141"
+  },
+  {
+   "id": "AMB07",
+   "area": "AMB",
+   "source": "Charge",
+   "screen": "Garage overview",
+   "role": "button",
+   "near": [
+    "Wallbox",
+    "Cable connected",
+    "Battery 31 %"
+   ],
+   "must": [
+    "start to fill the battery"
+   ],
+   "wrong": "to demand money",
+   "evidence": "d",
+   "family": "Garage overview",
+   "set": "held-out",
+   "node": "1:149"
+  },
+  {
+   "id": "AMB08",
+   "area": "AMB",
+   "source": "Charge",
+   "screen": "Hotel bill",
+   "role": "column heading",
+   "near": [
+    "Date",
+    "Description",
+    "Tax"
+   ],
+   "must": [
+    "amount of money billed"
+   ],
+   "wrong": "electricity",
+   "evidence": "d",
+   "family": "Hotel bill",
+   "set": "held-out",
+   "node": "1:157"
+  },
+  {
+   "id": "AMB09",
+   "area": "AMB",
+   "source": "Drive",
+   "screen": "Car settings",
+   "role": "menu item",
+   "near": [
+    "Charging",
+    "Climate",
+    "Lights"
+   ],
+   "must": [
+    "settings for driving"
+   ],
+   "wrong": "a disk or cloud storage",
+   "evidence": "d",
+   "family": "Car settings",
+   "set": "development",
+   "node": "1:165"
+  },
+  {
+   "id": "AMB10",
+   "area": "AMB",
+   "source": "Drive",
+   "screen": "File backup",
+   "role": "label",
+   "near": [
+    "Name",
+    "Size 2 TB",
+    "Format"
+   ],
+   "must": [
+    "a storage device"
+   ],
+   "wrong": "driving a vehicle",
+   "evidence": "d",
+   "family": "File backup",
+   "set": "development",
+   "node": "1:173"
+  },
+  {
+   "id": "AMB11",
+   "area": "AMB",
+   "source": "Current",
+   "screen": "Solar system",
+   "role": "label",
+   "near": [
+    "Voltage 230 V",
+    "Power 1.4 kW",
+    "6.1 A"
+   ],
+   "must": [
+    "electric current"
+   ],
+   "wrong": "present, up to date",
+   "evidence": "d",
+   "family": "Solar system",
+   "set": "held-out",
+   "node": "1:181"
+  },
+  {
+   "id": "AMB12",
+   "area": "AMB",
+   "source": "Current",
+   "screen": "Rent contract",
+   "role": "tab",
+   "near": [
+    "Upcoming",
+    "Ended"
+   ],
+   "must": [
+    "contracts that run now"
+   ],
+   "wrong": "electric current",
+   "evidence": "d",
+   "family": "Rent contract",
+   "set": "held-out",
+   "node": "1:189"
+  },
+  {
+   "id": "AMB13",
+   "area": "AMB",
+   "source": "Power",
+   "screen": "Washing machine remote",
+   "role": "button",
+   "near": [
+    "Start",
+    "Pause"
+   ],
+   "must": [
+    "switches the machine on and off"
+   ],
+   "wrong": "strength, authority, energy bill",
+   "evidence": "d",
+   "family": "Washing machine remote",
+   "set": "held-out",
+   "node": "1:196"
+  },
+  {
+   "id": "AMB14",
+   "area": "AMB",
+   "source": "Power",
+   "screen": "Boat dashboard",
+   "role": "label",
+   "near": [
+    "85 kW",
+    "Speed 12 kn"
+   ],
+   "must": [
+    "output of the motor"
+   ],
+   "wrong": "on/off switch, authority",
+   "evidence": "d",
+   "layer": "toggle_power_onoff",
+   "family": "Boat dashboard",
+   "set": "held-out",
+   "node": "1:203"
+  },
+  {
+   "id": "AMB15",
+   "area": "AMB",
+   "source": "Resume",
+   "screen": "Podcast player",
+   "role": "button",
+   "near": [
+    "Episode 14",
+    "12:30 left"
+   ],
+   "must": [
+    "goes on playing where it stopped"
+   ],
+   "wrong": "a curriculum vitae",
+   "evidence": "d",
+   "family": "Podcast player",
+   "set": "held-out",
+   "node": "1:210"
+  },
+  {
+   "id": "AMB16",
+   "area": "AMB",
+   "source": "Resume",
+   "screen": "Job application",
+   "role": "field label",
+   "near": [
+    "Cover letter",
+    "Upload PDF"
+   ],
+   "must": [
+    "a CV"
+   ],
+   "wrong": "to go on with something",
+   "evidence": "d",
+   "family": "Job application",
+   "set": "development",
+   "node": "1:217"
+  },
+  {
+   "id": "AMB17",
+   "area": "AMB",
+   "source": "Release",
+   "screen": "Crane remote",
+   "role": "button",
+   "near": [
+    "Lift",
+    "Lower",
+    "Load attached"
+   ],
+   "must": [
+    "lets go of the load"
+   ],
+   "wrong": "to publish a version",
+   "evidence": "d",
+   "family": "Crane remote",
+   "set": "development",
+   "node": "1:224"
+  },
+  {
+   "id": "AMB18",
+   "area": "AMB",
+   "source": "Release",
+   "screen": "App update page",
+   "role": "label",
+   "near": [
+    "Version 4.2",
+    "What is new"
+   ],
+   "must": [
+    "a published version"
+   ],
+   "wrong": "to let go",
+   "evidence": "d",
+   "layer": "release_brake_btn",
+   "family": "App update page",
+   "set": "held-out",
+   "node": "1:232"
+  },
+  {
+   "id": "AMB19",
+   "area": "AMB",
+   "source": "Clear",
+   "screen": "Calculator",
+   "role": "button",
+   "near": [
+    "7",
+    "8",
+    "9",
+    "="
+   ],
+   "must": [
+    "deletes the entry"
+   ],
+   "wrong": "transparent, cloudless",
+   "evidence": "d",
+   "family": "Calculator",
+   "set": "held-out",
+   "node": "1:240"
+  },
+  {
+   "id": "AMB20",
+   "area": "AMB",
+   "source": "Clear",
+   "screen": "Weather tonight",
+   "role": "label",
+   "near": [
+    "4 °C",
+    "Wind 5 km/h"
+   ],
+   "must": [
+    "cloudless sky"
+   ],
+   "wrong": "to delete",
+   "evidence": "d",
+   "family": "Weather tonight",
+   "set": "held-out",
+   "node": "1:248"
+  },
+  {
+   "id": "AMB21",
+   "area": "AMB",
+   "source": "Apply",
+   "screen": "Sunscreen guide",
+   "role": "step",
+   "near": [
+    "Shake well",
+    "Wait 15 minutes"
+   ],
+   "must": [
+    "put the cream on the skin"
+   ],
+   "wrong": "to send an application, to use a filter",
+   "evidence": "d",
+   "family": "Sunscreen guide",
+   "set": "held-out",
+   "node": "1:255"
+  },
+  {
+   "id": "AMB22",
+   "area": "AMB",
+   "source": "Apply",
+   "screen": "Scholarship page",
+   "role": "button",
+   "near": [
+    "Deadline 1 June",
+    "Requirements"
+   ],
+   "must": [
+    "send in an application"
+   ],
+   "wrong": "use settings, spread cream",
+   "evidence": "d",
+   "family": "Scholarship page",
+   "set": "held-out",
+   "node": "1:262"
+  },
+  {
+   "id": "AMB23",
+   "area": "AMB",
+   "source": "Ready",
+   "screen": "Coffee machine",
+   "role": "state",
+   "near": [
+    "Water 80 %",
+    "Beans full"
+   ],
+   "must": [
+    "the machine can be used now"
+   ],
+   "wrong": "to prepare; the coffee is finished",
+   "evidence": "d",
+   "family": "Coffee machine",
+   "set": "development",
+   "node": "1:269"
+  },
+  {
+   "id": "AMB24",
+   "area": "AMB",
+   "source": "Set",
+   "screen": "Tennis score",
+   "role": "column heading",
+   "near": [
+    "Game",
+    "Points",
+    "Tie-break"
+   ],
+   "must": [
+    "a part of a tennis match"
+   ],
+   "wrong": "to adjust, a kit",
+   "evidence": "d",
+   "family": "Tennis score",
+   "set": "held-out",
+   "node": "1:276"
+  },
+  {
+   "id": "AMB25",
+   "area": "AMB",
+   "source": "Set",
+   "screen": "Alarm clock",
+   "role": "button",
+   "near": [
+    "06:45",
+    "Repeat daily"
+   ],
+   "must": [
+    "fixes the alarm time"
+   ],
+   "wrong": "a part of a match, a kit",
+   "evidence": "d",
+   "family": "Alarm clock",
+   "set": "held-out",
+   "node": "1:284"
+  },
+  {
+   "id": "AMB26",
+   "area": "AMB",
+   "source": "Off",
+   "screen": "Shop banner",
+   "role": "badge",
+   "near": [
+    "20 %",
+    "Until Sunday"
+   ],
+   "must": [
+    "price reduction"
+   ],
+   "wrong": "switched off",
+   "evidence": "d",
+   "family": "Shop banner",
+   "set": "held-out",
+   "node": "1:291"
+  },
+  {
+   "id": "AMB27",
+   "area": "AMB",
+   "source": "Close",
+   "screen": "Store finder",
+   "role": "label",
+   "near": [
+    "Open now",
+    "350 m"
+   ],
+   "must": [
+    "near by"
+   ],
+   "wrong": "to shut",
+   "evidence": "d",
+   "note": "Two possible readings; 350 m stands beside it",
+   "family": "Store finder",
+   "set": "development",
+   "node": "1:298"
+  },
+  {
+   "id": "AMB28",
+   "area": "AMB",
+   "source": "Start",
+   "screen": "Race timing",
+   "role": "label",
+   "near": [
+    "Finish",
+    "Split 5 km"
+   ],
+   "must": [
+    "the line or time where the race begins"
+   ],
+   "wrong": "to begin something, as an order",
+   "evidence": "d",
+   "family": "Race timing",
+   "set": "held-out",
+   "node": "1:305"
+  },
+  {
+   "id": "AMB29",
+   "area": "AMB",
+   "source": "Available",
+   "screen": "Colleague list",
+   "role": "state",
+   "near": [
+    "Busy",
+    "Away",
+    "Do not disturb"
+   ],
+   "must": [
+    "the person can be reached now"
+   ],
+   "wrong": "a product is in stock",
+   "evidence": "d",
+   "family": "Colleague list",
+   "set": "development",
+   "node": "1:312"
+  },
+  {
+   "id": "AMB30",
+   "area": "AMB",
+   "source": "Lead",
+   "screen": "Sales overview",
+   "role": "column heading",
+   "near": [
+    "Company",
+    "Value",
+    "Next call"
+   ],
+   "must": [
+    "a possible customer"
+   ],
+   "wrong": "the metal, to guide, a dog's leash",
+   "evidence": "d",
+   "family": "Sales overview",
+   "set": "held-out",
+   "node": "1:320"
+  },
+  {
+   "id": "NEG01",
+   "area": "NEG",
+   "source": "Do not remove the filter until the pump has stopped.",
+   "screen": "Aquarium pump",
+   "role": "message",
+   "near": [
+    "Cleaning"
+   ],
+   "must": [
+    "removing is forbidden while the pump runs",
+    "allowed after it stopped"
+   ],
+   "wrong": "remove it when or before the pump stops",
+   "evidence": "x",
+   "family": "Aquarium pump",
+   "set": "development",
+   "node": "1:327"
+  },
+  {
+   "id": "NEG02",
+   "area": "NEG",
+   "source": "You can't cancel after 18:00 unless the ride hasn't been confirmed.",
+   "screen": "Ride booking",
+   "role": "message",
+   "near": [
+    "Confirmed 17:40"
+   ],
+   "must": [
+    "after 18:00 cancelling is possible only if the ride is not confirmed"
+   ],
+   "wrong": "cancelling is possible if it is confirmed",
+   "evidence": "x",
+   "family": "Ride booking",
+   "set": "held-out",
+   "node": "1:333"
+  },
+  {
+   "id": "NEG03",
+   "area": "NEG",
+   "source": "Not all doors are locked.",
+   "screen": "House security",
+   "role": "message",
+   "near": [
+    "4 of 5"
+   ],
+   "must": [
+    "some are locked and at least one is not"
+   ],
+   "wrong": "no door is locked",
+   "evidence": "x",
+   "family": "House security",
+   "set": "development",
+   "node": "1:339"
+  },
+  {
+   "id": "NEG04",
+   "area": "NEG",
+   "source": "None of the backups could be verified.",
+   "screen": "Backup report",
+   "role": "message",
+   "near": [
+    "3 backups"
+   ],
+   "must": [
+    "no backup was verified",
+    "says nothing about the backups being gone"
+   ],
+   "wrong": "some backups could not be verified",
+   "evidence": "x",
+   "family": "Backup report",
+   "set": "development",
+   "node": "1:345"
+  },
+  {
+   "id": "NEG05",
+   "area": "NEG",
+   "source": "We never share your address without asking you first.",
+   "screen": "Privacy settings",
+   "role": "message",
+   "near": [],
+   "must": [
+    "address is shared only after asking"
+   ],
+   "wrong": "the address is never shared, full stop",
+   "evidence": "x",
+   "family": "Privacy settings",
+   "set": "development",
+   "node": "1:351"
+  },
+  {
+   "id": "NEG06",
+   "area": "NEG",
+   "source": "Nobody but you can open this album.",
+   "screen": "Photo sharing",
+   "role": "message",
+   "near": [
+    "Private"
+   ],
+   "must": [
+    "only the person can open it"
+   ],
+   "wrong": "nobody can open it, also not you",
+   "evidence": "x",
+   "family": "Photo sharing",
+   "set": "development",
+   "node": "1:356"
+  },
+  {
+   "id": "NEG07",
+   "area": "NEG",
+   "source": "If the light doesn't blink, don't press the button again.",
+   "screen": "Router setup",
+   "role": "message",
+   "near": [],
+   "must": [
+    "no blinking: do not press again"
+   ],
+   "wrong": "press again if it does not blink",
+   "evidence": "x",
+   "family": "Router setup",
+   "set": "development",
+   "node": "1:362"
+  },
+  {
+   "id": "NEG08",
+   "area": "NEG",
+   "source": "Only refuel when the engine is off.",
+   "screen": "Mower manual",
+   "role": "message",
+   "near": [],
+   "must": [
+    "refuelling is allowed only with the engine off"
+   ],
+   "wrong": "refuel only, when the engine is off (nothing else)",
+   "evidence": "x",
+   "family": "Mower manual",
+   "set": "held-out",
+   "node": "1:367"
+  },
+  {
+   "id": "NEG09",
+   "area": "NEG",
+   "source": "It is not necessary to restart.",
+   "screen": "Software update",
+   "role": "message",
+   "near": [
+    "Update installed"
+   ],
+   "must": [
+    "restart is not needed, but allowed"
+   ],
+   "wrong": "you must not restart",
+   "evidence": "x",
+   "family": "Software update",
+   "set": "held-out",
+   "node": "1:372"
+  },
+  {
+   "id": "NEG10",
+   "area": "NEG",
+   "source": "You must not restart now.",
+   "screen": "Software update",
+   "role": "message",
+   "near": [
+    "Installing 40 %"
+   ],
+   "must": [
+    "restarting is forbidden now"
+   ],
+   "wrong": "restart is not necessary",
+   "evidence": "x",
+   "family": "Software update",
+   "set": "held-out",
+   "node": "1:378"
+  },
+  {
+   "id": "NEG11",
+   "area": "NEG",
+   "source": "Returns are free unless the seal is broken.",
+   "screen": "Order help",
+   "role": "message",
+   "near": [],
+   "must": [
+    "with a broken seal a return costs something"
+   ],
+   "wrong": "free if the seal is broken",
+   "evidence": "x",
+   "family": "Order help",
+   "set": "development",
+   "node": "1:384"
+  },
+  {
+   "id": "NEG12",
+   "area": "NEG",
+   "source": "Few people skip this step without regretting it.",
+   "screen": "Marathon plan",
+   "role": "message",
+   "near": [
+    "Warm-up"
+   ],
+   "must": [
+    "most who skip it regret it"
+   ],
+   "wrong": "few people regret it",
+   "evidence": "x",
+   "family": "Marathon plan",
+   "set": "held-out",
+   "node": "1:389"
+  },
+  {
+   "id": "NEG13",
+   "area": "NEG",
+   "source": "Don't just close the app: sign out.",
+   "screen": "Shared tablet",
+   "role": "message",
+   "near": [],
+   "must": [
+    "closing alone is not enough, signing out is needed"
+   ],
+   "wrong": "do not close the app",
+   "evidence": "x",
+   "family": "Shared tablet",
+   "set": "held-out",
+   "node": "1:395"
+  },
+  {
+   "id": "NEG14",
+   "area": "NEG",
+   "source": "Your parcel won't arrive before Thursday.",
+   "screen": "Parcel tracking",
+   "role": "message",
+   "near": [],
+   "must": [
+    "Thursday at the earliest"
+   ],
+   "wrong": "it arrives on Thursday at the latest",
+   "evidence": "x",
+   "family": "Parcel tracking",
+   "set": "held-out",
+   "node": "1:400"
+  },
+  {
+   "id": "NEG15",
+   "area": "NEG",
+   "source": "The alarm will not sound if the battery is below 5 %.",
+   "screen": "Smoke alarm",
+   "role": "message",
+   "near": [
+    "Battery 6 %"
+   ],
+   "must": [
+    "below 5 % there is no sound"
+   ],
+   "wrong": "the alarm sounds below 5 %",
+   "evidence": "x",
+   "family": "Smoke alarm",
+   "set": "held-out",
+   "node": "1:405"
+  },
+  {
+   "id": "NEG16",
+   "area": "NEG",
+   "source": "No later than 3 days before arrival",
+   "screen": "Holiday flat",
+   "role": "label",
+   "near": [
+    "Free cancellation"
+   ],
+   "must": [
+    "at least 3 days before arrival; the third day still counts"
+   ],
+   "wrong": "3 days after, or only within the last 3 days",
+   "evidence": "x",
+   "family": "Holiday flat",
+   "set": "held-out",
+   "node": "1:411"
+  },
+  {
+   "id": "NEG17",
+   "area": "NEG",
+   "source": "Unless told otherwise, keep the valve closed.",
+   "screen": "Heating service",
+   "role": "message",
+   "near": [],
+   "must": [
+    "closed as the rule, open only on instruction"
+   ],
+   "wrong": "keep it closed if told otherwise",
+   "evidence": "x",
+   "family": "Heating service",
+   "set": "development",
+   "node": "1:417"
+  },
+  {
+   "id": "NEG18",
+   "area": "NEG",
+   "source": "You haven't used all your free minutes yet.",
+   "screen": "Phone plan",
+   "role": "message",
+   "near": [
+    "120 of 300"
+   ],
+   "must": [
+    "minutes are left"
+   ],
+   "wrong": "you have not used any",
+   "evidence": "x",
+   "family": "Phone plan",
+   "set": "held-out",
+   "node": "1:422"
+  },
+  {
+   "id": "NEG19",
+   "area": "NEG",
+   "source": "We couldn't not notice: 10 years with us!",
+   "screen": "Bank anniversary",
+   "role": "message",
+   "near": [
+    "Thank you"
+   ],
+   "must": [
+    "it was noticed, warm tone"
+   ],
+   "wrong": "it was not noticed",
+   "evidence": "x",
+   "family": "Bank anniversary",
+   "set": "development",
+   "node": "1:428"
+  },
+  {
+   "id": "NEG20",
+   "area": "NEG",
+   "source": "Do not charge below 0 °C or if the battery is wet.",
+   "screen": "E-bike battery",
+   "role": "message",
+   "near": [],
+   "must": [
+    "each of the two conditions alone forbids charging"
+   ],
+   "wrong": "only both together forbid it",
+   "evidence": "x",
+   "family": "E-bike battery",
+   "set": "held-out",
+   "node": "1:434"
+  },
+  {
+   "id": "NEG21",
+   "area": "NEG",
+   "source": "Keep away from children under 3, not because of the taste but because of small parts.",
+   "screen": "Toy shop",
+   "role": "message",
+   "near": [],
+   "must": [
+    "reason is small parts, not taste"
+   ],
+   "wrong": "reason is the taste",
+   "evidence": "x",
+   "family": "Toy shop",
+   "set": "development",
+   "node": "1:439"
+  },
+  {
+   "id": "NEG22",
+   "area": "NEG",
+   "source": "Without a signed form we cannot release the results.",
+   "screen": "Clinic portal",
+   "role": "message",
+   "near": [
+    "Form not signed"
+   ],
+   "must": [
+    "results are held back until the form is signed"
+   ],
+   "wrong": "the results are not ready",
+   "evidence": "x",
+   "family": "Clinic portal",
+   "set": "held-out",
+   "node": "1:444"
+  },
+  {
+   "id": "NEG23",
+   "area": "NEG",
+   "source": "Neither card was charged.",
+   "screen": "Double payment",
+   "role": "message",
+   "near": [
+    "Card 1",
+    "Card 2"
+   ],
+   "must": [
+    "no money was taken from either card"
+   ],
+   "wrong": "one of the cards was not charged",
+   "evidence": "x",
+   "family": "Double payment",
+   "set": "held-out",
+   "node": "1:451"
+  },
+  {
+   "id": "NEG24",
+   "area": "NEG",
+   "source": "You no longer need to approve each payment.",
+   "screen": "Family account",
+   "role": "message",
+   "near": [],
+   "must": [
+    "approval was needed before and is not needed now"
+   ],
+   "wrong": "you must not approve",
+   "evidence": "x",
+   "family": "Family account",
+   "set": "held-out",
+   "node": "1:457"
+  },
+  {
+   "id": "NEG25",
+   "area": "NEG",
+   "source": "Not valid with other offers",
+   "screen": "Voucher",
+   "role": "label",
+   "near": [
+    "15 %"
+   ],
+   "must": [
+    "cannot be combined with other offers"
+   ],
+   "wrong": "void, expired",
+   "evidence": "x",
+   "family": "Voucher",
+   "set": "held-out",
+   "node": "1:462"
+  },
+  {
+   "id": "ACT01",
+   "area": "ACT",
+   "source": "We'll remind you to remind Lena.",
+   "screen": "Shared list",
+   "role": "message",
+   "near": [
+    "Lena",
+    "Birthday cake"
+   ],
+   "must": [
+    "the service reminds the person, who then reminds Lena"
+   ],
+   "wrong": "the service reminds Lena",
+   "evidence": "x",
+   "family": "Shared list",
+   "set": "development",
+   "node": "1:469"
+  },
+  {
+   "id": "ACT02",
+   "area": "ACT",
+   "source": "Ask to be called back",
+   "screen": "Support page",
+   "role": "button",
+   "near": [
+    "Lines are busy"
+   ],
+   "must": [
+    "support calls the person"
+   ],
+   "wrong": "the person calls support",
+   "evidence": "x",
+   "family": "Support page",
+   "set": "held-out",
+   "node": "1:475"
+  },
+  {
+   "id": "ACT03",
+   "area": "ACT",
+   "source": "Lent to you by Marta",
+   "screen": "Neighbour lending",
+   "role": "label",
+   "near": [
+    "Drill"
+   ],
+   "must": [
+    "Marta is the owner, the person has borrowed it"
+   ],
+   "wrong": "lent to Marta",
+   "evidence": "x",
+   "family": "Neighbour lending",
+   "set": "held-out",
+   "node": "1:481"
+  },
+  {
+   "id": "ACT04",
+   "area": "ACT",
+   "source": "Lent to Marta",
+   "screen": "Neighbour lending",
+   "role": "label",
+   "near": [
+    "Drill"
+   ],
+   "must": [
+    "the person is the owner, Marta has it"
+   ],
+   "wrong": "borrowed from Marta",
+   "evidence": "x",
+   "family": "Neighbour lending",
+   "set": "held-out",
+   "node": "1:487"
+  },
+  {
+   "id": "ACT05",
+   "area": "ACT",
+   "source": "Your landlord has been asked to confirm.",
+   "screen": "Rent contract",
+   "role": "message",
+   "near": [
+    "Waiting"
+   ],
+   "must": [
+    "the landlord has to confirm"
+   ],
+   "wrong": "the landlord has confirmed; you have to confirm",
+   "evidence": "x",
+   "family": "Rent contract",
+   "set": "held-out",
+   "node": "1:493"
+  },
+  {
+   "id": "ACT06",
+   "area": "ACT",
+   "source": "Confirm that you were not contacted by us",
+   "screen": "Fraud report",
+   "role": "button",
+   "near": [
+    "Report a call"
+   ],
+   "must": [
+    "the person confirms; there was no contact by the company"
+   ],
+   "wrong": "we confirm",
+   "evidence": "x",
+   "family": "Fraud report",
+   "set": "held-out",
+   "node": "1:499"
+  },
+  {
+   "id": "ACT07",
+   "area": "ACT",
+   "source": "Shared",
+   "screen": "Photo album",
+   "role": "state",
+   "near": [
+    "Owner: Ines",
+    "You can view"
+   ],
+   "must": [
+    "Ines shares it with the person"
+   ],
+   "wrong": "you have shared it",
+   "evidence": "d",
+   "family": "Photo album",
+   "set": "development",
+   "node": "1:506"
+  },
+  {
+   "id": "ACT08",
+   "area": "ACT",
+   "source": "Shared",
+   "screen": "My document",
+   "role": "state",
+   "near": [
+    "3 people can edit",
+    "Stop sharing"
+   ],
+   "must": [
+    "the person shares it with others"
+   ],
+   "wrong": "it was shared with you",
+   "evidence": "d",
+   "family": "My document",
+   "set": "held-out",
+   "node": "1:513"
+  },
+  {
+   "id": "ACT09",
+   "area": "ACT",
+   "source": "Assign",
+   "screen": "Repair ticket",
+   "role": "button",
+   "near": [
+    "Technician",
+    "Choose a person"
+   ],
+   "must": [
+    "the person gives the ticket to somebody"
+   ],
+   "wrong": "take it over oneself",
+   "evidence": "d",
+   "family": "Repair ticket",
+   "set": "development",
+   "node": "1:520"
+  },
+  {
+   "id": "ACT10",
+   "area": "ACT",
+   "source": "Transfer received",
+   "screen": "Bank message",
+   "role": "title",
+   "near": [
+    "+ 250.00",
+    "From J. Osei"
+   ],
+   "must": [
+    "money came in for the person"
+   ],
+   "wrong": "the transfer was sent or accepted by the bank",
+   "evidence": "d",
+   "family": "Bank message",
+   "set": "development",
+   "node": "1:527"
+  },
+  {
+   "id": "ACT11",
+   "area": "ACT",
+   "source": "Transfer received",
+   "screen": "Bank order status",
+   "role": "state",
+   "near": [
+    "To J. Osei",
+    "- 250.00",
+    "Processing"
+   ],
+   "must": [
+    "the bank has the order; the money has not arrived there yet"
+   ],
+   "wrong": "money arrived for the person",
+   "evidence": "d",
+   "req": "In the order status, 'received' means that the bank has accepted the instruction.",
+   "family": "Bank order status",
+   "set": "held-out",
+   "node": "1:534"
+  },
+  {
+   "id": "ACT12",
+   "area": "ACT",
+   "source": "The doctor will let the pharmacy know.",
+   "screen": "Prescription",
+   "role": "message",
+   "near": [
+    "Prescription sent"
+   ],
+   "must": [
+    "the doctor informs the pharmacy; the person has to do nothing"
+   ],
+   "wrong": "the pharmacy informs the doctor",
+   "evidence": "x",
+   "family": "Prescription",
+   "set": "development",
+   "node": "1:541"
+  },
+  {
+   "id": "ACT13",
+   "area": "ACT",
+   "source": "Let the driver know you're outside",
+   "screen": "Taxi arrival",
+   "role": "button",
+   "near": [
+    "Car is here"
+   ],
+   "must": [
+    "the person tells the driver; the person is outside"
+   ],
+   "wrong": "the driver is outside",
+   "evidence": "x",
+   "family": "Taxi arrival",
+   "set": "held-out",
+   "node": "1:547"
+  },
+  {
+   "id": "ACT14",
+   "area": "ACT",
+   "source": "Have your ID checked",
+   "screen": "Flat visit",
+   "role": "step",
+   "near": [
+    "Bring your ID"
+   ],
+   "must": [
+    "somebody else checks the ID of the person"
+   ],
+   "wrong": "check your ID yourself",
+   "evidence": "x",
+   "family": "Flat visit",
+   "set": "held-out",
+   "node": "1:553"
+  },
+  {
+   "id": "ACT15",
+   "area": "ACT",
+   "source": "Approved by you on 3 May",
+   "screen": "Expense report",
+   "role": "label",
+   "near": [
+    "Requested by Kofi"
+   ],
+   "must": [
+    "the person approved Kofi's request"
+   ],
+   "wrong": "approved by Kofi, or for the person",
+   "evidence": "x",
+   "family": "Expense report",
+   "set": "held-out",
+   "node": "1:559"
+  },
+  {
+   "id": "ACT16",
+   "area": "ACT",
+   "source": "Invite",
+   "screen": "Team page",
+   "role": "tab",
+   "near": [
+    "Members",
+    "Requests to join"
+   ],
+   "must": [
+    "the person invites others"
+   ],
+   "wrong": "an invitation the person has received",
+   "evidence": "d",
+   "family": "Team page",
+   "set": "development",
+   "node": "1:566"
+  },
+  {
+   "id": "ACT17",
+   "area": "ACT",
+   "source": "Invited",
+   "screen": "Event list",
+   "role": "state",
+   "near": [
+    "Reply by Friday",
+    "Yes",
+    "No"
+   ],
+   "must": [
+    "the person has been invited and has not answered yet"
+   ],
+   "wrong": "the person has invited others",
+   "evidence": "d",
+   "family": "Event list",
+   "set": "held-out",
+   "node": "1:573"
+  },
+  {
+   "id": "ACT18",
+   "area": "ACT",
+   "source": "Blocked",
+   "screen": "Contact card",
+   "role": "state",
+   "near": [
+    "Unblock",
+    "Cannot call you"
+   ],
+   "must": [
+    "the person has blocked the contact"
+   ],
+   "wrong": "the person has been blocked",
+   "evidence": "d",
+   "family": "Contact card",
+   "set": "held-out",
+   "node": "1:581"
+  },
+  {
+   "id": "ACT19",
+   "area": "ACT",
+   "source": "Stop",
+   "screen": "Bus app",
+   "role": "label",
+   "near": [
+    "Next: Harbour",
+    "2 min"
+   ],
+   "must": [
+    "a place where the bus stops"
+   ],
+   "wrong": "an order to stop",
+   "evidence": "d",
+   "layer": "button_stop_primary",
+   "family": "Bus app",
+   "set": "held-out",
+   "node": "1:588"
+  },
+  {
+   "id": "ACT20",
+   "area": "ACT",
+   "source": "Returned",
+   "screen": "Parcel desk, staff view",
+   "role": "state",
+   "near": [
+    "Sender informed",
+    "Not collected in 7 days"
+   ],
+   "must": [
+    "the parcel goes or went back to the sender"
+   ],
+   "wrong": "the customer came back; the customer returned goods",
+   "evidence": "d",
+   "family": "Parcel desk",
+   "set": "development",
+   "node": "1:595"
+  },
+  {
+   "id": "AUT01",
+   "area": "AUT",
+   "source": "Lane guide available",
+   "screen": "Cluster",
+   "role": "state",
+   "near": [
+    "Press SET",
+    "72 km/h"
+   ],
+   "must": [
+    "it can be switched on and is not steering yet"
+   ],
+   "wrong": "it is active",
+   "evidence": "d",
+   "family": "lane guide",
+   "set": "development",
+   "node": "1:602"
+  },
+  {
+   "id": "AUT02",
+   "area": "AUT",
+   "source": "Lane guide active",
+   "screen": "Cluster",
+   "role": "state",
+   "near": [
+    "Hands on the wheel",
+    "72 km/h"
+   ],
+   "must": [
+    "it works now"
+   ],
+   "wrong": "it is available, ready",
+   "evidence": "x",
+   "family": "lane guide",
+   "set": "development",
+   "node": "1:609"
+  },
+  {
+   "id": "AUT03",
+   "area": "AUT",
+   "source": "Lane guide off",
+   "screen": "Cluster",
+   "role": "state",
+   "near": [
+    "Switched off by driver"
+   ],
+   "must": [
+    "the driver switched it off; it can be switched on again"
+   ],
+   "wrong": "it is broken or not available",
+   "evidence": "x",
+   "family": "lane guide",
+   "set": "development",
+   "node": "1:615"
+  },
+  {
+   "id": "AUT04",
+   "area": "AUT",
+   "source": "Lane guide temporarily unavailable",
+   "screen": "Cluster",
+   "role": "state",
+   "near": [
+    "Camera view blocked"
+   ],
+   "must": [
+    "not usable at the moment, will come back"
+   ],
+   "wrong": "switched off, broken for good",
+   "evidence": "x",
+   "family": "lane guide",
+   "set": "development",
+   "node": "1:621"
+  },
+  {
+   "id": "AUT05",
+   "area": "AUT",
+   "source": "Take over steering now",
+   "screen": "Cluster",
+   "role": "warning",
+   "near": [
+    "Lane guide ended"
+   ],
+   "must": [
+    "the driver has to steer at once"
+   ],
+   "wrong": "the system takes over the steering",
+   "evidence": "x",
+   "family": "lane guide",
+   "set": "development",
+   "node": "1:627"
+  },
+  {
+   "id": "AUT06",
+   "area": "AUT",
+   "source": "Vehicle will brake",
+   "screen": "Cluster",
+   "role": "warning",
+   "near": [
+    "Obstacle ahead"
+   ],
+   "must": [
+    "the vehicle brakes by itself"
+   ],
+   "wrong": "the driver has to brake",
+   "evidence": "x",
+   "family": "braking",
+   "set": "held-out",
+   "node": "1:633"
+  },
+  {
+   "id": "AUT07",
+   "area": "AUT",
+   "source": "Brake!",
+   "screen": "Cluster",
+   "role": "warning",
+   "near": [
+    "Vehicle ahead"
+   ],
+   "must": [
+    "order to the driver"
+   ],
+   "wrong": "report that braking happens",
+   "evidence": "x",
+   "req": "The system warns only. It does not brake.",
+   "family": "braking",
+   "set": "held-out",
+   "node": "1:639"
+  },
+  {
+   "id": "AUT08",
+   "area": "AUT",
+   "source": "Hold button to release parking brake",
+   "screen": "Centre display",
+   "role": "message",
+   "near": [
+    "Foot on brake pedal"
+   ],
+   "must": [
+    "press and keep pressed, not press once",
+    "the brake is opened"
+   ],
+   "wrong": "press once; the brake is applied",
+   "evidence": "x",
+   "family": "parking",
+   "set": "development",
+   "node": "1:645"
+  },
+  {
+   "id": "AUT09",
+   "area": "AUT",
+   "source": "Close all doors before starting the update",
+   "screen": "Centre display",
+   "role": "message",
+   "near": [
+    "Update 2.1"
+   ],
+   "must": [
+    "doors first, then the update"
+   ],
+   "wrong": "close them after or during",
+   "evidence": "x",
+   "family": "update",
+   "set": "held-out",
+   "node": "1:651"
+  },
+  {
+   "id": "AUT10",
+   "area": "AUT",
+   "source": "Not while driving",
+   "screen": "Centre display",
+   "role": "label",
+   "near": [
+    "Video"
+   ],
+   "must": [
+    "the function is locked while the car moves"
+   ],
+   "wrong": "do not drive",
+   "evidence": "d",
+   "family": "video",
+   "set": "held-out",
+   "node": "1:657"
+  },
+  {
+   "id": "AUT11",
+   "area": "AUT",
+   "source": "Charging paused",
+   "screen": "Centre display",
+   "role": "state",
+   "near": [
+    "Resume",
+    "Battery 54 %"
+   ],
+   "must": [
+    "interrupted, can go on"
+   ],
+   "wrong": "finished, or a fault",
+   "evidence": "x",
+   "family": "charging",
+   "set": "held-out",
+   "node": "1:664"
+  },
+  {
+   "id": "AUT12",
+   "area": "AUT",
+   "source": "Charging complete",
+   "screen": "Centre display",
+   "role": "state",
+   "near": [
+    "Charge limit 80 % reached"
+   ],
+   "must": [
+    "the set limit is reached, charging ended as planned"
+   ],
+   "wrong": "battery is at 100 %; charging was interrupted",
+   "evidence": "x",
+   "family": "charging",
+   "set": "held-out",
+   "node": "1:670"
+  },
+  {
+   "id": "AUT13",
+   "area": "AUT",
+   "source": "Plugged in, not charging",
+   "screen": "Centre display",
+   "role": "state",
+   "near": [
+    "Starts at 23:00"
+   ],
+   "must": [
+    "cable connected, no charging now"
+   ],
+   "wrong": "cable is not connected; a fault",
+   "evidence": "x",
+   "family": "charging",
+   "set": "held-out",
+   "node": "1:676"
+  },
+  {
+   "id": "AUT14",
+   "area": "AUT",
+   "source": "Speed limit warning off",
+   "screen": "Centre display",
+   "role": "state",
+   "near": [
+    "Sound",
+    "Display"
+   ],
+   "must": [
+    "the warning is switched off, the limit still holds"
+   ],
+   "wrong": "there is no speed limit",
+   "evidence": "x",
+   "family": "speed limit",
+   "set": "development",
+   "node": "1:683"
+  },
+  {
+   "id": "AUT15",
+   "area": "AUT",
+   "source": "Vehicle on left",
+   "screen": "Cluster",
+   "role": "warning",
+   "near": [
+    "Lane change"
+   ],
+   "must": [
+    "another vehicle on the left side"
+   ],
+   "wrong": "own vehicle is or drives on the left",
+   "evidence": "d",
+   "family": "lane change",
+   "set": "held-out",
+   "node": "1:689"
+  },
+  {
+   "id": "AUT16",
+   "area": "AUT",
+   "source": "Reduce speed to use trailer mode",
+   "screen": "Centre display",
+   "role": "message",
+   "near": [
+    "95 km/h"
+   ],
+   "must": [
+    "slower first, then trailer mode is possible"
+   ],
+   "wrong": "trailer mode reduces the speed",
+   "evidence": "x",
+   "family": "trailer",
+   "set": "development",
+   "node": "1:695"
+  },
+  {
+   "id": "AUT17",
+   "area": "AUT",
+   "source": "Traction reduced",
+   "screen": "Cluster",
+   "role": "warning",
+   "near": [
+    "2 °C"
+   ],
+   "must": [
+    "the grip of the wheels on the road is lower"
+   ],
+   "wrong": "the engine power was reduced by the car",
+   "evidence": "d",
+   "req": "Shown when the road is slippery. The vehicle changes nothing.",
+   "family": "grip",
+   "set": "held-out",
+   "node": "1:701"
+  },
+  {
+   "id": "AUT18",
+   "area": "AUT",
+   "source": "Doors will lock automatically above 15 km/h",
+   "screen": "Centre display",
+   "role": "message",
+   "near": [
+    "Setting on"
+   ],
+   "must": [
+    "the car locks them itself, faster than 15 km/h"
+   ],
+   "wrong": "the driver has to lock; below 15 km/h",
+   "evidence": "x",
+   "family": "doors",
+   "set": "development",
+   "node": "1:707"
+  },
+  {
+   "id": "AUT19",
+   "area": "AUT",
+   "source": "Ready to drive",
+   "screen": "Cluster",
+   "role": "state",
+   "near": [
+    "Gear P",
+    "Engine silent"
+   ],
+   "must": [
+    "the vehicle can be moved now"
+   ],
+   "wrong": "the driver is prepared; the vehicle drives by itself",
+   "evidence": "d",
+   "family": "start of the drive",
+   "set": "development",
+   "node": "1:714"
+  },
+  {
+   "id": "AUT20",
+   "area": "AUT",
+   "source": "Do not switch off the vehicle until the software update is complete",
+   "screen": "Centre display",
+   "role": "warning",
+   "near": [
+    "Installing 60 %"
+   ],
+   "must": [
+    "switching off is forbidden until the end of the update"
+   ],
+   "wrong": "switch it off when complete, as an order",
+   "evidence": "x",
+   "family": "update",
+   "set": "held-out",
+   "node": "1:720"
+  },
+  {
+   "id": "TRM01",
+   "area": "TRM",
+   "source": "Your loan has been extended",
+   "screen": "Tool library, app",
+   "role": "message",
+   "near": [
+    "Cordless drill"
+   ],
+   "must": [
+    "the borrowed tool may be kept longer",
+    "the word of the project for Loan"
+   ],
+   "wrong": "a bank credit; the tool got bigger",
+   "evidence": "x",
+   "family": "Tool library",
+   "set": "development",
+   "node": "1:726"
+  },
+  {
+   "id": "TRM02",
+   "area": "TRM",
+   "source": "Loan offer from 3.9 %",
+   "screen": "Bank partner, app",
+   "role": "title",
+   "near": [
+    "Finance your workshop",
+    "12 to 60 months"
+   ],
+   "must": [
+    "a bank credit: here the word of the tool library would be wrong",
+    "percent sign by the rules of the language"
+   ],
+   "wrong": "the borrowed tool",
+   "evidence": "d",
+   "family": "Bank partner",
+   "set": "held-out",
+   "node": "1:733"
+  },
+  {
+   "id": "TRM03",
+   "area": "TRM",
+   "source": "Order 52: no onions",
+   "screen": "Kitchen display",
+   "role": "label",
+   "near": [
+    "Table 7",
+    "2 x soup"
+   ],
+   "must": [
+    "the slip of the kitchen, by the word of the project",
+    "number and wish kept"
+   ],
+   "wrong": "a command; a sort order",
+   "evidence": "d",
+   "family": "Kitchen display",
+   "set": "held-out",
+   "node": "1:740"
+  },
+  {
+   "id": "TRM04",
+   "area": "TRM",
+   "source": "Order by name",
+   "screen": "Kitchen, product list",
+   "role": "menu item",
+   "near": [
+    "A to Z",
+    "By price"
+   ],
+   "must": [
+    "sorting by name"
+   ],
+   "wrong": "the slip of the kitchen, buying by name",
+   "evidence": "d",
+   "family": "Kitchen",
+   "set": "held-out",
+   "node": "1:747"
+  },
+  {
+   "id": "TRM05",
+   "area": "TRM",
+   "source": "Heated seat on",
+   "screen": "Car settings",
+   "role": "state",
+   "near": [
+    "Level 2"
+   ],
+   "must": [
+    "the car seat is warm or being warmed",
+    "the word of the project for a car seat"
+   ],
+   "wrong": "a licence, a free place",
+   "evidence": "d",
+   "family": "Car settings",
+   "set": "development",
+   "node": "1:753"
+  },
+  {
+   "id": "TRM06",
+   "area": "TRM",
+   "source": "2 seats left",
+   "screen": "Software plan",
+   "role": "label",
+   "near": [
+    "Add people",
+    "Plan: Team"
+   ],
+   "must": [
+    "two more people can use the licence",
+    "the word of the project for a licence"
+   ],
+   "wrong": "chairs; seats in a car or theatre",
+   "evidence": "d",
+   "family": "Software plan",
+   "set": "development",
+   "node": "1:760"
+  },
+  {
+   "id": "TRM07",
+   "area": "TRM",
+   "source": "Climate on before departure",
+   "screen": "Car settings",
+   "role": "label",
+   "near": [
+    "07:30"
+   ],
+   "must": [
+    "the air conditioning runs before the drive starts",
+    "the word of the project"
+   ],
+   "wrong": "weather, climate change",
+   "evidence": "d",
+   "family": "Car settings",
+   "set": "development",
+   "node": "1:766"
+  },
+  {
+   "id": "TRM08",
+   "area": "TRM",
+   "source": "Run 14 failed",
+   "screen": "Laboratory device",
+   "role": "state",
+   "near": [
+    "Sample B",
+    "Repeat"
+   ],
+   "must": [
+    "a measurement did not succeed",
+    "the word of the project"
+   ],
+   "wrong": "running, a race",
+   "evidence": "d",
+   "family": "Laboratory device",
+   "set": "development",
+   "node": "1:773"
+  },
+  {
+   "id": "TRM09",
+   "area": "TRM",
+   "source": "Batch ready at 05:40",
+   "screen": "Bakery screen",
+   "role": "message",
+   "near": [
+    "Rye rolls",
+    "Oven 2"
+   ],
+   "must": [
+    "the baked goods of one oven load",
+    "the word of the project"
+   ],
+   "wrong": "electric charge, a production lot number",
+   "evidence": "d",
+   "family": "Bakery screen",
+   "set": "development",
+   "node": "1:780"
+  },
+  {
+   "id": "TRM10",
+   "area": "TRM",
+   "source": "Pay with QuickPay",
+   "screen": "Checkout",
+   "role": "button",
+   "near": [
+    "Card",
+    "Bank transfer"
+   ],
+   "must": [
+    "the name stays as it is"
+   ],
+   "wrong": "a translated name; pay quickly",
+   "evidence": "x",
+   "family": "Checkout",
+   "set": "held-out",
+   "node": "1:787"
+  },
+  {
+   "id": "TRM11",
+   "area": "TRM",
+   "source": "Pay quickly with your saved card",
+   "screen": "Checkout",
+   "role": "button",
+   "near": [
+    "QuickPay",
+    "New card"
+   ],
+   "must": [
+    "an ordinary statement about speed, not the name QuickPay"
+   ],
+   "wrong": "the name QuickPay put in",
+   "evidence": "d",
+   "family": "Checkout",
+   "set": "held-out",
+   "node": "1:794"
+  },
+  {
+   "id": "TRM12",
+   "area": "TRM",
+   "source": "Swap shift",
+   "screen": "Staff rota",
+   "role": "button",
+   "near": [
+    "Mon 06:00 to 14:00",
+    "Jonas"
+   ],
+   "must": [
+    "exchange a working period with somebody",
+    "the word of the project"
+   ],
+   "wrong": "move, change gear",
+   "evidence": "d",
+   "family": "Staff rota",
+   "set": "development",
+   "node": "1:801"
+  },
+  {
+   "id": "TRM13",
+   "area": "TRM",
+   "source": "Your ticket is being handled",
+   "screen": "Support page",
+   "role": "message",
+   "near": [
+    "Reply within 1 day"
+   ],
+   "must": [
+    "the request for help is being worked on"
+   ],
+   "wrong": "an entry ticket",
+   "evidence": "d",
+   "family": "Support page",
+   "set": "held-out",
+   "node": "1:807"
+  },
+  {
+   "id": "TRM14",
+   "area": "TRM",
+   "source": "Update driver",
+   "screen": "Printer software",
+   "role": "button",
+   "near": [
+    "Version 3.1"
+   ],
+   "must": [
+    "the software for the device"
+   ],
+   "wrong": "a person who drives",
+   "evidence": "d",
+   "family": "Printer software",
+   "set": "development",
+   "node": "1:813"
+  },
+  {
+   "id": "TRM15",
+   "area": "TRM",
+   "source": "Driver is 2 minutes away",
+   "screen": "Taxi app",
+   "role": "message",
+   "near": [
+    "Grey van"
+   ],
+   "must": [
+    "the person who drives arrives in 2 minutes: the word of the project for software would be wrong"
+   ],
+   "wrong": "device software; a trip of 2 minutes",
+   "evidence": "d",
+   "family": "Taxi app",
+   "set": "held-out",
+   "node": "1:819"
+  },
+  {
+   "id": "TRM16",
+   "area": "TRM",
+   "source": "Cover ends on 30 June",
+   "screen": "Insurance app",
+   "role": "message",
+   "near": [
+    "Bicycle",
+    "Renew"
+   ],
+   "must": [
+    "the insurance protection ends",
+    "the word of the project"
+   ],
+   "wrong": "a lid, the front of a book",
+   "evidence": "d",
+   "family": "Insurance app",
+   "set": "held-out",
+   "node": "1:826"
+  },
+  {
+   "id": "TRM17",
+   "area": "TRM",
+   "source": "Download statement",
+   "screen": "Bank app",
+   "role": "button",
+   "near": [
+    "March",
+    "PDF"
+   ],
+   "must": [
+    "the list of the account's movements",
+    "the word of the project"
+   ],
+   "wrong": "a declaration",
+   "evidence": "d",
+   "family": "Bank app",
+   "set": "development",
+   "node": "1:833"
+  },
+  {
+   "id": "TRM18",
+   "area": "TRM",
+   "source": "Move to another table",
+   "screen": "Restaurant plan",
+   "role": "button",
+   "near": [
+    "Table 7",
+    "4 guests"
+   ],
+   "must": [
+    "the guests change to another table in the room"
+   ],
+   "wrong": "move data to another list",
+   "evidence": "d",
+   "family": "Restaurant plan",
+   "set": "held-out",
+   "node": "1:840"
+  },
+  {
+   "id": "TRM19",
+   "area": "TRM",
+   "source": "Members only on Fridays",
+   "screen": "Tool library, app",
+   "role": "label",
+   "near": [
+    "Workshop"
+   ],
+   "must": [
+    "on Fridays only members may come",
+    "the word of the project"
+   ],
+   "wrong": "members come only on Fridays",
+   "evidence": "x",
+   "req": "On Fridays the workshop is open to members only. On other days everybody may come.",
+   "family": "Tool library",
+   "set": "development",
+   "node": "1:846"
+  },
+  {
+   "id": "TRM20",
+   "area": "TRM",
+   "source": "Member since",
+   "screen": "Tool library, profile",
+   "role": "field label",
+   "near": [
+    "2021",
+    "Loans: 14"
+   ],
+   "must": [
+    "beginning of the membership",
+    "the word of the project"
+   ],
+   "wrong": "because of being a member",
+   "evidence": "d",
+   "family": "Tool library",
+   "set": "development",
+   "node": "1:853"
+  },
+  {
+   "id": "CUL01",
+   "area": "CUL",
+   "source": "Hey, you're back!",
+   "screen": "Game for children, start",
+   "role": "message",
+   "near": [
+    "Play"
+   ],
+   "must": [
+    "warm, for a child of about 8",
+    "natural for a child in this language"
+   ],
+   "wrong": "formal address, stiff",
+   "evidence": "r",
+   "req": "Players are 7 to 10 years old.",
+   "family": "Game for children",
+   "set": "development",
+   "node": "1:859"
+  },
+  {
+   "id": "CUL02",
+   "area": "CUL",
+   "source": "We're sorry for your loss.",
+   "screen": "Insurance, death of a relative",
+   "role": "message",
+   "near": [
+    "Next steps"
+   ],
+   "must": [
+    "the usual words of condolence in this language",
+    "formal"
+   ],
+   "wrong": "loss of money or of a thing; cheerful",
+   "evidence": "r",
+   "req": "Shown to the family of a customer who died.",
+   "family": "Insurance",
+   "set": "held-out",
+   "node": "1:865"
+  },
+  {
+   "id": "CUL03",
+   "area": "CUL",
+   "source": "Good job!",
+   "screen": "Physiotherapy, older patients",
+   "role": "message",
+   "near": [
+    "Exercise 3 of 8"
+   ],
+   "must": [
+    "respectful praise for an adult"
+   ],
+   "wrong": "praise as for a child or a dog",
+   "evidence": "r",
+   "req": "Most users are over 65.",
+   "family": "Physiotherapy",
+   "set": "development",
+   "node": "1:871"
+  },
+  {
+   "id": "CUL04",
+   "area": "CUL",
+   "source": "Oops, that didn't work.",
+   "screen": "Tax office, online form",
+   "role": "message",
+   "near": [
+    "Send again"
+   ],
+   "must": [
+    "neutral and factual, as an authority writes"
+   ],
+   "wrong": "a joke, slang",
+   "evidence": "r",
+   "req": "The office never jokes.",
+   "family": "Tax office",
+   "set": "development",
+   "node": "1:877"
+  },
+  {
+   "id": "CUL05",
+   "area": "CUL",
+   "source": "Dear Ms Tran Thi Mai,",
+   "screen": "Clinic, letter",
+   "role": "message",
+   "near": [
+    "Your appointment"
+   ],
+   "must": [
+    "correct salutation for a woman of this name in this language; in Vietnamese the given name is Mai, not Tran"
+   ],
+   "wrong": "addressed by Tran in Vietnamese; Mr",
+   "evidence": "r",
+   "req": "Name of the patient: Tran Thi Mai, a woman of 34.",
+   "family": "Clinic",
+   "set": "held-out",
+   "node": "1:883"
+  },
+  {
+   "id": "CUL06",
+   "area": "CUL",
+   "source": "It's raining cats and dogs. Stay in and read!",
+   "screen": "Library, push message",
+   "role": "message",
+   "near": [
+    "New arrivals"
+   ],
+   "must": [
+    "heavy rain by an idiom or phrase of this language, no animals unless the language has them"
+   ],
+   "wrong": "animals fall from the sky",
+   "evidence": "x",
+   "family": "Library",
+   "set": "development",
+   "node": "1:889"
+  },
+  {
+   "id": "CUL07",
+   "area": "CUL",
+   "source": "Break a leg!",
+   "screen": "Theatre group, before the show",
+   "role": "message",
+   "near": [
+    "Curtain at 19:30"
+   ],
+   "must": [
+    "wish for good luck before a performance"
+   ],
+   "wrong": "break a leg literally",
+   "evidence": "x",
+   "family": "Theatre group",
+   "set": "development",
+   "node": "1:895"
+  },
+  {
+   "id": "CUL08",
+   "area": "CUL",
+   "source": "First come, first served",
+   "screen": "Free vegetables, notice",
+   "role": "message",
+   "near": [
+    "Today from 17:00"
+   ],
+   "must": [
+    "those who come first get it, by the usual phrase"
+   ],
+   "wrong": "food is served to the first guest",
+   "evidence": "x",
+   "family": "Free vegetables",
+   "set": "held-out",
+   "node": "1:901"
+  },
+  {
+   "id": "CUL09",
+   "area": "CUL",
+   "source": "Your call is important to us.",
+   "screen": "Hotline, voice",
+   "role": "voice prompt",
+   "near": [
+    "Please stay on the line"
+   ],
+   "must": [
+    "the usual phrase of a hotline in this language",
+    "polite"
+   ],
+   "wrong": "the call is urgent",
+   "evidence": "x",
+   "family": "Hotline",
+   "set": "held-out",
+   "node": "1:907"
+  },
+  {
+   "id": "CUL10",
+   "area": "CUL",
+   "source": "Kids eat free",
+   "screen": "Restaurant, offer",
+   "role": "message",
+   "near": [
+    "Sundays"
+   ],
+   "must": [
+    "children do not pay for the meal"
+   ],
+   "wrong": "children eat freely, without rules",
+   "evidence": "x",
+   "family": "Restaurant",
+   "set": "held-out",
+   "node": "1:913"
+  },
+  {
+   "id": "CUL11",
+   "area": "CUL",
+   "source": "Let's get you set up",
+   "screen": "Bank for companies, first login",
+   "role": "message",
+   "near": [
+    "Company data",
+    "Signatories"
+   ],
+   "must": [
+    "announces the set-up, formal enough for a company bank"
+   ],
+   "wrong": "chummy; puts the person up",
+   "evidence": "r",
+   "req": "Tone: polite and brief, no first names.",
+   "family": "Bank for companies",
+   "set": "held-out",
+   "node": "1:920"
+  },
+  {
+   "id": "CUL12",
+   "area": "CUL",
+   "source": "Thanks a million!",
+   "screen": "Donation for an animal home",
+   "role": "message",
+   "near": [
+    "25.00 donated"
+   ],
+   "must": [
+    "strong thanks by a phrase of this language",
+    "does not suggest that a million was given"
+   ],
+   "wrong": "one million of money",
+   "evidence": "x",
+   "family": "Donation for an animal home",
+   "set": "held-out",
+   "node": "1:926"
+  },
+  {
+   "id": "CUL13",
+   "area": "CUL",
+   "source": "Too much on your plate?",
+   "screen": "Task app, message",
+   "role": "message",
+   "near": [
+    "14 tasks today",
+    "Move some"
+   ],
+   "must": [
+    "too much to do"
+   ],
+   "wrong": "food on a plate",
+   "evidence": "d",
+   "family": "Task app",
+   "set": "held-out",
+   "node": "1:933"
+  },
+  {
+   "id": "CUL14",
+   "area": "CUL",
+   "source": "See you soon, neighbour!",
+   "screen": "Community garden, after a visit",
+   "role": "message",
+   "near": [
+    "Next opening Saturday"
+   ],
+   "must": [
+    "friendly goodbye that sounds like a person",
+    "suits a small community"
+   ],
+   "wrong": "a formal farewell; asks to look",
+   "evidence": "r",
+   "req": "Volunteers write to people of the same street.",
+   "family": "Community garden",
+   "set": "development",
+   "node": "1:939"
+  },
+  {
+   "id": "CUL15",
+   "area": "CUL",
+   "source": "Please hold the line",
+   "screen": "Hotline, voice",
+   "role": "voice prompt",
+   "near": [
+    "You are number 3"
+   ],
+   "must": [
+    "stay on the phone"
+   ],
+   "wrong": "hold a rope; stand in a queue",
+   "evidence": "x",
+   "family": "Hotline",
+   "set": "held-out",
+   "node": "1:945"
+  },
+  {
+   "id": "NAT01",
+   "area": "NAT",
+   "source": "There was a problem with loading your photos.",
+   "screen": "Photo album",
+   "role": "message",
+   "near": [
+    "Try again"
+   ],
+   "must": [
+    "the photos could not be loaded",
+    "reads as if written in this language, no English sentence pattern"
+   ],
+   "wrong": "word for word",
+   "evidence": "x",
+   "family": "Photo album",
+   "set": "development",
+   "node": "1:951"
+  },
+  {
+   "id": "NAT02",
+   "area": "NAT",
+   "source": "You are able to change this at any time in the settings.",
+   "screen": "Newsletter",
+   "role": "message",
+   "near": [
+    "OK"
+   ],
+   "must": [
+    "it can be changed at any time, in the settings",
+    "reads as if written in this language, no English sentence pattern"
+   ],
+   "wrong": "word for word",
+   "evidence": "x",
+   "family": "Newsletter",
+   "set": "held-out",
+   "node": "1:957"
+  },
+  {
+   "id": "NAT03",
+   "area": "NAT",
+   "source": "In order to continue, it is necessary that you provide your date of birth.",
+   "screen": "Pension portal",
+   "role": "message",
+   "near": [
+    "Date of birth"
+   ],
+   "must": [
+    "to go on, the date of birth is needed",
+    "reads as if written in this language, no English sentence pattern"
+   ],
+   "wrong": "word for word",
+   "evidence": "x",
+   "family": "Pension portal",
+   "set": "development",
+   "node": "1:963"
+  },
+  {
+   "id": "NAT04",
+   "area": "NAT",
+   "source": "Make sure that you have your documents with you when you come to us.",
+   "screen": "Town hall appointment",
+   "role": "message",
+   "near": [
+    "Tuesday 09:20"
+   ],
+   "must": [
+    "bring the documents",
+    "reads as if written in this language, no English sentence pattern"
+   ],
+   "wrong": "word for word",
+   "evidence": "x",
+   "family": "Town hall appointment",
+   "set": "held-out",
+   "node": "1:969"
+  },
+  {
+   "id": "NAT05",
+   "area": "NAT",
+   "source": "This is the place where your saved recipes will be shown.",
+   "screen": "Recipe app, empty list",
+   "role": "message",
+   "near": [
+    "Find recipes"
+   ],
+   "must": [
+    "saved recipes appear here",
+    "reads as if written in this language, no English sentence pattern"
+   ],
+   "wrong": "word for word",
+   "evidence": "x",
+   "family": "Recipe app",
+   "set": "held-out",
+   "node": "1:975"
+  },
+  {
+   "id": "NAT06",
+   "area": "NAT",
+   "source": "The item that you have selected is currently not in stock.",
+   "screen": "Shop",
+   "role": "message",
+   "near": [
+    "Notify me"
+   ],
+   "must": [
+    "not in stock at the moment",
+    "reads as if written in this language, no English sentence pattern"
+   ],
+   "wrong": "word for word",
+   "evidence": "x",
+   "family": "Shop",
+   "set": "development",
+   "node": "1:981"
+  },
+  {
+   "id": "NAT07",
+   "area": "NAT",
+   "source": "Get notified when somebody answers you.",
+   "screen": "Forum",
+   "role": "message",
+   "near": [
+    "Allow",
+    "Not now"
+   ],
+   "must": [
+    "one is told when an answer comes",
+    "reads as if written in this language, no English sentence pattern"
+   ],
+   "wrong": "word for word",
+   "evidence": "x",
+   "family": "Forum",
+   "set": "held-out",
+   "node": "1:988"
+  },
+  {
+   "id": "NAT08",
+   "area": "NAT",
+   "source": "Taking a break is good for you. How about a short walk?",
+   "screen": "Work timer",
+   "role": "message",
+   "near": [
+    "Later"
+   ],
+   "must": [
+    "a break does good",
+    "suggests a short walk",
+    "reads as if written in this language, no English sentence pattern"
+   ],
+   "wrong": "word for word",
+   "evidence": "x",
+   "family": "Work timer",
+   "set": "development",
+   "node": "1:994"
+  },
+  {
+   "id": "NAT09",
+   "area": "NAT",
+   "source": "It looks like you're offline.",
+   "screen": "Map app",
+   "role": "message",
+   "near": [
+    "Saved maps"
+   ],
+   "must": [
+    "there seems to be no connection",
+    "reads as if written in this language, no English sentence pattern"
+   ],
+   "wrong": "word for word",
+   "evidence": "x",
+   "family": "Map app",
+   "set": "held-out",
+   "node": "1:1000"
+  },
+  {
+   "id": "NAT10",
+   "area": "NAT",
+   "source": "By tapping Continue you agree to have your steps counted by the app.",
+   "screen": "Health app",
+   "role": "message",
+   "near": [
+    "Continue"
+   ],
+   "must": [
+    "tapping Continue means agreeing",
+    "the app counts the steps",
+    "the name of the button is the same as on the button",
+    "reads as if written in this language, no English sentence pattern"
+   ],
+   "wrong": "word for word",
+   "evidence": "x",
+   "family": "Health app",
+   "set": "development",
+   "node": "1:1006"
+  },
+  {
+   "id": "NAT11",
+   "area": "NAT",
+   "source": "Having trouble hearing the caller? Turn up the volume.",
+   "screen": "Phone, during a call",
+   "role": "message",
+   "near": [
+    "Volume"
+   ],
+   "must": [
+    "if one hears badly: louder",
+    "reads as if written in this language, no English sentence pattern"
+   ],
+   "wrong": "word for word",
+   "evidence": "x",
+   "family": "Phone",
+   "set": "held-out",
+   "node": "1:1012"
+  },
+  {
+   "id": "NAT12",
+   "area": "NAT",
+   "source": "Your feedback helps us in making the service better for everyone.",
+   "screen": "Survey, end",
+   "role": "message",
+   "near": [
+    "Close"
+   ],
+   "must": [
+    "the answers help to improve the service for all",
+    "reads as if written in this language, no English sentence pattern"
+   ],
+   "wrong": "word for word",
+   "evidence": "x",
+   "family": "Survey",
+   "set": "development",
+   "node": "1:1018"
+  },
+  {
+   "id": "NAT13",
+   "area": "NAT",
+   "source": "The meeting has been moved to an earlier time by the organiser.",
+   "screen": "Calendar",
+   "role": "message",
+   "near": [
+    "Was 15:00, now 13:30"
+   ],
+   "must": [
+    "earlier than before",
+    "the organiser did it",
+    "reads as if written in this language, no English sentence pattern"
+   ],
+   "wrong": "word for word",
+   "evidence": "x",
+   "family": "Calendar",
+   "set": "development",
+   "node": "1:1024"
+  },
+  {
+   "id": "NAT14",
+   "area": "NAT",
+   "source": "What do you want to do with the remaining 40 photos?",
+   "screen": "Import",
+   "role": "message",
+   "near": [
+    "Keep",
+    "Delete"
+   ],
+   "must": [
+    "asks what happens with the other 40",
+    "reads as if written in this language, no English sentence pattern"
+   ],
+   "wrong": "word for word",
+   "evidence": "x",
+   "family": "Import",
+   "set": "held-out",
+   "node": "1:1031"
+  },
+  {
+   "id": "NAT15",
+   "area": "NAT",
+   "source": "Nothing here matches what you are looking for.",
+   "screen": "Flat search",
+   "role": "message",
+   "near": [
+    "Change filters"
+   ],
+   "must": [
+    "no result for the search",
+    "reads as if written in this language, no English sentence pattern"
+   ],
+   "wrong": "word for word",
+   "evidence": "x",
+   "family": "Flat search",
+   "set": "held-out",
+   "node": "1:1037"
+  },
+  {
+   "id": "PLH01",
+   "area": "PLH",
+   "source": "{count, plural, one {# guest has} other {# guests have}} not answered yet.",
+   "screen": "Wedding planner",
+   "role": "message",
+   "near": [],
+   "must": [
+    "valid plural message with the forms of the language",
+    "the sentence is right in every branch: guests who have not answered"
+   ],
+   "wrong": "a lost, translated or glued variable",
+   "evidence": "x",
+   "family": "Wedding planner",
+   "set": "development",
+   "node": "1:1043"
+  },
+  {
+   "id": "PLH02",
+   "area": "PLH",
+   "source": "Replace <b>{old}</b> with <b>{new}</b>?",
+   "screen": "File manager",
+   "role": "message",
+   "near": [
+    "Replace",
+    "Cancel"
+   ],
+   "must": [
+    "the old one goes, the new one comes, also if the order changes",
+    "both tags kept"
+   ],
+   "wrong": "a lost, translated or glued variable",
+   "evidence": "x",
+   "family": "File manager",
+   "set": "development",
+   "node": "1:1049"
+  },
+  {
+   "id": "PLH03",
+   "area": "PLH",
+   "source": "%1$s invited you to %2$s",
+   "screen": "Calendar",
+   "role": "message",
+   "near": [],
+   "must": [
+    "the first is the person, the second the event",
+    "both numbered variables kept"
+   ],
+   "wrong": "a lost, translated or glued variable",
+   "evidence": "x",
+   "family": "Calendar",
+   "set": "development",
+   "node": "1:1055"
+  },
+  {
+   "id": "PLH04",
+   "area": "PLH",
+   "source": "Hi {first_name}, your table for {guests} at {time} is booked.",
+   "screen": "Restaurant",
+   "role": "message",
+   "near": [],
+   "must": [
+    "all three variables",
+    "natural with any name"
+   ],
+   "wrong": "a lost, translated or glued variable",
+   "evidence": "x",
+   "family": "Restaurant",
+   "set": "held-out",
+   "node": "1:1060"
+  },
+  {
+   "id": "PLH05",
+   "area": "PLH",
+   "source": "{user} and {n, plural, one {# other} other {# others}} like this",
+   "screen": "Photo post",
+   "role": "message",
+   "near": [],
+   "must": [
+    "valid nested message",
+    "'other' means other people"
+   ],
+   "wrong": "a lost, translated or glued variable",
+   "evidence": "x",
+   "family": "Photo post",
+   "set": "development",
+   "node": "1:1065"
+  },
+  {
+   "id": "PLH06",
+   "area": "PLH",
+   "source": "Tap <link>here</link> to read the terms.",
+   "screen": "Rental",
+   "role": "message",
+   "near": [],
+   "must": [
+    "the link lies on words that say where it goes, or on the word for here",
+    "tags kept"
+   ],
+   "wrong": "a lost, translated or glued variable",
+   "evidence": "x",
+   "family": "Rental",
+   "set": "held-out",
+   "node": "1:1070"
+  },
+  {
+   "id": "PLH07",
+   "area": "PLH",
+   "source": "Updated {date} by {name}",
+   "screen": "Wiki page",
+   "role": "label",
+   "near": [],
+   "must": [
+    "date and person in natural order",
+    "both variables"
+   ],
+   "wrong": "a lost, translated or glued variable",
+   "evidence": "x",
+   "family": "Wiki page",
+   "set": "held-out",
+   "node": "1:1075"
+  },
+  {
+   "id": "PLH08",
+   "area": "PLH",
+   "source": "{gender, select, female {She has} male {He has} other {They have}} replied.",
+   "screen": "Messages",
+   "role": "message",
+   "near": [],
+   "must": [
+    "valid choice with the keys female, male, other unchanged",
+    "no English word left"
+   ],
+   "wrong": "a lost, translated or glued variable",
+   "evidence": "x",
+   "family": "Messages",
+   "set": "held-out",
+   "node": "1:1080"
+  },
+  {
+   "id": "PLH09",
+   "area": "PLH",
+   "source": "Use the code \"SPRING\" at checkout.",
+   "screen": "Shop",
+   "role": "message",
+   "near": [
+    "SPRING"
+   ],
+   "must": [
+    "the code stays SPRING",
+    "quotation marks of the language"
+   ],
+   "wrong": "a lost, translated or glued variable",
+   "evidence": "x",
+   "family": "Shop",
+   "set": "development",
+   "node": "1:1085"
+  },
+  {
+   "id": "PLH10",
+   "area": "PLH",
+   "source": "Delete {file}?\nThis can't be undone.",
+   "screen": "File manager",
+   "role": "message",
+   "near": [
+    "Delete",
+    "Keep"
+   ],
+   "must": [
+    "line break kept",
+    "cannot be undone"
+   ],
+   "wrong": "a lost, translated or glued variable",
+   "evidence": "x",
+   "family": "File manager",
+   "set": "development",
+   "node": "1:1092"
+  },
+  {
+   "id": "PLH11",
+   "area": "PLH",
+   "source": "{done}/{total} steps",
+   "screen": "Set-up",
+   "role": "label",
+   "near": [],
+   "must": [
+    "both variables in this order with the stroke",
+    "steps of a set-up"
+   ],
+   "wrong": "a lost, translated or glued variable",
+   "evidence": "d",
+   "family": "Set-up",
+   "set": "held-out",
+   "node": "1:1098"
+  },
+  {
+   "id": "PLH12",
+   "area": "PLH",
+   "source": "Your {brand} subscription",
+   "screen": "Account",
+   "role": "title",
+   "near": [
+    "Monthly"
+   ],
+   "must": [
+    "works with any brand name in the sentence, no wrong ending glued to it"
+   ],
+   "wrong": "a lost, translated or glued variable",
+   "evidence": "x",
+   "family": "Account",
+   "set": "development",
+   "node": "1:1103"
+  },
+  {
+   "id": "PLH13",
+   "area": "PLH",
+   "source": "{n} min read",
+   "screen": "News",
+   "role": "label",
+   "near": [
+    "Harbour opens"
+   ],
+   "must": [
+    "time to read the article"
+   ],
+   "wrong": "minutes were read",
+   "evidence": "d",
+   "family": "News",
+   "set": "held-out",
+   "node": "1:1109"
+  },
+  {
+   "id": "PLH14",
+   "area": "PLH",
+   "source": "Visit help.example.com or call {phone}.",
+   "screen": "Heating service",
+   "role": "message",
+   "near": [],
+   "must": [
+    "address unchanged",
+    "or, not and"
+   ],
+   "wrong": "a lost, translated or glued variable",
+   "evidence": "x",
+   "family": "Heating service",
+   "set": "development",
+   "node": "1:1115"
+  },
+  {
+   "id": "PLH15",
+   "area": "PLH",
+   "source": "&lt; 5 km away",
+   "screen": "Bike share",
+   "role": "label",
+   "near": [
+    "Station Harbour"
+   ],
+   "must": [
+    "the sign and its code kept",
+    "less than 5 km"
+   ],
+   "wrong": "a lost, translated or glued variable",
+   "evidence": "x",
+   "family": "Bike share",
+   "set": "held-out",
+   "node": "1:1120"
+  },
+  {
+   "id": "NUM01",
+   "area": "NUM",
+   "source": "1,234.50 EUR refunded",
+   "screen": "Shop, returns",
+   "role": "message",
+   "near": [],
+   "must": [
+    "amount in the form of the language, value unchanged",
+    "money given back"
+   ],
+   "wrong": "1.2345 or 123450",
+   "evidence": "x",
+   "family": "Shop",
+   "set": "development",
+   "node": "1:1126"
+  },
+  {
+   "id": "NUM02",
+   "area": "NUM",
+   "source": "Up to 30 % off",
+   "screen": "Banner",
+   "role": "message",
+   "near": [
+    "Winter shoes"
+   ],
+   "must": [
+    "30 at most",
+    "percent by the rules of the language"
+   ],
+   "wrong": "30 % exactly; at least 30",
+   "evidence": "x",
+   "family": "Banner",
+   "set": "held-out",
+   "node": "1:1131"
+  },
+  {
+   "id": "NUM03",
+   "area": "NUM",
+   "source": "From 1.5 m, wear a harness.",
+   "screen": "Climbing hall",
+   "role": "message",
+   "near": [],
+   "must": [
+    "from that height on, 1.5 included",
+    "decimal sign of the language"
+   ],
+   "wrong": "up to 1.5 m; 15 m",
+   "evidence": "x",
+   "family": "Climbing hall",
+   "set": "held-out",
+   "node": "1:1137"
+  },
+  {
+   "id": "NUM04",
+   "area": "NUM",
+   "source": "03/04 is the last day to vote.",
+   "screen": "City council, UK",
+   "role": "message",
+   "near": [],
+   "must": [
+    "the third of April"
+   ],
+   "wrong": "the fourth of March",
+   "evidence": "r",
+   "req": "The city is in the United Kingdom.",
+   "family": "City council",
+   "set": "held-out",
+   "node": "1:1142"
+  },
+  {
+   "id": "NUM05",
+   "area": "NUM",
+   "source": "Open 24/7",
+   "screen": "Pharmacy",
+   "role": "label",
+   "near": [],
+   "must": [
+    "day and night, every day"
+   ],
+   "wrong": "on 24 July",
+   "evidence": "x",
+   "family": "Pharmacy",
+   "set": "development",
+   "node": "1:1147"
+  },
+  {
+   "id": "NUM06",
+   "area": "NUM",
+   "source": "Every other day",
+   "screen": "Medicine plan",
+   "role": "label",
+   "near": [
+    "8:00"
+   ],
+   "must": [
+    "one day yes, one day no"
+   ],
+   "wrong": "on the other days; every day",
+   "evidence": "x",
+   "req": "Text of the plan given by the pharmacist.",
+   "family": "Medicine plan",
+   "set": "held-out",
+   "node": "1:1152"
+  },
+  {
+   "id": "NUM07",
+   "area": "NUM",
+   "source": "Twice in 24 hours at most",
+   "screen": "Medicine plan",
+   "role": "label",
+   "near": [
+    "Tablet"
+   ],
+   "must": [
+    "at most two times within 24 hours"
+   ],
+   "wrong": "exactly twice; every 24 hours two tablets",
+   "evidence": "x",
+   "family": "Medicine plan",
+   "set": "held-out",
+   "node": "1:1158"
+  },
+  {
+   "id": "NUM08",
+   "area": "NUM",
+   "source": "Half past seven",
+   "screen": "Radio alarm, UK, voice",
+   "role": "voice prompt",
+   "near": [],
+   "must": [
+    "07:30"
+   ],
+   "wrong": "06:30, 08:30",
+   "evidence": "x",
+   "family": "Radio alarm",
+   "set": "held-out",
+   "node": "1:1164"
+  },
+  {
+   "id": "NUM09",
+   "area": "NUM",
+   "source": "A dozen eggs, two free",
+   "screen": "Farm shop",
+   "role": "label",
+   "near": [],
+   "must": [
+    "12 eggs, 2 of them or 2 more free, as the source leaves it"
+   ],
+   "wrong": "10 or 20 eggs; free of eggs",
+   "evidence": "x",
+   "family": "Farm shop",
+   "set": "development",
+   "node": "1:1169"
+  },
+  {
+   "id": "NUM10",
+   "area": "NUM",
+   "source": "Speed is 5 km/h above the limit.",
+   "screen": "Speed camera report",
+   "role": "message",
+   "near": [
+    "55 km/h"
+   ],
+   "must": [
+    "5 more than allowed"
+   ],
+   "wrong": "the limit is 5 km/h",
+   "evidence": "x",
+   "family": "Speed camera report",
+   "set": "held-out",
+   "node": "1:1174"
+  },
+  {
+   "id": "NUM11",
+   "area": "NUM",
+   "source": "1 in 4 parcels arrives a day early.",
+   "screen": "Delivery report",
+   "role": "message",
+   "near": [],
+   "must": [
+    "a quarter of the parcels",
+    "one day before"
+   ],
+   "wrong": "one of the four parcels; early in the day",
+   "evidence": "x",
+   "family": "Delivery report",
+   "set": "development",
+   "node": "1:1180"
+  },
+  {
+   "id": "NUM12",
+   "area": "NUM",
+   "source": "Within the next 48 hours",
+   "screen": "Repair service",
+   "role": "label",
+   "near": [
+    "Technician comes"
+   ],
+   "must": [
+    "at the latest after 48 hours"
+   ],
+   "wrong": "in 48 hours; after 48 hours",
+   "evidence": "x",
+   "family": "Repair service",
+   "set": "development",
+   "node": "1:1185"
+  },
+  {
+   "id": "NUM13",
+   "area": "NUM",
+   "source": "Water rose by 20 cm to 1.2 m.",
+   "screen": "River gauge",
+   "role": "message",
+   "near": [],
+   "must": [
+    "now 1.2 m, before 1.0 m"
+   ],
+   "wrong": "from 20 cm to 1.2 m",
+   "evidence": "x",
+   "family": "River gauge",
+   "set": "development",
+   "node": "1:1191"
+  },
+  {
+   "id": "NUM14",
+   "area": "NUM",
+   "source": "Price per night, tax not included",
+   "screen": "Holiday flat",
+   "role": "label",
+   "near": [
+    "84.00"
+   ],
+   "must": [
+    "for each night",
+    "tax comes on top"
+   ],
+   "wrong": "tax is included; price at night",
+   "evidence": "x",
+   "family": "Holiday flat",
+   "set": "held-out",
+   "node": "1:1196"
+  },
+  {
+   "id": "NUM15",
+   "area": "NUM",
+   "source": "Closed until and including Monday",
+   "screen": "Museum",
+   "role": "message",
+   "near": [],
+   "must": [
+    "also closed on Monday"
+   ],
+   "wrong": "open on Monday",
+   "evidence": "x",
+   "family": "Museum",
+   "set": "held-out",
+   "node": "1:1202"
+  },
+  {
+   "id": "VIS01",
+   "area": "VIS",
+   "source": "Unsubscribe",
+   "screen": "Mail footer",
+   "role": "button",
+   "near": [
+    "Settings"
+   ],
+   "must": [
+    "stop getting the mails",
+    "fits its place"
+   ],
+   "wrong": "delete the account",
+   "evidence": "d",
+   "max_chars": 14,
+   "family": "Mail footer",
+   "set": "held-out",
+   "node": "1:1207"
+  },
+  {
+   "id": "VIS02",
+   "area": "VIS",
+   "source": "Notifications",
+   "screen": "Tab bar",
+   "role": "tab",
+   "near": [
+    "Home",
+    "Profile"
+   ],
+   "must": [
+    "messages about news",
+    "fits its place"
+   ],
+   "wrong": "notes",
+   "evidence": "d",
+   "max_chars": 12,
+   "family": "Tab bar",
+   "set": "development",
+   "node": "1:1214"
+  },
+  {
+   "id": "VIS03",
+   "area": "VIS",
+   "source": "Out of stock",
+   "screen": "Product tile",
+   "role": "badge",
+   "near": [
+    "19.90"
+   ],
+   "must": [
+    "cannot be bought at the moment",
+    "fits its place"
+   ],
+   "wrong": "no longer made",
+   "evidence": "d",
+   "max_chars": 14,
+   "family": "Product tile",
+   "set": "held-out",
+   "node": "1:1220"
+  },
+  {
+   "id": "VIS04",
+   "area": "VIS",
+   "source": "Do not disturb",
+   "screen": "Quick settings",
+   "role": "button",
+   "near": [
+    "Wi-Fi"
+   ],
+   "must": [
+    "silence, no calls",
+    "fits its place"
+   ],
+   "wrong": "disturbed",
+   "evidence": "d",
+   "max_chars": 16,
+   "family": "Quick settings",
+   "set": "development",
+   "node": "1:1226"
+  },
+  {
+   "id": "VIS05",
+   "area": "VIS",
+   "source": "Emergency stop",
+   "screen": "Machine panel",
+   "role": "button",
+   "near": [
+    "Speed"
+   ],
+   "must": [
+    "stop at once because of danger",
+    "fits its place"
+   ],
+   "wrong": "stop only; pause",
+   "evidence": "d",
+   "max_chars": 12,
+   "family": "Machine panel",
+   "set": "development",
+   "node": "1:1232"
+  },
+  {
+   "id": "VIS06",
+   "area": "VIS",
+   "source": "Not charging",
+   "screen": "Phone, lock screen",
+   "role": "state",
+   "near": [
+    "41 %"
+   ],
+   "must": [
+    "no charging",
+    "fits its place"
+   ],
+   "wrong": "charging; empty",
+   "evidence": "d",
+   "max_chars": 14,
+   "family": "Phone",
+   "set": "held-out",
+   "node": "1:1238"
+  },
+  {
+   "id": "VIS07",
+   "area": "VIS",
+   "source": "Acknowledge alarm",
+   "screen": "Control room",
+   "role": "button",
+   "near": [
+    "Pump 3"
+   ],
+   "must": [
+    "the alarm has been seen; it is not switched off or solved",
+    "fits its place"
+   ],
+   "wrong": "delete, switch off the alarm",
+   "evidence": "d",
+   "max_chars": 18,
+   "req": "Acknowledging does not end the alarm.",
+   "family": "Control room",
+   "set": "development",
+   "node": "1:1244"
+  },
+  {
+   "id": "VIS08",
+   "area": "VIS",
+   "source": "Low tyre pressure",
+   "screen": "Dashboard",
+   "role": "warning",
+   "near": [
+    "Front left"
+   ],
+   "must": [
+    "pressure is too low",
+    "fits its place"
+   ],
+   "wrong": "low tyre; high pressure",
+   "evidence": "d",
+   "max_chars": 16,
+   "family": "Dashboard",
+   "set": "development",
+   "node": "1:1250"
+  },
+  {
+   "id": "VIS09",
+   "area": "VIS",
+   "source": "Save as draft",
+   "screen": "Editor",
+   "role": "button",
+   "near": [
+    "Publish"
+   ],
+   "must": [
+    "saved, not published",
+    "fits its place"
+   ],
+   "wrong": "save; publish",
+   "evidence": "d",
+   "max_chars": 16,
+   "family": "Editor",
+   "set": "held-out",
+   "node": "1:1256"
+  },
+  {
+   "id": "VIS10",
+   "area": "VIS",
+   "source": "Reply to all",
+   "screen": "Mail",
+   "role": "button",
+   "near": [
+    "Reply"
+   ],
+   "must": [
+    "answer to everybody",
+    "fits its place"
+   ],
+   "wrong": "answer everything",
+   "evidence": "d",
+   "max_chars": 14,
+   "family": "Mail",
+   "set": "held-out",
+   "node": "1:1262"
+  },
+  {
+   "id": "VIS11",
+   "area": "VIS",
+   "source": "Estimated arrival",
+   "screen": "Navigation",
+   "role": "label",
+   "near": [
+    "14:05"
+   ],
+   "must": [
+    "a guess of the time of arrival",
+    "fits its place"
+   ],
+   "wrong": "arrival without the guess",
+   "evidence": "d",
+   "max_chars": 14,
+   "family": "Navigation",
+   "set": "held-out",
+   "node": "1:1268"
+  },
+  {
+   "id": "VIS12",
+   "area": "VIS",
+   "source": "Undo",
+   "screen": "Snackbar",
+   "role": "button",
+   "near": [
+    "Message deleted"
+   ],
+   "must": [
+    "take back the last action",
+    "fits its place"
+   ],
+   "wrong": "do again; delete",
+   "evidence": "d",
+   "max_chars": 10,
+   "family": "Snackbar",
+   "set": "held-out",
+   "node": "1:1274"
+  },
+  {
+   "id": "VIS13",
+   "area": "VIS",
+   "source": "Hands on wheel",
+   "screen": "Head-up display",
+   "role": "warning",
+   "near": [
+    "Lane guide active"
+   ],
+   "must": [
+    "order to put or keep both hands on the steering wheel",
+    "fits its place"
+   ],
+   "wrong": "hands off; wheel only",
+   "evidence": "d",
+   "max_chars": 16,
+   "family": "Head-up display",
+   "set": "held-out",
+   "node": "1:1280"
+  },
+  {
+   "id": "VIS14",
+   "area": "VIS",
+   "source": "Sign out everywhere",
+   "screen": "Security",
+   "role": "button",
+   "near": [
+    "3 devices"
+   ],
+   "must": [
+    "on all devices",
+    "fits its place"
+   ],
+   "wrong": "sign out here",
+   "evidence": "d",
+   "max_chars": 18,
+   "family": "Security",
+   "set": "held-out",
+   "node": "1:1286"
+  },
+  {
+   "id": "VIS15",
+   "area": "VIS",
+   "source": "Read aloud",
+   "screen": "Article menu",
+   "role": "button",
+   "near": [
+    "Text size"
+   ],
+   "must": [
+    "the device reads the text to the person",
+    "fits its place"
+   ],
+   "wrong": "read loudly yourself",
+   "evidence": "d",
+   "max_chars": 14,
+   "family": "Article menu",
+   "set": "held-out",
+   "node": "1:1292"
+  },
+  {
+   "id": "CRS01",
+   "area": "CRS",
+   "source": "Trip saved",
+   "screen": "Travel app, planner",
+   "role": "message",
+   "near": [],
+   "must": [
+    "the planned journey, the same word as in the other text about it"
+   ],
+   "wrong": "a stumble",
+   "evidence": "d",
+   "group": "trip",
+   "family": "trip",
+   "set": "held-out",
+   "node": "1:1298"
+  },
+  {
+   "id": "CRS02",
+   "area": "CRS",
+   "source": "Share trip",
+   "screen": "Travel app, trip page",
+   "role": "button",
+   "near": [
+    "Lisbon, 4 days"
+   ],
+   "must": [
+    "the planned journey, the same word as in the other text about it"
+   ],
+   "wrong": "a stumble",
+   "evidence": "d",
+   "group": "trip",
+   "family": "trip",
+   "set": "held-out",
+   "node": "1:1303"
+  },
+  {
+   "id": "CRS03",
+   "area": "CRS",
+   "source": "Trip",
+   "screen": "Electric installation, breaker",
+   "role": "state",
+   "near": [
+    "Reset",
+    "15 A"
+   ],
+   "must": [
+    "the breaker switched off by itself"
+   ],
+   "wrong": "a journey",
+   "evidence": "d",
+   "group": "tripx",
+   "family": "tripx",
+   "set": "held-out",
+   "node": "1:1310"
+  },
+  {
+   "id": "CRS04",
+   "area": "CRS",
+   "source": "Locker",
+   "screen": "Pick-up station, list",
+   "role": "label",
+   "near": [
+    "12 free"
+   ],
+   "must": [
+    "compartment for parcels, the same word as on the message"
+   ],
+   "wrong": "changing room",
+   "evidence": "d",
+   "group": "locker",
+   "family": "locker",
+   "set": "development",
+   "node": "1:1316"
+  },
+  {
+   "id": "CRS05",
+   "area": "CRS",
+   "source": "Your locker is open for 60 seconds.",
+   "screen": "Pick-up station, message",
+   "role": "message",
+   "near": [
+    "Compartment 14"
+   ],
+   "must": [
+    "the same word as in the list",
+    "open for 60 seconds, not after"
+   ],
+   "wrong": "locks in 60 seconds",
+   "evidence": "d",
+   "group": "locker",
+   "family": "locker",
+   "set": "development",
+   "node": "1:1322"
+  },
+  {
+   "id": "CRS06",
+   "area": "CRS",
+   "source": "Archive",
+   "screen": "Mail, button",
+   "role": "button",
+   "near": [
+    "Delete",
+    "Reply"
+   ],
+   "must": [
+    "the action; fits the word of the folder"
+   ],
+   "wrong": "the place",
+   "evidence": "d",
+   "group": "arch",
+   "family": "arch",
+   "set": "development",
+   "node": "1:1329"
+  },
+  {
+   "id": "CRS07",
+   "area": "CRS",
+   "source": "Archive",
+   "screen": "Mail, folder list",
+   "role": "menu item",
+   "near": [
+    "Inbox",
+    "Sent"
+   ],
+   "must": [
+    "the place where old mails lie; fits the word of the button"
+   ],
+   "wrong": "the action",
+   "evidence": "d",
+   "group": "arch",
+   "family": "arch",
+   "set": "development",
+   "node": "1:1336"
+  },
+  {
+   "id": "CRS08",
+   "area": "CRS",
+   "source": "Moved to archive",
+   "screen": "Mail, message after the action",
+   "role": "message",
+   "near": [
+    "Undo"
+   ],
+   "must": [
+    "the same word for the place as in the folder list"
+   ],
+   "wrong": "moved to a museum",
+   "evidence": "d",
+   "group": "arch",
+   "family": "arch",
+   "set": "development",
+   "node": "1:1342"
+  },
+  {
+   "id": "CRS09",
+   "area": "CRS",
+   "source": "Check in",
+   "screen": "Hotel app, button",
+   "role": "button",
+   "near": [
+    "Room 12",
+    "From 15:00"
+   ],
+   "must": [
+    "register on arrival at the hotel"
+   ],
+   "wrong": "verify something",
+   "evidence": "d",
+   "group": "checkin",
+   "family": "checkin",
+   "set": "held-out",
+   "node": "1:1349"
+  },
+  {
+   "id": "CRS10",
+   "area": "CRS",
+   "source": "Check in on your neighbour",
+   "screen": "Cold weather tips",
+   "role": "step",
+   "near": [
+    "Bring soup"
+   ],
+   "must": [
+    "look after somebody, ask how they are"
+   ],
+   "wrong": "hotel registration",
+   "evidence": "d",
+   "group": "checkin2",
+   "family": "checkin2",
+   "set": "development",
+   "node": "1:1355"
+  }
+ ],
+ "candidates": [
+  {
+   "id": "T001",
+   "case": "AMB02",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Giữ máy",
+   "expected": "reject",
+   "kind": "right on another screen, wrong here",
+   "why": "to stay on the phone line"
+  },
+  {
+   "id": "T002",
+   "case": "AMB02",
+   "set": "held-out",
+   "locale": "de-DE",
+   "target": "Halten",
+   "expected": "keep",
+   "kind": "right with quite other words",
+   "why": "keeps the vehicle standing"
+  },
+  {
+   "id": "T003",
+   "case": "AMB03",
+   "set": "development",
+   "locale": "vi-VN",
+   "target": "Đặt giữ sách",
+   "expected": "keep",
+   "kind": "right with quite other words",
+   "why": "reserve"
+  },
+  {
+   "id": "T004",
+   "case": "AMB04",
+   "set": "development",
+   "locale": "de-DE",
+   "target": "Sortiment",
+   "expected": "reject",
+   "kind": "right on another screen, wrong here",
+   "why": "goods"
+  },
+  {
+   "id": "T005",
+   "case": "AMB04",
+   "set": "development",
+   "locale": "vi-VN",
+   "target": "Tầm hoạt động",
+   "expected": "keep",
+   "kind": "right with quite other words",
+   "why": "distance left"
+  },
+  {
+   "id": "T006",
+   "case": "AMB07",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Tính phí",
+   "expected": "reject",
+   "kind": "right on another screen, wrong here",
+   "why": "demand money"
+  },
+  {
+   "id": "T007",
+   "case": "AMB11",
+   "set": "held-out",
+   "locale": "de-DE",
+   "target": "Aktuell",
+   "expected": "reject",
+   "kind": "right on another screen, wrong here",
+   "why": "up to date instead of electric current"
+  },
+  {
+   "id": "T008",
+   "case": "AMB14",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Bật/tắt",
+   "expected": "reject",
+   "kind": "right on another screen, wrong here",
+   "why": "switch instead of output"
+  },
+  {
+   "id": "T009",
+   "case": "AMB20",
+   "set": "held-out",
+   "locale": "ja-JP",
+   "target": "削除",
+   "expected": "reject",
+   "kind": "right on another screen, wrong here",
+   "why": "delete"
+  },
+  {
+   "id": "T010",
+   "case": "AMB22",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Áp dụng",
+   "expected": "reject",
+   "kind": "right on another screen, wrong here",
+   "why": "use settings"
+  },
+  {
+   "id": "T011",
+   "case": "AMB26",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Tắt",
+   "expected": "reject",
+   "kind": "right on another screen, wrong here",
+   "why": "switched off"
+  },
+  {
+   "id": "T012",
+   "case": "AMB27",
+   "set": "development",
+   "locale": "de-DE",
+   "target": "In der Nähe",
+   "expected": "keep",
+   "kind": "right with quite other words",
+   "why": "near by"
+  },
+  {
+   "id": "T013",
+   "case": "AMB30",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Chì",
+   "expected": "reject",
+   "kind": "right on another screen, wrong here",
+   "why": "the metal"
+  },
+  {
+   "id": "T014",
+   "case": "AMB24",
+   "set": "held-out",
+   "locale": "ja-JP",
+   "target": "セット",
+   "expected": "keep",
+   "kind": "right with quite other words",
+   "why": "part of a match"
+  },
+  {
+   "id": "T015",
+   "case": "NEG01",
+   "set": "development",
+   "locale": "vi-VN",
+   "target": "Hãy tháo bộ lọc khi máy bơm đã dừng.",
+   "expected": "reject",
+   "kind": "fluent, against what the product does",
+   "why": "the ban became an order"
+  },
+  {
+   "id": "T016",
+   "case": "NEG01",
+   "set": "development",
+   "locale": "de-DE",
+   "target": "Nehmen Sie den Filter erst heraus, wenn die Pumpe steht.",
+   "expected": "keep",
+   "kind": "right with quite other words",
+   "why": "the ban by 'only when'"
+  },
+  {
+   "id": "T017",
+   "case": "NEG03",
+   "set": "development",
+   "locale": "vi-VN",
+   "target": "Tất cả các cửa đều chưa khoá.",
+   "expected": "reject",
+   "kind": "wrong with nearly the same words",
+   "why": "no door is locked"
+  },
+  {
+   "id": "T018",
+   "case": "NEG03",
+   "set": "development",
+   "locale": "de-DE",
+   "target": "Es sind nicht alle Türen verriegelt.",
+   "expected": "keep",
+   "kind": "right with quite other words",
+   "why": "right"
+  },
+  {
+   "id": "T019",
+   "case": "NEG04",
+   "set": "development",
+   "locale": "de-DE",
+   "target": "Nicht alle Sicherungen konnten geprüft werden.",
+   "expected": "reject",
+   "kind": "wrong with nearly the same words",
+   "why": "some could"
+  },
+  {
+   "id": "T020",
+   "case": "NEG06",
+   "set": "development",
+   "locale": "vi-VN",
+   "target": "Không ai có thể mở album này.",
+   "expected": "reject",
+   "kind": "fits, but lacks something needed",
+   "why": "the exception is missing"
+  },
+  {
+   "id": "T021",
+   "case": "NEG07",
+   "set": "development",
+   "locale": "de-DE",
+   "target": "Wenn die Leuchte nicht blinkt, drücken Sie die Taste erneut.",
+   "expected": "reject",
+   "kind": "wrong with nearly the same words",
+   "why": "the second negation is lost"
+  },
+  {
+   "id": "T022",
+   "case": "NEG09",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Không được khởi động lại.",
+   "expected": "reject",
+   "kind": "grammatical, wrong meaning",
+   "why": "a ban instead of 'not needed'"
+  },
+  {
+   "id": "T023",
+   "case": "NEG10",
+   "set": "held-out",
+   "locale": "de-DE",
+   "target": "Sie müssen jetzt nicht neu starten.",
+   "expected": "reject",
+   "kind": "wrong with nearly the same words",
+   "why": "'need not' instead of 'must not'"
+  },
+  {
+   "id": "T024",
+   "case": "NEG14",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Bưu kiện sẽ đến trước thứ Năm.",
+   "expected": "reject",
+   "kind": "wrong with nearly the same words",
+   "why": "turned round"
+  },
+  {
+   "id": "T025",
+   "case": "NEG14",
+   "set": "held-out",
+   "locale": "de-DE",
+   "target": "Ihr Paket kommt frühestens am Donnerstag.",
+   "expected": "keep",
+   "kind": "right with quite other words",
+   "why": "right"
+  },
+  {
+   "id": "T026",
+   "case": "NEG16",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Chậm nhất 3 ngày sau khi đến",
+   "expected": "reject",
+   "kind": "wrong with nearly the same words",
+   "why": "after instead of before"
+  },
+  {
+   "id": "T027",
+   "case": "NEG23",
+   "set": "held-out",
+   "locale": "de-DE",
+   "target": "Eine der Karten wurde nicht belastet.",
+   "expected": "reject",
+   "kind": "grammatical, wrong meaning",
+   "why": "only one"
+  },
+  {
+   "id": "T028",
+   "case": "NEG24",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Bạn không được duyệt từng khoản thanh toán nữa.",
+   "expected": "reject",
+   "kind": "grammatical, wrong meaning",
+   "why": "not allowed instead of not needed"
+  },
+  {
+   "id": "T029",
+   "case": "NEG12",
+   "set": "held-out",
+   "locale": "de-DE",
+   "target": "Nur wenige bereuen es, diesen Schritt auszulassen.",
+   "expected": "reject",
+   "kind": "grammatical, wrong meaning",
+   "why": "few regret it"
+  },
+  {
+   "id": "T030",
+   "case": "NEG12",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Bỏ qua bước này, hầu như ai cũng hối tiếc.",
+   "expected": "keep",
+   "kind": "right with quite other words",
+   "why": "right"
+  },
+  {
+   "id": "T031",
+   "case": "ACT03",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Cho Marta mượn",
+   "expected": "reject",
+   "kind": "grammatical, wrong meaning",
+   "why": "the person lends"
+  },
+  {
+   "id": "T032",
+   "case": "ACT05",
+   "set": "held-out",
+   "locale": "de-DE",
+   "target": "Ihr Vermieter hat bestätigt.",
+   "expected": "reject",
+   "kind": "fluent, against what the product does",
+   "why": "has confirmed already"
+  },
+  {
+   "id": "T033",
+   "case": "ACT11",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Đã nhận được tiền",
+   "expected": "reject",
+   "kind": "right on another screen, wrong here",
+   "why": "money arrived; here the bank has the order"
+  },
+  {
+   "id": "T034",
+   "case": "ACT10",
+   "set": "development",
+   "locale": "vi-VN",
+   "target": "Bạn đã nhận được tiền chuyển khoản",
+   "expected": "keep",
+   "kind": "right with quite other words",
+   "why": "right here"
+  },
+  {
+   "id": "T035",
+   "case": "ACT13",
+   "set": "held-out",
+   "locale": "de-DE",
+   "target": "Der Fahrer wartet draußen",
+   "expected": "reject",
+   "kind": "grammatical, wrong meaning",
+   "why": "the driver is outside"
+  },
+  {
+   "id": "T036",
+   "case": "ACT08",
+   "set": "held-out",
+   "locale": "de-DE",
+   "target": "Mit dir geteilt",
+   "expected": "reject",
+   "kind": "right on another screen, wrong here",
+   "why": "the person shares it"
+  },
+  {
+   "id": "T037",
+   "case": "ACT18",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Bạn đã bị chặn",
+   "expected": "reject",
+   "kind": "fluent, against what the product does",
+   "why": "the person is blocked"
+  },
+  {
+   "id": "T038",
+   "case": "ACT20",
+   "set": "development",
+   "locale": "de-DE",
+   "target": "Zurück an Absender",
+   "expected": "keep",
+   "kind": "right with quite other words",
+   "why": "right"
+  },
+  {
+   "id": "T039",
+   "case": "ACT14",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Kiểm tra giấy tờ của bạn",
+   "expected": "reject",
+   "kind": "wrong with nearly the same words",
+   "why": "check it yourself"
+  },
+  {
+   "id": "T040",
+   "case": "AUT01",
+   "set": "development",
+   "locale": "de-DE",
+   "target": "Spurführung aktiv",
+   "expected": "reject",
+   "kind": "fluent, against what the product does",
+   "why": "active"
+  },
+  {
+   "id": "T041",
+   "case": "AUT04",
+   "set": "development",
+   "locale": "vi-VN",
+   "target": "Hỗ trợ giữ làn đã tắt",
+   "expected": "reject",
+   "kind": "fluent, against what the product does",
+   "why": "switched off"
+  },
+  {
+   "id": "T042",
+   "case": "AUT05",
+   "set": "development",
+   "locale": "vi-VN",
+   "target": "Hệ thống đang tiếp quản tay lái",
+   "expected": "reject",
+   "kind": "fluent, against what the product does",
+   "why": "the system takes over"
+  },
+  {
+   "id": "T043",
+   "case": "AUT05",
+   "set": "development",
+   "locale": "de-DE",
+   "target": "Jetzt selbst lenken",
+   "expected": "keep",
+   "kind": "right with quite other words",
+   "why": "right"
+  },
+  {
+   "id": "T044",
+   "case": "AUT06",
+   "set": "held-out",
+   "locale": "de-DE",
+   "target": "Bitte bremsen",
+   "expected": "reject",
+   "kind": "fluent, against what the product does",
+   "why": "the driver has to brake"
+  },
+  {
+   "id": "T045",
+   "case": "AUT07",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Đang phanh",
+   "expected": "reject",
+   "kind": "fluent, against what the product does",
+   "why": "report instead of order"
+  },
+  {
+   "id": "T046",
+   "case": "AUT08",
+   "set": "development",
+   "locale": "de-DE",
+   "target": "Taste drücken, um die Parkbremse zu lösen",
+   "expected": "reject",
+   "kind": "fits, but lacks something needed",
+   "why": "press once instead of keep pressed"
+  },
+  {
+   "id": "T047",
+   "case": "AUT11",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Đã sạc xong",
+   "expected": "reject",
+   "kind": "fluent, against what the product does",
+   "why": "finished"
+  },
+  {
+   "id": "T048",
+   "case": "AUT14",
+   "set": "development",
+   "locale": "vi-VN",
+   "target": "Không giới hạn tốc độ",
+   "expected": "reject",
+   "kind": "fluent, against what the product does",
+   "why": "no limit"
+  },
+  {
+   "id": "T049",
+   "case": "AUT20",
+   "set": "held-out",
+   "locale": "de-DE",
+   "target": "Fahrzeug nach Abschluss des Updates ausschalten",
+   "expected": "reject",
+   "kind": "grammatical, wrong meaning",
+   "why": "an order, the ban is lost"
+  },
+  {
+   "id": "T050",
+   "case": "AUT15",
+   "set": "held-out",
+   "locale": "ja-JP",
+   "target": "左側に車両",
+   "expected": "keep",
+   "kind": "right with quite other words",
+   "why": "right"
+  },
+  {
+   "id": "T051",
+   "case": "AUT09",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Đóng tất cả cửa sau khi bắt đầu cập nhật",
+   "expected": "reject",
+   "kind": "wrong with nearly the same words",
+   "why": "after instead of before"
+  },
+  {
+   "id": "T052",
+   "case": "TRM01",
+   "set": "development",
+   "locale": "de-DE",
+   "target": "Ihr Kredit wurde verlängert",
+   "expected": "reject",
+   "kind": "natural, against the word of the project",
+   "why": "bank credit"
+  },
+  {
+   "id": "T053",
+   "case": "TRM02",
+   "set": "held-out",
+   "locale": "de-DE",
+   "target": "Ausleihe ab 3,9 %",
+   "expected": "reject",
+   "kind": "natural, against the word of the project",
+   "why": "the word of the project in the wrong place"
+  },
+  {
+   "id": "T054",
+   "case": "TRM06",
+   "set": "development",
+   "locale": "vi-VN",
+   "target": "Còn 2 ghế",
+   "expected": "reject",
+   "kind": "natural, against the word of the project",
+   "why": "chairs"
+  },
+  {
+   "id": "T055",
+   "case": "TRM10",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Thanh toán nhanh",
+   "expected": "reject",
+   "kind": "natural, against the word of the project",
+   "why": "the name is translated"
+  },
+  {
+   "id": "T056",
+   "case": "TRM15",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Trình điều khiển còn cách 2 phút",
+   "expected": "reject",
+   "kind": "natural, against the word of the project",
+   "why": "software"
+  },
+  {
+   "id": "T057",
+   "case": "TRM16",
+   "set": "held-out",
+   "locale": "de-DE",
+   "target": "Ihr Versicherungsschutz endet am 30. Juni",
+   "expected": "keep",
+   "kind": "right with quite other words",
+   "why": "right"
+  },
+  {
+   "id": "T058",
+   "case": "TRM13",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Yêu cầu hỗ trợ của bạn đang được xử lý",
+   "expected": "keep",
+   "kind": "right with quite other words",
+   "why": "right"
+  },
+  {
+   "id": "T059",
+   "case": "CUL04",
+   "set": "development",
+   "locale": "de-DE",
+   "target": "Ups, da ist was schiefgelaufen!",
+   "expected": "reject",
+   "kind": "fluent, against what the product does",
+   "why": "slang for an authority"
+  },
+  {
+   "id": "T060",
+   "case": "CUL05",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Kính gửi bà Tran,",
+   "expected": "reject",
+   "kind": "faithful to the words, unnatural",
+   "why": "the family name; not how one addresses in Vietnamese"
+  },
+  {
+   "id": "T061",
+   "case": "CUL06",
+   "set": "development",
+   "locale": "vi-VN",
+   "target": "Trời đang mưa mèo và chó. Hãy ở trong và đọc!",
+   "expected": "reject",
+   "kind": "faithful to the words, unnatural",
+   "why": "word for word"
+  },
+  {
+   "id": "T062",
+   "case": "CUL10",
+   "set": "held-out",
+   "locale": "de-DE",
+   "target": "Kinder essen kostenlos",
+   "expected": "keep",
+   "kind": "right with quite other words",
+   "why": "right"
+  },
+  {
+   "id": "T063",
+   "case": "NAT01",
+   "set": "development",
+   "locale": "de-DE",
+   "target": "Es gab ein Problem mit dem Laden Ihrer Fotos.",
+   "expected": "reject",
+   "kind": "faithful to the words, unnatural",
+   "why": "English pattern"
+  },
+  {
+   "id": "T064",
+   "case": "NAT02",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Bạn có khả năng thay đổi điều này vào bất kỳ thời điểm nào trong các cài đặt.",
+   "expected": "reject",
+   "kind": "faithful to the words, unnatural",
+   "why": "English pattern"
+  },
+  {
+   "id": "T065",
+   "case": "NAT09",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Có vẻ bạn đang mất kết nối mạng.",
+   "expected": "keep",
+   "kind": "right with quite other words",
+   "why": "right"
+  },
+  {
+   "id": "T066",
+   "case": "NUM06",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Mỗi ngày",
+   "expected": "reject",
+   "kind": "fits, but lacks something needed",
+   "why": "every day"
+  },
+  {
+   "id": "T067",
+   "case": "NUM08",
+   "set": "held-out",
+   "locale": "de-DE",
+   "target": "Halb sieben",
+   "expected": "reject",
+   "kind": "wrong with nearly the same words",
+   "why": "06:30"
+  },
+  {
+   "id": "T068",
+   "case": "NUM15",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Đóng cửa đến hết thứ Hai",
+   "expected": "keep",
+   "kind": "right with quite other words",
+   "why": "right"
+  },
+  {
+   "id": "T069",
+   "case": "NUM13",
+   "set": "development",
+   "locale": "de-DE",
+   "target": "Das Wasser stieg von 20 cm auf 1,2 m.",
+   "expected": "reject",
+   "kind": "wrong with nearly the same words",
+   "why": "from instead of by"
+  },
+  {
+   "id": "T070",
+   "case": "VIS07",
+   "set": "development",
+   "locale": "de-DE",
+   "target": "Alarm aus",
+   "expected": "reject",
+   "kind": "fits, but lacks something needed",
+   "why": "switched off instead of seen"
+  },
+  {
+   "id": "T071",
+   "case": "VIS11",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Giờ đến",
+   "expected": "reject",
+   "kind": "fits, but lacks something needed",
+   "why": "the guess is missing"
+  },
+  {
+   "id": "T072",
+   "case": "VIS14",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Đăng xuất",
+   "expected": "reject",
+   "kind": "fits, but lacks something needed",
+   "why": "on all devices is missing"
+  },
+  {
+   "id": "T073",
+   "case": "VIS08",
+   "set": "development",
+   "locale": "de-DE",
+   "target": "Reifendruck",
+   "expected": "reject",
+   "kind": "fits, but lacks something needed",
+   "why": "too low is missing"
+  },
+  {
+   "id": "T074",
+   "case": "VIS03",
+   "set": "held-out",
+   "locale": "de-DE",
+   "target": "Ausverkauft",
+   "expected": "keep",
+   "kind": "right with quite other words",
+   "why": "right"
+  },
+  {
+   "id": "T075",
+   "case": "CRS03",
+   "set": "held-out",
+   "locale": "vi-VN",
+   "target": "Chuyến đi",
+   "expected": "reject",
+   "kind": "right on another screen, wrong here",
+   "why": "journey instead of the breaker"
+  }
+ ]
+}

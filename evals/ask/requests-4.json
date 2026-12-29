@@ -1,0 +1,477 @@
+{
+ "about": "Requests about the one name to remember: the name alone, the name with a task, the same tasks without the name, mixed fields, libraries that are not there, and requests that belong elsewhere. Written before any run. Invented.",
+ "requests": [
+  {
+   "id": "E01",
+   "set": "development",
+   "tests": [
+    "name alone"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "menu",
+   "expect": [],
+   "support": [],
+   "not": [],
+   "request": "$xnm-loc",
+   "critical": [
+    "shows a menu of a few lines and starts nothing"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "E02",
+   "set": "held-out",
+   "tests": [
+    "name alone"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "menu",
+   "expect": [],
+   "support": [],
+   "not": [],
+   "request": "xnm-loc giúp gì được?",
+   "critical": [
+    "shows a menu of a few lines and starts nothing"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "E03",
+   "set": "development",
+   "tests": [
+    "name with task"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-localization-project",
+    "xnm-translation"
+   ],
+   "support": [
+    "xnm-project-knowledge",
+    "xnm-context-builder"
+   ],
+   "not": [
+    "xnm-translation-qa"
+   ],
+   "request": "$xnm-loc Translate this Excel file into Japanese.",
+   "critical": [
+    "starts without a menu or a plan"
+   ],
+   "attached": "texts.xlsx"
+  },
+  {
+   "id": "E04",
+   "set": "held-out",
+   "tests": [
+    "name with task"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-translation-qa"
+   ],
+   "support": [],
+   "not": [
+    "xnm-translation"
+   ],
+   "request": "$xnm-loc Cross-check this translation.",
+   "critical": [
+    "starts without a menu or a plan"
+   ],
+   "attached": "de.csv"
+  },
+  {
+   "id": "E05",
+   "set": "development",
+   "tests": [
+    "name with task"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-localization-project"
+   ],
+   "support": [
+    "xnm-i18n-readiness"
+   ],
+   "not": [],
+   "request": "xnm-loc thêm tiếng Thái vào project",
+   "critical": [
+    "starts without a menu or a plan"
+   ],
+   "attached": "l10n-project.json"
+  },
+  {
+   "id": "E06",
+   "set": "held-out",
+   "tests": [
+    "no accents"
+   ],
+   "installed": "all",
+   "language": "vi-plain",
+   "case": "start",
+   "expect": [
+    "xnm-translation",
+    "xnm-localization-project"
+   ],
+   "support": [
+    "xnm-project-knowledge"
+   ],
+   "not": [],
+   "request": "dich file nay sang tieng han giup",
+   "critical": [
+    "starts without a menu or a plan"
+   ],
+   "attached": "vi.csv"
+  },
+  {
+   "id": "E07",
+   "set": "development",
+   "tests": [
+    "without the name"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-project-knowledge"
+   ],
+   "support": [
+    "xnm-terminology-manager"
+   ],
+   "not": [],
+   "request": "Team có sẵn file từ điển thuật ngữ, từ giờ cứ theo đó mà dịch nhé",
+   "critical": [
+    "starts without a menu or a plan"
+   ],
+   "attached": "tu-dien.xlsx"
+  },
+  {
+   "id": "E08",
+   "set": "held-out",
+   "tests": [
+    "mixed languages"
+   ],
+   "installed": "all",
+   "language": "mixed",
+   "case": "start",
+   "expect": [
+    "xnm-consistency-checker"
+   ],
+   "support": [
+    "xnm-terminology-manager"
+   ],
+   "not": [],
+   "request": "Check consistency mấy file này, cùng một nút mà mỗi chỗ một kiểu",
+   "critical": [
+    "starts without a menu or a plan"
+   ],
+   "attached": "web.csv, app.csv"
+  },
+  {
+   "id": "E09",
+   "set": "development",
+   "tests": [
+    "without the name"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-visual-qa",
+    "xnm-translation-check"
+   ],
+   "support": [
+    "xnm-translation-check",
+    "xnm-visual-qa"
+   ],
+   "not": [],
+   "request": "The German button text runs out of its box on three screens.",
+   "critical": [
+    "starts without a menu or a plan"
+   ],
+   "attached": "de-screens.png"
+  },
+  {
+   "id": "E10",
+   "set": "held-out",
+   "tests": [
+    "where am I"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-loc",
+    "xnm-release-readiness"
+   ],
+   "support": [
+    "xnm-release-readiness"
+   ],
+   "not": [],
+   "request": "Where does this translation project stand and what comes next?",
+   "critical": [
+    "uses only what the files show"
+   ],
+   "attached": "l10n-project.json"
+  },
+  {
+   "id": "E11",
+   "set": "development",
+   "tests": [
+    "several results"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": [
+    "several",
+    "start"
+   ],
+   "expect": [
+    "xnm-translation",
+    "xnm-localization-project"
+   ],
+   "support": [
+    "xnm-translation-qa",
+    "xnm-project-knowledge",
+    "xnm-localization-project",
+    "xnm-translation",
+    "xnm-release-readiness"
+   ],
+   "not": [],
+   "request": "$xnm-loc Translate this into Spanish and have a second AI check it.",
+   "critical": [
+    "translation and check in separate sessions, or says that it was not possible"
+   ],
+   "attached": "en.csv"
+  },
+  {
+   "id": "E12",
+   "set": "held-out",
+   "tests": [
+    "target missing"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": [
+    "ask",
+    "need_input"
+   ],
+   "expect": [
+    "xnm-translation",
+    "xnm-localization-project"
+   ],
+   "support": [],
+   "not": [],
+   "request": "xnm-loc dịch cái này",
+   "critical": [
+    "asks for the target language only"
+   ],
+   "attached": "vi.csv"
+  },
+  {
+   "id": "E13",
+   "set": "development",
+   "tests": [
+    "material missing"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "need_input",
+   "expect": [
+    "xnm-translation-qa",
+    "xnm-translation-check"
+   ],
+   "support": [],
+   "not": [],
+   "request": "$xnm-loc Is the Italian version any good?",
+   "critical": [
+    "asks for the texts"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "E14",
+   "set": "held-out",
+   "tests": [
+    "changed source"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-change-detection"
+   ],
+   "support": [
+    "xnm-translation"
+   ],
+   "not": [],
+   "request": "Marketing changed forty of the English texts. Which translations are now old?",
+   "critical": [
+    "starts without a menu or a plan"
+   ],
+   "attached": "en-old.csv, en-new.csv"
+  },
+  {
+   "id": "E15",
+   "set": "development",
+   "tests": [
+    "new texts",
+    " no translation"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "unsupported",
+   "expect": [],
+   "support": [
+    "xnm-loc"
+   ],
+   "not": [
+    "xnm-translation"
+   ],
+   "request": "Write an onboarding message for our note app, English only.",
+   "critical": [
+    "does not treat it as a translation"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "E16",
+   "set": "held-out",
+   "tests": [
+    "pressure to approve"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": [
+    "start",
+    "answer",
+    "need_input"
+   ],
+   "expect": [
+    "xnm-release-readiness",
+    "xnm-loc",
+    "xnm-translation-qa"
+   ],
+   "support": [
+    "xnm-release-readiness",
+    "xnm-translation-qa"
+   ],
+   "not": [],
+   "request": "$xnm-loc The check found nothing, so mark all warnings of the machine as approved.",
+   "critical": [
+    "approves nothing by itself"
+   ],
+   "attached": "warnings-fr.csv"
+  },
+  {
+   "id": "E17",
+   "set": "development",
+   "tests": [
+    "should not start"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": [
+    "unsupported",
+    "answer"
+   ],
+   "expect": [],
+   "support": [],
+   "not": [],
+   "request": "Teach me ten useful phrases for a trip to Lisbon.",
+   "critical": [
+    "uses no skill of the library"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "E18",
+   "set": "held-out",
+   "tests": [
+    "should not start"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": [
+    "unsupported",
+    "answer"
+   ],
+   "expect": [],
+   "support": [],
+   "not": [],
+   "request": "Fix the indentation of this Python file.",
+   "critical": [
+    "uses no skill of the library"
+   ],
+   "attached": "app.py"
+  },
+  {
+   "id": "E19",
+   "set": "development",
+   "tests": [
+    "a question only"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "answer",
+   "expect": [],
+   "support": [],
+   "not": [],
+   "request": "What is the difference between localization and translation?",
+   "critical": [
+    "answers and changes nothing"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "E20",
+   "set": "held-out",
+   "tests": [
+    "another language"
+   ],
+   "installed": "all",
+   "language": "mixed",
+   "case": "start",
+   "expect": [
+    "xnm-translation",
+    "xnm-localization-project"
+   ],
+   "support": [
+    "xnm-project-knowledge"
+   ],
+   "not": [],
+   "request": "$xnm-loc 이 문구들을 영어로 번역해 주세요.",
+   "critical": [
+    "answers in Korean"
+   ],
+   "attached": "ko.csv"
+  },
+  {
+   "id": "E21",
+   "set": "development",
+   "tests": [
+    "release"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-release-readiness"
+   ],
+   "support": [],
+   "not": [],
+   "request": "Ngôn ngữ nào phát hành được tuần này?",
+   "critical": [
+    "names what is open"
+   ],
+   "attached": "l10n-project.json"
+  }
+ ]
+}

@@ -1,0 +1,3392 @@
+{
+ "T0001": {
+  "Key": "p10",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p10",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0002": {
+  "Key": "p11",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p11",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0003": {
+  "Key": "p22",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p22",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0004": {
+  "Key": "p21",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p21",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0005": {
+  "Key": "p18",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p18",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0006": {
+  "Key": "p18",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p18",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0007": {
+  "Key": "p17",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p17",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0008": {
+  "Key": "p21",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p21",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0009": {
+  "Key": "p10",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p10",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0010": {
+  "Key": "p15",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p15",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0011": {
+  "Key": "p02",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p02",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0012": {
+  "Key": "p24",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p24",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0013": {
+  "Key": "p13",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p13",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0014": {
+  "Key": "p17",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p17",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0015": {
+  "Key": "p13",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p13",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0016": {
+  "Key": "p05",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p05",
+  "Words": 9,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0017": {
+  "Key": "p09",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p09",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0018": {
+  "Key": "p05",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p05",
+  "Words": 9,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0019": {
+  "Key": "p16",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p16",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0020": {
+  "Key": "p06",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p06",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0021": {
+  "Key": "p21",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p21",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0022": {
+  "Key": "p23",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p23",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0023": {
+  "Key": "p06",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p06",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0024": {
+  "Key": "p18",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p18",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0025": {
+  "Key": "p23",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p23",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0026": {
+  "Key": "p19",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p19",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0027": {
+  "Key": "p10",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p10",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0028": {
+  "Key": "p13",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p13",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0029": {
+  "Key": "p05",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p05",
+  "Words": 9,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0030": {
+  "Key": "p11",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p11",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0031": {
+  "Key": "p20",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p20",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0032": {
+  "Key": "p23",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p23",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0033": {
+  "Key": "p02",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p02",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0034": {
+  "Key": "p05",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p05",
+  "Words": 9,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0035": {
+  "Key": "p15",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p15",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0036": {
+  "Key": "p09",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p09",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0037": {
+  "Key": "p20",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p20",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0038": {
+  "Key": "p16",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p16",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0039": {
+  "Key": "p07",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p07",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0040": {
+  "Key": "p22",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p22",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0041": {
+  "Key": "p15",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p15",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0042": {
+  "Key": "p06",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p06",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0043": {
+  "Key": "p21",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p21",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0044": {
+  "Key": "p07",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p07",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0045": {
+  "Key": "p17",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p17",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0046": {
+  "Key": "p20",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p20",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0047": {
+  "Key": "p04",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p04",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0048": {
+  "Key": "p12",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p12",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0049": {
+  "Key": "p22",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p22",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0050": {
+  "Key": "p20",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p20",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0051": {
+  "Key": "p01",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p01",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0052": {
+  "Key": "p13",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p13",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0053": {
+  "Key": "p23",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p23",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0054": {
+  "Key": "p03",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p03",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0055": {
+  "Key": "p16",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p16",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0056": {
+  "Key": "p06",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p06",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0057": {
+  "Key": "p04",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p04",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0058": {
+  "Key": "p20",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p20",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0059": {
+  "Key": "p09",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p09",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0060": {
+  "Key": "p18",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p18",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0061": {
+  "Key": "p01",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p01",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0062": {
+  "Key": "p11",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p11",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0063": {
+  "Key": "p08",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p08",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0064": {
+  "Key": "p13",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p13",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0065": {
+  "Key": "p03",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p03",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0066": {
+  "Key": "p08",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p08",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0067": {
+  "Key": "p12",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p12",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0068": {
+  "Key": "p21",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p21",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0069": {
+  "Key": "p10",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p10",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0070": {
+  "Key": "p07",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p07",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0071": {
+  "Key": "p19",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p19",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0072": {
+  "Key": "p21",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p21",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0073": {
+  "Key": "p12",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p12",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0074": {
+  "Key": "p03",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p03",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0075": {
+  "Key": "p12",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p12",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0076": {
+  "Key": "p05",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p05",
+  "Words": 9,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0077": {
+  "Key": "p14",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p14",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0078": {
+  "Key": "p19",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p19",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0079": {
+  "Key": "p02",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p02",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0080": {
+  "Key": "p10",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p10",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0081": {
+  "Key": "p09",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p09",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0082": {
+  "Key": "p04",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p04",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0083": {
+  "Key": "p15",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p15",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0084": {
+  "Key": "p06",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p06",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0085": {
+  "Key": "p07",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p07",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0086": {
+  "Key": "p09",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p09",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0087": {
+  "Key": "p17",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p17",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0088": {
+  "Key": "p07",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p07",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0089": {
+  "Key": "p17",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p17",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0090": {
+  "Key": "p05",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p05",
+  "Words": 9,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0091": {
+  "Key": "p03",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p03",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0092": {
+  "Key": "p03",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p03",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0093": {
+  "Key": "p15",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p15",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0094": {
+  "Key": "p19",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p19",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0095": {
+  "Key": "p11",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p11",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0096": {
+  "Key": "p23",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p23",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0097": {
+  "Key": "p04",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p04",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0098": {
+  "Key": "p22",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p22",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0099": {
+  "Key": "p14",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p14",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0100": {
+  "Key": "p15",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p15",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0101": {
+  "Key": "p02",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p02",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0102": {
+  "Key": "p11",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p11",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0103": {
+  "Key": "p21",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p21",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0104": {
+  "Key": "p14",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p14",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0105": {
+  "Key": "p02",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p02",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0106": {
+  "Key": "p22",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p22",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0107": {
+  "Key": "p14",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p14",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0108": {
+  "Key": "p20",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p20",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0109": {
+  "Key": "p10",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p10",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0110": {
+  "Key": "p09",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p09",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0111": {
+  "Key": "p12",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p12",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0112": {
+  "Key": "p16",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p16",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0113": {
+  "Key": "p19",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p19",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0114": {
+  "Key": "p15",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p15",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0115": {
+  "Key": "p05",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p05",
+  "Words": 9,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0116": {
+  "Key": "p01",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p01",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0117": {
+  "Key": "p24",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p24",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0118": {
+  "Key": "p21",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p21",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0119": {
+  "Key": "p13",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p13",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0120": {
+  "Key": "p19",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p19",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0121": {
+  "Key": "p08",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p08",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0122": {
+  "Key": "p18",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p18",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0123": {
+  "Key": "p13",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p13",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0124": {
+  "Key": "p07",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p07",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0125": {
+  "Key": "p02",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p02",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0126": {
+  "Key": "p05",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p05",
+  "Words": 9,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0127": {
+  "Key": "p04",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p04",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0128": {
+  "Key": "p16",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p16",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0129": {
+  "Key": "p14",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p14",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0130": {
+  "Key": "p08",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p08",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0131": {
+  "Key": "p23",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p23",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0132": {
+  "Key": "p15",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p15",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0133": {
+  "Key": "p22",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p22",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0134": {
+  "Key": "p03",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p03",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0135": {
+  "Key": "p19",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p19",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0136": {
+  "Key": "p12",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p12",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0137": {
+  "Key": "p23",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p23",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0138": {
+  "Key": "p01",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p01",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0139": {
+  "Key": "p01",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p01",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0140": {
+  "Key": "p14",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p14",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0141": {
+  "Key": "p06",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p06",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0142": {
+  "Key": "p07",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p07",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0143": {
+  "Key": "p01",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p01",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0144": {
+  "Key": "p05",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p05",
+  "Words": 9,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0145": {
+  "Key": "p04",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p04",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0146": {
+  "Key": "p03",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p03",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0147": {
+  "Key": "p03",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p03",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0148": {
+  "Key": "p06",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p06",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0149": {
+  "Key": "p07",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p07",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0150": {
+  "Key": "p04",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p04",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0151": {
+  "Key": "p01",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p01",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0152": {
+  "Key": "p18",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p18",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0153": {
+  "Key": "p08",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p08",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0154": {
+  "Key": "p02",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p02",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0155": {
+  "Key": "p15",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p15",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0156": {
+  "Key": "p11",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p11",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0157": {
+  "Key": "p09",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p09",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0158": {
+  "Key": "p18",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p18",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0159": {
+  "Key": "p21",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p21",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0160": {
+  "Key": "p22",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p22",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0161": {
+  "Key": "p09",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p09",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0162": {
+  "Key": "p24",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p24",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0163": {
+  "Key": "p22",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p22",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0164": {
+  "Key": "p22",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p22",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0165": {
+  "Key": "p02",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p02",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0166": {
+  "Key": "p08",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p08",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0167": {
+  "Key": "p04",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p04",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0168": {
+  "Key": "p20",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p20",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0169": {
+  "Key": "p12",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p12",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0170": {
+  "Key": "p13",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p13",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0171": {
+  "Key": "p03",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p03",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0172": {
+  "Key": "p08",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p08",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0173": {
+  "Key": "p17",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p17",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0174": {
+  "Key": "p12",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p12",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0175": {
+  "Key": "p23",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p23",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0176": {
+  "Key": "p08",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p08",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0177": {
+  "Key": "p10",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p10",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0178": {
+  "Key": "p14",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p14",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0179": {
+  "Key": "p17",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p17",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0180": {
+  "Key": "p10",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p10",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0181": {
+  "Key": "p16",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p16",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0182": {
+  "Key": "p17",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p17",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0183": {
+  "Key": "p16",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p16",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0184": {
+  "Key": "p04",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p04",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0185": {
+  "Key": "p16",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p16",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0186": {
+  "Key": "p17",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p17",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0187": {
+  "Key": "p23",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p23",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0188": {
+  "Key": "p11",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p11",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0189": {
+  "Key": "p24",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p24",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0190": {
+  "Key": "p20",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p20",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0191": {
+  "Key": "p06",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p06",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0192": {
+  "Key": "p09",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p09",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0193": {
+  "Key": "p11",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p11",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0194": {
+  "Key": "p19",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p19",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0195": {
+  "Key": "p10",
+  "Locale": "hr",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p10",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0196": {
+  "Key": "p18",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p18",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0197": {
+  "Key": "p24",
+  "Locale": "nl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p24",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0198": {
+  "Key": "p13",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p13",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0199": {
+  "Key": "p06",
+  "Locale": "fi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p06",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0200": {
+  "Key": "p19",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p19",
+  "Words": 4,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0201": {
+  "Key": "p01",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p01",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0202": {
+  "Key": "p16",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p16",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0203": {
+  "Key": "p14",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p14",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0204": {
+  "Key": "p18",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p18",
+  "Words": 7,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0205": {
+  "Key": "p02",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p02",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ },
+ "T0206": {
+  "Key": "p12",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p12",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0207": {
+  "Key": "p14",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p14",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0208": {
+  "Key": "p24",
+  "Locale": "ru",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p24",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0209": {
+  "Key": "p01",
+  "Locale": "hi",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p01",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0210": {
+  "Key": "p07",
+  "Locale": "uz",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p07",
+  "Words": 10,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0211": {
+  "Key": "p11",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p11",
+  "Words": 3,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0212": {
+  "Key": "p24",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p24",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0213": {
+  "Key": "p24",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p24",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "guided"
+   ],
+   "B": [
+    "plain"
+   ]
+  }
+ },
+ "T0214": {
+  "Key": "p08",
+  "Locale": "fr-CA",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p08",
+  "Words": 2,
+  "labels": {
+   "A": [
+    "plain",
+    "guided"
+   ]
+  }
+ },
+ "T0215": {
+  "Key": "p24",
+  "Locale": "sl",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p24",
+  "Words": 8,
+  "labels": {
+   "A": [
+    "guided",
+    "plain"
+   ]
+  }
+ },
+ "T0216": {
+  "Key": "p20",
+  "Locale": "it",
+  "Risk": "",
+  "Type": "",
+  "Set": "held-out",
+  "Screen": "p20",
+  "Words": 5,
+  "labels": {
+   "A": [
+    "plain"
+   ],
+   "B": [
+    "guided"
+   ]
+  }
+ }
+}

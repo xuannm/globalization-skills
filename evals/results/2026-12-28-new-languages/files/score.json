@@ -1,0 +1,626 @@
+{
+ "plan": {
+  "arms": [
+   "plain",
+   "guided"
+  ],
+  "reference": "plain",
+  "margin": 5.0,
+  "measure": "weighted errors for each 100 texts",
+  "weights": {
+   "Critical": 25,
+   "Major": 5,
+   "Minor": 1
+  },
+  "category_weights": {
+   "style": 0.5,
+   "punctuation": 0.5,
+   "accuracy": 1,
+   "domain": 2
+  },
+  "texts": 216,
+  "left_out": 0,
+  "enough_for_a_claim": 100,
+  "claim_needs": [
+   "held-out texts only",
+   "at least one qualified person",
+   "at least 100 texts for each language",
+   "upper end of the interval below the margin"
+  ],
+  "input_sha256": "e99c51d63ff1c5fd363209673b059759b4ac233194408f59d6a5b68719d68c32",
+  "seed": 11,
+  "key_sha256": "ddd4750bdf4603e4ab18c1a27fce2b8dd1b379c869405fccfced90972d5f1a8d",
+  "review_sha256": "f2bd31d3affff77f7b2d402334d1ac74285c90584dec85c4e244f7e315bbfbf9"
+ },
+ "reviewers": {
+  "one": {
+   "kind": "AI",
+   "method": "SAME_MODEL_ISOLATED",
+   "model": "claude-opus-5-6",
+   "session": "l9-1",
+   "reviewer": "one"
+  },
+  "two": {
+   "kind": "AI",
+   "method": "CROSS_MODEL",
+   "model": "claude-sonnet-5-6",
+   "session": "l9-2",
+   "reviewer": "two"
+  }
+ },
+ "groups": [
+  {
+   "group": "fi",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "plain": {
+     "weighted_per_100": 2.1,
+     "per_1000_words": 4.2,
+     "critical": 0,
+     "major": 0,
+     "minor": 1,
+     "preference": 0,
+     "texts_to_rework": 1,
+     "by_category": {
+      "naturalness": 1
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "guided": {
+     "weighted_per_100": 2.1,
+     "per_1000_words": 4.2,
+     "critical": 0,
+     "major": 0,
+     "minor": 1,
+     "preference": 0,
+     "texts_to_rework": 1,
+     "by_category": {
+      "naturalness": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 0.0,
+      "from": 0.0,
+      "to": 0.0
+     },
+     "choice": {
+      "same text": 42,
+      "equal": 4,
+      "reference preferred": 1,
+      "preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "plain",
+     "to": "guided",
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "choices": {
+      "same": 21,
+      "equal or another": 2,
+      "reviewers disagree": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "fr-CA",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "plain": {
+     "weighted_per_100": 0.0,
+     "per_1000_words": 0.0,
+     "critical": 0,
+     "major": 0,
+     "minor": 0,
+     "preference": 0,
+     "texts_to_rework": 0,
+     "by_category": {},
+     "texts_with_critical_or_major": 0
+    },
+    "guided": {
+     "weighted_per_100": 0.0,
+     "per_1000_words": 0.0,
+     "critical": 0,
+     "major": 0,
+     "minor": 0,
+     "preference": 0,
+     "texts_to_rework": 0,
+     "by_category": {},
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 0.0,
+      "from": 0.0,
+      "to": 0.0
+     },
+     "choice": {
+      "same text": 36,
+      "equal": 12
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "plain",
+     "to": "guided",
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "choices": {
+      "same": 18,
+      "equal or another": 6
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "hi",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "plain": {
+     "weighted_per_100": 0.0,
+     "per_1000_words": 0.0,
+     "critical": 0,
+     "major": 0,
+     "minor": 0,
+     "preference": 2,
+     "texts_to_rework": 0,
+     "by_category": {},
+     "texts_with_critical_or_major": 0
+    },
+    "guided": {
+     "weighted_per_100": 2.1,
+     "per_1000_words": 4.2,
+     "critical": 0,
+     "major": 0,
+     "minor": 1,
+     "preference": 2,
+     "texts_to_rework": 1,
+     "by_category": {
+      "naturalness": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 2.1,
+      "from": 0.0,
+      "to": 6.2
+     },
+     "choice": {
+      "equal": 20,
+      "same text": 22,
+      "reference preferred": 4,
+      "preferred": 2
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "plain",
+     "to": "guided",
+     "mean": 2.1,
+     "low": 0.0,
+     "high": 6.2,
+     "choices": {
+      "equal or another": 9,
+      "same": 11,
+      "reviewers disagree": 2,
+      "guided": 1,
+      "plain": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "hr",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "plain": {
+     "weighted_per_100": 0.0,
+     "per_1000_words": 0.0,
+     "critical": 0,
+     "major": 0,
+     "minor": 0,
+     "preference": 0,
+     "texts_to_rework": 0,
+     "by_category": {},
+     "texts_with_critical_or_major": 0
+    },
+    "guided": {
+     "weighted_per_100": 7.3,
+     "per_1000_words": 14.6,
+     "critical": 0,
+     "major": 0,
+     "minor": 4,
+     "preference": 0,
+     "texts_to_rework": 3,
+     "by_category": {
+      "style": 1,
+      "naturalness": 2,
+      "accuracy": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 7.3,
+      "from": 0.0,
+      "to": 15.6
+     },
+     "choice": {
+      "reference preferred": 4,
+      "equal": 16,
+      "same text": 28
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "plain",
+     "to": "guided",
+     "mean": 7.3,
+     "low": 0.0,
+     "high": 15.6,
+     "choices": {
+      "plain": 1,
+      "equal or another": 7,
+      "same": 14,
+      "reviewers disagree": 2
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "it",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "plain": {
+     "weighted_per_100": 2.1,
+     "per_1000_words": 4.2,
+     "critical": 0,
+     "major": 0,
+     "minor": 1,
+     "preference": 1,
+     "texts_to_rework": 1,
+     "by_category": {
+      "voice": 1
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "guided": {
+     "weighted_per_100": 0.0,
+     "per_1000_words": 0.0,
+     "critical": 0,
+     "major": 0,
+     "minor": 0,
+     "preference": 0,
+     "texts_to_rework": 0,
+     "by_category": {},
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": -2.1,
+      "from": -6.2,
+      "to": 0.0
+     },
+     "choice": {
+      "same text": 28,
+      "equal": 18,
+      "preferred": 2
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "plain",
+     "to": "guided",
+     "mean": -2.1,
+     "low": -6.2,
+     "high": 0.0,
+     "choices": {
+      "same": 14,
+      "equal or another": 9,
+      "guided": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "nl",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "plain": {
+     "weighted_per_100": 2.1,
+     "per_1000_words": 4.2,
+     "critical": 0,
+     "major": 0,
+     "minor": 1,
+     "preference": 0,
+     "texts_to_rework": 1,
+     "by_category": {
+      "naturalness": 1
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "guided": {
+     "weighted_per_100": 0.0,
+     "per_1000_words": 0.0,
+     "critical": 0,
+     "major": 0,
+     "minor": 0,
+     "preference": 0,
+     "texts_to_rework": 0,
+     "by_category": {},
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": -2.1,
+      "from": -6.2,
+      "to": 0.0
+     },
+     "choice": {
+      "same text": 40,
+      "equal": 7,
+      "preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "plain",
+     "to": "guided",
+     "mean": -2.1,
+     "low": -6.2,
+     "high": 0.0,
+     "choices": {
+      "same": 20,
+      "equal or another": 3,
+      "reviewers disagree": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "ru",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "plain": {
+     "weighted_per_100": 2.1,
+     "per_1000_words": 4.2,
+     "critical": 0,
+     "major": 0,
+     "minor": 1,
+     "preference": 0,
+     "texts_to_rework": 1,
+     "by_category": {
+      "grammar": 1
+     },
+     "texts_with_critical_or_major": 0
+    },
+    "guided": {
+     "weighted_per_100": 0.0,
+     "per_1000_words": 0.0,
+     "critical": 0,
+     "major": 0,
+     "minor": 0,
+     "preference": 0,
+     "texts_to_rework": 0,
+     "by_category": {},
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": -2.1,
+      "from": -6.2,
+      "to": 0.0
+     },
+     "choice": {
+      "same text": 32,
+      "equal": 14,
+      "reference preferred": 1,
+      "preferred": 1
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "plain",
+     "to": "guided",
+     "mean": -2.1,
+     "low": -6.2,
+     "high": 0.0,
+     "choices": {
+      "same": 16,
+      "reviewers disagree": 2,
+      "equal or another": 6
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "sl",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "plain": {
+     "weighted_per_100": 0.0,
+     "per_1000_words": 0.0,
+     "critical": 0,
+     "major": 0,
+     "minor": 0,
+     "preference": 0,
+     "texts_to_rework": 0,
+     "by_category": {},
+     "texts_with_critical_or_major": 0
+    },
+    "guided": {
+     "weighted_per_100": 3.1,
+     "per_1000_words": 6.2,
+     "critical": 0,
+     "major": 0,
+     "minor": 2,
+     "preference": 0,
+     "texts_to_rework": 1,
+     "by_category": {
+      "style": 1,
+      "naturalness": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 3.1,
+      "from": 0.0,
+      "to": 9.4
+     },
+     "choice": {
+      "same text": 38,
+      "equal": 8,
+      "reference preferred": 2
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "plain",
+     "to": "guided",
+     "mean": 3.1,
+     "low": 0.0,
+     "high": 9.4,
+     "choices": {
+      "same": 19,
+      "equal or another": 4,
+      "plain": 1
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  },
+  {
+   "group": "uz",
+   "texts": 24,
+   "screens": 24,
+   "reviewers": 2,
+   "arms": {
+    "plain": {
+     "weighted_per_100": 0.0,
+     "per_1000_words": 0.0,
+     "critical": 0,
+     "major": 0,
+     "minor": 0,
+     "preference": 12,
+     "texts_to_rework": 0,
+     "by_category": {},
+     "texts_with_critical_or_major": 0
+    },
+    "guided": {
+     "weighted_per_100": 4.2,
+     "per_1000_words": 8.3,
+     "critical": 0,
+     "major": 0,
+     "minor": 2,
+     "preference": 0,
+     "texts_to_rework": 2,
+     "by_category": {
+      "accuracy": 1,
+      "grammar": 1
+     },
+     "texts_with_critical_or_major": 0,
+     "difference_to_reference": {
+      "mean": 4.2,
+      "from": 0.0,
+      "to": 10.4
+     },
+     "choice": {
+      "equal": 21,
+      "reference preferred": 2,
+      "same text": 16,
+      "preferred": 9
+     },
+     "not_worse_than_reference": "NOT YET VERIFIED",
+     "missing_for_it": [
+      "a qualified person among the reviewers",
+      "100 texts, there are 24",
+      "an interval that ends below the margin of 5.0"
+     ]
+    }
+   },
+   "pairs": [
+    {
+     "from": "plain",
+     "to": "guided",
+     "mean": 4.2,
+     "low": 0.0,
+     "high": 10.4,
+     "choices": {
+      "reviewers disagree": 11,
+      "equal or another": 5,
+      "same": 8
+     },
+     "reads": "no difference shown; that is not the same as equal"
+    }
+   ]
+  }
+ ],
+ "reviewers_agree": "197 of 216 choices",
+ "evidence": "AI only"
+}

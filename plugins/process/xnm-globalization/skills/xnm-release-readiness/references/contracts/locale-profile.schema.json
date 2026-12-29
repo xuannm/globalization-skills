@@ -1,0 +1,74 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "locale-profile/1",
+ "description": "What holds for one language in one project. Every rule says where it comes from.",
+ "type": "object",
+ "required": [
+  "contract",
+  "locale"
+ ],
+ "properties": {
+  "contract": {
+   "const": "locale-profile/1"
+  },
+  "locale": {
+   "type": "string",
+   "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+  },
+  "parent": {
+   "type": "string",
+   "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+  },
+  "direction": {
+   "enum": [
+    "ltr",
+    "rtl"
+   ]
+  },
+  "script": {
+   "type": "string"
+  },
+  "formality": {
+   "type": "string"
+  },
+  "tone": {
+   "type": "string"
+  },
+  "units": {
+   "type": "string"
+  },
+  "text_expansion": {
+   "type": "string"
+  },
+  "font_requirements": {
+   "type": "string"
+  },
+  "rules": {
+   "type": "object",
+   "description": "The rules of qa_check.set_rules()."
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "state": {
+   "enum": [
+    "active",
+    "disabled",
+    "removed"
+   ]
+  },
+  "confirmed_by": {
+   "type": "string"
+  },
+  "approved_by": {
+   "type": "string"
+  },
+  "extensions": {
+   "type": "object",
+   "description": "Anything a sender adds. A reader keeps what it does not know."
+  }
+ }
+}

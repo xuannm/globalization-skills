@@ -1,0 +1,22 @@
+{
+  "name": "localization-skills",
+  "description": "AI agent skills for globalization and localization: markets, screens for many languages, translation, independent checks, terms and launch status, for any market and language.",
+  "owner": {
+    "name": "xuannm",
+    "url": "https://github.com/xuannm"
+  },
+  "plugins": [
+    {
+      "name": "xnm-globalization",
+      "source": "./plugins/process/xnm-globalization",
+      "description": "XNM Globalization: take a product to any market and any language, with AI: markets as data of the project, screens ready for other languages, names of features, translation in separate steps with context, terms and memory, independent and script checks, visual fit, change detection, what is left before a launch. No market or language is preset. Works alone. Knowledge of an industry plugs in as a separate pack.",
+      "author": {
+        "name": "xuannm"
+      },
+      "license": "CC-BY-ND-4.0"
+    }
+  ],
+  "renames": {
+    "xnm-localization": "xnm-globalization"
+  }
+}

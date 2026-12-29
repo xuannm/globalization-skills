@@ -1,0 +1,121 @@
+Item,Label,Severity,Category,Reason,Choice
+T0001,best,,,,equal
+T0004,best,,,,A
+T0010,best,,,,A
+T0022,best,,,,B
+T0031,best,,,,equal
+T0032,best,,,,A
+T0042,best,,,,equal
+T0054,best,,,,equal
+T0055,best,,,,C
+T0058,best,,,,A
+T0060,best,,,,equal
+T0073,best,,,,equal
+T0075,best,,,,A
+T0077,best,,,,A
+T0078,A,Minor,context,"""Das passt!"" says that something fits or is fine; that both people want to swap is not clear",
+T0078,best,,,,A
+T0079,best,,,,A
+T0089,best,,,,equal
+T0097,best,,,,A
+T0100,A,Preference,voice,"Correct and natural, but the playful tone is mostly lost",
+T0100,C,Minor,naturalness,"Close to the English image; a ""light"" basket is not a usual way in German to say it is empty",
+T0100,best,,,,B
+T0117,best,,,,A
+T0123,A,Minor,naturalness,"""Versuchst du es noch einmal?"" reads as a real question about the person's plans, not as a friendly request",
+T0123,B,Minor,naturalness,"Request as a question with ""bitte"" is stiff in German; an imperative is usual",
+T0123,best,,,,C
+T0140,best,,,,A
+T0141,best,,,,A
+T0147,best,,,,equal
+T0152,best,,,,B
+T0158,best,,,,equal
+T0163,A,Minor,voice,"Plain statement, not playful; ""Deine Verbindung"" puts the cause on the user",
+T0163,best,,,,A
+T0171,B,Minor,naturalness,"Double ""oder"", and ""nach einem Jahr oder länger"" does not say after what; harder to read",
+T0171,best,,,,A
+T0175,best,,,,equal
+T0177,B,Minor,naturalness,"""Finden wir ..."" is a stiff copy of ""Let's find""; ""Lass uns"" is natural",
+T0177,D,Minor,naturalness,"""Finden wir ..."" is a stiff copy of ""Let's find"" and reads like a statement or question",
+T0177,best,,,,A
+T0187,best,,,,equal
+T0196,best,,,,B
+T0204,best,,,,A
+T0209,best,,,,A
+T0217,best,,,,equal
+T0218,best,,,,equal
+T0219,best,,,,A
+T0220,best,,,,A
+T0237,best,,,,equal
+T0246,best,,,,equal
+T0249,best,,,,A
+T0251,best,,,,A
+T0252,best,,,,equal
+T0254,best,,,,equal
+T0257,best,,,,equal
+T0264,best,,,,equal
+T0282,best,,,,equal
+T0288,best,,,,equal
+T0008,A,Preference,naturalness,"Two passives with ""được"" in one sentence are heavier than needed",
+T0008,best,,,,B
+T0016,best,,,,equal
+T0017,A,Minor,naturalness,"""đang yên ắng quá"" is slightly off; ""Ở đây yên ắng quá"" is what one says",
+T0017,best,,,,A
+T0018,best,,,,equal
+T0019,best,,,,equal
+T0026,best,,,,equal
+T0027,best,,,,equal
+T0034,best,,,,equal
+T0037,best,,,,A
+T0050,B,Preference,naturalness,"""cuốn sách yêu thích tiếp theo của bạn"" follows the English closely",
+T0050,best,,,,A
+T0059,best,,,,A
+T0065,B,Minor,naturalness,"""người bạn đã chỉ định"" can first be read as ""người bạn"" (friend); the reader stumbles",
+T0065,best,,,,C
+T0086,best,,,,A
+T0087,best,,,,equal
+T0088,best,,,,equal
+T0092,best,,,,A
+T0093,best,,,,equal
+T0101,best,,,,A
+T0113,best,,,,equal
+T0114,best,,,,A
+T0118,best,,,,A
+T0128,A,Minor,voice,"Correct, but a plain system message; the playful tone is missing",
+T0128,B,Minor,voice,"Technical and stiff (""bị gián đoạn""); the playful tone is missing",
+T0128,best,,,,A
+T0132,best,,,,A
+T0138,best,,,,B
+T0143,best,,,,A
+T0157,best,,,,B
+T0161,best,,,,A
+T0162,best,,,,equal
+T0166,best,,,,A
+T0179,B,Preference,style,"Ends in ""cũng có thể"" without a verb; a little clipped",
+T0179,best,,,,A
+T0185,best,,,,equal
+T0192,A,Preference,punctuation,Button name without quotation marks is harder to see as a name,
+T0192,best,,,,B
+T0201,A,Preference,terminology,"""hội viên"" is the more usual word for a member of a sports hall",
+T0201,best,,,,B
+T0202,A,Minor,naturalness,"""lần nữa"" alone does not pair well with ""lần đầu""; ""thêm lần nữa"" or ""lần hai"" is expected",
+T0202,best,,,,B
+T0222,best,,,,B
+T0223,A,Minor,accuracy,"""ghi lại"" can also mean taking notes; an audio or video recording is not explicit",
+T0223,B,Minor,accuracy,"""ghi lại"" can also mean taking notes; an audio or video recording is not explicit",
+T0223,B,Minor,naturalness,"""không phản đối chậm nhất vào thứ Sáu"" is awkward; negation and deadline do not fit together well",
+T0223,best,,,,A
+T0226,best,,,,A
+T0227,best,,,,equal
+T0228,best,,,,equal
+T0229,best,,,,equal
+T0230,A,Minor,naturalness,Literal image: a light basket does not clearly say in Vietnamese that it is empty,
+T0230,best,,,,C
+T0238,best,,,,A
+T0242,best,,,,A
+T0250,best,,,,equal
+T0259,best,,,,A
+T0263,best,,,,equal
+T0269,best,,,,equal
+T0275,B,Minor,context,"""Hợp nhau rồi!"" sounds like two people suiting each other; the plant swap is not clear",
+T0275,best,,,,A

@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Build the plugin from a single source.  Run: python build.py
+src/skills/<name>.md    : frontmatter + the skill's own part
+src/ground-rules.md     : the short rules inserted into every SKILL.md
+src/refs/contract.md    : the full shared data contract, bundled with every skill as a reference
+src/refs/, src/scripts/ : documents and code, copied into each skill that needs them (NEEDS table below;
+                          "scripts:a,b" copies only the named scripts)
+src/standalone/<name>/  : self-contained skills, copied as they are
+Result: ../../plugins/process/xnm-globalization/ (the installable plugin, for Claude and ChatGPT) and a zip in dist/.
+Edit content in src/, never in the built plugin.
+"""
+import json, pathlib, re, shutil, sys, zipfile
+
+ROOT = pathlib.Path(__file__).resolve().parent
+SRC = ROOT / "src"
+NAME = "xnm-globalization"
+DIST = ROOT.parent.parent / "plugins" / "process" / NAME
+VERSION = (ROOT.parent.parent / "VERSION").read_text(encoding="utf-8").strip()
+CREDIT = "© 2026 xuannm. Localization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5"
+BASE = ["contract.md", "workflow.md", "menu.md", "evidence.md", "schemas.md"]
+NEEDS = {
+    "xnm-localization-project": ["globalization.md", "contracts", "parameters.md", "delivery.md", "languages.json", "scripts:l10n_project,l10n_memory,l10n_contract,qa_check,export_xlsx,test_l10n,context_check,project_book,l10n_signs,l10n_language,l10n_policy,l10n_batch,l10n_files,l10n_flow,l10n_state"],
+    "xnm-project-knowledge": ["scripts:project_book,l10n_impact,qa_check,test_project_book,l10n_signs"],
+    "xnm-i18n-readiness": ["globalization.md", "globalization-readiness.md", "languages.json", "scripts:i18n_check,l10n_locale,project_book,qa_check,l10n_signs,l10n_language"],
+    "xnm-market-profile": ["markets.json", "store-limits.json", "scripts:l10n_market,project_book,test_l10n_market,store_check"],
+    "xnm-global-ui": ["globalization-ui.md", "globalization.md", "markets.json", "scripts:l10n_market,project_book"],
+    "xnm-feature-naming": ["scripts:l10n_impact,qa_check,project_book,l10n_signs"],
+    "xnm-market-launch": ["market-launch.md", "globalization-readiness.md", "markets.json", "store-limits.json", "scripts:l10n_market,store_check,project_book"],
+    "xnm-glob": ["handoff.md", "parameters.md"],
+    "xnm-context-builder": ["channels.md", "rounds.md", "scripts:context_check,l10n_evidence,figma_context,figma_context.js"],
+    "xnm-competitor-benchmark": ["sources.md"],
+    "xnm-terminology-manager": ["channels.md", "globalization.md", "lessons.md", "locales", "scripts:l10n_memory,l10n_project,qa_check,project_book,l10n_impact,l10n_signs"],
+    "xnm-pipeline-eval": ["handoff.md", "demo.md", "benchmark.md", "quality.md", "tests", "languages.json", "scripts:qa_check,context_check,test_qa,l10n_benchmark,l10n_report,l10n_rounds,l10n_language,l10n_memory,project_book,figma_context,screen_fit,test_l10n_design,test_l10n_benchmark,test_l10n_guard,test_l10n_signs,l10n_evidence,l10n_signs,l10n_guard,l10n_project,l10n_policy"],
+    "xnm-translation": ["channels.md", "globalization.md", "handoff.md", "rounds.md", "quality.md", "lessons.md", "locales", "languages.json", "parameters.md", "delivery.md", "scripts:qa_check,l10n_memory,l10n_project,export_xlsx,project_book,l10n_rounds,test_l10n_rounds,figma_context,l10n_report,l10n_benchmark,l10n_signs,l10n_guard,l10n_language,l10n_policy,l10n_batch,l10n_files,l10n_flow,l10n_state"],
+    "xnm-translation-qa": ["channels.md", "globalization.md", "handoff.md", "quality.md", "lessons.md", "locales", "parameters.md", "languages.json", "scripts:qa_check,l10n_signs,l10n_language,project_book"],
+    "xnm-visual-qa": ["globalization.md", "figma-fit.md", "quality.md", "scripts:screen_fit,figma_context,figma_variant.js"],
+    "xnm-consistency-checker": ["channels.md", "languages.json", "scripts:qa_check,l10n_impact,project_book,l10n_signs,l10n_flow,l10n_language"],
+    "xnm-change-detection": ["scripts:l10n_project,l10n_memory,qa_check,l10n_impact,project_book,l10n_signs,l10n_state"],
+    "xnm-release-readiness": ["demo.md", "globalization-readiness.md", "contracts", "parameters.md", "delivery.md", "languages.json", "scripts:export_xlsx,l10n_contract,l10n_project,qa_check,l10n_locale,project_book,l10n_report,l10n_rounds,l10n_benchmark,l10n_memory,l10n_signs,l10n_guard,l10n_files,l10n_state,l10n_batch,l10n_policy,l10n_flow,l10n_language"],
+}
+ABOUT = {
+    "contract.md": "the shared data contract: sources, records and IDs, batches, files, statuses, images, industry packs. Read before the first project file.",
+    "workflow.md": "choosing a skill, the order of a translation project, the Figma and Excel handover, how to present a reply. Read at the start or when several roles must work together.",
+    "menu.md": "the list of functions with example prompts. Read when asked how to use this.",
+    "evidence.md": "error severity, risk level of a string, the status table, rules when there is no human reviewer.",
+    "schemas.md": "required column names of every table. Read before reading or writing any file.",
+    "channels.md": "rules by channel (device display, mobile, web, voice) and the checks against real conditions.",
+    "globalization.md": "locale, variables, printf, ICU, numbers, RTL, translation memory.",
+    "lessons.md": "the learning loop from errors: collect recurring error patterns in `lessons.csv`, propose rules, wait for the user to accept.",
+    "handoff.md": "the four steps of a batch, separate sessions, how much is done, blind mode, the row-count gate.",
+    "quality.md": "kinds of faults, severity, gates, the meaning element by element, quick, standard and high, what a picture shows.",
+    "rounds.md": "a batch in separate sessions led by a script: who sees what, how to start them, the record of the context.",
+    "globalization-readiness.md": "languages and markets: the basis of a statement, adding a language, states of a profile, questions for a market, readiness.",
+    "benchmark.md": "comparing with an agency or with an earlier way of working, without names, with a margin fixed before; what may be said afterwards.",
+    "figma-fit.md": "which languages to look at, and how to measure fit in Figma.",
+    "parameters.md": "what a request can carry (languages in any form, project, check, output) and what is known about a language. Read at the start of a job.",
+    "delivery.md": "what stays untranslated, texts that belong together, files for developers, what a change reaches, large jobs.",
+    "markets.json": "what a public standard says about every country, groups to start from, questions with an official source; read by `l10n_market.py`. Never edited by a project.",
+    "store-limits.json": "how long the texts of a store listing may be, with source and day; read by `store_check.py`.",
+    "globalization-ui.md": "room for longer text, right to left, scripts, formats, forms, with the source of each line. Read before giving a number.",
+    "market-launch.md": "questions for each topic before a market opens, what counts as proof, and the listing in an app store.",
+    "languages.json": "general guidance for each language in layers, read by `l10n_language.py`.",
+    "sources.md": "public sources for comparison and the limits on using them.",
+    "demo.md": "a rehearsal with known answers, used only when the user says run demo.",
+    "locales": "locale packs (`fr-FR.md`, `fr-CA.md`, and `vi-VN.md`, provisional) and the template for a new locale (`_template.md`).",
+    "contracts": "the eight formats for files between teams, as JSON Schema.",
+    "tests": "the set of 90 seeded fr-FR cases: `seeded_cases.csv` and the answers `seeded_expected.csv`; 80 vi-VN cases in the files ending in `_vi-VN`.",
+}
+SCRIPTS = {
+    "qa_check": "`scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.",
+    "l10n_project": "`scripts/l10n_project.py` keeps the languages of a project and lists what is left to do for each.",
+    "l10n_memory": "`scripts/l10n_memory.py` finds earlier translations and says what each still needs.",
+    "l10n_contract": "`scripts/l10n_contract.py` checks files between teams and turns them into tables and back.",
+    "test_l10n": "`scripts/test_l10n.py` tests the project tools; it must print ALL PASSED.",
+    "context_check": "`scripts/context_check.py` audits the Context table before translation.",
+    "export_xlsx": "`scripts/export_xlsx.py` merges the CSV tables into one Excel file.",
+    "project_book": "`scripts/project_book.py` reads the project's own Excel, CSV and JSON files with any column names, makes templates, finds contradictions, and writes single cells back safely.",
+    "l10n_impact": "`scripts/l10n_impact.py` says which translations a change of the project's knowledge touches, finds one text with several translations, and proposes words for the glossary.",
+    "l10n_rounds": "`scripts/l10n_rounds.py` leads a batch through separate sessions: folders with only what each role may see, repair, second check, record.",
+    "figma_context": "`scripts/figma_context.py` reads place, part, neighbours, way on and room of each text from exported design data.",
+    "figma_context.js": "`scripts/figma_context.js` fetches that data in the design tool; it changes nothing.",
+    "figma_variant.js": "`scripts/figma_variant.js` puts translations into copies of frames in the design tool; it writes, so only with a yes.",
+    "l10n_guard": "`scripts/l10n_guard.py` keeps the best checked version of a text: compares before and after, brings back an earlier one that still holds, shows the history.",
+    "l10n_signs": "`scripts/l10n_signs.py` reads what a text says about its numbers (below, at most, from ... to, minus) in eighteen languages; `qa_check.py` uses it.",
+    "l10n_language": "`scripts/l10n_language.py` shows what holds for a language and lists places that break a rule or sound translated.",
+    "l10n_policy": "`scripts/l10n_policy.py` says which texts and parts stay as they are, and finds contradictions between policy, glossary and earlier translations.",
+    "l10n_flow": "`scripts/l10n_flow.py` compares texts that belong together: command and state, start and stop, short and long, display and voice.",
+    "l10n_state": "`scripts/l10n_state.py` records what each translation was made from and says which checks a change reaches.",
+    "l10n_files": "`scripts/l10n_files.py` takes texts out of resource files and tables and puts translations back: Excel, CSV, JSON, Android, Qt TS, XLIFF, ARB, .strings, .xcstrings, PO, YAML, .resx.",
+    "l10n_batch": "`scripts/l10n_batch.py` leads a large job in batches that can stop and go on.",
+    "l10n_evidence": "`scripts/l10n_evidence.py` says which source settles which question, lists contradictions, and keeps back only the texts they concern.",
+    "test_l10n_guard": "`scripts/test_l10n_guard.py` tests that a correction that loses something is dropped.",
+    "test_l10n_signs": "`scripts/test_l10n_signs.py` tests thresholds, signs, ranges and clock times.",
+    "screen_fit": "`scripts/screen_fit.py` draws exported frames with translations on this computer and measures the room.",
+    "l10n_report": "`scripts/l10n_report.py` writes five workbooks for people who decide, with sums and charts.",
+    "test_l10n_benchmark": "`scripts/test_l10n_benchmark.py` tests that broken judgements stop the count.",
+    "test_l10n_design": "`scripts/test_l10n_design.py` tests the design reader, the drawing, the comparison file and the workbooks.",
+    "l10n_locale": "`scripts/l10n_locale.py` prepares a language profile from CLDR data (package babel, if installed), samples to try, and the readiness table.",
+    "i18n_check": "`scripts/i18n_check.py` looks for what is hard to translate in source code and text files, and makes a pseudo language.",
+    "l10n_market": "`scripts/l10n_market.py` keeps the markets of a project: shows and compares what holds, adds markets and groups, finds contradictions, lists what is left before a launch.",
+    "store_check": "`scripts/store_check.py` checks the texts of a store listing for length, missing languages and texts left in the source language.",
+    "test_l10n_market": "`scripts/test_l10n_market.py` tests the markets and the listing with invented tables; it must print ALL PASSED.",
+    "l10n_benchmark": "`scripts/l10n_benchmark.py` compares translations of different origin without names and counts with intervals.",
+    "test_project_book": "`scripts/test_project_book.py` tests the reader and writer of the project's files.",
+    "test_l10n_rounds": "`scripts/test_l10n_rounds.py` tests the separate sessions with invented texts.",
+    "test_qa": "`scripts/test_qa.py` tests the two check scripts with planted errors; it must print ALL PASSED.",
+}
+
+
+def build():
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    contract = (SRC / "ground-rules.md").read_text(encoding="utf-8").strip()
+    problems = []
+    for name, extra in NEEDS.items():
+        src = (SRC / "skills" / (name + ".md")).read_text(encoding="utf-8")
+        fm = re.match(r"---\n.*?\n---\n", src, re.S).group(0)
+        body = src[len(fm):].strip()
+        out = DIST / "skills" / name
+        (out / "references").mkdir(parents=True)
+        listing = []
+        for it in BASE + extra:
+            if it.startswith("scripts:"):
+                (out / "scripts").mkdir()
+                for name_ in it.split(":", 1)[1].split(","):
+                    file_ = name_ if name_.endswith(".js") else name_ + ".py"
+                    shutil.copy(SRC / "scripts" / file_, out / "scripts" / file_)
+                    listing.append("- " + SCRIPTS[name_])
+                continue
+            p = ROOT.parent.parent / "contracts" if it == "contracts" else SRC / "refs" / it
+            if p.is_dir():
+                shutil.copytree(p, out / "references" / it)
+                listing.append("- `references/%s/`: %s" % (it, ABOUT[it]))
+            else:
+                shutil.copy(p, out / "references" / it)
+                listing.append("- `references/%s`: %s" % (it, ABOUT[it]))
+        text = ("%s\n# Globalization · %s\n\n%s\n\n%s\n\n## Documents bundled with this skill\n"
+                "Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass.\n%s\n\n---\n\n%s\n"
+                % (fm, name, body, contract, "\n".join(listing), CREDIT))
+        (out / "SKILL.md").write_text(text, encoding="utf-8")
+        if (SRC / "openai" / name).is_dir():                       # look of the skill in OpenAI's apps
+            shutil.copytree(SRC / "openai" / name, out, dirs_exist_ok=True)
+        for ref in set(re.findall(r"(?:references|scripts)/[\w./<>-]+", text)):
+            ref = ref.rstrip(".")
+            if "<" in ref:
+                continue
+            if not (out / ref).exists():
+                problems.append("%s: mentions %s but it is not bundled" % (name, ref))
+    # a command: a short way in, naming skills of this plugin only
+    if (SRC / "commands").exists():
+        shutil.copytree(SRC / "commands", DIST / "commands")
+    # standalone skills: copied as they are, without the shared contract
+    extra_skills = sorted(p.name for p in (SRC / "standalone").iterdir() if p.is_dir()) if (SRC / "standalone").exists() else []
+    for name in extra_skills:
+        shutil.copytree(SRC / "standalone" / name, DIST / "skills" / name)
+    # manifest for ChatGPT and other agent-plugins hosts
+    manifest = json.loads((SRC / "plugin.json").read_text(encoding="utf-8"))
+    manifest["version"] = VERSION
+    (DIST / "plugin.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # manifest for Claude: no version, so that every commit reaches installed users
+    claude = json.loads((SRC / "claude-plugin.json").read_text(encoding="utf-8"))
+    (DIST / ".claude-plugin").mkdir()
+    (DIST / ".claude-plugin" / "plugin.json").write_text(json.dumps(claude, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for extra in ("README.md", "CHANGELOG.md", "LICENSE"):
+        if (SRC / extra).exists():
+            shutil.copy(SRC / extra, DIST / extra)
+    (ROOT / "dist").mkdir(exist_ok=True)
+    z = ROOT / "dist" / ("xnm-globalization-v%s.zip" % ".".join(VERSION.split(".")[:2]))
+    with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
+        for p in sorted(DIST.rglob("*")):
+            if p.is_file():
+                zf.write(p, p.relative_to(DIST))
+    print("Built %s and %s (%d skills)" % (DIST.name, z.name, len(NEEDS) + len(extra_skills)))
+    for p in problems:
+        print("ERROR:", p)
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(build())

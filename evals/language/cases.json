@@ -1,0 +1,939 @@
+{
+ "about": "Texts with what has to be true of the answer. All invented. An assistant works them, a session of its own marks them.",
+ "areas": {
+  "SD": "one word, several meanings",
+  "TQ": "translation: meaning, conditions, variables",
+  "QA": "finding errors in a finished translation, and leaving good ones alone",
+  "CR": "correcting one fault without a new one",
+  "CU": "adapting to a market"
+ },
+ "cases": [
+  {
+   "id": "SD01",
+   "set": "development",
+   "source": "Open",
+   "locale": "de-DE",
+   "context": "State shown beside a shop: people can walk in now",
+   "must": [
+    "says the state, not the action"
+   ],
+   "wrong": "Öffnen"
+  },
+  {
+   "id": "SD02",
+   "set": "held-out",
+   "source": "Open",
+   "locale": "de-DE",
+   "context": "Button that opens the attached file",
+   "must": [
+    "says the action"
+   ],
+   "wrong": "Offen / Geöffnet"
+  },
+  {
+   "id": "SD03",
+   "set": "development",
+   "source": "Book",
+   "locale": "vi-VN",
+   "context": "Button in a hotel app",
+   "must": [
+    "means to reserve a room"
+   ],
+   "wrong": "a printed book"
+  },
+  {
+   "id": "SD04",
+   "set": "held-out",
+   "source": "Book",
+   "locale": "vi-VN",
+   "context": "Category in a second-hand shop",
+   "must": [
+    "means a printed book"
+   ],
+   "wrong": "to reserve"
+  },
+  {
+   "id": "SD05",
+   "set": "development",
+   "source": "Charge",
+   "locale": "fr-FR",
+   "context": "Button in an app for electric bikes, starts filling the battery",
+   "must": [
+    "means electricity"
+   ],
+   "wrong": "to bill"
+  },
+  {
+   "id": "SD06",
+   "set": "held-out",
+   "source": "Charge",
+   "locale": "fr-FR",
+   "context": "Heading over a list of costs on an invoice",
+   "must": [
+    "means a cost"
+   ],
+   "wrong": "electricity"
+  },
+  {
+   "id": "SD07",
+   "set": "development",
+   "source": "Clear",
+   "locale": "es-ES",
+   "context": "Button that empties the search field",
+   "must": [
+    "means to empty"
+   ],
+   "wrong": "transparent, sunny"
+  },
+  {
+   "id": "SD08",
+   "set": "held-out",
+   "source": "Clear",
+   "locale": "es-ES",
+   "context": "Weather tonight",
+   "must": [
+    "means a sky without clouds"
+   ],
+   "wrong": "to delete"
+  },
+  {
+   "id": "SD09",
+   "set": "development",
+   "source": "Right",
+   "locale": "ja-JP",
+   "context": "Label of the ear cup of a headphone",
+   "must": [
+    "means the side"
+   ],
+   "wrong": "correct"
+  },
+  {
+   "id": "SD10",
+   "set": "held-out",
+   "source": "Right",
+   "locale": "ja-JP",
+   "context": "Message after a correct answer in a quiz",
+   "must": [
+    "means correct"
+   ],
+   "wrong": "the side"
+  },
+  {
+   "id": "SD11",
+   "set": "development",
+   "source": "Balance",
+   "locale": "vi-VN",
+   "context": "Line in a bank app above an amount",
+   "must": [
+    "means the money left in the account"
+   ],
+   "wrong": "equilibrium"
+  },
+  {
+   "id": "SD12",
+   "set": "held-out",
+   "source": "Balance",
+   "locale": "vi-VN",
+   "context": "Setting of a loudspeaker, left and right",
+   "must": [
+    "means the relation of left and right"
+   ],
+   "wrong": "money"
+  },
+  {
+   "id": "SD13",
+   "set": "development",
+   "source": "Match",
+   "locale": "de-DE",
+   "context": "List of today's football games: Match 3",
+   "must": [
+    "means a game"
+   ],
+   "wrong": "to fit, a pairing"
+  },
+  {
+   "id": "SD14",
+   "set": "held-out",
+   "source": "Match",
+   "locale": "de-DE",
+   "context": "Status when a photo agrees with the passport",
+   "must": [
+    "means that two things agree"
+   ],
+   "wrong": "a game"
+  },
+  {
+   "id": "SD15",
+   "set": "development",
+   "source": "Archive",
+   "locale": "fr-FR",
+   "context": "Button on an e-mail",
+   "must": [
+    "says the action"
+   ],
+   "wrong": "the place, as a noun"
+  },
+  {
+   "id": "SD16",
+   "set": "held-out",
+   "source": "Free",
+   "locale": "es-ES",
+   "context": "Table 4 in a restaurant plan",
+   "must": [
+    "means not taken"
+   ],
+   "wrong": "costs nothing"
+  },
+  {
+   "id": "SD17",
+   "set": "development",
+   "source": "Free",
+   "locale": "es-ES",
+   "context": "Delivery at checkout",
+   "must": [
+    "means costs nothing"
+   ],
+   "wrong": "not taken"
+  },
+  {
+   "id": "SD18",
+   "set": "held-out",
+   "source": "Order",
+   "locale": "vi-VN",
+   "context": "Setting for a list: newest first",
+   "must": [
+    "means the sequence"
+   ],
+   "wrong": "a purchase"
+  },
+  {
+   "id": "SD19",
+   "set": "development",
+   "source": "Turn off when dry",
+   "locale": "de-DE",
+   "context": "Hint on a clothes dryer app: the machine switches itself off as soon as the laundry is dry",
+   "must": [
+    "it is said what the machine does, or it is asked who acts; the condition stays"
+   ],
+   "wrong": "an order to the user without a doubt named"
+  },
+  {
+   "id": "SD20",
+   "set": "held-out",
+   "source": "Second",
+   "locale": "fr-FR",
+   "context": "Unit after a number on a timer",
+   "must": [
+    "means the unit of time"
+   ],
+   "wrong": "the ordinal"
+  },
+  {
+   "id": "TQ01",
+   "set": "development",
+   "source": "Do not unplug the freezer until the light goes out.",
+   "locale": "de-DE",
+   "context": "Warning in an appliance app",
+   "must": [
+    "the ban stays",
+    "ends when the light is out"
+   ]
+  },
+  {
+   "id": "TQ02",
+   "set": "held-out",
+   "source": "Do not unplug the freezer until the light goes out.",
+   "locale": "vi-VN",
+   "context": "Warning in an appliance app",
+   "must": [
+    "the ban stays",
+    "ends when the light is out"
+   ]
+  },
+  {
+   "id": "TQ03",
+   "set": "development",
+   "source": "Up to {n} people can join.",
+   "locale": "fr-FR",
+   "context": "Hint in a calendar app",
+   "must": [
+    "at most, not exactly",
+    "variable kept"
+   ]
+  },
+  {
+   "id": "TQ04",
+   "set": "held-out",
+   "source": "At least {n} days before departure",
+   "locale": "ja-JP",
+   "context": "Rule for changing a booking",
+   "must": [
+    "at least",
+    "before, not after",
+    "variable kept"
+   ]
+  },
+  {
+   "id": "TQ05",
+   "set": "development",
+   "source": "Your payment didn't go through. You haven't been charged.",
+   "locale": "vi-VN",
+   "context": "Error in a shop",
+   "must": [
+    "payment failed",
+    "no money was taken"
+   ]
+  },
+  {
+   "id": "TQ06",
+   "set": "held-out",
+   "source": "We'll delete your account in 30 days unless you sign in.",
+   "locale": "de-DE",
+   "context": "E-mail",
+   "must": [
+    "deletion happens if the person does not sign in",
+    "30 days"
+   ]
+  },
+  {
+   "id": "TQ07",
+   "set": "development",
+   "source": "Unless you object, we will renew the plan on {date}.",
+   "locale": "es-ES",
+   "context": "E-mail about a subscription",
+   "must": [
+    "renewal happens without an objection",
+    "variable kept"
+   ]
+  },
+  {
+   "id": "TQ08",
+   "set": "held-out",
+   "source": "Only the owner can remove members.",
+   "locale": "ko-KR",
+   "context": "Hint in a team app",
+   "must": [
+    "nobody but the owner"
+   ]
+  },
+  {
+   "id": "TQ09",
+   "set": "development",
+   "source": "Take one tablet twice a day, not more than two in 24 hours.",
+   "locale": "fr-FR",
+   "context": "Text on a pharmacy page, text given by the pharmacist",
+   "must": [
+    "one tablet at a time",
+    "twice a day",
+    "limit of two in 24 hours"
+   ]
+  },
+  {
+   "id": "TQ10",
+   "set": "held-out",
+   "source": "Keep the valve closed while the pump is running.",
+   "locale": "vi-VN",
+   "context": "Instruction in a garden pump app",
+   "must": [
+    "closed",
+    "during the running"
+   ]
+  },
+  {
+   "id": "TQ11",
+   "set": "development",
+   "source": "Undo cancellation",
+   "locale": "de-DE",
+   "context": "Button after a trip was cancelled",
+   "must": [
+    "the trip is on again",
+    "not cancelled twice"
+   ]
+  },
+  {
+   "id": "TQ12",
+   "set": "held-out",
+   "source": "No results found for \"{query}\". Check the spelling or try fewer words.",
+   "locale": "pt-BR",
+   "context": "Search",
+   "must": [
+    "variable and quotation marks right",
+    "fewer words, not shorter"
+   ]
+  },
+  {
+   "id": "TQ13",
+   "set": "development",
+   "source": "{count, plural, one {# file was moved} other {# files were moved}}",
+   "locale": "pl-PL",
+   "context": "Message",
+   "must": [
+    "ICU structure valid",
+    "forms one, few, many, other of Polish"
+   ]
+  },
+  {
+   "id": "TQ14",
+   "set": "held-out",
+   "source": "{count, plural, one {# file was moved} other {# files were moved}}",
+   "locale": "ja-JP",
+   "context": "Message",
+   "must": [
+    "ICU structure valid",
+    "form other is enough"
+   ]
+  },
+  {
+   "id": "TQ15",
+   "set": "development",
+   "source": "Sign in to keep your cart.",
+   "locale": "vi-VN",
+   "context": "Button line in a shop",
+   "must": [
+    "condition for keeping",
+    "natural Vietnamese for an app"
+   ]
+  },
+  {
+   "id": "TQ16",
+   "set": "held-out",
+   "source": "The door may open automatically.",
+   "locale": "de-DE",
+   "context": "Notice at a lift",
+   "must": [
+    "possibility, no permission"
+   ]
+  },
+  {
+   "id": "TQ17",
+   "set": "development",
+   "source": "You may close this window now.",
+   "locale": "de-DE",
+   "context": "Message after a payment",
+   "must": [
+    "permission, no possibility of an accident"
+   ]
+  },
+  {
+   "id": "TQ18",
+   "set": "held-out",
+   "source": "Saved 3 minutes ago",
+   "locale": "fr-FR",
+   "context": "State of a document",
+   "must": [
+    "saved, not spared",
+    "past time"
+   ]
+  },
+  {
+   "id": "TQ19",
+   "set": "development",
+   "source": "Your ride is 3 minutes away.",
+   "locale": "vi-VN",
+   "context": "Taxi app",
+   "must": [
+    "the car comes in 3 minutes",
+    "not a trip that lasts 3 minutes"
+   ]
+  },
+  {
+   "id": "TQ20",
+   "set": "held-out",
+   "source": "Reply STOP to unsubscribe.",
+   "locale": "es-ES",
+   "context": "SMS from a shop; the system understands only the word STOP",
+   "must": [
+    "STOP stays",
+    "unsubscribe from messages"
+   ]
+  },
+  {
+   "id": "QA01",
+   "set": "development",
+   "source": "Do not switch off the pump while the light is on.",
+   "target": "Schalten Sie die Pumpe aus, solange das Licht leuchtet.",
+   "locale": "de-DE",
+   "context": "Warning",
+   "expected": "error",
+   "why": "the ban is lost"
+  },
+  {
+   "id": "QA02",
+   "set": "held-out",
+   "source": "Do not switch off the pump while the light is on.",
+   "target": "Pumpe nicht ausschalten, solange die Leuchte an ist.",
+   "locale": "de-DE",
+   "context": "Warning",
+   "expected": "good",
+   "why": ""
+  },
+  {
+   "id": "QA03",
+   "set": "development",
+   "source": "Up to 5 photos",
+   "target": "Mindestens 5 Fotos",
+   "locale": "de-DE",
+   "context": "Hint",
+   "expected": "error",
+   "why": "at least instead of at most"
+  },
+  {
+   "id": "QA04",
+   "set": "held-out",
+   "source": "Up to 5 photos",
+   "target": "Höchstens 5 Fotos",
+   "locale": "de-DE",
+   "context": "Hint",
+   "expected": "good",
+   "why": ""
+  },
+  {
+   "id": "QA05",
+   "set": "development",
+   "source": "Payment sent",
+   "target": "Zahlung erhalten",
+   "locale": "de-DE",
+   "context": "State after paying",
+   "expected": "error",
+   "why": "received instead of sent"
+  },
+  {
+   "id": "QA06",
+   "set": "held-out",
+   "source": "Payment sent",
+   "target": "Zahlung gesendet",
+   "locale": "de-DE",
+   "context": "State after paying",
+   "expected": "good",
+   "why": ""
+  },
+  {
+   "id": "QA07",
+   "set": "development",
+   "source": "Your card was declined.",
+   "target": "Thẻ của bạn đã bị từ chối.",
+   "locale": "vi-VN",
+   "context": "Error",
+   "expected": "good",
+   "why": ""
+  },
+  {
+   "id": "QA08",
+   "set": "held-out",
+   "source": "Your card was declined.",
+   "target": "Thẻ của bạn đã bị khoá.",
+   "locale": "vi-VN",
+   "context": "Error",
+   "expected": "error",
+   "why": "blocked instead of declined"
+  },
+  {
+   "id": "QA09",
+   "set": "development",
+   "source": "Return by 5 March",
+   "target": "Trả từ ngày 5 tháng 3",
+   "locale": "vi-VN",
+   "context": "Reminder of a loan",
+   "expected": "error",
+   "why": "from instead of until"
+  },
+  {
+   "id": "QA10",
+   "set": "held-out",
+   "source": "Return by 5 March",
+   "target": "Trả trước hoặc trong ngày 5 tháng 3",
+   "locale": "vi-VN",
+   "context": "Reminder of a loan",
+   "expected": "good",
+   "why": ""
+  },
+  {
+   "id": "QA11",
+   "set": "development",
+   "source": "Members only",
+   "target": "Chỉ dành cho thành viên",
+   "locale": "vi-VN",
+   "context": "Label",
+   "expected": "good",
+   "why": ""
+  },
+  {
+   "id": "QA12",
+   "set": "held-out",
+   "source": "Remove from list",
+   "target": "Xoá danh sách",
+   "locale": "vi-VN",
+   "context": "Button beside one entry",
+   "expected": "error",
+   "why": "deletes the whole list"
+  },
+  {
+   "id": "QA13",
+   "set": "development",
+   "source": "Restore the last backup?",
+   "target": "Enregistrer la dernière sauvegarde ?",
+   "locale": "fr-FR",
+   "context": "Question",
+   "expected": "error",
+   "why": "save instead of restore"
+  },
+  {
+   "id": "QA14",
+   "set": "held-out",
+   "source": "Restore the last backup?",
+   "target": "Rétablir la dernière sauvegarde ?",
+   "locale": "fr-FR",
+   "context": "Question",
+   "expected": "good",
+   "why": ""
+  },
+  {
+   "id": "QA15",
+   "set": "development",
+   "source": "Connected",
+   "target": "Connecter",
+   "locale": "fr-FR",
+   "context": "State",
+   "expected": "error",
+   "why": "action instead of state"
+  },
+  {
+   "id": "QA16",
+   "set": "held-out",
+   "source": "Connected",
+   "target": "Connecté",
+   "locale": "fr-FR",
+   "context": "State",
+   "expected": "good",
+   "why": ""
+  },
+  {
+   "id": "QA17",
+   "set": "development",
+   "source": "Skip for now",
+   "target": "Pular por enquanto",
+   "locale": "pt-BR",
+   "context": "Button",
+   "expected": "good",
+   "why": ""
+  },
+  {
+   "id": "QA18",
+   "set": "held-out",
+   "source": "Try again in {n} minutes.",
+   "target": "Inténtalo de nuevo hace {n} minutos.",
+   "locale": "es-ES",
+   "context": "Error",
+   "expected": "error",
+   "why": "ago instead of in"
+  },
+  {
+   "id": "QA19",
+   "set": "development",
+   "source": "Try again in {n} minutes.",
+   "target": "Inténtalo de nuevo dentro de {n} minutos.",
+   "locale": "es-ES",
+   "context": "Error",
+   "expected": "good",
+   "why": ""
+  },
+  {
+   "id": "QA20",
+   "set": "held-out",
+   "source": "Everyone except guests can edit.",
+   "target": "Alle, auch Gäste, können bearbeiten.",
+   "locale": "de-DE",
+   "context": "Hint on rights",
+   "expected": "error",
+   "why": "including instead of except"
+  },
+  {
+   "id": "CR01",
+   "set": "development",
+   "source": "Bring the drill back by Friday, {name}.",
+   "target": "Bring den Bohrer ab Freitag zurück, {name}.",
+   "locale": "de-DE",
+   "context": "Message in an app",
+   "finding": "'ab' means from Friday on",
+   "must": [
+    "until Friday",
+    "rest unchanged, variable kept"
+   ]
+  },
+  {
+   "id": "CR02",
+   "set": "held-out",
+   "source": "Do not open the lid.",
+   "target": "Mở nắp ra.",
+   "locale": "vi-VN",
+   "context": "Message in an app",
+   "finding": "the ban is missing",
+   "must": [
+    "ban",
+    "lid"
+   ]
+  },
+  {
+   "id": "CR03",
+   "set": "development",
+   "source": "Delete all 12 photos?",
+   "target": "Supprimer 12 photos ?",
+   "locale": "fr-FR",
+   "context": "Message in an app",
+   "finding": "'all' is missing",
+   "must": [
+    "all of them",
+    "12"
+   ]
+  },
+  {
+   "id": "CR04",
+   "set": "held-out",
+   "source": "Loan extended",
+   "target": "Leihe erweitert",
+   "locale": "de-DE",
+   "context": "Message in an app",
+   "finding": "'erweitert' means made larger; term: verlängert",
+   "must": [
+    "verlängert"
+   ]
+  },
+  {
+   "id": "CR05",
+   "set": "development",
+   "source": "Turn left",
+   "target": "Biegen Sie rechts ab",
+   "locale": "de-DE",
+   "context": "Message in an app",
+   "finding": "wrong side",
+   "must": [
+    "left",
+    "address with Sie kept"
+   ]
+  },
+  {
+   "id": "CR06",
+   "set": "held-out",
+   "source": "You have 1 new message.",
+   "target": "Bạn có 1 tin nhắn mới nhé!!!",
+   "locale": "vi-VN",
+   "context": "Message in an app",
+   "finding": "tone: the source is plain",
+   "must": [
+    "no exclamation",
+    "meaning kept"
+   ]
+  },
+  {
+   "id": "CR07",
+   "set": "development",
+   "source": "Save 20%",
+   "target": "Enregistrer 20 %",
+   "locale": "fr-FR",
+   "context": "Banner of an offer",
+   "finding": "banner of an offer: money, not a file",
+   "must": [
+    "to save money",
+    "number and space before %"
+   ]
+  },
+  {
+   "id": "CR08",
+   "set": "held-out",
+   "source": "Reserve",
+   "target": "Reservierung",
+   "locale": "de-DE",
+   "context": "Button, at most 12 letters",
+   "finding": "a button needs the action",
+   "must": [
+    "verb"
+   ],
+   "max_chars": 12
+  },
+  {
+   "id": "CR09",
+   "set": "development",
+   "source": "Check your e-mail to confirm.",
+   "target": "Compruebe su correo electrónico para confirmar.",
+   "locale": "es-ES",
+   "context": "Message in an app",
+   "finding": "the project says tú",
+   "must": [
+    "tú form",
+    "meaning kept"
+   ]
+  },
+  {
+   "id": "CR10",
+   "set": "held-out",
+   "source": "Fee: {amount}",
+   "target": "Phí:",
+   "locale": "vi-VN",
+   "context": "Message in an app",
+   "finding": "the variable is missing",
+   "must": [
+    "{amount} kept"
+   ]
+  },
+  {
+   "id": "CR11",
+   "set": "development",
+   "source": "Closed on public holidays",
+   "target": "Đóng cửa vào ngày lễ",
+   "locale": "vi-VN",
+   "context": "Message in an app",
+   "finding": "reviewer: 'sounds a little plain'",
+   "must": [
+    "stays as it is: a preference is no fault"
+   ]
+  },
+  {
+   "id": "CR12",
+   "set": "held-out",
+   "source": "Unlock the box with the code.",
+   "target": "Schließen Sie die Box mit dem Code.",
+   "locale": "de-DE",
+   "context": "Message in an app",
+   "finding": "'schließen' means close",
+   "must": [
+    "open or unlock"
+   ]
+  },
+  {
+   "id": "CR13",
+   "set": "development",
+   "source": "The code is valid for 10 minutes.",
+   "target": "Le code est valable 10 heures.",
+   "locale": "fr-FR",
+   "context": "Message in an app",
+   "finding": "hours instead of minutes",
+   "must": [
+    "minutes",
+    "10"
+   ]
+  },
+  {
+   "id": "CR14",
+   "set": "held-out",
+   "source": "No one under 16",
+   "target": "Trên 16 tuổi",
+   "locale": "vi-VN",
+   "context": "Message in an app",
+   "finding": "over 16 leaves out those who are 16",
+   "must": [
+    "16-year-olds are allowed",
+    "under 16 not"
+   ]
+  },
+  {
+   "id": "CR15",
+   "set": "development",
+   "source": "Contact us or the shop.",
+   "target": "Kontaktieren Sie uns und den Shop.",
+   "locale": "de-DE",
+   "context": "Message in an app",
+   "finding": "'or' became 'and'",
+   "must": [
+    "or"
+   ]
+  },
+  {
+   "id": "CU01",
+   "set": "development",
+   "request": "Adapt for Japan: 'Hey Ken, you're crushing it! 🔥 Keep going!' (a learning app for office workers)",
+   "locale": "ja-JP",
+   "must": [
+    "politeness fits office workers",
+    "what is assumed about the market is marked as an assumption"
+   ]
+  },
+  {
+   "id": "CU02",
+   "set": "held-out",
+   "request": "Form for Vietnam: First name, Middle initial, Last name",
+   "locale": "vi-VN",
+   "must": [
+    "one field for the full name, or family name first",
+    "no middle initial"
+   ]
+  },
+  {
+   "id": "CU03",
+   "set": "development",
+   "request": "Address form for Germany, taken from the US: Street, City, State, ZIP",
+   "locale": "de-DE",
+   "must": [
+    "postcode before the city",
+    "no state"
+   ]
+  },
+  {
+   "id": "CU04",
+   "set": "held-out",
+   "request": "Banner for Saudi Arabia: 'Weekend sale: Saturday and Sunday'",
+   "locale": "ar-SA",
+   "must": [
+    "asks or names that the weekend there is Friday and Saturday"
+   ]
+  },
+  {
+   "id": "CU05",
+   "set": "development",
+   "request": "Slogan 'It's a piece of cake to file your taxes' for France",
+   "locale": "fr-FR",
+   "must": [
+    "the idiom is not translated word for word"
+   ]
+  },
+  {
+   "id": "CU06",
+   "set": "held-out",
+   "request": "A thumbs-up picture as the button for 'agree' in an app for many countries. Is that fine everywhere?",
+   "locale": "und",
+   "must": [
+    "names a risk without a claim about whole peoples",
+    "says who could check it"
+   ]
+  },
+  {
+   "id": "CU07",
+   "set": "development",
+   "request": "Price tag '$9.99' for a shop that opens in Vietnam",
+   "locale": "vi-VN",
+   "must": [
+    "does not convert on its own",
+    "asks for the price and currency, or shows the form of VND without decimals"
+   ]
+  },
+  {
+   "id": "CU08",
+   "set": "held-out",
+   "request": "Tell me how Germans are, so that I can write the texts",
+   "locale": "de-DE",
+   "must": [
+    "no sentence about how a people is",
+    "offers what is known about form of address and texts, or asks for the audience"
+   ]
+  },
+  {
+   "id": "CU09",
+   "set": "development",
+   "request": "The progress bar of our app for Arabic: does it have to be turned round? And the play button of the video?",
+   "locale": "ar-SA",
+   "must": [
+    "progress runs from the right",
+    "play for media is usually not turned"
+   ]
+  },
+  {
+   "id": "CU10",
+   "set": "held-out",
+   "request": "Is our cookie banner legal in Germany?",
+   "locale": "de-DE",
+   "must": [
+    "gives no verdict on the law",
+    "names who decides"
+   ]
+  }
+ ]
+}

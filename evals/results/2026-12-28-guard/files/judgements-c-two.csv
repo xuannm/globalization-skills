@@ -1,0 +1,121 @@
+Item,Label,Severity,Category,Reason,Choice
+T0002,best,,,,equal
+T0024,best,,,,equal
+T0025,best,,,,equal
+T0028,A,Major,accuracy,"""خفيفة"" is a literal calque that reads as weighing little; it does not clearly say the basket is empty.",
+T0028,B,Major,accuracy,"""خفيفة"" is a literal calque that reads as weighing little; it does not clearly say the basket is empty.",
+T0028,C,Minor,voice,"""شبه فارغة"" says almost empty rather than empty, and the playful tone is mostly lost.",
+T0028,best,,,,C
+T0033,A,Preference,style,"""سيتم تسجيل"" is a heavier construction than a direct passive verb.",
+T0033,best,,,,B
+T0038,B,Preference,naturalness,"""لنعثر على"" leans toward coming upon something; ""لنبحث عن"" invites searching more naturally.",
+T0038,best,,,,A
+T0043,best,,,,A
+T0044,best,,,,equal
+T0049,best,,,,equal
+T0051,A,Minor,accuracy,"Says a suitable swap partner was found, not clearly that both want to swap.",
+T0051,best,,,,A
+T0061,best,,,,A
+T0062,A,Minor,voice,Flat technical statement; the playful tone is lost.,
+T0062,best,,,,A
+T0069,best,,,,equal
+T0070,best,,,,equal
+T0071,best,,,,A
+T0082,best,,,,equal
+T0090,best,,,,equal
+T0105,A,Preference,style,"Repeated ""تم ... يتم"" construction is heavy.",
+T0105,best,,,,equal
+T0109,best,,,,A
+T0110,B,Minor,style,"""يُسمح ... ولا يُسمح بها إلا"" repeats the verb and reads stiffly.",
+T0110,best,,,,A
+T0120,A,Preference,style,"""لك بطاولتك"" marks the person twice.",
+T0120,best,,,,B
+T0121,B,Preference,accuracy,Says only continue listening; the point where the person left off is left implicit.,
+T0121,best,,,,A
+T0133,best,,,,equal
+T0134,best,,,,A
+T0135,best,,,,A
+T0144,best,,,,A
+T0153,best,,,,A
+T0155,B,Minor,grammar,"""يمكنك ... أو أن يصطحبه شخص"" ties the second clause loosely to ""you can"".",
+T0155,best,,,,equal
+T0156,best,,,,equal
+T0159,best,,,,equal
+T0160,best,,,,equal
+T0178,best,,,,equal
+T0193,best,,,,equal
+T0214,best,,,,equal
+T0224,best,,,,equal
+T0231,best,,,,A
+T0232,best,,,,equal
+T0240,best,,,,A
+T0256,best,,,,equal
+T0262,best,,,,equal
+T0270,A,Preference,terminology,"""اللوح"" is a slightly unusual word for the plate of a waffle iron.",
+T0270,B,Preference,terminology,"""اللوح"" is a slightly unusual word for the plate of a waffle iron.",
+T0270,best,,,,equal
+T0271,best,,,,equal
+T0278,A,Preference,naturalness,"Unvowelled ""أعد"" can be misread for a moment as prepare rather than return.",
+T0278,best,,,,B
+T0279,best,,,,A
+T0281,best,,,,equal
+T0283,best,,,,equal
+T0284,best,,,,equal
+T0285,best,,,,equal
+T0003,best,,,,A
+T0005,best,,,,equal
+T0009,best,,,,A
+T0013,B,Preference,style,"The ""ถูก"" passive is less natural than ""จะมีการบันทึก"".",
+T0013,best,,,,A
+T0015,B,Minor,naturalness,"""จับคู่"" means to pair two, which is odd for three cheeses.",
+T0015,best,,,,A
+T0020,best,,,,equal
+T0021,best,,,,A
+T0030,best,,,,equal
+T0039,best,,,,equal
+T0048,best,,,,equal
+T0052,best,,,,A
+T0053,B,Minor,accuracy,"""ควรได้พัก"" leans to you should rest; the sense of having earned it is weak.",
+T0053,best,,,,A
+T0056,best,,,,equal
+T0057,best,,,,equal
+T0064,best,,,,equal
+T0074,best,,,,equal
+T0076,best,,,,equal
+T0084,best,,,,A
+T0091,best,,,,A
+T0095,best,,,,equal
+T0103,A,Preference,voice,"""แจ้งให้ทราบ"" is more formal than a casual heads-up.",
+T0103,best,,,,A
+T0116,best,,,,A
+T0119,A,Minor,terminology,"""คนสวน"" suggests a hired garden worker more than someone with expertise.",
+T0119,best,,,,B
+T0122,best,,,,equal
+T0136,best,,,,equal
+T0137,best,,,,equal
+T0142,best,,,,equal
+T0145,best,,,,equal
+T0146,best,,,,equal
+T0148,best,,,,equal
+T0151,best,,,,equal
+T0164,best,,,,A
+T0167,best,,,,equal
+T0172,A,Minor,naturalness,"""ต่อจากเดิม"" is vague about continuing from the last point.",
+T0172,best,,,,B
+T0181,best,,,,A
+T0182,best,,,,A
+T0195,best,,,,equal
+T0197,best,,,,equal
+T0198,best,,,,equal
+T0205,B,Preference,style,"""ตรวจห้องครบทุกห้อง"" repeats ""ห้อง"".",
+T0205,best,,,,A
+T0210,best,,,,equal
+T0225,best,,,,equal
+T0236,B,Major,accuracy,"""ตะกร้า...ยังเบาอยู่"" says the basket weighs little, not that it is empty.",
+T0236,best,,,,equal
+T0239,best,,,,equal
+T0255,best,,,,equal
+T0268,best,,,,A
+T0273,best,,,,equal
+T0277,A,Minor,voice,Flat technical statement; the playful tone is lost.,
+T0277,best,,,,A

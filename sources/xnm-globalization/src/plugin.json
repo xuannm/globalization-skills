@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "xnm-globalization",
+  "version": "1.0.0",
+  "description": "XNM Globalization: take a product to any market and any language, with AI: markets as data of the project, screens ready for other languages, names of features, translation in separate steps with context, terms and memory, independent and script checks, visual fit, change detection, what is left before a launch. No market or language is preset. Works alone. Knowledge of an industry plugs in as a separate pack.",
+  "author": {
+    "name": "xuannm",
+    "url": "https://github.com/xuannm"
+  },
+  "homepage": "https://github.com/xuannm/globalization-skills",
+  "repository": "https://github.com/xuannm/globalization-skills",
+  "license": "CC-BY-ND-4.0",
+  "keywords": [
+    "xnm",
+    "xnm-glob",
+    "globalization",
+    "localization",
+    "markets",
+    "internationalization",
+    "translation",
+    "terminology",
+    "translation-memory",
+    "qa",
+    "industry-packs"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "XNM Globalization",
+        "shortDescription": "Markets, languages, checks",
+        "longDescription": "XNM Globalization: take a product to any market and any language, with AI: markets as data of the project, screens ready for other languages, names of features, translation in separate steps with context, terms and memory, independent and script checks, visual fit, change detection, what is left before a launch. No market or language is preset. Works alone. Knowledge of an industry plugs in as a separate pack.",
+        "developerName": "xuannm",
+        "category": "Productivity",
+        "brandColor": "#08635F",
+        "defaultPrompt": [
+          "Show me XNM Globalization skills and how to call them.",
+          "We sell in these countries. What is different there, and what is left before we open?",
+          "Translate this file into Vietnamese, German and Thai, and check the result."
+        ]
+      }
+    }
+  }
+}

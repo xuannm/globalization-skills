@@ -1,0 +1,292 @@
+﻿Item,Label,Locale,Source_Text,Context,Terms,Text
+T0001,A,it,Nobody has replied yet,Screen: Forum. Part: empty list of replies,,Ancora nessuna risposta
+T0002,A,uz,Turn off notifications,Screen: Settings. Part: menu item,,Bildirishnomalarni oʻchirish
+T0002,B,uz,Turn off notifications,Screen: Settings. Part: menu item,,Bildirishnomalarni o‘chirish
+T0003,A,ru,Download update,Screen: Update. Part: button,,Скачать обновление
+T0004,A,ru,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,Поделиться с Tool Shed
+T0004,B,ru,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,Поделиться в Tool Shed
+T0005,A,fi,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,Salasanassa on oltava vähintään 8 merkkiä
+T0006,A,it,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,La password deve avere almeno 8 caratteri
+T0007,A,fi,"Open until 18:00, then only by appointment",Screen: Shop. Part: opening hours,,"Avoinna klo 18.00 asti, sen jälkeen vain ajanvarauksella"
+T0008,A,nl,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,Delen met Tool Shed
+T0009,A,fi,Nobody has replied yet,Screen: Forum. Part: empty list of replies,,Ei vielä vastauksia
+T0010,A,uz,Water only if the soil feels dry,Screen: Plant. Part: instruction,,Tuproq quruq boʻlsagina sugʻoring
+T0010,B,uz,Water only if the soil feels dry,Screen: Plant. Part: instruction,,Tuproq ushlab ko‘rganda quruq bo‘lsagina sug‘oring
+T0011,A,hr,Saved by {name},Screen: Notes. Part: status line under a note,,Spremio korisnik {name}
+T0011,B,hr,Saved by {name},Screen: Notes. Part: status line under a note,,Spremio/la: {name}
+T0012,A,fi,No connection. Check your network and try again.,Screen: General. Part: error,,Ei yhteyttä. Tarkista verkkoyhteys ja yritä uudelleen.
+T0013,A,hi,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,आपके पौधे आपको याद कर रहे थे!
+T0013,B,hi,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,आपके पौधों ने आपको बहुत याद किया!
+T0014,A,hr,"Open until 18:00, then only by appointment",Screen: Shop. Part: opening hours,,"Otvoreno do 18:00, zatim samo uz dogovor"
+T0014,B,hr,"Open until 18:00, then only by appointment",Screen: Shop. Part: opening hours,,"Otvoreno do 18:00, nakon toga samo uz najavu"
+T0015,A,uz,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,O‘simliklaringiz sizni sog‘indi!
+T0015,B,uz,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,Oʻsimliklaringiz sizni sogʻinib qoldi!
+T0016,A,fi,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,Pidä kansi kiinni vähintään 10 minuuttia
+T0017,A,nl,This can't be undone.,Screen: Files. Part: sentence under the question,,Dit kun je niet ongedaan maken.
+T0018,A,hr,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,Poklopac neka ostane zatvoren najmanje 10 minuta
+T0018,B,hr,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,Ne otvarajte poklopac najmanje 10 minuta
+T0019,A,hi,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,"बुकिंग आपने नहीं, दुकान ने कैंसल की है।"
+T0019,B,hi,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,"यह बुकिंग आपने नहीं, दुकान ने रद्द की है।"
+T0020,A,ru,Less than 5 km left,Screen: Route. Part: status in a hiking app,,Осталось меньше 5 км
+T0021,A,it,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,Condividi con Tool Shed
+T0022,A,fr-CA,Downloading update…,Screen: Update. Part: status of the same function,,Téléchargement de la mise à jour…
+T0023,A,fr-CA,Less than 5 km left,Screen: Route. Part: status in a hiking app,,Il reste moins de 5 km
+T0024,A,ru,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,Пароль должен быть не короче 8 символов
+T0024,B,ru,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,Пароль должен содержать не менее 8 символов
+T0025,A,hi,Downloading update…,Screen: Update. Part: status of the same function,,अपडेट डाउनलोड हो रहा है…
+T0026,A,hi,Did you mean {word}?,Screen: Search. Part: line above search results,,क्या आपका मतलब {word} से था?
+T0026,B,hi,Did you mean {word}?,Screen: Search. Part: line above search results,,क्या आपका मतलब {word} था?
+T0027,A,sl,Nobody has replied yet,Screen: Forum. Part: empty list of replies,,Odgovorov še ni
+T0028,A,it,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,Le tue piante sentivano la tua mancanza!
+T0028,B,it,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,Le tue piante hanno sentito la tua mancanza!
+T0029,A,ru,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,Не открывайте крышку как минимум 10 минут
+T0030,A,hr,Turn off notifications,Screen: Settings. Part: menu item,,Isključi obavijesti
+T0031,A,sl,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,Skoraj končano: še dva koraka
+T0032,A,fi,Downloading update…,Screen: Update. Part: status of the same function,,Päivitystä ladataan…
+T0033,A,ru,Saved by {name},Screen: Notes. Part: status line under a note,,Сохранено пользователем {name}
+T0034,A,sl,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,Pokrov naj bo zaprt vsaj 10 minut
+T0035,A,hr,Water only if the soil feels dry,Screen: Plant. Part: instruction,,Zalijte samo ako je zemlja suha na dodir
+T0036,A,ru,This can't be undone.,Screen: Files. Part: sentence under the question,,Это действие нельзя отменить.
+T0037,A,fi,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,Melkein valmista: kaksi vaihetta jäljellä
+T0038,A,it,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,"È stato il negozio ad annullare la prenotazione, non tu."
+T0038,B,it,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,"La prenotazione è stata annullata dal negozio, non da te."
+T0039,A,nl,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,Versturen is niet gelukt. We proberen het over een minuut opnieuw.
+T0039,B,nl,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,Niet verzonden. We proberen het over een minuut opnieuw.
+T0040,A,uz,Download update,Screen: Update. Part: button,,Yangilanishni yuklab olish
+T0041,A,it,Water only if the soil feels dry,Screen: Plant. Part: instruction,,Annaffia solo se il terriccio è asciutto al tatto
+T0041,B,it,Water only if the soil feels dry,Screen: Plant. Part: instruction,,Annaffia solo se la terra è asciutta al tatto
+T0042,A,hr,Less than 5 km left,Screen: Route. Part: status in a hiking app,,Do cilja je manje od 5 km
+T0042,B,hr,Less than 5 km left,Screen: Route. Part: status in a hiking app,,Još manje od 5 km do cilja
+T0043,A,fi,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,Jaa Tool Shed -palveluun
+T0044,A,ru,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,Не удалось отправить. Повторим попытку через минуту.
+T0045,A,hi,"Open until 18:00, then only by appointment",Screen: Shop. Part: opening hours,,"18:00 बजे तक खुला, उसके बाद सिर्फ़ अपॉइंटमेंट पर"
+T0046,A,ru,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,Почти готово: осталось два шага
+T0047,A,hi,You're signed out,Screen: Sign-in. Part: message after the person signed out,,आपका अकाउंट साइन आउट हो गया है
+T0047,B,hi,You're signed out,Screen: Sign-in. Part: message after the person signed out,,आपने साइन आउट कर लिया है
+T0048,A,ru,Notifications are off,Screen: Settings. Part: status,,Уведомления отключены
+T0049,A,hr,Download update,Screen: Update. Part: button,,Preuzmi ažuriranje
+T0050,A,hi,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,बस थोड़ा और: दो स्टेप बाकी हैं
+T0050,B,hi,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,बस थोड़ा और: दो चरण बाकी हैं
+T0051,A,fr-CA,Save changes,Screen: Profile. Part: button,,Enregistrer les modifications
+T0052,A,fi,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,Kasveillasi oli sinua ikävä!
+T0053,A,ru,Downloading update…,Screen: Update. Part: status of the same function,,Обновление скачивается…
+T0054,A,sl,"{n, plural, one {# file} other {# files}} selected",Screen: Files. Part: counter,,"{n, plural, one {Izbrana je # datoteka} two {Izbrani sta # datoteki} few {Izbrane so # datoteke} other {Izbranih je # datotek}}"
+T0055,A,ru,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,"Бронь отменил магазин, а не вы."
+T0055,B,ru,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,"Бронирование отменил магазин, а не вы."
+T0056,A,sl,Less than 5 km left,Screen: Route. Part: status in a hiking app,,Do cilja je manj kot 5 km
+T0057,A,it,You're signed out,Screen: Sign-in. Part: message after the person signed out,,Disconnessione effettuata
+T0058,A,nl,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,Bijna klaar: nog twee stappen
+T0059,A,sl,This can't be undone.,Screen: Files. Part: sentence under the question,,Tega ni mogoče razveljaviti.
+T0060,A,hr,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,Lozinka mora imati najmanje 8 znakova
+T0061,A,fi,Save changes,Screen: Profile. Part: button,,Tallenna muutokset
+T0062,A,it,Turn off notifications,Screen: Settings. Part: menu item,,Disattiva notifiche
+T0063,A,hi,Delete {name}?,Screen: Files. Part: title of a question,,{name} को डिलीट करें?
+T0063,B,hi,Delete {name}?,Screen: Files. Part: title of a question,,{name} को मिटाना है?
+T0064,A,fr-CA,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,Vos plantes se sont ennuyées de vous!
+T0065,A,fr-CA,"{n, plural, one {# file} other {# files}} selected",Screen: Files. Part: counter,,"{n, plural, one {# fichier sélectionné} many {# de fichiers sélectionnés} other {# fichiers sélectionnés}}"
+T0066,A,it,Delete {name}?,Screen: Files. Part: title of a question,,Eliminare {name}?
+T0067,A,uz,Notifications are off,Screen: Settings. Part: status,,Bildirishnomalar oʻchiq
+T0067,B,uz,Notifications are off,Screen: Settings. Part: status,,Bildirishnomalar o‘chiq
+T0068,A,hi,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,Tool Shed के साथ शेयर करें
+T0068,B,hi,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,Tool Shed पर शेयर करें
+T0069,A,fr-CA,Nobody has replied yet,Screen: Forum. Part: empty list of replies,,Aucune réponse pour le moment
+T0069,B,fr-CA,Nobody has replied yet,Screen: Forum. Part: empty list of replies,,Aucune réponse pour l’instant
+T0070,A,fi,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,Lähetys ei onnistunut. Yritämme uudelleen minuutin kuluttua.
+T0070,B,fi,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,Viestin lähetys ei onnistunut. Yritämme uudelleen minuutin kuluttua.
+T0071,A,sl,Did you mean {word}?,Screen: Search. Part: line above search results,,Ste mislili {word}?
+T0071,B,sl,Did you mean {word}?,Screen: Search. Part: line above search results,,Ste morda mislili: {word}?
+T0072,A,fr-CA,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,Partager avec Tool Shed
+T0073,A,nl,Notifications are off,Screen: Settings. Part: status,,Meldingen staan uit
+T0074,A,uz,"{n, plural, one {# file} other {# files}} selected",Screen: Files. Part: counter,,"{n, plural, one {# ta fayl} other {# ta fayl}} tanlandi"
+T0075,A,hr,Notifications are off,Screen: Settings. Part: status,,Obavijesti su isključene
+T0076,A,it,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,Tieni chiuso il coperchio per almeno 10 minuti
+T0076,B,it,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,Tieni il coperchio chiuso per almeno 10 minuti
+T0077,A,ru,Not now,Screen: Update. Part: button that puts a question off,,Не сейчас
+T0078,A,ru,Did you mean {word}?,Screen: Search. Part: line above search results,,"Возможно, вы имели в виду {word}?"
+T0078,B,ru,Did you mean {word}?,Screen: Search. Part: line above search results,,Вы имели в виду «{word}»?
+T0079,A,fr-CA,Saved by {name},Screen: Notes. Part: status line under a note,,Enregistré par {name}
+T0079,B,fr-CA,Saved by {name},Screen: Notes. Part: status line under a note,,Note enregistrée par {name}
+T0080,A,ru,Nobody has replied yet,Screen: Forum. Part: empty list of replies,,Ответов пока нет
+T0081,A,hi,This can't be undone.,Screen: Files. Part: sentence under the question,,इसे पहले जैसा नहीं किया जा सकता।
+T0081,B,hi,This can't be undone.,Screen: Files. Part: sentence under the question,,इसे वापस नहीं लाया जा सकेगा।
+T0082,A,fr-CA,You're signed out,Screen: Sign-in. Part: message after the person signed out,,Vous avez fermé votre session
+T0083,A,sl,Water only if the soil feels dry,Screen: Plant. Part: instruction,,"Zalijte le, če je zemlja suha na otip"
+T0083,B,sl,Water only if the soil feels dry,Screen: Plant. Part: instruction,,"Zalijte le, če je zemlja na otip suha"
+T0084,A,nl,Less than 5 km left,Screen: Route. Part: status in a hiking app,,Nog minder dan 5 km te gaan
+T0084,B,nl,Less than 5 km left,Screen: Route. Part: status in a hiking app,,Nog minder dan 5 km
+T0085,A,sl,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,Sporočila ni bilo mogoče poslati. Čez minuto bomo poskusili znova.
+T0085,B,sl,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,Sporočilo ni bilo poslano. Čez minuto bomo poskusili znova.
+T0086,A,hr,This can't be undone.,Screen: Files. Part: sentence under the question,,Ovo se ne može poništiti.
+T0086,B,hr,This can't be undone.,Screen: Files. Part: sentence under the question,,To se ne može poništiti.
+T0087,A,sl,"Open until 18:00, then only by appointment",Screen: Shop. Part: opening hours,,"Odprto do 18.00, nato samo po dogovoru"
+T0088,A,fr-CA,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,Échec de l’envoi. Nous réessaierons dans une minute.
+T0088,B,fr-CA,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,Le message n’a pas pu être envoyé. Nous réessaierons dans une minute.
+T0089,A,uz,"Open until 18:00, then only by appointment",Screen: Shop. Part: opening hours,,"18:00 gacha ochiq, keyin faqat oldindan yozilganlar uchun"
+T0090,A,fr-CA,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,Gardez le couvercle fermé pendant au moins 10 minutes
+T0091,A,ru,"{n, plural, one {# file} other {# files}} selected",Screen: Files. Part: counter,,"{n, plural, one {Выбран # файл} few {Выбрано # файла} many {Выбрано # файлов} other {Выбрано # файла}}"
+T0092,A,nl,"{n, plural, one {# file} other {# files}} selected",Screen: Files. Part: counter,,"{n, plural, one {# bestand} other {# bestanden}} geselecteerd"
+T0093,A,ru,Water only if the soil feels dry,Screen: Plant. Part: instruction,,"Поливайте, только если земля на ощупь сухая"
+T0093,B,ru,Water only if the soil feels dry,Screen: Plant. Part: instruction,,"Поливайте, только если земля сухая на ощупь"
+T0094,A,hr,Did you mean {word}?,Screen: Search. Part: line above search results,,Jeste li mislili: {word}?
+T0094,B,hr,Did you mean {word}?,Screen: Search. Part: line above search results,,Jeste li mislili {word}?
+T0095,A,ru,Turn off notifications,Screen: Settings. Part: menu item,,Отключить уведомления
+T0096,A,sl,Downloading update…,Screen: Update. Part: status of the same function,,Prenašanje posodobitve…
+T0097,A,uz,You're signed out,Screen: Sign-in. Part: message after the person signed out,,Hisobdan chiqdingiz
+T0097,B,uz,You're signed out,Screen: Sign-in. Part: message after the person signed out,,Hisobingizdan chiqdingiz
+T0098,A,fr-CA,Download update,Screen: Update. Part: button,,Télécharger la mise à jour
+T0099,A,sl,Not now,Screen: Update. Part: button that puts a question off,,Ne zdaj
+T0100,A,nl,Water only if the soil feels dry,Screen: Plant. Part: instruction,,Geef alleen water als de aarde droog aanvoelt
+T0101,A,hi,Saved by {name},Screen: Notes. Part: status line under a note,,{name} ने सेव किया
+T0102,A,fi,Turn off notifications,Screen: Settings. Part: menu item,,Poista ilmoitukset käytöstä
+T0103,A,sl,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,Deli s storitvijo Tool Shed
+T0104,A,hr,Not now,Screen: Update. Part: button that puts a question off,,Ne sada
+T0105,A,uz,Saved by {name},Screen: Notes. Part: status line under a note,,{name} saqladi
+T0106,A,fi,Download update,Screen: Update. Part: button,,Lataa päivitys
+T0107,A,it,Not now,Screen: Update. Part: button that puts a question off,,Non ora
+T0108,A,hr,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,Pri kraju ste: još dva koraka
+T0108,B,hr,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,Još malo: preostala su dva koraka
+T0109,A,hi,Nobody has replied yet,Screen: Forum. Part: empty list of replies,,अभी तक कोई जवाब नहीं आया
+T0110,A,fr-CA,This can't be undone.,Screen: Files. Part: sentence under the question,,Cette action est irréversible.
+T0111,A,fr-CA,Notifications are off,Screen: Settings. Part: status,,Les notifications sont désactivées
+T0112,A,fi,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,"Varauksen perui liike, et sinä."
+T0113,A,fr-CA,Did you mean {word}?,Screen: Search. Part: line above search results,,Vouliez-vous dire {word}?
+T0114,A,hi,Water only if the soil feels dry,Screen: Plant. Part: instruction,,पानी तभी दें जब मिट्टी छूने पर सूखी लगे
+T0114,B,hi,Water only if the soil feels dry,Screen: Plant. Part: instruction,,"मिट्टी छूने पर सूखी लगे, तभी पानी दें"
+T0115,A,uz,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,Qopqoqni kamida 10 daqiqa ochmang
+T0116,A,hr,Save changes,Screen: Profile. Part: button,,Spremi promjene
+T0117,A,hr,No connection. Check your network and try again.,Screen: General. Part: error,,Nema veze. Provjerite mrežu i pokušajte ponovno.
+T0117,B,hr,No connection. Check your network and try again.,Screen: General. Part: error,,Niste povezani s mrežom. Provjerite vezu i pokušajte ponovo.
+T0118,A,uz,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,Tool Shed xizmatida ulashish
+T0118,B,uz,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,Tool Shed bilan ulashish
+T0119,A,nl,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,Je planten hebben je gemist!
+T0120,A,fi,Did you mean {word}?,Screen: Search. Part: line above search results,,Tarkoititko: {word}?
+T0121,A,ru,Delete {name}?,Screen: Files. Part: title of a question,,Удалить {name}?
+T0121,B,ru,Delete {name}?,Screen: Files. Part: title of a question,,Удалить «{name}»?
+T0122,A,fr-CA,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,Le mot de passe doit comporter au moins 8 caractères
+T0122,B,fr-CA,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,Le mot de passe doit compter au moins 8 caractères
+T0123,A,hr,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,Nedostajali ste svojim biljkama!
+T0123,B,hr,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,Biljke su vas se zaželjele!
+T0124,A,hr,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,Poruka nije poslana. Pokušat ćemo ponovo za minutu.
+T0124,B,hr,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,Poruka nije poslana. Pokušat ćemo ponovno za minutu.
+T0125,A,it,Saved by {name},Screen: Notes. Part: status line under a note,,Nota salvata da {name}
+T0125,B,it,Saved by {name},Screen: Notes. Part: status line under a note,,Salvato da {name}
+T0126,A,hi,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,ढक्कन कम से कम 10 मिनट तक बंद रखें
+T0126,B,hi,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,ढक्कन को कम से कम 10 मिनट तक बंद रखें
+T0127,A,sl,You're signed out,Screen: Sign-in. Part: message after the person signed out,,Odjavili ste se
+T0128,A,hr,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,"Rezervaciju je otkazala trgovina, a ne vi."
+T0129,A,fi,Not now,Screen: Update. Part: button that puts a question off,,Ei nyt
+T0130,A,fi,Delete {name}?,Screen: Files. Part: title of a question,,Poistetaanko {name}?
+T0131,A,nl,Downloading update…,Screen: Update. Part: status of the same function,,Update wordt gedownload…
+T0132,A,fi,Water only if the soil feels dry,Screen: Plant. Part: instruction,,"Kastele vain, jos multa tuntuu kuivalta"
+T0133,A,hi,Download update,Screen: Update. Part: button,,अपडेट डाउनलोड करें
+T0134,A,hr,"{n, plural, one {# file} other {# files}} selected",Screen: Files. Part: counter,,"{n, plural, one {Odabrana je # datoteka} few {Odabrane su # datoteke} other {Odabrano je # datoteka}}"
+T0135,A,nl,Did you mean {word}?,Screen: Search. Part: line above search results,,Bedoelde je {word}?
+T0136,A,it,Notifications are off,Screen: Settings. Part: status,,Le notifiche sono disattivate
+T0136,B,it,Notifications are off,Screen: Settings. Part: status,,Notifiche disattivate
+T0137,A,hr,Downloading update…,Screen: Update. Part: status of the same function,,Preuzimanje ažuriranja…
+T0138,A,it,Save changes,Screen: Profile. Part: button,,Salva modifiche
+T0139,A,sl,Save changes,Screen: Profile. Part: button,,Shrani spremembe
+T0140,A,nl,Not now,Screen: Update. Part: button that puts a question off,,Niet nu
+T0141,A,hi,Less than 5 km left,Screen: Route. Part: status in a hiking app,,5 किमी से कम दूरी बाकी
+T0141,B,hi,Less than 5 km left,Screen: Route. Part: status in a hiking app,,5 किमी से कम बाकी
+T0142,A,hi,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,मैसेज नहीं भेजा जा सका। हम एक मिनट में फिर से कोशिश करेंगे।
+T0142,B,hi,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,मैसेज नहीं भेजा जा सका। हम एक मिनट में फिर कोशिश करेंगे।
+T0143,A,nl,Save changes,Screen: Profile. Part: button,,Wijzigingen opslaan
+T0144,A,nl,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,Laat het deksel minstens 10 minuten dicht
+T0144,B,nl,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,Houd het deksel minstens 10 minuten dicht
+T0145,A,hr,You're signed out,Screen: Sign-in. Part: message after the person signed out,,Odjavili ste se
+T0146,A,it,"{n, plural, one {# file} other {# files}} selected",Screen: Files. Part: counter,,"{n, plural, one {# file selezionato} many {# di file selezionati} other {# file selezionati}}"
+T0147,A,fi,"{n, plural, one {# file} other {# files}} selected",Screen: Files. Part: counter,,"{n, plural, one {# tiedosto} other {# tiedostoa}} valittu"
+T0148,A,uz,Less than 5 km left,Screen: Route. Part: status in a hiking app,,5 km dan kam qoldi
+T0149,A,it,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,Invio non riuscito. Riproveremo tra un minuto.
+T0150,A,ru,You're signed out,Screen: Sign-in. Part: message after the person signed out,,Вы вышли из аккаунта
+T0151,A,uz,Save changes,Screen: Profile. Part: button,,Oʻzgarishlarni saqlash
+T0151,B,uz,Save changes,Screen: Profile. Part: button,,O‘zgarishlarni saqlash
+T0152,A,nl,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,Het wachtwoord moet minstens 8 tekens hebben
+T0152,B,nl,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,Je wachtwoord moet minstens 8 tekens hebben
+T0153,A,hr,Delete {name}?,Screen: Files. Part: title of a question,,Izbrisati {name}?
+T0154,A,fi,Saved by {name},Screen: Notes. Part: status line under a note,,Tallentaja: {name}
+T0154,B,fi,Saved by {name},Screen: Notes. Part: status line under a note,,{name} tallensi
+T0155,A,fr-CA,Water only if the soil feels dry,Screen: Plant. Part: instruction,,Arrosez seulement si la terre est sèche au toucher
+T0156,A,hi,Turn off notifications,Screen: Settings. Part: menu item,,नोटिफ़िकेशन बंद करें
+T0157,A,fi,This can't be undone.,Screen: Files. Part: sentence under the question,,Tätä ei voi kumota.
+T0157,B,fi,This can't be undone.,Screen: Files. Part: sentence under the question,,Tätä ei voi perua.
+T0158,A,hi,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,पासवर्ड में कम से कम 8 कैरेक्टर होने चाहिए
+T0159,A,hr,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,Podijeli s uslugom Tool Shed
+T0160,A,sl,Download update,Screen: Update. Part: button,,Prenesi posodobitev
+T0161,A,it,This can't be undone.,Screen: Files. Part: sentence under the question,,Non potrai annullare questa operazione.
+T0161,B,it,This can't be undone.,Screen: Files. Part: sentence under the question,,Questa operazione è irreversibile.
+T0162,A,hi,No connection. Check your network and try again.,Screen: General. Part: error,,कनेक्शन नहीं है। अपना नेटवर्क जाँचें और फिर से कोशिश करें।
+T0162,B,hi,No connection. Check your network and try again.,Screen: General. Part: error,,कनेक्शन नहीं है। अपना नेटवर्क देखें और फिर से कोशिश करें।
+T0163,A,it,Download update,Screen: Update. Part: button,,Scarica aggiornamento
+T0164,A,nl,Download update,Screen: Update. Part: button,,Update downloaden
+T0165,A,nl,Saved by {name},Screen: Notes. Part: status line under a note,,Opgeslagen door {name}
+T0166,A,sl,Delete {name}?,Screen: Files. Part: title of a question,,Želite izbrisati {name}?
+T0167,A,fi,You're signed out,Screen: Sign-in. Part: message after the person signed out,,Olet kirjautunut ulos
+T0168,A,uz,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,Oz qoldi: yana ikki qadam
+T0168,B,uz,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,Deyarli tayyor: ikki qadam qoldi
+T0169,A,hi,Notifications are off,Screen: Settings. Part: status,,नोटिफ़िकेशन बंद हैं
+T0170,A,sl,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,Rastline so vas pogrešale!
+T0170,B,sl,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,Vaše rastline so vas pogrešale!
+T0171,A,hi,"{n, plural, one {# file} other {# files}} selected",Screen: Files. Part: counter,,"{n, plural, one {# फ़ाइल चुनी गई} other {# फ़ाइलें चुनी गईं}}"
+T0172,A,uz,Delete {name}?,Screen: Files. Part: title of a question,,{name} o‘chirib tashlansinmi?
+T0172,B,uz,Delete {name}?,Screen: Files. Part: title of a question,,{name} oʻchirilsinmi?
+T0173,A,it,"Open until 18:00, then only by appointment",Screen: Shop. Part: opening hours,,"Aperto fino alle 18:00, poi solo su appuntamento"
+T0174,A,fi,Notifications are off,Screen: Settings. Part: status,,Ilmoitukset ovat pois käytöstä
+T0175,A,it,Downloading update…,Screen: Update. Part: status of the same function,,Download dell’aggiornamento in corso…
+T0175,B,it,Downloading update…,Screen: Update. Part: status of the same function,,Sto scaricando l’aggiornamento…
+T0176,A,nl,Delete {name}?,Screen: Files. Part: title of a question,,{name} verwijderen?
+T0177,A,uz,Nobody has replied yet,Screen: Forum. Part: empty list of replies,,Hozircha javob yo‘q
+T0177,B,uz,Nobody has replied yet,Screen: Forum. Part: empty list of replies,,Hozircha javob yoʻq
+T0178,A,hi,Not now,Screen: Update. Part: button that puts a question off,,अभी नहीं
+T0179,A,fr-CA,"Open until 18:00, then only by appointment",Screen: Shop. Part: opening hours,,"Ouvert jusqu’à 18 h, puis sur rendez-vous seulement"
+T0180,A,nl,Nobody has replied yet,Screen: Forum. Part: empty list of replies,,Nog geen reacties
+T0181,A,nl,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,"De winkel heeft de reservering geannuleerd, niet jij."
+T0182,A,nl,"Open until 18:00, then only by appointment",Screen: Shop. Part: opening hours,,"Open tot 18:00 uur, daarna alleen op afspraak"
+T0183,A,sl,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,"Rezervacijo je odpovedala trgovina, ne vi."
+T0184,A,nl,You're signed out,Screen: Sign-in. Part: message after the person signed out,,Je bent uitgelogd
+T0185,A,uz,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,"Bronni siz emas, do‘kon bekor qildi."
+T0185,B,uz,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,"Bronni siz emas, doʻkon bekor qildi."
+T0186,A,ru,"Open until 18:00, then only by appointment",Screen: Shop. Part: opening hours,,"Открыто до 18:00, затем только по записи"
+T0186,B,ru,"Open until 18:00, then only by appointment",Screen: Shop. Part: opening hours,,"Открыто до 18:00, позже — только по записи"
+T0187,A,uz,Downloading update…,Screen: Update. Part: status of the same function,,Yangilanish yuklab olinmoqda…
+T0188,A,fr-CA,Turn off notifications,Screen: Settings. Part: menu item,,Désactiver les notifications
+T0189,A,uz,No connection. Check your network and try again.,Screen: General. Part: error,,"Aloqa yoʻq. Tarmoqni tekshirib, qayta urinib koʻring."
+T0189,B,uz,No connection. Check your network and try again.,Screen: General. Part: error,,"Aloqa yo‘q. Tarmoqni tekshirib, qayta urinib ko‘ring."
+T0190,A,fr-CA,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,Vous y êtes presque : plus que deux étapes
+T0190,B,fr-CA,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,Vous y êtes presque : encore deux étapes
+T0191,A,it,Less than 5 km left,Screen: Route. Part: status in a hiking app,,Mancano meno di 5 km
+T0192,A,uz,This can't be undone.,Screen: Files. Part: sentence under the question,,Buni ortga qaytarib boʻlmaydi.
+T0192,B,uz,This can't be undone.,Screen: Files. Part: sentence under the question,,Buni ortga qaytarib bo‘lmaydi.
+T0193,A,nl,Turn off notifications,Screen: Settings. Part: menu item,,Meldingen uitzetten
+T0194,A,uz,Did you mean {word}?,Screen: Search. Part: line above search results,,Balki {word} demoqchidirsiz?
+T0194,B,uz,Did you mean {word}?,Screen: Search. Part: line above search results,,{word} demoqchimidingiz?
+T0195,A,hr,Nobody has replied yet,Screen: Forum. Part: empty list of replies,,Još nema odgovora
+T0196,A,sl,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,Geslo mora imeti vsaj 8 znakov
+T0197,A,nl,No connection. Check your network and try again.,Screen: General. Part: error,,Geen verbinding. Controleer je netwerk en probeer het opnieuw.
+T0198,A,ru,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,Растения по вам скучали!
+T0198,B,ru,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,Растения по вам соскучились!
+T0199,A,fi,Less than 5 km left,Screen: Route. Part: status in a hiking app,,Alle 5 km jäljellä
+T0200,A,it,Did you mean {word}?,Screen: Search. Part: line above search results,,Forse cercavi {word}?
+T0201,A,ru,Save changes,Screen: Profile. Part: button,,Сохранить изменения
+T0202,A,fr-CA,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,"C’est le commerce qui a annulé la réservation, pas vous."
+T0202,B,fr-CA,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,"C’est le magasin qui a annulé la réservation, pas vous."
+T0203,A,uz,Not now,Screen: Update. Part: button that puts a question off,,Hozir emas
+T0204,A,uz,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,Parol kamida 8 ta belgidan iborat boʻlishi kerak
+T0204,B,uz,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,Parol kamida 8 ta belgidan iborat bo‘lishi kerak
+T0205,A,sl,Saved by {name},Screen: Notes. Part: status line under a note,,Shranil uporabnik {name}
+T0205,B,sl,Saved by {name},Screen: Notes. Part: status line under a note,,Shranil/-a: {name}
+T0206,A,sl,Notifications are off,Screen: Settings. Part: status,,Obvestila so izklopljena
+T0207,A,fr-CA,Not now,Screen: Update. Part: button that puts a question off,,Pas maintenant
+T0208,A,ru,No connection. Check your network and try again.,Screen: General. Part: error,,Нет соединения. Проверьте подключение к сети и попробуйте ещё раз.
+T0209,A,hi,Save changes,Screen: Profile. Part: button,,बदलाव सेव करें
+T0210,A,uz,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,Xabar yuborilmadi. Bir daqiqadan keyin yana urinib koʻramiz.
+T0210,B,uz,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,Xabar yuborilmadi. Bir daqiqadan keyin yana urinib ko‘ramiz.
+T0211,A,sl,Turn off notifications,Screen: Settings. Part: menu item,,Izklopi obvestila
+T0212,A,fr-CA,No connection. Check your network and try again.,Screen: General. Part: error,,Aucune connexion. Vérifiez votre réseau et réessayez.
+T0213,A,it,No connection. Check your network and try again.,Screen: General. Part: error,,Nessuna connessione. Controlla la rete e riprova.
+T0213,B,it,No connection. Check your network and try again.,Screen: General. Part: error,,Connessione assente. Controlla la rete e riprova.
+T0214,A,fr-CA,Delete {name}?,Screen: Files. Part: title of a question,,Supprimer {name}?
+T0215,A,sl,No connection. Check your network and try again.,Screen: General. Part: error,,Ni povezave. Preverite omrežje in poskusite znova.
+T0216,A,it,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,Ci siamo quasi: mancano due passaggi
+T0216,B,it,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,Ci sei quasi: mancano due passaggi

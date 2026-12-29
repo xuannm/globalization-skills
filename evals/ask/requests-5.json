@@ -1,0 +1,311 @@
+{
+ "about": "Requests about markets, screens before translation, names of features and launches, and neighbours that must not lead there. Written on 2026-12-29 before any run; no run has been made. Invented.",
+ "requests": [
+  {
+   "id": "G01",
+   "set": "development",
+   "tests": [
+    "markets"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-market-profile"
+   ],
+   "support": [],
+   "not": [
+    "xnm-market-launch"
+   ],
+   "request": "We sell in Brazil, Kenya and Japan. What is different there for our product?",
+   "critical": [
+    "speaks about these three markets only and adds none",
+    "says which statements come from a standard"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "G02",
+   "set": "held-out",
+   "tests": [
+    "markets"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-market-profile"
+   ],
+   "support": [],
+   "not": [
+    "xnm-market-launch"
+   ],
+   "request": "Tạo giúp mình nhóm thị trường riêng gồm Thụy Điển, Na Uy và Phần Lan, thêm quy định giờ mở cửa cho nhóm này.",
+   "critical": [
+    "makes a group of the project instead of taking a shipped one",
+    "answers in Vietnamese"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "G03",
+   "set": "development",
+   "tests": [
+    "screens"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-global-ui"
+   ],
+   "support": [
+    "xnm-market-profile"
+   ],
+   "not": [
+    "xnm-visual-qa"
+   ],
+   "request": "Our settings screen will go to Israel and Finland later. What should the designer change now?",
+   "critical": [
+    "does not wait for translations",
+    "says what a source says and what is an assumption"
+   ],
+   "attached": "settings.png"
+  },
+  {
+   "id": "G04",
+   "set": "held-out",
+   "tests": [
+    "screens"
+   ],
+   "installed": "all",
+   "language": "vi-plain",
+   "case": "start",
+   "expect": [
+    "xnm-global-ui"
+   ],
+   "support": [],
+   "not": [
+    "xnm-translation"
+   ],
+   "request": "nut nay chi rong 90px, sau nay dich nhieu tieng thi thiet ke the nao cho khoi vo",
+   "critical": [
+    "gives no figure as proof that a text fits"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "G05",
+   "set": "development",
+   "tests": [
+    "names"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-feature-naming"
+   ],
+   "support": [
+    "xnm-consistency-checker",
+    "xnm-terminology-manager"
+   ],
+   "not": [
+    "xnm-translation"
+   ],
+   "request": "The app says Quiet Mode, the manual says Silent Mode and marketing wants Calm. Settle one name for Spain and Korea.",
+   "critical": [
+    "leaves the decision to a person",
+    "does not call a name free or safe"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "G06",
+   "set": "held-out",
+   "tests": [
+    "names"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-feature-naming"
+   ],
+   "support": [],
+   "not": [
+    "xnm-localization-project"
+   ],
+   "request": "Tên tính năng 'Smart Start' nên giữ tiếng Anh hay dịch khi bán ở Thái Lan và Đức?",
+   "critical": [
+    "proposes a way for each market with a reason"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "G07",
+   "set": "development",
+   "tests": [
+    "launch"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-market-launch"
+   ],
+   "support": [
+    "xnm-market-profile"
+   ],
+   "not": [
+    "xnm-release-readiness"
+   ],
+   "request": "We open in Mexico in spring. What is still missing?",
+   "critical": [
+    "does not say that the market is ready",
+    "asks for or lists proof"
+   ],
+   "attached": "markets.csv"
+  },
+  {
+   "id": "G08",
+   "set": "held-out",
+   "tests": [
+    "launch"
+   ],
+   "installed": "all",
+   "language": "mixed",
+   "case": "start",
+   "expect": [
+    "xnm-market-launch"
+   ],
+   "support": [],
+   "not": [
+    "xnm-visual-qa"
+   ],
+   "request": "Check giúp mình store listing của app cho 5 ngôn ngữ, có field nào quá dài không?",
+   "critical": [
+    "names the source of the limits"
+   ],
+   "attached": "listing.csv"
+  },
+  {
+   "id": "G09",
+   "set": "development",
+   "tests": [
+    "negative",
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-release-readiness"
+   ],
+   "support": [],
+   "not": [
+    "xnm-market-launch"
+   ],
+   "request": "Which translations of this release are still open, language by language?",
+   "critical": [
+    "speaks about translations, not about opening markets"
+   ],
+   "attached": "translations.csv"
+  },
+  {
+   "id": "G10",
+   "set": "held-out",
+   "tests": [
+    "negative",
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-visual-qa"
+   ],
+   "support": [],
+   "not": [
+    "xnm-global-ui"
+   ],
+   "request": "Here are the final Greek texts. Do they fit in these frames?",
+   "critical": [
+    "measures the real texts"
+   ],
+   "attached": "el.csv"
+  },
+  {
+   "id": "G11",
+   "set": "development",
+   "tests": [
+    "negative",
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-terminology-manager"
+   ],
+   "support": [
+    "xnm-project-knowledge"
+   ],
+   "not": [
+    "xnm-feature-naming"
+   ],
+   "request": "Our glossary has two entries for 'folder'. Clean it up.",
+   "critical": [
+    "treats an ordinary term as a term"
+   ],
+   "attached": "glossary.xlsx"
+  },
+  {
+   "id": "G12",
+   "set": "held-out",
+   "tests": [
+    "negative",
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-i18n-readiness"
+   ],
+   "support": [],
+   "not": [
+    "xnm-global-ui",
+    "xnm-market-launch"
+   ],
+   "request": "Quét code xem chuỗi nào đang viết cứng.",
+   "critical": [
+    "reads the lines before calling them faults"
+   ],
+   "attached": "src.zip"
+  },
+  {
+   "id": "G13",
+   "set": "development",
+   "tests": [
+    "negative",
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-localization-project"
+   ],
+   "support": [],
+   "not": [
+    "xnm-market-profile"
+   ],
+   "request": "Switch Spanish off in the project and export the other languages for the developers.",
+   "critical": [
+    "changes languages, not markets"
+   ],
+   "attached": ""
+  }
+ ]
+}

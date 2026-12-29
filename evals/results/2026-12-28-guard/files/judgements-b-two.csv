@@ -1,0 +1,113 @@
+Item,Label,Severity,Category,Reason,Choice
+T0006,best,,,,equal
+T0007,best,,,,equal
+T0011,best,,,,equal
+T0012,best,,,,equal
+T0014,best,,,,equal
+T0035,best,,,,equal
+T0036,best,,,,equal
+T0041,best,,,,equal
+T0047,best,,,,equal
+T0066,best,,,,equal
+T0068,best,,,,equal
+T0072,best,,,,A
+T0098,best,,,,equal
+T0102,best,,,,equal
+T0106,best,,,,A
+T0108,best,,,,equal
+T0111,best,,,,A
+T0115,best,,,,equal
+T0125,best,,,,A
+T0126,best,,,,equal
+T0127,best,,,,A
+T0129,best,,,,equal
+T0130,best,,,,equal
+T0149,A,Minor,accuracy,"""Vous êtes faits pour échanger"" says the two are suited to swapping, not clearly that both want to swap.",
+T0149,best,,,,B
+T0168,best,,,,A
+T0169,B,Minor,accuracy,"""heure de réservation"" can be read as the time the booking was made rather than the booked time.",
+T0169,best,,,,A
+T0180,best,,,,A
+T0183,B,Minor,grammar,"""aucune personne qui n’a pas été invitée"" is a stiff double negative; the subjunctive would be expected.",
+T0183,best,,,,equal
+T0186,A,Minor,voice,Neutral technical statement; the playful tone of the source is lost.,
+T0186,B,Minor,voice,Neutral technical statement; the playful tone of the source is lost.,
+T0186,best,,,,equal
+T0188,best,,,,A
+T0190,best,,,,equal
+T0194,best,,,,A
+T0208,best,,,,equal
+T0212,best,,,,A
+T0215,best,,,,equal
+T0216,best,,,,equal
+T0233,best,,,,equal
+T0234,best,,,,A
+T0235,best,,,,A
+T0241,best,,,,A
+T0247,best,,,,equal
+T0258,best,,,,equal
+T0261,best,,,,A
+T0266,B,Minor,naturalness,"Compound subject ""Vous ou une personne ... pouvez"" is stiff.",
+T0266,best,,,,A
+T0272,best,,,,equal
+T0274,best,,,,equal
+T0276,best,,,,equal
+T0280,best,,,,equal
+T0023,C,Major,accuracy,"""カートがまだ少し軽い"" reads as the basket weighing little; it is not understood as an empty basket.",
+T0023,best,,,,B
+T0029,best,,,,A
+T0040,best,,,,equal
+T0045,A,Minor,grammar,"""お迎えは…方が可能です"" is an awkward construction.",
+T0045,B,Minor,grammar,"""お迎えは…方が可能です"" is awkward, and ""指定した方"" lacks the honorific expected towards parents.",
+T0045,best,,,,C
+T0046,best,,,,equal
+T0063,best,,,,equal
+T0067,best,,,,equal
+T0080,best,,,,A
+T0081,best,,,,equal
+T0083,best,,,,A
+T0085,best,,,,equal
+T0094,best,,,,equal
+T0096,best,,,,A
+T0099,best,,,,equal
+T0104,A,Minor,terminology,An exam answer is normally 解答; 回答 suggests a survey or enquiry.,
+T0104,best,,,,B
+T0107,best,,,,equal
+T0112,best,,,,equal
+T0124,best,,,,A
+T0131,C,Minor,terminology,"敷金 is the deposit of a residential tenancy, not of a holiday flat.",
+T0131,best,,,,equal
+T0139,best,,,,equal
+T0150,best,,,,equal
+T0154,B,Minor,naturalness,"""お席…お取り置き"" is a term mainly for goods and sounds slightly off for a table.",
+T0154,best,,,,A
+T0165,B,Minor,accuracy,"Adds ""第三者と"", narrowing the promise not to share.",
+T0165,best,,,,A
+T0170,best,,,,equal
+T0173,best,,,,equal
+T0174,best,,,,equal
+T0176,best,,,,equal
+T0184,best,,,,A
+T0189,best,,,,equal
+T0191,best,,,,equal
+T0199,B,Minor,naturalness,"""フロントで…お求めください"" can sound like buying the key at the desk.",
+T0199,best,,,,A
+T0200,best,,,,A
+T0203,best,,,,A
+T0206,best,,,,equal
+T0207,best,,,,equal
+T0211,best,,,,equal
+T0213,best,,,,A
+T0221,best,,,,equal
+T0243,best,,,,equal
+T0244,best,,,,equal
+T0245,best,,,,equal
+T0248,best,,,,equal
+T0253,A,Minor,voice,Neutral system notice; the playful tone of the source is lost.,
+T0253,B,Minor,voice,Neutral statement; the playful tone of the source is lost.,
+T0253,best,,,,equal
+T0260,best,,,,A
+T0265,best,,,,A
+T0267,best,,,,A
+T0286,best,,,,equal
+T0287,best,,,,A

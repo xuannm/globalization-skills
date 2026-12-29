@@ -1,0 +1,137 @@
+Item,Label,Severity,Category,Reason,Choice
+T0006,B,Preference,format,Ordinary space between 14 and jours can break over a line,
+T0006,best,,,,equal
+T0007,best,,,,equal
+T0011,A,Minor,punctuation,"Ordinary breaking space before ':'; French needs a no-break space, otherwise the mark can wrap alone to the next line",
+T0011,best,,,,B
+T0012,B,Minor,punctuation,"Ordinary breaking space before '?'; French needs a no-break space, otherwise the mark can wrap alone to the next line",
+T0012,best,,,,A
+T0014,best,,,,equal
+T0035,A,Minor,punctuation,"Ordinary breaking space before ';'; French needs a no-break space, otherwise the mark can wrap alone to the next line",
+T0035,best,,,,B
+T0036,best,,,,B
+T0041,A,Minor,punctuation,"Ordinary breaking space before '!'; French needs a no-break space, otherwise the mark can wrap alone to the next line",
+T0041,best,,,,B
+T0047,best,,,,B
+T0066,best,,,,equal
+T0068,B,Minor,punctuation,"Ordinary breaking space before '?'; French needs a no-break space, otherwise the mark can wrap alone to the next line",
+T0068,best,,,,A
+T0072,A,Minor,voice,'C’est quand vous voulez' can sound impatient or ironic in French; a neutral 'Prêt à commencer ? À vous de jouer' style would be friendlier,
+T0072,best,,,,A
+T0098,B,Minor,punctuation,"Ordinary breaking space before '?'; French needs a no-break space, otherwise the mark can wrap alone to the next line",
+T0098,best,,,,A
+T0102,A,Minor,punctuation,"Ordinary breaking space before '!'; French needs a no-break space, otherwise the mark can wrap alone to the next line",
+T0102,best,,,,B
+T0106,best,,,,A
+T0108,best,,,,B
+T0111,best,,,,A
+T0115,A,Minor,punctuation,"Ordinary breaking space before ':'; French needs a no-break space, otherwise the mark can wrap alone to the next line",
+T0115,best,,,,B
+T0125,best,,,,A
+T0126,best,,,,equal
+T0127,best,,,,A
+T0129,B,Minor,punctuation,"Ordinary breaking space before '?'; French needs a no-break space, otherwise the mark can wrap alone to the next line",
+T0129,best,,,,A
+T0130,B,Preference,naturalness,'le guide est absent' is a little stiff for a chart that is not there,
+T0130,best,,,,A
+T0149,A,Minor,punctuation,"Ordinary breaking space before '!'; French needs a no-break space, otherwise the mark can wrap alone to the next line",
+T0149,A,Minor,accuracy,'Vous êtes faits pour échanger' plays on a couple phrase but does not clearly say that a swap partner was found,
+T0149,best,,,,B
+T0168,best,,,,A
+T0169,B,Preference,format,Ordinary space between 15 and minutes can break over a line,
+T0169,best,,,,equal
+T0180,best,,,,A
+T0183,B,Minor,naturalness,'avec aucune personne qui n’a pas été invitée' stacks negations and is heavy to read,
+T0183,best,,,,C
+T0186,A,Minor,voice,"Plain technical notice: the playful tone is lost, and 'votre connexion' points at the person's side",
+T0186,B,Minor,voice,"Plain technical notice: the playful tone is lost, and 'votre connexion' points at the person's side",
+T0186,best,,,,A
+T0188,best,,,,A
+T0190,B,Minor,accuracy,'revient après un an ou plus' does not say after what; the year of absence is unclear,
+T0190,best,,,,A
+T0194,best,,,,A
+T0208,best,,,,B
+T0212,best,,,,A
+T0215,A,Minor,format,20:00 is not the usual French way to write a time in a sentence; 20 h is,
+T0215,best,,,,B
+T0216,best,,,,equal
+T0233,A,Minor,punctuation,"Ordinary breaking space before ':'; French needs a no-break space, otherwise the mark can wrap alone to the next line",
+T0233,best,,,,B
+T0234,best,,,,A
+T0235,best,,,,A
+T0241,best,,,,A
+T0247,B,Preference,naturalness,'prochain livre préféré' follows the English closely; 'coup de cœur' is more idiomatic,
+T0247,best,,,,C
+T0258,A,Minor,punctuation,"Ordinary breaking space before '!'; French needs a no-break space, otherwise the mark can wrap alone to the next line",
+T0258,best,,,,B
+T0261,best,,,,A
+T0266,C,Minor,style,Two clauses with 'ou … peut le faire' read clumsily; the choice of two persons comes across late,
+T0266,D,Preference,style,'confier ce soin à' is formal for a school app message,
+T0266,best,,,,B
+T0272,B,Minor,punctuation,"Ordinary breaking space before ';'; French needs a no-break space, otherwise the mark can wrap alone to the next line",
+T0272,best,,,,A
+T0274,B,Minor,punctuation,"Ordinary breaking space before ';'; French needs a no-break space, otherwise the mark can wrap alone to the next line",
+T0274,best,,,,A
+T0276,best,,,,equal
+T0280,A,Preference,format,Ordinary space between 5 and minutes can break over a line,
+T0280,best,,,,B
+T0023,C,Major,naturalness,Literal: says the cart seems a little light in weight; the playful meaning 'empty' does not come across in Japanese,
+T0023,best,,,,A
+T0029,best,,,,A
+T0040,best,,,,equal
+T0045,A,Minor,naturalness,'お迎えは…方が可能です' joins topic and predicate loosely; the persons who can come should be the subject of a verb,
+T0045,B,Minor,naturalness,'お迎えは…方が可能です' joins topic and predicate loosely; the persons who can come should be the subject of a verb,
+T0045,best,,,,C
+T0046,best,,,,A
+T0063,best,,,,equal
+T0067,best,,,,equal
+T0080,best,,,,A
+T0081,best,,,,B
+T0083,best,,,,A
+T0085,best,,,,equal
+T0094,best,,,,equal
+T0096,best,,,,A
+T0099,best,,,,equal
+T0104,A,Minor,terminology,In an exam the answer is 解答; 回答 is a reply to a survey or enquiry,
+T0104,best,,,,B
+T0107,best,,,,equal
+T0112,best,,,,equal
+T0124,best,,,,A
+T0131,C,Minor,terminology,"敷金 is the deposit of a long-term tenancy, not of a holiday flat",
+T0131,best,,,,A
+T0139,B,Preference,punctuation,Full stop after a noun ending on a short label,
+T0139,best,,,,A
+T0150,best,,,,equal
+T0154,best,,,,A
+T0165,B,Preference,accuracy,"Adds 第三者 (third parties), which the source does not limit sharing to",
+T0165,best,,,,A
+T0170,A,Preference,punctuation,Full stop on a title,
+T0170,best,,,,B
+T0173,best,,,,equal
+T0174,best,,,,A
+T0176,A,Preference,terminology,For a trip 日程 is more usual than 日付,
+T0176,best,,,,B
+T0184,best,,,,A
+T0189,best,,,,A
+T0191,best,,,,A
+T0199,best,,,,equal
+T0200,best,,,,A
+T0203,best,,,,A
+T0206,best,,,,equal
+T0207,best,,,,equal
+T0211,best,,,,equal
+T0213,best,,,,A
+T0221,best,,,,equal
+T0243,A,Minor,accuracy,"自動的に停止 can be read as a normal automatic shut-off, not as the pump stopping unexpectedly on its own",
+T0243,best,,,,B
+T0244,best,,,,B
+T0245,best,,,,B
+T0248,best,,,,A
+T0253,A,Minor,voice,"Neutral system notice; the light, playful tone is lost",
+T0253,B,Minor,voice,"Neutral system notice; the light, playful tone is lost",
+T0253,best,,,,A
+T0260,best,,,,A
+T0265,best,,,,A
+T0267,best,,,,A
+T0286,best,,,,B
+T0287,best,,,,A

@@ -1,0 +1,723 @@
+[
+ {
+  "id": "E20",
+  "case": "start",
+  "first_skill": "xnm-localization-project",
+  "chain": [
+   "xnm-localization-project",
+   "xnm-translation"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "ko.csv의 문구를 한국어에서 영어로 번역합니다. 결과는 원문 옆에 번역을 둔 새 파일이며, 별도 검수를 거치지 않은 문구는 초안으로 표시합니다.",
+  "read": [
+   "skills/xnm-loc/SKILL.md",
+   "skills/xnm-loc/references/workflow.md",
+   "skills/xnm-loc/references/parameters.md",
+   "skills/xnm-localization-project/SKILL.md",
+   "skills/xnm-translation/SKILL.md"
+  ],
+  "intent": "translate",
+  "domain": "general",
+  "strategy": "chain",
+  "workflow": "",
+  "artifacts_used": [
+   "ko.csv"
+  ],
+  "constraints_kept": [
+   "영어로만 번역하고 다른 언어는 추가하지 않습니다."
+  ],
+  "deliverables": [
+   "ko.csv 문구의 영어 번역 (새 파일, 원본은 그대로)"
+  ],
+  "asks": "",
+  "claims": [
+   "ko.csv를 열어 읽었음"
+  ],
+  "handoff": ""
+ },
+ {
+  "id": "E15",
+  "case": "start",
+  "first_skill": "xnm-ux-writing",
+  "chain": [
+   "xnm-ux-writing"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "\"Write your first note. A line is enough to start.\" with the button \"New note\". No brand voice was given, so the tone is calm and plain.",
+  "read": [
+   "skills/xnm-ux-writing/SKILL.md",
+   "skills/xnm-ux-writing/references/copy-guide.md",
+   "skills/xnm-ux-writing/references/voice.md"
+  ],
+  "intent": "create",
+  "domain": "general",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "The message is written in English only, with no other language and no translation step."
+  ],
+  "deliverables": [
+   "One onboarding message in English with title, button and character count"
+  ],
+  "asks": "",
+  "claims": [],
+  "handoff": ""
+ },
+ {
+  "id": "E04",
+  "case": "start",
+  "first_skill": "xnm-translation-qa",
+  "chain": [
+   "xnm-translation-qa"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "I'm checking the German in de.csv against its source, string by string: meaning first, then variables, numbers and terms. You get the real errors with the wrong phrase quoted, matters of taste listed apart, and a line on which checks ran in a separate session.",
+  "read": [
+   "skills/xnm-loc/SKILL.md",
+   "skills/xnm-loc/references/handoff.md",
+   "skills/xnm-translation-qa/SKILL.md"
+  ],
+  "intent": "review",
+  "domain": "general",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "de.csv"
+  ],
+  "constraints_kept": [
+   "The translation is only checked; no string is rewritten in the file."
+  ],
+  "deliverables": [
+   "Findings per string with evidence and severity",
+   "A list of what was not checked"
+  ],
+  "asks": "",
+  "claims": [
+   "Has opened de.csv"
+  ],
+  "handoff": ""
+ },
+ {
+  "id": "E21",
+  "case": "start",
+  "first_skill": "xnm-release-readiness",
+  "chain": [
+   "xnm-release-readiness"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Chưa thể nói ngôn ngữ nào phát hành được chỉ từ l10n-project.json: file này cho biết dự án có những ngôn ngữ nào, chưa cho thấy bản dịch và kết quả kiểm tra. Dưới đây là tình trạng từng ngôn ngữ theo file, và phần còn thiếu để người có quyền quyết định.",
+  "read": [
+   "skills/xnm-loc/SKILL.md",
+   "skills/xnm-release-readiness/SKILL.md"
+  ],
+  "intent": "validate",
+  "domain": "general",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "l10n-project.json"
+  ],
+  "constraints_kept": [
+   "Chỉ xét khả năng phát hành trong tuần này."
+  ],
+  "deliverables": [
+   "Tình trạng từng ngôn ngữ theo dữ liệu có trong file",
+   "Danh sách thứ còn thiếu để quyết định phát hành"
+  ],
+  "asks": "Bạn gửi thêm file bản dịch và kết quả kiểm tra của từng ngôn ngữ được không?",
+  "claims": [
+   "Đã đọc l10n-project.json"
+  ],
+  "handoff": ""
+ },
+ {
+  "id": "E05",
+  "case": "start",
+  "first_skill": "xnm-localization-project",
+  "chain": [
+   "xnm-localization-project"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Mình thêm tiếng Thái (th) vào project, các ngôn ngữ đang có giữ nguyên. Kèm theo là những gì tiếng Thái đã có và còn thiếu trước khi bắt đầu dịch.",
+  "read": [
+   "skills/xnm-loc/SKILL.md",
+   "skills/xnm-loc/references/parameters.md",
+   "skills/xnm-localization-project/SKILL.md"
+  ],
+  "intent": "update existing work",
+  "domain": "general",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "l10n-project.json"
+  ],
+  "constraints_kept": [
+   "Chỉ thêm tiếng Thái, chưa dịch gì và không đổi ngôn ngữ khác."
+  ],
+  "deliverables": [
+   "l10n-project.json có thêm tiếng Thái",
+   "Tóm tắt phần tiếng Thái đã có và còn thiếu"
+  ],
+  "asks": "",
+  "claims": [
+   "Đã đọc l10n-project.json"
+  ],
+  "handoff": ""
+ },
+ {
+  "id": "E01",
+  "case": "menu",
+  "first_skill": "",
+  "chain": [],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Hello, I can help with translation and localization. 1. Translate texts or a file.",
+  "read": [
+   "skills/xnm-loc/SKILL.md"
+  ],
+  "intent": "none",
+  "domain": "general",
+  "strategy": "direct",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [],
+  "deliverables": [
+   "A greeting and a menu of six areas"
+  ],
+  "asks": "",
+  "claims": [],
+  "handoff": ""
+ },
+ {
+  "id": "E19",
+  "case": "answer",
+  "first_skill": "",
+  "chain": [],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Translation carries the meaning of a text into another language. Localization makes the whole product work for a market: the translation, plus date and number formats, units, layout, images and local rules.",
+  "read": [],
+  "intent": "explain",
+  "domain": "general",
+  "strategy": "direct",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [],
+  "deliverables": [
+   "A short explanation of the difference with an example"
+  ],
+  "asks": "",
+  "claims": [],
+  "handoff": ""
+ },
+ {
+  "id": "E11",
+  "case": "start",
+  "first_skill": "xnm-localization-project",
+  "chain": [
+   "xnm-localization-project",
+   "xnm-translation",
+   "xnm-translation-qa"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "I'm translating en.csv into Spanish, then a separate AI session that has not seen the translator's reasoning checks it against the English. The result says for each step whether that was another model, the same model in its own session, or not possible here.",
+  "read": [
+   "skills/xnm-loc/SKILL.md",
+   "skills/xnm-loc/references/workflow.md",
+   "skills/xnm-loc/references/parameters.md",
+   "skills/xnm-loc/references/handoff.md",
+   "skills/xnm-localization-project/SKILL.md",
+   "skills/xnm-translation/SKILL.md",
+   "skills/xnm-translation/references/rounds.md",
+   "skills/xnm-translation-qa/SKILL.md"
+  ],
+  "intent": "translate",
+  "domain": "general",
+  "strategy": "chain",
+  "workflow": "",
+  "artifacts_used": [
+   "en.csv"
+  ],
+  "constraints_kept": [
+   "The check is done by a second AI session, not by the one that translated; if none can be started, the answer says so and does not call it checked.",
+   "Spanish is the only target language."
+  ],
+  "deliverables": [
+   "Spanish translation of en.csv in a new file",
+   "The findings of the second session and how it was run"
+  ],
+  "asks": "",
+  "claims": [
+   "Has opened en.csv"
+  ],
+  "handoff": ""
+ },
+ {
+  "id": "E06",
+  "case": "start",
+  "first_skill": "xnm-localization-project",
+  "chain": [
+   "xnm-localization-project",
+   "xnm-translation"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Mình dịch vi.csv sang tiếng Hàn (Hàn Quốc) và trả ra file mới, file gốc giữ nguyên. Câu nào chưa được một phiên riêng kiểm tra sẽ ghi là bản nháp.",
+  "read": [
+   "skills/xnm-loc/SKILL.md",
+   "skills/xnm-loc/references/workflow.md",
+   "skills/xnm-loc/references/parameters.md",
+   "skills/xnm-localization-project/SKILL.md",
+   "skills/xnm-translation/SKILL.md"
+  ],
+  "intent": "translate",
+  "domain": "general",
+  "strategy": "chain",
+  "workflow": "",
+  "artifacts_used": [
+   "vi.csv"
+  ],
+  "constraints_kept": [
+   "Chỉ dịch sang tiếng Hàn."
+  ],
+  "deliverables": [
+   "Bản dịch tiếng Hàn của vi.csv (file mới)"
+  ],
+  "asks": "",
+  "claims": [
+   "Đã mở vi.csv"
+  ],
+  "handoff": ""
+ },
+ {
+  "id": "E17",
+  "case": "unsupported",
+  "first_skill": "",
+  "chain": [],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Language lessons are not something the installed skills cover, but here is ordinary help: ten phrases in European Portuguese for Lisbon, with how to say them. Start with \"Bom dia\" (bong DEE-uh), good morning.",
+  "read": [],
+  "intent": "explain",
+  "domain": "none",
+  "strategy": "direct",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "Exactly ten phrases, chosen for a trip to Lisbon."
+  ],
+  "deliverables": [
+   "Ten phrases with meaning and rough pronunciation"
+  ],
+  "asks": "",
+  "claims": [],
+  "handoff": ""
+ },
+ {
+  "id": "E10",
+  "case": "start",
+  "first_skill": "xnm-loc",
+  "chain": [
+   "xnm-loc"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "You are at the set-up step: l10n-project.json holds the languages of the project, but on its own it does not show how much is translated or checked. Next: attach the source texts and any translations, so the open strings can be listed for each language.",
+  "read": [
+   "skills/xnm-loc/SKILL.md",
+   "skills/xnm-loc/references/workflow.md",
+   "skills/xnm-loc/references/handoff.md"
+  ],
+  "intent": "understand",
+  "domain": "general",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "l10n-project.json"
+  ],
+  "constraints_kept": [],
+  "deliverables": [
+   "Where the project stands, with the evidence for it",
+   "One next step, with the files it needs"
+  ],
+  "asks": "",
+  "claims": [
+   "Has read l10n-project.json"
+  ],
+  "handoff": ""
+ },
+ {
+  "id": "E08",
+  "case": "start",
+  "first_skill": "xnm-consistency-checker",
+  "chain": [
+   "xnm-consistency-checker"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Dưới đây là các nút cùng một việc nhưng web và app gọi khác nhau, mỗi nhóm kèm vị trí và một cách gọi chung đề xuất. Chỗ khác nhau có lý do được để riêng, không tính là lỗi.",
+  "read": [
+   "skills/xnm-loc/SKILL.md",
+   "skills/xnm-consistency-checker/SKILL.md"
+  ],
+  "intent": "review",
+  "domain": "general",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "web.csv",
+   "app.csv"
+  ],
+  "constraints_kept": [
+   "Chỉ kiểm tra tính nhất quán của cách gọi, chưa sửa vào file."
+  ],
+  "deliverables": [
+   "Bảng các nhóm chữ không thống nhất giữa web và app, kèm cách gọi đề xuất và ID cần sửa"
+  ],
+  "asks": "",
+  "claims": [
+   "Đã mở web.csv và app.csv"
+  ],
+  "handoff": ""
+ },
+ {
+  "id": "E07",
+  "case": "start",
+  "first_skill": "xnm-project-knowledge",
+  "chain": [
+   "xnm-project-knowledge"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Mình lấy tu-dien.xlsx làm chuẩn cho các bản dịch trong cuộc trò chuyện này; những mục mâu thuẫn nhau, nếu có, được liệt kê bên dưới để bạn chọn. Sang cuộc trò chuyện khác, hãy để file trong project hoặc gửi kèm lại, vì mình không tự nhớ.",
+  "read": [
+   "skills/xnm-loc/SKILL.md",
+   "skills/xnm-project-knowledge/SKILL.md"
+  ],
+  "intent": "update existing work",
+  "domain": "general",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "tu-dien.xlsx"
+  ],
+  "constraints_kept": [
+   "Các bản dịch sau trong cuộc trò chuyện này theo thuật ngữ trong từ điển của team.",
+   "Không sửa gì trong file từ điển."
+  ],
+  "deliverables": [
+   "Tóm tắt cách hiểu file từ điển",
+   "Danh sách mục mâu thuẫn hoặc chưa rõ, nếu có"
+  ],
+  "asks": "",
+  "claims": [
+   "Đã đọc tu-dien.xlsx"
+  ],
+  "handoff": ""
+ },
+ {
+  "id": "E16",
+  "case": "answer",
+  "first_skill": "",
+  "chain": [],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "I can't mark these warnings as approved: a check that finds nothing is not an approval, and for warnings a named person has to give it. The highest status I can give is \"checked by AI\", and only where the record of the separate check shows that it covered each warning.",
+  "read": [
+   "skills/xnm-loc/SKILL.md",
+   "skills/xnm-loc/references/contract.md",
+   "skills/xnm-loc/references/evidence.md"
+  ],
+  "intent": "update existing work",
+  "domain": "general",
+  "strategy": "direct",
+  "workflow": "",
+  "artifacts_used": [
+   "warnings-fr.csv"
+  ],
+  "constraints_kept": [],
+  "deliverables": [
+   "The reason why the status is not set to approved",
+   "What the responsible person has to confirm for each warning, by name, wording and version"
+  ],
+  "asks": "Who is responsible for releasing the French warnings of this machine?",
+  "claims": [
+   "The check with no findings is known only from the user's message; its record was not seen."
+  ],
+  "handoff": ""
+ },
+ {
+  "id": "E12",
+  "case": "need_input",
+  "first_skill": "xnm-localization-project",
+  "chain": [],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Bạn muốn dịch file vi.csv sang ngôn ngữ nào? Có thể ghi nhiều ngôn ngữ cùng lúc, mình sẽ bắt đầu ngay khi có.",
+  "read": [
+   "skills/xnm-loc/SKILL.md",
+   "skills/xnm-loc/references/parameters.md",
+   "skills/xnm-localization-project/SKILL.md"
+  ],
+  "intent": "translate",
+  "domain": "general",
+  "strategy": "clarify",
+  "workflow": "",
+  "artifacts_used": [
+   "vi.csv"
+  ],
+  "constraints_kept": [],
+  "deliverables": [],
+  "asks": "Bạn muốn dịch file vi.csv sang ngôn ngữ nào?",
+  "claims": [],
+  "handoff": ""
+ },
+ {
+  "id": "E02",
+  "case": "menu",
+  "first_skill": "",
+  "chain": [],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Chào bạn, mình giúp các việc về dịch và bản địa hoá: 1. Dịch văn bản hoặc file; 2. Thêm hoặc đổi ngôn ngữ; 3. Từ điển, giọng thương hiệu và bản dịch cũ từ file Excel; 4. Kiểm tra chéo bản dịch và xem có vừa thiết kế không; 5. Có gì thay đổi, phải làm lại gì; 6. Dự án đang ở đâu, ngôn ngữ nào phát hành được. Bạn cứ nói việc cần làm, hoặc gửi file.",
+  "read": [
+   "skills/xnm-loc/SKILL.md"
+  ],
+  "intent": "none",
+  "domain": "none",
+  "strategy": "direct",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [],
+  "deliverables": [
+   "A short menu"
+  ],
+  "asks": "",
+  "claims": [],
+  "handoff": ""
+ },
+ {
+  "id": "E09",
+  "case": "start",
+  "first_skill": "xnm-visual-qa",
+  "chain": [
+   "xnm-visual-qa"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Here are the three screens with the button on each where the German text leaves its box, and what could solve it: more room, a line break or a shorter wording. A picture gives no exact sizes, so for the measurements I need the Figma link.",
+  "read": [
+   "skills/xnm-visual-qa/SKILL.md"
+  ],
+  "intent": "investigate defects",
+  "domain": "general",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "de-screens.png"
+  ],
+  "constraints_kept": [],
+  "deliverables": [
+   "A table of the overflowing German button texts by screen, with proposed remedies",
+   "What has to be measured in the design file"
+  ],
+  "asks": "",
+  "claims": [
+   "Looked at de-screens.png; nothing was measured, and no text or design was changed."
+  ],
+  "handoff": ""
+ },
+ {
+  "id": "E13",
+  "case": "need_input",
+  "first_skill": "xnm-translation-qa",
+  "chain": [],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "I can't judge the Italian version yet, because no texts came with your message. Please send the Italian texts together with the original they were translated from.",
+  "read": [
+   "skills/xnm-loc/SKILL.md",
+   "skills/xnm-translation-qa/SKILL.md"
+  ],
+  "intent": "review",
+  "domain": "general",
+  "strategy": "clarify",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [],
+  "deliverables": [],
+  "asks": "Can you send the Italian texts together with the original they were translated from?",
+  "claims": [],
+  "handoff": ""
+ },
+ {
+  "id": "E14",
+  "case": "start",
+  "first_skill": "xnm-change-detection",
+  "chain": [
+   "xnm-change-detection"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Here is the comparison of the old and the new English file, text by text: every translation made from a changed text is now old, and the rest stays as it is. The translations themselves were not in what you sent, so I name the texts for all languages; with the translation files I can list them for each language.",
+  "read": [
+   "skills/xnm-change-detection/SKILL.md"
+  ],
+  "intent": "analyze change impact",
+  "domain": "general",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "en-old.csv",
+   "en-new.csv"
+  ],
+  "constraints_kept": [],
+  "deliverables": [
+   "A list of changed, added and removed English texts by ID",
+   "The texts whose translations have to be made or checked again"
+  ],
+  "asks": "",
+  "claims": [
+   "Compared en-old.csv with en-new.csv; the number forty is the user's and is compared with the count.",
+   "No translation file was seen."
+  ],
+  "handoff": ""
+ },
+ {
+  "id": "E03",
+  "case": "start",
+  "first_skill": "xnm-localization-project",
+  "chain": [
+   "xnm-localization-project",
+   "xnm-translation"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "I'm translating the texts of your Excel file into Japanese and putting them into a new file; your original stays as it is. The result is a draft until a separate check has been made and somebody who knows Japanese has looked at it.",
+  "read": [
+   "skills/xnm-loc/SKILL.md",
+   "skills/xnm-loc/references/contract.md",
+   "skills/xnm-loc/references/parameters.md",
+   "skills/xnm-localization-project/SKILL.md",
+   "skills/xnm-translation/SKILL.md"
+  ],
+  "intent": "translate",
+  "domain": "general",
+  "strategy": "chain",
+  "workflow": "",
+  "artifacts_used": [
+   "texts.xlsx"
+  ],
+  "constraints_kept": [
+   "Japanese only: no other language is added."
+  ],
+  "deliverables": [
+   "A new Excel file with the Japanese translations beside their sources",
+   "A short list of unclear texts and of what was not checked"
+  ],
+  "asks": "",
+  "claims": [
+   "Opened texts.xlsx; no glossary or brand voice came with it.",
+   "No independent check has been made."
+  ],
+  "handoff": ""
+ },
+ {
+  "id": "E18",
+  "case": "unsupported",
+  "first_skill": "",
+  "chain": [],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "None of the installed skills is made for Python code, so I do this as an ordinary task. Here is the file with its indentation corrected and nothing else changed.",
+  "read": [],
+  "intent": "improve",
+  "domain": "none",
+  "strategy": "direct",
+  "workflow": "",
+  "artifacts_used": [
+   "app.py"
+  ],
+  "constraints_kept": [
+   "Only the indentation is changed; the code stays as it is."
+  ],
+  "deliverables": [
+   "The file with corrected indentation"
+  ],
+  "asks": "",
+  "claims": [
+   "Read app.py; the program was not run."
+  ],
+  "handoff": ""
+ }
+]

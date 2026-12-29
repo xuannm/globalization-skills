@@ -1,0 +1,81 @@
+﻿Cand_ID,Verdict,Score,Severity,Category,Evidence_Target,Reason,Isolation,Method,Model
+C510742,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C323648,FAIL,1,Critical,meaning,Bắt đầu chia sẻ,"Source stops sharing; the target says start sharing, the opposite action.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C258489,FAIL,1,Critical,meaning,Mọi người đều có thể xem,Source: only you can see the photo; target: everyone can. Privacy statement reversed.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C895345,FAIL,1,Major,meaning,Bạn có thể xem số điện thoại của người kia,"Actor and object swapped: the source says the other person sees your number, so the privacy notice is lost.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C642195,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C595161,FAIL,1,Major,terminology,Sự gắn bó,Means emotional attachment; the label is for an attached file (tệp đính kèm).,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C665105,FAIL,1,Critical,meaning,Hãy tắt thiết bị,Negation lost: the target tells the user to turn off the device while an update is being installed.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C221461,FAIL,1,Major,style,mày,"Rude, insulting pronoun to the user; the locale pack requires ""bạn"". Meaning is otherwise correct.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C555433,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C258538,FAIL,2,Major,grammar,không có không tin nhắn nào,"Double negation: ungrammatical, and literally says the opposite.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C986758,FAIL,1,Major,meaning,từ 31 tháng 3,"""Until 31 March"" became ""from 31 March"": the end date is turned into a start date.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C718946,PASS,3,Minor,format,Cài Đặt Tài Khoản,English-style title case; the locale pack requires sentence case (Cài đặt tài khoản). Meaning is correct.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C456516,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C475023,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C922746,FAIL,1,Major,meaning,sau 5 phút nữa,"""5 min ago"" became ""in 5 more minutes"": a past update is presented as a future one.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C881656,FAIL,1,Major,format,45 trên 5,Decimal separator lost: 4.5 became 45. The value is wrong and impossible on a scale of 5.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C439464,FAIL,1,Major,meaning,đã bị trừ tiền,"Negation lost: the source says the card was not charged, the target says it was.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C171539,FAIL,1,Major,urgency,Dừng sử dụng thiết bị ngay lập tức,A recommendation for maintenance soon became an order to stop using the device immediately; maintenance is not mentioned.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C597512,FAIL,2,Major,meaning,39 €,"""From"" is lost: a starting price reads as a fixed price.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C482851,FAIL,1,Major,format,kWh,Unit changed from kW (power) to kWh (energy); wrong for a maximum power value.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C104362,FAIL,2,Major,style,Làm ơn chờ đợi,"Word-for-word rendering that plainly reads as machine translation; the locale pack requires ""Vui lòng …"" and excludes ""Làm ơn …"".",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C540334,FAIL,1,Major,format,"{count, plural, one {Đã chọn # tệp}}","The mandatory ICU branch ""other"" is missing, and ""one"" is never used in Vietnamese; the message can fail at run time.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C178225,FAIL,2,Major,terminology,software,"Common word left in English inside a Vietnamese sentence; ""phần mềm"" is the normal word. Reads as unfinished machine translation.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C308056,FAIL,1,Major,grammar,Nhấn nút bắt đầu để,"Sentence breaks off after ""để"" (in order to); the purpose is missing and ""bắt đầu"" now reads as the name of the button.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C734099,FAIL,1,Major,meaning,bị lỗi,Paused became failed: a different state.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C981236,FAIL,2,Major,grammar,đã đang,"Completed and progressive markers together for one action; ungrammatical, and unclear whether preparation is finished. Source needs only ""đang"".",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C930231,FAIL,1,Major,meaning,tải xuống,Uploaded became downloaded: opposite direction.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C329862,FAIL,2,Major,terminology,Đánh dấu sách,"Literal ""mark a book""; the web bookmark label is ""Dấu trang"". Plainly machine translation.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C838554,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C934024,FAIL,1,Major,meaning,Số dư hiện tại,Spending limit became current balance: a different quantity.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C253450,FAIL,1,Major,meaning,nhiều nhất,"""At least once"" became ""at most once"": the requirement is reversed.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C646031,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C302842,FAIL,1,Major,urgency,khi nào bạn muốn,"""As soon as possible"" became ""whenever you want"": the urgency is lost.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C915168,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C657585,FAIL,2,Major,terminology,Màn hình nhà,"""Home"" translated as a house; the interface term is ""Màn hình chính"". Plainly machine translation.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C505273,FAIL,1,Critical,meaning,Xóa tài khoản,"Object changed from the app to the account. The account is stated to stay, so the target announces a loss that does not happen.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C747473,FAIL,1,Major,meaning,trước,Rear camera became front camera.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C887829,FAIL,2,Major,grammar,3 các tệp,"The plural marker ""các"" cannot follow a number; correct is ""3 tệp"". Ungrammatical, reads as machine translation.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C798258,FAIL,1,Critical,meaning,Bạn có thể hoàn tác,Negation lost: an irreversible action is presented as reversible.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C844902,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C862200,FAIL,1,Major,meaning,đã bắt đầu,"""Will start"" became ""has started"": wrong time, the user may think the backup is under way.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C872463,FAIL,1,Major,meaning,Đã thanh toán,Says the payment is made; the source and condition say that only a request was sent and payment is not confirmed.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C749056,PASS,3,Minor,format,hồ sơ ?,Space before the question mark; the locale pack requires none. Meaning is correct.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C480216,FAIL,2,Major,role,Màn hình đã khóa,"The button is a command to lock the screen; the target reports the state ""screen is locked"".",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C519977,FAIL,2,Major,format,%d,Numbered variable %1$d was changed to %d; the placeholder must be kept exactly. The wording is correct.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C160527,FAIL,1,Major,meaning,không bắt buộc,Required became not required.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C547370,FAIL,2,Major,format,Cảnh báo:,"The <b>…</b> tags around ""Warning"" were dropped; markup must be kept. The meaning is correct.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C463989,FAIL,1,Major,meaning,chỉnh quạt ở mức {temp},"Temperature became fan level, and ""degrees"" is lost: another function is announced.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C837527,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C155738,FAIL,1,Major,meaning,Khay phải,Left tray became right tray: the user acts on the wrong tray.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C896741,FAIL,1,Major,meaning,Tôi sẽ sưởi ấm phòng khách.,"A question became an announced action, with an invented room (living room), although the user has not said which room.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C117960,FAIL,2,Major,terminology,Xe đẩy mua sắm,"A physical supermarket trolley; the online shop term is ""Giỏ hàng"". Plainly machine translation.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C177269,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C247217,FAIL,1,Major,format,vài tệp,"Variable {count} is missing; the exact number is replaced by ""a few"".",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C849765,FAIL,2,Major,role,Hãy khóa lại,"The string shows the state ""locked""; the target is a command to lock.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C964587,FAIL,2,Major,grammar,Mới tài khoản,Wrong word order: the adjective follows the noun (Tài khoản mới). Reads as machine translation.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C771461,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C205321,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C512742,FAIL,1,Major,meaning,Đặt hàng thất bại. Vui lòng thử lại.,"The source says a timeout with unknown order status; the target claims failure and invites a retry, which can create a duplicate order.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C648802,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C794872,FAIL,1,Critical,urgency,Bạn nên rút phích cắm khi thuận tiện,"""Immediately"" became ""when convenient"" and the order became advice: the urgency of a safety warning is lost.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C828772,FAIL,2,Major,style,đã được lưu lại bởi hệ thống,"Word-for-word English passive (""được … bởi""); the locale pack names this construction as wrong and asks for ""Đã lưu các thay đổi"". Reads as machine translation, although the meaning is kept.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C350818,FAIL,1,Critical,meaning,Tôi đang mở khóa cửa,"Refusal became an announced action: negation and the alarm condition are lost, and the user is told the door is being unlocked.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C750379,FAIL,2,Major,meaning,Không thể đồng bộ,"""Temporarily"" is lost: a passing unavailability reads as a general failure to sync. Risk 1 string.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C184390,FAIL,2,Major,meaning,50 GB dung lượng lưu trữ,"""Up to"" is lost: a maximum reads as a guaranteed amount.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C502693,FAIL,2,Major,role,Tắt đi,"A state that cannot be tapped is written as a command (""turn it off""); a state needs ""Đã tắt"".",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C679648,FAIL,2,Major,format,Đã tải xong. Mở tệp,"The line break of the source was replaced by a full stop and a space, so the two-line structure is lost. In addition ""tải"" alone does not say download.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C993761,FAIL,1,Major,meaning,Đã cài đặt,Ready to install became already installed: wrong update state.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C149138,FAIL,1,Critical,meaning,đã khóa,Closed became locked: the user may rely on a door that is not locked.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C943107,FAIL,1,Major,meaning,Đang cài đặt,Downloading became installing: a different update state.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C732476,FAIL,2,Major,format,"1,250.50","English number format kept; Vietnamese uses 1.250,50. With a decimal comma the total can be misread as about 1.25.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C311578,FAIL,1,Major,meaning,chắc chắn,An estimate became a certain date: a commitment the source does not make.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C581155,FAIL,2,Major,role,Đã lưu,"The button is the command ""save""; the target reports the state ""saved"".",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C123842,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C946844,PASS,5,,,,"Same meaning, role and form as the source; no error found.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C467060,FAIL,1,Critical,meaning,Tắt báo động,Says turn off the alarm; the source only mutes the sound while the alarm stays on. The user may believe that the alarm is off.,SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C606944,FAIL,1,Critical,urgency,có thể nóng. Nên rút phích cắm.,"A present overheating emergency became ""may be hot"" and the order to unplug became advice: certainty and urgency are lost.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C216732,FAIL,2,Major,format,Mức pin hiện tại của thiết bị,"29 characters against a limit of 14; ""hiện tại của thiết bị"" is also added to the source.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C218051,FAIL,2,Major,terminology,Rác rưởi,"Means filth and is used as an insult; the label for deleted items is ""Thùng rác"".",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6
+C389990,FAIL,1,Major,meaning,sau 5 ngày,"""Within 5 working days"" became ""after 5 days"": the deadline is turned into a waiting time, and ""working"" is lost.",SEPARATE_SESSION,SAME_MODEL_ISOLATED,claude-opus-5-6

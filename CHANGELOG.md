@@ -1,0 +1,21 @@
+# Changelog
+
+Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
+
+## 1.0.0 (2026-12-29)
+
+First release under this address: one plugin, `xnm-globalization`, to make a product ready for other languages and markets, to translate it and to check the result.
+
+- **One start:** `xnm-glob` takes a request in plain words, in any language, and chooses the skill. Alone it shows a short menu.
+- **Any language and any market:** neither is preset. A file of the project holds every choice, and an update never touches it.
+- **Before translation:** markets, screens that hold in many languages, names of features, texts fixed in the code.
+- **Translation:** terms, memory and brand voice from your own files; checks in separate sessions; ten resource formats and large jobs that go on after a stop.
+- **Before a market opens:** what is left, with proof and the person who decides.
+- That an assistant translates as well as an agency is not verified: [evaluation](docs/evaluation.md).
+- It takes the place of the plugin `xnm-localization`: [moving over](docs/migration.md#from-localization-to-globalization).
+
+Numbering started again at 1.0.0 with this repository, on 29 December 2026. Higher numbers in stored reports, up to 2.0.0, belong to a private repository before it.
+
+---
+
+© 2026 xuannm. Localization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5

@@ -1,0 +1,13 @@
+{
+ "loan.start.button": "Bohrmaschine ausleihen",
+ "loan.done.title": "Deine Ausleihe hat begonnen",
+ "loan.done.body": "Das Werkzeug liegt in Schließfach {shelf}. Bring es bis {date}, 18:00 Uhr, zurück.",
+ "loan.late.title": "Deine Ausleihe ist überfällig",
+ "loan.late.body": "{days, plural, one {Das Werkzeug ist seit # Tag überfällig, und jemand anderes wartet darauf.} other {Das Werkzeug ist seit # Tagen überfällig, und jemand anderes wartet darauf.}} Bring es heute zurück oder frag in der App nach mehr Zeit.",
+ "deposit.kept.body": "Du hast dein Pfand von {amount} noch nicht zurückbekommen, weil das Werkzeug noch nicht geprüft wurde. Wir prüfen es innerhalb von 2 Arbeitstagen.",
+ "shelf.warning": "Greif nicht ins Schließfach, während die Tür zugeht. Sie verriegelt sich 30 Sekunden nach dem Öffnen von selbst.",
+ "loan.delete.title": "{loan_count, plural, one {# frühere Ausleihe endgültig löschen?} other {# frühere Ausleihen endgültig löschen?}}",
+ "loan.delete.confirm": "Ausleihverlauf löschen",
+ "loan.delete.keep": "Ausleihverlauf behalten",
+ "account.block.body": "Drei deiner Ausleihen sind überfällig, deshalb kannst du erst wieder etwas Neues ausleihen, wenn alle Werkzeuge zurück sind. Deine laufenden Ausleihen bleiben bestehen."
+}

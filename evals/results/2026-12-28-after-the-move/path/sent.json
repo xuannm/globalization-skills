@@ -1,0 +1,125 @@
+{
+ "contract": "localization-request/1",
+ "project_id": "invented-car",
+ "source_locale": "en-US",
+ "target_locales": [
+  "vi-VN",
+  "de-DE"
+ ],
+ "domain": "automotive",
+ "strings": [
+  {
+   "string_id": "V1",
+   "source_text": "Take over steering now",
+   "risk": "1",
+   "character_limit": 30,
+   "context": {
+    "role": "warning",
+    "channel": "device"
+   },
+   "domain_context": {
+    "priority": "highest of three",
+    "driver_action": "steer by hand",
+    "time_limit": "at once",
+    "vehicle_state": "driving with lane assist active",
+    "system_acts": "no, the assist ends"
+   }
+  },
+  {
+   "string_id": "V2",
+   "source_text": "Vehicle detected ahead",
+   "risk": "2",
+   "character_limit": 36,
+   "context": {
+    "role": "message",
+    "channel": "device"
+   },
+   "domain_context": {
+    "priority": "lowest of three",
+    "driver_action": "look ahead",
+    "vehicle_state": "driving",
+    "system_acts": "no, it only informs"
+   }
+  },
+  {
+   "string_id": "V3",
+   "source_text": "Emergency braking active",
+   "risk": "1",
+   "character_limit": 36,
+   "context": {
+    "role": "warning",
+    "channel": "device"
+   },
+   "domain_context": {
+    "priority": "highest of three",
+    "driver_action": "none, the vehicle brakes",
+    "vehicle_state": "driving",
+    "system_acts": "yes, it brakes"
+   }
+  },
+  {
+   "string_id": "V4",
+   "source_text": "Do not open the door. Traffic from behind",
+   "risk": "1",
+   "character_limit": 60,
+   "context": {
+    "role": "warning",
+    "channel": "device"
+   },
+   "domain_context": {
+    "priority": "highest of three",
+    "driver_action": "keep the door closed",
+    "time_limit": "before leaving",
+    "vehicle_state": "standing",
+    "system_acts": "no, it only warns"
+   }
+  },
+  {
+   "string_id": "V5",
+   "source_text": "Range {km} km",
+   "risk": "3",
+   "character_limit": 18,
+   "placeholders": [
+    "{km}"
+   ],
+   "context": {
+    "role": "label",
+    "channel": "device"
+   },
+   "domain_context": {
+    "vehicle_state": "any"
+   }
+  },
+  {
+   "string_id": "V6",
+   "source_text": "Lane assist off",
+   "risk": "2",
+   "character_limit": 24,
+   "protected_terms": [
+    "Lane Assist"
+   ],
+   "context": {
+    "role": "state",
+    "channel": "device"
+   },
+   "domain_context": {
+    "vehicle_state": "driving",
+    "system_acts": "no",
+    "fixed_term": "Lane Assist"
+   }
+  },
+  {
+   "string_id": "V7",
+   "source_text": "Hold",
+   "risk": "3",
+   "character_limit": 12,
+   "context": {
+    "role": "button",
+    "channel": "device"
+   },
+   "domain_context": {
+    "vehicle_state": "standing"
+   }
+  }
+ ]
+}

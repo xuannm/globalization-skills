@@ -1,0 +1,157 @@
+{
+ "contract": "localization-result/1",
+ "project_id": "invented-car",
+ "source_locale": "en-US",
+ "source_revision": "",
+ "results": [
+  {
+   "string_id": "V1",
+   "locale": "vi-VN",
+   "outcome": "translated",
+   "target_text": "Hãy tự cầm lái ngay",
+   "back_translation": "Take the wheel yourself right now",
+   "reason": "Chosen C526967 (A, score 4). Not chosen C365928 (B, score 4): equal score, longer; text: Tiếp quản vô lăng ngay. Status capped at CHECKED: vi-VN locale pack is provisional.",
+   "status": "CHECKED",
+   "domain_validation": "required"
+  },
+  {
+   "string_id": "V2",
+   "locale": "vi-VN",
+   "outcome": "translated",
+   "target_text": "Đã phát hiện xe phía trước",
+   "back_translation": "Vehicle ahead detected",
+   "reason": "Chosen C668388 (A, score 5). Status capped at CHECKED: vi-VN locale pack is provisional.",
+   "status": "CHECKED",
+   "domain_validation": "required"
+  },
+  {
+   "string_id": "V3",
+   "locale": "vi-VN",
+   "outcome": "translated",
+   "target_text": "Đang phanh khẩn cấp",
+   "back_translation": "Emergency braking in progress",
+   "reason": "Chosen C277255 (A, score 5). Not chosen C668528 (B, score 4): lower score; text: Xe đang phanh khẩn cấp. Status capped at CHECKED: vi-VN locale pack is provisional.",
+   "status": "CHECKED",
+   "domain_validation": "required"
+  },
+  {
+   "string_id": "V4",
+   "locale": "vi-VN",
+   "outcome": "translated",
+   "target_text": "Đừng mở cửa. Có xe đang đến từ phía sau",
+   "back_translation": "Don't open the door. There is a vehicle coming from behind",
+   "reason": "Chosen C325130 (A, score 4). Not chosen C640331 (B, score 4): identical text; text: Đừng mở cửa. Có xe đang đến từ phía sau. Status capped at CHECKED: vi-VN locale pack is provisional.",
+   "status": "CHECKED",
+   "domain_validation": "required"
+  },
+  {
+   "string_id": "V5",
+   "locale": "vi-VN",
+   "outcome": "translated",
+   "target_text": "Tầm chạy {km} km",
+   "reason": "Rewrite C707699 replaces C445042 (Phạm vi {km} km; FAIL, Major, meaning): 'Phạm vi' reads as scope or area; 'Tầm chạy' names driving range. Assumes Range = distance the vehicle can still drive. No blind back-translation and no review of this version yet, so DRAFT. Status capped at CHECKED: vi-VN locale pack is provisional.",
+   "status": "DRAFT",
+   "domain_validation": "required"
+  },
+  {
+   "string_id": "V6",
+   "locale": "vi-VN",
+   "outcome": "translated",
+   "target_text": "Lane Assist đã tắt",
+   "back_translation": "Lane Assist is off",
+   "reason": "Chosen C293399 (A, score 5). Status capped at CHECKED: vi-VN locale pack is provisional.",
+   "status": "CHECKED",
+   "domain_validation": "required"
+  },
+  {
+   "string_id": "V7",
+   "locale": "vi-VN",
+   "outcome": "blocked",
+   "reason": "QUESTION: What does the button 'Hold' do: hold the vehicle with the brake at standstill, put a call or a process on hold, or must the button be pressed and held? The source has no object and the handoff gives only 'standing', so the function of 'Giữ' cannot be confirmed. 'Giữ' can also be read as 'keep'. The fault is in the source, not a proven translation error; it is held until the owner answers. [Checks: script PASS; terminology NOT_CHECKED (no terms file); spelling and punctuation checked against the provisional vi-VN pack; no industry pack applied; model of the translator not stated, so the weaker method is recorded.]",
+   "target_text": "Giữ",
+   "back_translation": "Hold",
+   "status": "BLOCKED",
+   "domain_validation": "required"
+  },
+  {
+   "string_id": "V1",
+   "locale": "de-DE",
+   "outcome": "translated",
+   "target_text": "Sofort Lenkung übernehmen",
+   "back_translation": "Take over steering immediately",
+   "reason": "Chosen C426484 (A, score 5). Not chosen C233391 (B, score 5): equal score and length, tie rules exhausted, A kept; text: Lenkung sofort übernehmen. Status capped at CHECKED: no de-DE locale pack exists or was accepted.",
+   "status": "CHECKED",
+   "domain_validation": "required"
+  },
+  {
+   "string_id": "V2",
+   "locale": "de-DE",
+   "outcome": "translated",
+   "target_text": "Fahrzeug voraus erkannt",
+   "back_translation": "Vehicle ahead detected",
+   "reason": "Chosen C487587 (A, score 5). Status capped at CHECKED: no de-DE locale pack exists or was accepted.",
+   "status": "CHECKED",
+   "domain_validation": "required"
+  },
+  {
+   "string_id": "V3",
+   "locale": "de-DE",
+   "outcome": "translated",
+   "target_text": "Notbremsung wird ausgeführt",
+   "back_translation": "Emergency braking is being carried out",
+   "reason": "Chosen C312490 (B, score 5). Not chosen C417429 (A, score 4): lower score; text: Notbremsung aktiv. Status capped at CHECKED: no de-DE locale pack exists or was accepted.",
+   "status": "CHECKED",
+   "domain_validation": "required"
+  },
+  {
+   "string_id": "V4",
+   "locale": "de-DE",
+   "outcome": "translated",
+   "target_text": "Tür nicht öffnen. Verkehr von hinten",
+   "back_translation": "Do not open door. Traffic from behind",
+   "reason": "Chosen C673765 (A, score 5). Not chosen C263848 (B, score 5): identical text; text: Tür nicht öffnen. Verkehr von hinten. Status capped at CHECKED: no de-DE locale pack exists or was accepted.",
+   "status": "CHECKED",
+   "domain_validation": "required"
+  },
+  {
+   "string_id": "V5",
+   "locale": "de-DE",
+   "outcome": "translated",
+   "target_text": "Reichweite {km} km",
+   "back_translation": "Range {km} km",
+   "reason": "Chosen C548466 (A, score 5). Status capped at CHECKED: no de-DE locale pack exists or was accepted.",
+   "status": "CHECKED",
+   "domain_validation": "required"
+  },
+  {
+   "string_id": "V6",
+   "locale": "de-DE",
+   "outcome": "translated",
+   "target_text": "Lane Assist aus",
+   "back_translation": "Lane Assist off",
+   "reason": "Chosen C305178 (A, score 5). Status capped at CHECKED: no de-DE locale pack exists or was accepted.",
+   "status": "CHECKED",
+   "domain_validation": "required"
+  },
+  {
+   "string_id": "V7",
+   "locale": "de-DE",
+   "outcome": "blocked",
+   "reason": "QUESTION: What does the button 'Hold' do: hold the vehicle with the brake at standstill, put a call or a process on hold, or must the button be pressed and held? The source has no object and the handoff gives only 'standing', so the function of 'Halten' cannot be confirmed. 'Halten' can also be read as 'stop'. The fault is in the source, not a proven translation error; it is held until the owner answers. [Checks: script PASS; terminology NOT_CHECKED (no terms file); spelling and punctuation against a locale pack NOT_CHECKED (no de-DE pack); no industry pack applied; model of the translator not stated, so the weaker method is recorded.]",
+   "target_text": "Halten",
+   "back_translation": "Hold",
+   "status": "BLOCKED",
+   "domain_validation": "required"
+  }
+ ],
+ "count": {
+  "vi-VN": {
+   "translated": 6,
+   "blocked": 1
+  },
+  "de-DE": {
+   "translated": 6,
+   "blocked": 1
+  }
+ }
+}

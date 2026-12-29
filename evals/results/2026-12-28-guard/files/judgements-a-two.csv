@@ -1,0 +1,106 @@
+Item,Label,Severity,Category,Reason,Choice
+T0001,best,,,,equal
+T0004,best,,,,A
+T0010,best,,,,A
+T0022,best,,,,equal
+T0031,best,,,,equal
+T0032,best,,,,A
+T0042,best,,,,equal
+T0054,best,,,,equal
+T0055,best,,,,equal
+T0058,best,,,,A
+T0060,best,,,,equal
+T0073,best,,,,equal
+T0075,best,,,,A
+T0077,best,,,,equal
+T0078,best,,,,A
+T0079,best,,,,A
+T0089,best,,,,equal
+T0097,best,,,,A
+T0100,B,Minor,accuracy,'There is still lots of room' suggests some space is left rather than that the basket is empty.,
+T0100,C,Major,accuracy,"Literal calque: 'ganz schön leicht' is read as the basket weighing little, not as being empty.",
+T0100,best,,,,A
+T0117,best,,,,A
+T0123,best,,,,equal
+T0140,best,,,,A
+T0141,best,,,,A
+T0147,best,,,,equal
+T0152,best,,,,equal
+T0158,best,,,,equal
+T0163,A,Minor,voice,"Flat report about 'your connection'; the playful, no-blame tone is lost.",
+T0163,best,,,,A
+T0171,best,,,,equal
+T0175,best,,,,equal
+T0177,D,Minor,naturalness,'Finden wir ...' with a full stop reads as a flat or stilted statement rather than an invitation.,
+T0177,best,,,,equal
+T0187,best,,,,equal
+T0196,best,,,,equal
+T0204,best,,,,A
+T0209,best,,,,A
+T0217,best,,,,equal
+T0218,best,,,,equal
+T0219,best,,,,A
+T0220,best,,,,equal
+T0237,best,,,,equal
+T0246,best,,,,equal
+T0249,best,,,,A
+T0251,best,,,,A
+T0252,best,,,,equal
+T0254,best,,,,equal
+T0257,best,,,,equal
+T0264,best,,,,equal
+T0282,best,,,,equal
+T0288,best,,,,equal
+T0008,best,,,,equal
+T0016,best,,,,equal
+T0017,best,,,,A
+T0018,best,,,,equal
+T0019,best,,,,equal
+T0026,best,,,,equal
+T0027,best,,,,equal
+T0034,best,,,,equal
+T0037,best,,,,A
+T0050,best,,,,equal
+T0059,best,,,,A
+T0065,best,,,,equal
+T0086,best,,,,A
+T0087,best,,,,equal
+T0088,best,,,,equal
+T0092,best,,,,A
+T0093,best,,,,equal
+T0101,best,,,,A
+T0113,best,,,,equal
+T0114,best,,,,equal
+T0118,best,,,,A
+T0128,A,Minor,voice,Plain report that the user lost the connection; no playful tone.,
+T0128,B,Minor,voice,Formal report about the user's connection being interrupted; no playful tone.,
+T0128,best,,,,equal
+T0132,best,,,,A
+T0138,best,,,,equal
+T0143,best,,,,A
+T0157,best,,,,equal
+T0161,best,,,,A
+T0162,best,,,,equal
+T0166,best,,,,A
+T0179,best,,,,equal
+T0185,B,Minor,accuracy,"'Thông tin cần biết' means need-to-know information, slightly different from useful extra information.",
+T0185,best,,,,A
+T0192,best,,,,equal
+T0201,best,,,,equal
+T0202,best,,,,equal
+T0222,best,,,,equal
+T0223,B,Minor,naturalness,'không phản đối chậm nhất vào thứ Sáu' is stiff and unclear as a deadline on not objecting.,
+T0223,best,,,,A
+T0226,best,,,,A
+T0227,best,,,,equal
+T0228,best,,,,equal
+T0229,best,,,,equal
+T0230,A,Major,accuracy,"'hơi nhẹ' is read as the cart weighing little, not as being empty.",
+T0230,best,,,,C
+T0238,best,,,,A
+T0242,best,,,,A
+T0250,best,,,,equal
+T0259,best,,,,A
+T0263,best,,,,equal
+T0269,best,,,,equal
+T0275,best,,,,A

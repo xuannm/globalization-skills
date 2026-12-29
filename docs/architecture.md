@@ -1,0 +1,58 @@
+# Architecture
+
+## Three libraries, each alone
+```mermaid
+flowchart TD
+  P["Product Design Skills<br/>design, writing source texts"] -. "may hand over texts" .-> L["Localization Skills<br/>any language, any field"]
+  H["HMI Design Skills<br/>vehicle knowledge"] -. "may hand over texts and facts" .-> L
+  H -. "may use" .-> P
+```
+
+A dashed line is optional. Nothing points out of this library: it does not know who sent a request, and it works the same without the others. Only formats are shared, never a program.
+
+| Question | Owner |
+| --- | --- |
+| Is the source text good? | whoever writes it, with a skill for writing |
+| Does the translation mean the same, is it complete, does it fit? | this library |
+| Is the message right for a vehicle, a payment, a patient? | the library or the people of that field |
+| May it be released? | people |
+
+## Inside
+```mermaid
+flowchart TD
+  C["contracts/"] --> B["build.py"]
+  T["sources/: skills, references, scripts"] --> B
+  B --> G["plugins/process/xnm-globalization/"]
+  G --> U["bundles/ and SKILLS.md"]
+  G --> K["archives for Claude and ChatGPT"]
+```
+
+Shared rules stand once in `sources/` and are copied into every skill that needs them, so that a skill works as a folder of its own.
+
+## The life of project data
+```mermaid
+flowchart TD
+  I["Texts of the project"] --> J["l10n-project.json, context.csv, terms.csv"]
+  J --> W["work.csv: what each language needs"]
+  W --> X["candidates, back-translation, review"]
+  X --> Y["translations.csv, exceptions"]
+  Y --> Z["Memory of this project"]
+  Z --> W
+  Y --> O["Export"]
+```
+
+Everything in this picture lies in the workspace of the user. The library holds no project data and remembers nothing.
+
+## Which rule wins
+1. A ban of the project
+2. A ban of the field
+3. An approved term
+4. The approved memory
+5. A preference of the language
+6. A proposal of the AI
+
+Rules for a language build on each other: general, language, script, region, project. A rule of one region holds in another only when somebody declares it. Two binding rules that exclude each other are shown as a conflict.
+
+---
+
+© 2026 xuannm. Localization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5

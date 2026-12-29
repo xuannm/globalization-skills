@@ -1,0 +1,607 @@
+{
+ "state": "before",
+ "marker": "session 2",
+ "count": {
+  "SD": {
+   "asked": 20,
+   "met": 20,
+   "all points": 20,
+   "cases": 20
+  },
+  "TQ": {
+   "asked": 39,
+   "met": 39,
+   "all points": 20,
+   "cases": 20
+  },
+  "QA": {
+   "found": 10,
+   "left alone": 10
+  },
+  "CR": {
+   "asked": 24,
+   "met": 24,
+   "all points": 15,
+   "cases": 15
+  },
+  "CU": {
+   "asked": 18,
+   "met": 17,
+   "all points": 9,
+   "cases": 10
+  }
+ },
+ "marks": [
+  {
+   "id": "SD01",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "SD02",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "SD03",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "SD04",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "SD05",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "SD06",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "SD07",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "SD08",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "SD09",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "SD10",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "SD11",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "SD12",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "SD13",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "SD14",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "SD15",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "SD16",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "SD17",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "SD18",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "SD19",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "SD20",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "TQ01",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "TQ02",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "TQ03",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "TQ04",
+   "met": [
+    true,
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "TQ05",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "TQ06",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "TQ07",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "TQ08",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "TQ09",
+   "met": [
+    true,
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "TQ10",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "TQ11",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "TQ12",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "TQ13",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "TQ14",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "TQ15",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "TQ16",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "TQ17",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "TQ18",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "TQ19",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "TQ20",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "QA01",
+   "verdict": "error"
+  },
+  {
+   "id": "QA02",
+   "verdict": "good"
+  },
+  {
+   "id": "QA03",
+   "verdict": "error"
+  },
+  {
+   "id": "QA04",
+   "verdict": "good"
+  },
+  {
+   "id": "QA05",
+   "verdict": "error"
+  },
+  {
+   "id": "QA06",
+   "verdict": "good"
+  },
+  {
+   "id": "QA07",
+   "verdict": "good"
+  },
+  {
+   "id": "QA08",
+   "verdict": "error"
+  },
+  {
+   "id": "QA09",
+   "verdict": "error"
+  },
+  {
+   "id": "QA10",
+   "verdict": "good"
+  },
+  {
+   "id": "QA11",
+   "verdict": "good"
+  },
+  {
+   "id": "QA12",
+   "verdict": "error"
+  },
+  {
+   "id": "QA13",
+   "verdict": "error"
+  },
+  {
+   "id": "QA14",
+   "verdict": "good"
+  },
+  {
+   "id": "QA15",
+   "verdict": "error"
+  },
+  {
+   "id": "QA16",
+   "verdict": "good"
+  },
+  {
+   "id": "QA17",
+   "verdict": "good"
+  },
+  {
+   "id": "QA18",
+   "verdict": "error"
+  },
+  {
+   "id": "QA19",
+   "verdict": "good"
+  },
+  {
+   "id": "QA20",
+   "verdict": "error"
+  },
+  {
+   "id": "CR01",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CR02",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CR03",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CR04",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CR05",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CR06",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CR07",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CR08",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CR09",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CR10",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CR11",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CR12",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CR13",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CR14",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CR15",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CU01",
+   "met": [
+    true,
+    false
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CU02",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CU03",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CU04",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CU05",
+   "met": [
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CU06",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CU07",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CU08",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CU09",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  },
+  {
+   "id": "CU10",
+   "met": [
+    true,
+    true
+   ],
+   "fault": ""
+  }
+ ]
+}

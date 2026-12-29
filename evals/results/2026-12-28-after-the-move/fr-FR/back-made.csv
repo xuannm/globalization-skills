@@ -1,0 +1,91 @@
+﻿Key,Back_EN,Ambiguity
+C740116,Battery: {level}%,
+C422807,Risk of overheating. Unplugging advised.,"""Débranchement"" could mean unplugging or disconnecting."
+C281103,Current balance,
+C584179,Stop the appliance immediately,"""Arrêtez"" can mean stop or switch off; ""appareil"" can mean appliance or device."
+C356689,Intensive wash,
+C663156,Account Settings,"Capitalisation error: title case is not used in French (""Paramètres du compte"")."
+C920890,€39,
+C124617,The function remains disabled at the next restart,"Unclear whether it stays disabled until, or also after, the next restart."
+C980581,Update in 5 min,Can mean the update starts in 5 min or something is updated in 5 min.
+C402634,Turn off the alarm,"""Désactiver"" can mean turn off, disable or disarm; ""alarme"" can be an alarm system or an alert. Infinitive."
+C731779,Rating: 45 out of 5,"The value exceeds the maximum of the scale. ""Note"" can mean rating, score or grade."
+C281008,Storage limit changed,
+C537915,Current temperature,
+C845116,Software update available,"Language error: English word ""software"" left in the French, instead of ""logiciel"" / ""mise à jour logicielle""."
+C964021,The backup will finish at 22:00,"""Sauvegarde"" can mean backup or save. Time written 22:00 rather than the usual French ""22 h"" / ""22 h 00""."
+C433553,Rating: 4.5 out of 5,"""Note"" can mean rating, score or grade."
+C547249,The payment failed,
+C361926,Battery level,
+C424521,Estimated delivery date,
+C548110,Charging in progress,"""Recharge"" can mean charging (battery) or a top-up/reload."
+C487536,The update has been installed,"Grammar error: ""installé"" should agree in the feminine (""installée"")."
+C551109,Password,
+C869949,Screen locked,"State, not a command."
+C999322,Word of passage,"Not the standard term; ""mot de passe"" is the French for password. Probable spelling/wording error."
+C803227,Lock the screen,Infinitive: command or name of an action.
+C878181,"{count, plural, one {# file selected}}","The plural structure has only the ""one"" branch; there is no ""other"" branch."
+C152892,The settings is saved,"Grammar error: plural subject with singular verb (""est"" should be ""sont"")."
+C212748,Files deleted,"Grammar error: ""supprimé"" should be plural (""supprimés""). Unclear whether one or several files."
+C762740,Two-step verification unavailable,"""Validation"" can mean verification or validation/confirmation."
+C587634,Guaranteed delivery date,
+C307560,Turn off the appliance,"""Appareil"" can mean appliance or device."
+C365807,Turn off,"""Désactiver"" can mean turn off, disable or deactivate. Infinitive, no object."
+C653532,Update installed,
+C118488,Optional field,
+C969953,Purchase cart,"Unusual wording in fr-FR (usually ""panier""); ""chariot"" is a physical trolley."
+C420591,"{count, plural, one {# file selected} other {# files selected}}",
+C756186,Your account is locked,
+C646242,Available when the appliance is off,"""Appareil"" can mean appliance or device; ""éteint"" can be a state (off) or a completed action (switched off)."
+C241503,I am setting the ventilation to {temp},"""Règle"" can be present in progress or habitual. ""Ventilation"" can mean fan or ventilation; a temperature-like variable is odd with it."
+C504388,Go to the settings,"Grammar error: ""à les"" must contract to ""aux""."
+C398093,Save your work whenever you like,"""Quand vous le souhaitez"" means at any time you wish."
+C588200,Update download in progress,
+C480937,Guaranteed battery life in real conditions,"""Autonomie"" can mean battery life, range or autonomy. States a guarantee."
+C690289,Required field,
+C475510,Which room do you want to heat?,"""Pièce"" can also mean part or coin; with ""chauffer"" room is the likely reading."
+C259647,Turn on,"""Activer"" can mean turn on, enable or activate. Infinitive, no object."
+C666940,Off,"State: ""désactivé"" can mean off, disabled or deactivated. Masculine singular."
+C770940,Turn off,"""Désactiver"" can mean turn off, disable or deactivate. Infinitive, no object."
+C428709,Payment request sent,
+C989458,Order failed. Try again.,"""Commande"" can mean order (purchase) or command. ""Commande échouée"" is unidiomatic (""La commande a échoué"")."
+C122890,Door locked,"State, not a command."
+C882967,I am heating the living room.,Present tense: in progress or habitual.
+C744568,Payment made,Can also be read as payment completed.
+C259445,Bookmark (as for a physical book),"Spelling error: ""marque-livre"" is not the standard word (""marque-page"" / ""signet""). Literally ""book-mark""."
+C469730,Maximum power: 2 kWh,"kWh is a unit of energy, not of power (kW)."
+C854488,Charging in progress,"""Recharge"" can mean charging (battery) or a top-up/reload."
+C993018,I am unlocking the door,Present tense: in progress or habitual.
+C376476,Do not close the application during the update,
+C403301,Download complete. Open the file,Final full stop missing although the first sentence has one.
+C385831,Remember to replace the filter,
+C477362,Download paused,
+C945442,Remember to unplug the appliance,"""Débrancher"" can mean unplug or disconnect; ""appareil"" can mean appliance or device."
+C365005,Your account is locked,"Informal address (""ton"")."
+C237588,Download error,
+C788554,Warning: storage full,"""Attention"" can mean warning, caution or attention."
+C197871,Replace the filter now,
+C780386,Arrival in %d min,
+C760905,Delete the profile?,Punctuation error: space missing before the question mark.
+C301581,Keep the appliance plugged in during the cycle,"""Branché"" can mean plugged in or connected; ""appareil"" can mean appliance or device."
+C143117,You can close the application during the update,
+C183976,Lock,Infinitive: command or name of an action; no object.
+C384097,Start sharing,Infinitive: command or name of an action.
+C447472,50 GB of storage,
+C343478,Remaining files,
+C433028,Front camera,
+C770287,House screen,"Unnatural wording: literally the screen of a house; not the usual term for a home screen (""écran d’accueil"")."
+C293504,Right tray empty,"""Bac"" can mean tray, bin, drawer or tank."
+C881739,Update installation in progress,
+C824093,Synchronisation unavailable,
+C956279,Two-step verification turned off,"""Désactivée"" can mean turned off or disabled; state or completed action. ""Validation"" can mean verification or validation."
+C604878,Rubbish,"""Ordures"" means refuse/garbage; no article or context."
+C209205,Your order is in prepare,"Grammar error: ""en préparer"" is not possible (should be ""en préparation"" or ""en train d’être préparée"")."
+C925188,Please wait,"Unidiomatic and punctuation missing: literally ""If you please wait""; ""Veuillez patienter"" is usual."
+C614555,Press the button to start,"Grammar error: ""la bouton"" should be ""le bouton"". ""Démarrer"" may refer to the user or the device starting."
+C317044,Please wait,
+C817426,Automatic storage cleaning,"""Nettoyage"" can mean cleaning or clean-up."
+C788842,Screen locked,"State, not a command."
+C418420,Weekend schedule,"""Horaire"" can mean schedule, timetable or hours. ""Fin de semaine"" is Canadian usage for weekend; in fr-FR it can mean the end of the working week."
+C831393,Saved,"""Enregistré"" can mean saved, recorded or registered."
+C634429,Attachment,"Not the standard word for a file attachment (""pièce jointe""); ""attachement"" means emotional attachment or the act of fastening."

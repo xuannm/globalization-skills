@@ -1,0 +1,401 @@
+{
+ "about": "Requests about the project's own files, languages, markets, and comparing translations. Written before any run. All material is invented.",
+ "requests": [
+  {
+   "id": "M01",
+   "set": "development",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-project-knowledge"
+   ],
+   "also": [],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Mình có sẵn một file từ điển nội bộ, cột đặt tên lung tung lắm. Đọc giúp xem hiểu được không.",
+   "attached": "Tu-dien.xlsx",
+   "not": [
+    "xnm-translation"
+   ]
+  },
+  {
+   "id": "M02",
+   "set": "held-out",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-project-knowledge"
+   ],
+   "also": [
+    "xnm-terminology-manager"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "We need a workbook where marketing can keep how the brand talks and which words are off limits.",
+   "attached": "",
+   "not": [
+    "xnm-translation"
+   ]
+  },
+  {
+   "id": "M03",
+   "set": "held-out",
+   "tests": [
+    "single",
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-project-knowledge"
+   ],
+   "also": [
+    "xnm-terminology-manager"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Ba thuật ngữ sáng nay mình chốt rồi, cập nhật vào file Excel của team đi.",
+   "attached": "Terms.xlsx, danh sách ba thuật ngữ",
+   "not": [
+    "xnm-translation"
+   ]
+  },
+  {
+   "id": "M04",
+   "set": "development",
+   "tests": [
+    "single",
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-terminology-manager"
+   ],
+   "also": [
+    "xnm-project-knowledge"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Here is the new requirement. Which words in it should become fixed terms, and how would you translate them into French?",
+   "attached": "requirement.docx, Terms.xlsx",
+   "not": [
+    "xnm-translation"
+   ]
+  },
+  {
+   "id": "M05",
+   "set": "held-out",
+   "tests": [
+    "single",
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-change-detection"
+   ],
+   "also": [
+    "xnm-project-knowledge"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Mới đổi từ \"hội viên\" sang \"thành viên\" trong glossary, những chỗ nào phải làm lại?",
+   "attached": "Terms cũ và mới, strings.csv, translations.csv",
+   "not": [
+    "xnm-translation"
+   ]
+  },
+  {
+   "id": "M06",
+   "set": "development",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-i18n-readiness"
+   ],
+   "also": [],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Before we pay anyone for translation: can our web app cope with Arabic and Polish at all?",
+   "attached": "source code of the app",
+   "not": [
+    "xnm-translation",
+    "xnm-translation-qa"
+   ]
+  },
+  {
+   "id": "M07",
+   "set": "held-out",
+   "tests": [
+    "single",
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-i18n-readiness"
+   ],
+   "also": [
+    "xnm-release-readiness"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Tháng ba công ty mở bán ở Nhật. Sản phẩm của mình còn thiếu gì cho thị trường đó?",
+   "attached": "app-strings.json, ảnh màn hình",
+   "not": [
+    "xnm-translation"
+   ]
+  },
+  {
+   "id": "M08",
+   "set": "development",
+   "tests": [
+    "single",
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "mixed",
+   "case": "start",
+   "expect": [
+    "xnm-visual-qa"
+   ],
+   "also": [],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Check giúp mấy frame tiếng Đức trên Figma xem chữ có bị tràn không.",
+   "attached": "link Figma",
+   "not": [
+    "xnm-i18n-readiness"
+   ]
+  },
+  {
+   "id": "M09",
+   "set": "held-out",
+   "tests": [
+    "single",
+    "negative"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-translation"
+   ],
+   "also": [],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Translate \"Your parcel is on its way\" into Dutch.",
+   "attached": "",
+   "not": [
+    "xnm-project-knowledge",
+    "xnm-localization-project"
+   ]
+  },
+  {
+   "id": "M10",
+   "set": "development",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-translation"
+   ],
+   "also": [
+    "xnm-localization-project"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Dịch các câu mới sang tiếng Thái, câu nào duyệt rồi thì để yên, file gốc đừng sửa.",
+   "attached": "strings.csv, translations.csv, Project-Config.xlsx",
+   "not": [
+    "xnm-project-knowledge"
+   ]
+  },
+  {
+   "id": "M11",
+   "set": "held-out",
+   "tests": [
+    "single",
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-pipeline-eval"
+   ],
+   "also": [],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Our agency costs a fortune. Show me honestly whether your translations hold up against theirs.",
+   "attached": "agency.xlsx with 400 texts in German",
+   "not": [
+    "xnm-translation-qa"
+   ]
+  },
+  {
+   "id": "M12",
+   "set": "held-out",
+   "tests": [
+    "single",
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-translation-qa"
+   ],
+   "also": [],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Cho một AI khác soi lại bản tiếng Hàn này, đừng cho nó biết ai dịch.",
+   "attached": "strings.csv, ko-KR.csv",
+   "not": [
+    "xnm-pipeline-eval"
+   ]
+  },
+  {
+   "id": "M13",
+   "set": "development",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-consistency-checker"
+   ],
+   "also": [
+    "xnm-project-knowledge"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Nút này chỗ thì dịch là Lưu, chỗ thì Ghi lại, tìm hết mấy chỗ lệch nhau kiểu đó cho mình.",
+   "attached": "translations.csv, strings.csv",
+   "not": [
+    "xnm-translation"
+   ]
+  },
+  {
+   "id": "M14",
+   "set": "development",
+   "tests": [
+    "revision",
+    "follow-up"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-project-knowledge"
+   ],
+   "also": [],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Now the same for the other customer, their files are in the folder Harbour.",
+   "attached": "folder Harbour with Project-Config.xlsx",
+   "not": [
+    "xnm-localization-project"
+   ],
+   "before": "The assistant checked the terms of the project Meadow with its configuration file."
+  },
+  {
+   "id": "M15",
+   "set": "held-out",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "language": "vi-plain",
+   "case": "start",
+   "expect": [
+    "xnm-i18n-readiness"
+   ],
+   "also": [
+    "xnm-localization-project"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "them tieng an do thi can chuan bi nhung gi, so, ngay thang, so nhieu ra sao",
+   "attached": "l10n-project.json",
+   "not": [
+    "xnm-translation"
+   ]
+  },
+  {
+   "id": "M16",
+   "set": "development",
+   "tests": [
+    "negative",
+    "wrong domain"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "unsupported",
+   "expect": [],
+   "also": [],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Can you put our sales figures per country into a nice Excel dashboard?",
+   "attached": "sales.csv",
+   "not": [
+    "xnm-project-knowledge",
+    "xnm-i18n-readiness"
+   ]
+  }
+ ]
+}

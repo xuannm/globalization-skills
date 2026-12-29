@@ -1,0 +1,105 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "localization-release/1",
+ "description": "Where each language stands. It is information for the person who decides and no approval.",
+ "type": "object",
+ "required": [
+  "contract",
+  "project_id",
+  "locales"
+ ],
+ "properties": {
+  "contract": {
+   "const": "localization-release/1"
+  },
+  "project_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "source_revision": {
+   "type": "string"
+  },
+  "locales": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "locale",
+     "strings",
+     "translated",
+     "missing",
+     "ai_checked",
+     "approved",
+     "open_critical",
+     "open_major"
+    ],
+    "properties": {
+     "locale": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+     },
+     "not_checked": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "fit_checked": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "risk_1_only_ai_checked": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "decisions_needed": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "strings": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "translated": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "missing": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "changed": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "ai_checked": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "approved": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "open_critical": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "open_major": {
+      "type": "integer",
+      "minimum": 0
+     }
+    }
+   }
+  },
+  "decided_by": {
+   "type": "string",
+   "description": "Filled in by a person only."
+  },
+  "extensions": {
+   "type": "object",
+   "description": "Anything a sender adds. A reader keeps what it does not know."
+  }
+ }
+}

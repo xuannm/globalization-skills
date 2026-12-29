@@ -1,0 +1,4 @@
+interface:
+  display_name: "XNM Glob: globalization"
+  short_description: "Markets, translation, checks, glossary"
+  default_prompt: "Use $xnm-glob to translate this file and check the result."

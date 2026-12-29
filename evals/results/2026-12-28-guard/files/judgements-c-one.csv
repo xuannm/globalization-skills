@@ -1,0 +1,124 @@
+Item,Label,Severity,Category,Reason,Choice
+T0002,best,,,,equal
+T0024,best,,,,equal
+T0025,best,,,,B
+T0028,A,Minor,naturalness,"""Light"" is carried over from English; for a basket it can be read as weight, empty is only hinted at",
+T0028,B,Minor,naturalness,"""Light"" is carried over from English; for a basket it can be read as weight, empty is only hinted at",
+T0028,C,Minor,accuracy,"Says ""almost empty"" where the basket is empty, and the playful tone is weaker",
+T0028,best,,,,B
+T0033,best,,,,equal
+T0038,B,Minor,naturalness,لنعثر على suggests locating a particular or lost book rather than looking for a new one,
+T0038,best,,,,A
+T0043,best,,,,A
+T0044,A,Minor,style,شكّل تشكيلتك repeats the same root and sounds clumsy,
+T0044,best,,,,B
+T0049,best,,,,equal
+T0051,best,,,,A
+T0061,best,,,,A
+T0062,A,Minor,voice,"Plain system message; the light, playful tone is gone, and ""your connection"" puts the cause on the person",
+T0062,best,,,,A
+T0069,best,,,,equal
+T0070,best,,,,equal
+T0071,best,,,,A
+T0082,best,,,,equal
+T0090,best,,,,equal
+T0105,A,Minor,context,"إيقافه can refer to the sound as well as the alarm, so it is less clear that the alarm itself is still active",
+T0105,best,,,,B
+T0109,best,,,,A
+T0110,best,,,,A
+T0120,best,,,,equal
+T0121,B,Minor,accuracy,"Only ""continue listening""; that it goes on at the last point is left out",
+T0121,best,,,,A
+T0133,best,,,,equal
+T0134,best,,,,A
+T0135,best,,,,A
+T0144,best,,,,A
+T0153,best,,,,A
+T0155,B,Minor,grammar,يمكنك اصطحاب ... أو أن يصطحبه شخص is not parallel; the second half does not fit يمكنك,
+T0155,best,,,,A
+T0156,best,,,,equal
+T0159,best,,,,equal
+T0160,best,,,,equal
+T0178,A,Preference,naturalness,يمكنك فعلها sounds a little like dubbed English,
+T0178,best,,,,B
+T0193,best,,,,equal
+T0214,C,Minor,style,"باستثناء وجودهم في المقهى is heavy; a simple ""except in the café"" is enough",
+T0214,best,,,,A
+T0224,best,,,,equal
+T0231,best,,,,A
+T0232,best,,,,A
+T0240,best,,,,A
+T0256,best,,,,A
+T0262,best,,,,equal
+T0270,best,,,,equal
+T0271,B,Minor,context,"The feminine verb has no subject on the screen, so it is not clear at once what does not suit",
+T0271,best,,,,A
+T0278,best,,,,equal
+T0279,best,,,,A
+T0281,best,,,,equal
+T0283,best,,,,equal
+T0284,best,,,,equal
+T0285,best,,,,equal
+T0003,best,,,,A
+T0005,best,,,,equal
+T0009,best,,,,A
+T0013,A,Minor,terminology,"การบันทึกการประชุม can be read as taking the minutes, not as recording",
+T0013,B,Preference,style,Passive with ถูก is a little stiff,
+T0013,best,,,,B
+T0015,B,Minor,naturalness,จับคู่ means to pair two things; it does not fit three cheeses well and is long for a label,
+T0015,best,,,,A
+T0020,B,Minor,accuracy,"ใน 5 นาที can be read as ""within 5 minutes""; ในอีก 5 นาที is clear",
+T0020,C,Minor,naturalness,การเตือนแค่ถูกปิดเสียงไว้ is a stiff passive that follows the English,
+T0020,best,,,,A
+T0021,best,,,,A
+T0030,B,Preference,naturalness,รับฟังคุณเสมอ leans towards listening to concerns; slightly formal for a studio,
+T0030,best,,,,A
+T0039,best,,,,B
+T0048,best,,,,equal
+T0052,best,,,,A
+T0053,B,Minor,accuracy,"ควรได้พัก says ""you should rest""; that the break is deserved is weakened",
+T0053,best,,,,A
+T0056,B,Minor,style,"No link word between the two halves, so the contrast is less clear",
+T0056,best,,,,A
+T0057,best,,,,equal
+T0064,best,,,,equal
+T0074,best,,,,equal
+T0076,best,,,,equal
+T0084,best,,,,A
+T0091,best,,,,A
+T0095,best,,,,equal
+T0103,best,,,,A
+T0116,best,,,,A
+T0119,A,Minor,terminology,คนสวน is a hired garden worker rather than an expert to ask for advice,
+T0119,best,,,,B
+T0122,best,,,,equal
+T0136,best,,,,equal
+T0137,best,,,,equal
+T0142,best,,,,equal
+T0145,best,,,,B
+T0146,best,,,,equal
+T0148,B,Minor,context,"เรื่องน่ารู้ suggests interesting facts, not practical information for the visit",
+T0148,best,,,,A
+T0151,A,Minor,accuracy,Without อีก it can be read as a point in time 15 minutes after the booking rather than an extra 15 minutes,
+T0151,best,,,,B
+T0164,best,,,,A
+T0167,best,,,,equal
+T0172,A,Preference,accuracy,"จากเดิม is less exact than ""where you left off""",
+T0172,best,,,,B
+T0181,best,,,,A
+T0182,best,,,,A
+T0195,best,,,,equal
+T0197,B,Minor,terminology,ผู้มาเยือน is stiff and in sport also means the away team,
+T0197,best,,,,A
+T0198,best,,,,equal
+T0205,best,,,,equal
+T0210,best,,,,equal
+T0225,best,,,,equal
+T0236,B,Minor,naturalness,เบา is read as weight; that the basket is empty is not clear,
+T0236,best,,,,A
+T0239,best,,,,equal
+T0255,best,,,,equal
+T0268,best,,,,A
+T0273,best,,,,equal
+T0277,A,Minor,voice,Technical statement; the playful tone of the source is gone,
+T0277,best,,,,A

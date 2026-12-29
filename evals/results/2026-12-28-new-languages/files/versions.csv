@@ -1,0 +1,217 @@
+﻿Key,Locale,Source_Text,Context,Risk,Type,Screen,Set,plain,guided
+p01,nl,Save changes,Screen: Profile. Part: button,,,p01,held-out,Wijzigingen opslaan,Wijzigingen opslaan
+p02,nl,Saved by {name},Screen: Notes. Part: status line under a note,,,p02,held-out,Opgeslagen door {name},Opgeslagen door {name}
+p03,nl,"{n, plural, one {# file} other {# files}} selected",Screen: Files. Part: counter,,,p03,held-out,"{n, plural, one {# bestand} other {# bestanden}} geselecteerd","{n, plural, one {# bestand} other {# bestanden}} geselecteerd"
+p04,nl,You're signed out,Screen: Sign-in. Part: message after the person signed out,,,p04,held-out,Je bent uitgelogd,Je bent uitgelogd
+p05,nl,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,,p05,held-out,Laat het deksel minstens 10 minuten dicht,Houd het deksel minstens 10 minuten dicht
+p06,nl,Less than 5 km left,Screen: Route. Part: status in a hiking app,,,p06,held-out,Nog minder dan 5 km,Nog minder dan 5 km te gaan
+p07,nl,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,,p07,held-out,Versturen is niet gelukt. We proberen het over een minuut opnieuw.,Niet verzonden. We proberen het over een minuut opnieuw.
+p08,nl,Delete {name}?,Screen: Files. Part: title of a question,,,p08,held-out,{name} verwijderen?,{name} verwijderen?
+p09,nl,This can't be undone.,Screen: Files. Part: sentence under the question,,,p09,held-out,Dit kun je niet ongedaan maken.,Dit kun je niet ongedaan maken.
+p10,nl,Nobody has replied yet,Screen: Forum. Part: empty list of replies,,,p10,held-out,Nog geen reacties,Nog geen reacties
+p11,nl,Turn off notifications,Screen: Settings. Part: menu item,,,p11,held-out,Meldingen uitzetten,Meldingen uitzetten
+p12,nl,Notifications are off,Screen: Settings. Part: status,,,p12,held-out,Meldingen staan uit,Meldingen staan uit
+p13,nl,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,,p13,held-out,Je planten hebben je gemist!,Je planten hebben je gemist!
+p14,nl,Not now,Screen: Update. Part: button that puts a question off,,,p14,held-out,Niet nu,Niet nu
+p15,nl,Water only if the soil feels dry,Screen: Plant. Part: instruction,,,p15,held-out,Geef alleen water als de aarde droog aanvoelt,Geef alleen water als de aarde droog aanvoelt
+p16,nl,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,,p16,held-out,"De winkel heeft de reservering geannuleerd, niet jij.","De winkel heeft de reservering geannuleerd, niet jij."
+p17,nl,"Open until 18:00, then only by appointment",Screen: Shop. Part: opening hours,,,p17,held-out,"Open tot 18:00 uur, daarna alleen op afspraak","Open tot 18:00 uur, daarna alleen op afspraak"
+p18,nl,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,,p18,held-out,Je wachtwoord moet minstens 8 tekens hebben,Het wachtwoord moet minstens 8 tekens hebben
+p19,nl,Did you mean {word}?,Screen: Search. Part: line above search results,,,p19,held-out,Bedoelde je {word}?,Bedoelde je {word}?
+p20,nl,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,,p20,held-out,Bijna klaar: nog twee stappen,Bijna klaar: nog twee stappen
+p21,nl,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,,p21,held-out,Delen met Tool Shed,Delen met Tool Shed
+p22,nl,Download update,Screen: Update. Part: button,,,p22,held-out,Update downloaden,Update downloaden
+p23,nl,Downloading update…,Screen: Update. Part: status of the same function,,,p23,held-out,Update wordt gedownload…,Update wordt gedownload…
+p24,nl,No connection. Check your network and try again.,Screen: General. Part: error,,,p24,held-out,Geen verbinding. Controleer je netwerk en probeer het opnieuw.,Geen verbinding. Controleer je netwerk en probeer het opnieuw.
+p01,ru,Save changes,Screen: Profile. Part: button,,,p01,held-out,Сохранить изменения,Сохранить изменения
+p02,ru,Saved by {name},Screen: Notes. Part: status line under a note,,,p02,held-out,Сохранено пользователем {name},Сохранено пользователем {name}
+p03,ru,"{n, plural, one {# file} other {# files}} selected",Screen: Files. Part: counter,,,p03,held-out,"{n, plural, one {Выбран # файл} few {Выбрано # файла} many {Выбрано # файлов} other {Выбрано # файла}}","{n, plural, one {Выбран # файл} few {Выбрано # файла} many {Выбрано # файлов} other {Выбрано # файла}}"
+p04,ru,You're signed out,Screen: Sign-in. Part: message after the person signed out,,,p04,held-out,Вы вышли из аккаунта,Вы вышли из аккаунта
+p05,ru,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,,p05,held-out,Не открывайте крышку как минимум 10 минут,Не открывайте крышку как минимум 10 минут
+p06,ru,Less than 5 km left,Screen: Route. Part: status in a hiking app,,,p06,held-out,Осталось меньше 5 км,Осталось меньше 5 км
+p07,ru,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,,p07,held-out,Не удалось отправить. Повторим попытку через минуту.,Не удалось отправить. Повторим попытку через минуту.
+p08,ru,Delete {name}?,Screen: Files. Part: title of a question,,,p08,held-out,Удалить «{name}»?,Удалить {name}?
+p09,ru,This can't be undone.,Screen: Files. Part: sentence under the question,,,p09,held-out,Это действие нельзя отменить.,Это действие нельзя отменить.
+p10,ru,Nobody has replied yet,Screen: Forum. Part: empty list of replies,,,p10,held-out,Ответов пока нет,Ответов пока нет
+p11,ru,Turn off notifications,Screen: Settings. Part: menu item,,,p11,held-out,Отключить уведомления,Отключить уведомления
+p12,ru,Notifications are off,Screen: Settings. Part: status,,,p12,held-out,Уведомления отключены,Уведомления отключены
+p13,ru,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,,p13,held-out,Растения по вам соскучились!,Растения по вам скучали!
+p14,ru,Not now,Screen: Update. Part: button that puts a question off,,,p14,held-out,Не сейчас,Не сейчас
+p15,ru,Water only if the soil feels dry,Screen: Plant. Part: instruction,,,p15,held-out,"Поливайте, только если земля на ощупь сухая","Поливайте, только если земля сухая на ощупь"
+p16,ru,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,,p16,held-out,"Бронь отменил магазин, а не вы.","Бронирование отменил магазин, а не вы."
+p17,ru,"Open until 18:00, then only by appointment",Screen: Shop. Part: opening hours,,,p17,held-out,"Открыто до 18:00, позже — только по записи","Открыто до 18:00, затем только по записи"
+p18,ru,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,,p18,held-out,Пароль должен содержать не менее 8 символов,Пароль должен быть не короче 8 символов
+p19,ru,Did you mean {word}?,Screen: Search. Part: line above search results,,,p19,held-out,Вы имели в виду «{word}»?,"Возможно, вы имели в виду {word}?"
+p20,ru,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,,p20,held-out,Почти готово: осталось два шага,Почти готово: осталось два шага
+p21,ru,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,,p21,held-out,Поделиться с Tool Shed,Поделиться в Tool Shed
+p22,ru,Download update,Screen: Update. Part: button,,,p22,held-out,Скачать обновление,Скачать обновление
+p23,ru,Downloading update…,Screen: Update. Part: status of the same function,,,p23,held-out,Обновление скачивается…,Обновление скачивается…
+p24,ru,No connection. Check your network and try again.,Screen: General. Part: error,,,p24,held-out,Нет соединения. Проверьте подключение к сети и попробуйте ещё раз.,Нет соединения. Проверьте подключение к сети и попробуйте ещё раз.
+p01,hi,Save changes,Screen: Profile. Part: button,,,p01,held-out,बदलाव सेव करें,बदलाव सेव करें
+p02,hi,Saved by {name},Screen: Notes. Part: status line under a note,,,p02,held-out,{name} ने सेव किया,{name} ने सेव किया
+p03,hi,"{n, plural, one {# file} other {# files}} selected",Screen: Files. Part: counter,,,p03,held-out,"{n, plural, one {# फ़ाइल चुनी गई} other {# फ़ाइलें चुनी गईं}}","{n, plural, one {# फ़ाइल चुनी गई} other {# फ़ाइलें चुनी गईं}}"
+p04,hi,You're signed out,Screen: Sign-in. Part: message after the person signed out,,,p04,held-out,आपने साइन आउट कर लिया है,आपका अकाउंट साइन आउट हो गया है
+p05,hi,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,,p05,held-out,ढक्कन को कम से कम 10 मिनट तक बंद रखें,ढक्कन कम से कम 10 मिनट तक बंद रखें
+p06,hi,Less than 5 km left,Screen: Route. Part: status in a hiking app,,,p06,held-out,5 किमी से कम दूरी बाकी,5 किमी से कम बाकी
+p07,hi,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,,p07,held-out,मैसेज नहीं भेजा जा सका। हम एक मिनट में फिर से कोशिश करेंगे।,मैसेज नहीं भेजा जा सका। हम एक मिनट में फिर कोशिश करेंगे।
+p08,hi,Delete {name}?,Screen: Files. Part: title of a question,,,p08,held-out,{name} को मिटाना है?,{name} को डिलीट करें?
+p09,hi,This can't be undone.,Screen: Files. Part: sentence under the question,,,p09,held-out,इसे वापस नहीं लाया जा सकेगा।,इसे पहले जैसा नहीं किया जा सकता।
+p10,hi,Nobody has replied yet,Screen: Forum. Part: empty list of replies,,,p10,held-out,अभी तक कोई जवाब नहीं आया,अभी तक कोई जवाब नहीं आया
+p11,hi,Turn off notifications,Screen: Settings. Part: menu item,,,p11,held-out,नोटिफ़िकेशन बंद करें,नोटिफ़िकेशन बंद करें
+p12,hi,Notifications are off,Screen: Settings. Part: status,,,p12,held-out,नोटिफ़िकेशन बंद हैं,नोटिफ़िकेशन बंद हैं
+p13,hi,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,,p13,held-out,आपके पौधे आपको याद कर रहे थे!,आपके पौधों ने आपको बहुत याद किया!
+p14,hi,Not now,Screen: Update. Part: button that puts a question off,,,p14,held-out,अभी नहीं,अभी नहीं
+p15,hi,Water only if the soil feels dry,Screen: Plant. Part: instruction,,,p15,held-out,पानी तभी दें जब मिट्टी छूने पर सूखी लगे,"मिट्टी छूने पर सूखी लगे, तभी पानी दें"
+p16,hi,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,,p16,held-out,"यह बुकिंग आपने नहीं, दुकान ने रद्द की है।","बुकिंग आपने नहीं, दुकान ने कैंसल की है।"
+p17,hi,"Open until 18:00, then only by appointment",Screen: Shop. Part: opening hours,,,p17,held-out,"18:00 बजे तक खुला, उसके बाद सिर्फ़ अपॉइंटमेंट पर","18:00 बजे तक खुला, उसके बाद सिर्फ़ अपॉइंटमेंट पर"
+p18,hi,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,,p18,held-out,पासवर्ड में कम से कम 8 कैरेक्टर होने चाहिए,पासवर्ड में कम से कम 8 कैरेक्टर होने चाहिए
+p19,hi,Did you mean {word}?,Screen: Search. Part: line above search results,,,p19,held-out,क्या आपका मतलब {word} से था?,क्या आपका मतलब {word} था?
+p20,hi,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,,p20,held-out,बस थोड़ा और: दो चरण बाकी हैं,बस थोड़ा और: दो स्टेप बाकी हैं
+p21,hi,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,,p21,held-out,Tool Shed के साथ शेयर करें,Tool Shed पर शेयर करें
+p22,hi,Download update,Screen: Update. Part: button,,,p22,held-out,अपडेट डाउनलोड करें,अपडेट डाउनलोड करें
+p23,hi,Downloading update…,Screen: Update. Part: status of the same function,,,p23,held-out,अपडेट डाउनलोड हो रहा है…,अपडेट डाउनलोड हो रहा है…
+p24,hi,No connection. Check your network and try again.,Screen: General. Part: error,,,p24,held-out,कनेक्शन नहीं है। अपना नेटवर्क जाँचें और फिर से कोशिश करें।,कनेक्शन नहीं है। अपना नेटवर्क देखें और फिर से कोशिश करें।
+p01,fi,Save changes,Screen: Profile. Part: button,,,p01,held-out,Tallenna muutokset,Tallenna muutokset
+p02,fi,Saved by {name},Screen: Notes. Part: status line under a note,,,p02,held-out,Tallentaja: {name},{name} tallensi
+p03,fi,"{n, plural, one {# file} other {# files}} selected",Screen: Files. Part: counter,,,p03,held-out,"{n, plural, one {# tiedosto} other {# tiedostoa}} valittu","{n, plural, one {# tiedosto} other {# tiedostoa}} valittu"
+p04,fi,You're signed out,Screen: Sign-in. Part: message after the person signed out,,,p04,held-out,Olet kirjautunut ulos,Olet kirjautunut ulos
+p05,fi,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,,p05,held-out,Pidä kansi kiinni vähintään 10 minuuttia,Pidä kansi kiinni vähintään 10 minuuttia
+p06,fi,Less than 5 km left,Screen: Route. Part: status in a hiking app,,,p06,held-out,Alle 5 km jäljellä,Alle 5 km jäljellä
+p07,fi,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,,p07,held-out,Viestin lähetys ei onnistunut. Yritämme uudelleen minuutin kuluttua.,Lähetys ei onnistunut. Yritämme uudelleen minuutin kuluttua.
+p08,fi,Delete {name}?,Screen: Files. Part: title of a question,,,p08,held-out,Poistetaanko {name}?,Poistetaanko {name}?
+p09,fi,This can't be undone.,Screen: Files. Part: sentence under the question,,,p09,held-out,Tätä ei voi perua.,Tätä ei voi kumota.
+p10,fi,Nobody has replied yet,Screen: Forum. Part: empty list of replies,,,p10,held-out,Ei vielä vastauksia,Ei vielä vastauksia
+p11,fi,Turn off notifications,Screen: Settings. Part: menu item,,,p11,held-out,Poista ilmoitukset käytöstä,Poista ilmoitukset käytöstä
+p12,fi,Notifications are off,Screen: Settings. Part: status,,,p12,held-out,Ilmoitukset ovat pois käytöstä,Ilmoitukset ovat pois käytöstä
+p13,fi,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,,p13,held-out,Kasveillasi oli sinua ikävä!,Kasveillasi oli sinua ikävä!
+p14,fi,Not now,Screen: Update. Part: button that puts a question off,,,p14,held-out,Ei nyt,Ei nyt
+p15,fi,Water only if the soil feels dry,Screen: Plant. Part: instruction,,,p15,held-out,"Kastele vain, jos multa tuntuu kuivalta","Kastele vain, jos multa tuntuu kuivalta"
+p16,fi,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,,p16,held-out,"Varauksen perui liike, et sinä.","Varauksen perui liike, et sinä."
+p17,fi,"Open until 18:00, then only by appointment",Screen: Shop. Part: opening hours,,,p17,held-out,"Avoinna klo 18.00 asti, sen jälkeen vain ajanvarauksella","Avoinna klo 18.00 asti, sen jälkeen vain ajanvarauksella"
+p18,fi,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,,p18,held-out,Salasanassa on oltava vähintään 8 merkkiä,Salasanassa on oltava vähintään 8 merkkiä
+p19,fi,Did you mean {word}?,Screen: Search. Part: line above search results,,,p19,held-out,Tarkoititko: {word}?,Tarkoititko: {word}?
+p20,fi,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,,p20,held-out,Melkein valmista: kaksi vaihetta jäljellä,Melkein valmista: kaksi vaihetta jäljellä
+p21,fi,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,,p21,held-out,Jaa Tool Shed -palveluun,Jaa Tool Shed -palveluun
+p22,fi,Download update,Screen: Update. Part: button,,,p22,held-out,Lataa päivitys,Lataa päivitys
+p23,fi,Downloading update…,Screen: Update. Part: status of the same function,,,p23,held-out,Päivitystä ladataan…,Päivitystä ladataan…
+p24,fi,No connection. Check your network and try again.,Screen: General. Part: error,,,p24,held-out,Ei yhteyttä. Tarkista verkkoyhteys ja yritä uudelleen.,Ei yhteyttä. Tarkista verkkoyhteys ja yritä uudelleen.
+p01,it,Save changes,Screen: Profile. Part: button,,,p01,held-out,Salva modifiche,Salva modifiche
+p02,it,Saved by {name},Screen: Notes. Part: status line under a note,,,p02,held-out,Nota salvata da {name},Salvato da {name}
+p03,it,"{n, plural, one {# file} other {# files}} selected",Screen: Files. Part: counter,,,p03,held-out,"{n, plural, one {# file selezionato} many {# di file selezionati} other {# file selezionati}}","{n, plural, one {# file selezionato} many {# di file selezionati} other {# file selezionati}}"
+p04,it,You're signed out,Screen: Sign-in. Part: message after the person signed out,,,p04,held-out,Disconnessione effettuata,Disconnessione effettuata
+p05,it,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,,p05,held-out,Tieni chiuso il coperchio per almeno 10 minuti,Tieni il coperchio chiuso per almeno 10 minuti
+p06,it,Less than 5 km left,Screen: Route. Part: status in a hiking app,,,p06,held-out,Mancano meno di 5 km,Mancano meno di 5 km
+p07,it,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,,p07,held-out,Invio non riuscito. Riproveremo tra un minuto.,Invio non riuscito. Riproveremo tra un minuto.
+p08,it,Delete {name}?,Screen: Files. Part: title of a question,,,p08,held-out,Eliminare {name}?,Eliminare {name}?
+p09,it,This can't be undone.,Screen: Files. Part: sentence under the question,,,p09,held-out,Non potrai annullare questa operazione.,Questa operazione è irreversibile.
+p10,it,Nobody has replied yet,Screen: Forum. Part: empty list of replies,,,p10,held-out,Ancora nessuna risposta,Ancora nessuna risposta
+p11,it,Turn off notifications,Screen: Settings. Part: menu item,,,p11,held-out,Disattiva notifiche,Disattiva notifiche
+p12,it,Notifications are off,Screen: Settings. Part: status,,,p12,held-out,Le notifiche sono disattivate,Notifiche disattivate
+p13,it,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,,p13,held-out,Le tue piante sentivano la tua mancanza!,Le tue piante hanno sentito la tua mancanza!
+p14,it,Not now,Screen: Update. Part: button that puts a question off,,,p14,held-out,Non ora,Non ora
+p15,it,Water only if the soil feels dry,Screen: Plant. Part: instruction,,,p15,held-out,Annaffia solo se il terriccio è asciutto al tatto,Annaffia solo se la terra è asciutta al tatto
+p16,it,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,,p16,held-out,"La prenotazione è stata annullata dal negozio, non da te.","È stato il negozio ad annullare la prenotazione, non tu."
+p17,it,"Open until 18:00, then only by appointment",Screen: Shop. Part: opening hours,,,p17,held-out,"Aperto fino alle 18:00, poi solo su appuntamento","Aperto fino alle 18:00, poi solo su appuntamento"
+p18,it,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,,p18,held-out,La password deve avere almeno 8 caratteri,La password deve avere almeno 8 caratteri
+p19,it,Did you mean {word}?,Screen: Search. Part: line above search results,,,p19,held-out,Forse cercavi {word}?,Forse cercavi {word}?
+p20,it,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,,p20,held-out,Ci siamo quasi: mancano due passaggi,Ci sei quasi: mancano due passaggi
+p21,it,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,,p21,held-out,Condividi con Tool Shed,Condividi con Tool Shed
+p22,it,Download update,Screen: Update. Part: button,,,p22,held-out,Scarica aggiornamento,Scarica aggiornamento
+p23,it,Downloading update…,Screen: Update. Part: status of the same function,,,p23,held-out,Sto scaricando l’aggiornamento…,Download dell’aggiornamento in corso…
+p24,it,No connection. Check your network and try again.,Screen: General. Part: error,,,p24,held-out,Connessione assente. Controlla la rete e riprova.,Nessuna connessione. Controlla la rete e riprova.
+p01,sl,Save changes,Screen: Profile. Part: button,,,p01,held-out,Shrani spremembe,Shrani spremembe
+p02,sl,Saved by {name},Screen: Notes. Part: status line under a note,,,p02,held-out,Shranil uporabnik {name},Shranil/-a: {name}
+p03,sl,"{n, plural, one {# file} other {# files}} selected",Screen: Files. Part: counter,,,p03,held-out,"{n, plural, one {Izbrana je # datoteka} two {Izbrani sta # datoteki} few {Izbrane so # datoteke} other {Izbranih je # datotek}}","{n, plural, one {Izbrana je # datoteka} two {Izbrani sta # datoteki} few {Izbrane so # datoteke} other {Izbranih je # datotek}}"
+p04,sl,You're signed out,Screen: Sign-in. Part: message after the person signed out,,,p04,held-out,Odjavili ste se,Odjavili ste se
+p05,sl,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,,p05,held-out,Pokrov naj bo zaprt vsaj 10 minut,Pokrov naj bo zaprt vsaj 10 minut
+p06,sl,Less than 5 km left,Screen: Route. Part: status in a hiking app,,,p06,held-out,Do cilja je manj kot 5 km,Do cilja je manj kot 5 km
+p07,sl,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,,p07,held-out,Sporočila ni bilo mogoče poslati. Čez minuto bomo poskusili znova.,Sporočilo ni bilo poslano. Čez minuto bomo poskusili znova.
+p08,sl,Delete {name}?,Screen: Files. Part: title of a question,,,p08,held-out,Želite izbrisati {name}?,Želite izbrisati {name}?
+p09,sl,This can't be undone.,Screen: Files. Part: sentence under the question,,,p09,held-out,Tega ni mogoče razveljaviti.,Tega ni mogoče razveljaviti.
+p10,sl,Nobody has replied yet,Screen: Forum. Part: empty list of replies,,,p10,held-out,Odgovorov še ni,Odgovorov še ni
+p11,sl,Turn off notifications,Screen: Settings. Part: menu item,,,p11,held-out,Izklopi obvestila,Izklopi obvestila
+p12,sl,Notifications are off,Screen: Settings. Part: status,,,p12,held-out,Obvestila so izklopljena,Obvestila so izklopljena
+p13,sl,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,,p13,held-out,Vaše rastline so vas pogrešale!,Rastline so vas pogrešale!
+p14,sl,Not now,Screen: Update. Part: button that puts a question off,,,p14,held-out,Ne zdaj,Ne zdaj
+p15,sl,Water only if the soil feels dry,Screen: Plant. Part: instruction,,,p15,held-out,"Zalijte le, če je zemlja na otip suha","Zalijte le, če je zemlja suha na otip"
+p16,sl,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,,p16,held-out,"Rezervacijo je odpovedala trgovina, ne vi.","Rezervacijo je odpovedala trgovina, ne vi."
+p17,sl,"Open until 18:00, then only by appointment",Screen: Shop. Part: opening hours,,,p17,held-out,"Odprto do 18.00, nato samo po dogovoru","Odprto do 18.00, nato samo po dogovoru"
+p18,sl,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,,p18,held-out,Geslo mora imeti vsaj 8 znakov,Geslo mora imeti vsaj 8 znakov
+p19,sl,Did you mean {word}?,Screen: Search. Part: line above search results,,,p19,held-out,Ste mislili {word}?,Ste morda mislili: {word}?
+p20,sl,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,,p20,held-out,Skoraj končano: še dva koraka,Skoraj končano: še dva koraka
+p21,sl,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,,p21,held-out,Deli s storitvijo Tool Shed,Deli s storitvijo Tool Shed
+p22,sl,Download update,Screen: Update. Part: button,,,p22,held-out,Prenesi posodobitev,Prenesi posodobitev
+p23,sl,Downloading update…,Screen: Update. Part: status of the same function,,,p23,held-out,Prenašanje posodobitve…,Prenašanje posodobitve…
+p24,sl,No connection. Check your network and try again.,Screen: General. Part: error,,,p24,held-out,Ni povezave. Preverite omrežje in poskusite znova.,Ni povezave. Preverite omrežje in poskusite znova.
+p01,uz,Save changes,Screen: Profile. Part: button,,,p01,held-out,O‘zgarishlarni saqlash,Oʻzgarishlarni saqlash
+p02,uz,Saved by {name},Screen: Notes. Part: status line under a note,,,p02,held-out,{name} saqladi,{name} saqladi
+p03,uz,"{n, plural, one {# file} other {# files}} selected",Screen: Files. Part: counter,,,p03,held-out,"{n, plural, one {# ta fayl} other {# ta fayl}} tanlandi","{n, plural, one {# ta fayl} other {# ta fayl}} tanlandi"
+p04,uz,You're signed out,Screen: Sign-in. Part: message after the person signed out,,,p04,held-out,Hisobingizdan chiqdingiz,Hisobdan chiqdingiz
+p05,uz,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,,p05,held-out,Qopqoqni kamida 10 daqiqa ochmang,Qopqoqni kamida 10 daqiqa ochmang
+p06,uz,Less than 5 km left,Screen: Route. Part: status in a hiking app,,,p06,held-out,5 km dan kam qoldi,5 km dan kam qoldi
+p07,uz,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,,p07,held-out,Xabar yuborilmadi. Bir daqiqadan keyin yana urinib ko‘ramiz.,Xabar yuborilmadi. Bir daqiqadan keyin yana urinib koʻramiz.
+p08,uz,Delete {name}?,Screen: Files. Part: title of a question,,,p08,held-out,{name} o‘chirib tashlansinmi?,{name} oʻchirilsinmi?
+p09,uz,This can't be undone.,Screen: Files. Part: sentence under the question,,,p09,held-out,Buni ortga qaytarib bo‘lmaydi.,Buni ortga qaytarib boʻlmaydi.
+p10,uz,Nobody has replied yet,Screen: Forum. Part: empty list of replies,,,p10,held-out,Hozircha javob yo‘q,Hozircha javob yoʻq
+p11,uz,Turn off notifications,Screen: Settings. Part: menu item,,,p11,held-out,Bildirishnomalarni o‘chirish,Bildirishnomalarni oʻchirish
+p12,uz,Notifications are off,Screen: Settings. Part: status,,,p12,held-out,Bildirishnomalar o‘chiq,Bildirishnomalar oʻchiq
+p13,uz,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,,p13,held-out,O‘simliklaringiz sizni sog‘indi!,Oʻsimliklaringiz sizni sogʻinib qoldi!
+p14,uz,Not now,Screen: Update. Part: button that puts a question off,,,p14,held-out,Hozir emas,Hozir emas
+p15,uz,Water only if the soil feels dry,Screen: Plant. Part: instruction,,,p15,held-out,Tuproq ushlab ko‘rganda quruq bo‘lsagina sug‘oring,Tuproq quruq boʻlsagina sugʻoring
+p16,uz,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,,p16,held-out,"Bronni siz emas, do‘kon bekor qildi.","Bronni siz emas, doʻkon bekor qildi."
+p17,uz,"Open until 18:00, then only by appointment",Screen: Shop. Part: opening hours,,,p17,held-out,"18:00 gacha ochiq, keyin faqat oldindan yozilganlar uchun","18:00 gacha ochiq, keyin faqat oldindan yozilganlar uchun"
+p18,uz,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,,p18,held-out,Parol kamida 8 ta belgidan iborat bo‘lishi kerak,Parol kamida 8 ta belgidan iborat boʻlishi kerak
+p19,uz,Did you mean {word}?,Screen: Search. Part: line above search results,,,p19,held-out,{word} demoqchimidingiz?,Balki {word} demoqchidirsiz?
+p20,uz,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,,p20,held-out,Deyarli tayyor: ikki qadam qoldi,Oz qoldi: yana ikki qadam
+p21,uz,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,,p21,held-out,Tool Shed bilan ulashish,Tool Shed xizmatida ulashish
+p22,uz,Download update,Screen: Update. Part: button,,,p22,held-out,Yangilanishni yuklab olish,Yangilanishni yuklab olish
+p23,uz,Downloading update…,Screen: Update. Part: status of the same function,,,p23,held-out,Yangilanish yuklab olinmoqda…,Yangilanish yuklab olinmoqda…
+p24,uz,No connection. Check your network and try again.,Screen: General. Part: error,,,p24,held-out,"Aloqa yo‘q. Tarmoqni tekshirib, qayta urinib ko‘ring.","Aloqa yoʻq. Tarmoqni tekshirib, qayta urinib koʻring."
+p01,hr,Save changes,Screen: Profile. Part: button,,,p01,held-out,Spremi promjene,Spremi promjene
+p02,hr,Saved by {name},Screen: Notes. Part: status line under a note,,,p02,held-out,Spremio korisnik {name},Spremio/la: {name}
+p03,hr,"{n, plural, one {# file} other {# files}} selected",Screen: Files. Part: counter,,,p03,held-out,"{n, plural, one {Odabrana je # datoteka} few {Odabrane su # datoteke} other {Odabrano je # datoteka}}","{n, plural, one {Odabrana je # datoteka} few {Odabrane su # datoteke} other {Odabrano je # datoteka}}"
+p04,hr,You're signed out,Screen: Sign-in. Part: message after the person signed out,,,p04,held-out,Odjavili ste se,Odjavili ste se
+p05,hr,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,,p05,held-out,Poklopac neka ostane zatvoren najmanje 10 minuta,Ne otvarajte poklopac najmanje 10 minuta
+p06,hr,Less than 5 km left,Screen: Route. Part: status in a hiking app,,,p06,held-out,Do cilja je manje od 5 km,Još manje od 5 km do cilja
+p07,hr,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,,p07,held-out,Poruka nije poslana. Pokušat ćemo ponovo za minutu.,Poruka nije poslana. Pokušat ćemo ponovno za minutu.
+p08,hr,Delete {name}?,Screen: Files. Part: title of a question,,,p08,held-out,Izbrisati {name}?,Izbrisati {name}?
+p09,hr,This can't be undone.,Screen: Files. Part: sentence under the question,,,p09,held-out,Ovo se ne može poništiti.,To se ne može poništiti.
+p10,hr,Nobody has replied yet,Screen: Forum. Part: empty list of replies,,,p10,held-out,Još nema odgovora,Još nema odgovora
+p11,hr,Turn off notifications,Screen: Settings. Part: menu item,,,p11,held-out,Isključi obavijesti,Isključi obavijesti
+p12,hr,Notifications are off,Screen: Settings. Part: status,,,p12,held-out,Obavijesti su isključene,Obavijesti su isključene
+p13,hr,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,,p13,held-out,Nedostajali ste svojim biljkama!,Biljke su vas se zaželjele!
+p14,hr,Not now,Screen: Update. Part: button that puts a question off,,,p14,held-out,Ne sada,Ne sada
+p15,hr,Water only if the soil feels dry,Screen: Plant. Part: instruction,,,p15,held-out,Zalijte samo ako je zemlja suha na dodir,Zalijte samo ako je zemlja suha na dodir
+p16,hr,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,,p16,held-out,"Rezervaciju je otkazala trgovina, a ne vi.","Rezervaciju je otkazala trgovina, a ne vi."
+p17,hr,"Open until 18:00, then only by appointment",Screen: Shop. Part: opening hours,,,p17,held-out,"Otvoreno do 18:00, nakon toga samo uz najavu","Otvoreno do 18:00, zatim samo uz dogovor"
+p18,hr,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,,p18,held-out,Lozinka mora imati najmanje 8 znakova,Lozinka mora imati najmanje 8 znakova
+p19,hr,Did you mean {word}?,Screen: Search. Part: line above search results,,,p19,held-out,Jeste li mislili {word}?,Jeste li mislili: {word}?
+p20,hr,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,,p20,held-out,Još malo: preostala su dva koraka,Pri kraju ste: još dva koraka
+p21,hr,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,,p21,held-out,Podijeli s uslugom Tool Shed,Podijeli s uslugom Tool Shed
+p22,hr,Download update,Screen: Update. Part: button,,,p22,held-out,Preuzmi ažuriranje,Preuzmi ažuriranje
+p23,hr,Downloading update…,Screen: Update. Part: status of the same function,,,p23,held-out,Preuzimanje ažuriranja…,Preuzimanje ažuriranja…
+p24,hr,No connection. Check your network and try again.,Screen: General. Part: error,,,p24,held-out,Niste povezani s mrežom. Provjerite vezu i pokušajte ponovo.,Nema veze. Provjerite mrežu i pokušajte ponovno.
+p01,fr-CA,Save changes,Screen: Profile. Part: button,,,p01,held-out,Enregistrer les modifications,Enregistrer les modifications
+p02,fr-CA,Saved by {name},Screen: Notes. Part: status line under a note,,,p02,held-out,Note enregistrée par {name},Enregistré par {name}
+p03,fr-CA,"{n, plural, one {# file} other {# files}} selected",Screen: Files. Part: counter,,,p03,held-out,"{n, plural, one {# fichier sélectionné} many {# de fichiers sélectionnés} other {# fichiers sélectionnés}}","{n, plural, one {# fichier sélectionné} many {# de fichiers sélectionnés} other {# fichiers sélectionnés}}"
+p04,fr-CA,You're signed out,Screen: Sign-in. Part: message after the person signed out,,,p04,held-out,Vous avez fermé votre session,Vous avez fermé votre session
+p05,fr-CA,Keep the lid closed for at least 10 minutes,Screen: Cooking. Part: instruction on a jar cooker,,,p05,held-out,Gardez le couvercle fermé pendant au moins 10 minutes,Gardez le couvercle fermé pendant au moins 10 minutes
+p06,fr-CA,Less than 5 km left,Screen: Route. Part: status in a hiking app,,,p06,held-out,Il reste moins de 5 km,Il reste moins de 5 km
+p07,fr-CA,Couldn't send. We'll try again in a minute.,Screen: Chat. Part: message under a chat message,,,p07,held-out,Le message n’a pas pu être envoyé. Nous réessaierons dans une minute.,Échec de l’envoi. Nous réessaierons dans une minute.
+p08,fr-CA,Delete {name}?,Screen: Files. Part: title of a question,,,p08,held-out,Supprimer {name}?,Supprimer {name}?
+p09,fr-CA,This can't be undone.,Screen: Files. Part: sentence under the question,,,p09,held-out,Cette action est irréversible.,Cette action est irréversible.
+p10,fr-CA,Nobody has replied yet,Screen: Forum. Part: empty list of replies,,,p10,held-out,Aucune réponse pour le moment,Aucune réponse pour l’instant
+p11,fr-CA,Turn off notifications,Screen: Settings. Part: menu item,,,p11,held-out,Désactiver les notifications,Désactiver les notifications
+p12,fr-CA,Notifications are off,Screen: Settings. Part: status,,,p12,held-out,Les notifications sont désactivées,Les notifications sont désactivées
+p13,fr-CA,Your plants missed you!,Screen: Home. Part: friendly heading when the person comes back to a plant app,,,p13,held-out,Vos plantes se sont ennuyées de vous!,Vos plantes se sont ennuyées de vous!
+p14,fr-CA,Not now,Screen: Update. Part: button that puts a question off,,,p14,held-out,Pas maintenant,Pas maintenant
+p15,fr-CA,Water only if the soil feels dry,Screen: Plant. Part: instruction,,,p15,held-out,Arrosez seulement si la terre est sèche au toucher,Arrosez seulement si la terre est sèche au toucher
+p16,fr-CA,"The booking was cancelled by the shop, not by you.",Screen: Booking. Part: message,,,p16,held-out,"C’est le commerce qui a annulé la réservation, pas vous.","C’est le magasin qui a annulé la réservation, pas vous."
+p17,fr-CA,"Open until 18:00, then only by appointment",Screen: Shop. Part: opening hours,,,p17,held-out,"Ouvert jusqu’à 18 h, puis sur rendez-vous seulement","Ouvert jusqu’à 18 h, puis sur rendez-vous seulement"
+p18,fr-CA,Password must have 8 or more characters,Screen: Sign-up. Part: hint under a field,,,p18,held-out,Le mot de passe doit compter au moins 8 caractères,Le mot de passe doit comporter au moins 8 caractères
+p19,fr-CA,Did you mean {word}?,Screen: Search. Part: line above search results,,,p19,held-out,Vouliez-vous dire {word}?,Vouliez-vous dire {word}?
+p20,fr-CA,Almost there: two steps left,Screen: Set-up. Part: progress in a set-up,,,p20,held-out,Vous y êtes presque : plus que deux étapes,Vous y êtes presque : encore deux étapes
+p21,fr-CA,Share with Tool Shed,Screen: Share. Part: button; Tool Shed is the name of the service and stays,,,p21,held-out,Partager avec Tool Shed,Partager avec Tool Shed
+p22,fr-CA,Download update,Screen: Update. Part: button,,,p22,held-out,Télécharger la mise à jour,Télécharger la mise à jour
+p23,fr-CA,Downloading update…,Screen: Update. Part: status of the same function,,,p23,held-out,Téléchargement de la mise à jour…,Téléchargement de la mise à jour…
+p24,fr-CA,No connection. Check your network and try again.,Screen: General. Part: error,,,p24,held-out,Aucune connexion. Vérifiez votre réseau et réessayez.,Aucune connexion. Vérifiez votre réseau et réessayez.

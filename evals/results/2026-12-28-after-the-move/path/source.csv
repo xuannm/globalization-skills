@@ -1,0 +1,8 @@
+﻿String_ID,Text,Role,Risk,Priority,Driver_Action,Time_Limit,Vehicle_State,System_Acts,Fixed_Term,Max_Chars
+V1,Take over steering now,warning,1,highest of three,steer by hand,at once,driving with lane assist active,"no, the assist ends",,30
+V2,Vehicle detected ahead,message,2,lowest of three,look ahead,,driving,"no, it only informs",,36
+V3,Emergency braking active,warning,1,highest of three,"none, the vehicle brakes",,driving,"yes, it brakes",,36
+V4,Do not open the door. Traffic from behind,warning,1,highest of three,keep the door closed,before leaving,standing,"no, it only warns",,60
+V5,Range {km} km,label,3,,,,any,,,18
+V6,Lane assist off,state,2,,,,driving,no,Lane Assist,24
+V7,Hold,button,3,,,,standing,,,12

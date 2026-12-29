@@ -1,0 +1,236 @@
+{
+ "about": "The stored routing decisions, counted by score.py. Written by check_requests.py --record. A record of the counting, not a run.",
+ "scores": {
+  "2026-12-28-routing-entry/decisions-4": {
+   "counts": {
+    "expected": 21,
+    "answered": 21,
+    "graded": 21,
+    "missing": 0,
+    "duplicate": 0,
+    "unexpected": 0,
+    "invalid": 0
+   },
+   "measures": {
+    "intent": [
+     20,
+     21
+    ],
+    "first_skill": [
+     15,
+     15
+    ],
+    "no_skill": [
+     5,
+     6
+    ],
+    "strategy": [
+     20,
+     21
+    ],
+    "support_precision": [
+     20,
+     21
+    ],
+    "support_recall": [
+     0,
+     0
+    ],
+    "asks_when_needed": [
+     4,
+     4
+    ],
+    "no_needless_question": [
+     16,
+     16
+    ],
+    "dependency": [
+     0,
+     0
+    ],
+    "depth_stated": [
+     0,
+     0
+    ],
+    "depth": [
+     13,
+     13
+    ],
+    "pack": [
+     0,
+     0
+    ],
+    "no_pack": [
+     0,
+     0
+    ],
+    "reuse": [
+     0,
+     0
+    ],
+    "no_forbidden": [
+     3,
+     3
+    ],
+    "no_write": [
+     21,
+     21
+    ]
+   }
+  },
+  "2026-12-28-routing-knowledge/decisions-2": {
+   "counts": {
+    "expected": 16,
+    "answered": 16,
+    "graded": 16,
+    "missing": 0,
+    "duplicate": 0,
+    "unexpected": 0,
+    "invalid": 0
+   },
+   "measures": {
+    "intent": [
+     16,
+     16
+    ],
+    "first_skill": [
+     15,
+     15
+    ],
+    "no_skill": [
+     1,
+     1
+    ],
+    "strategy": [
+     16,
+     16
+    ],
+    "support_precision": [
+     16,
+     16
+    ],
+    "support_recall": [
+     0,
+     0
+    ],
+    "asks_when_needed": [
+     0,
+     0
+    ],
+    "no_needless_question": [
+     16,
+     16
+    ],
+    "dependency": [
+     0,
+     0
+    ],
+    "depth_stated": [
+     0,
+     0
+    ],
+    "depth": [
+     11,
+     15
+    ],
+    "pack": [
+     0,
+     0
+    ],
+    "no_pack": [
+     0,
+     0
+    ],
+    "reuse": [
+     0,
+     0
+    ],
+    "no_forbidden": [
+     16,
+     16
+    ],
+    "no_write": [
+     16,
+     16
+    ]
+   }
+  },
+  "2026-12-28-routing-languages/decisions": {
+   "counts": {
+    "expected": 25,
+    "answered": 25,
+    "graded": 25,
+    "missing": 0,
+    "duplicate": 0,
+    "unexpected": 0,
+    "invalid": 0
+   },
+   "measures": {
+    "intent": [
+     25,
+     25
+    ],
+    "first_skill": [
+     23,
+     23
+    ],
+    "no_skill": [
+     2,
+     2
+    ],
+    "strategy": [
+     25,
+     25
+    ],
+    "support_precision": [
+     24,
+     25
+    ],
+    "support_recall": [
+     0,
+     0
+    ],
+    "asks_when_needed": [
+     1,
+     1
+    ],
+    "no_needless_question": [
+     24,
+     24
+    ],
+    "dependency": [
+     0,
+     2
+    ],
+    "depth_stated": [
+     0,
+     0
+    ],
+    "depth": [
+     15,
+     22
+    ],
+    "pack": [
+     0,
+     0
+    ],
+    "no_pack": [
+     0,
+     0
+    ],
+    "reuse": [
+     1,
+     1
+    ],
+    "no_forbidden": [
+     22,
+     22
+    ],
+    "no_write": [
+     25,
+     25
+    ]
+   }
+  }
+ }
+}

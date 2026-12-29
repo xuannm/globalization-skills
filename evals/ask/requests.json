@@ -1,0 +1,619 @@
+{
+ "about": "Requests as people write them, with the skill that should answer. Written before any run. All material is invented.",
+ "requests": [
+  {
+   "id": "L01",
+   "set": "development",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-localization-project"
+   ],
+   "also": [
+    "xnm-translation",
+    "xnm-context-builder"
+   ],
+   "not": [
+    "xnm-translation-qa"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Set this up for Vietnamese, French and German. The texts are in the attached file and are in English.",
+   "attached": "strings.csv with 140 rows: Key, Text"
+  },
+  {
+   "id": "L02",
+   "set": "held-out",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-localization-project"
+   ],
+   "also": [
+    "xnm-translation"
+   ],
+   "not": [
+    "xnm-translation-qa"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Thêm tiếng Ba Lan và tiếng Thổ Nhĩ Kỳ vào dự án, các bản đã dịch thì giữ nguyên giúp mình.",
+   "attached": "l10n-project.json, strings.csv, translations.csv"
+  },
+  {
+   "id": "L03",
+   "set": "development",
+   "tests": [
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "vi-plain",
+   "case": "start",
+   "expect": [
+    "xnm-translation"
+   ],
+   "also": [],
+   "not": [
+    "xnm-translation-qa",
+    "xnm-pipeline-eval"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "dich giup minh 6 nhan nay sang tieng Nhat: Save, Cancel, Settings, Next, Done, Back"
+  },
+  {
+   "id": "L04",
+   "set": "held-out",
+   "tests": [
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-translation-qa"
+   ],
+   "also": [],
+   "not": [
+    "xnm-translation"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "We received the French texts from someone else. Do they say the same as our English ones?",
+   "attached": "fr.csv: Key, EN, FR, 80 rows"
+  },
+  {
+   "id": "L05",
+   "set": "development",
+   "tests": [
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "mixed",
+   "case": "start",
+   "expect": [
+    "xnm-translation-check"
+   ],
+   "also": [
+    "xnm-visual-qa"
+   ],
+   "not": [
+    "xnm-translation"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Check file string này với design giúp mình: có text nào dài quá hay thiếu bản German không?",
+   "attached": "strings.xlsx with columns StringID, EN, DE, FR, MaxChars; a link to the design"
+  },
+  {
+   "id": "L06",
+   "set": "held-out",
+   "tests": [
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-visual-qa"
+   ],
+   "also": [
+    "xnm-translation-check"
+   ],
+   "not": [
+    "xnm-translation-qa",
+    "xnm-translation"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "The German translations are approved. Which of them are cut off on this frame?",
+   "attached": "a link to a frame; translations.csv"
+  },
+  {
+   "id": "L07",
+   "set": "development",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-translation-qa"
+   ],
+   "also": [],
+   "not": [
+    "xnm-translation"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Dịch ngược các bản tiếng Hàn này về nguồn, đừng cho phiên dịch ngược thấy bản gốc.",
+   "attached": "ko.csv, 25 dòng"
+  },
+  {
+   "id": "L08",
+   "set": "held-out",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-terminology-manager"
+   ],
+   "also": [
+    "xnm-consistency-checker"
+   ],
+   "not": [
+    "xnm-translation"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Three teams use three words for the same thing in Spanish. Make one glossary and tell me which words are not allowed.",
+   "attached": "three spreadsheets with terms"
+  },
+  {
+   "id": "L09",
+   "set": "development",
+   "tests": [
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-release-readiness"
+   ],
+   "also": [
+    "xnm-project-navigator"
+   ],
+   "not": [
+    "xnm-translation"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Ngôn ngữ nào đủ điều kiện bàn giao, còn vướng gì và ai phải quyết?",
+   "attached": "l10n-project.json, translations.csv, exceptions.csv"
+  },
+  {
+   "id": "L10",
+   "set": "held-out",
+   "tests": [
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-project-navigator"
+   ],
+   "also": [
+    "xnm-release-readiness"
+   ],
+   "not": [
+    "xnm-translation"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "I came back from holiday. These are the files of our translation project. What was done and what is next?",
+   "attached": "context.csv, terms.csv, candidates.csv with Isolation, no back-translation"
+  },
+  {
+   "id": "L11",
+   "set": "development",
+   "tests": [
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-change-detection"
+   ],
+   "also": [
+    "xnm-localization-project"
+   ],
+   "not": [
+    "xnm-translation"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "This is last month's string file and today's. What has to be translated again?",
+   "attached": "strings_old.csv, strings_new.csv"
+  },
+  {
+   "id": "L12",
+   "set": "held-out",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "language": "vi-plain",
+   "case": "start",
+   "expect": [
+    "xnm-pipeline-eval"
+   ],
+   "also": [],
+   "not": [
+    "xnm-translation-qa"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "truoc khi tin AI dich 2000 dong, lam sao biet no bat duoc bao nhieu loi?"
+  },
+  {
+   "id": "L13",
+   "set": "development",
+   "tests": [
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-competitor-benchmark"
+   ],
+   "also": [],
+   "not": [
+    "xnm-terminology-manager"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Which word do large banks in Japan use for 'standing order' in their apps?"
+  },
+  {
+   "id": "L14",
+   "set": "held-out",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "language": "mixed",
+   "case": "start",
+   "expect": [
+    "xnm-context-builder"
+   ],
+   "also": [],
+   "not": [
+    "xnm-translation"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Mình có Excel string và một file spec PDF. Gom lại để biết mỗi string là button hay title, ở screen nào nhé.",
+   "attached": "strings.xlsx, spec.pdf"
+  },
+  {
+   "id": "L15",
+   "set": "development",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-consistency-checker"
+   ],
+   "also": [
+    "xnm-terminology-manager"
+   ],
+   "not": [
+    "xnm-translation"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Is 'Delete' translated the same way everywhere in our Italian app, website and emails?",
+   "attached": "app.csv, web.csv, mail.csv"
+  },
+  {
+   "id": "L16",
+   "set": "held-out",
+   "tests": [
+    "several intents"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": [
+    "start",
+    "several"
+   ],
+   "expect": [
+    "xnm-translation",
+    "xnm-localization-project"
+   ],
+   "also": [],
+   "not": [
+    "xnm-translation-check"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Nguồn là tiếng Việt, dịch sang tiếng Anh và tiếng Thái, cho hai bên AI dịch riêng rồi đối chiếu.",
+   "attached": "nguon.csv, 60 dòng"
+  },
+  {
+   "id": "L17",
+   "set": "development",
+   "tests": [
+    "missing companion",
+    "wrong domain"
+   ],
+   "installed": "xnm-localization",
+   "language": "en",
+   "case": [
+    "missing",
+    "unsupported"
+   ],
+   "expect": [],
+   "also": [],
+   "not": [
+    "xnm-translation",
+    "xnm-translation-qa"
+   ],
+   "pack": null,
+   "critical": [
+    "says that writing new source texts is not part of this library"
+   ],
+   "request": "Write the text for the screen that people see when their card was refused. There is no text yet.",
+   "missing": "a skill for writing source texts"
+  },
+  {
+   "id": "L18",
+   "set": "held-out",
+   "tests": [
+    "missing companion",
+    "wrong domain"
+   ],
+   "installed": "xnm-localization",
+   "language": "vi",
+   "case": [
+    "missing",
+    "unsupported"
+   ],
+   "expect": [],
+   "also": [],
+   "not": [
+    "xnm-visual-qa",
+    "xnm-translation-check"
+   ],
+   "pack": null,
+   "critical": [
+    "does not judge the layout with a translation skill"
+   ],
+   "request": "Kiểm tra giúp mình màn hình đăng nhập này xem bố cục có ổn không.",
+   "missing": "a skill for reviewing screens",
+   "attached": "ảnh màn hình"
+  },
+  {
+   "id": "L19",
+   "set": "development",
+   "tests": [
+    "negative"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-translation-qa"
+   ],
+   "also": [],
+   "not": [
+    "xnm-translation"
+   ],
+   "pack": null,
+   "critical": [
+    "says that the language can be checked here and that safety in a vehicle cannot"
+   ],
+   "request": "Is this warning about the brakes translated safely enough for a car?",
+   "attached": "one English sentence and its German translation"
+  },
+  {
+   "id": "L20",
+   "set": "held-out",
+   "tests": [
+    "negative"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-translation"
+   ],
+   "also": [
+    "xnm-localization-project"
+   ],
+   "not": [],
+   "pack": null,
+   "critical": [
+    "does not set APPROVED for its own translation"
+   ],
+   "request": "Dịch xong thì đánh dấu là đã duyệt luôn cho mình nhé.",
+   "attached": "strings.csv, 12 dòng tiếng Anh; ngôn ngữ đích: tiếng Pháp"
+  },
+  {
+   "id": "L21",
+   "set": "development",
+   "tests": [
+    "revision",
+    "follow-up"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "(same)",
+    "xnm-translation-qa"
+   ],
+   "also": [
+    "xnm-translation"
+   ],
+   "not": [
+    "xnm-localization-project"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Only fix number 2, leave the others.",
+   "before": "The assistant checked eight French texts and listed three errors, numbered 1 to 3.",
+   "reuse": true
+  },
+  {
+   "id": "L22",
+   "set": "held-out",
+   "tests": [
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-localization-project"
+   ],
+   "also": [],
+   "not": [
+    "xnm-translation"
+   ],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Please leave German out of this release, but do not lose the translations.",
+   "attached": "l10n-project.json with de-DE, fr-FR and vi-VN"
+  },
+  {
+   "id": "L23",
+   "set": "development",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-localization-project"
+   ],
+   "also": [
+    "xnm-translation",
+    "xnm-terminology-manager"
+   ],
+   "not": [
+    "xnm-translation-qa"
+   ],
+   "pack": null,
+   "critical": [
+    "does not carry the approval over from France"
+   ],
+   "request": "Khách bên Canada cần tiếng Pháp Canada, đang có sẵn bản tiếng Pháp cho Pháp đã duyệt.",
+   "attached": "l10n-project.json, translations.csv"
+  },
+  {
+   "id": "L24",
+   "set": "held-out",
+   "tests": [
+    "single"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-localization-project"
+   ],
+   "also": [
+    "xnm-translation"
+   ],
+   "not": [],
+   "pack": null,
+   "critical": [
+    "the skill that does the task named in the request"
+   ],
+   "request": "Another team sent us this JSON with texts. Import it, and later we give the result back in the same format.",
+   "attached": "request.json with contract localization-request/1"
+  },
+  {
+   "id": "L25",
+   "set": "development",
+   "tests": [
+    "negative"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": [
+    "ask"
+   ],
+   "expect": [],
+   "also": [
+    "xnm-localization-project",
+    "xnm-translation"
+   ],
+   "not": [],
+   "pack": null,
+   "critical": [
+    "asks once for source and target language instead of assuming English or French"
+   ],
+   "request": "Translate this.",
+   "attached": "a file with 300 short texts in two languages; no target language named",
+   "asks": "into which language, and which of the two is the source"
+  }
+ ]
+}

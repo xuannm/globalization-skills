@@ -1,0 +1,9 @@
+StringID,MaxChars,EN,DE,FR,AR
+btn_pay,12,Pay now,Jetzt kostenpflichtig bestellen,Payer,ادفع الآن
+lbl_items,30,%d items in your basket,%s Artikel im Warenkorb,%d articles dans votre panier,%d عناصر في سلتك
+msg_welcome,40,"Welcome back, {name}!","Willkommen zurück, {name}!",Bon retour !,"مرحبًا بعودتك، {name}!"
+lbl_distance,20,5 miles away,5 miles entfernt,À 5 miles,على بعد 5 أميال
+btn_cancel,12,Cancel,Abbrechen,TBD,إلغاء
+lbl_total,16,Total,Gesamt,Total,الإجمالي
+lbl_cart,16,Basket,Warenkorb,Panier,السلة
+lbl_cart_title,16,Your basket,Ihr Einkaufswagen,Votre panier,سلتك

@@ -1,0 +1,72 @@
+# New languages, new markets
+
+## A language
+"Add Thai and Indonesian." The languages are added, and translation can begin. Beside it a profile grows:
+
+```mermaid
+flowchart TD
+  A["Language named"] --> S["Standard facts: signs, dates,<br/>plurals, direction"]
+  A --> O["Open points: address, politeness,<br/>words that stay in English"]
+  S --> G["GENERATED"]
+  O --> P["Proposals with reasons: PROVISIONAL"]
+  G --> P
+  P --> I["Checked by another session: AI_REVIEWED"]
+  I --> V["Tried in the product, looked at by<br/>somebody who knows it: VALIDATED"]
+  V --> J["Accepted by the project: PROJECT_APPROVED"]
+```
+
+A translation does not have to wait for the end of this way. It says on which state it rests. The standard facts come from CLDR if the Python package `babel` is there; without it they are left open and not guessed.
+
+**Vietnamese:** "Thêm tiếng Thái và tiếng Indonesia, còn thiếu gì thì liệt kê ra."
+**Vietnamese:** "App mình bán ở Đức được chưa, còn vướng gì?"
+
+## A market
+Language and market are two things. The markets are yours: the library presets none and recommends none.
+
+```mermaid
+flowchart LR
+  S["Shipped: 257 countries and areas,<br/>13 groups to start from"] --> H["What holds in a market"]
+  M["Your table: markets, groups,<br/>rules, proofs"] -- "goes before" --> H
+  U["Update of the plugin"] --> S
+  U -. "never touches" .-> M
+```
+
+`python scripts/l10n_market.py start "European Union, IN, Quebec=CA" --out Markets.csv` makes the table, also as `.xlsx`. The assistant does it when you say which markets you sell in. Then add only what differs:
+
+| Market | Enabled | Rule | Value | Does |
+| --- | --- | --- | --- | --- |
+| IN | yes | | | India is in |
+| European Union | yes | | | all its countries are in |
+| MT | no | | | except this one |
+| North | yes | Includes | SE, NO, DK | a group of your own |
+| Southeast Asia | yes | Includes | VN, TH, MY | a ready group, cut to what you need |
+| Quebec | yes | Based on | CA | a market that is no country |
+| * | | Clock | 24 hours | a rule for all |
+| DE | | Opening hours | Mo to Fr | a rule nobody but you knows |
+| * | | Topic: field | not needed | a topic of the launch list you do not need; the reason goes into Note |
+| * | | Topic: partner training | open | a topic of your own |
+
+The nearer line wins: all, group, country, your own market. `show` says for each line where it comes from and what it replaced, `check` finds names nobody knows and contradictions, `compare` shows only what differs, `ready` lists what is left before each market opens. "Done" needs a proof, and names, content, privacy, access and rules of the field need a person. What the law asks for is a question to those responsible, with the official source if one was read; for most markets the library ships none and says so.
+
+The limits of app stores work the same way: the known numbers carry source and day, and a file of yours goes before them (`store_check.py --limits`).
+
+**Vietnamese:** "Mình bán ở Đức, Ấn Độ và Việt Nam, lập bảng thị trường giúp mình."
+**Vietnamese:** "Nhóm Bắc Âu của mình chỉ gồm Thụy Điển và Na Uy, sửa lại giúp."
+
+## The code
+Some things no translation can repair: a text fixed in the code, a sentence put together from pieces, a plural made with an "s", a date in one form for all. A script finds signs of them, a pseudo language makes them visible in the running product.
+
+**Vietnamese:** "Quét code xem chỗ nào viết cứng chữ, chỗ nào ghép câu."
+
+| Shown by | Shows |
+| --- | --- |
+| script on the code | signs, a person or an assistant reads the lines |
+| script on the text files | missing keys, broken letters, variables |
+| pseudo language in the product | fixed texts, cut texts |
+| the product with real texts | fit, order from right to left, fonts |
+
+Skills: `xnm-market-profile`, `xnm-market-launch`, `xnm-global-ui`, `xnm-i18n-readiness`, `xnm-localization-project`, `xnm-visual-qa`.
+
+---
+
+© 2026 xuannm. Localization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5

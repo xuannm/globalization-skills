@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Guidance for writing in a language, put together from layers, and what a script can look for in it. Standard library only.
+
+  python l10n_language.py show vi-VN [--project Project-Config.xlsx] [--role button]       what holds, from which layer, and what the project overrides
+  python l10n_language.py look translations.csv [--strings strings.csv] [--project P] [--out look.csv]     signs that a text breaks a rule or sounds translated
+  python l10n_language.py add ko-KR th-TH --out Languages.csv                               rows for the sheet Languages of the project, to be corrected there
+
+Layers, the later one wins: all languages, language, script, region, market, brand, product, project, context. A language, its script, its region and a
+market are four things: zh-Hant-HK takes from zh, zh-Hant, the script and the project. A rule the project has locked is not overridden by a narrower
+layer: that is reported. A language without a layer of its own still gets the general one and is marked GENERIC: no draft waits for a profile.
+RULE: a breach is a fault. ADVICE: a reason to look, never a fault by itself. Basis: STANDARD, GUIDE, ASSISTANT (nobody has confirmed it), PROJECT.
+"""
+import collections, csv, json, pathlib, re, sys, unicodedata
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import qa_check as qa
+
+SCRIPT = {"ar": "Arab", "fa": "Arab", "ur": "Arab", "he": "Hebr", "th": "Thai", "ja": "Jpan", "hi": "Deva", "mr": "Deva", "ne": "Deva", "ru": "Cyrl", "uk": "Cyrl", "bg": "Cyrl"}
+HANT = {"TW", "HK", "MO"}
+SCOPES = ("generic", "organization", "brand", "industry", "product", "project", "market", "locale", "context")
+
+
+def store():
+    for p in (HERE.parent / "references/languages.json", HERE.parent / "refs/languages.json", HERE / "languages.json"):
+        if p.is_file():
+            return json.loads(p.read_text(encoding="utf-8"))
+    raise OSError("languages.json is not beside this script")
+
+
+def parts(locale):
+    p = locale.replace("_", "-").split("-")
+    lang = p[0].lower()
+    script = next((x.title() for x in p[1:] if len(x) == 4 and x.isalpha()), "")
+    region = next((x.upper() for x in p[1:] if len(x) == 2 and x.isalpha() or len(x) == 3 and x.isdigit()), "")
+    if lang == "zh" and not script:
+        script = "Hant" if region in HANT else "Hans"
+    return lang, script or SCRIPT.get(lang, ""), region
+
+
+def chain(locale):
+    """Names of the layers of a locale, widest first."""
+    lang, script, region = parts(locale)
+    out = ["*", lang] + ["script:" + script] * bool(script) + ["%s-%s" % (lang, script)] * bool(script) + ["%s-%s" % (lang, region)] * bool(region)
+    return out
+
+
+def resolve(locale, project="", market="", context=""):
+    """({topic: entry}, notes, maturity). Each entry: topic, level, basis, text, layer."""
+    layers, held, notes, own = store()["layers"], collections.OrderedDict(), [], False
+    for name in chain(locale):
+        for r in layers.get(name, []):
+            held[r["topic"]] = dict(r, layer="all languages" if name == "*" else name)
+        own = own or name != "*" and name in layers
+    state = "GUIDED" if own else "GENERIC"
+    if project:
+        import project_book as pb
+        rows = [r for r in pb.get(pb.Project(project), "locales", locale, market)[0] if pb.status(r) != "PROPOSED"]
+        rows.sort(key=lambda r: SCOPES.index(r["_scope"]) if r["_scope"] in SCOPES else 5)
+        locked = {}
+        for r in rows:
+            said = [(pb.plain(r["Rule"]), r.get("Value") or r.get("Note", ""))] if r.get("Rule") else []
+            said += [("address", r["Formality"])] if r.get("Formality") else []
+            for topic, value in said:
+                if not value:
+                    continue
+                if topic in locked and locked[topic][0] != value:
+                    notes.append("%s: %s is locked (%s); \"%s\" from a narrower place does not override it: ask" % (topic, locked[topic][0], locked[topic][1], value))
+                    continue
+                held[topic] = {"topic": topic, "level": "RULE" if pb.status(r) == "APPROVED" else "ADVICE", "basis": "PROJECT", "text": value, "layer": "%s (%s)" % (r["_scope"], pb.status(r) or "status not stated"), "over": held.get(topic, {}).get("text", "")}
+                if pb.yes(r.get("Locked", "") or (r.get("_extra") or {}).get("Locked", "")):
+                    locked[topic] = (value, r["_at"])
+                state = "PROJECT"
+    return held, notes, state
+
+
+def lines(locale, project="", level=""):
+    """The guidance as sentences for a translator or a reader of the target language."""
+    held, notes, state = resolve(locale, project)
+    return ["%s: %s%s" % (t, r["text"], "" if r["level"] == "RULE" else " (advice)") for t, r in held.items() if not level or r["level"] == level]
+
+
+# ---- what a script can look for. Each gives (topic, words) for one text; nothing here is certain, except what is marked RULE in the layer.
+HANS = "设软网络录视频认显关闭开错误请检查连断电动车门间处选择项删除确实现继续启动语简体单双书画图标准备统测试验证码账户号发送接听说读写进过还运达级别优质护钥锁输样条应该当无从来对话时见观"
+HANT_ = "設軟網絡錄視頻認顯關閉開錯誤請檢查連斷電動車門間處選擇項刪除確實現繼續啟動語簡體單雙書畫圖標準備統測試驗證碼賬戶號發送接聽說讀寫進過還運達級別優質護鑰鎖輸樣條應該當無從來對話時見觀"
+S_ONLY, T_ONLY = {a for a, b in zip(HANS, HANT_) if a != b}, {b for a, b in zip(HANS, HANT_) if a != b}
+W = lambda pattern, flags=re.I: re.compile(pattern, flags)
+LOOK = {
+    "vi": [("passive", W(r"\bđược\b[^.!?]{1,40}\bbởi\b"), "\"được ... bởi\""), ("person", W(r"\b(?:của )?bạn\b[^.!?]*\bcủa bạn\b"), "\"bạn\" twice in one sentence"), ("translationese", W(r"\bmột cách\b"), "\"một cách\""), ("space", W(r" [?!:;](?=\s|$)"), "a space before the mark")],
+    "de": [("compound", W(r"\b(?:Software|Benutzer|Konto|System|Passwort|Online|Daten|Service) (?:Update|Name|Einstellungen|Fehler|Center|Konto|Shop|Sicherung)\b", 0), "a compound in two words"), ("invitation", W(r"^(?:Finden|Starten|Machen|Beginnen|Schauen|Gehen) wir\b[^?]*[.!]?$"), "\"... wir\" as an invitation"), ("nouns", W(r"(?:\w+ung(?:en)?\b[^.!?]*){3}"), "three nouns with -ung"), ("quotes", W(r"[\"”][^\"”“„]+[\"”]"), "other quotation marks than „ “")],
+    "fr": [("anglicism", W(r"\bsauver (?:les|vos|le|la)\b|\bdigital(?:e|es|aux)?\b|\bsupporter (?:le|la|les) (?:format|fichier|langue)"), "a word taken from English"), ("space", W(r"[^\s\u00a0\u202f?!][;!?]"), "no space before the mark")],
+    "fr-CA": [("space", W(r"[\s\u00a0\u202f][;!?](?=\s|$)"), "a space before ; ! or ?, which Canada does not use")],
+    "ja": [("person", W("あなた"), "あなた"), ("width", W("[\uff61-\uff9f]"), "half-width katakana"), ("width", W("[０-９Ａ-Ｚａ-ｚ]", 0), "full-width letters or digits"), ("marks", W("[ぁ-んァ-ヶ一-龠][,.!?](?:\\s|$)"), "a Western mark after Japanese"), ("translationese", W("することができます"), "することができます: できます is often enough")],
+    "ko": [("person", W("당신"), "당신"), ("particle", W(r"\}(?:은|는|이|가|을|를|과|와|로|으로)(?=\s|$)"), "a particle that depends on the variable before it"), ("translationese", W("에 의해"), "에 의해")],
+    "zh": [("marks", W("[一-龠][,!?;:](?:\\s|$|[一-龠])"), "a Western mark after Chinese"), ("marks", W("[一-龠] +[一-龠]"), "a space between characters"), ("translationese", W("进行(?:了)?[一-龠]{2}|進行(?:了)?[一-龠]{2}"), "进行 before a verb")],
+    "th": [("clusters", W("(?:^|\\s)[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]|[\u0e48-\u0e4b]{2}"), "a mark without its consonant, or twice"), ("space", W("[\u0e00-\u0e7f]{2}\\.$"), "a full stop at the end"), ("translationese", W("ทำการ"), "ทำการ before a verb"), ("person", W("มัน"), "มัน for a thing")],
+    "id": [("person", W(r"\banda\b", 0), "anda without a capital"), ("plural", W(r"\b\d+ (\w+)-\1\b"), "a doubled noun after a number")],
+    "es": [("marks", W(r"^[^¿]*\?"), "no ¿ before the question"), ("marks", W(r"^[^¡]*!"), "no ¡ before the exclamation"), ("capitals", W(r"(?<=\w )(?:Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo|Enero|Febrero|Marzo|Abril|Mayo|Junio|Julio|Agosto|Septiembre|Octubre|Noviembre|Diciembre)\b", 0), "a weekday or month with a capital")],
+    "nl": [("compound", W(r"\b(?:software|account|systeem|wachtwoord|gebruikers|online) (?:update|instellingen|fout|naam|winkel)\b"), "a compound in two words"), ("capitals", W(r"\bIj(?=[a-z])", 0), "IJ is one letter at the start"), ("translationese", W(r"\bsuccesvol\b"), "\"succesvol\"")],
+    "ru": [("quotes", W(r"[\"\u201c\u201d][^\"\u201c\u201d]+[\"\u201c\u201d]"), "other quotation marks than \u00ab \u00bb"), ("script", W(r"(?<!\w)(?=\w*[а-яё])(?=\w*[a-z])\w+(?!\w)"), "Latin and Russian letters in one word"), ("address", W(r"(?<=[а-яё,] )(?:Вы|Вас|Вам|Ваш\w*)(?!\w)", 0), "\u0412\u044b with a capital inside of a sentence"), ("translationese", W(r"(?<!\w)явля[ею]тся(?!\w)"), "\u044f\u0432\u043b\u044f\u0435\u0442\u0441\u044f")],
+    "hi": [("clusters", W("(?:^|\\s)[\u093a-\u094f]"), "a mark without its consonant"), ("clusters", W("[a-z][\u0904-\u0939]|[\u0904-\u094f][a-z]"), "Latin letters inside of a Hindi word"), ("translationese", W("के द्वारा"), "\u0915\u0947 \u0926\u094d\u0935\u093e\u0930\u093e")],
+    "fi": [("case", W(r"(?:\}|%s|%\d\$s)(?::?(?:n|ssa|ssä|sta|stä|lla|llä|lle|lta|ltä|ksi))\b"), "an ending on a variable"), ("compound", W(r"\b(?:ohjelmisto|käyttäjä|järjestelmä|verkko) (?:päivitys|tunnus|virhe|kauppa|asetukset)\b"), "a compound in two words"), ("translationese", W(r"\btoimesta\b"), "\"toimesta\"")],
+    "it": [("accents", W(r"\b(?:perche|piu|puo|cioe|gia|cosi|citta)(?:'|\u2019)?(?!\w)|(?<!\w)[Ee]['\u2019](?=\s)", 0), "an accent is missing"), ("translationese", W(r"\bcon successo\b"), "\"con successo\""), ("translationese", W(r"\bsi prega di\b"), "\"si prega di\"")],
+    "sl": [("space", W(r"\d%"), "no space before %"), ("translationese", W(r"\bs strani\b"), "\"s strani\"")],
+    "hr": [("translationese", W(r"\bod strane\b"), "\"od strane\""), ("words", W(r"\b(?:hiljad\w*|opšt\w*|fajl\w*)\b"), "a word of a neighbouring language")],
+    "uz": [("letters", W(r"[og]['`\u2018\u2019](?=\w|\b|\s|$)"), "o\u02bb or g\u02bb written with another sign"), ("number", W(r"\b\d+ (?:ta )?[^\W\d_]+lar(?!\w)"), "a plural after a number"), ("case", W(r"\}(?:ni|ga|da|dan|ning)(?!\w)"), "an ending on a variable"), ("translationese", W(r"\btomonidan\b"), "\"tomonidan\"")],
+    "pt": [("translationese", W(r"\bcom sucesso\b"), "\"com sucesso\"")],
+    "ar": [("marks", W("[\u0621-\u064a]\\s?[,;?]"), ", ; or ? instead of ، ؛ ؟"), ("translationese", W("(?:^|\\s)(?:قم|قومي) ب"), "قم بـ before a verb"), ("shaping", W("\u0640{2}"), "stretched letters")],
+}
+WORDS = {"zh-Hans": "軟體|資訊|預設|登入|網路", "zh-Hant": "软件|信息|默认|视频", "pt-BR": r"\becrã\b|\bficheiros?\b|\butilizador|\btelemóvel\b|\bpalavra-passe\b", "pt-PT": r"\btela\b|\barquivos?\b|\busuári[oa]s?\b|\bcelular\b", "es-ES": r"\bcomputadora\b|\bcelular\b", "es-MX": r"\bordenador\b|\bmóvil\b|\bvosotros\b"}
+# forms of address and speech levels: more than one of them across the texts is a drift
+ADDRESS = {"de": {"du": r"\b(?:du|dich|dir|dein\w*)\b", "Sie": r"(?<!^)(?<![.!?] )\b(?:Sie|Ihnen|Ihr\w*)\b"}, "fr": {"tu": r"\b(?:tu|toi|ton|ta|tes)\b", "vous": r"\b(?:vous|votre|vos)\b"}, "es": {"tú": r"\b(?:tú|tu|tus|contigo)\b", "usted": r"\b(?:usted|ustedes|su cuenta)\b"}, "vi": {"bạn": r"\bbạn\b", "quý khách": r"\bquý khách\b"}, "id": {"Anda": r"\bAnda\b", "kamu": r"\bkamu\b"}, "zh": {"你": "你", "您": "您"},
+           "ja": {"です/ます": "(?:です|ます|ません|ました)(?:。|$)", "だ/である": "(?:である|だ|だった)(?:。|$)"}, "ko": {"합니다": r"(?:니다|십시오)[.!?]?$", "해요": r"(?:해요|세요|어요|아요|예요|이에요)[.!?]?$"}, "nl": {"je": r"\b(?:je|jij|jouw|jou)\b", "u": r"\b(?:u|uw)\b"}, "ru": {"вы": r"(?<!\w)(?:вы|вас|вам|ваш\w*)(?!\w)", "ты": r"(?<!\w)(?:ты|тебя|тебе|тво[йяёеи]\w*)(?!\w)"}, "hi": {"आप": "(?:^|\\s)(?:आप|आपक[ाेी])(?=\\s|$)", "तुम": "(?:^|\\s)(?:तुम|तुम्हार[ाेी])(?=\\s|$)"}, "fi": {"sinä": r"\b(?:sinä|sinun|sinua|sinulle)\b", "te": r"\b(?:te|teidän|teitä|teille)\b"}, "it": {"tu": r"\b(?:tu|tuo|tua|tuoi|tue|ti)\b", "Lei": r"(?<!^)(?<![.!?] )\b(?:Lei|Suo|Sua|Suoi|Sue|Le)\b"}, "sl": {"vi": r"\b(?:vi|vas|vam|vaš\w*)\b", "ti": r"\b(?:tvoj\w*|tebi|tebe)\b"}, "hr": {"vi": r"\b(?:vi|vas|vam|vaš\w*)\b", "ti": r"\b(?:tvoj\w*|tebi|tebe)\b"}, "uz": {"siz": r"\b(?:siz|sizning|sizga)\b", "sen": r"\b(?:sen|sening|senga)\b"}, "pt": {"você": r"\bvocê\b", "tu": r"\b(?:tu|teu|tua|teus|tuas)\b"},
+           "ar": {}, "th": {"โปรด": "โปรด", "กรุณา": "กรุณา"}, "en": {"-ise, -our": r"\b\w+(?:ise|ised|ising|isation)\b|\bcolour|\bcentre\b", "-ize, -or": r"\b\w+(?:ize|ized|izing|ization)\b|\bcolor\b|\bcenter\b"}}
+SAME = r"\b(?:rise|wise|otherwise|exercise|advise|surprise|promise|size|prize|raise|noise|precise|advertise)\w*\b"
+
+
+def look(text, locale, held=None):
+    """[(level, topic, what)] for one text."""
+    lang, script, region = parts(locale)
+    held, out = held if held is not None else resolve(locale)[0], []
+    level = lambda t: held.get(t, {}).get("level", "ADVICE")
+    if not unicodedata.is_normalized("NFC", text):
+        out.append(("RULE", "form", "letters are not in the usual form (NFC)"))
+    clean = qa._strip_tokens(text) if lang not in ("ko", "fi", "uz") else text                  # an ending on a variable is looked for in these
+    for topic, pattern, what in LOOK.get("%s-%s" % (lang, region), []) + [x for x in LOOK.get(lang, []) if x[0] not in {y[0] for y in LOOK.get("%s-%s" % (lang, region), [])}]:
+        if pattern.search(clean):
+            out.append((level(topic), topic, what))
+    if lang == "zh":
+        wrong = {c for c in clean if c in (T_ONLY if script == "Hans" else S_ONLY)}
+        if wrong:
+            out.append(("RULE", "script", "characters of the other script: " + " ".join(sorted(wrong))))
+    for name in ("%s-%s" % (lang, script), "%s-%s" % (lang, region)):
+        if name in WORDS and re.search(WORDS[name], clean, re.I):
+            out.append(("ADVICE", "words", "a word of another region: " + re.search(WORDS[name], clean, re.I).group(0)))
+    if lang == "uz" and script != "Cyrl" and re.search("[\u0400-\u04ff]", clean) or script == "Cyrl" and lang == "uz" and re.search("[a-z]{3}", clean):
+        out.append(("RULE", "script", "letters of the other script"))
+    if lang == "ar" and re.search("[\u0660-\u0669]", clean) and re.search("[0-9]", clean):
+        out.append((level("digits"), "digits", "two sets of digits"))
+    return out
+
+
+def drift(rows):
+    """Forms of address, speech level or spelling that change within one language: [(locale, {form: [keys]})]. rows: Key, Locale, Target."""
+    out, by = [], collections.defaultdict(lambda: collections.defaultdict(list))
+    for r in rows:
+        lang = parts(r["Locale"])[0]
+        for name, pattern in ADDRESS.get(lang, {}).items():
+            t = re.sub(SAME, "", r["Target"], flags=re.I) if lang == "en" else r["Target"]
+            if re.search(pattern, t.strip(), re.I if lang not in ("de", "id", "it") else 0):
+                by[r["Locale"]][name].append(r["Key"])
+    return [(loc, dict(forms)) for loc, forms in by.items() if len(forms) > 1]
+
+
+def pb_locales(text, project=""):
+    import project_book as pb
+    return pb.locales_of(text, project)
+
+
+def rows_of(path):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return [{k: (v or "") for k, v in r.items() if k} for r in csv.DictReader(f)]
+
+
+def put(path, rows, heads):
+    with open(path, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=heads, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def option(argv, name, default=""):
+    return argv[argv.index(name) + 1] if name in argv and argv.index(name) + 1 < len(argv) else default
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    try:
+        if argv[:1] == ["show"] and len(argv) > 1:
+            held, notes, state = resolve(pb_locales(argv[1])[0], option(argv, "--project"))
+            for t, r in held.items():
+                print("%-14s %-6s %-9s %-16s %s%s" % (t, r["level"], r["basis"], r["layer"], r["text"], " (instead of: %s)" % r["over"] if r.get("over") else ""))
+            print("\n".join("LOCKED " + n for n in notes))
+            print("%s: %s" % (state, {"GENERIC": "there is no layer for this language here, only what holds for all. Drafts are possible; say that nobody has described the language", "GUIDED": "general guidance, confirmed by no speaker of the language here", "PROJECT": "the project has said something of its own"}[state]))
+            return 0
+        if argv[:1] == ["look"] and len(argv) > 1:
+            rows, held, out = rows_of(argv[1]), {}, []
+            for r in rows:
+                if not r.get("Target", "").strip():
+                    continue
+                loc = r["Locale"] = pb_locales(r["Locale"])[0]
+                held.setdefault(loc, resolve(loc, option(argv, "--project"))[0])
+                out += [{"Key": r["Key"], "Locale": loc, "Level": l, "Topic": t, "What": w, "Target": r["Target"]} for l, t, w in look(r["Target"], loc, held[loc])]
+            for loc, forms in drift([r for r in rows if r.get("Target", "").strip()]):
+                few = min(forms, key=lambda f: len(forms[f]))
+                out += [{"Key": k, "Locale": loc, "Level": "ADVICE", "Topic": "drift", "What": "%s here, %s in %d other texts" % (few, " and ".join(f for f in forms if f != few), sum(len(v) for f, v in forms.items() if f != few)), "Target": next(r["Target"] for r in rows if r["Key"] == k and r["Locale"] == loc)} for k in forms[few]]
+            if option(argv, "--out"):
+                put(option(argv, "--out"), out, ["Key", "Locale", "Level", "Topic", "What", "Target"])
+            for x in out[:40]:
+                print("%s %s %s %s: %s" % (x["Level"], x["Locale"], x["Key"], x["Topic"], x["What"]))
+            print("%d texts, %d breaches of a rule, %d to look at. A script sees patterns, it does not read" % (len(rows), sum(x["Level"] == "RULE" for x in out), sum(x["Level"] != "RULE" for x in out)))
+            return 1 if any(x["Level"] == "RULE" for x in out) else 0
+        if argv[:1] == ["add"] and option(argv, "--out"):
+            out = []
+            for loc in pb_locales(",".join(a for i, a in enumerate(argv[1:], 1) if not a.startswith("--") and argv[i - 1] != "--out")):
+                held, _, state = resolve(loc)
+                try:
+                    import l10n_locale as ll
+                    out += [dict(Locale=loc, Rule=r.get("Rule", ""), Value=r.get("Value", ""), Status=r.get("Status", ""), Evidence=r.get("Evidence", ""), Note=r.get("Note", "")) for r in ll.profile(loc)]
+                except (ImportError, ValueError, KeyError, TypeError):
+                    pass
+                out += [{"Locale": loc, "Rule": t, "Value": r["text"], "Status": "PROPOSED", "Evidence": r["basis"], "Note": "general guidance, %s" % r["layer"]} for t, r in held.items()]
+                print("%s: %s, %d lines" % (loc, state, len(held)))
+            put(option(argv, "--out"), out, ["Locale", "Rule", "Value", "Status", "Evidence", "Note"])
+            print("written: %s. Everything in it is PROPOSED until somebody who speaks the language has read it" % option(argv, "--out"))
+            return 0
+        print(__doc__)
+        return 2
+    except (OSError, ValueError, KeyError) as err:
+        print("stopped: %s" % err)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
