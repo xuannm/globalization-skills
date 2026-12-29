@@ -478,4 +478,4 @@ return { locale: LOCALE, evidence: "RENDERED_IN_DESIGN_TOOL", createdNodeIds: ma
 
 ---
 
-© 2026 xuannm. Localization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5
+© 2026 xuannm. Globalization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5

@@ -13,4 +13,4 @@ Test material for translation: invented texts with what has to be true of a tran
 
 ---
 
-© 2026 xuannm. Localization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5
+© 2026 xuannm. Globalization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5

@@ -1,4 +1,4 @@
-# Localization Skills
+# Globalization Skills
 
 **19 skills in 1 plugin, XNM Globalization** · [What to say](docs/localization-workflow.md) · [Your own files](docs/project-knowledge.md) · [Languages and markets](docs/languages-and-markets.md) · [Skill catalogue](SKILLS.md) · [How it is built](docs/architecture.md) · [Changelog](CHANGELOG.md)
 
@@ -24,7 +24,7 @@ The name alone shows a short menu. With a task behind it the work starts at once
 
 ### Discover skills with XNM Globalization
 
-Search for **XNM Globalization** or **XNM** in your host's plugin picker, where available. Before release 1.0.0 the plugin was called XNM Localization and its start `xnm-loc`; [moving over](docs/migration.md#from-localization-to-globalization). The other names of skills are unchanged.
+Search for **XNM Globalization** or **XNM** in your host's plugin picker, where available. Before release 1.0.0 the plugin was called XNM Localization and its start `xnm-loc`; [moving over](docs/migration.md#from-localization-to-globalization). In release 1.0.0 the marketplace was still called `localization-skills`; whoever added it then [adds it again once](docs/migration.md#from-100-to-101). The other names of skills are unchanged.
 
 | Request | Result |
 | --- | --- |
@@ -53,17 +53,17 @@ The XNM family also includes other separately installed libraries. Use the libra
 ### Claude Code
 ```
 /plugin marketplace add xuannm/globalization-skills
-/plugin install xnm-globalization@localization-skills
+/plugin install xnm-globalization@globalization-skills
 ```
 ### Codex
 ```
 codex plugin marketplace add xuannm/globalization-skills
-codex plugin add xnm-globalization@localization-skills
+codex plugin add xnm-globalization@globalization-skills
 ```
 ### Claude and ChatGPT, other assistants
 | Where | How |
 | --- | --- |
-| Claude, ChatGPT | Upload the archive for the platform. `python tools/build_packages.py` makes both in `dist/`; they stand with a release once there is one |
+| Claude, ChatGPT | Upload the archive for the platform, `xnm-globalization-claude.zip` or `xnm-globalization-chatgpt.zip`, from the [latest release](https://github.com/xuannm/globalization-skills/releases/latest) |
 | Any chat | Upload one file from [`bundles/`](bundles): each is a complete skill |
 
 The repository is private: whoever installs from it needs read access. Coming from an older version of the design library: [moving over](docs/migration.md).
@@ -170,4 +170,4 @@ What one whole run leaves behind, with all its files: [an invented project](eval
 
 ---
 
-© 2026 xuannm. Localization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5
+© 2026 xuannm. Globalization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5

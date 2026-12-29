@@ -16,7 +16,7 @@ SRC = ROOT / "src"
 NAME = "xnm-globalization"
 DIST = ROOT.parent.parent / "plugins" / "process" / NAME
 VERSION = (ROOT.parent.parent / "VERSION").read_text(encoding="utf-8").strip()
-CREDIT = "© 2026 xuannm. Localization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5"
+CREDIT = "© 2026 xuannm. Globalization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5"
 BASE = ["contract.md", "workflow.md", "menu.md", "evidence.md", "schemas.md"]
 NEEDS = {
     "xnm-localization-project": ["globalization.md", "contracts", "parameters.md", "delivery.md", "languages.json", "scripts:l10n_project,l10n_memory,l10n_contract,qa_check,export_xlsx,test_l10n,context_check,project_book,l10n_signs,l10n_language,l10n_policy,l10n_batch,l10n_files,l10n_flow,l10n_state"],

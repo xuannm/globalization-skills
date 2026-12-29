@@ -39,5 +39,8 @@ with tempfile.TemporaryDirectory() as tmp:
     (b / "old.md").write_text("old")
     it.write_tree(a, b)
     case("an upgrade leaves nothing of the old files", sorted(p.name for p in b.iterdir()) == ["new.md", "skills"])
+case("a marketplace with a new name is removed and added again", it.again("claude", {"one": {"a"}}, "old", "here") ==
+     [["claude", "plugin", "marketplace", "remove", "old"], ["claude", "plugin", "marketplace", "add", "here"]])
+case("in Codex its plugins are removed first", it.again("codex", {"one": {"a"}}, "old", "here")[0] == ["codex", "plugin", "remove", "one@old"])
 print("%d tests: %s" % (len(results), "ALL PASSED" if all(results) else "%d FAILURES" % results.count(False)))
 sys.exit(0 if all(results) else 1)

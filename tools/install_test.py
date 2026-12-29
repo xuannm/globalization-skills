@@ -12,7 +12,7 @@ For each tool, in two rounds:
 With --also, the plugins of the other library are installed beside them in the same profile, to find clashes of names.
 With --scenarios there are more rounds, each in a profile of its own: a part of the library (with --also: this library and the plugins of the other
 one under "companion_part" in tools/local_checks.json), the same plugins installed twice, an upgrade from the latest release tag in this
-checkout, and with --also both libraries in the other order. Without a release tag the upgrade is reported as SKIP, not as PASS.
+checkout (removed and added again if the marketplace had another name there), and with --also both libraries in the other order. Without a release tag the upgrade is reported as SKIP, not as PASS.
 Then the tool itself is asked which skills it sees, and the answer has to be exactly the skill folders: none missing, none too many.
 
 It does NOT test: claude.ai, Claude Desktop or ChatGPT on the web, uploads through their pages, workspace policies, or how well a skill works.
@@ -130,6 +130,12 @@ def claude_skills(names, market, env):
     return seen
 
 
+def again(tool, plugins, was, root):
+    """The calls that take the marketplace away under its earlier name and add it under the present one. Claude Code removes its plugins with it."""
+    out = [[tool, "plugin", "remove", "%s@%s" % (n, was)] for n in sorted(plugins)] if tool == "codex" else []
+    return out + [[tool, "plugin", "marketplace", "remove", was], [tool, "plugin", "marketplace", "add", str(root)]]
+
+
 def round_(tool, title, sources, tmp, more=(), twice=False, before=None):
     """sources: [(folder, marketplace, {plugin: skills})]. before(): puts the new files in place after a first installation, for the upgrade."""
     profile = pathlib.Path(tempfile.mkdtemp(dir=tmp))
@@ -139,11 +145,16 @@ def round_(tool, title, sources, tmp, more=(), twice=False, before=None):
     for root, market, plugins in sources:
         call([tool, "plugin", "marketplace", "add", str(root)], env)
         first = expected(root) if before else plugins              # an older release may hold fewer plugins
+        was = market_name(root) if before else market              # and its marketplace may have had another name
         for name in sorted(first):
-            call([tool, "plugin", add, "%s@%s" % (name, market)], env)
+            call([tool, "plugin", add, "%s@%s" % (name, was)], env)
         if before:
             before()
-            if tool == "claude":
+            if was != market:                                      # no tool follows a new name of a marketplace: people remove it and add it again
+                for args in again(tool, first, was, root):
+                    call(args, env)
+                first = {}
+            elif tool == "claude":
                 call([tool, "plugin", "marketplace", "update", market], env)
         gone = sorted(set(first) - set(plugins)) if before else []        # plugins of the older release that became part of another one
         for name in gone if tool == "codex" else ():                      # Claude Code follows "renames" in the marketplace file; here people do it

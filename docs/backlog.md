@@ -53,4 +53,4 @@ Rules for one field, such as vehicles, are not planned here. They belong to the 
 
 ---
 
-© 2026 xuannm. Localization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5
+© 2026 xuannm. Globalization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5

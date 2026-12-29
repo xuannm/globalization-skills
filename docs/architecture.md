@@ -3,7 +3,7 @@
 ## Three libraries, each alone
 ```mermaid
 flowchart TD
-  P["Product Design Skills<br/>design, writing source texts"] -. "may hand over texts" .-> L["Localization Skills<br/>any language, any field"]
+  P["Product Design Skills<br/>design, writing source texts"] -. "may hand over texts" .-> L["Globalization Skills<br/>any language, any field"]
   H["HMI Design Skills<br/>vehicle knowledge"] -. "may hand over texts and facts" .-> L
   H -. "may use" .-> P
 ```
@@ -55,4 +55,4 @@ Rules for a language build on each other: general, language, script, region, pro
 
 ---
 
-© 2026 xuannm. Localization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5
+© 2026 xuannm. Globalization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5

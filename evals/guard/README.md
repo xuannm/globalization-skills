@@ -12,4 +12,4 @@ The held-out part was used once, on 2026-12-28: [result](../results/2026-12-28-g
 
 ---
 
-© 2026 xuannm. Localization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5
+© 2026 xuannm. Globalization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5

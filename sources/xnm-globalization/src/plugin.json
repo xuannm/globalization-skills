@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "xnm-globalization",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "XNM Globalization: take a product to any market and any language, with AI: markets as data of the project, screens ready for other languages, names of features, translation in separate steps with context, terms and memory, independent and script checks, visual fit, change detection, what is left before a launch. No market or language is preset. Works alone. Knowledge of an industry plugs in as a separate pack.",
   "author": {
     "name": "xuannm",

@@ -2,6 +2,10 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
+## 1.0.1 (2026-12-29)
+
+The marketplace is now called `globalization-skills`, like the repository, and the library calls itself Globalization Skills everywhere. Skills, commands and files are unchanged. Whoever added the marketplace under its earlier name `localization-skills` [adds it again once](docs/migration.md#from-100-to-101).
+
 ## 1.0.0 (2026-12-29)
 
 First release under this address: one plugin, `xnm-globalization`, to make a product ready for other languages and markets, to translate it and to check the result.
@@ -18,4 +22,4 @@ Numbering started again at 1.0.0 with this repository, on 29 December 2026. High
 
 ---
 
-© 2026 xuannm. Localization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5
+© 2026 xuannm. Globalization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5

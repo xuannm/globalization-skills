@@ -1,6 +1,6 @@
 # Instructions for AI agents
 
-This repository is a library of localization skills. If a user points you here and asks for a translation or a check, use the skills instead of improvising.
+This repository is a library of globalization skills: markets, screens for many languages, names, translation and its checks. If a user points you here and asks for a translation or a check, use the skills instead of improvising.
 
 ## How to use the skills
 1. Read `SKILLS.md` and choose the skill whose description matches. Unsure what comes next in a project: `xnm-glob`.
@@ -28,4 +28,4 @@ This repository is a library of localization skills. If a user points you here a
 
 ---
 
-© 2026 xuannm. Localization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5
+© 2026 xuannm. Globalization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5
