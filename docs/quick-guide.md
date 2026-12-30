@@ -22,6 +22,7 @@ In Vietnamese:
 - **Vietnamese:** "Tiếng Thái phát hành được chưa, còn thiếu gì?"
 
 ## Good to know
+- **Questions first for a larger job.** You get all open questions in one message, with choices, and nothing is started before you answer. Then you get the steps it advises, and confirm them; it stops again where a choice is yours. A few texts, one file with its languages, or a check starts at once. "Just translate it" skips the questions.
 - **The other skills are not gone.** In Claude Code only the lines above stand in the menu. Claude uses the rest by itself. Want a certain one? Name it in your sentence: "Use xnm-reader-test for these warnings."
 - **ChatGPT and Codex** have no such setting and list every skill. Choose `xnm-glob`.
 - **After each result** you get one suggestion for the next step. Send it back as it is, or ignore it.

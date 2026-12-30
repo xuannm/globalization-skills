@@ -10,7 +10,7 @@ It turns "they are different there" into statements with a basis, each with what
 Read `references/market-culture.md` first: the models and their limits, the four kinds of statement, the five kinds of basis, the questions for each topic. Before judging fit or proposing a change read `references/culture-decisions.md`.
 
 ## Work
-1. **Narrow it.** Market, group of people, product, field. One question at most, and only if the material does not say it; otherwise name what you assumed.
+1. **Narrow it.** Market, group of people, product, field. What the material does not say is asked in one message, with choices, and waited for.
 2. **Choose topics** that could change something in this product: formality, trust, density, symbols and colours, people in pictures, money and paying, directness, help, life around it. Say which were left out.
 3. **Collect.** What the project already has (research, support, reviews, data) comes first. Then local products with date and screen, then studies with place and year, then a person of the market. With web access open the source before naming it; without it everything new is `HYPOTHESIS`.
 4. **Write and sort the statements** into `culture.csv` (columns in the reference), one a row. `Kind` says what sort of claim it is: `FACT`, `CONVENTION`, `ASSUMPTION`, `STEREOTYPE`; `Basis` says how well it is shown. A stereotype is written anew as something that can be wrong, or dropped.
