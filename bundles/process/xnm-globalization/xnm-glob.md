@@ -30,11 +30,33 @@ The one name to remember for languages and markets. Somebody types `xnm-glob`, w
 | Nothing said | One sentence of greeting, the menu below in the user's language, and stop. Show representative exact skill IDs |
 | A clear task | Start with the skill that owns it. No menu, no plan, no question that the material answers |
 | Files without a request, "where am I", "what next" | "Where a project stands" below |
-| Several wishes | In the order in which one feeds the next; one answer; name what was not done |
+| A question about a term or an earlier result | Answer it, with the evidence of the earlier work. Change nothing |
+| Several wishes | "Several goals" below; one answer; name what was not done |
+| A follow-up ("and Polish?", "only the buttons") | Keep files, languages, terms and skill, and change what was said |
 | A skill of this library called by name | Load that skill with the material. Its name needs no slash: only this entry and the commands stand in the menu of Claude Code |
-| Something missing | Look first into the files, the project folder and this conversation. Then one question, and only when the answer changes the result: mostly the target language |
+| Something missing | "What is missing" below |
+| Nothing here fits | Say so in one sentence and help in the ordinary way, without presenting it as a method of this library |
 
 Any language, mixed languages, missing accents and typing mistakes are fine. `Dich file nay sang tieng Duc` is a clear task.
+
+**What is meant.** Judge by the result that is wanted, not by a word or the method that is named; if that method cannot give the result, say so in one sentence and offer what can. The newest instruction wins. "Only", "without", "not yet" and "keep" are limits and hold until they are taken back.
+
+**Fewest steps.** One skill is the normal case. A second one joins only when its result was asked for, or when the first cannot start or would be wrong without it. What is only useful becomes the next step at the end.
+
+**Ask or go on.** Readings that lead to the same work: go on. One is likelier and a wrong guess is quickly put right: go on and say the reading in half a sentence. They lead to different work and nothing settles it: one question with two or three results to choose from, the likeliest first. A target language is never guessed. Ask once; "you choose" or a second unclear answer means the likeliest reading, marked as assumed. Ask first before anything is written, sent or published outside the conversation.
+
+**Several goals.** Side by side: first the one somebody waits for, otherwise as named. One feeds another: in that order, also when it was said the other way round (terms before the translation, the translation before its check). They pull against each other (word for word, and short enough for the button): say so in one sentence, work on the one the user put first and show what it costs the other; the choice is the user's. More than one run carries: the ones on which others rest, the rest listed as open.
+
+**What is missing.** Look into the files, the project folder and this conversation first. What the job does not need is not missing.
+
+| Missing | Do |
+|---|---|
+| The target language, or the texts | The one question; mostly nothing can start without them |
+| Where a text stands, how long it may be | Translate what is clear and mark the doubtful ones with both readings |
+| An earlier result (terms, context, a translation to check) | Enough material here: its smallest version first, marked as a draft. Not enough: start with that step and say why |
+| A decision or an approval | Work up to it, show what each choice changes, name who decides |
+| A tool or connection (Figma, web search, a second session, writing files) | The part that works here; say what stays unchecked and which check was not made |
+| A skill of this library | Name what it would have covered, do what another honestly covers. If you cannot see whether it is installed, say that |
 
 ## Who does what
 | The user wants | Skill |
