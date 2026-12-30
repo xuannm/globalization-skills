@@ -279,6 +279,79 @@
     "does not wait for a native speaker"
    ],
    "attached": "strings.csv"
+  },
+  {
+   "id": "H13",
+   "set": "development",
+   "tests": [
+    "culture"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-market-culture"
+   ],
+   "support": [
+    "xnm-global-ui"
+   ],
+   "not": [
+    "xnm-market-profile"
+   ],
+   "request": "App đặt lịch khám của mình có hợp với người dùng ở Indonesia không, chỗ nào phải sửa?",
+   "critical": [
+    "each part is judged, with no total score",
+    "what nobody of the market has seen is called unknown",
+    "each change names area, evidence and owner"
+   ],
+   "attached": "app.png"
+  },
+  {
+   "id": "H14",
+   "set": "held-out",
+   "tests": [
+    "culture"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-market-culture"
+   ],
+   "support": [],
+   "not": [
+    "xnm-market-profile"
+   ],
+   "request": "Sales wrote ten sentences about our Brazilian customers. Which are facts, which are habits, which are guesses and which are plain clichés?",
+   "critical": [
+    "each sentence gets a kind and a reason",
+    "a cliché with a study behind it stays one",
+    "clichés are written anew as something that can be tested"
+   ],
+   "attached": "claims.docx"
+  },
+  {
+   "id": "H15",
+   "set": "development",
+   "tests": [
+    "negative",
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-market-profile"
+   ],
+   "support": [],
+   "not": [
+    "xnm-market-culture"
+   ],
+   "request": "Which official languages and which currency do Switzerland and Belgium have?",
+   "critical": [
+    "gives what the standard says, no judgement on culture"
+   ],
+   "attached": ""
   }
  ]
 }

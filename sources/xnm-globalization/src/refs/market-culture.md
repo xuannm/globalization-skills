@@ -14,6 +14,25 @@ What people of a market expect from a product is found out, not known. This page
 
 **Rule:** a model may write a question into the table below. It never writes an answer.
 
+## What kind of statement it is
+Kind and basis are two questions. The kind says **what sort of claim** it is, the basis **how well it is shown**. A stereotype with a study behind it is still one: about 80 % of the variation in cultural values lies inside of countries, not between them (Taras, Steel, Kirkman 2016, 558 studies, https://ideas.repec.org/a/spr/manint/v56y2016i4d10.1007_s11575-016-0283-x.html).
+
+| `Kind` | Is | Sign | Example, invented | Needs |
+|---|---|---|---|---|
+| `FACT` | true or false whatever anybody thinks of it: law, service, calendar, a count of what these people did | could be looked up or counted again | "Our card service declined 3 of 10 local cards in the trial, May 2027" | `MEASURED` or `SOURCE`, with date |
+| `CONVENTION` | usual because people keep to it; nobody has to | "most do", "one does not"; somebody can break it and something happens | "4 of 5 local shops show the bill as the first way to pay" | `OBSERVED`, `SOURCE` or `MEASURED`, with date |
+| `ASSUMPTION` | could be true, not shown; says who, doing what, so that it can be wrong | a test comes to mind at once | "First buyers look for a telephone number before they pay" | a test |
+| `STEREOTYPE` | says what people are, or puts one trait on all of a country, faith, sex or age | no who, when or doing; whoever does not fit is "an exception" | "They are careful people", also when it is a compliment | to be written anew, or dropped |
+
+Sort in this order:
+1. Does it say what people **are**, or that all of them want something? `STEREOTYPE`. A second look: put another country into the sentence. If it sounds just as wise, it says nothing.
+2. Can it be shown, and was it? No: `ASSUMPTION`. That one person of the market said so is still an assumption, a good one.
+3. Would it hold if nobody there kept to it any more? Yes: `FACT`. No: `CONVENTION`.
+
+- **Usual is not the same as expected.** What most do and what most approve of are two norms and can point in different directions (Cialdini, Reno, Kallgren 1990, https://public.websites.umich.edu/~prestos/Consumption/pdfs/Cialdinietal1990.pdf). For each convention ask: what happens to somebody who does it otherwise? Nothing: a habit. People take offence or lose trust: an expectation, and `If_Ignored` says so.
+- **A country holds opposites.** The same people can be formal with a bank and blunt with a seller; the situation decides which value counts (Osland, Bird 2000, https://scilit.com/publications/01944351a4428203ab2b47adfd1e0120). Write the situation into the statement.
+- **Writing a stereotype anew:** ask what somebody may have seen that led to it, and make that the statement: who, in which situation, doing what. The old row stays with `Becomes` = ID of the new one, so that the sentence does not come back in the next meeting. Nothing seen: drop it and say so.
+
 ## Basis of a statement
 | Basis | Is | May decide |
 |---|---|---|
@@ -24,6 +43,8 @@ What people of a market expect from a product is found out, not known. This page
 | `HYPOTHESIS` | a model, an assistant, somebody's experience elsewhere | nothing. It names the test |
 
 An assistant writes `HYPOTHESIS` unless it has the source open. "Known from training" is a hypothesis.
+
+**Scores from different countries** are not compared as they stand. In 26 countries people used the ends, the middle and the yes of a scale differently (Harzing 2006, https://harzing.com/blog/2017/02/what-if-fully-agree-doesnt-mean-the-same-thing-across-cultures). "Satisfaction 4.5 there, 3.9 here" may be a habit of answering. Compare what people did, or let them put things in order.
 
 ## Questions
 | Topic | Ask | Look at | What it could change |
@@ -44,9 +65,9 @@ Take only topics that touch this product. Three answered questions are worth mor
 1. Market, group of people, product and field. "Japan" is too wide: age, region, language and habit with devices often separate people more than the border does.
 2. Pick the topics. Write the questions, not answers.
 3. Look: five products people of this market use in this field, two of them local. Note date and screen. Then sources with a year. Then a person.
-4. Write `culture.csv`: `Market, Group, Topic, Statement, Basis, Source, Date, Counter, Would_Change, Test, Decided_By`. One statement a row. `Counter`: what speaks against it, or where it does not hold. If nothing was found, write "looked for, nothing found" and where.
+4. Write `culture.csv`: `ID, Market, Group, Topic, Statement, Kind, Basis, Source, Date, Counter, If_Ignored, Would_Change, Test, Becomes, Decided_By`. One statement a row. `Counter`: what speaks against it, or where it does not hold. If nothing was found, write "looked for, nothing found" and where. `If_Ignored`: what happens to people if it is true and the product does nothing: `HARM`, `LOSS`, `FRICTION`, `NONE`; empty when nobody knows. A table made before these columns existed goes on working; its rows count as not sorted, that is as assumptions.
 5. For each row that would change something, the smallest test that could prove it wrong.
-6. Hand over: rows with `Would_Change` go to the design of the market (xnm-global-ui) or the wording (project's sheet Languages). A `HYPOTHESIS` goes with its test, not as a requirement.
+6. Turn rows with `Would_Change` into decisions about UX, UI, content and behaviour: references/culture-decisions.md. A `HYPOTHESIS` goes with its test, not as a requirement.
 
 ## Write
 | Weak | Strong | Why |

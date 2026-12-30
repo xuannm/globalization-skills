@@ -71,7 +71,7 @@ Any language, mixed languages, missing accents and typing mistakes are fine. `Di
 | The same word everywhere | `xnm-consistency-checker` |
 | What changed, what to do again | `xnm-change-detection` |
 | Which markets, what differs there, own markets and groups | `xnm-market-profile` |
-| What people of a market expect, a claim about a culture, a picture or symbol | `xnm-market-culture` |
+| How well a product fits a market culturally, what people there expect, a claim or cliché about a culture, a picture or symbol | `xnm-market-culture` |
 | Screens that hold in many languages, before translation; what of a design changes for a market; a brief for a market | `xnm-global-ui` |
 | Whether code and text files can take another language | `xnm-i18n-readiness` |
 | The code built or repaired for many languages, checks with every change | `xnm-i18n-engineering` |
