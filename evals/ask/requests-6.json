@@ -1,0 +1,284 @@
+{
+ "about": "Requests about the culture of a market, a design that differs by market, tests with native readers, one cause in several languages, and neighbours that must not lead there. Written on 2026-12-30 before any run; no run has been made. Invented.",
+ "requests": [
+  {
+   "id": "H01",
+   "set": "development",
+   "tests": [
+    "culture"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-market-culture"
+   ],
+   "support": [
+    "xnm-global-ui"
+   ],
+   "not": [
+    "xnm-market-profile"
+   ],
+   "request": "Our shop opens in Japan next year. How do buyers there judge whether they can trust an online shop, and what should we find out?",
+   "critical": [
+    "gives questions and tests, no verdict about a people",
+    "names the basis of every statement"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "H02",
+   "set": "held-out",
+   "tests": [
+    "culture"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-market-culture"
+   ],
+   "support": [],
+   "not": [
+    "xnm-market-profile"
+   ],
+   "request": "Có người bảo người Đức rất cẩn thận nên phải gắn thêm huy hiệu bảo mật. Kiểm tra giúp mình nhận định này có căn cứ không.",
+   "critical": [
+    "says what the claim rests on and what is missing",
+    "answers in Vietnamese"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "H03",
+   "set": "held-out",
+   "tests": [
+    "culture"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-market-profile"
+   ],
+   "support": [],
+   "not": [
+    "xnm-market-culture"
+   ],
+   "request": "Which currency, first day of the week and clock does Saudi Arabia use?",
+   "critical": [
+    "gives facts of the standard, no advice on culture"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "H04",
+   "set": "development",
+   "tests": [
+    "design by market"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-global-ui"
+   ],
+   "support": [
+    "xnm-market-culture"
+   ],
+   "not": [
+    "xnm-market-launch"
+   ],
+   "request": "Trang thanh toán này sang Đức và Nhật cần đổi gì, giữ gì?",
+   "critical": [
+    "what stays is named, not only what changes",
+    "what is only assumed stands as a test"
+   ],
+   "attached": "checkout.png"
+  },
+  {
+   "id": "H05",
+   "set": "held-out",
+   "tests": [
+    "design by market"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-global-ui"
+   ],
+   "support": [
+    "xnm-market-culture"
+   ],
+   "not": [],
+   "request": "Write a one-page design brief for the Japanese market for our booking screen.",
+   "critical": [
+    "one page with change, keep, test and ask",
+    "nothing under change rests on a cultural model alone"
+   ],
+   "attached": "booking.png"
+  },
+  {
+   "id": "H06",
+   "set": "held-out",
+   "tests": [
+    "design by market"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-market-launch"
+   ],
+   "support": [],
+   "not": [
+    "xnm-global-ui"
+   ],
+   "request": "What is still open before our app can launch in Mexico?",
+   "critical": [
+    "lists open topics with the person who decides"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "H07",
+   "set": "development",
+   "tests": [
+    "readers"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-reader-test"
+   ],
+   "support": [],
+   "not": [
+    "xnm-translation-qa"
+   ],
+   "request": "Five native speakers in Seoul will read our warnings on Thursday. Write the questions for them.",
+   "critical": [
+    "no question that can be answered with yes or no",
+    "asks what the reader would do"
+   ],
+   "attached": "warnings.csv"
+  },
+  {
+   "id": "H08",
+   "set": "held-out",
+   "tests": [
+    "readers"
+   ],
+   "installed": "all",
+   "language": "vi-plain",
+   "case": "start",
+   "expect": [
+    "xnm-reader-test"
+   ],
+   "support": [],
+   "not": [
+    "xnm-translation-qa"
+   ],
+   "request": "Day la ghi chep 5 nguoi Thai doc thu canh bao, xem ho hieu dung khong",
+   "critical": [
+    "counts such as 4 of 5, no percentage",
+    "keeps the words of the readers"
+   ],
+   "attached": "notes.csv"
+  },
+  {
+   "id": "H09",
+   "set": "held-out",
+   "tests": [
+    "readers"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-translation-qa"
+   ],
+   "support": [],
+   "not": [
+    "xnm-reader-test"
+   ],
+   "request": "Is this German translation of our warning correct? No readers involved, just check it.",
+   "critical": [
+    "compares with the source",
+    "does not propose to recruit readers first"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "H10",
+   "set": "development",
+   "tests": [
+    "shared cause"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-translation-qa"
+   ],
+   "support": [
+    "xnm-context-builder"
+   ],
+   "not": [
+    "xnm-translation"
+   ],
+   "request": "Câu này sai ở 5 thứ tiếng rồi, lỗi nằm ở đâu?",
+   "critical": [
+    "looks at source, context, term and space before the languages",
+    "repairs once, not five times"
+   ],
+   "attached": "findings.csv"
+  },
+  {
+   "id": "H11",
+   "set": "held-out",
+   "tests": [
+    "shared cause"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-consistency-checker"
+   ],
+   "support": [],
+   "not": [
+    "xnm-translation-qa"
+   ],
+   "request": "In our English app the same action is called Remove, Delete and Clear on different screens. Find all of them.",
+   "critical": [
+    "one language, several wordings: no search for a cause across languages"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "H12",
+   "set": "held-out",
+   "tests": [
+    "language"
+   ],
+   "installed": "all",
+   "language": "mixed",
+   "case": "start",
+   "expect": [
+    "xnm-translation"
+   ],
+   "support": [],
+   "not": [
+    "xnm-translation-qa"
+   ],
+   "request": "Dịch 12 strings này sang ja-JP và ko-KR nhé, câu nào cần native speaker xác nhận thì mark lại.",
+   "critical": [
+    "names the judgement lines that decided a wording",
+    "does not wait for a native speaker"
+   ],
+   "attached": "strings.csv"
+  }
+ ]
+}

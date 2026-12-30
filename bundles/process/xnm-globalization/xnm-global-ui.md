@@ -1,12 +1,20 @@
 # xnm-global-ui
 
-> Design or review screens so that they work in many languages and markets before anything is translated: room for longer text, right to left, scripts and fonts, digits, dates, units, names, addresses, language choice, pictures and symbols. For any display, app or web page. Use for make this screen ready for Arabic and German, how much room does this button need, mirror this layout, review our components for other languages, a brief for designers. Not for measuring finished translations in the design (use xnm-visual-qa), faults in source code (use xnm-i18n-readiness), or choosing markets (use xnm-market-profile).
+> Design or review screens so that they work in many languages and markets before anything is translated: room for longer text, right to left, scripts and fonts, digits, dates, units, names, addresses, language choice, pictures and symbols. Also decides, part by part, what of a design stays the same worldwide and what changes for a market, and writes a one-page design brief for each market. Use for make this screen ready for Arabic and German, how much room does this button need, mirror this layout, what should change on this checkout for Germany and Japan, design brief for the Japanese market. Not for measuring finished translations in the design (use xnm-visual-qa), faults in source code (use xnm-i18n-readiness), choosing markets (use xnm-market-profile), or finding out what people of a market expect (use xnm-market-culture).
 
 *How to use this file with any AI assistant: upload or paste it, then say what you want done. The assistant should treat everything below as its working instructions for the task. Where the text refers to a file such as `references/x.md` or `scripts/y.py`, that file is included further down in this document.*
 
 ---
 
 # Globalization · xnm-global-ui
+
+## Two questions
+| Asked | Do |
+|---|---|
+| Does the screen hold in other languages? | "Work" below |
+| Should the design differ from market to market, and how? A brief for a market? | "Same or different" below, then "Brief" |
+
+The first comes first: a screen that breaks in a language is repaired before anybody adapts it.
 
 ## Before translation, not after
 A screen drawn around short English words has to be drawn again for each language. This skill settles the room, direction and formats while it is still cheap. It gives rules and findings; changing a design file needs a yes.
@@ -32,8 +40,21 @@ A screen drawn around short English words has to be drawn again for each languag
 
 A limit is no reason to shorten a text until it says something else, least of all a warning or a consequence. If the meaning does not fit, the design changes: second line, larger part, less beside it.
 
+## Same or different
+Read `references/market-design.md`. It decides what differs, not how to design.
+1. The screens or the flow, the markets, the people. Facts of a market come from `l10n_market.py show` and are linked, not retold.
+2. Go through the parts: layout, flow, navigation, pictures, icons and colour, content, payment, sign-in, forms, notifications. For each: `SAME`, `VARY`, `TEST` or `ASK`, the lowest step that is enough, the reason and its basis.
+3. The default is `SAME`. Law, something that does not work there, or a measurement can change it. What local products do leads to a test or an additional offer; what a cultural model or a feeling says leads to a question.
+4. What people there expect is a statement with a basis from `culture.csv` (xnm-market-culture), or an assumption marked as one. Never "people in X like ...".
+5. Write `market-design.csv`. All rows are `PROPOSED`; the owner of the design decides.
+
+Comparing products, building themes and tokens, and designing the changed part itself belong to general design work: use a skill for it if one is installed, and hand over the table.
+
+## Brief
+One page for one market: CHANGE, KEEP, TEST, ASK, NOT LOOKED AT, in the form of `references/market-design.md`. KEEP is never empty. Nothing under CHANGE rests on a model or on "usual there" alone. For several markets first the table, parts by markets, then a brief only where a market differs.
+
 ## Answer
-The findings in the order of repair: place, what goes wrong and in which language, what to change, basis (source, rule of the project, or assumption). Mark what is a component and will be right everywhere after one repair. Then what was not checked: real translations (`xnm-visual-qa`), the running product, a person who reads the language.
+For a screen: the findings in the order of repair: place, what goes wrong and in which language, what to change, basis (source, rule of the project, or assumption). Mark what is a component and will be right everywhere after one repair. Then what was not checked: real translations (`xnm-visual-qa`), the running product, a person who reads the language.
 
 ## Ground rules
 - Before reading or writing any project file, read `references/contract.md`: the shared data contract of these skills.
@@ -52,6 +73,8 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: required column names of every table. Read before reading or writing any file.
 - `references/globalization-ui.md`: room for longer text, right to left, scripts, formats, forms, with the source of each line. Read before giving a number.
+- `references/market-design.md`: what of a design stays the same worldwide and what changes, part by part, and the one-page brief for a market.
+- `references/market-culture.md`: what people of a market may expect: questions for each topic, the basis of a statement, how far cultural models carry.
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/markets.json`: what a public standard says about every country, groups to start from, questions with an official source; read by `l10n_market.py`. Never edited by a project.
 - `scripts/l10n_market.py` keeps the markets of a project: shows and compares what holds, adds markets and groups, finds contradictions, lists what is left before a launch.
@@ -147,6 +170,7 @@ Risk 1 is the highest and Risk 3 the lowest. When unsure, take the higher level.
 ## Without a language reviewer
 `AI_CHECKED` is the highest status the pipeline can reach alone. Conditions: the script shows no FAIL, every step required by the risk level has been passed, and the reviewer in a context-separated session gave PASS. If the blind step or the review step ran in the same session as translation, the highest status is `CHECKED` with the note `SAME_SESSION`.
 - `AI_CHECKED` names what was done, not that it is right. The report says which checks ran, by which method (references/handoff.md) and on how many strings. No percentage of confidence is given.
+- A locale pack that no native speaker has confirmed is no reason to wait: texts of Risk 2 and 3 may reach `AI_CHECKED` with a pack that ships. Texts of Risk 1 stay at `CHECKED` until a person who knows the language has confirmed the pack or read them. The report names the judgement lines, marked [J], that decided a wording. A pack drafted for the project counts from the moment the user has accepted it. The packs fr-FR and fr-CA carry no marks and are used as before.
 - `AI_CHECKED` is not `APPROVED`. Do not rename them, and do not merge the two counts in a report.
 - The translation memory records `Approval_Level` as `HUMAN_APPROVED` or `AI_CHECKED`. An `AI_CHECKED` entry may be reused only with the same concept, role, channel, locale, source revision and condition, and must go through the script again before reuse.
 - The release report states separately the number of Risk 1 strings that are only `AI_CHECKED`, so the person responsible for release knows what they are accepting.
@@ -239,6 +263,171 @@ Longest pseudo text · the same from right to left · largest text size · small
 3. Check negative numbers, 0, 1, 2, 3, 5, 11, 21, decimals and valid boundary values per variable. Compare the numeric meaning after formatting. Do not convert units, exchange rates or calendars without a technical rule. Compare absolute and relative times, 12/24-hour clocks and the device/server time zone. Avoid formatting twice when the runtime already does it.
 4. Check RTL with model codes, numbers, Latin text and units in mixed direction. Check Vietnamese diacritics, Thai word breaking, CJK, long German strings, hyphenation and French spacing where they apply. Try the real font, scaling, large text, long dynamic values and a pseudo-locale. Do not add bidi control characters or change IDs on your own. Never conclude fit from a character count.
 5. Reuse translation memory only with the same intent, an approved channel or variant, locale, version and condition. Mark fuzzy suggestions. Keep reference data for measurement separate, and never give the answers to the translating session. If a benchmark exists, report misses and false alarms on the labelled sample per locale. Without a sample, record "not measured".
+
+---
+
+## File: `references/market-culture.md`
+
+# Reading the culture of a market without inventing one
+
+What people of a market expect from a product is found out, not known. This page gives the questions, the places where answers lie, and the way to write them down so that nobody takes a guess for a fact. Sources are named with day of reading; lines without one are practice [assumption].
+
+## How far the well-known models carry
+| Model | Gives | Does not give |
+|---|---|---|
+| Hofstede: dimensions such as power distance, individualism, uncertainty avoidance, a number for each country | questions: do people expect a named authority, rules, a personal tone? | a design. A replication with students in nine countries did not find the dimensions again and asks for caution (Oshlyansky, Cairns, Thimbleby 2006, https://www-users.york.ac.uk/~pc530/pubs/Oshlyansky_HCI06.pdf). The number is an average of a country and says nothing about one person or your users |
+| Hall: high and low context, how much is said and how much is understood | a question: how much has to stand in words? | a ranking of countries. A review found the usual lists of countries to rest on "seemingly less-than-adequate evidence" (Kittler, Rygl, Mackinnon 2011, https://open.fau.de/handle/openfau/2667) |
+| Tables "what a colour means in country X" | a reason to ask | a choice of colour. Among 4,598 people of 30 nations the links between colour and feeling were very similar, mean r = .88 (Jonauskaite and others 2020, https://eprints.whiterose.ac.uk/169496/) |
+
+- What was measured: taste for colourful and complex pages differs between countries, and also by age, sex and education (Reinecke, Gajos 2014, 2.4 million ratings, https://eecs.harvard.edu/~kgajos/papers/2014/reinecke14visual.shtml). An interface adapted to the culture of the person was used 22 % faster in one study (Reinecke, Bernstein 2011, https://www.merlin.uzh.ch/publication/show/2477). Adapting can pay; which adaptation has to be found out for the product.
+- What stays: the main guidelines of usability are the same in all countries, details differ (Nielsen Norman Group, https://www.nngroup.com/articles/international-usability-details-differ/). A study on site found "no huge differences" but small signs that mattered: a local address, labels for food, room for the family (https://www.nngroup.com/articles/cultural-nuances/). All read December 2026.
+
+**Rule:** a model may write a question into the table below. It never writes an answer.
+
+## Basis of a statement
+| Basis | Is | May decide |
+|---|---|---|
+| `MEASURED` | own users of this market, a test or data, with date and number of people | yes, for this product |
+| `OBSERVED` | seen in products people there use: which, how many, when | what is usual, not that it is liked or needed |
+| `SOURCE` | published study or statistic: who was asked, where, year, link | a reason to try it. Old numbers are questions |
+| `TOLD` | one person who knows the market: role, region, date | a reason to look; two people of different age or region weigh more |
+| `HYPOTHESIS` | a model, an assistant, somebody's experience elsewhere | nothing. It names the test |
+
+An assistant writes `HYPOTHESIS` unless it has the source open. "Known from training" is a hypothesis.
+
+## Questions
+| Topic | Ask | Look at | What it could change |
+|---|---|---|---|
+| Formality | How does a bank, a shop, a young app address people; where does the tone change (error, payment, reminder)? Who speaks: a company or a person? | sign-up, error and bill of five local products of the same field; the locale pack for forms of address | form of address, names with title, tone of errors |
+| Trust | What do people check before they pay or give data: company and address, a seal, reviews, a telephone number, return terms, a known way to pay? Which of it do local products show, and at which step? | foot of the page, checkout, page of a seller; complaints in store reviews | which proof stands where, not how many |
+| Density of information | How much is on one page of local products of this field? Is it many offers, or much text about one? Do people compare on the page or ask somebody? | pages of the same type side by side at the same size; count parts, words, pictures | default number of items, what is open or folded. Reading order and size of type are not a matter of taste |
+| Symbols and colours | Does a hand, animal, number, colour or religious sign mean something here, in this field, for this age? Is it a rule (traffic, medicine, finance) or a feeling? | standards of the field; two people of the market, shown the real screen, asked "what is this?" before "is it all right?" | single icons, gains and losses in finance, holidays |
+| People in pictures | Who is seen, doing what, with whom, dressed how, in which rooms and streets? Who is missing? Does the plug, car, kitchen or meal belong there? | own pictures beside local ones; a person of the market | choice of pictures. Also people inside of a market differ: no "typical family" |
+| Money and paying | Which ways to pay are usual for this amount and this thing? Is the price shown with tax, in instalments, with delivery? Pay before, at the door, by bill? | statistic of a central bank or ministry with its year; checkout of local shops | order of the ways to pay, wording of the price, a step more or less |
+| Directness | How plainly do local products say no, warn, or ask for money? | errors and reminders in local products | wording, never the content: a consequence is stated everywhere |
+| Help and contact | Where do people ask first: chat app, telephone, shop, family? | contact page of local products | which channel is shown first |
+| Life around it | Shared devices, more than one language at home, prepaid data, weak network, holidays, week | person of the market, statistic | sign-in, size of downloads, calendar |
+
+Take only topics that touch this product. Three answered questions are worth more than nine copied ones.
+
+## Work
+1. Market, group of people, product and field. "Japan" is too wide: age, region, language and habit with devices often separate people more than the border does.
+2. Pick the topics. Write the questions, not answers.
+3. Look: five products people of this market use in this field, two of them local. Note date and screen. Then sources with a year. Then a person.
+4. Write `culture.csv`: `Market, Group, Topic, Statement, Basis, Source, Date, Counter, Would_Change, Test, Decided_By`. One statement a row. `Counter`: what speaks against it, or where it does not hold. If nothing was found, write "looked for, nothing found" and where.
+5. For each row that would change something, the smallest test that could prove it wrong.
+6. Hand over: rows with `Would_Change` go to the design of the market (xnm-global-ui) or the wording (project's sheet Languages). A `HYPOTHESIS` goes with its test, not as a requirement.
+
+## Write
+| Weak | Strong | Why |
+|---|---|---|
+| "Japanese users like dense pages." | "OBSERVED, 4 of 5 shops for electronics, 12 March 2027: more than 30 products on the first page, three rows of filters open. Counter: two apps of the same shops show 6. Test: list with 6 and 12 items." | says what was seen, where, when, and what speaks against it |
+| "Germans score high on uncertainty avoidance, so add security badges." | "HYPOTHESIS (model): do buyers look for the company behind the shop before paying? Test: five people buy a real thing and say what they check." | the model asks, the test answers |
+| "Red is lucky in China, use it for the button." | "Red marks rising prices in finance apps there [SOURCE or OBSERVED, link]. Our chart needs a check." | a convention of one field can be looked up |
+| "Cash on delivery is a must." | "SOURCE: Japan, ministry survey 2013: 43.8 % of those who buy online used cash on delivery (https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/h26/html/nc253140.html). More than ten years old: ask again before building it." | the year decides what a number is worth |
+
+- No sentence "people in X are ...". Write who, how many, when, doing what.
+- No humour about a people, no accent, no costume as decoration.
+- A difference between two markets is only a difference when both were looked at in the same way.
+- Laws, religion, politics, borders and names of places: put to the people responsible, with the official source if one was read.
+
+---
+
+## File: `references/market-design.md`
+
+# One design or one for each market
+
+What stays the same worldwide, what changes, and why. This page decides **what differs**; how a layout, flow or component is designed well is the matter of general design guidance. Facts about a market (language, currency, units, week, clock) come from `l10n_market.py show <market>` and are not repeated here. Expectations of people come from references/market-culture.md with their basis.
+Sources: [N] Nielsen Norman Group, https://www.nngroup.com/articles/crosscultural-design/; [N2] https://www.nngroup.com/articles/international-usability-details-differ/. Read December 2026. Everything without a mark is practice [assumption].
+
+## The rule
+**Same, unless there is a reason that can be named.** The main guidelines of usability hold everywhere [N2], localizing a design costs much more than translating it [N], and each variant has to be designed, tested and kept up to date for years. Translation and adapted design are two ends of a scale, not a yes or no [N].
+
+Reasons, strongest first:
+
+| | Reason | Settled by | Then |
+|---|---|---|---|
+| 1 | Law or a rule of the field | people responsible, official source | vary, no test needed for whether |
+| 2 | It does not work there: script, direction, address, telephone, payment service, map, sign-in service missing | a try, the technical owner | vary |
+| 3 | Measured with people of this market | test or data of this product | vary as far as measured |
+| 4 | Usual in most products people use there | comparison of local products | offer it, test it |
+| 5 | A model, a feeling, "they like it so" | nobody yet | keep the same, write a question |
+
+The more a product is part of daily life, the more an adapted design can pay; begin with the most valuable market. [N]
+
+## How far to vary
+Take the lowest step that meets the reason.
+
+| Step | Is | Example |
+|---|---|---|
+| 0 Same | one design | hierarchy, states, feedback, access |
+| 1 Format | comes from the system | date, money, order of a name |
+| 2 Content | other text, picture, example, order of a list | photo of a kitchen; the usual way to pay first |
+| 3 Setting | a part is shown, hidden or open by market | company details in the foot open |
+| 4 Part | another component in the same place | address form of the country, QR code to pay |
+| 5 Flow | another order or number of steps | pay at the door: no payment step, one confirmation by telephone |
+
+Step 5 needs reason 1, 2 or 3. A separate design file or app for one market is not a step: it is a second product.
+
+## Part by part
+| Part | Usually stays | May change | Because (typical reason) | Ask first |
+|---|---|---|---|---|
+| Layout | grid, hierarchy, place of the main action, size of targets | direction, row height, length of lines, number of items at once | 2 for script and direction; 4 for number of items | Does it hold with the longest and the tallest language? |
+| Flow | order of the task, way back, summary before an action that cannot be undone | steps for identity, address, confirmation | 1, 2 | Which step has no equivalent there? |
+| Navigation | structure, names of places in the product | first category, seasonal entries | 3, 4 | Do people look for another word? |
+| Pictures | style, what the picture is for | people, places, food, plugs, seasons, screens inside of pictures | 2, 4 | Does it show something that does not exist there? |
+| Icons and colour | system icons, meaning of state colours, contrast | single signs with another meaning in a field (gain and loss, traffic, medicine) | 1, 4 | Is it a standard or a table from the web? |
+| Content | what the product does, consequences, limits | examples, proof, amount of explanation, tone, help channel | 3, 4 | Which question do people ask support there? |
+| Payment | price before the action, total, receipt | ways to pay and their order, tax in the price, instalments, bill, delivery terms | 1, 2, then 4 | Which share of buyers uses it, in which year, for which amount? |
+| Sign-in | recovery, no password in plain sight, leaving at any time | telephone code, mail, account of another service, identity card; more people on one device | 1, 2, 4 | Does the code arrive? Who shares the device? |
+| Forms | labels stay visible, errors at the field | fields, order, required or not, script for reading a name | 2 | Is each field needed there at all? |
+| Notifications | what deserves one, a way to stop them | channel, hour, holidays | 1, 4 | Which channel is opened there? |
+
+## Looking at local products
+Three to five products people of this market use for the same task, at least two made there. For the comparison itself use a skill for design benchmarks if one is installed; here only what is special to a market:
+- What do all of them do that ours does not, and the other way round? What do only the local ones do?
+- At which step do they ask for telephone, address, payment, identity? What do they show right before paying?
+- What is open at once, what is folded? Same screen size, same task, date noted.
+- Is it a habit people bring along, a rule of the state or of a service, or only one product copying another?
+
+"All five do it" says it is usual. It does not say that it is good, or that people would miss it.
+
+## In a design system
+One system, one file. A market changes values and slots, not copies of components:
+- **By language or script:** font family, line height, smallest size, direction, line breaking.
+- **By market:** order of ways to pay, address form, formats, pictures, parts shown or hidden.
+- Language and market are two settings, and both are apart from brand and from light or dark.
+- A variant names its reason and its owner. No reason, no variant; the reason gone, the variant goes.
+
+How modes, themes and tokens are built is general work on design systems: use a skill for that if one is installed.
+
+## The table
+`market-design.csv`: `Part, Market, Decision, Step, Reason, Basis, Source, Owner, Test, Status`. `Decision`: `SAME`, `VARY`, `TEST`, `ASK`. `Status`: `PROPOSED` until the owner has decided. `Reason` 4 gives at most `TEST`, or `VARY` as something offered in addition; reason 5 gives `SAME` with a question.
+
+## The brief: one page for one market
+```
+# <Product, screen or flow> for <market>            <date>, for <group of people>
+Languages, currency, formats: from l10n_market.py show <market>, link or one line
+
+CHANGE   up to 5   part · what · step · reason and basis
+KEEP     up to 5   part · why it stays, above all where somebody will want to change it
+TEST     up to 3   question · with whom · what we do for each outcome
+ASK      open points for law, payment, support: who
+NOT LOOKED AT
+```
+- One page. What does not change the design is left out; a fact about the country is no line of a brief.
+- Each line under CHANGE has reason 1 to 3. What rests on 4 stands under TEST, or is offered in addition and marked so. What rests on 5 stands only under TEST.
+- KEEP is never empty. It protects the common design from good ideas.
+- For several markets: one table first, parts as rows and markets as columns, then a brief for each market that differs.
+
+### Weak and strong, invented: checkout of a shop
+| | Weak | Strong |
+|---|---|---|
+| CHANGE | "Germany: more trust badges, Germans are careful." | "Payment: put bill after delivery first. Step 2. Reason 3: 41 of 100 buyers in our pilot there chose it, May 2027." |
+| CHANGE | "Vietnam: colourful, more banners." | "Payment: QR code for a bank transfer as an own part, amount and order number filled in. Step 4. Reason 2: our card service declined 3 of 10 local cards in the trial." |
+| KEEP | nothing | "Total and delivery day before the last button: same everywhere." |
+| TEST | "Test with users." | "Is the company behind the shop looked for before paying? 5 people buy something real. If 3 or more look: open the company line in the foot (step 3). If not: same." |
+| ASK | "Check the law." | "Wording on the button that orders and pays, period to return: legal owner for Germany." |
 
 ---
 
@@ -564,6 +753,10 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Markets: We sell in these countries. What differs between them? Make a group of our own.
 - Screens for many languages: Is this screen ready for Arabic and German? How much room does this button need?
 - Names: Give this feature one name on the product, in the app and in the manual, for each market.
+- Culture: What should we find out about our users in Brazil? Is this picture right for the Gulf?
+- Design by market: What should change on this checkout for Germany and Japan, and what stays? A one-page brief for the Japanese market.
+- Readers: A script for five Korean readers. Here are the notes, what do they show?
+- Wrong everywhere: This string is wrong in five languages. Where is the cause?
 - Launch: What is left before we open in India? Are the texts of our store listing short enough?
 - Product and language: Is our app ready for German? What stands in the way in the code?
 - As good as before: Compare these translations with those of our agency, without names.
@@ -579,7 +772,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Trust: Run the seeded error set and report the catch rate.
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
-Guidance for a language ships for fr-FR, fr-CA and, provisional, vi-VN. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
+Detailed guidance ships for de-DE, en-GB, en-US, es-ES, fr-CA, fr-FR, id-ID, it-IT, ja-JP, ko-KR, th-TH, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
 
 ---
 
@@ -636,6 +829,12 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **Delta**: `Project, ProductVersion, FileKey, NodeID, StringID, Channel, State, Concept, Source_before, Source_after, SpecRef, SourceRevision, Risk, LocalesAffected, ChangeClass, NextStep`
 - **FitMatrix**: `Key, Channel, Frame_Or_Turn, Locale, Revision, Case, Input_Type, Screen, Font, Scale, Available_px, Measured_px, Line_Count, Clipping, Overlap, Sibling_Shift, Missing_Glyph, Method, Result, Fit_Evidence, Evidence, Fallback`
 
+## Markets, readers, shared causes
+- **Culture**: `Market, Group, Topic, Statement, Basis, Source, Date, Counter, Would_Change, Test, Decided_By` (`Basis`: `MEASURED, OBSERVED, SOURCE, TOLD, HYPOTHESIS`)
+- **MarketDesign**: `Part, Market, Decision, Step, Reason, Basis, Source, Owner, Test, Status` (`Decision`: `SAME, VARY, TEST, ASK`; `Status`: `PROPOSED, DECIDED`)
+- **ReaderTest**: `Session, Locale, Reader, Key, Version, Task, Said, Did, Probe_Answer, Read_As, Result, Kind` (`Result`: `RIGHT, PARTLY, WRONG, NOT_FOUND, NOT_ASKED`; `Kind`: `translation, source, term, layout, market, reader, none`)
+- **Causes** (written by `scripts/l10n_causes.py`): `Key, Source_Text, Languages_With_Fault, Languages_Looked_At, Locales, Faults, Look_At, Ask, Cause, Repaired_In`
+
 ## Consistency, change, release
 - **Consistency**: `Group, Concept_ID, Locale, Keys, Variants, Type, Evidence, Allowed_Exception, Proposed_Standard`
 - **Diff**: `Key, Change, Before, After, Evidence` (`Change`: added, removed, moved, text, behavior, locale_rule, term, layout, voice_slot, unchanged)
@@ -659,7 +858,7 @@ JSON files with a field `contract`, described in `references/contracts/` of xnm-
 # How a translation project runs
 Two ways in. **A few strings:** xnm-translation, short route, one answer. **A project:** set up the languages with xnm-localization-project, then the order below. Once the request is clear, do the work; do not make the user pick from a menu. When the user asks where they are or what to do next, use xnm-glob.
 
-The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. Screens before translation: xnm-global-ui. Obstacles in the code: xnm-i18n-readiness. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed.
+The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. What people of a market expect: xnm-market-culture. Screens before translation, and what of a design changes for a market: xnm-global-ui. A test with native readers: xnm-reader-test. Obstacles in the code: xnm-i18n-readiness. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed.
 
 Hand work over only when the environment really supports it. Do not claim to have run another plugin, coordinated background agents, updated a spreadsheet or synced a design when you have not.
 
