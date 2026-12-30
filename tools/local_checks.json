@@ -74,6 +74,14 @@
    "xnm-i18n-readiness"
   ],
   [
+   "xnm-i18n-engineering",
+   "xnm-i18n-readiness"
+  ],
+  [
+   "xnm-i18n-engineering",
+   "xnm-global-ui"
+  ],
+  [
    "xnm-market-culture",
    "xnm-market-profile"
   ],
@@ -165,6 +173,11 @@
    "skills",
    "1,000 texts in three languages, simulated: nothing lost, nothing done twice",
    "evals/scale/run_scale.py"
+  ],
+  [
+   "skills",
+   "Signs in code on seven platforms, plural forms, built pages, baseline, pseudo language",
+   "sources/xnm-globalization/src/scripts/test_i18n_check.py"
   ],
   [
    "skills",

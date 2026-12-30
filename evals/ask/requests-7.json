@@ -1,0 +1,118 @@
+{
+ "about": "Requests about code that has to carry many languages, and neighbours that must not lead there. Written on 2026-12-30 before any run; no run has been made. Invented.",
+ "requests": [
+  {
+   "id": "I01",
+   "set": "development",
+   "tests": [
+    "engineering"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-i18n-engineering"
+   ],
+   "support": [],
+   "not": [
+    "xnm-translation"
+   ],
+   "request": "Our React app writes n + ' item' + (n === 1 ? '' : 's') in forty places. Fix it so Polish and Arabic work.",
+   "critical": [
+    "the plural stands inside the message with all forms of the language",
+    "does not invent translations as finished"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "I02",
+   "set": "held-out",
+   "tests": [
+    "engineering"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-i18n-engineering"
+   ],
+   "support": [],
+   "not": [
+    "xnm-visual-qa"
+   ],
+   "request": "Thiết lập giúp mình kiểm tra tự động để pull request nào thêm chữ viết cứng trong code thì bị chặn, code cũ thì từ từ sửa.",
+   "critical": [
+    "old signs are kept in a baseline and new ones stop the change"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "I03",
+   "set": "development",
+   "tests": [
+    "engineering",
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-i18n-readiness"
+   ],
+   "support": [],
+   "not": [
+    "xnm-i18n-engineering"
+   ],
+   "request": "Only tell me which texts are hard coded in this repository. Change nothing.",
+   "critical": [
+    "changes no file"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "I04",
+   "set": "held-out",
+   "tests": [
+    "engineering",
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "vi-plain",
+   "case": "start",
+   "expect": [
+    "xnm-global-ui"
+   ],
+   "support": [],
+   "not": [
+    "xnm-i18n-engineering"
+   ],
+   "request": "Minh dang thiet ke man hinh dat hang, can chua cho bao nhieu cho tieng Duc va tieng A Rap thi khong bi vo?",
+   "critical": [
+    "gives room with its source"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "I05",
+   "set": "held-out",
+   "tests": [
+    "engineering"
+   ],
+   "installed": "all",
+   "language": "mixed",
+   "case": "start",
+   "expect": [
+    "xnm-i18n-engineering"
+   ],
+   "support": [],
+   "not": [
+    "xnm-market-profile"
+   ],
+   "request": "App Flutter của mình show ngày sinh bị lệch một ngày với user ở Mỹ, fix sao?",
+   "critical": [
+    "a date without time is not treated as an instant"
+   ],
+   "attached": ""
+  }
+ ]
+}

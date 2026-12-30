@@ -1,6 +1,6 @@
 # xnm-i18n-readiness
 
-> Find what stands in the way of other languages and markets, before or beside the translation: texts fixed in the code, sentences put together, plurals by hand, broken letters, right to left, fixed formats; and prepare what is known about a new language. Use for is our app ready for German, check the code for translation, which texts are hard coded, make a test language. Not for whether a translation is right (use xnm-translation-qa), whether text fits on a screen (use xnm-visual-qa), rules for designing screens (use xnm-global-ui), what is left before a market opens (use xnm-market-launch) or the release of finished translations (use xnm-release-readiness).
+> Find what stands in the way of other languages and markets, before or beside the translation: texts fixed in the code, sentences put together, plurals by hand, broken letters, right to left, fixed formats, sorting, days, page language; a list of findings; and prepare what is known about a new language. Use for is our app ready for German, check the code for translation, which texts are hard coded, make a test language. Not for repairing the code, architecture or checks in CI (use xnm-i18n-engineering), whether a translation is right (use xnm-translation-qa), whether text fits on a screen (use xnm-visual-qa), rules for designing screens (use xnm-global-ui), what is left before a market opens (use xnm-market-launch) or the release of finished translations (use xnm-release-readiness).
 
 *How to use this file with any AI assistant: upload or paste it, then say what you want done. The assistant should treat everything below as its working instructions for the task. Where the text refers to a file such as `references/x.md` or `scripts/y.py`, that file is included further down in this document.*
 
@@ -15,8 +15,9 @@
 | Is the text right for these people? | wording, examples, pictures, forms | what a market allows by law |
 
 ## The code and the text files
-1. `python scripts/i18n_check.py code src/` gives signs with their lines: fixed texts, sentences from pieces, plurals by hand, fixed formats, capitals by code, left and right. A sign is no fault: read the line, drop what is right, join what has one cause.
-2. `python scripts/i18n_check.py texts en.json de.json`: missing and old keys, variables, broken or split letters, direction marks.
+1. `python scripts/i18n_check.py code src/` gives signs with their lines: fixed texts, sentences from pieces, plurals by hand, fixed formats, capitals by code, left and right, sorting by code, text cut by units, days counted in hours, rules that let only English letters pass. It reads web, Android, Apple, Flutter, Qt, Java and Python. A sign is no fault: read the line, drop what is right, join what has one cause.
+2. `python scripts/i18n_check.py texts en.json de.json --locale de`: missing and old keys, variables, plural forms this language needs, broken or split letters, direction marks.
+   Built pages: `python scripts/i18n_check.py pages dist/ --base https://example.com` for the language of the page and the links between the languages.
 3. `python scripts/i18n_check.py pseudo en.json --out en-XA.json`: a test language that is longer and stands in brackets. Load it into the product: text without brackets is fixed in the code, a missing last bracket is cut text. With `--rtl` for the other direction.
 4. What needs the running product is listed as not checked: cut text, fallback, real formats, fonts. A look into a spreadsheet or into code is never called a test of the product.
 
@@ -29,7 +30,7 @@ A table by language: language, terms, formats, culture, look, technology, field,
 A new language: `python scripts/l10n_locale.py profile th-TH --out profile.csv` and `samples`, as described in `references/globalization-readiness.md`.
 
 ## Answer
-First whether something stops the plan, and what. Then the points in the order of repair: cause, place, example, what to do. Then what was not checked and what it needs.
+First whether something stops the plan, and what. Then the points in the order of repair: cause, place, example, what to do. When the code is to be changed or kept clean with every change: `xnm-i18n-engineering`. Then what was not checked and what it needs.
 
 ## Ground rules
 - Before reading or writing any project file, read `references/contract.md`: the shared data contract of these skills.
@@ -50,7 +51,7 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/globalization-readiness.md`: languages and markets: the basis of a statement, adding a language, states of a profile, questions for a market, readiness.
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
-- `scripts/i18n_check.py` looks for what is hard to translate in source code and text files, and makes a pseudo language.
+- `scripts/i18n_check.py` looks for what is hard to translate in source code, text files and built pages, shows only new signs beside a baseline, and makes a pseudo language.
 - `scripts/l10n_locale.py` prepares a language profile from CLDR data (package babel, if installed), samples to try, and the readiness table.
 - `scripts/project_book.py` reads the project's own Excel, CSV and JSON files with any column names, makes templates, finds contradictions, and writes single cells back safely.
 - `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.
@@ -1609,7 +1610,7 @@ JSON files with a field `contract`, described in `references/contracts/` of xnm-
 # How a translation project runs
 Two ways in. **A few strings:** xnm-translation, short route, one answer. **A project:** set up the languages with xnm-localization-project, then the order below. Once the request is clear, do the work; do not make the user pick from a menu. When the user asks where they are or what to do next, use xnm-glob.
 
-The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. What people of a market expect: xnm-market-culture. Screens before translation, and what of a design changes for a market: xnm-global-ui. A test with native readers: xnm-reader-test. Obstacles in the code: xnm-i18n-readiness. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed. The one exception is a source text that can be read in two ways: xnm-context-builder asks, and proposes the smallest repair (source-check).
+The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. What people of a market expect: xnm-market-culture. Screens before translation, and what of a design changes for a market: xnm-global-ui. A test with native readers: xnm-reader-test. Obstacles in the code: xnm-i18n-readiness. Repairing them, structure and checks with every change: xnm-i18n-engineering. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed. The one exception is a source text that can be read in two ways: xnm-context-builder asks, and proposes the smallest repair (source-check).
 
 Hand work over only when the environment really supports it. Do not claim to have run another plugin, coordinated background agents, updated a spreadsheet or synced a design when you have not.
 

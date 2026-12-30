@@ -1,6 +1,6 @@
 ---
 name: xnm-i18n-readiness
-description: "Find what stands in the way of other languages and markets, before or beside the translation: texts fixed in the code, sentences put together, plurals by hand, broken letters, right to left, fixed formats; and prepare what is known about a new language. Use for is our app ready for German, check the code for translation, which texts are hard coded, make a test language. Not for whether a translation is right (use xnm-translation-qa), whether text fits on a screen (use xnm-visual-qa), rules for designing screens (use xnm-global-ui), what is left before a market opens (use xnm-market-launch) or the release of finished translations (use xnm-release-readiness)."
+description: "Find what stands in the way of other languages and markets, before or beside the translation: texts fixed in the code, sentences put together, plurals by hand, broken letters, right to left, fixed formats, sorting, days, page language; a list of findings; and prepare what is known about a new language. Use for is our app ready for German, check the code for translation, which texts are hard coded, make a test language. Not for repairing the code, architecture or checks in CI (use xnm-i18n-engineering), whether a translation is right (use xnm-translation-qa), whether text fits on a screen (use xnm-visual-qa), rules for designing screens (use xnm-global-ui), what is left before a market opens (use xnm-market-launch) or the release of finished translations (use xnm-release-readiness)."
 ---
 
 ## Two questions, kept apart
@@ -10,8 +10,9 @@ description: "Find what stands in the way of other languages and markets, before
 | Is the text right for these people? | wording, examples, pictures, forms | what a market allows by law |
 
 ## The code and the text files
-1. `python scripts/i18n_check.py code src/` gives signs with their lines: fixed texts, sentences from pieces, plurals by hand, fixed formats, capitals by code, left and right. A sign is no fault: read the line, drop what is right, join what has one cause.
-2. `python scripts/i18n_check.py texts en.json de.json`: missing and old keys, variables, broken or split letters, direction marks.
+1. `python scripts/i18n_check.py code src/` gives signs with their lines: fixed texts, sentences from pieces, plurals by hand, fixed formats, capitals by code, left and right, sorting by code, text cut by units, days counted in hours, rules that let only English letters pass. It reads web, Android, Apple, Flutter, Qt, Java and Python. A sign is no fault: read the line, drop what is right, join what has one cause.
+2. `python scripts/i18n_check.py texts en.json de.json --locale de`: missing and old keys, variables, plural forms this language needs, broken or split letters, direction marks.
+   Built pages: `python scripts/i18n_check.py pages dist/ --base https://example.com` for the language of the page and the links between the languages.
 3. `python scripts/i18n_check.py pseudo en.json --out en-XA.json`: a test language that is longer and stands in brackets. Load it into the product: text without brackets is fixed in the code, a missing last bracket is cut text. With `--rtl` for the other direction.
 4. What needs the running product is listed as not checked: cut text, fallback, real formats, fonts. A look into a spreadsheet or into code is never called a test of the product.
 
@@ -24,4 +25,4 @@ A table by language: language, terms, formats, culture, look, technology, field,
 A new language: `python scripts/l10n_locale.py profile th-TH --out profile.csv` and `samples`, as described in `references/globalization-readiness.md`.
 
 ## Answer
-First whether something stops the plan, and what. Then the points in the order of repair: cause, place, example, what to do. Then what was not checked and what it needs.
+First whether something stops the plan, and what. Then the points in the order of repair: cause, place, example, what to do. When the code is to be changed or kept clean with every change: `xnm-i18n-engineering`. Then what was not checked and what it needs.

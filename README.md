@@ -2,7 +2,7 @@
 
 AI agent skills to take a product to any market and any language: choose markets, prepare screens, translate, check, and see what is left before a launch.
 
-**21 skills in 1 plugin** · [Skill catalogue](SKILLS.md) · [Translating step by step](docs/localization-workflow.md) · [Languages and markets](docs/languages-and-markets.md) · [Your own files](docs/project-knowledge.md) · [Latest release](https://github.com/xuannm/globalization-skills/releases/latest)
+**22 skills in 1 plugin** · [Skill catalogue](SKILLS.md) · [Translating step by step](docs/localization-workflow.md) · [Languages and markets](docs/languages-and-markets.md) · [Your own files](docs/project-knowledge.md) · [Latest release](https://github.com/xuannm/globalization-skills/releases/latest)
 
 ## Getting started
 
@@ -100,6 +100,7 @@ In Claude Code there are also `/xnm-globalization:xnm-translate` and `/xnm-globa
 | `xnm-localization-project` | Sets up source and target languages |
 | `xnm-project-knowledge` | Reads and writes your own Excel files |
 | `xnm-i18n-readiness` | Finds what in code and text files blocks a language |
+| `xnm-i18n-engineering` | Repairs the code and keeps it ready for many languages |
 | `xnm-context-builder` | Adds place, role and risk to each text, finds unclear source texts |
 | `xnm-terminology-manager` | Builds and checks the glossary |
 | `xnm-competitor-benchmark` | Finds the words other brands use |

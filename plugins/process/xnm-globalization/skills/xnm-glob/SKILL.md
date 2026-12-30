@@ -51,6 +51,7 @@ Any language, mixed languages, missing accents and typing mistakes are fine. `Di
 | What people of a market expect, a claim about a culture, a picture or symbol | `xnm-market-culture` |
 | Screens that hold in many languages, before translation; what of a design changes for a market; a brief for a market | `xnm-global-ui` |
 | Whether code and text files can take another language | `xnm-i18n-readiness` |
+| The code built or repaired for many languages, checks with every change | `xnm-i18n-engineering` |
 | One name for a feature everywhere, in each market | `xnm-feature-naming` |
 | What is left before a market opens, the store listing | `xnm-market-launch` |
 | What brands write | `xnm-competitor-benchmark` |

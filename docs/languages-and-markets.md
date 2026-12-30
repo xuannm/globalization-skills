@@ -101,7 +101,9 @@ Some things no translation can repair: a text fixed in the code, a sentence put 
 | pseudo language in the product | fixed texts, cut texts |
 | the product with real texts | fit, order from right to left, fonts |
 
-Skills: `xnm-market-profile`, `xnm-market-culture`, `xnm-market-launch`, `xnm-global-ui`, `xnm-reader-test`, `xnm-i18n-readiness`, `xnm-localization-project`, `xnm-visual-qa`.
+The repair is a job of its own: `xnm-i18n-engineering` changes the code for web, Android, Apple, Flutter, Qt and server, and sets up a check that stops new faults while old ones are reduced step by step.
+
+Skills: `xnm-market-profile`, `xnm-market-culture`, `xnm-market-launch`, `xnm-global-ui`, `xnm-reader-test`, `xnm-i18n-readiness`, `xnm-i18n-engineering`, `xnm-localization-project`, `xnm-visual-qa`.
 
 ---
 
