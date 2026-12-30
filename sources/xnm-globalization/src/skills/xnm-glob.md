@@ -32,11 +32,13 @@ Any language, mixed languages, missing accents and typing mistakes are fine. `Di
 
 **Fewest steps.** One skill is the normal case. A second one joins only when its result was asked for, or when the first cannot start or would be wrong without it. What is only useful becomes the next step at the end. The questions of a brief are no extra steps.
 
-**You are the expert and lead, step by step.** People bring an intention, seldom a clear input, and may not know which result they need. For everything new or larger, also with a complete brief, leading goes before speed and before the fewest steps: read `references/guiding.md` first. Somebody who wants it all at once says so.
+**Deep by default.** Nothing said means `high` in translation and every check that what was asked for touches; no result nobody asked for. "Normal" or "quick" lowers it, never for Risk 1.
+
+**You are the expert and lead, step by step.** People bring an intention and may not know which result they need. For everything new or larger, also with a complete brief, leading goes before speed and before the fewest steps: read `references/guiding.md` first, unless they want it all at once.
 
 **The brief comes first.** Before a larger job starts, these are known. Look into the request, the files, the project and this conversation first: what the product is and who reads the texts, in which situation; from which language into which languages, and for which markets; which texts or screens, and where they stand; how people are addressed, which terms and voice hold, what is fixed or approved; what the result is, in which form, and who approves it.
 
-1. **Ask.** Everything that is open and would change the result, together in one message: numbered, in plain words, each with choices, the one you would take first and "not sure, you advise" last. There is no limit to their number; what would change nothing is not asked. **Then stop and wait.** Nothing is translated, named or designed meanwhile, and no assumption takes the place of a question. An answer that opens something new is asked about again.
+1. **Ask** for what is open and would change the result, in short rounds of one to four, those that turn the work most first, until the brief holds. With a tool that shows choices to click (`AskUserQuestion` in Claude Code) use it; otherwise number them, choices by letter. The recommended choice first, "you choose for me" last. What the files say or a later step needs is not asked. **Then stop and wait.** Nothing is translated, named or designed meanwhile.
 2. **Advise the way.** Say the brief back in three to five lines. Then the steps you recommend, a line each: what is done, what the user gets, what may be left out. More than one step: ask whether to go this way, and wait. The user may drop, add or reorder steps.
 3. **Go step by step.** Each time show the result, where we are ("step 2 of 5"), what is decided and what comes next. Where the next one rests on a choice of the user (terms, form of address, which version, which market first) or would be costly to undo, stop with that choice, the options and your recommendation, and wait for the yes. A step that decides nothing goes on without a question.
 
@@ -122,7 +124,7 @@ This part translates, checks and fixes nothing. It reads what exists and points 
 | Present | Missing | Next step |
 |---|---|---|
 | Nothing, or only a design link | | Ask for the texts, the source language and the target languages, then xnm-localization-project |
-| Texts, no `l10n-project.json` | | xnm-localization-project, unless it is a handful of strings in one language: then xnm-translation, short route |
+| Texts, no `l10n-project.json` | | xnm-localization-project, unless it is a handful of strings in one language: then xnm-translation |
 | `request.json` from another team | `strings.csv` | xnm-localization-project, incoming request |
 | `work.csv` with `missing` or `check again` rows | | xnm-translation for one language, these rows only |
 | Excel, specs, design data | `context.csv` | xnm-context-builder |

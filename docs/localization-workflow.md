@@ -36,9 +36,9 @@ Every text has a risk: 1 for warnings, money, law and what cannot be undone, 2 f
 
 | Depth | Takes |
 | --- | --- |
-| Fast | One translation and the script, up to 20 harmless texts. The result is a draft |
-| Standard | Risk 3: translation, script, review. Risk 2: also a blind back-translation. Risk 1: also a second translation |
-| High assurance | As standard; two translations for risk 2 as well, a review by another model where there is one, and a list of decisions |
+| Fast, on request | One translation and the script, up to 20 harmless texts. The result is a draft |
+| Standard, on request | Risk 3: translation, script, review. Risk 2: also a blind back-translation. Risk 1: also a second translation |
+| **High assurance, when nothing is said** | As standard; two translations for risk 2 as well, a review by another model where there is one, and a list of decisions |
 
 ## Separate sessions
 ```mermaid

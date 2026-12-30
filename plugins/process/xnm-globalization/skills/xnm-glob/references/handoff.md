@@ -23,9 +23,9 @@ Some assistants can start sessions of their own that see only what they are give
 ## How much is done
 | Depth | For | Steps |
 |---|---|---|
-| Fast | Up to 20 strings without consequences | Short route of the translation skill; stays `DRAFT` |
-| Standard | Everything else | What the risk level of each string asks for (references/evidence.md) |
-| High assurance | On request, or for Risk 1 | As Standard; two candidates also for Risk 2, back-translation of the version that was chosen, the review by another model where there is one, and a list of what a person has to decide |
+| Fast | When the user wants it quick: up to 20 strings without consequences | Short route of the translation skill; stays `DRAFT` |
+| Standard | When the user asks for the normal extent | What the risk level of each string asks for (references/evidence.md) |
+| **High assurance** | **Nothing said**, and always for Risk 1 | As Standard; two candidates also for Risk 2, back-translation of the version that was chosen, the review by another model where there is one, and a list of what a person has to decide |
 
 A quicker depth never lowers what Risk 1 asks for.
 

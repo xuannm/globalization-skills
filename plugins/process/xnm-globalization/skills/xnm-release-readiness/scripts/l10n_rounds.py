@@ -2,7 +2,7 @@
 """Lead a batch through separate sessions: one folder for each role, with only what that role may see; then join, repair, check again.
 Standard library only, no network. It starts no session and judges no language: sessions of an assistant, or people, fill the folders.
 
-  python l10n_rounds.py start context.csv --locale de-DE --out run [--project Project-Config.xlsx] [--mode adaptive|quick|standard|high] [--memory tm.csv] [--limits limits.json] [--analyse]
+  python l10n_rounds.py start context.csv --locale de-DE --out run [--project Project-Config.xlsx] [--mode high|adaptive|standard|quick] [--memory tm.csv] [--limits limits.json] [--analyse]
   python l10n_rounds.py next run          makes the folder of the next roles, or says what is missing
   python l10n_rounds.py now run --out draft.csv      the words as they stand, to be drawn; faults come back with: next run --visual fit/visual.csv
   python l10n_rounds.py leaks run         does a folder hold something its role must not see
@@ -920,7 +920,7 @@ def main(argv=None):
             print(__doc__)
             return 2
         if argv[0] == "start":
-            mode = option(argv, "--mode", "adaptive")
+            mode = option(argv, "--mode", "high")
             if mode not in MODES or not option(argv, "--locale") or not option(argv, "--out"):
                 print("needed: --locale, --out, and --mode adaptive, quick, standard or high")
                 return 2

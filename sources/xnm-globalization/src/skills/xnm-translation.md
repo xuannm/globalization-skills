@@ -13,12 +13,12 @@ user-invocable: false
 ## Which route
 | Situation | Route |
 |---|---|
-| up to 20 texts of low risk, one answer | short route below |
+| up to 20 texts of low risk, and the user wants it quick or as a draft | short route below |
 | a batch, and sessions can be started here, or the user opens new chats | `scripts/l10n_rounds.py`, references/rounds.md: it hands every role only what it may see, and leads repair and second check |
 | more than about 150 texts, or a job that broke off | `scripts/l10n_batch.py`, references/delivery.md: batches, each worked as above |
 | the same without Python | the four steps of references/handoff.md |
 
-How carefully: `adaptive` unless the user says otherwise (references/rounds.md); "check everything in full" is `high`. Never lower what the user or the project asked for; say so if sessions or another model are missing. No workbook, no terms and no pictures are no reason to stop: translate with what is there and say what it rests on.
+How carefully: `high` unless the user says otherwise (references/rounds.md); "normal" is `adaptive`, "just a draft" is `quick` or the short route. Never lower what the user or the project asked for; say so if sessions or another model are missing. No workbook, no terms and no pictures are no reason to stop: translate with what is there and say what it rests on.
 
 A valid translation is not rewritten without a named fault. Asked to improve one, compare before and after (`scripts/l10n_guard.py`) and keep the earlier version unless the new one is better and has lost nothing.
 
@@ -33,7 +33,7 @@ A valid translation is not rewritten without a named fault. Asked to improve one
 5. Look into the project's memory with `scripts/l10n_memory.py find`. `use` may be taken over as it is; `check again`, `candidate` and `similar` go through the steps; `conflict` goes to a person. Reuse a TM entry only when concept, role, channel, locale, source revision and condition all match. A reused `AI_CHECKED` entry must still go through the script. Keep an old unapproved version as candidate `C`.
 
 ## Short route: up to 20 low-risk strings
-For a quick answer in one chat, without files. It replaces the four steps only when all of this holds: at most 20 strings, one locale, every string Risk 3, or Risk 2 without a condition, a number with consequences or an action that cannot be undone. No Risk 1 string is ever included: list those apart and send them through the four steps.
+For a quick answer in one chat, without files, when the user asked for one. It replaces the four steps only when all of this holds: at most 20 strings, one locale, every string Risk 3, or Risk 2 without a condition, a number with consequences or an action that cannot be undone. No Risk 1 string is ever included: list those apart and send them through the four steps.
 1. Ask for the role of a string only where one English text can be a button or a state. Otherwise state the role that was assumed.
 2. Use Terms where the project has them, and the locale pack with its table by kind of text. A pack drafted on the way needs no separate acceptance on this route; the result says that it is a draft.
 3. Write one candidate for each string, run `scripts/qa_check.py`, and correct each FAIL.

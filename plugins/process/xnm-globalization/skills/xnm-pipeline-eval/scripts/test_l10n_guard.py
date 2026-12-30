@@ -63,7 +63,7 @@ def fill(name, rows, session, run="run", method="SAME_MODEL_ISOLATED"):
 
 given = lambda name, run="run": lr.rows_of(TMP / run / name / "input.csv")
 ok = lambda name, run="run", **k: [dict({"ID": x["ID"], "Verdict": "PASS", "Severity": "", "Category": "", "Reason": "", "Back": "b", "Class": ""}, **k) for x in given(name, run)]
-lr.main(["start", str(TMP / "c.csv"), "--locale", "de-DE", "--out", str(TMP / "run")])
+lr.main(["start", str(TMP / "c.csv"), "--locale", "de-DE", "--out", str(TMP / "run"), "--mode", "adaptive"])
 case("the same words at the same kind of place are translated once, at another place again", [x["Key"] for x in given("r1/translate-a")] == ["a", "b", "b3"], given("r1/translate-a"))
 fill("r1/translate-a", [{"Key": "a", "Target": "Bis zum Öffnen unter 5 °C lagern", "Note": ""}, {"Key": "b", "Target": "Das Werkzeug ist wieder da", "Note": ""}, {"Key": "b3", "Target": "Werkzeug zurück", "Note": ""}], "t")
 lr.step(TMP / "run")
@@ -155,7 +155,7 @@ p = book_of("mem2.xlsx", [], [["tool", "de-DE", "Gerät", "APPROVED", "yes"]])
 run = lr.start(TMP / "c.csv", "de-DE", TMP / "mem2", p, "adaptive", memory=str(TMP / "tm.csv"))
 case("not when a locked term says something else now", not run["reused"], run["reused"])
 
-lr.main(["start", str(TMP / "c.csv"), "--locale", "fr-FR", "--out", str(TMP / "fr")])
+lr.main(["start", str(TMP / "c.csv"), "--locale", "fr-FR", "--out", str(TMP / "fr"), "--mode", "adaptive"])
 fill("r1/translate-a", [{"Key": k, "Target": "C'est pr\u00eat !", "Note": ""} for k in ("a", "b", "b3")], "t", "fr")
 case("spaces a language sets are set by the script, no reviewer has to find them", lr.candidates(TMP / "fr", lr.load(TMP / "fr"), 1)[0][0]["Target"] == "C'est pr\u00eat\u202f!")
 

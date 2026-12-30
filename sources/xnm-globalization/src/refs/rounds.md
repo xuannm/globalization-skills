@@ -3,7 +3,7 @@
 `scripts/l10n_rounds.py` makes a folder for each role with exactly what this role may see, counts what comes back, sends faults to repair, and has the repaired text checked again by others. It does the same as `handoff.md`, with less to pass by hand.
 
 ```
-python scripts/l10n_rounds.py start context.csv --locale de-DE --project Project-Config.xlsx --mode standard --analyse --out run-de
+python scripts/l10n_rounds.py start context.csv --locale de-DE --project Project-Config.xlsx --mode high --analyse --out run-de
 python scripts/l10n_rounds.py next run-de      after each group of sessions
 python scripts/l10n_rounds.py leaks run-de     before the blind sessions
 python scripts/l10n_rounds.py close run-de
@@ -25,7 +25,7 @@ python scripts/l10n_rounds.py recheck translations.csv run-de      after anybody
 | repair | the present text, the fault, the record | |
 
 ## How carefully, by what is at stake
-`--mode adaptive` (the usual one) puts each text into a class and says why, in `Class_Reason`:
+`--mode high` is the usual one: every text gets two translators, review, blind back translation, the comparison of meaning and a reader without the source. `--mode adaptive`, when the user asks for the normal extent, puts each text into a class and says why, in `Class_Reason`:
 
 | Class | When, for instance | Who reads it |
 |---|---|---|
@@ -34,7 +34,7 @@ python scripts/l10n_rounds.py recheck translations.csv run-de      after anybody
 | HIGH | two readings possible, a wrong reading does harm, urgent orders | two translators, review, back translation, meaning, naturalness |
 | CRITICAL | named so by the project | the same, and a requirement it can be held against; without one it waits for a person |
 
-Naturalness is read for everything longer than two words. A named risk or the least of the project is never lowered: the script only raises. `standard` and `high` as before, `quick` for a first look. What the project wants stands on its sheet Project: `Least check` (LOW to CRITICAL), `Assurance` (full, by risk), `Always check` (back, semantics, fluency, second), `Correction rounds`, `On a tie` (earlier, later), `Another model must check`. A word that is not understood is refused.
+Naturalness is read for everything longer than two words. A named risk or the least of the project is never lowered: the script only raises. `standard` goes by risk alone, `quick` is for a first look. What the project wants stands on its sheet Project: `Least check` (LOW to CRITICAL), `Assurance` (full, by risk), `Always check` (back, semantics, fluency, second), `Correction rounds`, `On a tie` (earlier, later), `Another model must check`. A word that is not understood is refused.
 
 Work is saved without checking less: equal words at a place that differs in nothing are translated once; with `--memory` approved words of this project are used again, if text, place and locked terms are the same. `close` counts what was read, and what it would have been in full. It knows no price.
 

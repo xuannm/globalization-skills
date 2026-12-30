@@ -26,6 +26,8 @@ ANSWER = (
     "language and the form asked for.\n"
     "- **For its reader.** Who decides gets the verdict, the risk and the choice; who designs gets what to change, where and why; who "
     "builds gets values, states and criteria. The reader changes order, length and words, never a finding or its level.\n"
+    "- **Deep by default.** Unless the user wants it quick or normal, cover every case, state, source and check that what was asked for "
+    "touches. Depth adds no result nobody asked for.\n"
     "- **As long as the job needs.** A question gets an answer, a quick look a short list. The template is for a report that is asked for "
     "or that several people work from; leave out its empty parts, the request repeated and the work done.\n"
     "- **Always in:** the evidence, a risk to safety, privacy or money, a contradiction, what could not be judged. Nothing wrong: say so "

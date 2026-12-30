@@ -189,7 +189,7 @@ case("preferred, proposed and old terms force nothing", G("Shed tool key", "Star
 
 # ---- the analyst before the translators
 lr.put(TMP / "c4.csv", [{"Key": "h1", "Source_Text": "Hold", "Source_Locale": "en-GB", "Role": "label", "Beside": "Pedal brake", "Risk": "3"}, {"Key": "h2", "Source_Text": "Release", "Source_Locale": "en-GB", "Role": "button", "Beside": "", "Risk": "3"}, {"Key": "h3", "Source_Text": "Back", "Source_Locale": "en-GB", "Role": "button", "Beside": "", "Risk": "3"}], ["Key", "Source_Text", "Source_Locale", "Role", "Beside", "Risk"])
-lr.main(["start", str(TMP / "c4.csv"), "--locale", "de-DE", "--out", str(TMP / "m"), "--analyse"])
+lr.main(["start", str(TMP / "c4.csv"), "--locale", "de-DE", "--out", str(TMP / "m"), "--mode", "adaptive", "--analyse"])
 case("with --analyse nobody translates before the meaning is written down", list(lr.load(TMP / "m")["folders"]) == ["r0/context"] and go("m").startswith("waiting"))
 fill("m", "r0/context", [{"Key": "h1", "Meaning": "Keeps the car standing", "Ambiguity": "", "Status": "READY"}, {"Key": "h2", "Meaning": "", "Ambiguity": "", "Status": "READY"}, {"Key": "h3", "Meaning": "Goes back", "Ambiguity": "", "Status": "READY"}])
 try:
@@ -253,7 +253,9 @@ case("a person with a name may approve the checked words", lr.main(["recheck", s
 
 # ---- small faults and faults of a drawing get one try; the earlier words stay if it did not help
 lr.put(TMP / "c6.csv", [{"Key": "p1", "Source_Text": "The shed is open", "Source_Locale": "en-GB", "Role": "message", "Risk": "3"}, {"Key": "p2", "Source_Text": "The lamp is off now", "Source_Locale": "en-GB", "Role": "message", "Risk": "3"}], ["Key", "Source_Text", "Source_Locale", "Role", "Risk"])
-lr.main(["start", str(TMP / "c6.csv"), "--locale", "de-DE", "--out", str(TMP / "pol")])
+lr.main(["start", str(TMP / "c6.csv"), "--locale", "de-DE", "--out", str(TMP / "pol"), "--mode", "adaptive"])
+lr.main(["start", str(TMP / "c6.csv"), "--locale", "de-DE", "--out", str(TMP / "deep")])
+case("nothing said about the mode: full depth, two translators for every text", len(given("deep", "r1/translate-b")) == len(given("deep", "r1/translate-a")) > 0)
 fill("pol", "r1/translate-a", [{"Key": "p1", "Target": "Der Schuppen ist offen", "Note": ""}, {"Key": "p2", "Target": "Die Lampe ist jetzt aus", "Note": ""}], session="a")
 go("pol")
 fill("pol", "r1/review", [{"ID": x["ID"], "Verdict": "FAIL" if "Lampe" in x["Candidate"] else "PASS", "Severity": "Minor" if "Lampe" in x["Candidate"] else "", "Category": "style", "Evidence": "", "Reason": "stiff", "Better": "Lampe ist aus"} for x in given("pol", "r1/review")], session="b")

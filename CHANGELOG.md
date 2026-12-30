@@ -2,6 +2,13 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
+## 1.3.0 (2026-12-30)
+
+Work at full depth by default, and questions to click in short rounds.
+
+- **Questions to click, a few at a time:** what is open is asked in short rounds of one to four, the most decisive first, and the next round builds on the answers. Where the app can show choices (such as Claude Code), you click them; elsewhere a letter is enough. "You choose for me" is always there. What can be concluded is said in a line instead of asked, and what a later step needs is asked there.
+- **Deep by default:** without a word about it, every skill now works at full depth inside what was asked for. "Just a draft" gives the short version, "the normal extent" the one from before. Every text gets two translators, a review, a blind back translation and a reader without the source; `l10n_rounds.py` starts with `--mode high`. The short route in one chat is for a quick request only. A project that names its own `--mode` keeps it. It takes longer; the answer still begins with the conclusion.
+
 ## 1.2.0 (2026-12-30)
 
 `xnm-glob` leads like an expert: it asks until the brief of a larger job is clear, advises the way, and goes step by step. All skills keep their names.
