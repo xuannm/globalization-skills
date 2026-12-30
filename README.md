@@ -105,7 +105,7 @@ In Claude Code there are also `/xnm-globalization:xnm-translate` and `/xnm-globa
 | `xnm-terminology-manager` | Builds and checks the glossary |
 | `xnm-competitor-benchmark` | Finds the words other brands use |
 | `xnm-translation` | Translates, explains versions to choose from |
-| `xnm-translation-qa` | Checks meaning and language, finds causes across languages, scores a delivery by your own quality model |
+| `xnm-translation-qa` | Checks meaning and language, finds causes across languages, scores a delivery by your own quality model, reports what to repair first and what changed |
 | `xnm-reader-test` | Tests texts with native readers, and stops the ones they misread |
 | `xnm-translation-check` | Compares a spreadsheet with the design |
 | `xnm-visual-qa` | Checks whether texts fit, shows all languages side by side |

@@ -62,6 +62,7 @@ Triggered by "how do we count faults", "be stricter with ...", "did this deliver
 - **Set up or change:** `python scripts/l10n_quality.py start --like <model> --name "<project>" --out quality-model.json`, write in what the project wants (groups, kinds of its own, points, caps, rules, scopes by language, channel, role or risk), then `check` with the context and `show`. Say which numbers come from the user and which are a start. `decided_by` is filled by a person.
 - **Score:** `sample`, then the findings, then `score`. Report the gate and the result apart, each language by itself, with what was not read.
 - **Finding or defect:** a finding takes points only once the translator accepted it or a named person confirmed it. Give findings with one cause the same `Defect_ID`. Never confirm or withdraw one yourself.
+- **Report:** for "which language has the most faults", "what got worse since the last version", "what do we fix first", "how many faults come from the source", "which faults came back": `python scripts/l10n_quality_report.py make quality.csv --before <old>/quality.csv --out report.html`, and read references/quality-report.md before saying more than its pages. Lead with the places to repair first. Say which places a person decided and which the script proposes; fill in `Repaired_In` only with what the user decided.
 - An open Critical or Major stops a text whatever the score, confirmed or not. Never change the model to make a delivery pass: a new version, decided by a name, and everything counted again.
 
 ## The language itself
@@ -98,6 +99,7 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/handoff.md`: the four steps of a batch, separate sessions, how much is done, blind mode, the row-count gate.
 - `references/quality.md`: kinds of faults, severity, gates, the meaning element by element, quick, standard and high, what a picture shows.
 - `references/quality-model.md`: the quality model of a project: weights, points, limits, scopes by kind of text and language, sample, score, contested findings. Read before setting one up or scoring.
+- `references/quality-report.md`: the report that explains a score: its pages, the places of repair, when languages and versions may be compared. Read before making it or answering from it.
 - `references/quality-models.json`: seven models to start from, read by `l10n_quality.py`. A project copies one and changes the copy.
 - `references/lessons.md`: the learning loop from errors: collect recurring error patterns in `lessons.csv`, propose rules, wait for the user to accept.
 - `references/shared-causes.md`: one text wrong in several languages: deciding the cause and repairing it once.
@@ -105,6 +107,7 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/parameters.md`: what a request can carry (languages in any form, project, check, output) and what is known about a language. Read at the start of a job.
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
 - `scripts/l10n_quality.py` keeps the quality model of a project, draws the sample, and scores a delivery by language and scope.
+- `scripts/l10n_quality_report.py` writes a short HTML report: where to repair first, languages, kinds, change since the last version, source, faults that came back.
 - `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.
 - `scripts/l10n_signs.py` reads what a text says about its numbers (below, at most, from ... to, minus) in eighteen languages; `qa_check.py` uses it.
 - `scripts/l10n_language.py` shows what holds for a language and lists places that break a rule or sound translated.

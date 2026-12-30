@@ -11,7 +11,8 @@
 
 What the fields mean, how to choose numbers and what a score does not say: references/quality-model.md. A score never opens a gate: an open Critical or
 Major stops a text whatever its language scored, also when nobody has confirmed it yet. Only confirmed findings (defects) take points. `score` writes one line for each language and scope, and beside it <name>-findings.csv with the points
-of every finding, its Finding_ID and whether it is SUSPECTED, CONFIRMED or REJECTED; the decided file goes back in with --decisions. Exit code 1 when a line did not pass or could not be judged.
+of every finding, its Finding_ID and whether it is SUSPECTED, CONFIRMED or REJECTED; the decided file goes back in with --decisions; and <name>-read.csv
+with the texts that were read. Keep the three of each version: l10n_quality_report.py explains and compares them. Exit code 1 when a line did not pass or could not be judged.
 """
 import collections, csv, hashlib, json, pathlib, random, re, sys
 
@@ -29,7 +30,8 @@ NO_SPACES = ("zh", "ja", "th", "lo", "km", "my", "bo")
 TOP = {"model", "name", "version", "like", "for", "decided_by", "decided_on", "unit", "per", "limit", "pass_mark", "least", "read", "points", "caps", "categories", "rules", "scopes", "repeats", "needs"}
 SCOPE = {"name", "where", "why", "unit", "per", "limit", "pass_mark", "least", "read", "points", "caps", "categories", "needs"}
 STATES = ("", "open", "corrected", "resolved")
-DECIDES = ("State", "Answer", "Answer_Reason", "Decision", "Decided_By", "Decision_Reason", "Defect_ID")
+DECIDES = ("State", "Answer", "Answer_Reason", "Decision", "Decided_By", "Decision_Reason", "Repaired_In", "Defect_ID")
+READ = ["Key", "Locale", "Scope", "Source_Text", "Checks"]                 # which texts a result is about; Checks: who looked, when it is known
 HEADS = ["Locale", "Scope", "Result", "Score", "Pass_Mark", "Points_Per", "Limit", "Per", "Gate", "Open_Critical_Major", "Texts_Read", "Texts_In_Scope", "Units_Read", "Critical", "Major", "Minor", "Preference", "Source_Faults", "Points", "Defects", "Suspected", "Contested", "Score_If_All_Confirmed", "Result_If_All_Confirmed", "Why", "Heaviest", "Model", "Model_Sha", "Decided_By"]
 
 
@@ -421,7 +423,7 @@ def from_run(folders):
                 row["Source_Text"] = lr.source(strings[x["Key"]])
             every.append(row)
             if re.search(r"\breview: (?!NOT_RUN)", x.get("Evidence", "")) and x.get("Candidate"):
-                read.append(row)
+                read.append(dict(row, Checks="+".join(sorted(k for k, m in re.findall(r"(\w+): (\w+)", x["Evidence"]) if m != "NOT_RUN"))))
                 at[x["Candidate"]].append((x["Key"], x["Locale"]))
         worst = {}
         for name in run["folders"]:
@@ -603,12 +605,13 @@ def main(argv=None):
             gone = []
             if option(argv, "--decisions"):
                 found, gone = decide(found, rows_of(option(argv, "--decisions")))
-            beside = pathlib.Path(out).with_name(pathlib.Path(out).stem + "-findings.csv")
-            new(out), new(beside)
+            beside, texts = (pathlib.Path(out).with_name(pathlib.Path(out).stem + x) for x in ("-findings.csv", "-read.csv"))
+            new(out), new(beside), new(texts)
             lines, listed_ = score(model, read, found, every, "--run" not in argv)            # sessions of a run fill other columns
             put(out, lines, HEADS)
             first = ["Finding_ID", "Defect_ID", "Key", "Locale", "Scope", "Confirmation", "Severity", "Said_Severity", "Category", "Points", "Points_If_Confirmed", "Note"] + list(DECIDES[:-1])
             put(beside, listed_, first + [k for k in dict.fromkeys(k for r in listed_ for k in r) if k not in first])
+            put(texts, [dict(r, Scope=scope_of(model, r).get("name", "everything else"), Source_Text=r.get("Source_Text") or r.get("EN") or r.get("Source") or "") for r in read], READ)
             for x in lines:
                 print("%-8s %-20s %-9s %5s of 100 (needs %s)  gate %s%s%s" % (x["Locale"], x["Scope"], x["Result"], x["Score"] or "-", x["Pass_Mark"], x["Gate"], "  " + x["Why"] if x["Why"] else "", "  %d suspected; if all are confirmed %s" % (x["Suspected"], x["Result_If_All_Confirmed"]) if x["Suspected"] else ""))
             if gone:
