@@ -52,7 +52,7 @@ Planned development. Nothing on this page is available yet, unless it says so. T
 | Overview page for a release, one line per language | open; `localization-release/1` holds the data |
 | Checks of exported files by the parser of their platform | open |
 
-Rules for one field, such as health or finance, are not planned here. They belong to the library of that field.
+Rules for one field, such as health or finance, are not planned here. They belong to the people who know that field.
 
 ---
 

@@ -29,7 +29,7 @@ NEEDS = {
     "xnm-global-ui": ["globalization-ui.md", "market-design.md", "market-culture.md", "globalization.md", "markets.json", "scripts:l10n_market,project_book"],
     "xnm-feature-naming": ["scripts:l10n_impact,qa_check,project_book,l10n_signs"],
     "xnm-market-launch": ["market-launch.md", "globalization-readiness.md", "markets.json", "store-limits.json", "scripts:l10n_market,store_check,project_book"],
-    "xnm-glob": ["handoff.md", "parameters.md"],
+    "xnm-glob": ["handoff.md", "parameters.md", "together.md", "scripts:together,test_together"],
     "xnm-context-builder": ["channels.md", "rounds.md", "source-check.md", "scripts:context_check,source_check,l10n_evidence,figma_context,figma_context.js"],
     "xnm-competitor-benchmark": ["sources.md"],
     "xnm-terminology-manager": ["channels.md", "globalization.md", "lessons.md", "locales", "scripts:l10n_memory,l10n_project,qa_check,project_book,l10n_impact,l10n_signs"],
@@ -62,6 +62,7 @@ ABOUT = {
     "options.md": "two or three right versions of an important text, each with its literal meaning, for a user who does not know the language.",
     "visual-review.md": "the page on which a designer looks through all screens and languages and decides.",
     "figma-fit.md": "which languages to look at, and how to measure fit in Figma.",
+    "together.md": "working with other installed libraries: seeing what is there, dividing, handing over, one answer. Read when a part belongs to another entry skill or comes from one.",
     "parameters.md": "what a request can carry (languages in any form, project, check, output) and what is known about a language. Read at the start of a job.",
     "delivery.md": "what stays untranslated, texts that belong together, files for developers, what a change reaches, large jobs.",
     "markets.json": "what a public standard says about every country, groups to start from, questions with an official source; read by `l10n_market.py`. Never edited by a project.",
@@ -89,6 +90,8 @@ ABOUT = {
     "tests": "the set of 90 seeded fr-FR cases: `seeded_cases.csv` and the answers `seeded_expected.csv`; 80 vi-VN cases in the files ending in `_vi-VN`.",
 }
 SCRIPTS = {
+    "together": "`scripts/together.py` checks a handover between skills and joins several results into one; it counts that nothing was lost.",
+    "test_together": "`scripts/test_together.py` tests it; it must print ALL PASSED.",
     "qa_check": "`scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.",
     "l10n_project": "`scripts/l10n_project.py` keeps the languages of a project and lists what is left to do for each.",
     "l10n_memory": "`scripts/l10n_memory.py` finds earlier translations and says what each still needs.",

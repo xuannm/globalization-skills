@@ -83,7 +83,7 @@ None when the user asked for the bare result, or nothing sensible is left. Marke
 Close with: "Say what you need, or send the file." No number is required.
 
 ## With other libraries
-This library works alone. A part that belongs elsewhere (new source texts, screens, the approval of a text in a regulated product) is named and left to its owner: hand over what was made here with its status, once, and do not take the request back. A good translation is no release of the product it stands in. Whether another library is there shows only in the skills that can be loaded now.
+This library works alone. A part that belongs elsewhere (new source texts, screens, what is right or allowed in a field, the approval of a text in a regulated product) goes to its owner. If another entry skill that covers it can be loaded here (its description begins with "Start here"), hand the part over once and take the result back; if this skill was given a part itself, give the result back to the one that leads. How to see what is there, divide, hand over and make one answer: `references/together.md`. What cannot be seen in this session is not mentioned as a library: name the part as open. A good translation is no release of the product it stands in.
 
 # Where a project stands
 This part translates, checks and fixes nothing. It reads what exists and points to exactly one next step.

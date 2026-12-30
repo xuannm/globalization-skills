@@ -13,7 +13,7 @@ Do the skills work here as they did in the design library? Three runs with Claud
 No loss is seen; one run cannot show a small one. The sets are the same as before, so they say nothing about harder errors. The vi-VN set is not confirmed by a native speaker. Each miss was seen by the review, rated Minor and passed: S66 and S73 in French, V43 and V69 in Vietnamese: capitals in the English manner, and spaces before or missing before a question mark. The script stops S73. The three others would reach the product with a remark.
 
 ## One small project, from request to answer
-Seven invented texts of a vehicle, with facts from their owner, into vi-VN and de-DE. Steps: request, table, translation A, translation B for the three warnings, blind back-translation for each language, review, final step, result.
+Seven invented texts of a device, with facts from their owner, into vi-VN and de-DE. Steps: request, table, translation A, translation B for the three warnings, blind back-translation for each language, review, final step, result.
 
 | | vi-VN | de-DE |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ Seven invented texts of a vehicle, with facts from their owner, into vi-VN and d
 - **"Hold"** has no object. Both languages are blocked, with a question to the owner, instead of a guess. It was put into the set for this purpose.
 - **"Range"** became "Phạm vi" (area) in Vietnamese. The review failed it; the correction "Tầm chạy" has not been checked again and is therefore a draft.
 - Nothing reached `AI_CHECKED`: the Vietnamese guidance is provisional and there is none for German. The rule for a missing guidance was not written clearly; it is now.
-- The result agrees with the request. The vehicle side accepted none of the 14 texts, because no decision was made: a language status does not count as one.
+- The result agrees with the request. The owner of the texts accepted none of the 14, because no decision was made: a language status does not count as one.
 
 That is one run with seven texts. It shows that the steps fit together and stop where they should. It says nothing about the quality of the translations, which nobody who speaks the languages has read, and nothing about large projects.
 
