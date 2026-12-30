@@ -2,8 +2,13 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
-## Not released yet
+## 1.2.0 (2026-12-30)
 
+`xnm-glob` leads like an expert: it asks until the brief of a larger job is clear, advises the way, and goes step by step. All skills keep their names.
+
+- **An intention is enough:** the entry skill acts as the expert. Its questions are in plain words and are answered with a letter, "not sure, you advise" is always one of the answers, and it recommends which result fits. Larger work gets a way in phases, and ends with one table: what passed, what needs a person, what holds it up.
+- **One job through several libraries, traceable:** requirements keep their ID, words and version from hand to hand, texts take the situation in which they are read along, every test names its requirement, nobody overwrites the conclusion of another owner, and an assistant approves nothing. `scripts/together.py` finds what broke on the way, lists what a changed requirement reaches (`impact`), and prints one report with the state of every part (`--report`). A part nobody could do is said, and the rest goes on.
+- **Questions first for a larger job:** `xnm-glob` and the skills behind it ask in one message for what is open (product and readers, languages and markets, which texts, what is fixed, what the result is), with choices to pick from, and wait for the answer. There is no limit to the number of questions. Being led is now the normal way for everything new or larger: they advise the way step by step, have it confirmed, and stop again where the next step rests on a choice. "Just translate it" skips the questions; a few texts, one file with its languages, and checks start at once, as before.
 - **Weekends corrected:** Bangladesh, the Maldives, Djibouti and Palestine rest on Friday and Saturday, government offices in Brunei on Friday and Sunday. The data took Saturday and Sunday from the CLDR, which has no entry of its own for them. Each correction names its source and stays when the data is renewed. Iran, Malaysia, Somalia and Uganda now carry a question, because the days differ by state or sources disagree.
 
 ## 1.1.0 (2026-12-30)

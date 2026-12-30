@@ -15,12 +15,12 @@ Every part may be said in a sentence, given as `name=value`, or stand in the pro
 | `only` | `new`, `changed`, `failed`, a feature, a screen, codes | everything that is open |
 | `keep` | `approved` | always so; an approved text changes only on request, and then loses the approval |
 | `check` | `adaptive`, `standard`, `high`, `quick` | `adaptive`, see rounds.md |
-| `address` | how people are addressed, for each language: `de=Sie, fr=vous` | the project; otherwise one form for all texts, named in the answer |
+| `address` | how people are addressed, for each language: `de=Sie, fr=vous` | the project; otherwise asked with the rest for a file or several languages; for a few strings one form for all, named in the answer |
 | `out` | `xlsx`, `csv`, `json`, `android`, `qt`, `xliff`, `arb`, `strings`, `xcstrings`, `po`, `yaml`, `resx` | the form the texts came in |
 | `status` | which texts may go into a file: `APPROVED`, `AI_CHECKED` | both; blocked and unchecked ones are listed, never written |
 | `size` | texts in a batch | 60 |
 
-1. Read the parameters, repeat them in one line, go on. Ask only for what is missing and cannot be found, once, all together.
+1. Read the parameters and repeat them in one line. What is missing, cannot be found and would change the result is asked all together, however many questions, each with choices; wait for the answer. Nothing open: go on.
 2. A language name nobody knows stops that language and is named. It is never left out in silence, and the others go on.
 3. A word behind the name in brackets is a remark: `en_English (Final)` is the finished original the others come from. `(Final)` on a translation is no approval by a person.
 4. A name without a region stays without one: `es`, `pt`, `ar`. Ask for the region only where it changes the text.
