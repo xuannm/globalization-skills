@@ -141,7 +141,7 @@ The same in Vietnamese, or in any other language:
 **What happens then**
 
 1. `xnm-glob` reads your request and your files, and chooses the right skill. You do not have to know which one.
-2. For a larger job it first asks what it has to know, a few questions at a time, with choices to click where the app offers that: the product and its readers, languages and markets, what is fixed, what you want to get. It waits for your answer, then advises the steps and lets you confirm them, and stops again where a choice is yours. A small or clear job starts at once. In a hurry? Say "just translate it" and it names its assumptions instead.
+2. For a larger job it reads your files and looks up what the markets expect, shows you what it found with sources, and proposes a brief with reasons. Then it asks the few things only you know, with choices to click where the app offers that: whether the proposal fits, what is fixed, who approves. It waits for your answer, then advises the steps and lets you confirm them, and stops again where a choice is yours. A small or clear job starts at once. In a hurry? Say "just translate it" and it names its assumptions instead.
 3. You get the result, and one suggestion for the next step. Send that sentence back to go on.
 
 Nothing to ask yet? Send `xnm-glob` alone and you get a short menu.
