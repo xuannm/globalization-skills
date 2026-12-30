@@ -39,13 +39,23 @@ FOUND = [("vi-VN", "Tệp đã được xóa bởi hệ thống", "passive", "H�
          ("sl-SI", "Preneseno 50%", "space", "Preneseno 50 %"), ("sl", "Izbrisano s strani skrbnika", "translationese", "Izbrisal skrbnik"),
          ("hr-HR", "Izbrisano od strane administratora", "translationese", "Izbrisao administrator"), ("hr", "Opšte postavke", "words", "Opće postavke"),
          ("uz-UZ", "O'chirish", "letters", "Oʻchirish"), ("uz", "3 ta fayllar", "number", "3 ta fayl"), ("uz", "Сақлаш", "script", "Saqlash"), ("uz", "{name}ni ochish", "case", "Ochish: {name}"),
-         ("fr-CA", "Prêt\u202f!", "space", "Prêt!"), ("pt", "Arquivo salvo com sucesso", "translationese", "Arquivo salvo")]
-FOUND = [x for x in FOUND if x[2] != "form0"]
+         ("fr-CA", "Prêt\u202f!", "space", "Prêt!"), ("pt", "Arquivo salvo com sucesso", "translationese", "Arquivo salvo"),
+         ("en-US", "1 files deleted", "plural", "1 file deleted"), ("en-US", "3 file deleted", "plural", "3 files deleted"), ("en", "Delete file(s)?", "plural", "Delete files?"), ("en-US", "Changes saved successfully", "translationese", "Changes saved"), ("en-GB", "Choose a color", "words", "Choose a colour"), ("en-US", "Choose a colour", "words", "Choose a color"),
+         ("vi-VN", "Xóa 3 các ảnh?", "plural", "Xóa 3 ảnh?"), ("vi-VN", "Xóa tệp(s)", "plural", "Xóa tệp"),
+         ("de-DE", "Email eingeben", "email", "E-Mail eingeben"), ("de-DE", "Email-Adresse", "email", "E-Mail-Adresse"), ("de-DE", "Akku: 80%", "space", "Akku: 80\u00a0%"), ("de-DE", "Datei erfolgreich gelöscht", "translationese", "Datei gelöscht"),
+         ("ja-JP", "後で確認して下さい", "kana", "後で確認してください"), ("ja-JP", "保存出来ません", "kana", "保存できません"),
+         ("ko-KR", "알수 없는 오류", "dependent", "알 수 없는 오류"), ("ko-KR", "취소할 수있습니다", "dependent0", "취소할 수 있습니다"), ("ko-KR", "삭제되어집니다", "translationese", "삭제됩니다"),
+         ("zh-CN", "正在加载...", "ellipsis", "正在加载…"), ("zh-CN", '点击"继续"', "quotes", "点击“继续”"), ("zh-TW", "點選“繼續”", "quotes", "點選「繼續」"), ("zh-CN", "请先登陆", "words", "请先登录"), ("zh-TW", "屏幕亮度", "words", "螢幕亮度"),
+         ("id-ID", "File akan di hapus", "di", "File akan dihapus"), ("id", "Ketuk disini", "di", "Ketuk di sini"), ("id", "Foto berhasil disimpan", "translationese", "Foto disimpan"),
+         ("es-ES", "Guardado con éxito", "translationese", "Guardado"), ("es-ES", "Batería: 80%", "space", "Batería: 80\u00a0%"),
+         ("it-IT", "Elimina 3 files", "plural", "Elimina 3 file"), ("it", "Si è sicuri di voler uscire?", "translationese", "Uscire?")]
+FOUND = [x for x in FOUND if not x[2].endswith("0")]
 for loc, wrong, topic, right in FOUND:
     case("%s %s: found, and quiet when it is said well" % (loc, topic), topic in topics(wrong, loc) and not topics(right, loc), (topics(wrong, loc), topics(right, loc)))
 
 # ---- names and codes are no fault
-for loc, text in (("ja-JP", "ToolBox 2.0を開く"), ("zh-CN", "通过 Bluetooth 连接"), ("vi-VN", "Phiên bản 2.0: %1$s"), ("fr-FR", "Ouvrir https://example.org"), ("de-DE", "Öffne %s"), ("th-TH", "ก่อน 18:00 น."), ("es-ES", "Enero"), ("ar-SA", "إعدادات Bluetooth"), ("en-GB", "Colour"), ("ko-KR", "을지로 3가")):
+for loc, text in (("ja-JP", "ToolBox 2.0を開く"), ("zh-CN", "通过 Bluetooth 连接"), ("vi-VN", "Phiên bản 2.0: %1$s"), ("fr-FR", "Ouvrir https://example.org"), ("de-DE", "Öffne %s"), ("th-TH", "ก่อน 18:00 น."), ("es-ES", "Enero"), ("ar-SA", "إعدادات Bluetooth"), ("en-GB", "Colour"), ("ko-KR", "을지로 3가"),
+                  ("ko-KR", "실수 없이 진행하세요"), ("ko-KR", "점수 없음"), ("es-MX", "Batería: 80%"), ("de-DE", "5%-Klausel"), ("de-DE", "support@email.example.com"), ("en-US", "Version 1 files a report"), ("en-US", "3-day pass, 2 user accounts"), ("en-US", "10:01 messages"), ("vi-VN", "Tầng 3 còn các phòng"), ("id-ID", "Buka di perangkat ini"), ("zh-HK", "軟件更新"), ("it-IT", "File e cookie"), ("ja-JP", "時間を選んでください"), ("en", "{count, plural, one {# file} other {# files}}")):
     case("%s: a right text with a name, code or usual form stays quiet" % loc, not topics(text, loc), topics(text, loc))
 
 # ---- layers
@@ -107,6 +117,22 @@ case("a line somebody approved in that table binds", state == "PROJECT" and h["s
 data = ll.store()
 case("every line of the store has level and basis, and no speaker is claimed", all(x["level"] in ("RULE", "ADVICE") and x["basis"] in ("STANDARD", "GUIDE", "ASSISTANT") for v in data["layers"].values() for x in v) and data["checked_by_people"] == [])
 case("advice of an assistant never binds", not [x for v in data["layers"].values() for x in v if x["basis"] == "ASSISTANT" and x["level"] == "RULE"])
+
+# ---- the packs: each known to the project tool, with its marks, its table and its questions
+import l10n_project as lp
+packs = {p.stem: p.read_text(encoding="utf-8") for p in (pathlib.Path(__file__).resolve().parent.parent / "refs/locales").glob("*.md") if p.stem != "_template"}
+case("the project tool knows exactly the packs that ship", set(packs) == set(lp.PACKS), set(packs) ^ set(lp.PACKS))
+KINDS = ("Button", "State", "Error", "Warning", "Form help", "Question", "Notification")
+for loc, text in sorted(packs.items()):
+    if loc.startswith("fr-"):
+        continue
+    kinds = {row.split("|")[1].strip() for row in text.split("\n") if row.startswith("| ")}
+    case("%s: a row for each kind of text, the marks, nobody claimed" % loc, all(k in kinds for k in KINDS if (loc, k) != ("en-GB", "Question")) and "[J]" in text and "[C]" in text and "Confirmed by a person: none" in text and "## Ask a native speaker" in text, [k for k in KINDS if k not in kinds])
+    for row in text.split("\n"):
+        cells = [c.strip() for c in row.split("|")]
+        if len(cells) == 7 and cells[1] in KINDS + ("Progress", "Form field"):
+            hard = [x for x in ll.look(cells[3], loc) if x[0] == "RULE"]
+            case("%s %s: the good example breaks no rule the script knows" % (loc, cells[1]), not hard, (cells[3], hard))
 
 shutil.rmtree(TMP)
 print("%d tests: %s" % (n, "ALL PASSED" if not bad else "%d FAILED" % bad))

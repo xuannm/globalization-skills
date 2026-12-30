@@ -1,11 +1,11 @@
 ---
 name: xnm-translation-qa
-description: "Judge whether an existing translation means the same as its source and reads correctly, string by string. Use for is this translation right, or as the checking steps of a batch. Not for text that overflows (use xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (use xnm-consistency-checker) or producing translations (use xnm-translation)."
+description: "Judge whether an existing translation means the same as its source and reads correctly, string by string; and find the one cause when a text goes wrong in several languages. Use for is this translation right, why is this string wrong in five languages, or as the checking steps of a batch. Not for testing with native readers (use xnm-reader-test), text that overflows (use xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (use xnm-consistency-checker) or producing translations (use xnm-translation)."
 ---
 
 ## Modes
 
-This skill has three modes. Determine the mode from the attached files and say which mode is running.
+This skill has four modes. Determine the mode from the attached files and say which mode is running.
 
 ## Blind mode (step 2 of references/handoff.md)
 - Triggered when only `blind.csv` with the two columns `Key, Target` is present.
@@ -31,7 +31,8 @@ This skill has three modes. Determine the mode from the attached files and say w
 - An error of the source is a finding of its own, category `source`, and goes to its owner. It is not repaired in the translation.
 - Check cultural risk and any local requirements provided.
 - `FAIL` for a Critical or Major error per references/evidence.md, or an error that makes the text plainly read as machine translation. A difference of stylistic preference is a `Suggestion`, not an error: it is never counted among the errors, in this file or in any report built from it. Use `Minor` only for a violation that can be named (a rule of the locale pack, the style guide or the glossary). Remaining doubt about meaning on a Risk 1 string is a `FAIL`.
-- Check sentence form by `Role`, and spelling and punctuation by the locale pack `references/locales/<locale>.md`. For a locale with no pack, record those checks as `NOT_CHECKED`.
+- Check sentence form by `Role`, and spelling and punctuation by the locale pack `references/locales/<locale>.md`. For a locale with no pack, record those checks as `NOT_CHECKED`. A breach of a line marked [C], [S] or [L] is a fault and is named with its line. [G] is a fault only if the project follows this guide or nothing else is decided; [J] is at most a `Suggestion`.
+- Read the candidate against "By kind of text" and "Signs of a translated text" of the pack. A sign is a place to look: name the wording a writer of the language would use, or leave it.
 - The script result is already in `QA_Issues`; take it as correct and do not recheck by eye.
 - If `lessons.csv` is present, check specifically the `ACCEPTED` error patterns of this locale (references/lessons.md).
 - Output `review.csv` per references/schemas.md. `Evidence_Target` and `Reason` are required on `FAIL`.
@@ -44,6 +45,15 @@ Triggered when the user provides an existing translation with its source and wan
 - Run `scripts/qa_check.py` for the format part (`python qa_check.py context.csv <translations or candidates>.csv --terms terms.csv --locale <tag>`; it accepts both layouts and writes FormatChecks), then compare meaning as in review mode. Lines printed under "Not checked" name what the script could not check: carry them into the report, never count them as passed.
 - For a blind back-translation, output `blind.csv` and guide the user per handoff.md. Never back-translate in the same chat and call it blind.
 - Output SemanticDiff, FormatChecks, Findings, Retest, Coverage. Distinguish errors found from steps not checked. Without a reference version, do not estimate a percentage of accuracy.
+
+## Causes across languages
+Triggered by findings for two languages or more, or by "this string is wrong everywhere".
+1. `python scripts/l10n_causes.py findings.csv --strings strings.csv --out causes.csv` (or `review.csv --candidates candidates.csv`) lists the texts, most languages first.
+2. For each: read the source without the translations and decide with references/shared-causes.md: source, pieces, context, one ID for two uses, term, space, format, example of one country, or no shared cause.
+3. Report one cause with the languages it touches, the place where it is repaired once, and its owner. Do not repair ten translations. Until the owner has answered, the text is `HOLD` in every language.
+4. After the repair all languages are checked again, also those without a finding.
+
+The script counts. It proves no cause: drafts of one model share their mistakes.
 
 ## The language itself
 `python scripts/l10n_language.py look translations.csv --project P` lists breaches of a rule (letters of another script, lost marks, two sets of digits) and signs of a translated text for eighteen languages and more, and texts that address people in another way than the rest. A RULE is a fault. ADVICE is only a place to read: say why it is wrong here, or leave it. `show <language>` prints what holds; `references/parameters.md` says how languages may be named.

@@ -1,6 +1,6 @@
 ---
 name: xnm-market-profile
-description: "Choose the markets of a product and see what holds in each: any country of the world, a ready group such as the European Union or Southeast Asia, or markets and groups of your own; languages, currency, units, week, clock, digits, and rules the team adds. Compares markets side by side. Use for we sell in these countries, add India, set up our own region, what is different in Saudi Arabia, change a rule for one market. Not for what is still to do before a market opens (use xnm-market-launch), languages and their open translations (use xnm-localization-project), or the design of screens (use xnm-global-ui)."
+description: "Choose the markets of a product and see what holds in each: any country of the world, a ready group such as the European Union or Southeast Asia, or markets and groups of your own; languages, currency, units, week, clock, digits, and rules the team adds. Compares markets side by side. Use for we sell in these countries, add India, set up our own region, what is different in Saudi Arabia, change a rule for one market. Not for what people there expect (use xnm-market-culture), what is still to do before a market opens (use xnm-market-launch), languages and their open translations (use xnm-localization-project), or the design of screens (use xnm-global-ui)."
 ---
 
 ## Two layers, never mixed
@@ -32,7 +32,7 @@ The table can be a sheet `Markets` in the workbook of the project (`xnm-project-
 
 ## Limits
 - The standard says what is official and usual, not what your customers prefer or what the law asks. A language that is official somewhere is not thereby one you have to offer.
-- Say for each statement whether it comes from the standard, the team, a source with date, or is an assumption. Write no "people there like ...".
+- Say for each statement whether it comes from the standard, the team, a source with date, or is an assumption. Write no "people there like ...": what people expect is found out with xnm-market-culture.
 - Laws: the shipped notes are questions for the people responsible, with source and date of reading. No note for a market means that none was read, not that nothing applies.
 
 ## Answer

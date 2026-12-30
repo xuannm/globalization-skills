@@ -1,6 +1,6 @@
 # xnm-globalization · XNM Globalization
 
-A plugin of 20 AI agent skills that take a product to any market and any language: choose markets, prepare screens and code, name features, translate, check, and see what is left before a launch. It works alone, and presets neither market nor language.
+A plugin of 22 AI agent skills that take a product to any market and any language: choose markets, prepare screens and code, name features, translate, check, and see what is left before a launch. It works alone, and presets neither market nor language.
 
 ```
 /plugin marketplace add xuannm/globalization-skills
@@ -33,7 +33,7 @@ Other assistants: [getting started](https://github.com/xuannm/globalization-skil
 | `xnm-release-readiness` | Where each language stands, and who has to decide |
 
 - **Markets** are lines in a file of your project. Every country is known from a public standard; groups such as the European Union are only a start, and you can change them or make your own. An update of the plugin never touches your file.
-- **Languages** are settings of your project, not of the plugin. Guidance ships for fr-FR, fr-CA and, provisional, vi-VN; any other language can be added.
+- **Languages** are settings of your project, not of the plugin. Detailed guidance ships for German, English (US, UK), Spanish (Spain), French (France, Canada), Indonesian, Italian, Japanese, Korean, Thai, Vietnamese and Chinese (Simplified, Traditional); any other language can be added.
 - **Independent checks** need separate sessions. Where the assistant cannot start them, it tells you which chat to open and which file to attach.
 - **Nothing is approved by the AI.** The highest status it can give is `AI_CHECKED`.
 - **Industry knowledge** plugs in as a pack: name the field (`--fintech`, `Industry: health`).

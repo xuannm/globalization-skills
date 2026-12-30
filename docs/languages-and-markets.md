@@ -20,6 +20,31 @@ A translation does not have to wait for the end of this way. It says on which st
 **Vietnamese:** "Thêm tiếng Thái và tiếng Indonesia, còn thiếu gì thì liệt kê ra."
 **Vietnamese:** "App mình bán ở Đức được chưa, còn vướng gì?"
 
+## A language in detail
+Fourteen locales have a pack of their own: address, wording for each kind of text with good and weak examples, marks, numbers, signs of a translated text. Each line says what it rests on.
+
+| Mark | Rests on | Ask a native speaker? |
+| --- | --- | --- |
+| C | CLDR | no |
+| S | a published standard or official spelling | no |
+| G | a published style guide; your project may choose otherwise | no |
+| L | grammar or dictionary knowledge, no page read | only in a dispute |
+| J | judgement: tone, naturalness | yes |
+
+You do not have to wait for a native speaker. Ordinary texts can reach `AI_CHECKED`; warnings, money and legal texts stay at `CHECKED` until somebody who knows the language has read them.
+
+**Vietnamese:** "Dịch sang tiếng Nhật, chỗ nào cần người Nhật xác nhận thì ghi ra."
+
+## Readers
+`xnm-reader-test` writes a script in the language of the readers: read, retell, act. It reads the notes afterwards and says whether the translation, the source, a term or the layout is at fault. Finding and paying people is up to you.
+
+**Vietnamese:** "Soạn câu hỏi để 5 người Thái đọc thử mấy cảnh báo này."
+
+## One text, wrong in many languages
+Then the cause is mostly shared: an unclear source, a missing role, a term, too little room. `xnm-translation-qa` lists such texts and says where one repair helps all languages.
+
+**Vietnamese:** "Câu này sai ở 5 thứ tiếng, lỗi nằm ở đâu?"
+
 ## A market
 Language and market are two things. The markets are yours: the library presets none and recommends none.
 
@@ -53,6 +78,17 @@ The limits of app stores work the same way: the known numbers carry source and d
 **Vietnamese:** "Mình bán ở Đức, Ấn Độ và Việt Nam, lập bảng thị trường giúp mình."
 **Vietnamese:** "Nhóm Bắc Âu của mình chỉ gồm Thụy Điển và Na Uy, sửa lại giúp."
 
+## What people there expect
+`xnm-market-culture` asks topic by topic: formality, signs of trust, amount of information, symbols, people in pictures, ways to pay. Models such as those of Hofstede and Hall give questions, never answers. Each statement names its basis, what speaks against it, and a test.
+
+**Vietnamese:** "Người dùng ở Nhật nhìn vào đâu để tin một cửa hàng online?"
+
+## What of the design changes
+`xnm-global-ui` goes through layout, flow, pictures, content, payment and sign-in. The design stays the same unless there is a reason: law, something that does not work there, or a measurement. What is only usual there is tested first. The result is a table, and a one-page brief for each market that differs: change, keep, test, ask.
+
+**Vietnamese:** "Trang thanh toán này sang Đức và Nhật cần đổi gì, giữ gì?"
+**Vietnamese:** "Làm brief thiết kế một trang cho thị trường Nhật."
+
 ## The code
 Some things no translation can repair: a text fixed in the code, a sentence put together from pieces, a plural made with an "s", a date in one form for all. A script finds signs of them, a pseudo language makes them visible in the running product.
 
@@ -67,7 +103,7 @@ Some things no translation can repair: a text fixed in the code, a sentence put 
 
 The repair is a job of its own: `xnm-i18n-engineering` changes the code for web, Android, Apple, Flutter, Qt and server, and sets up a check that stops new faults while old ones are reduced step by step.
 
-Skills: `xnm-market-profile`, `xnm-market-launch`, `xnm-global-ui`, `xnm-i18n-readiness`, `xnm-i18n-engineering`, `xnm-localization-project`, `xnm-visual-qa`.
+Skills: `xnm-market-profile`, `xnm-market-culture`, `xnm-market-launch`, `xnm-global-ui`, `xnm-reader-test`, `xnm-i18n-readiness`, `xnm-i18n-engineering`, `xnm-localization-project`, `xnm-visual-qa`.
 
 ---
 

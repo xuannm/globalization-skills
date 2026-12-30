@@ -239,6 +239,7 @@ Risk 1 is the highest and Risk 3 the lowest. When unsure, take the higher level.
 ## Without a language reviewer
 `AI_CHECKED` is the highest status the pipeline can reach alone. Conditions: the script shows no FAIL, every step required by the risk level has been passed, and the reviewer in a context-separated session gave PASS. If the blind step or the review step ran in the same session as translation, the highest status is `CHECKED` with the note `SAME_SESSION`.
 - `AI_CHECKED` names what was done, not that it is right. The report says which checks ran, by which method (references/handoff.md) and on how many strings. No percentage of confidence is given.
+- A locale pack that no native speaker has confirmed is no reason to wait: texts of Risk 2 and 3 may reach `AI_CHECKED` with a pack that ships. Texts of Risk 1 stay at `CHECKED` until a person who knows the language has confirmed the pack or read them. The report names the judgement lines, marked [J], that decided a wording. A pack drafted for the project counts from the moment the user has accepted it. The packs fr-FR and fr-CA carry no marks and are used as before.
 - `AI_CHECKED` is not `APPROVED`. Do not rename them, and do not merge the two counts in a report.
 - The translation memory records `Approval_Level` as `HUMAN_APPROVED` or `AI_CHECKED`. An `AI_CHECKED` entry may be reused only with the same concept, role, channel, locale, source revision and condition, and must go through the script again before reuse.
 - The release report states separately the number of Risk 1 strings that are only `AI_CHECKED`, so the person responsible for release knows what they are accepting.
@@ -470,6 +471,12 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "ADVICE",
     "basis": "STANDARD",
     "text": "The font needs stacked marks (ế, ộ, Ữ), and lines enough height for them."
+   },
+   {
+    "topic": "plural",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "No các or những after a number, no brackets for a plural: 3 tệp."
    }
   ],
   "en": [
@@ -496,6 +503,42 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "ADVICE",
     "basis": "GUIDE",
     "text": "Speak to \"you\"; contractions fit a friendly product, not a legal text."
+   },
+   {
+    "topic": "plural",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "The noun follows the number, also after a variable: 1 file, 2 files. Never file(s)."
+   },
+   {
+    "topic": "error",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Say what happened and what helps. No blame, no \"oops\"."
+   },
+   {
+    "topic": "please",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "No \"please\" by habit; keep it where something is really asked of the reader."
+   },
+   {
+    "topic": "state",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "A state is an adjective or participle (Off, Saved), a running action an -ing form (Saving…)."
+   },
+   {
+    "topic": "article",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "a or an depends on the next sound: no article right before a variable."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"successfully\" in every message, \"kindly\", nouns instead of verbs (perform the deletion of), missing articles."
    }
   ],
   "de": [
@@ -546,6 +589,24 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "RULE",
     "basis": "STANDARD",
     "text": "Quotation marks „ “."
+   },
+   {
+    "topic": "email",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "E-Mail with a hyphen; \"Email\" is enamel."
+   },
+   {
+    "topic": "space",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A no-break space before % and units: 80 %, 21,5 °C."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"erfolgreich\" in every message, \"wird ... löschen\" for a plain statement, \"Willkommen zu\", \"macht Sinn\"."
    }
   ],
   "fr": [
@@ -640,6 +701,24 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "ADVICE",
     "basis": "ASSISTANT",
     "text": "Signs of a translation: 〜することができます for every \"can\", あなたの, stacked の."
+   },
+   {
+    "topic": "kana",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Helping words in hiragana: できる, ください, とき, こと, ため."
+   },
+   {
+    "topic": "counter",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A number takes its counter: 3件, 3枚, 3台."
+   },
+   {
+    "topic": "state",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "A state as noun with 済み, 中 or オフ, not as a sentence: 接続済み."
    }
   ],
   "ko": [
@@ -684,6 +763,24 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "ADVICE",
     "basis": "ASSISTANT",
     "text": "Signs of a translation: 그것, 에 의해, -들 on every plural, 가지고 있다 for \"have\"."
+   },
+   {
+    "topic": "dependent",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Dependent nouns stand apart: 할 수 있습니다, 알 수 없는 오류."
+   },
+   {
+    "topic": "state",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "State and command differ: 꺼짐 is a state, 끄기 a command."
+   },
+   {
+    "topic": "counter",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A number takes its counter: 사진 3장, 파일 3개."
    }
   ],
   "zh": [
@@ -716,6 +813,24 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "ADVICE",
     "basis": "GUIDE",
     "text": "Names and codes in Latin letters stay half width."
+   },
+   {
+    "topic": "ellipsis",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "…… in sentences, … on labels, never three full stops."
+   },
+   {
+    "topic": "state",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A state needs 已, 正在, 中 or 未: 已关闭 is a state, 关闭 a command."
+   },
+   {
+    "topic": "measure",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A counted noun takes its measure word: 3 个文件, 3 张照片."
    }
   ],
   "zh-Hans": [
@@ -826,6 +941,18 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "ADVICE",
     "basis": "GUIDE",
     "text": "Known loan words stay: file, email, password or kata sandi, one of them."
+   },
+   {
+    "topic": "di",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "di- is attached to a verb (dihapus), di stands apart before a place (di sini)."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"berhasil\" in every message, \"ini akan\" for \"this will\", \"adalah\" for every \"is\", doubled nouns."
    }
   ],
   "es": [
@@ -1232,6 +1359,12 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "ADVICE",
     "basis": "ASSISTANT",
     "text": "Signs of a translation: \"con successo\" in every message, possessives everywhere, \"è stato\" for every state, \"si prega di\"."
+   },
+   {
+    "topic": "plural",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Loan words take no plural s: 3 file, i cookie."
    }
   ],
   "sl": [
@@ -1416,6 +1549,18 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "RULE",
     "basis": "STANDARD",
     "text": "British spelling: colour, organise or organize (one of them), licence as a noun."
+   },
+   {
+    "topic": "formats",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Day first (21/12/2026), A, B and C without a comma before \"and\"."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons begin with a verb; \"Sign in\" rather than \"Log in\"."
    }
   ],
   "en-US": [
@@ -1424,6 +1569,12 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "RULE",
     "basis": "STANDARD",
     "text": "American spelling: color, organize, center, canceled."
+   },
+   {
+    "topic": "formats",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Month first (12/21/26), 2:30 PM, A, B, and C with a comma before \"and\"."
    }
   ],
   "script:Deva": [
@@ -1440,6 +1591,14 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "ADVICE",
     "basis": "STANDARD",
     "text": "Check that the font has the Cyrillic letters in every weight; otherwise another font appears."
+   }
+  ],
+  "es-ES": [
+   {
+    "topic": "space",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A no-break space before % in Spain; none in Mexico."
    }
   ]
  }
@@ -1460,6 +1619,10 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Markets: We sell in these countries. What differs between them? Make a group of our own.
 - Screens for many languages: Is this screen ready for Arabic and German? How much room does this button need?
 - Names: Give this feature one name on the product, in the app and in the manual, for each market.
+- Culture: What should we find out about our users in Brazil? Is this picture right for the Gulf?
+- Design by market: What should change on this checkout for Germany and Japan, and what stays? A one-page brief for the Japanese market.
+- Readers: A script for five Korean readers. Here are the notes, what do they show?
+- Wrong everywhere: This string is wrong in five languages. Where is the cause?
 - Launch: What is left before we open in India? Are the texts of our store listing short enough?
 - Product and language: Is our app ready for German? What stands in the way in the code?
 - As good as before: Compare these translations with those of our agency, without names.
@@ -1475,7 +1638,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Trust: Run the seeded error set and report the catch rate.
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
-Guidance for a language ships for fr-FR, fr-CA and, provisional, vi-VN. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
+Detailed guidance ships for de-DE, en-GB, en-US, es-ES, fr-CA, fr-FR, id-ID, it-IT, ja-JP, ko-KR, th-TH, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
 
 ---
 
@@ -1588,6 +1751,12 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 ## Design
 - **Delta**: `Project, ProductVersion, FileKey, NodeID, StringID, Channel, State, Concept, Source_before, Source_after, SpecRef, SourceRevision, Risk, LocalesAffected, ChangeClass, NextStep`
 - **FitMatrix**: `Key, Channel, Frame_Or_Turn, Locale, Revision, Case, Input_Type, Screen, Font, Scale, Available_px, Measured_px, Line_Count, Clipping, Overlap, Sibling_Shift, Missing_Glyph, Method, Result, Fit_Evidence, Evidence, Fallback`
+
+## Markets, readers, shared causes
+- **Culture**: `Market, Group, Topic, Statement, Basis, Source, Date, Counter, Would_Change, Test, Decided_By` (`Basis`: `MEASURED, OBSERVED, SOURCE, TOLD, HYPOTHESIS`)
+- **MarketDesign**: `Part, Market, Decision, Step, Reason, Basis, Source, Owner, Test, Status` (`Decision`: `SAME, VARY, TEST, ASK`; `Status`: `PROPOSED, DECIDED`)
+- **ReaderTest**: `Session, Locale, Reader, Key, Version, Task, Said, Did, Probe_Answer, Read_As, Result, Kind` (`Result`: `RIGHT, PARTLY, WRONG, NOT_FOUND, NOT_ASKED`; `Kind`: `translation, source, term, layout, market, reader, none`)
+- **Causes** (written by `scripts/l10n_causes.py`): `Key, Source_Text, Languages_With_Fault, Languages_Looked_At, Locales, Faults, Look_At, Ask, Cause, Repaired_In`
 
 ## Consistency, change, release
 - **Consistency**: `Group, Concept_ID, Locale, Keys, Variants, Type, Evidence, Allowed_Exception, Proposed_Standard`
@@ -1986,7 +2155,7 @@ V80,FAIL,meaning,Rear became front,
 # How a translation project runs
 Two ways in. **A few strings:** xnm-translation, short route, one answer. **A project:** set up the languages with xnm-localization-project, then the order below. Once the request is clear, do the work; do not make the user pick from a menu. When the user asks where they are or what to do next, use xnm-glob.
 
-The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. Screens before translation: xnm-global-ui. Obstacles in the code: xnm-i18n-readiness. Repairing them, structure and checks with every change: xnm-i18n-engineering. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed.
+The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. What people of a market expect: xnm-market-culture. Screens before translation, and what of a design changes for a market: xnm-global-ui. A test with native readers: xnm-reader-test. Obstacles in the code: xnm-i18n-readiness. Repairing them, structure and checks with every change: xnm-i18n-engineering. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed.
 
 Hand work over only when the environment really supports it. Do not claim to have run another plugin, coordinated background agents, updated a spreadsheet or synced a design when you have not.
 
@@ -3423,28 +3592,31 @@ HANT_ = "設軟網絡錄視頻認顯關閉開錯誤請檢查連斷電動車門�
 S_ONLY, T_ONLY = {a for a, b in zip(HANS, HANT_) if a != b}, {b for a, b in zip(HANS, HANT_) if a != b}
 W = lambda pattern, flags=re.I: re.compile(pattern, flags)
 LOOK = {
-    "vi": [("passive", W(r"\bđược\b[^.!?]{1,40}\bbởi\b"), "\"được ... bởi\""), ("person", W(r"\b(?:của )?bạn\b[^.!?]*\bcủa bạn\b"), "\"bạn\" twice in one sentence"), ("translationese", W(r"\bmột cách\b"), "\"một cách\""), ("space", W(r" [?!:;](?=\s|$)"), "a space before the mark")],
-    "de": [("compound", W(r"\b(?:Software|Benutzer|Konto|System|Passwort|Online|Daten|Service) (?:Update|Name|Einstellungen|Fehler|Center|Konto|Shop|Sicherung)\b", 0), "a compound in two words"), ("invitation", W(r"^(?:Finden|Starten|Machen|Beginnen|Schauen|Gehen) wir\b[^?]*[.!]?$"), "\"... wir\" as an invitation"), ("nouns", W(r"(?:\w+ung(?:en)?\b[^.!?]*){3}"), "three nouns with -ung"), ("quotes", W(r"[\"”][^\"”“„]+[\"”]"), "other quotation marks than „ “")],
+    "en": [("plural", W(r"(?<![\d.,:/-])(?<!version )(?<!step )(?<!level )(?<!day )1 (?:files|items|photos|messages|days|minutes|hours|devices|users|people|accounts|orders)\b|(?<![\d.,])(?:[2-9]|[1-9]\d+) (?:file|item|photo|message|minute|device|user|account)(?=$|[.!?]| (?:deleted|selected|left|remaining|added|saved|found|failed|copied|moved)\b)|\b[a-z]+\(s\)", re.I), "number and noun do not agree"), ("translationese", W(r"\bsuccessfully\b|\bkindly\b"), "\"successfully\" or \"kindly\"")],
+    "vi": [("plural", W(r"(?<![\w.,])\d+ (?:các|những)\b(?! phút)|\w\(s\)", 0), "a plural mark after a number, or (s)"), ("passive", W(r"\bđược\b[^.!?]{1,40}\bbởi\b"), "\"được ... bởi\""), ("person", W(r"\b(?:của )?bạn\b[^.!?]*\bcủa bạn\b"), "\"bạn\" twice in one sentence"), ("translationese", W(r"\bmột cách\b"), "\"một cách\""), ("space", W(r" [?!:;](?=\s|$)"), "a space before the mark")],
+    "de": [("compound", W(r"\b(?:Software|Benutzer|Konto|System|Passwort|Online|Daten|Service) (?:Update|Name|Einstellungen|Fehler|Center|Konto|Shop|Sicherung)\b", 0), "a compound in two words"), ("invitation", W(r"^(?:Finden|Starten|Machen|Beginnen|Schauen|Gehen) wir\b[^?]*[.!]?$"), "\"... wir\" as an invitation"), ("nouns", W(r"(?:\w+ung(?:en)?\b[^.!?]*){3}"), "three nouns with -ung"), ("quotes", W(r"[\"”][^\"”“„]+[\"”]"), "other quotation marks than „ “"),
+           ("email", W(r"\b[Ee]mails?\b(?![@.])|\bEmail(?=-)", 0), "Email without its hyphen"), ("space", W(r"\d%(?!-|ig)"), "no space before %"), ("translationese", W(r"\berfolgreich (?:gespeichert|gelöscht|aktualisiert|geändert|hinzugefügt|gesendet|erstellt|entfernt|installiert)\b|\bmacht Sinn\b|\bWillkommen zu\b"), "\"erfolgreich\", \"macht Sinn\" or \"Willkommen zu\"")],
     "fr": [("anglicism", W(r"\bsauver (?:les|vos|le|la)\b|\bdigital(?:e|es|aux)?\b|\bsupporter (?:le|la|les) (?:format|fichier|langue)"), "a word taken from English"), ("space", W(r"[^\s\u00a0\u202f?!][;!?]"), "no space before the mark")],
     "fr-CA": [("space", W(r"[\s\u00a0\u202f][;!?](?=\s|$)"), "a space before ; ! or ?, which Canada does not use")],
-    "ja": [("person", W("あなた"), "あなた"), ("width", W("[\uff61-\uff9f]"), "half-width katakana"), ("width", W("[０-９Ａ-Ｚａ-ｚ]", 0), "full-width letters or digits"), ("marks", W("[ぁ-んァ-ヶ一-龠][,.!?](?:\\s|$)"), "a Western mark after Japanese"), ("translationese", W("することができます"), "することができます: できます is often enough")],
-    "ko": [("person", W("당신"), "당신"), ("particle", W(r"\}(?:은|는|이|가|을|를|과|와|로|으로)(?=\s|$)"), "a particle that depends on the variable before it"), ("translationese", W("에 의해"), "에 의해")],
-    "zh": [("marks", W("[一-龠][,!?;:](?:\\s|$|[一-龠])"), "a Western mark after Chinese"), ("marks", W("[一-龠] +[一-龠]"), "a space between characters"), ("translationese", W("进行(?:了)?[一-龠]{2}|進行(?:了)?[一-龠]{2}"), "进行 before a verb")],
+    "ja": [("person", W("あなた"), "あなた"), ("width", W("[\uff61-\uff9f]"), "half-width katakana"), ("width", W("[０-９Ａ-Ｚａ-ｚ]", 0), "full-width letters or digits"), ("marks", W("[ぁ-んァ-ヶ一-龠][,.!?](?:\\s|$)"), "a Western mark after Japanese"), ("translationese", W("することができます"), "することができます: できます is often enough"), ("kana", W("出来(?:る|ます|ません|ない|た)|下さい|(?:する|した|の)(?:時は|事が|為に)"), "a helping word in kanji")],
+    "ko": [("person", W("당신"), "당신"), ("particle", W(r"\}(?:은|는|이|가|을|를|과|와|로|으로)(?=\s|$)"), "a particle that depends on the variable before it"), ("translationese", W("에 의해"), "에 의해"), ("translationese", W("되어(?:지|진|집|졌)"), "되어지다, a passive made twice"), ("dependent", W("[할될볼갈올쓸열알킬낼줄을]수 ?(?:있|없)"), "수 without the space before it")],
+    "zh": [("marks", W("[一-龠][,!?;:](?:\\s|$|[一-龠])"), "a Western mark after Chinese"), ("marks", W("[一-龠] +[一-龠]"), "a space between characters"), ("translationese", W("进行(?:了)?[一-龠]{2}|進行(?:了)?[一-龠]{2}"), "进行 before a verb"), ("ellipsis", W(r"[一-龠](?:\.{3}|。{2,})"), "three full stops as an ellipsis"), ("quotes", W("[一-龠]\"|\"[一-龠]"), "straight quotation marks")],
     "th": [("clusters", W("(?:^|\\s)[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]|[\u0e48-\u0e4b]{2}"), "a mark without its consonant, or twice"), ("space", W("[\u0e00-\u0e7f]{2}\\.$"), "a full stop at the end"), ("translationese", W("ทำการ"), "ทำการ before a verb"), ("person", W("มัน"), "มัน for a thing")],
-    "id": [("person", W(r"\banda\b", 0), "anda without a capital"), ("plural", W(r"\b\d+ (\w+)-\1\b"), "a doubled noun after a number")],
-    "es": [("marks", W(r"^[^¿]*\?"), "no ¿ before the question"), ("marks", W(r"^[^¡]*!"), "no ¡ before the exclamation"), ("capitals", W(r"(?<=\w )(?:Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo|Enero|Febrero|Marzo|Abril|Mayo|Junio|Julio|Agosto|Septiembre|Octubre|Noviembre|Diciembre)\b", 0), "a weekday or month with a capital")],
+    "id": [("person", W(r"\banda\b", 0), "anda without a capital"), ("plural", W(r"\b\d+ (\w+)-\1\b"), "a doubled noun after a number"), ("di", W(r"\bdi (?:hapus|simpan|unduh|unggah|kirim|batalkan|perbarui|tambahkan|pasang|aktifkan|nonaktifkan|ubah|pilih|buat)\b|\bdi(?:sini|sana|situ|mana)\b"), "di split from its verb, or joined to a place"), ("translationese", W(r"\bberhasil di\w+"), "\"berhasil\" before the verb")],
+    "es": [("marks", W(r"^[^¿]*\?"), "no ¿ before the question"), ("marks", W(r"^[^¡]*!"), "no ¡ before the exclamation"), ("capitals", W(r"(?<=\w )(?:Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo|Enero|Febrero|Marzo|Abril|Mayo|Junio|Julio|Agosto|Septiembre|Octubre|Noviembre|Diciembre)\b", 0), "a weekday or month with a capital"), ("translationese", W(r"\bcon éxito\b|\bexitosamente\b"), "\"con éxito\" or \"exitosamente\"")],
+    "es-ES": [("space", W(r"\d%"), "no space before %")],
     "nl": [("compound", W(r"\b(?:software|account|systeem|wachtwoord|gebruikers|online) (?:update|instellingen|fout|naam|winkel)\b"), "a compound in two words"), ("capitals", W(r"\bIj(?=[a-z])", 0), "IJ is one letter at the start"), ("translationese", W(r"\bsuccesvol\b"), "\"succesvol\"")],
     "ru": [("quotes", W(r"[\"\u201c\u201d][^\"\u201c\u201d]+[\"\u201c\u201d]"), "other quotation marks than \u00ab \u00bb"), ("script", W(r"(?<!\w)(?=\w*[а-яё])(?=\w*[a-z])\w+(?!\w)"), "Latin and Russian letters in one word"), ("address", W(r"(?<=[а-яё,] )(?:Вы|Вас|Вам|Ваш\w*)(?!\w)", 0), "\u0412\u044b with a capital inside of a sentence"), ("translationese", W(r"(?<!\w)явля[ею]тся(?!\w)"), "\u044f\u0432\u043b\u044f\u0435\u0442\u0441\u044f")],
     "hi": [("clusters", W("(?:^|\\s)[\u093a-\u094f]"), "a mark without its consonant"), ("clusters", W("[a-z][\u0904-\u0939]|[\u0904-\u094f][a-z]"), "Latin letters inside of a Hindi word"), ("translationese", W("के द्वारा"), "\u0915\u0947 \u0926\u094d\u0935\u093e\u0930\u093e")],
     "fi": [("case", W(r"(?:\}|%s|%\d\$s)(?::?(?:n|ssa|ssä|sta|stä|lla|llä|lle|lta|ltä|ksi))\b"), "an ending on a variable"), ("compound", W(r"\b(?:ohjelmisto|käyttäjä|järjestelmä|verkko) (?:päivitys|tunnus|virhe|kauppa|asetukset)\b"), "a compound in two words"), ("translationese", W(r"\btoimesta\b"), "\"toimesta\"")],
-    "it": [("accents", W(r"\b(?:perche|piu|puo|cioe|gia|cosi|citta)(?:'|\u2019)?(?!\w)|(?<!\w)[Ee]['\u2019](?=\s)", 0), "an accent is missing"), ("translationese", W(r"\bcon successo\b"), "\"con successo\""), ("translationese", W(r"\bsi prega di\b"), "\"si prega di\"")],
+    "it": [("accents", W(r"\b(?:perche|piu|puo|cioe|gia|cosi|citta)(?:'|\u2019)?(?!\w)|(?<!\w)[Ee]['\u2019](?=\s)", 0), "an accent is missing"), ("translationese", W(r"\bcon successo\b"), "\"con successo\""), ("translationese", W(r"\bsi prega di\b"), "\"si prega di\""), ("translationese", W(r"\bsi è sicuri di\b"), "\"si è sicuri di\""), ("plural", W(r"\b(?:files|cookies|plugins|browsers|servers|passwords)\b"), "a loan word with a plural s")],
     "sl": [("space", W(r"\d%"), "no space before %"), ("translationese", W(r"\bs strani\b"), "\"s strani\"")],
     "hr": [("translationese", W(r"\bod strane\b"), "\"od strane\""), ("words", W(r"\b(?:hiljad\w*|opšt\w*|fajl\w*)\b"), "a word of a neighbouring language")],
     "uz": [("letters", W(r"[og]['`\u2018\u2019](?=\w|\b|\s|$)"), "o\u02bb or g\u02bb written with another sign"), ("number", W(r"\b\d+ (?:ta )?[^\W\d_]+lar(?!\w)"), "a plural after a number"), ("case", W(r"\}(?:ni|ga|da|dan|ning)(?!\w)"), "an ending on a variable"), ("translationese", W(r"\btomonidan\b"), "\"tomonidan\"")],
     "pt": [("translationese", W(r"\bcom sucesso\b"), "\"com sucesso\"")],
     "ar": [("marks", W("[\u0621-\u064a]\\s?[,;?]"), ", ; or ? instead of ، ؛ ؟"), ("translationese", W("(?:^|\\s)(?:قم|قومي) ب"), "قم بـ before a verb"), ("shaping", W("\u0640{2}"), "stretched letters")],
 }
-WORDS = {"zh-Hans": "軟體|資訊|預設|登入|網路", "zh-Hant": "软件|信息|默认|视频", "pt-BR": r"\becrã\b|\bficheiros?\b|\butilizador|\btelemóvel\b|\bpalavra-passe\b", "pt-PT": r"\btela\b|\barquivos?\b|\busuári[oa]s?\b|\bcelular\b", "es-ES": r"\bcomputadora\b|\bcelular\b", "es-MX": r"\bordenador\b|\bmóvil\b|\bvosotros\b"}
+WORDS = {"zh-Hans": "軟體|資訊|預設|登入|網路|登陆|缺省|信箱", "zh-Hant": "软件|信息|默认|视频|登陸", "zh-TW": "軟件|默認|視頻|屏幕|打印|網絡", "en-GB": r"\b(?:color|favorite|center|canceled|canceling|gray|zip code)s?\b", "en-US": r"\b(?:colour|favourite|centre|behaviour|catalogue|postcode)s?\b", "pt-BR": r"\becrã\b|\bficheiros?\b|\butilizador|\btelemóvel\b|\bpalavra-passe\b", "pt-PT": r"\btela\b|\barquivos?\b|\busuári[oa]s?\b|\bcelular\b", "es-ES": r"\bcomputadora\b|\bcelular\b", "es-MX": r"\bordenador\b|\bmóvil\b|\bvosotros\b"}
 # forms of address and speech levels: more than one of them across the texts is a drift
 ADDRESS = {"de": {"du": r"\b(?:du|dich|dir|dein\w*)\b", "Sie": r"(?<!^)(?<![.!?] )\b(?:Sie|Ihnen|Ihr\w*)\b"}, "fr": {"tu": r"\b(?:tu|toi|ton|ta|tes)\b", "vous": r"\b(?:vous|votre|vos)\b"}, "es": {"tú": r"\b(?:tú|tu|tus|contigo)\b", "usted": r"\b(?:usted|ustedes|su cuenta)\b"}, "vi": {"bạn": r"\bbạn\b", "quý khách": r"\bquý khách\b"}, "id": {"Anda": r"\bAnda\b", "kamu": r"\bkamu\b"}, "zh": {"你": "你", "您": "您"},
            "ja": {"です/ます": "(?:です|ます|ません|ました)(?:。|$)", "だ/である": "(?:である|だ|だった)(?:。|$)"}, "ko": {"합니다": r"(?:니다|십시오)[.!?]?$", "해요": r"(?:해요|세요|어요|아요|예요|이에요)[.!?]?$"}, "nl": {"je": r"\b(?:je|jij|jouw|jou)\b", "u": r"\b(?:u|uw)\b"}, "ru": {"вы": r"(?<!\w)(?:вы|вас|вам|ваш\w*)(?!\w)", "ты": r"(?<!\w)(?:ты|тебя|тебе|тво[йяёеи]\w*)(?!\w)"}, "hi": {"आप": "(?:^|\\s)(?:आप|आपक[ाेी])(?=\\s|$)", "तुम": "(?:^|\\s)(?:तुम|तुम्हार[ाेी])(?=\\s|$)"}, "fi": {"sinä": r"\b(?:sinä|sinun|sinua|sinulle)\b", "te": r"\b(?:te|teidän|teitä|teille)\b"}, "it": {"tu": r"\b(?:tu|tuo|tua|tuoi|tue|ti)\b", "Lei": r"(?<!^)(?<![.!?] )\b(?:Lei|Suo|Sua|Suoi|Sue|Le)\b"}, "sl": {"vi": r"\b(?:vi|vas|vam|vaš\w*)\b", "ti": r"\b(?:tvoj\w*|tebi|tebe)\b"}, "hr": {"vi": r"\b(?:vi|vas|vam|vaš\w*)\b", "ti": r"\b(?:tvoj\w*|tebi|tebe)\b"}, "uz": {"siz": r"\b(?:siz|sizning|sizga)\b", "sen": r"\b(?:sen|sening|senga)\b"}, "pt": {"você": r"\bvocê\b", "tu": r"\b(?:tu|teu|tua|teus|tuas)\b"},
@@ -3470,6 +3642,8 @@ def look(text, locale, held=None):
     for name in ("%s-%s" % (lang, script), "%s-%s" % (lang, region)):
         if name in WORDS and re.search(WORDS[name], clean, re.I):
             out.append(("ADVICE", "words", "a word of another region: " + re.search(WORDS[name], clean, re.I).group(0)))
+    if script == "Hant" and re.search("[一-龠][“”]|[“”][一-龠]", clean):
+        out.append((level("quotes"), "quotes", "“ ” instead of 「 」"))
     if lang == "uz" and script != "Cyrl" and re.search("[\u0400-\u04ff]", clean) or script == "Cyrl" and lang == "uz" and re.search("[a-z]{3}", clean):
         out.append(("RULE", "script", "letters of the other script"))
     if lang == "ar" and re.search("[\u0660-\u0669]", clean) and re.search("[0-9]", clean):
@@ -4122,7 +4296,8 @@ ALIASES = {"traditional chinese": "zh-Hant", "simplified chinese": "zh-Hans", "t
            "farsi": "fa", "mandarin": "zh", "bahasa": "id", "latin american spanish": "es-419"}
 SCRIPT = {("zh", "TW"): "Hant", ("zh", "HK"): "Hant", ("zh", "MO"): "Hant", ("zh", "CN"): "Hans", ("zh", "SG"): "Hans", ("zh", "MY"): "Hans", ("sr", ""): "", ("pa", "PK"): "Arab"}
 RTL_LANG, RTL_SCRIPT = {"ar", "he", "fa", "ur", "yi", "ps", "sd", "ug", "dv", "ckb", "syr"}, {"Arab", "Hebr", "Thaa", "Syrc", "Nkoo", "Adlm"}
-PACKS = {"fr-FR": "pack", "fr-CA": "pack", "vi-VN": "provisional pack"}                # references/locales/ of the translation skills
+PACKS = {"fr-FR": "pack", "fr-CA": "pack"}                # references/locales/ of the translation skills
+PACKS.update({x: "pack with the basis of each line, not confirmed by a native speaker" for x in "vi-VN en-US en-GB de-DE ja-JP ko-KR zh-CN zh-TW es-ES it-IT id-ID th-TH".split()})
 MEASURED = {"fr-FR": "90 seeded cases", "vi-VN": "80 seeded cases, not confirmed by a native speaker"}
 STATES = ("active", "disabled", "removed")
 DONE = {"APPROVED": "approved", "AI_CHECKED": "checked by AI", "CHECKED": "checked, not independent", "DRAFT": "waiting for checks", "PENDING_REVIEW": "waiting for a person", "BLOCKED": "blocked"}

@@ -1151,6 +1151,7 @@ Risk 1 is the highest and Risk 3 the lowest. When unsure, take the higher level.
 ## Without a language reviewer
 `AI_CHECKED` is the highest status the pipeline can reach alone. Conditions: the script shows no FAIL, every step required by the risk level has been passed, and the reviewer in a context-separated session gave PASS. If the blind step or the review step ran in the same session as translation, the highest status is `CHECKED` with the note `SAME_SESSION`.
 - `AI_CHECKED` names what was done, not that it is right. The report says which checks ran, by which method (references/handoff.md) and on how many strings. No percentage of confidence is given.
+- A locale pack that no native speaker has confirmed is no reason to wait: texts of Risk 2 and 3 may reach `AI_CHECKED` with a pack that ships. Texts of Risk 1 stay at `CHECKED` until a person who knows the language has confirmed the pack or read them. The report names the judgement lines, marked [J], that decided a wording. A pack drafted for the project counts from the moment the user has accepted it. The packs fr-FR and fr-CA carry no marks and are used as before.
 - `AI_CHECKED` is not `APPROVED`. Do not rename them, and do not merge the two counts in a report.
 - The translation memory records `Approval_Level` as `HUMAN_APPROVED` or `AI_CHECKED`. An `AI_CHECKED` entry may be reused only with the same concept, role, channel, locale, source revision and condition, and must go through the script again before reuse.
 - The release report states separately the number of Risk 1 strings that are only `AI_CHECKED`, so the person responsible for release knows what they are accepting.
@@ -1207,6 +1208,7 @@ Language and market are two things. German in Germany, Austria and Switzerland; 
 A state is never reached by time or by use.
 
 ## Questions for a market
+For what people expect, with basis and test: xnm-market-culture. The short list here is for a first look.
 What the standard says about a country: `l10n_market.py show`. The rest is asked:
 How people are addressed, and by whom · directness in errors, thanks, warnings · order and form of names, titles · addresses, postcodes, telephone · money: position, decimals, which currency · measures in daily life · first day of the week, holidays, seasons · colours, hands, animals, religious signs, flags, maps · people, clothes, food in pictures · symbols that mean something else · humour, proverbs, references to films or sport: write anew instead of translating · what stands from right to left, and what never turns (numbers, players, clocks, vehicles, places in the world) · payments and forms people expect.
 
@@ -1339,6 +1341,12 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "level": "ADVICE",
     "basis": "STANDARD",
     "text": "The font needs stacked marks (ế, ộ, Ữ), and lines enough height for them."
+   },
+   {
+    "topic": "plural",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "No các or những after a number, no brackets for a plural: 3 tệp."
    }
   ],
   "en": [
@@ -1365,6 +1373,42 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "level": "ADVICE",
     "basis": "GUIDE",
     "text": "Speak to \"you\"; contractions fit a friendly product, not a legal text."
+   },
+   {
+    "topic": "plural",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "The noun follows the number, also after a variable: 1 file, 2 files. Never file(s)."
+   },
+   {
+    "topic": "error",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Say what happened and what helps. No blame, no \"oops\"."
+   },
+   {
+    "topic": "please",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "No \"please\" by habit; keep it where something is really asked of the reader."
+   },
+   {
+    "topic": "state",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "A state is an adjective or participle (Off, Saved), a running action an -ing form (Saving…)."
+   },
+   {
+    "topic": "article",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "a or an depends on the next sound: no article right before a variable."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"successfully\" in every message, \"kindly\", nouns instead of verbs (perform the deletion of), missing articles."
    }
   ],
   "de": [
@@ -1415,6 +1459,24 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "level": "RULE",
     "basis": "STANDARD",
     "text": "Quotation marks „ “."
+   },
+   {
+    "topic": "email",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "E-Mail with a hyphen; \"Email\" is enamel."
+   },
+   {
+    "topic": "space",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A no-break space before % and units: 80 %, 21,5 °C."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"erfolgreich\" in every message, \"wird ... löschen\" for a plain statement, \"Willkommen zu\", \"macht Sinn\"."
    }
   ],
   "fr": [
@@ -1509,6 +1571,24 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "level": "ADVICE",
     "basis": "ASSISTANT",
     "text": "Signs of a translation: 〜することができます for every \"can\", あなたの, stacked の."
+   },
+   {
+    "topic": "kana",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Helping words in hiragana: できる, ください, とき, こと, ため."
+   },
+   {
+    "topic": "counter",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A number takes its counter: 3件, 3枚, 3台."
+   },
+   {
+    "topic": "state",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "A state as noun with 済み, 中 or オフ, not as a sentence: 接続済み."
    }
   ],
   "ko": [
@@ -1553,6 +1633,24 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "level": "ADVICE",
     "basis": "ASSISTANT",
     "text": "Signs of a translation: 그것, 에 의해, -들 on every plural, 가지고 있다 for \"have\"."
+   },
+   {
+    "topic": "dependent",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Dependent nouns stand apart: 할 수 있습니다, 알 수 없는 오류."
+   },
+   {
+    "topic": "state",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "State and command differ: 꺼짐 is a state, 끄기 a command."
+   },
+   {
+    "topic": "counter",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A number takes its counter: 사진 3장, 파일 3개."
    }
   ],
   "zh": [
@@ -1585,6 +1683,24 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "level": "ADVICE",
     "basis": "GUIDE",
     "text": "Names and codes in Latin letters stay half width."
+   },
+   {
+    "topic": "ellipsis",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "…… in sentences, … on labels, never three full stops."
+   },
+   {
+    "topic": "state",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A state needs 已, 正在, 中 or 未: 已关闭 is a state, 关闭 a command."
+   },
+   {
+    "topic": "measure",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A counted noun takes its measure word: 3 个文件, 3 张照片."
    }
   ],
   "zh-Hans": [
@@ -1695,6 +1811,18 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "level": "ADVICE",
     "basis": "GUIDE",
     "text": "Known loan words stay: file, email, password or kata sandi, one of them."
+   },
+   {
+    "topic": "di",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "di- is attached to a verb (dihapus), di stands apart before a place (di sini)."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"berhasil\" in every message, \"ini akan\" for \"this will\", \"adalah\" for every \"is\", doubled nouns."
    }
   ],
   "es": [
@@ -2101,6 +2229,12 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "level": "ADVICE",
     "basis": "ASSISTANT",
     "text": "Signs of a translation: \"con successo\" in every message, possessives everywhere, \"è stato\" for every state, \"si prega di\"."
+   },
+   {
+    "topic": "plural",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Loan words take no plural s: 3 file, i cookie."
    }
   ],
   "sl": [
@@ -2285,6 +2419,18 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "level": "RULE",
     "basis": "STANDARD",
     "text": "British spelling: colour, organise or organize (one of them), licence as a noun."
+   },
+   {
+    "topic": "formats",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Day first (21/12/2026), A, B and C without a comma before \"and\"."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons begin with a verb; \"Sign in\" rather than \"Log in\"."
    }
   ],
   "en-US": [
@@ -2293,6 +2439,12 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "level": "RULE",
     "basis": "STANDARD",
     "text": "American spelling: color, organize, center, canceled."
+   },
+   {
+    "topic": "formats",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Month first (12/21/26), 2:30 PM, A, B, and C with a comma before \"and\"."
    }
   ],
   "script:Deva": [
@@ -2309,6 +2461,14 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "level": "ADVICE",
     "basis": "STANDARD",
     "text": "Check that the font has the Cyrillic letters in every weight; otherwise another font appears."
+   }
+  ],
+  "es-ES": [
+   {
+    "topic": "space",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A no-break space before % in Spain; none in Mexico."
    }
   ]
  }
@@ -2328,6 +2488,10 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Markets: We sell in these countries. What differs between them? Make a group of our own.
 - Screens for many languages: Is this screen ready for Arabic and German? How much room does this button need?
 - Names: Give this feature one name on the product, in the app and in the manual, for each market.
+- Culture: What should we find out about our users in Brazil? Is this picture right for the Gulf?
+- Design by market: What should change on this checkout for Germany and Japan, and what stays? A one-page brief for the Japanese market.
+- Readers: A script for five Korean readers. Here are the notes, what do they show?
+- Wrong everywhere: This string is wrong in five languages. Where is the cause?
 - Launch: What is left before we open in India? Are the texts of our store listing short enough?
 - Product and language: Is our app ready for German? What stands in the way in the code?
 - As good as before: Compare these translations with those of our agency, without names.
@@ -2343,7 +2507,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Trust: Run the seeded error set and report the catch rate.
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
-Guidance for a language ships for fr-FR, fr-CA and, provisional, vi-VN. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
+Detailed guidance ships for de-DE, en-GB, en-US, es-ES, fr-CA, fr-FR, id-ID, it-IT, ja-JP, ko-KR, th-TH, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
 
 ---
 
@@ -2377,7 +2541,7 @@ Every part may be said in a sentence, given as `name=value`, or stand in the pro
 4. A name without a region stays without one: `es`, `pt`, `ar`. Ask for the region only where it changes the text.
 
 ## What is known about a language
-`references/languages.json` holds short general guidance in layers (all languages, language, script, region) for ar, de, en, es, fi, fr, fr-CA, hi, hr, id, it, ja, ko, nl, pt, ru, sl, th, uz, vi, zh. `python scripts/l10n_language.py show hr` prints what holds and where from; `look translations.csv` lists places to look at. RULE: a breach is a fault. ADVICE: a reason to look. Basis: STANDARD, GUIDE or ASSISTANT; **no speaker has confirmed any line**. The project's sheet Languages goes before all of it, and a locked line of the brand before a narrower one.
+`references/languages.json` holds short general guidance in layers (all languages, language, script, region) for ar, de, en, es, fi, fr, fr-CA, hi, hr, id, it, ja, ko, nl, pt, ru, sl, th, uz, vi, zh. `python scripts/l10n_language.py show hr` prints what holds and where from; `look translations.csv` lists places to look at. RULE: a breach is a fault. ADVICE: a reason to look. Basis: STANDARD, GUIDE or ASSISTANT; **no speaker has confirmed any line**. The locale packs in the translation skills go further for fourteen locales. The project's sheet Languages goes before all of it, and a locked line of the brand before a narrower one.
 
 Any other language works as well: `l10n_language.py add sw-KE --out Languages.csv` gives a table of proposals to correct, in Excel, without a change of code. Drafts never wait for it; say that the language is not described.
 
@@ -2436,6 +2600,12 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **Delta**: `Project, ProductVersion, FileKey, NodeID, StringID, Channel, State, Concept, Source_before, Source_after, SpecRef, SourceRevision, Risk, LocalesAffected, ChangeClass, NextStep`
 - **FitMatrix**: `Key, Channel, Frame_Or_Turn, Locale, Revision, Case, Input_Type, Screen, Font, Scale, Available_px, Measured_px, Line_Count, Clipping, Overlap, Sibling_Shift, Missing_Glyph, Method, Result, Fit_Evidence, Evidence, Fallback`
 
+## Markets, readers, shared causes
+- **Culture**: `Market, Group, Topic, Statement, Basis, Source, Date, Counter, Would_Change, Test, Decided_By` (`Basis`: `MEASURED, OBSERVED, SOURCE, TOLD, HYPOTHESIS`)
+- **MarketDesign**: `Part, Market, Decision, Step, Reason, Basis, Source, Owner, Test, Status` (`Decision`: `SAME, VARY, TEST, ASK`; `Status`: `PROPOSED, DECIDED`)
+- **ReaderTest**: `Session, Locale, Reader, Key, Version, Task, Said, Did, Probe_Answer, Read_As, Result, Kind` (`Result`: `RIGHT, PARTLY, WRONG, NOT_FOUND, NOT_ASKED`; `Kind`: `translation, source, term, layout, market, reader, none`)
+- **Causes** (written by `scripts/l10n_causes.py`): `Key, Source_Text, Languages_With_Fault, Languages_Looked_At, Locales, Faults, Look_At, Ask, Cause, Repaired_In`
+
 ## Consistency, change, release
 - **Consistency**: `Group, Concept_ID, Locale, Keys, Variants, Type, Evidence, Allowed_Exception, Proposed_Standard`
 - **Diff**: `Key, Change, Before, After, Evidence` (`Change`: added, removed, moved, text, behavior, locale_rule, term, layout, voice_slot, unchanged)
@@ -2459,7 +2629,7 @@ JSON files with a field `contract`, described in `references/contracts/` of xnm-
 # How a translation project runs
 Two ways in. **A few strings:** xnm-translation, short route, one answer. **A project:** set up the languages with xnm-localization-project, then the order below. Once the request is clear, do the work; do not make the user pick from a menu. When the user asks where they are or what to do next, use xnm-glob.
 
-The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. Screens before translation: xnm-global-ui. Obstacles in the code: xnm-i18n-readiness. Repairing them, structure and checks with every change: xnm-i18n-engineering. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed.
+The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. What people of a market expect: xnm-market-culture. Screens before translation, and what of a design changes for a market: xnm-global-ui. A test with native readers: xnm-reader-test. Obstacles in the code: xnm-i18n-readiness. Repairing them, structure and checks with every change: xnm-i18n-engineering. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed.
 
 Hand work over only when the environment really supports it. Do not claim to have run another plugin, coordinated background agents, updated a spreadsheet or synced a design when you have not.
 

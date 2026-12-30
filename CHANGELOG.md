@@ -2,6 +2,19 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
+## Not released yet
+
+- **Languages in detail:** packs for German, English (US, UK), Spanish (Spain), Indonesian, Italian, Japanese, Korean, Thai and Chinese (Simplified, Traditional); the Vietnamese one is reworked. Each has good and weak examples for buttons, states, progress, errors, warnings, forms, questions and notifications, and signs of a translated text. Every line says whether it rests on CLDR, a standard, a style guide, grammar or judgement.
+- **No waiting for a native speaker:** texts of Risk 2 and 3 can reach `AI_CHECKED` with a shipped pack. Until now nothing went above `CHECKED` in Vietnamese. Texts of Risk 1 still stay at `CHECKED` until a person has read them or confirmed the pack.
+- **New skill `xnm-market-culture`:** what people of a market may expect, as questions, evidence and small tests.
+- **New skill `xnm-reader-test`:** a script for native readers to read, retell and act, and a way to judge the answers.
+- **New skill `xnm-i18n-engineering`:** how to build and repair code for many languages on the web, Android, Apple, Flutter, Qt and the server; structure, data, and checks with every change. The samples for Android, Apple and Qt C++ come from the documentation and were not compiled.
+- **`i18n_check.py`** reads more platforms, finds more signs, checks built pages, and can stop only new faults. The pseudo language no longer breaks plural messages.
+- **`xnm-global-ui`** says part by part what of a design stays the same and what changes for a market, and writes a one-page brief.
+- **`xnm-translation-qa`** finds the one cause when a text goes wrong in several languages.
+- `l10n_language.py look` finds more faults in English, German, Spanish, Indonesian, Italian, Japanese, Korean, Vietnamese and Chinese.
+- Not confirmed by native speakers, and not measured with a model.
+
 ## 1.0.1 (2026-12-29)
 
 The marketplace is now called `globalization-skills`, like the repository, and the library calls itself Globalization Skills everywhere. Skills, commands and files are unchanged. Whoever added the marketplace under its earlier name `localization-skills` [adds it again once](docs/migration.md#from-100-to-101).
