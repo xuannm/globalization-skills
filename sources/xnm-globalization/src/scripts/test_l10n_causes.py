@@ -36,6 +36,8 @@ case("a wrong source is named", run([F("c", "de-DE", "source"), F("c", "ko-KR", 
 case("grammar in several languages is not laid upon the source", run([F("c", "de-DE", "grammar"), F("c", "ko-KR", "grammar")])["c"]["Look_At"] == "translation")
 case("different faults are called unclear", run([F("c", "de-DE", "meaning"), F("c", "ko-KR", "length")])["c"]["Look_At"] == "unclear")
 case("two causes are both named, the more frequent first", run([F("c", "de-DE", "terminology"), F("c", "ko-KR", "terminology"), F("c", "ja-JP", "terminology"), F("c", "ko-KR", "meaning"), F("c", "ja-JP", "meaning")])["c"]["Look_At"] == "term + context")
+case("groups of the quality page are read like the words of the review", run([F("c", "de-DE", "terminology/inconsistent"), F("c", "ko-KR", "terminology/forbidden")])["c"]["Look_At"] == "term" and run([F("c", "de-DE", "accuracy/negation"), F("c", "ko-KR", "accuracy")])["c"]["Look_At"] == "context")
+case("a finding that was withdrawn, or a preference, is no fault", not run([F("a", "de-DE", "meaning"), F("a", "ja-JP", "meaning", Decision="withdrawn"), F("a", "fi-FI", "style", "Preference")]))
 cands = [dict(Cand_ID="C1", Source_Key="k", Locale="de-DE", QA_Issues="FAIL:length 30 of 20 | WARN:number 1"), dict(Cand_ID="C2", Source_Key="k", Locale="fi-FI", QA_Issues=""), dict(Cand_ID="C3", Source_Key="k", Locale="ja-JP", QA_Issues="")]
 r = run([dict(Cand_ID="C2", Verdict="FAIL", Severity="Major", Category="meaning"), dict(Cand_ID="C3", Verdict="FAIL", Severity="Major", Category="meaning")], cands=cands)
 case("review and candidates are joined by their code", r["k"]["Languages_With_Fault"] == 3 and r["k"]["Faults"] == "meaning 2, length 1", r)
@@ -58,11 +60,12 @@ def cli(*args):
     return code, out.getvalue()
 
 
-f = put("f.csv", [F("order", "de-DE", "role"), F("order", "ja-JP", "role")])
+f = put("f.csv", [F("order", "de-DE", "role", Defect_ID="D7"), F("order", "ja-JP", "role", Defect_ID="D7")])
 s = put("s.csv", [dict(Key="order", Source_Text="Order")])
 code, said = cli(f, "--strings", s, "--out", str(TMP / "c.csv"))
 r = lc.rows(TMP / "c.csv")
 case("the table carries the source text and the question", code == 0 and r[0]["Source_Text"] == "Order" and "two ways" in r[0]["Ask"], (said, r))
+case("the code of the defect comes along", r[0]["Defect_ID"] == "D7", r)
 case("the output claims no proof", "no proof" in said, said)
 case("one language as the least is refused", cli(f, "--min", "1")[0] == 2)
 case("a file that is not there stops", cli(str(TMP / "none.csv"))[0] == 2)

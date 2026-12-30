@@ -20,7 +20,7 @@ description: "Report where a translation project stands before release. Use for 
 - An unresolved Critical/Major blocks.
 - **Reader tests.** If the project has a `reader_test.csv`, run `python scripts/l10n_readers.py gate reader_test.csv translations.csv --context context.csv --out gate` before counting, and count from the tables it writes. One `WRONG` on a text of Risk 1 is `BLOCKED`, over an earlier `APPROVED`, until new words have passed a later round; new words not yet read are `PENDING_REVIEW` (references/reader-test.md, "From the result to the status"). Run it again before each release: a check that passes later does not lift what a reader stopped. With `l10n_state.py`, hand in `gate/checks.csv` with `checked`, last.
 - A text of Risk 1 that no reader has read blocks nothing. State the number.
-- **Quality score.** If the project has a `quality-model.json`, `scripts/l10n_quality.py score` gives one line for each language and scope (references/quality-model.md). Show gate and result side by side. A score opens no gate; a `FAIL` is a finding about the delivery for the person who decides.
+- **Quality score.** If the project has a `quality-model.json`, `scripts/l10n_quality.py score` gives one line for each language and scope (references/quality-model.md). Show gate and result side by side. A score opens no gate; a `FAIL` is a finding about the delivery for the person who decides, `UNDECIDED` waits for findings to be confirmed or withdrawn. An unconfirmed Critical or Major blocks like a confirmed one.
 - Distinguish a writer approving intent from a language expert approving wording, the feature owner and the release authority.
 
 ## Output

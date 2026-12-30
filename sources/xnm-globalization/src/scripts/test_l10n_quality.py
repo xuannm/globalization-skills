@@ -25,7 +25,7 @@ def texts(count=100, loc="de-DE", **more):
 
 
 def F(key="t0", sev="Minor", cat="fluency/grammar", loc="de-DE", **more):
-    return dict({"Key": key, "Locale": loc, "Severity": sev, "Category": cat, "Evidence_Target": "x " + key}, **more)
+    return dict({"Key": key, "Locale": loc, "Severity": sev, "Category": cat, "Evidence_Target": "x " + key, "Answer": "accepted"}, **more)
 
 
 def one(model, found, read=None, every=()):
@@ -117,9 +117,31 @@ case("a severity nobody knows stops", "Terrible" in stops(one, M(), [F(sev="Terr
 case("contested without a reason stops", "Answer_Reason" in stops(one, M(), [F(Answer="contested")]))
 case("withdrawn without a name stops", "Decided_By" in stops(one, M(), [F(Decision="withdrawn")]))
 x = one(M(limit=4), [F(sev="Major", Answer="contested", Answer_Reason="term of the client")])
-case("a contested finding counts until somebody decides, and the difference is shown", (x["Result"], x["Contested"], x["Result_Without_Contested"]) == ("FAIL", 1, "PASS"), x)
+case("a contested finding takes no points, and nothing passes over it", (x["Result"], x["Contested"], x["Result_If_All_Confirmed"]) == ("UNDECIDED", 1, "FAIL"), x)
 x = one(M(limit=4), [F(sev="Major", Answer="contested", Answer_Reason="term", Decision="withdrawn", Decided_By="Invented Person", Decision_Reason="it is the term")])
 case("withdrawn by a named person counts as nothing", (x["Points"], x["Gate"], x["Result"]) == ("0", "CLEAR", "PASS"), x)
+new = lambda *a, **k: F(*a, **dict({"Answer": ""}, **k))
+x, f = lq.score(M(limit=4), texts(), [new(sev="Major")])
+case("a finding nobody has confirmed takes no points and gives no pass", (x[0]["Points"], x[0]["Suspected"], x[0]["Defects"], x[0]["Result"], f[0]["Confirmation"], f[0]["Points_If_Confirmed"]) == ("0", 1, 0, "UNDECIDED", "SUSPECTED", 5.0), (x, f))
+case("and it still closes the gate", x[0]["Gate"] == "OPEN")
+case("a suspected Critical is never a pass", (lambda x: (x["Result"], x["Gate"]))(one(M(limit=100), [new(sev="Critical")], texts(5000))) == ("UNDECIDED", "OPEN"))
+x = one(M(), [new()])
+case("where the open ones change nothing, it passes and both scores are shown", (x["Result"], x["Score"], x["Score_If_All_Confirmed"]) == ("PASS", "100.0", "99.0"), x)
+case("what is confirmed can fail without waiting for the rest", one(M(limit=4), [F(sev="Major"), new("t1")])["Result"] == "FAIL")
+case("a decision stands above the answer", one(M(), [F(Answer="contested", Answer_Reason="x", Decision="confirmed", Decided_By="Invented Person", Decision_Reason="y")])["Points"] == "1")
+x = one(M(repeats="once"), [F("t1", Defect_ID="D1", Evidence_Target="a"), F("t2", Defect_ID="D1", Evidence_Target="b"), F("t3")])
+case("findings of one defect are one defect, and count once if the project says so", (x["Defects"], x["Points"]) == (2, "2") and one(M(), [F("t1", Defect_ID="D1"), F("t2", Defect_ID="D1")])["Points"] == "2", x)
+x = one(M(repeats="once"), [new("t1", Defect_ID="D1"), F("t2", Defect_ID="D1")])
+case("a suspicion does not take the place of a confirmed one", x["Points"] == "1", x)
+case("one defect cannot be the source here and the translation there", "one cause" in stops(one, M(), [F("t1", cat="source", Defect_ID="D1"), F("t2", cat="accuracy", Defect_ID="D1")]))
+two = [F("t1"), F("t1")]
+ids = [r["Finding_ID"] for r in lq.name_all(two)]
+case("every finding has a code of its own, the same in the next count", len(set(ids)) == 2 and ids == [r["Finding_ID"] for r in lq.name_all(two)] and "stands twice" in stops(lq.name_all, [F(Finding_ID="a"), F(Finding_ID="a")]))
+raw = [new("t1", "Major"), new("t2")]
+code = lq.name_all(raw)[0]["Finding_ID"]
+done, gone = lq.decide(raw, [dict(Finding_ID=code, Decision="withdrawn", Decided_By="Invented Person", Decision_Reason="is the term"), dict(Finding_ID="F-old", Decision="confirmed")])
+case("decisions find their finding again, and one that fits nothing is named", lq.standing(lq.read_findings(done, {(t["Key"], t["Locale"]): t for t in texts()}, M())[0]) == "REJECTED" and gone == ["F-old"], (done, gone))
+case("an undecided delivery does not set the limit", "not decided" in stops(lq.calibrate, M(), [dict(Points_Per="1", Accepted="yes", Result="UNDECIDED")]))
 case("the model can ask for more columns", "Consequence" in stops(one, M(needs=["Consequence"]), [F()]))
 twice = [F("t1", cat="terminology/forbidden", Evidence_Target="Handy"), F("t2", cat="terminology/forbidden", Evidence_Target="handy")]
 case("the same fault again counts each time, or once if the project says so", one(M(), twice)["Points"] == "2" and one(M(repeats="once"), twice)["Points"] == "1")

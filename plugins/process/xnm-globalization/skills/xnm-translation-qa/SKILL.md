@@ -61,7 +61,8 @@ The script counts. It proves no cause: drafts of one model share their mistakes.
 Triggered by "how do we count faults", "be stricter with ...", "did this delivery pass", or a `quality-model.json`. Read references/quality-model.md.
 - **Set up or change:** `python scripts/l10n_quality.py start --like <model> --name "<project>" --out quality-model.json`, write in what the project wants (groups, kinds of its own, points, caps, rules, scopes by language, channel, role or risk), then `check` with the context and `show`. Say which numbers come from the user and which are a start. `decided_by` is filled by a person.
 - **Score:** `sample`, then the findings, then `score`. Report the gate and the result apart, each language by itself, with what was not read.
-- An open Critical or Major stops a text whatever the score. Never change the model to make a delivery pass: a new version, decided by a name, and everything counted again.
+- **Finding or defect:** a finding takes points only once the translator accepted it or a named person confirmed it. Give findings with one cause the same `Defect_ID`. Never confirm or withdraw one yourself.
+- An open Critical or Major stops a text whatever the score, confirmed or not. Never change the model to make a delivery pass: a new version, decided by a name, and everything counted again.
 
 ## The language itself
 `python scripts/l10n_language.py look translations.csv --project P` lists breaches of a rule (letters of another script, lost marks, two sets of digits) and signs of a translated text for eighteen languages and more, and texts that address people in another way than the rest. A RULE is a fault. ADVICE is only a place to read: say why it is wrong here, or leave it. `show <language>` prints what holds; `references/parameters.md` says how languages may be named.

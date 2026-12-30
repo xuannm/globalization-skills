@@ -33,7 +33,7 @@ A project decides how faults are counted: points for each severity, weights for 
 | Gate | An open Critical or Major stops the text. No model and no score changes that |
 | Result | The delivery against the limit of the project, for each language and kind of text |
 
-The numbers of the models that ship are a start, not a measurement. A person decides the model before anybody judges, and every result names the version it was counted with. A contested finding counts until a named person has decided.
+The numbers of the models that ship are a start, not a measurement. A person decides the model before anybody judges, and every result names the version it was counted with. A finding is a suspicion until the translator accepts it or a named person confirms it; then it is a defect and takes points. False alarms cost nobody points, and a serious suspicion still stops the text. Findings with one cause share the code of one defect, which is repaired once.
 
 **Vietnamese:** "Lập mô hình chất lượng cho dự án: cảnh báo khắt khe nhất, tiếp thị nặng về giọng văn, tiếng Nhật chặt hơn. Rồi chấm bản giao tuần này."
 

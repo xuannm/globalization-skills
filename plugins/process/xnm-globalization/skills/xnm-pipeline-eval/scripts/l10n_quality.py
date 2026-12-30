@@ -5,13 +5,13 @@
   python l10n_quality.py check quality-model.json [--context context.csv --locales de-DE,vi-VN]    can it be used, and which texts fall under what
   python l10n_quality.py show quality-model.json                       the model as tables, for the people who decide it
   python l10n_quality.py sample quality-model.json context.csv --locales de-DE,vi-VN --out sample.csv [--seed 7]    which texts to read
-  python l10n_quality.py score quality-model.json findings.csv --read sample.csv --context context.csv --out quality.csv
+  python l10n_quality.py score quality-model.json findings.csv --read sample.csv --context context.csv --out quality.csv [--decisions decided.csv]
   python l10n_quality.py score quality-model.json --run run-de [run-vi ...] --out quality.csv       closed runs of l10n_rounds.py
   python l10n_quality.py calibrate quality-model.json past.csv         where the limit lies on deliveries that people have already judged
 
 What the fields mean, how to choose numbers and what a score does not say: references/quality-model.md. A score never opens a gate: an open Critical or
-Major stops a text whatever its language scored. `score` writes one line for each language and scope, and beside it <name>-findings.csv with the points
-of every finding. Exit code 1 when a line did not pass or could not be judged.
+Major stops a text whatever its language scored, also when nobody has confirmed it yet. Only confirmed findings (defects) take points. `score` writes one line for each language and scope, and beside it <name>-findings.csv with the points
+of every finding, its Finding_ID and whether it is SUSPECTED, CONFIRMED or REJECTED; the decided file goes back in with --decisions. Exit code 1 when a line did not pass or could not be judged.
 """
 import collections, csv, hashlib, json, pathlib, random, re, sys
 
@@ -29,7 +29,8 @@ NO_SPACES = ("zh", "ja", "th", "lo", "km", "my", "bo")
 TOP = {"model", "name", "version", "like", "for", "decided_by", "decided_on", "unit", "per", "limit", "pass_mark", "least", "read", "points", "caps", "categories", "rules", "scopes", "repeats", "needs"}
 SCOPE = {"name", "where", "why", "unit", "per", "limit", "pass_mark", "least", "read", "points", "caps", "categories", "needs"}
 STATES = ("", "open", "corrected", "resolved")
-HEADS = ["Locale", "Scope", "Result", "Score", "Pass_Mark", "Points_Per", "Limit", "Per", "Gate", "Open_Critical_Major", "Texts_Read", "Texts_In_Scope", "Units_Read", "Critical", "Major", "Minor", "Preference", "Source_Faults", "Points", "Contested", "Result_Without_Contested", "Why", "Heaviest", "Model", "Model_Sha", "Decided_By"]
+DECIDES = ("State", "Answer", "Answer_Reason", "Decision", "Decided_By", "Decision_Reason", "Defect_ID")
+HEADS = ["Locale", "Scope", "Result", "Score", "Pass_Mark", "Points_Per", "Limit", "Per", "Gate", "Open_Critical_Major", "Texts_Read", "Texts_In_Scope", "Units_Read", "Critical", "Major", "Minor", "Preference", "Source_Faults", "Points", "Defects", "Suspected", "Contested", "Score_If_All_Confirmed", "Result_If_All_Confirmed", "Why", "Heaviest", "Model", "Model_Sha", "Decided_By"]
 
 
 def rows_of(path):
@@ -253,9 +254,45 @@ def weigh(rules, model, row, finding):
     return sev, base * (max(1, w) if sev == "Critical" else w), name, note  # a Critical never weighs less than its points
 
 
+def standing(f):
+    """Finding or defect? Read from what the translator answered and a named person decided; there is no third field to keep in step."""
+    if f["Decision"]:
+        return {"confirmed": "CONFIRMED", "withdrawn": "REJECTED"}[f["Decision"]]
+    return "CONFIRMED" if f["Answer"] == "accepted" else "SUSPECTED"
+
+
+def name_all(rows):
+    """Every finding gets a code. The same finding gets the same one in the next count, so that a decision finds it again."""
+    seen = {r["Finding_ID"] for r in rows if r.get("Finding_ID")}
+    if len(seen) < sum(bool(r.get("Finding_ID")) for r in rows):
+        raise ValueError("findings: a Finding_ID stands twice")
+    out = []
+    for r in rows:
+        if not r.get("Finding_ID"):
+            base = "F-" + hashlib.sha256(json.dumps([r.get(h, "").strip().lower() for h in ("Key", "Locale", "Category", "Evidence_Target", "Reason")], ensure_ascii=False).encode("utf-8")).hexdigest()[:10]
+            code, n = base, 2
+            while code in seen:
+                code, n = "%s-%d" % (base, n), n + 1
+            seen.add(code)
+            r = dict(r, Finding_ID=code)
+        out.append(r)
+    return out
+
+
+def decide(rows, decided):
+    """(findings with the decisions of a table, codes that fit nothing now)"""
+    rows, by = name_all(rows), {}
+    for d in decided:
+        if not d.get("Finding_ID") or d["Finding_ID"] in by:
+            raise ValueError("decisions: every line needs a Finding_ID of its own")
+        by[d["Finding_ID"]] = d
+    out = [{**r, **{h: by[r["Finding_ID"]][h] for h in DECIDES if by.get(r["Finding_ID"], {}).get(h)}} for r in rows]
+    return out, sorted(set(by) - {r["Finding_ID"] for r in rows})
+
+
 def read_findings(rows, known, model, strict=True):
     out = []
-    for n, r in enumerate(rows, 2):
+    for n, r in enumerate(name_all(rows), 2):
         at = "findings, line %d (%s %s)" % (n, r.get("Key", "?"), r.get("Locale", "?"))
         if r.get("Verdict", "").upper() == "PASS" and not r.get("Severity") or r.get("Severity", "").lower() in ("none", "no fault"):
             continue
@@ -278,6 +315,13 @@ def read_findings(rows, known, model, strict=True):
         if gone:
             raise ValueError("%s: the model asks for %s" % (at, ", ".join(gone)))
         out.append(dict(r, Severity=sev, State=state.split(",")[0] or "open", Answer=answer, Decision=decision))
+    roots = collections.defaultdict(set)
+    for r in out:
+        if r.get("Defect_ID") and r["Decision"] != "withdrawn":
+            roots[r["Defect_ID"]].add(place(r.get("Category", ""), model)[0] == "source")
+    mixed = sorted(d for d, x in roots.items() if len(x) > 1)
+    if mixed:                                                            # otherwise a fault of the source would still be charged to some languages
+        raise ValueError("defect %s: the source is named as the fault in one finding and not in another. One defect has one cause: decide, or split it" % mixed[0])
     return out
 
 
@@ -306,18 +350,21 @@ def score(model, read, findings, everything=(), strict=True):
         totals[r["Locale"], scope_of(model, r).get("name", "everything else")] += 1
     named, listed_ = {s["name"]: s for s in model.get("scopes", [])}, []
     held = collections.defaultdict(list)
-    for f in read_findings(findings, known, model, strict):
+    found = read_findings(findings, known, model, strict)
+    for f in sorted(found, key=lambda f: standing(f) != "CONFIRMED"):     # confirmed ones first: a suspicion must not take the place of a defect
         row = known[f["Key"], f["Locale"]]
         rules = merged(model, scope_of(model, row))
         sev, pts, name, note = weigh(rules, model, row, f)
-        x = dict(f, Severity=sev, Category=name, Points=pts, Scope=rules["name"], Note=note, Said_Severity=f["Severity"])
+        x = dict(f, Severity=sev, Category=name, Points=pts, Scope=rules["name"], Note=note, Said_Severity=f["Severity"], Confirmation=standing(f), Points_If_Confirmed=pts)
         if f["Decision"] == "withdrawn":
-            x.update(Points=0.0, Note="withdrawn by %s: %s" % (f["Decided_By"], f["Decision_Reason"]))
-        elif model.get("repeats") == "once" and sev in ("Major", "Minor") and f.get("Evidence_Target"):
-            same = (f["Locale"], rules["name"], name, f["Evidence_Target"].lower(), " ".join((row.get("Source_Text") or "").lower().split()) if name.startswith("accuracy") else "")
+            x.update(Points=0.0, Points_If_Confirmed=0.0, Note="withdrawn by %s: %s" % (f["Decided_By"], f["Decision_Reason"]))
+        elif model.get("repeats") == "once" and sev in ("Major", "Minor") and (f.get("Evidence_Target") or f.get("Defect_ID")):
+            same = (f["Locale"], rules["name"], f["Defect_ID"]) if f.get("Defect_ID") else (f["Locale"], rules["name"], name, f["Evidence_Target"].lower(), " ".join((row.get("Source_Text") or "").lower().split()) if name.startswith("accuracy") else "")
             if whole[same]:
-                x.update(Points=0.0, Note="the same fault again; counted once")
+                x.update(Points=0.0, Points_If_Confirmed=0.0, Note="the same fault again; counted once")
             whole[same] += 1
+        if x["Confirmation"] == "SUSPECTED":
+            x["Points"] = 0.0
         held[f["Locale"], rules["name"]].append(x)
         listed_.append(x)
     lines = []
@@ -328,27 +375,33 @@ def score(model, read, findings, everything=(), strict=True):
         live = [f for f in mine if f["Decision"] != "withdrawn"]
         ours = [f for f in live if not f["Category"].startswith("source")]
         counted = [f for f in ours if "counted once" not in f["Note"]]
-        fought = [f for f in ours if f["Answer"] == "contested" and not f["Decision"]]
+        sure = [f for f in counted if f["Confirmation"] == "CONFIRMED"]
+        open_question = [f for f in ours if f["Confirmation"] == "SUSPECTED"]
+        fought = [f for f in open_question if f["Answer"] == "contested"]
         enough = n >= (rules["least"] or 0) or bool(totals[loc, name]) and len(texts) >= total
 
         def judged(fs):
-            c, p = collections.Counter(f["Severity"] for f in fs), sum(f["Points"] for f in fs)
+            c, p = collections.Counter(f["Severity"] for f in fs), sum(f["Points_If_Confirmed"] for f in fs)
             norm = p * rules["per"] / n if n else 0.0
             return c, p, norm, verdict(rules, c, norm, enough)
 
-        count, points, norm, (result, why) = judged(counted)
+        count, points, norm, (result, why) = judged(sure)
+        _, _, all_norm, (all_result, all_why) = judged(counted)
         if rules["read"] == "all" and totals[loc, name] and len(texts) < total and result == "PASS":
             result, why = "INCOMPLETE", "every text of this scope has to be read; %d were not" % (total - len(texts))
+        if result == "PASS" and all_result != "PASS":
+            result, why = "UNDECIDED", "%d findings are not decided, and with them it would be: %s" % (len(open_question), all_why)
+        mark = lambda v: "%.1f" % max(0, 100 - (100 - rules["pass_mark"]) * v / rules["limit"])
         if result == "PASS" and not totals[loc, name]:
             why = "how many texts the scope has was not given"
-        other = judged([f for f in counted if f not in fought])[3][0] if fought else ""
         open_ = [f for f in live if f["Severity"] in ("Critical", "Major") and f["State"] != "resolved"]
         by = collections.Counter()
-        for f in counted:
+        for f in sure:
             by[f["Category"]] += f["Points"]
-        lines.append({"Locale": loc, "Scope": name, "Result": result, "Score": "" if result in ("TOO_SMALL", "INCOMPLETE") else "%.1f" % max(0, 100 - (100 - rules["pass_mark"]) * norm / rules["limit"]), "Pass_Mark": rules["pass_mark"], "Points_Per": "%.1f" % norm, "Limit": rules["limit"], "Per": "%g %s" % (rules["per"], rules["unit"]),
-                      "Gate": "OPEN" if open_ else "CLEAR", "Open_Critical_Major": len(open_), "Texts_Read": len(texts), "Texts_In_Scope": total if totals[loc, name] else "not given", "Units_Read": n, **{s: count[s] for s in LEVELS}, "Source_Faults": len(live) - len(ours), "Points": "%g" % round(points, 2),
-                      "Contested": len(fought), "Result_Without_Contested": other, "Why": why, "Heaviest": "; ".join("%s %g" % (k, round(v, 2)) for k, v in by.most_common(3) if v), "Model": "%s %s" % (model["name"], model["version"]), "Model_Sha": sha(model), "Decided_By": model.get("decided_by") or "nobody yet: a draft"})
+        lines.append({"Locale": loc, "Scope": name, "Result": result, "Score": "" if result in ("TOO_SMALL", "INCOMPLETE", "UNDECIDED") else mark(norm), "Pass_Mark": rules["pass_mark"], "Points_Per": "%.1f" % norm, "Limit": rules["limit"], "Per": "%g %s" % (rules["per"], rules["unit"]),
+                      "Gate": "OPEN" if open_ else "CLEAR", "Open_Critical_Major": len(open_), "Texts_Read": len(texts), "Texts_In_Scope": total if totals[loc, name] else "not given", "Units_Read": n, **{s: count[s] for s in LEVELS}, "Source_Faults": sum(f["Confirmation"] == "CONFIRMED" for f in live if f not in ours), "Points": "%g" % round(points, 2),
+                      "Defects": len({f.get("Defect_ID") or f["Finding_ID"] for f in live if f["Confirmation"] == "CONFIRMED" and f["Severity"] != "Preference"}), "Suspected": len(open_question), "Contested": len(fought),
+                      "Score_If_All_Confirmed": "" if result in ("TOO_SMALL", "INCOMPLETE") else mark(all_norm), "Result_If_All_Confirmed": all_result, "Why": why, "Heaviest": "; ".join("%s %g" % (k, round(v, 2)) for k, v in by.most_common(3) if v), "Model": "%s %s" % (model["name"], model["version"]), "Model_Sha": sha(model), "Decided_By": model.get("decided_by") or "nobody yet: a draft"})
     return lines, listed_
 
 
@@ -434,6 +487,8 @@ def calibrate(model, past):
             v = float(r.get("Points_Per", ""))
         except ValueError:
             raise ValueError("past, line %d: Points_Per is no number" % n)
+        if r.get("Result") == "UNDECIDED":
+            raise ValueError("past, line %d: its findings are not decided, so its points are not known" % n)
         if said not in ("yes", "no"):
             raise ValueError("past, line %d: Accepted is yes or no" % n)
         if r.get("Model_Sha") and r["Model_Sha"] != sha(model):
@@ -472,7 +527,7 @@ def show(model):
     out += ["| source | never counted | goes to the owner of the source |"]
     if model.get("rules"):
         out += ["", "| Rule | Faults | Texts | At least | Why |", "|---|---|---|---|---|"] + ["| %s | %s | %s | %s | %s |" % (r.get("name", ""), r.get("category", "all"), "; ".join("%s: %s" % (k, ", ".join(map(str, listed(v)))) for k, v in r.get("where", {}).items()) or "all", r["at_least"], r.get("why", "")) for r in model["rules"]]
-    out += ["", "The same fault again: %s. Every finding needs: %s." % ("counted once" if model.get("repeats") == "once" else "counted each time", ", ".join(model.get("needs") or ["severity and category"])), "Fixed for every project: one Critical fails, an open Critical or Major stops the text whatever the score, a Preference counts as nothing."]
+    out += ["", "The same fault again: %s. Every finding needs: %s." % ("counted once" if model.get("repeats") == "once" else "counted each time", ", ".join(model.get("needs") or ["severity and category"])), "Fixed for every project: one Critical fails, an open Critical or Major stops the text whatever the score and before anybody has confirmed it, only confirmed findings take points, a Preference counts as nothing."]
     return "\n".join(out)
 
 
@@ -545,14 +600,19 @@ def main(argv=None):
                 rows = [r for r in rows if r.get("Read", "").lower() in ("yes", "x", "1", "true")] if rows and "Read" in rows[0] else rows
                 read, found = joined(rows, context), rows_of(argv[2])
                 every = each(context, sorted({r["Locale"] for r in read})) if context else []
+            gone = []
+            if option(argv, "--decisions"):
+                found, gone = decide(found, rows_of(option(argv, "--decisions")))
             beside = pathlib.Path(out).with_name(pathlib.Path(out).stem + "-findings.csv")
             new(out), new(beside)
             lines, listed_ = score(model, read, found, every, "--run" not in argv)            # sessions of a run fill other columns
             put(out, lines, HEADS)
-            first = ["Key", "Locale", "Scope", "Severity", "Said_Severity", "Category", "Points", "Note"]
+            first = ["Finding_ID", "Defect_ID", "Key", "Locale", "Scope", "Confirmation", "Severity", "Said_Severity", "Category", "Points", "Points_If_Confirmed", "Note"] + list(DECIDES[:-1])
             put(beside, listed_, first + [k for k in dict.fromkeys(k for r in listed_ for k in r) if k not in first])
             for x in lines:
-                print("%-8s %-20s %-9s %5s of 100 (needs %s)  gate %s%s%s" % (x["Locale"], x["Scope"], x["Result"], x["Score"] or "-", x["Pass_Mark"], x["Gate"], "  " + x["Why"] if x["Why"] else "", "  %d contested, without them %s" % (x["Contested"], x["Result_Without_Contested"]) if x["Contested"] else ""))
+                print("%-8s %-20s %-9s %5s of 100 (needs %s)  gate %s%s%s" % (x["Locale"], x["Scope"], x["Result"], x["Score"] or "-", x["Pass_Mark"], x["Gate"], "  " + x["Why"] if x["Why"] else "", "  %d suspected; if all are confirmed %s" % (x["Suspected"], x["Result_If_All_Confirmed"]) if x["Suspected"] else ""))
+            if gone:
+                print("note %d decisions fit no finding of today, first %s: the words or the finding changed" % (len(gone), gone[0]))
             print("A pass is no approval and opens no gate" + ("" if model.get("decided_by") else ". Nobody has decided this model yet"))
             return 1 if any(x["Result"] != "PASS" or x["Gate"] == "OPEN" for x in lines) else 0
         print(__doc__)

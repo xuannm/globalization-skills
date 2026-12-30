@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "title": "translation-qa-report/1",
- "description": "Findings about translations, and which checks were really made.",
+ "description": "Findings about translations, and which checks were really made. A finding is a suspicion until it is confirmed; a confirmed one is a defect.",
  "type": "object",
  "required": [
   "contract",
@@ -128,6 +128,31 @@
        "resolved",
        "accepted"
       ]
+     },
+     "finding_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stays the same over later checks."
+     },
+     "confirmation": {
+      "enum": [
+       "suspected",
+       "confirmed",
+       "rejected"
+      ],
+      "description": "Missing means suspected. An open Critical or Major stops the text in either case; only a confirmed finding takes points of quality."
+     },
+     "decided_by": {
+      "type": "string",
+      "description": "The person who confirmed or rejected it."
+     },
+     "decision_reason": {
+      "type": "string"
+     },
+     "defect_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The same for all findings with one cause, also over several languages: it is repaired once."
      }
     }
    }
