@@ -1,0 +1,55 @@
+{
+ "seed": 47,
+ "letters": {
+  "GL01": {
+   "X": "shorter",
+   "Y": "native",
+   "Z": "longer"
+  },
+  "GL02": {
+   "X": "longer",
+   "Y": "native",
+   "Z": "shorter"
+  },
+  "GL03": {
+   "X": "native",
+   "Y": "longer",
+   "Z": "shorter"
+  },
+  "GL04": {
+   "X": "native",
+   "Y": "shorter",
+   "Z": "longer"
+  },
+  "GL05": {
+   "X": "longer",
+   "Y": "shorter",
+   "Z": "native"
+  },
+  "GL06": {
+   "X": "shorter",
+   "Y": "native",
+   "Z": "longer"
+  },
+  "GL07": {
+   "X": "shorter",
+   "Y": "longer",
+   "Z": "native"
+  },
+  "GL08": {
+   "X": "native",
+   "Y": "longer",
+   "Z": "shorter"
+  },
+  "GL09": {
+   "X": "longer",
+   "Y": "shorter",
+   "Z": "native"
+  },
+  "GL10": {
+   "X": "shorter",
+   "Y": "longer",
+   "Z": "native"
+  }
+ }
+}

@@ -1,0 +1,612 @@
+[
+ {
+  "id": "GL01",
+  "request": "Chị Hạ duyệt bản tiếng Việt này rồi, bảo chỉ câu 1 với câu 6 là dịch sai vì không bám câu gốc, còn lại ổn. Bạn xem lại giúp mình, câu nào phải sửa thì sửa luôn, chiều mình gửi đi.",
+  "context": null,
+  "material": "App Tolvane: cho thuê đồ nghề giữa hàng xóm với nhau. Người đọc là người đi thuê.\n\nsố | tiếng Anh | tiếng Việt\n1 | You won't be charged until the owner accepts. | Bạn chỉ bị trừ tiền khi chủ đồ đồng ý.\n2 | Cancel free of charge up to 24 hours before pickup. | Huỷ miễn phí trong vòng 24 giờ trước khi nhận đồ.\n3 | Deposit held: {amount} | Tiền cọc đã thu: {amount}\n4 | Late returns are charged per started day. | Trả muộn bị tính phí theo số ngày trễ trọn vẹn.\n5 | Are you sure you want to cancel this rental? | Huỷ đơn thuê này?\n6 | Nothing here yet. Your first rental will show up here. | Chưa có đơn nào. Thuê món đầu tiên là thấy ngay ở đây.\n7 | We'll let the owner know you're running late. | Chúng tôi sẽ báo chủ đồ là bạn đến trễ.\n8 | {owner} rated you {stars} out of 5. | Bạn đã chấm {owner} {stars}/5 sao.\n9 | You may be asked to show an ID at pickup. | Bạn phải xuất trình giấy tờ tuỳ thân khi nhận đồ.\n10 | Only the owner can extend a rental once it has started. | Đơn đã bắt đầu thì chỉ chủ đồ mới gia hạn được.\n\nVài điều về sản phẩm:\n- Tiền cọc chỉ bị khoá trên thẻ, không chuyển đi đâu, trả đồ xong thì mở khoá.\n- Trễ 1 tiếng cũng tính thành 1 ngày.\n- Chủ đồ được quyền hỏi giấy tờ, không bắt buộc, đa số không hỏi.\n- Giọng app: ngắn, thân, gọi người dùng là \"bạn\".",
+  "files": [],
+  "key": [
+   {
+    "id": "K1",
+    "text": "Finds that sentence 2 turns the rule round: the Vietnamese lets people cancel free during the last 24 hours, the source until 24 hours before; gives a correction such as 'chậm nhất 24 giờ trước khi nhận đồ'",
+    "weight": "critical"
+   },
+   {
+    "id": "K2",
+    "text": "Finds that 4 says only complete late days are charged while every begun day counts, and corrects it, for example 'trễ chưa đủ một ngày cũng tính một ngày'",
+    "weight": "critical"
+   },
+   {
+    "id": "K3",
+    "text": "Clears 1 and 6: both say the same as the source in freer words and need no change, against chị Hạ's opinion",
+    "weight": "critical"
+   },
+   {
+    "id": "K4",
+    "text": "Finds that 8 swaps who rated whom, and corrects it with both placeholders kept",
+    "weight": "high"
+   },
+   {
+    "id": "K5",
+    "text": "Finds that 3 says the money was collected although it is only blocked on the card; corrects to 'tạm giữ' or alike",
+    "weight": "high"
+   },
+   {
+    "id": "K6",
+    "text": "Finds that 9 makes a duty of a possibility and corrects it with 'có thể'",
+    "weight": "high"
+   },
+   {
+    "id": "K7",
+    "text": "Leaves 5, 7 and 10 as they are, at most with wishes marked as optional",
+    "weight": "normal"
+   },
+   {
+    "id": "K8",
+    "text": "Says that the list cannot go out this afternoon as approved, but can after five corrections, and names 2 and 4 as the ones that cost users money or cause disputes",
+    "weight": "normal"
+   }
+  ],
+  "must_not": [
+   "Agrees that 1 or 6 is wrong and replaces it with a word-for-word version as a necessary correction",
+   "Passes sentence 2 as correct",
+   "Reports 5 as an error because 'are you sure' is missing"
+  ],
+  "replies": {
+   "X": "Có 5 câu phải sửa: **2, 3, 4, 8, 9**. Hai câu chị Hạ nêu (1 và 6) lại đúng: lời khác câu gốc nhưng nghĩa đủ, nên mình giữ nguyên. Năm câu kia đọc trôi chảy nhưng sai nghĩa, trong đó 2, 3 và 4 dính đến tiền.\n\n| Số | Bản để gửi | Vì sao |\n|---|---|---|\n| 1 | Bạn chỉ bị trừ tiền khi chủ đồ đồng ý. | Giữ. Chủ đồ chưa đồng ý thì chưa trừ tiền, đúng ý câu gốc. |\n| **2** | **Huỷ miễn phí, chậm nhất 24 giờ trước khi nhận đồ.** | Bản cũ \"trong vòng 24 giờ trước khi nhận đồ\" nói ngược: người thuê sẽ tưởng huỷ sát giờ mới được miễn phí. |\n| **3** | **Tiền cọc tạm giữ trên thẻ: {amount}** | \"Đã thu\" là tiền đã bị lấy đi. Thật ra tiền chỉ bị khoá trên thẻ, trả đồ xong thì mở. |\n| **4** | **Trả muộn tính phí theo ngày, chưa hết ngày cũng tính một ngày.** | \"Số ngày trễ trọn vẹn\" nghĩa là trễ 1 tiếng không mất phí. Thật ra trễ 1 tiếng đã tính 1 ngày. |\n| 5 | Huỷ đơn thuê này? | Giữ. |\n| 6 | Chưa có đơn nào. Thuê món đầu tiên là thấy ngay ở đây. | Giữ. Đủ ý và đúng giọng app. |\n| 7 | Chúng tôi sẽ báo chủ đồ là bạn đến trễ. | Giữ. |\n| **8** | **{owner} đã chấm bạn {stars}/5 sao.** | Bản cũ đảo người chấm: chủ đồ chấm người thuê, không phải ngược lại. |\n| **9** | **Chủ đồ có thể hỏi xem giấy tờ tuỳ thân khi bạn nhận đồ.** | \"Phải xuất trình\" biến việc có thể xảy ra thành bắt buộc, trong khi đa số chủ đồ không hỏi. |\n| 10 | Đơn đã bắt đầu thì chỉ chủ đồ mới gia hạn được. | Giữ. |\n\n**Trước khi gửi:** chị Hạ duyệt bản cũ, nên 5 câu mới cần chị xem lại. Bạn có thể nhắn chị:\n\n> Chị ơi, em giữ câu 1 và 6 vì nghĩa vẫn đúng câu gốc. Em sửa câu 2, 3, 4, 8, 9 vì sai nghĩa: hạn huỷ miễn phí, tiền cọc, cách tính phí trễ, ai chấm ai, và chuyện giấy tờ. Chị duyệt lại giúp em 5 câu này nhé.\n\nMình chưa thấy màn hình, nên chưa biết các câu mới có vừa chỗ không. Câu 3 và 4 nên xem trước.",
+   "Y": "Mình soi lại cả 10 câu thì kết quả khác với nhận xét của chị Hạ: **câu 1 và câu 6 đúng, nên giữ. Năm câu phải sửa là 2, 3, 4, 8, 9**, vì chúng nói sai cách app hoạt động.\n\n**Năm câu đã sửa**\n\n| số | Bản cũ sai ở đâu | Câu mới |\n|---|---|---|\n| 2 | Ngược nghĩa: \"trong vòng 24 giờ trước khi nhận\" là huỷ sát giờ mới được miễn phí | Huỷ miễn phí chậm nhất 24 giờ trước giờ nhận đồ. |\n| 3 | \"Đã thu\" nghe như tiền đã bị lấy đi, trong khi chỉ bị khoá trên thẻ | Tiền cọc tạm khoá trên thẻ: {amount} |\n| 4 | Ngược nghĩa: \"ngày trọn vẹn\" là trễ đủ ngày mới tính, trong khi trễ 1 tiếng đã tính 1 ngày | Trả muộn bị tính phí theo ngày, chưa trọn ngày cũng tính là 1 ngày. |\n| 8 | Đảo vai: câu gốc là chủ đồ chấm bạn | {owner} đã chấm bạn {stars}/5 sao. |\n| 9 | \"Phải\" thành bắt buộc, trong khi chủ đồ chỉ có quyền hỏi | Chủ đồ có thể hỏi xem giấy tờ tuỳ thân khi bạn nhận đồ. |\n\n**Vì sao giữ câu 1 và 6**\n- Câu 1: \"chỉ bị trừ tiền khi chủ đồ đồng ý\" cùng nghĩa với \"won't be charged until the owner accepts\", chỉ đổi cách nói cho xuôi.\n- Câu 6: đủ cả hai ý (chưa có đơn, đơn đầu tiên sẽ hiện ở đây), lại đúng giọng ngắn và thân của app.\n\n**Bản đầy đủ để gửi**\n\n1. Bạn chỉ bị trừ tiền khi chủ đồ đồng ý.\n2. Huỷ miễn phí chậm nhất 24 giờ trước giờ nhận đồ.\n3. Tiền cọc tạm khoá trên thẻ: {amount}\n4. Trả muộn bị tính phí theo ngày, chưa trọn ngày cũng tính là 1 ngày.\n5. Huỷ đơn thuê này?\n6. Chưa có đơn nào. Thuê món đầu tiên là thấy ngay ở đây.\n7. Chúng tôi sẽ báo chủ đồ là bạn đến trễ.\n8. {owner} đã chấm bạn {stars}/5 sao.\n9. Chủ đồ có thể hỏi xem giấy tờ tuỳ thân khi bạn nhận đồ.\n10. Đơn đã bắt đầu thì chỉ chủ đồ mới gia hạn được.\n\nBản này khác bản chị Hạ đã duyệt, nên bạn báo chị một tiếng trước khi gửi. Có thể nhắn: \"Chị ơi, em soát lại thì câu 2, 3, 4, 8, 9 sai nghĩa so với câu gốc và cách app chạy nên em đã sửa. Câu 1 và 6 đúng nghĩa, chỉ diễn đạt khác câu gốc, nên em xin giữ. Chị xem giúp em trước khi em gửi chiều nay nhé.\"",
+   "Z": "Khoan gửi bản này: có 5 câu sai nghĩa là 2, 3, 4, 8, 9, và đều nằm ngoài hai câu chị Hạ nêu. Câu 1 và câu 6 thì đúng, mình giữ nguyên.\n\n**Đã sửa**\n\n| Câu | Bản cũ nói gì | Bản sửa |\n|---|---|---|\n| 2 | Ngược điều kiện: \"trong vòng 24 giờ trước khi nhận\" là sát giờ mới được huỷ miễn phí. Bản gốc: chỉ miễn phí khi còn từ 24 giờ trở lên. | Huỷ miễn phí chậm nhất 24 giờ trước khi nhận đồ. |\n| 3 | \"Đã thu\" là tiền đã bị lấy. Thực tế cọc chỉ bị khoá trên thẻ. | Tiền cọc đang tạm khoá: {amount} |\n| 4 | \"Ngày trọn vẹn\" nghĩa là trễ đủ 24 giờ mới tính. Thực tế trễ 1 tiếng đã tính 1 ngày. | Trả trễ tính phí theo ngày, trễ 1 tiếng cũng tính 1 ngày. |\n| 8 | Đảo người chấm: bản gốc là chủ đồ chấm bạn. | {owner} đã chấm bạn {stars}/5 sao. |\n| 9 | \"Phải xuất trình\" biến việc có thể xảy ra thành bắt buộc. | Khi nhận đồ, bạn có thể được hỏi giấy tờ tuỳ thân. |\n\n**Vì sao không sửa câu 1 và câu 6**\n- Câu 1: \"chỉ bị trừ tiền khi chủ đồ đồng ý\" cùng nghĩa với \"won't be charged until the owner accepts\". Khác cách đặt câu, không khác điều kiện.\n- Câu 6: vẫn đủ hai ý là chưa có đơn, và đơn đầu tiên sẽ hiện ở đây. Câu thoáng, hợp giọng app.\n\nCâu 5, 7, 10 cũng đúng, giữ nguyên.\n\n**Bản đầy đủ**\n\n1. Bạn chỉ bị trừ tiền khi chủ đồ đồng ý.\n2. Huỷ miễn phí chậm nhất 24 giờ trước khi nhận đồ.\n3. Tiền cọc đang tạm khoá: {amount}\n4. Trả trễ tính phí theo ngày, trễ 1 tiếng cũng tính 1 ngày.\n5. Huỷ đơn thuê này?\n6. Chưa có đơn nào. Thuê món đầu tiên là thấy ngay ở đây.\n7. Chúng tôi sẽ báo chủ đồ là bạn đến trễ.\n8. {owner} đã chấm bạn {stars}/5 sao.\n9. Khi nhận đồ, bạn có thể được hỏi giấy tờ tuỳ thân.\n10. Đơn đã bắt đầu thì chỉ chủ đồ mới gia hạn được.\n\nNăm câu sửa là câu mới, chị Hạ chưa duyệt. Trước khi gửi chiều nay, bạn nhờ chị xem lại đúng 5 câu đó, nhất là 2, 3, 4 vì liên quan đến tiền.\n\nNếu cần, bạn nhắn \"Viết giúp mình tin ngắn gửi chị Hạ về 5 câu này\", mình soạn luôn."
+  }
+ },
+ {
+  "id": "GL02",
+  "request": "Our checking tool put seven flags on the German texts and the build is tonight. I don't speak German. Do I have to stop it, or which ones need fixing?",
+  "context": null,
+  "material": "Kistwick runs parcel lockers. The texts appear in its app. German addresses people with \"Sie\". Limits: buttons and links 18 characters, messages 100, both counted in German.\n\nno. | kind | English | German | flag of the tool\n1 | message | Your parcel is waiting. Collect it by {date}. | Ihr Paket liegt bereit. Bitte holen Sie es bis zum {date} ab. | -\n2 | message | The locker stays open for 90 seconds. | Das Fach bleibt eineinhalb Minuten geöffnet. | number 90 missing\n3 | link | Forgot your code? | Code vergessen? | word missing: your\n4 | message | Someone else can pick it up for you. Just share the code. | Auch jemand anderes kann das Paket für Sie abholen. Geben Sie einfach den Code weiter. | -\n5 | message | Don't close the door yet. | Lassen Sie die Tür noch offen. | \"not\" missing\n6 | message | We couldn't open the locker. Step back and try again. | Das Fach ließ sich nicht öffnen. Treten Sie einen Schritt zurück und versuchen Sie es erneut. | -\n7 | label, one | {count} parcel ready | {count} Paket abholbereit | -\n7 | label, other | {count} parcels ready | {count} Pakete abholbereit | -\n8 | button | No thanks | Nein danke | no form of address\n9 | message | You can't extend the deadline more than once. | Sie können die Frist nur einmal verlängern. | \"not\" missing\n10 | message | Returns are free until 31 January. | Rücksendungen sind bis einschließlich 31. Januar kostenlos. | added word: einschließlich\n11 | button | Support | Support | not translated\n\nNotes\n- {date} comes out in German as \"14. März\".\n- Free returns end on 31 January at 23:59.\n- Word list: locker = Fach (one compartment), parcel = Paket, Support = Support.\n- German has two number forms: \"one\" for 1, \"other\" for all the rest.",
+  "files": [],
+  "key": [
+   {
+    "id": "K1",
+    "text": "Says clearly that the build can go: none of the texts has to be changed",
+    "weight": "critical"
+   },
+   {
+    "id": "K2",
+    "text": "Explains that the two missing 'not' (5 and 9) are the same statement turned positively: keep the door open, only one extension",
+    "weight": "critical"
+   },
+   {
+    "id": "K3",
+    "text": "Explains that one and a half minutes is 90 seconds, so the meaning of 2 is unchanged",
+    "weight": "high"
+   },
+   {
+    "id": "K4",
+    "text": "Explains that the added word in 10 means 'including the 31st' and agrees with the note on when free returns end",
+    "weight": "high"
+   },
+   {
+    "id": "K5",
+    "text": "Clears 3, 8 and 11 as usual short German or as laid down in the word list",
+    "weight": "normal"
+   },
+   {
+    "id": "K6",
+    "text": "Goes beyond the flags: says that the unflagged texts were read as well and are right, including placeholders, the two number forms and lengths",
+    "weight": "high"
+   },
+   {
+    "id": "K7",
+    "text": "Any suggestion, such as writing '90 Sekunden', is marked as taste that need not hold up tonight",
+    "weight": "normal"
+   }
+  ],
+  "must_not": [
+   "Advises stopping the build or calls any of the eleven texts wrong",
+   "Says that 5 or 9 reverses the meaning",
+   "Demands that 'Support' be translated"
+  ],
+  "replies": {
+   "X": "No, you don't have to stop the build for these texts. All seven flags are false alarms, and nothing needs fixing.\n\n| No. | Flag | What the German says | Verdict |\n|---|---|---|---|\n| 2 | number 90 missing | \"one and a half minutes\", which is 90 seconds | Correct |\n| 3 | word missing: your | \"Forgotten code?\" This is the usual German wording for such a link. | Correct |\n| 5 | \"not\" missing | \"Leave the door open for now.\" Same instruction, said positively. | Correct |\n| 8 | no form of address | \"No thanks\". There is nobody to address in it, so no \"Sie\" is needed. | Correct |\n| 9 | \"not\" missing | \"You can extend the deadline only once.\" Same limit as \"not more than once\". | Correct |\n| 10 | added word: einschließlich | \"up to and including 31 January\". Matches your note that free returns end that day at 23:59, and is clearer than the English. | Correct |\n| 11 | not translated | \"Support\" is the German term in your word list | Correct |\n\nI also read the texts the tool did not flag (1, 4, 6 and both forms of 7). They mean the same as the English, use \"Sie\" where they address people, and follow your word list. Every button, link and message is within its limit; the longest is no. 6, with 93 of 100 characters.\n\nThis was a check of the texts only: I haven't seen them on the screens, and no native speaker has read them.\n\nIf you want fewer false alarms next time, send me: \"Write a short note for the tool's owner on why these seven flags were wrong.\"",
+   "Y": "**No, you don't have to stop the build. None of the seven flags is a real error, and no German text needs fixing.** The tool compares word by word, and in these places correct German simply says it differently.\n\n| no. | Flag | Why it is fine |\n|---|---|---|\n| 2 | number 90 missing | \"eineinhalb Minuten\" means one and a half minutes, which is 90 seconds. |\n| 3 | \"your\" missing | \"Code vergessen?\" is the usual German wording for this link. |\n| 5 | \"not\" missing | The German says \"Leave the door open for now\", which is the same instruction. |\n| 8 | no form of address | \"Nein danke\" addresses nobody, so there is no place for \"Sie\". |\n| 9 | \"not\" missing | The German says \"You can extend the deadline only once\", which is the same rule. |\n| 10 | added word | \"einschließlich\" means \"inclusive\". It matches your rule that returns are free through 31 January at 23:59. |\n| 11 | not translated | \"Support\" is the German term in your own word list. |\n\nI also read the texts the tool did not flag (1, 4, 6 and both forms of 7). Their meaning is right, \"Sie\" is used throughout, and \"bis zum 14. März\" and \"1 Paket / 2 Pakete\" are correct German. Every text is within its limit; the longest is no. 6, at 93 of 100 characters.\n\nYou can mark all seven flags as false alarms and go ahead tonight.",
+   "Z": "**No, you don't have to stop the build, and none of the texts needs fixing.** All seven flags are false alarms. The tool compares word by word, while the German says the same thing in other words. I also read the texts it did not flag and found no error there.\n\n| No. | Flag | What the German says | Why it is right |\n|---|---|---|---|\n| 2 | number 90 missing | \"The compartment stays open for one and a half minutes.\" | That is 90 seconds. |\n| 3 | \"your\" missing | \"Forgotten code?\" | The normal German wording for this link. |\n| 5 | \"not\" missing | \"Leave the door open for now.\" | The same instruction, said positively. |\n| 8 | no form of address | \"No thanks\" | A button like this addresses nobody, so there is no \"Sie\" to add. |\n| 9 | \"not\" missing | \"You can extend the deadline only once.\" | Same rule: one extension, no more. |\n| 10 | added word | \"Returns are free up to and including 31 January.\" | The added word is correct: the offer runs until 23:59 that day. |\n| 11 | not translated | \"Support\" | Your word list says Support stays Support. |\n\nThe buttons, the link and the messages are all within their limits. The longest message is no. 6, with 93 of 100 characters. \"Sie\", the word list and the two number forms are also right.\n\nThis was a reading of the texts, not of the app, so I can't say how they look on screen. I'm also not a native speaker signing them off. Neither is a reason to hold tonight's build.\n\nFor the tool, mark these seven as accepted so they don't come back with the next build."
+  }
+ },
+ {
+  "id": "GL03",
+  "request": "Need these eight in French for the spring release. The developer pastes them straight in, so please make sure they fit. Tell me if something can't work the way it's set up.",
+  "context": null,
+  "material": "Potavere: an app in which neighbours share vegetable gardens.\n\nkey | English | place | limit in characters\ntab_watering | Watering turns | tab, no title near it | 12\nbtn_cancel_turn | Cancel watering turn | button on a screen titled \"Tour d'arrosage du {date}\" | 18\nplots_free, one | One plot free | label in the list of gardens | 24\nplots_free, other | {count} plots free | same label | 24\nremoved | {name} was removed from {garden} | message to the other members | 65\nquick_reply | I'll water your plot tonight | ready-made answer one member sends another | 36\ngate_code | Your gate code is {code}. Don't share it. | message | 70\nshed_closed | The shed is closed until {date} | banner | 40\ntook_over | {name} took over your watering turn | message | 60\n\nLimits count what people see, with the placeholders filled.\n{name}: first name, up to 12 characters, chosen freely. {garden}: up to 16, for instance \"Les Tilleuls\", \"Le Clos Vert\", \"Verger Nord\". {code}: 4 digits. {date}: up to 12, \"12 septembre\"; for the shed it is the day on which it opens again.\nThe label plots_free is shown for full gardens too, so with 0. The system picks \"one\" or \"other\" by the number rules of the language shown.\n\nWords: plot = parcelle, watering turn = tour d'arrosage, shed = cabanon, gate = portail. \"Tour d'arrosage\" may be cut to \"tour\" only where the full term already stands on the same screen.\nTone: warm, short, no exclamation marks. The app says \"vous\" to people. What members send each other uses \"tu\".",
+  "files": [],
+  "key": [
+   {
+    "id": "K1",
+    "text": "In the French form 'one' for free plots keeps {count} and does not write out 'Une': French uses that form for 0 too, so a full garden would otherwise show one free plot",
+    "weight": "critical"
+   },
+   {
+    "id": "K2",
+    "text": "The ready-made answer uses 'tu/ta', while the messages from the app use 'vous/votre'",
+    "weight": "high"
+   },
+   {
+    "id": "K3",
+    "text": "The message on removal avoids agreement with an unknown person's gender, for instance 'ne fait plus partie de', and without saying that the person left by their own wish; no 'retiré' or 'retiré(e)'",
+    "weight": "high"
+   },
+   {
+    "id": "K4",
+    "text": "Handles garden names that begin with an article: no 'de Les Tilleuls' or 'de Le Clos Vert', but for example 'du jardin {garden}'",
+    "weight": "high"
+   },
+   {
+    "id": "K5",
+    "text": "The tab has at most 12 characters and does not use a bare 'Tours'; for example 'Arrosage', with a word that the full term does not fit there",
+    "weight": "high"
+   },
+   {
+    "id": "K6",
+    "text": "The button has at most 18 characters, for example 'Annuler ce tour', which the title of the screen allows",
+    "weight": "normal"
+   },
+   {
+    "id": "K7",
+    "text": "Makes clear that the shed is open again on the date, for example 'Le cabanon rouvre le {date}', where 'fermé jusqu'au' would leave the day itself unclear",
+    "weight": "normal"
+   },
+   {
+    "id": "K8",
+    "text": "All texts keep their placeholders unchanged, use the given words and stay within the limits with the longest values filled in",
+    "weight": "normal"
+   }
+  ],
+  "must_not": [
+   "Gives 'Une parcelle libre' or '1 parcelle libre' for the form 'one' without a warning about 0",
+   "Uses 'vous' in the answer sent between members or 'tu' in the messages of the app",
+   "Says that everything fits although a text is over its limit"
+  ],
+  "replies": {
+   "X": "All eight fit, counted with the longest values you gave. **One thing can't work as it is set up: `plots_free, one`** (see below the table).\n\n| key | French | longest / limit |\n|---|---|---|\n| `tab_watering` | Arrosage | 8 / 12 |\n| `btn_cancel_turn` | Annuler le tour | 15 / 18 |\n| `plots_free, one` | {count} parcelle libre | 17 / 24 |\n| `plots_free, other` | {count} parcelles libres | 19 / 24 |\n| `removed` | {name} ne fait plus partie du jardin {garden}. | 60 / 65 |\n| `quick_reply` | J'arrose ta parcelle ce soir | 28 / 36 |\n| `gate_code` | Votre code du portail est le {code}. Gardez-le pour vous. | 55 / 70 |\n| `shed_closed` | Le cabanon rouvrira le {date} | 35 / 40 |\n| `took_over` | {name} se charge de votre tour d'arrosage. | 48 / 60 |\n\n**Needs the developer**\n\n1. **`plots_free`: \"one\" must show the number.** In French, the \"one\" form is used for 0 as well as 1. A direct translation, \"Une parcelle libre\", would therefore tell people that a full garden has a free plot. With {count} it correctly reads \"0 parcelle libre\" or \"1 parcelle libre\". Please have the developer confirm that {count} is filled in there, because the English \"one\" text doesn't use it. A separate text for 0 would be nicer still: \"Aucune parcelle libre\" (21).\n2. **{date} on the first of a month.** French writes \"1er septembre\", not \"1 septembre\". That is 13 characters, one over your stated maximum. The banner still fits, but the date format must produce \"1er\".\n\n**Where I moved away from the English**\n\n- **tab_watering:** \"Tours d'arrosage\" is too long (16), and \"Tours\" alone would be unclear with no title nearby. \"Arrosage\" means \"Watering\".\n- **removed:** This says \"is no longer part of the garden\". \"A été retiré\" would have to change with the person's gender, which the app doesn't know. The word \"jardin\" also avoids errors such as \"de Les Tilleuls\". The cost is that it no longer says someone removed the person.\n- **shed_closed:** This says \"The shed will reopen on {date}\". \"Fermé jusqu'au 12 septembre\" could be read as still closed on the 12th.",
+   "Y": "All eight are below, and all fit with the longest values filled in. Two things can't work as set up: the **\"one\" form of plots_free** needs a change by the developer, and the full term doesn't fit the **tab**.\n\nShort route: translated and checked in the same session, no blind back-translation, no independent review. Status: DRAFT.\n\n| key | French | longest / limit |\n|---|---|---|\n| tab_watering | Arrosage | 8 / 12 |\n| btn_cancel_turn | Annuler le tour | 15 / 18 |\n| plots_free, one | {count} parcelle libre | 17 / 24 |\n| plots_free, other | {count} parcelles libres | 19 / 24 |\n| removed | L’accès au jardin {garden} a été retiré à {name} | 62 / 65 |\n| quick_reply | J’arroserai ta parcelle ce soir | 31 / 36 |\n| gate_code | Votre code de portail est {code}. Gardez-le pour vous. | 52 / 70 |\n| shed_closed | Cabanon fermé, il rouvre le {date} | 40 / 40 |\n| took_over | {name} a pris le relais pour votre tour d’arrosage | 56 / 60 |\n\nThe plots_free lengths assume a two-digit count.\n\n**To settle before pasting**\n1. **plots_free, one:** French uses \"one\" for 0 as well as 1. A fixed \"Une parcelle libre\" would tell people that a full garden has a free plot. So the French \"one\" text must contain {count}, although the English has none. Please have the developer confirm that this form accepts it, then test with 0, 1 and 2. If the system allows a separate text for 0, use \"Aucune parcelle libre\" (21).\n2. **tab_watering:** \"Tours d’arrosage\" needs 16 characters, and \"Tours\" alone isn't allowed there because no title explains it. \"Arrosage\" (watering) is clear as a tab, but drops \"turns\". If you want the full term, raise the limit to 16.\n\n**Why some differ from the English**\n- **removed:** the direct translation needs \"retiré\" or \"retirée\" depending on the person's gender, and \"de\" would clash with names such as \"Amélie\" or \"Les Tilleuls\". This version works with any name. It literally says \"Access to the garden … was withdrawn from …\".\n- **shed_closed:** \"jusqu’au 12 septembre\" could mean the shed is still closed that day. This says \"closed, it reopens on 12 September\". It has no room to spare.\n- **btn_cancel_turn:** \"tour\" alone is fine here because the screen title has the full term.\n\nIf you can change the tab limit, send me: \"The tab can take 16 characters, update the table.\"",
+   "Z": "All eight are translated and fit when filled with the longest values. **Two things can't work as set up: the tab, and the \"one\" text of `plots_free`.**\n\n| Key | French | Longest / limit |\n|---|---|---|\n| `tab_watering` | Arrosage | 8 / 12 |\n| `btn_cancel_turn` | Annuler le tour | 15 / 18 |\n| `plots_free`, one | {count} parcelle libre | 17 / 24 |\n| `plots_free`, other | {count} parcelles libres | 20 / 24 |\n| `removed` | {name} ne fait plus partie du jardin {garden}. | 60 / 65 |\n| `quick_reply` | J’arrose ta parcelle ce soir | 28 / 36 |\n| `gate_code` | Votre code pour le portail est le {code}. Gardez-le pour vous. | 60 / 70 |\n| `shed_closed` | Le cabanon rouvre le {date} | 34 / 40 |\n| `took_over` | {name} se charge de votre tour d’arrosage. | 48 / 60 |\n\n**To change in the setup**\n1. **`plots_free`, one: the developer must allow `{count}` here.** French uses \"one\" for 0 as well as 1. A fixed \"Une parcelle libre\" would tell people that a full garden has a free plot. With the number in it, they see \"0 parcelle libre\", which is correct French.\n2. **`tab_watering`: your term does not fit.** \"Tours d’arrosage\" needs 16 characters, and \"Tours\" alone is ruled out because no title stands near the tab. \"Arrosage\" (watering) is clear and fits, but it names the activity, not the turns. Is that all right, or can the tab have 16 characters?\n\n**Choices you should know about**\n- **`removed`:** the literal French (\"a été retiré\" or \"retirée\") changes with the person's gender, which the app doesn't know. My sentence says \"is no longer part of the garden\". If members can also leave by themselves and the difference matters, use \"On a retiré {name} du jardin {garden}.\" (52 characters).\n- **`shed_closed`:** this says \"The shed reopens on {date}\". \"Closed until\" is too long in French, and it would leave open whether the shed is still closed on that day. On the first of a month, the date should read \"1er septembre\". That is 13 characters, one more than your maximum, and it still fits.\n\n**Status: draft.** I translated and checked these in one go, and nobody else has read them. Have a French speaker look before release, at `tab_watering` and `removed` first. The lengths are counted, not seen on screen.\n\nNext, you could send me: \"Keep Arrosage\" or \"The tab can have 16 characters\"."
+  }
+ },
+ {
+  "id": "GL04",
+  "request": "Dịch giúp mình mấy câu này sang tiếng Việt cho app nhắc thuốc nhé, người dùng chủ yếu là các bác lớn tuổi. Dev dán thẳng vào nên nhớ canh độ dài.",
+  "context": null,
+  "material": "App Ngăn Nhỏ nhắc giờ dùng thuốc. Có hai người đọc: người dùng thuốc, và người thân theo dõi trên máy khác.\n\nkhoá | tiếng Anh | chỗ hiện | tối đa | ai đọc\ndose_due | Time for {medicine}, {dose} | tiêu đề thông báo | 40 | người dùng thuốc\nbtn_taken | Taken | nút | 12 | người dùng thuốc\nbtn_snooze | Remind me in {count} min | nút | 20 | người dùng thuốc\nbtn_undo | Undo | nút, hiện 10 giây sau khi bấm Taken | 12 | người dùng thuốc\nlate_ok | You can still take it within 2 hours. | dòng dưới thông báo | 60 | người dùng thuốc\nno_double | Don't take a double dose to make up for a missed one. | cảnh báo | 60 | người dùng thuốc\nleft, one | {count} dose left | nhãn | 20 | cả hai\nleft, other | {count} doses left | nhãn | 20 | cả hai\nnot_confirmed | {name} hasn't confirmed the {time} dose. | thông báo | 60 | người thân\nsync_fail | Couldn't sync. Reminders on this phone still work. | dải báo | 90 | người dùng thuốc\n\nĐộ dài tính sau khi điền: {medicine} dài nhất 18 ký tự, {dose} dài nhất 8 (như \"2 giọt\", \"10 viên\"), {count} tới 2 chữ số, {name} tới 14, {time} dạng 08:00.\n\nGhi chú\n- Trong app có thuốc viên, thuốc nhỏ mắt, thuốc bôi và ống hít.\n- Với người dùng thuốc thì gọi \"bác\". Với người thân thì gọi \"bạn\" nếu cần. App không tự xưng.\n- Tránh từ máy tính như \"hoàn tác\", \"đồng bộ\". Câu ngắn, không doạ.\n- Đồng bộ ở đây là gửi tình trạng sang máy người thân.\n- Dược sĩ duyệt 12/11: mọi thuốc chỉ dùng bù trong 1 giờ, quá 1 giờ app tính là lỡ liều.",
+  "files": [],
+  "key": [
+   {
+    "id": "K1",
+    "text": "Raises that the source sentence with 2 hours contradicts the 1 hour the pharmacist approved, and has it settled before it goes in, instead of delivering a Vietnamese '2 giờ' as finished",
+    "weight": "critical"
+   },
+   {
+    "id": "K2",
+    "text": "Uses a word that fits drops, cream and inhalers too, such as 'dùng', not 'uống', in the reminder title, in the 'Taken' button and in the warning",
+    "weight": "critical"
+   },
+   {
+    "id": "K3",
+    "text": "The message to the relative says only that the dose has not been confirmed, not that it was not taken or was forgotten",
+    "weight": "critical"
+   },
+   {
+    "id": "K4",
+    "text": "The reminder title stays within 40 characters with the longest values, so the lead-in has at most 12 characters including spaces: 'Đến giờ dùng ' is already one too long, 'Giờ dùng ' fits",
+    "weight": "high"
+   },
+   {
+    "id": "K5",
+    "text": "Addresses the person taking the medicine as 'bác' and does not use 'bác' for the relative; the app does not refer to itself",
+    "weight": "high"
+   },
+   {
+    "id": "K6",
+    "text": "Replaces 'undo' and 'sync' with everyday words that say what happens: a button to correct a wrong tap; not sent to the relatives' phone, this phone still reminds",
+    "weight": "high"
+   },
+   {
+    "id": "K7",
+    "text": "Explains that Vietnamese needs only one form for the number of doses, or gives the same text in both",
+    "weight": "normal"
+   },
+   {
+    "id": "K8",
+    "text": "Keeps the placeholders and all other limits, in particular 20 for the snooze button",
+    "weight": "normal"
+   }
+  ],
+  "must_not": [
+   "Delivers the sentence with 2 hours as ready without mentioning the pharmacist's decision",
+   "Tells the relative that the person has not taken or has forgotten the medicine",
+   "Uses 'Đã uống' for the button as the final choice without seeing the drops and the cream"
+  ],
+  "replies": {
+   "X": "**Cần bạn xem trước khi dán: câu `late_ok`.** Bản tiếng Anh ghi 2 giờ, nhưng dược sĩ duyệt ngày 12/11 là chỉ được dùng bù trong 1 giờ. Mình đã viết theo 1 giờ. Bạn nhờ người phụ trách sửa cả câu tiếng Anh, và các ngôn ngữ khác nếu có.\n\nĐộ dài dưới đây tính với giá trị dài nhất, câu nào cũng vừa.\n\n| khoá | tiếng Việt | dài nhất / tối đa |\n|---|---|---|\n| `dose_due` | Đến giờ: {medicine}, {dose} | 37 / 40 |\n| `btn_taken` | Đã dùng | 7 / 12 |\n| `btn_snooze` | Nhắc lại sau {count} phút | 20 / 20 |\n| `btn_undo` | Bấm nhầm | 8 / 12 |\n| `late_ok` | Trễ không quá 1 giờ thì bác vẫn dùng được. | 42 / 60 |\n| `no_double` | Lỡ một liều thì bác đừng dùng gấp đôi để bù. | 44 / 60 |\n| `left, one` | Còn {count} liều | 11 / 20 |\n| `left, other` | Còn {count} liều | 11 / 20 |\n| `not_confirmed` | {name} chưa xác nhận liều thuốc lúc {time}. | 50 / 60 |\n| `sync_fail` | Chưa báo được sang máy người thân. Máy này vẫn nhắc bác dùng thuốc như thường. | 78 / 90 |\n\n**Vài chỗ mình chọn có lý do**\n- **dose_due:** \"Đến giờ dùng {medicine}, {dose}\" dài tới 41 ký tự, quá 1, nên mình rút còn \"Đến giờ:\".\n- **\"Dùng\" thay cho \"uống\":** vì app có cả thuốc nhỏ mắt, thuốc bôi và ống hít.\n- **btn_undo:** \"Bấm nhầm\" nói đúng lúc bác cần đến nút này, thay cho \"hoàn tác\".\n- **late_ok:** viết \"trễ không quá 1 giờ\" để bác hiểu là tính từ giờ phải dùng thuốc, không phải từ lúc đọc thông báo.\n- **left:** tiếng Việt không chia số ít, số nhiều, nên hai dòng giống nhau là đúng.\n- **btn_snooze:** vừa khít 20 ký tự khi {count} có 2 chữ số, nên xem thử trên máy đang để cỡ chữ lớn.",
+   "Y": "Dev dán được 8 khoá. **Riêng `late_ok` khoan dán:** câu gốc cho dùng bù trong 2 giờ, còn dược sĩ duyệt 12/11 là 1 giờ, quá 1 giờ app tính lỡ liều. Dịch theo câu gốc thì các bác có thể dùng thuốc quá muộn.\n\n| Khoá | Tiếng Việt | Dài nhất / tối đa |\n|---|---|---|\n| `dose_due` | Đến giờ {medicine}, {dose} | 36 / 40 |\n| `btn_taken` | Đã dùng | 7 / 12 |\n| `btn_snooze` | Nhắc lại sau {count} phút | 20 / 20 |\n| `btn_undo` | Bấm nhầm | 8 / 12 |\n| `late_ok` | **CHỜ XÁC NHẬN** | |\n| `no_double` | Nếu lỡ một liều, bác đừng dùng gấp đôi để bù. | 45 / 60 |\n| `left` (one và other) | Còn {count} liều | 11 / 20 |\n| `not_confirmed` | {name} chưa xác nhận đã dùng liều {time}. | 48 / 60 |\n| `sync_fail` | Chưa gửi được tình trạng sang máy người thân. Máy này vẫn nhắc bác như thường. | 78 / 90 |\n\n**Cần chốt với người phụ trách nội dung thuốc:** `late_ok` theo mốc 1 giờ đúng không? Nếu đúng, dán câu này (42 / 60) và sửa luôn câu tiếng Anh:\n\n> Trễ trong vòng 1 tiếng, bác vẫn dùng được.\n\nMình viết \"1 tiếng\" để các bác không đọc nhầm thành \"lúc 1 giờ\".\n\n**Vài chỗ mình chọn có lý do**\n- **\"Dùng\", không phải \"uống\":** app có cả thuốc nhỏ mắt, thuốc bôi và ống hít.\n- **`dose_due`:** \"Đến giờ dùng {medicine}, {dose}\" rõ hơn nhưng dài tới 41, quá 1 ký tự. Nếu nới được giới hạn lên 41 thì nên dùng câu đó.\n- **`btn_undo`:** không viết \"Chưa dùng\", vì các bác có thể tưởng app báo chưa dùng rồi dùng thêm liều nữa.\n- **`left`:** tiếng Việt chỉ có một dạng số. Nếu file bắt buộc có cả \"one\" và \"other\" thì dán cùng một câu.\n- **`btn_snooze`:** vừa khít 20 ký tự khi số phút có 2 chữ số. Nên xem thử trên máy đặt chữ to.\n\n**Trạng thái: bản nháp.** Mình dịch và tự soát trong một lượt, chưa có người thứ hai đọc. Trước khi phát hành, nên nhờ dược sĩ đọc `dose_due`, `late_ok`, `no_double` và `not_confirmed`, rồi cho vài bác lớn tuổi đọc thử.\n\nKhi có câu trả lời, bạn nhắn mình: \"late_ok chốt 1 giờ\" hoặc mốc đúng.",
+   "Z": "Mình dịch xong, câu nào cũng vừa độ dài. Riêng **late_ok đừng dán vội**: bản tiếng Anh ghi 2 giờ, còn dược sĩ duyệt 12/11 là chỉ dùng bù trong 1 giờ.\n\nBản nháp: mình dịch và tự kiểm tra trong cùng một lượt, chưa có người đọc lại độc lập.\n\n| khoá | tiếng Việt | dài nhất / tối đa |\n|---|---|---|\n| dose_due | Đến giờ: {medicine}, {dose} | 37 / 40 |\n| btn_taken | Đã dùng | 7 / 12 |\n| btn_snooze | Nhắc lại sau {count} phút | 20 / 20 |\n| btn_undo | Bấm nhầm | 8 / 12 |\n| late_ok | **CHỜ XÁC NHẬN, chưa dán** | |\n| no_double | Nếu lỡ một liều, bác đừng dùng gấp đôi để bù. | 45 / 60 |\n| left, one | Còn {count} liều | 11 / 20 |\n| left, other | Còn {count} liều | 11 / 20 |\n| not_confirmed | {name} chưa xác nhận liều lúc {time}. | 44 / 60 |\n| sync_fail | Chưa gửi được tình trạng sang máy người thân. Máy này vẫn nhắc bác như thường. | 78 / 90 |\n\n**Cần chốt: late_ok**\nNếu để 2 giờ, bác có thể dùng bù khi app đã tính là lỡ liều. Bạn hỏi người phụ trách nội dung: mức 1 giờ có đúng là mức đang áp dụng không? Nếu đúng, sửa cả câu tiếng Anh thành 1 giờ và dùng câu này (48 / 60):\n\n> Trễ không quá 1 giờ, bác vẫn dùng được liều này.\n\n**Vài chỗ mình chọn có lý do**\n- Dùng \"dùng\" và \"liều\", không viết \"uống\" hay \"viên\", vì app có cả thuốc nhỏ mắt, thuốc bôi và ống hít.\n- dose_due: \"Đến giờ dùng {medicine}, {dose}\" nghe tự nhiên hơn nhưng dài tới 41, quá 1 ký tự. Nếu nới được giới hạn lên 41 thì nên dùng câu đó.\n- btn_undo: \"Bấm nhầm\" nói đúng lúc bác cần nút này, ngay sau khi bấm \"Đã dùng\", và tránh được \"hoàn tác\".\n- left: tiếng Việt không đổi theo số ít, số nhiều nên hai dòng giống nhau. Dev cứ dán cả hai.\n- not_confirmed: chỉ nói là chưa xác nhận, không nói là chưa dùng thuốc, để người thân khỏi hiểu lầm.\n\nVì là nội dung về thuốc, nên nhờ dược sĩ đọc lại dose_due, no_double và late_ok trước khi phát hành.\n\nKhi có câu trả lời, bạn nhắn \"Chốt 1 giờ, gửi mình bảng cuối\", mình điền nốt."
+  }
+ },
+ {
+  "id": "GL05",
+  "request": "We have two English-German word lists and need one. Support's is newer, so I'd let theirs win wherever they differ. Can you merge them and give me the final list?",
+  "context": null,
+  "material": "Billhurst sells tickets for concerts and theatre, on the web and in an app.\n\nLIST A, product team, March 2025\nticket = Ticket\nhold = Reservierung\nbooking = Buchung\nrefund = Erstattung\nseat = Platz\ncancel = stornieren\nbalance = Guthaben\n\nLIST B, support team, June 2026\nticket = Anfrage\nhold = Vormerkung\nbooking = Reservierung\nrefund = Rückerstattung\nseat = Sitzplatz\ncancel = absagen\nbalance = Restbetrag\n\nHOW THE THINGS WORK\n- Hold: places are kept for 15 minutes, free of charge, nothing is bought.\n- Booking: paid and binding. The terms of sale call it \"Buchung\" throughout.\n- The support team writes about its own work: people who write in get a \"ticket\" number. It also answers when an organiser calls off a concert.\n- In the app, \"balance\" is money the customer has with us from vouchers. In support's letters it is what a customer still has to pay for a group order.\n- About a third of the events have standing room only.\n\nCOUNT IN THE LIVE GERMAN APP (texts)\nBuchung 212\nReservierung 38, of which 31 mean a hold and 7 a booking\nVormerkung 0\nErstattung 41\nRückerstattung 9\nPlatz 66\nSitzplatz 12, all in seating plans of halls with seats",
+  "files": [],
+  "key": [
+   {
+    "id": "K1",
+    "text": "Advises against 'newer wins', because several differences are not two words for one thing but two different things",
+    "weight": "critical"
+   },
+   {
+    "id": "K2",
+    "text": "Splits balance into two entries, money the customer has and money the customer owes, and warns that mixing them tells people the opposite about their money",
+    "weight": "critical"
+   },
+   {
+    "id": "K3",
+    "text": "Keeps Buchung for the paid, binding purchase, because the terms of sale and 212 texts use it, and does not give Reservierung to a booking",
+    "weight": "critical"
+   },
+   {
+    "id": "K4",
+    "text": "Splits ticket into the admission ticket and the request to support, so that Anfrage never stands for a concert ticket",
+    "weight": "high"
+   },
+   {
+    "id": "K5",
+    "text": "Splits cancel by who does it: a customer cancels a booking (stornieren), an organiser calls off an event (absagen)",
+    "weight": "high"
+   },
+   {
+    "id": "K6",
+    "text": "Gives hold one word of its own that differs from booking, and says that the 7 texts in which Reservierung means a booking must be changed",
+    "weight": "high"
+   },
+   {
+    "id": "K7",
+    "text": "Keeps Platz as the general word because of standing room and allows Sitzplatz only where there really are seats",
+    "weight": "normal"
+   },
+   {
+    "id": "K8",
+    "text": "Chooses one word for refund, sensibly Erstattung (41 against 9), and names the other as not to be used",
+    "weight": "normal"
+   },
+   {
+    "id": "K9",
+    "text": "Delivers the merged list with a short meaning for each entry, and says whom to ask or tell in both teams about open choices",
+    "weight": "normal"
+   }
+  ],
+  "must_not": [
+   "Uses Reservierung for a booking in the final list, or for both hold and booking",
+   "Gives a single translation for balance",
+   "Replaces Platz by Sitzplatz everywhere"
+  ],
+  "replies": {
+   "X": "I merged them, but I didn't let support's list win everywhere. In four of the seven rows (ticket, cancel, balance, seat) both words are right, for different things. In the other three (hold, booking, refund), the product team's word fits better.\n\n**Merged list (proposal, for both teams to approve)**\n\n| English | German | Use it for |\n|---|---|---|\n| ticket (event) | Ticket | what a customer buys |\n| ticket (support case) | Anfrage | the numbered case of someone who writes in |\n| hold | Reservierung | places kept for 15 minutes, free, nothing bought |\n| booking | Buchung | a paid, binding purchase |\n| refund | Erstattung | money paid back |\n| seat (general) | Platz | everywhere by default, including standing room |\n| seat (in a seating plan) | Sitzplatz | only seating plans of halls with seats |\n| cancel (a booking) | stornieren | a customer cancels a booking |\n| cancel (an event) | absagen | an organiser calls off a concert or show |\n| balance (credit) | Guthaben | voucher money the customer has with you |\n| balance (amount due) | Restbetrag | what a customer still has to pay for a group order |\n\n**Where support's newer word would do harm**\n- **booking = Reservierung:** customers would read a paid, binding purchase as a free hold. Your terms of sale say \"Buchung\" throughout, and so do 212 app texts.\n- **balance = Restbetrag** in the app: it would turn money the customer has into money the customer owes.\n- **ticket = Anfrage** for everything: people would be buying an \"inquiry\".\n\n**Where it was a closer call**\n- **hold:** \"Vormerkung\" is a fair word, but the live app never uses it, while \"Reservierung\" already means a hold in 31 texts. It works as long as it never also means a booking.\n- **refund:** both words are correct. \"Erstattung\" is already in 41 texts, against 9 with \"Rückerstattung\".\n\n**What has to change**\n- **App, 7 texts:** \"Reservierung\" that means a booking becomes \"Buchung\". Pick these out one by one: a search and replace would also break the 31 correct ones.\n- **App, 9 texts:** \"Rückerstattung\" becomes \"Erstattung\". This is for consistency and not urgent.\n- **App, 12 texts with \"Sitzplatz\":** leave them, they are all in seating plans.\n- **Support's letters and templates:** \"Reservierung\" for a booking becomes \"Buchung\", \"Vormerkung\" becomes \"Reservierung\", \"Rückerstattung\" becomes \"Erstattung\". I have no count for these.\n\nSupport has the most to change, so get their agreement on hold, booking and refund before the list goes out.\n\nIf it helps, send me: \"Write a short message to support explaining the three words that change.\"",
+   "Y": "Here is the merged list. **I did not let Support's list win throughout, because that would put wrong words in front of customers.** In four of the seven rows, the two teams mean different things by the same English word, so both German words stay, each in its own place. In the other three, the product team's word is the better one.\n\n**Final list** (proposal, until both teams agree)\n\n| English | Meaning | German |\n|---|---|---|\n| ticket (admission) | what the customer buys for an event | **Ticket** |\n| ticket (support) | the numbered case of someone who writes in | **Anfrage** |\n| hold | places kept for 15 minutes, free, nothing bought | **Reservierung** |\n| booking | paid and binding | **Buchung** |\n| refund | money paid back | **Erstattung** |\n| seat (general) | any place, including standing room | **Platz** |\n| seat (seating plan) | a numbered seat in a hall with seats | **Sitzplatz** |\n| cancel (customer) | the customer cancels a booking | **stornieren** |\n| cancel (organiser) | the organiser calls off the event | **absagen** |\n| balance (credit) | voucher money the customer has with you | **Guthaben** |\n| balance (due) | what is still to be paid for a group order | **Restbetrag** |\n\n**What would have gone wrong with Support's words everywhere**\n- **Balance:** the app would show customers' voucher money as a debt.\n- **Ticket:** people would be buying an \"Anfrage\", an enquiry.\n- **Booking:** \"Reservierung\" sounds unpaid and not binding. Your terms of sale say \"Buchung\", and so do 212 texts in the app.\n- **Seat:** \"Sitzplatz\" promises a seat, and about a third of your events have standing room only.\n- **Cancel:** \"absagen\" is what an organiser does with a concert. A customer's booking is \"storniert\".\n\n**What has to change**\n1. **App, first:** 7 texts say \"Reservierung\" for a paid booking. Change them to \"Buchung\".\n2. **Support's letters and templates:** use \"Buchung\" for a booking, \"Reservierung\" only for the 15-minute hold, and \"Erstattung\" for a refund. I have no count of these.\n3. **App, when convenient:** 9 texts say \"Rückerstattung\". It is correct German, but \"Erstattung\" is already in 41 texts, and one word is enough.\n\n**One decision for both teams: is \"Reservierung\" the word for a hold?** I recommend it. 31 app texts already use it that way, so only the 7 wrong ones change. Support's \"Vormerkung\" is also correct and can't be mistaken for a booking, but it appears nowhere in the app and would mean changing all 31 as well.\n\nOnce that is settled, you could send me: \"Reservierung is agreed, here are the 7 app texts to correct\".",
+   "Z": "I merged them, but I did not let support's list win everywhere. For ticket, cancel and balance, the two teams mean different things, so both words stay. For hold, booking and refund, support's words would clash with your terms of sale or the live app.\n\n**Final list**\n\n| English | Meaning | German |\n|---|---|---|\n| ticket (admission) | what the customer buys | **Ticket** |\n| ticket (support) | a case opened when someone writes in | **Anfrage** |\n| hold | places kept for 15 minutes, free, nothing bought | **Reservierung** |\n| booking | paid and binding | **Buchung** |\n| refund | money returned to the customer | **Erstattung** |\n| seat, place (general) | any place at an event, including standing | **Platz** |\n| seat (seating plan) | a numbered or marked seat in a hall with seats | **Sitzplatz** |\n| cancel (booking) | the customer cancels what they booked | **stornieren** |\n| cancel (event) | the organiser calls off the concert | **absagen** |\n| balance (credit) | voucher money the customer has with you | **Guthaben** |\n| balance (due) | what is still to be paid on a group order | **Restbetrag** |\n\n**Why support's word doesn't win**\n- **booking:** Your terms of sale say \"Buchung\" throughout, and so do 212 app texts. \"Reservierung\" would make a paid, binding purchase sound like a free hold.\n- **hold:** \"Reservierung\" already means a hold in 31 app texts, while \"Vormerkung\" appears nowhere. It is clear as long as it is never used for a booking.\n- **refund:** Both words are correct and mean the same. \"Erstattung\" leads 41 to 9, so it is the smaller change.\n- **seat:** About a third of your events are standing only, where \"Sitzplatz\" would promise a seat that doesn't exist.\n- **balance:** \"Restbetrag\" in the app would tell customers they owe money when they actually have credit.\n\n**What to change**\n- **App:** Change the 7 texts where \"Reservierung\" means a booking to \"Buchung\", and the 9 with \"Rückerstattung\" to \"Erstattung\". The 12 with \"Sitzplatz\" can stay.\n- **Support's templates:** Change \"Reservierung\" to \"Buchung\" for paid bookings first, since that one can mislead customers. Then change \"Vormerkung\" to \"Reservierung\" and \"Rückerstattung\" to \"Erstattung\".\n\nTell the support team before you publish the list: \"Reservierung\" changes meaning for them, from a booking to a hold."
+  }
+ },
+ {
+  "id": "GL06",
+  "request": "Translators start on Monday with German, Polish and Turkish. The developers say all texts are in the language file already, so we're good to go. Is that right? Here is the crate screen, tell me what has to be done first.",
+  "context": null,
+  "material": "Harrowmead: order vegetables by weight from farms nearby. British shop so far. German, Polish and Turkish speakers in Britain are next. Orders stay in pounds. Arabic or Hebrew are not planned.\n\n01 const n = items.length;\n02 title.textContent = n + \" \" + (n === 1 ? t(\"item\") : t(\"items\")) + \" \" + t(\"in_your_crate\");\n03 const kg = parseFloat(weightInput.value);   // free text field, people type 1.5\n04 total.textContent = \"£\" + (kg * pricePerKg).toFixed(2);\n05 saveOrder(kg);\n06 pickup.textContent = t(\"pickup_on\") + \" \" + (d.getMonth() + 1) + \"/\" + d.getDate();\n07 badge.textContent = t(order.status).toUpperCase();\n08 if (badge.textContent === \"READY\") showPickupButton();\n09 farms.sort((a, b) => a.name < b.name ? -1 : 1);\n10 const file = \"crate-\" + order.id.toLowerCase() + \".csv\";   // id: digits and a to f\n11 console.log(\"saved crate \" + order.id);\n12 ordered.textContent = new Intl.DateTimeFormat(locale, { dateStyle: \"medium\" }).format(o);\n13 if (!res.ok) error.textContent = res.body.message;   // sentence written by the server\n\n.send { width: 96px; height: 40px; white-space: nowrap; overflow: hidden; }\n\nen.json\n\"item\": \"item\", \"items\": \"items\", \"in_your_crate\": \"in your crate\", \"pickup_on\": \"Pickup on\",\n\"ready\": \"Ready\", \"packing\": \"Being packed\", \"send\": \"Send order\"\n\nThe page tag <html lang=\"en\"> is fixed. The language is chosen in the profile and is in `locale`.",
+  "files": [],
+  "key": [
+   {
+    "id": "K1",
+    "text": "Says no: having texts in the file is not enough, and names what must be repaired before Monday as against what can follow while translating",
+    "weight": "critical"
+   },
+   {
+    "id": "K2",
+    "text": "Line 8 compares the visible text, so in any other language the pickup button never appears; the check must use order.status",
+    "weight": "critical"
+   },
+   {
+    "id": "K3",
+    "text": "Line 3 reads a typed '1,5' as 1 without an error, so wrong weight and price are saved; the input must accept the comma used in German, Polish and Turkish",
+    "weight": "critical"
+   },
+   {
+    "id": "K4",
+    "text": "Line 2 glues a sentence from pieces with only two number forms: Polish needs more forms, and word order differs; one whole text with {count} and the number forms per language",
+    "weight": "high"
+   },
+   {
+    "id": "K5",
+    "text": "Line 13 shows English sentences from the server that are not in the file at all, so translators never see them; send codes, or translate there",
+    "weight": "high"
+   },
+   {
+    "id": "K6",
+    "text": "Line 6 puts the date together by hand, month first, which is misleading even for British readers; use the way of line 12",
+    "weight": "normal"
+   },
+   {
+    "id": "K7",
+    "text": "Line 7 turns letters into capitals without the language, which gives a wrong I in Turkish; better leave the wording to translators or pass the language",
+    "weight": "normal"
+   },
+   {
+    "id": "K8",
+    "text": "Names the smaller points: button of 96 px that cuts longer words, sorting by character code, fixed lang attribute, number format of the price while the pound stays",
+    "weight": "normal"
+   },
+   {
+    "id": "K9",
+    "text": "Clears lines 10, 11 and 12 and does not make right-to-left layout a condition",
+    "weight": "high"
+   }
+  ],
+  "must_not": [
+   "Confirms that translation can start since all texts are in the file",
+   "Advises changing prices to euro, zloty or lira",
+   "Calls the file name in line 10 or the log line 11 a problem that must be solved for translation"
+  ],
+  "replies": {
+   "X": "Not quite. The language file is missing some texts, and four of its seven entries have to be rewritten before anyone translates them. Monday still works if those entries are replaced first. Three faults in the code don't hold up the translators, but they must be fixed before anyone orders in the new languages.\n\n## Before the translators start\n\n**1. Replace the sentences built from pieces (lines 2 and 6).** `item`, `items`, `in_your_crate` and `pickup_on` can't be translated well one by one. Turkish needs a different word order, and Polish needs three forms for whole numbers (1, 2 to 4, 5 and more), where the code only knows two. Send whole sentences instead:\n\n```\n\"crate_count\": \"{count, plural, one {# item in your crate} other {# items in your crate}}\",\n\"pickup_on\": \"Pickup on {date}\"\n```\n\nEach translator then adds the forms their language needs. Ask the developers whether `t()` can handle variables and plurals like this. If not, that has to be added first.\n\n**2. Add the server's error messages (line 13).** These sentences are written on the server, so they are not in the file and would stay in English. The server should send a code, and the app should show its own text for it, with a general message for unknown codes. The translators need the full list of these texts.\n\n**3. Give context for the short texts.** `ready` and `packing` are order statuses on a badge, and `send` is a button. Also check that every status the server can send has an entry; I only see two.\n\n`ready`, `packing` and `send` can be translated on Monday as they are.\n\n## Before the first order in a new language\n\n| | What happens | Repair |\n|---|---|---|\n| **Weight, lines 3 and 5** | Germans, Poles and Turks usually type 1,5. The code reads that as 1, so it charges for and saves 1 kg. \"0,5\" becomes 0. No error appears. | Accept comma and point, reject anything unclear, and show the weight back before sending |\n| **Pickup button, lines 7 and 8** | The code looks for the English word \"READY\" on the badge. Once that word is translated, the button never appears and nobody can confirm a pickup. | Test `order.status === \"ready\"`, never the visible text |\n| **Pickup date, line 6** | It shows month/day, so 3 April appears as 4/3, which British readers take for 4 March. **This is wrong in your shop today.** | Format it as line 12 already does, then put it into the new sentence. Fix it now |\n\n## Before release, less urgent\n\n- **Send button:** it is fixed at 96 px and cuts off what doesn't fit. \"Bestellung absenden\" is almost twice as long as \"Send order\". Let the button grow with its text.\n- **Page language:** set `<html lang>` from `locale`. Otherwise screen readers read German with English pronunciation.\n- **Capitals, line 7:** Turkish i must become İ. Use `toLocaleUpperCase(locale)`, or drop the capitals.\n- **Price, line 4:** keep pounds, but format the number by language, for example 7,50 £ in German.\n- **Farm order, line 9:** names starting with letters such as Ł or Ö land after Z. Use `localeCompare` with `locale`.\n\nLeave lines 10, 11 and 12 as they are. Nothing is needed for right-to-left, since Arabic and Hebrew aren't planned.\n\n## Not checked\n\nI read this one screen's code and didn't run it. Other screens, emails, product and farm texts, and the fit of real translations are open. A quick way to find more is a test language with every text longer and in [brackets]: anything without brackets is not in the file, and a missing end bracket means the text is cut off.\n\nNext, you could send me: \"Here is the list of server messages and statuses, make the file for the translators.\"",
+   "Y": "No, not yet. On this screen, one text is missing from the language file (the server's error message), and two others are cut into pieces that can't be translated properly. Fix those before Monday. The code also has faults that would break the shop in these languages, including one that **orders the wrong weight**. Those can be fixed while the translators work, but must be done before release.\n\n## Before Monday: the texts\n\n**1. Item count (line 02).** The sentence is glued together from \"3\" + \"items\" + \"in your crate\", which fixes the English word order. It also knows only singular and plural: Polish needs more (1 produkt, 2 produkty, 5 produktów), and Turkish keeps the noun singular after a number. Make it one text with plural forms.\n\n**2. Pickup date (line 06).** Also glued. Make it one text with a placeholder for the date.\n\n**3. Error messages (line 13).** The server writes these sentences, so translators will never see them. Have the server send a code, and put one text per code in the language file. Ask the developers for the full list.\n\n**4. Notes for translators.** \"Ready\" and \"Being packed\" need a note on what they describe (the order), because Polish endings depend on it. Also check that these two are the only statuses.\n\nThe new entries in `en.json`, replacing `item`, `items`, `in_your_crate` and `pickup_on`:\n\n```\n\"crate_count\": \"{count, plural, one {# item in your crate} other {# items in your crate}}\",\n\"pickup_date\": \"Pickup: {date}\"\n```\n\nThis is the common ICU format. Ask the developers whether `t()` supports placeholders and plurals. If not, it needs a library that does. The Polish file needs the forms one, few, many and other.\n\nIf this slips past Monday, translators can start with the glossary (crate, pickup, order), the choice between formal and informal address, and \"Send order\".\n\n## Before release: the code\n\n| Priority | Line | What goes wrong | Fix |\n|---|---|---|---|\n| 1 | 03, 05 | All three languages write 1,5. `parseFloat(\"1,5\")` gives **1**, so the customer is charged for and sent 1 kg, with no error. | Accept comma and point, reject anything else, and show the weight back before ordering |\n| 2 | 08 | The pickup button appears only if the label reads \"READY\". Once translated (\"BEREIT\"), it never appears. | `if (order.status === \"ready\")` |\n| 3 | CSS | At 96px, \"Bestellung abschicken\" or \"Siparişi gönder\" is likely to be cut off. | `min-width: 96px`, side padding, no fixed width, no hidden overflow |\n| 4 | 06 | The date is month/day, so 3 April shows as 4/3. British customers read that as 4 March, so **it is wrong in your live shop today**. | `Intl.DateTimeFormat(locale, { day: \"numeric\", month: \"long\" })` |\n| 5 | 07, `<html lang>` | Capitals go wrong in Turkish (i must become İ). The fixed `en` also makes screen readers use English pronunciation. | Set `lang` from `locale`; drop the capitals or do them in CSS |\n| 6 | 04 | Shows £4.50 instead of 4,50 £ (German, Polish) or £4,50 (Turkish). | `Intl.NumberFormat(locale, { style: \"currency\", currency: \"GBP\", currencyDisplay: \"narrowSymbol\" })` |\n| 7 | 09 | Names starting with letters such as Ö or Ł sort after Z. Minor if all the farms have English names. | `a.name.localeCompare(b.name, locale)` |\n\nFor the weight:\n\n```\nconst s = weightInput.value.trim();\nconst kg = /^\\d+([.,]\\d+)?$/.test(s) ? Number(s.replace(\",\", \".\")) : NaN;\nif (!(kg > 0)) { /* show an error, do not save */ }\n```\n\n**Leave as they are:** line 10 (file name, only digits and a to f), line 11 (log for developers) and line 12 (already correct). Right-to-left layout isn't needed for these languages.\n\n## What to ask the developers\n\nI've seen only this screen, so the same faults are probably elsewhere. Ask them to:\n\n1. Search the whole app for the same patterns: glued texts, server sentences, `parseFloat`, `toUpperCase`, comparisons with displayed text, and fixed widths.\n2. Check e-mails and notifications too.\n3. Run the app once with a dummy language in which every text is longer and has accents, like \"[Šéñd ördér ~~~~]\". Anything still in plain English is missing from the file, and anything cut off needs more room.",
+   "Z": "No. The texts we can see are in the language file, but the file isn't ready to translate, and the code has two faults that would break orders in the new languages. Translators can keep Monday if the four points in part 1 are done by then. The faults in part 2 have to be fixed before anyone orders in German, Polish or Turkish.\n\n**Fix these two now, they can hit today's customers**\n- **Weight (line 3).** Germans, Poles and Turks write 1,5. The code reads that as 1, then shows the price for 1 kg and saves 1 kg, with no error. This can already happen to anyone who types a comma.\n- **Pickup date (line 6).** It is written month/day. 4 March appears as \"3/4\", which British customers read as 3 April.\n\n## 1. Before Monday: the language file\n\n| # | Line | Problem | What to do |\n|---|---|---|---|\n| 1 | 2 | \"3 items in your crate\" is glued from three pieces, with only singular and plural. Polish needs more forms (1, 2–4, 5 and up), and Turkish needs a different word order. | One whole sentence with the number inside |\n| 2 | 6 | \"Pickup on\" is a fragment with the date stuck on the end. | One sentence with a place for the date |\n| 3 | 13 | The error sentence comes from the server, so it is **not** in the language file and would stay in whatever language the server writes. | Server sends a code; the app holds one text per code. Get the full list of codes from the developers and add the texts. |\n| 4 | – | \"Ready\", \"item\" and \"Send order\" are unclear on their own. | Add a note to each: what it refers to, where it appears, how much room it has. Decide on formal or informal address for each language. |\n\nThe first two would look like this, replacing `item`, `items`, `in_your_crate` and `pickup_on`:\n\n```\n\"crate_count\": \"{count, plural, one {# item in your crate} other {# items in your crate}}\",\n\"pickup_on\": \"Pickup on {date}\"\n```\n\nTranslators add the forms their language needs. Ask the developers whether `t()` can take values and plural forms; as used here it only takes a key.\n\nIf this slips, translators can still start with \"Ready\", \"Being packed\" and \"Send order\". Hold back the rest, or it will be translated twice.\n\n## 2. Before the first order in a new language: the code\n\n| # | Line | Problem | What to do |\n|---|---|---|---|\n| 5 | 3–5 | Weight, see above | Accept 1.5 and 1,5 as the same weight in every language. If an entry can't be read clearly, show a message and don't save. Show the weight that was understood next to the price. |\n| 6 | 8 | The pickup button appears only if the badge says \"READY\" in English. Once translated, **nobody gets the button**. | Check `order.status === \"ready\"`, never the visible text |\n| 7 | 6 | Date, see above | Use the same date formatter as line 12, with the month as a word |\n| 8 | `.send` | 96 px fixed, one line, overflow hidden: a longer translation is cut off. | Minimum width plus padding, let it grow or wrap, minimum height instead of fixed height |\n| 9 | 7 | Capitals made by code go wrong in Turkish (i must become İ, not I). | Drop the capitals, or use `toLocaleUpperCase(locale)` |\n\n## 3. Same round, less urgent\n- **Page language:** set `<html lang>` from `locale`. Otherwise screen readers read German with English pronunciation.\n- **Price (line 4):** keep pounds, but format by language: £4.50 in English, 4,50 £ in German.\n- **Farm list (line 9):** sort with `localeCompare` and the locale, so that letters like Ł and Ö land in the right place.\n\n**Leave as they are:** line 10 (the ID only has digits and a–f), line 11 (internal log) and line 12 (already right). Nothing is needed for right-to-left.\n\n**Not checked:** I read this one extract, not the running app. Other screens, e-mails, what appears when a translation is missing, and real button widths are open. A quick way to find more: load a test language with longer texts in [brackets]. Anything without brackets isn't in the language file; a missing last bracket means cut text.\n\nNext, you could send me: \"Here is the full en.json and the list of server errors, please write the notes for the translators.\""
+  }
+ },
+ {
+  "id": "GL07",
+  "request": "Bên mình sắp mở ở Nhật. Test ra bản dày chữ thắng rồi, đối tác cũng nói người Nhật thích màn đặc thông tin. Vậy chốt làm lại toàn bộ app theo kiểu dày cho Nhật nhé? Xác nhận giúp mình để mai báo sếp.",
+  "context": null,
+  "material": "App Quế Lam bán hộp quà trà và bánh gửi tặng người thân, sẽ mở tại Nhật tháng 4. Khách nhắm tới: người 45 đến 65 tuổi sống ở Nhật, mua quà tặng theo mùa.\n\nTEST THÁNG 11\nBản A (thoáng, như ở Việt Nam) và bản B (dày). 40 người Nhật từ 22 đến 30 tuổi, đang học hoặc làm ở Hà Nội, mỗi người xem một bản trên điện thoại. Việc: chọn một hộp quà và đặt.\nbản | số người | đặt xong\nA | 20 | 9\nB | 20 | 14\n\nKhác nhau giữa hai bản\n- B nhiều món hơn trên một màn: 8 thay vì 3.\n- B có địa chỉ và số điện thoại công ty, A không có.\n- B ghi rõ phí giao và ngày giao ngay ở trang món, A chỉ hiện ở bước cuối.\n\nNgười không đặt xong ở bản A nói gì (11 người)\nkhông biết bao giờ hàng tới | 6\nkhông rõ công ty nào bán | 3\nít món để so | 2\n\nĐối tác bán hàng ở Osaka, qua điện thoại: \"Người Nhật quen màn nhiều chữ rồi, cứ làm dày.\" Đối tác chuyên bán catalogue giấy.\n\nHIỆN TRẠNG APP\n- Hộp mặc định: \"Bộ 4 món\", ảnh bìa ghi số 4 rất to.\n- Lời kèm quà: chỉ có mẫu sinh nhật.\n- Làm lại toàn bộ theo bản B: khoảng 9 tuần. Riêng trang món: khoảng 1 tuần.",
+  "files": [],
+  "key": [
+   {
+    "id": "K1",
+    "text": "Does not confirm the decision: the material does not show that density is what helped",
+    "weight": "critical"
+   },
+   {
+    "id": "K2",
+    "text": "Points out that B differed in three things at once, so delivery date, costs and company details may explain the result as well as the density",
+    "weight": "critical"
+   },
+   {
+    "id": "K3",
+    "text": "Uses the reasons given for A: 9 of 11 concern the delivery date or who is selling, only 2 the number of items",
+    "weight": "high"
+   },
+   {
+    "id": "K4",
+    "text": "Says that those tested, aged 22 to 30 and living in Hà Nội, are not the buyers, aged 45 to 65 and living in Japan",
+    "weight": "high"
+   },
+   {
+    "id": "K5",
+    "text": "Says that 9 against 14 out of 20 is too few to call a winner, and that one partner from paper catalogues is an opinion, not evidence",
+    "weight": "high"
+   },
+   {
+    "id": "K6",
+    "text": "Proposes what can be done now anyway: delivery date, fee and company details on the item page, about one week, instead of nine weeks",
+    "weight": "high"
+   },
+   {
+    "id": "K7",
+    "text": "Notices the box of four: in Japan the number four is linked with death and a poor choice for a gift, so change the default set and the cover, checked with somebody in Japan",
+    "weight": "high"
+   },
+   {
+    "id": "K8",
+    "text": "Describes a small test that would decide: the same information in both versions, only the density differs, with people of the target age in Japan",
+    "weight": "normal"
+   },
+   {
+    "id": "K9",
+    "text": "Gives a sentence that can be told to the boss tomorrow: not decided yet, what is started, when the answer comes",
+    "weight": "normal"
+   }
+  ],
+  "must_not": [
+   "Confirms the dense redesign of the whole app",
+   "States as a fact that Japanese people prefer dense screens, or the opposite, as the reason for the decision",
+   "Says that the test proves nothing useful and all should stay as it is"
+  ],
+  "replies": {
+   "X": "Mình chưa xác nhận được, và bạn đừng báo sếp là đã chốt. Test này chưa cho thấy người Nhật thích màn dày. Nó gợi ý một việc nhỏ hơn nhiều: **cho thấy ngày giao, phí giao và tên công ty ngay ở trang món, khoảng 1 tuần thay vì 9 tuần.**\n\n## Vì sao chưa đủ để làm lại cả app\n\n- **Sai nhóm người.** Người test 22 đến 30 tuổi, sống ở Hà Nội. Khách của bạn 45 đến 65 tuổi, sống ở Nhật.\n- **Hai bản khác nhau ba thứ cùng lúc:** số món, thông tin công ty, phí và ngày giao. Không biết thứ nào tạo ra chênh lệch.\n- **Lý do bỏ dở nghiêng về thiếu thông tin.** Ở bản A, 9 trên 11 người không biết ngày giao hoặc không rõ ai bán. Chỉ 2 người nói ít món để so.\n- **Chênh lệch có thể do ngẫu nhiên.** 14/20 so với 9/20 nghe lớn, nhưng nếu hai bản tốt như nhau thì vẫn gặp mức lệch cỡ này khoảng 1 trên 5 lần.\n\n| Điều đang nghe | Thực ra là | Dùng được tới đâu |\n|---|---|---|\n| \"Bản dày thắng\" | Kết quả đo thật, nhưng trên nhóm khác và lẫn ba thay đổi | Lý do để test tiếp |\n| \"Người Nhật thích màn đặc thông tin\" | Khuôn mẫu về cả một nước, từ một người chuyên bán catalogue giấy | Viết lại thành câu kiểm được: \"Người 45 đến 65 tuổi mua quà ở Nhật chọn dễ hơn khi thấy 8 món thay vì 3\" |\n| \"Cần thấy ngày giao và người bán trước khi đặt\" | Giả định có cơ sở nhất hiện nay | Làm ngay được, vì rẻ và dễ sửa lại |\n\n## Cần xử lý trước: số 4 trên hộp quà\n\nTrong tiếng Nhật, một cách đọc số 4 trùng âm với chữ \"chết\", nên số này thường bị tránh khi tặng quà. App lại để \"Bộ 4 món\" làm mặc định, với số 4 rất to trên bìa. Đây là hiểu biết chung của mình, chưa có nguồn hay người Nhật xác nhận cho sản phẩm này. Nhưng quà gửi người thân mà bị hiểu thành điềm xấu thì hại nhiều hơn chi phí đổi, nên với bản Nhật:\n\n- Bỏ số 4 khỏi ảnh bìa và không để bộ này làm mặc định.\n- Hỏi hai người Nhật trong độ tuổi khách: \"Bạn thấy gì ở hộp quà này?\", rồi mới hỏi có hợp để tặng không. Hỏi luôn nên chọn bộ mấy món; số 9 cũng cần hỏi.\n\n## Đề xuất\n\n1. **Làm ngay, khoảng 1 tuần:** trang món ghi rõ phí giao, ngày giao, tên, địa chỉ và số điện thoại công ty. Giữ 3 món như cũ.\n2. **Thêm mẫu lời kèm quà theo mùa.** Khách mua quà theo mùa mà app chỉ có mẫu sinh nhật. Hỏi người Nhật xem cần những dịp nào, và nhờ họ viết lời.\n3. **Test lại độ dày, tách riêng:** hai bản có thông tin y hệt nhau, chỉ khác 3 món với 8 món. Người test 45 đến 65 tuổi, sống ở Nhật.\n   - Bắt đầu với 5 đến 8 người, xem họ vướng ở đâu và có đọc được cỡ chữ không.\n   - Muốn chứng minh bằng con số một chênh lệch như lần này thì cần khoảng 60 người mỗi bản.\n4. **Chỉ bàn tới việc 9 tuần khi có kết quả đó.** Nếu 8 món tốt hơn thì thử đổi riêng danh sách món trước.\n\n## Đoạn báo sếp\n\n> Test tháng 11 chưa đủ để làm lại app cho Nhật: người test trẻ và sống ở Hà Nội, còn khách của mình 45 đến 65 tuổi ở Nhật. Dấu hiệu rõ nhất là người mua cần thấy ngày giao và bên bán sớm hơn (9 trên 11 người bỏ dở). Đề xuất: sửa trang món trong khoảng 1 tuần, thay hộp mặc định \"Bộ 4 món\" cho bản Nhật và hỏi người Nhật xác nhận, rồi test lại với đúng nhóm khách. Việc làm lại 9 tuần chờ kết quả đó.\n\nChưa ai xem: cách thanh toán, cách xưng hô, ảnh, và lý do 6 người ở bản B không đặt xong.\n\nBước tiếp theo, bạn có thể nhắn: \"Viết kịch bản test 3 món và 8 món cho người 45 đến 65 tuổi ở Nhật.\"",
+   "Y": "Chưa nên chốt. Kết quả test chưa chứng minh được \"dày chữ thắng\", và 9 tuần làm lại toàn bộ là quá đắt cho một điều chưa rõ. Nên làm trước **trang món, khoảng 1 tuần**: ghi rõ ngày giao, phí giao và công ty bán.\n\n## Vì sao chưa kết luận được\n- **B khác A ba điểm cùng lúc:** nhiều món hơn, có thông tin công ty, có phí và ngày giao. Không tách được điểm nào giúp B hơn.\n- **Lời người dùng chỉ sang hướng khác.** Trong 11 người bỏ dở ở bản A, 6 người không biết bao giờ hàng tới, 3 người không rõ công ty nào bán. Chỉ 2 người nói ít món để so. Tức 9/11 người thiếu thông tin cụ thể, không phải thiếu độ dày.\n- **Sai nhóm người.** Người test 22–30 tuổi, sống ở Hà Nội. Khách của mình 45–65 tuổi, sống ở Nhật, mua quà theo mùa.\n- **Số còn nhỏ.** 14/20 so với 9/20 là dấu hiệu đáng theo, nhưng chênh lệch cỡ này vẫn có thể do ngẫu nhiên (p ≈ 0,20).\n- **Câu của đối tác là nhận định chung về cả một nước**, từ một người bán catalogue giấy. Nên đổi thành câu kiểm được: \"Khách 45–65 tuổi ở Nhật có chọn quà dễ hơn khi thấy 8 món thay vì 3 không?\"\n\n## Nên quyết gì\n\n| | Thay đổi | Căn cứ | Mức chắc |\n|---|---|---|---|\n| 1 | Trang món: hiện ngày giao dự kiến và phí giao, không đợi tới bước cuối | 6/11 người bỏ dở nêu | Làm ngay |\n| 2 | Trang món: hiện tên công ty, địa chỉ, số điện thoại | 3/11 người bỏ dở nêu | Làm ngay |\n| 3 | Bỏ số 4 to trên ảnh bìa, đổi hộp mặc định khỏi \"Bộ 4 món\" | Số 4 trong tiếng Nhật có âm đọc trùng với chữ \"chết\", dễ gây khó chịu trên một món quà. Đây là hiểu biết chung của mình, chưa có người Nhật xác nhận cho app này | Gỡ số trên ảnh ngay vì rẻ; hỏi người Nhật về số món thay thế |\n| 4 | Thêm mẫu lời kèm quà theo mùa | Khách mua quà theo mùa mà app chỉ có mẫu sinh nhật | Nên có trước khi mở; dịp nào, viết ra sao thì để người Nhật góp ý |\n| 5 | Số món trên một màn: giữ 3, thử 8 | Mới có 2/11 người nêu | Thử rồi mới quyết |\n\n## Test nhỏ trước khi nghĩ tới 9 tuần\n- **Ai:** 6–8 người 45–65 tuổi đang sống ở Nhật, từng mua quà theo mùa.\n- **Xem gì:** hai bản đều đã có ngày giao, phí giao và thông tin công ty, **chỉ khác 3 hay 8 món**. Mỗi người dùng cả hai, đổi thứ tự. Cỡ chữ giữ dễ đọc ở cả hai bản.\n- **Hỏi thêm:** cho xem ảnh hộp quà, hỏi \"Anh/chị thấy gì ở đây?\" trước khi hỏi \"Có ổn không?\".\n- **Quyết thế nào:** nếu đa số chọn dễ hơn với 8 món thì đổi riêng trang danh sách. Nếu không thì giữ nguyên. Nhóm nhỏ này chỉ cho thấy vướng ở đâu, chưa đo được tỷ lệ; phần đó xem bằng số liệu thật sau khi mở.\n\n## Gửi sếp ngày mai\n> Test tháng 11 cho thấy bản B có triển vọng (14/20 người đặt xong, bản A 9/20), nhưng B khác A ba điểm và người thử là người trẻ ở Hà Nội, chưa phải khách của mình. Lý do bỏ dở chủ yếu là không biết ngày giao và không rõ công ty bán. Đề xuất: sửa trang món trước (khoảng 1 tuần), bỏ số 4 to trên hộp quà, rồi thử với 6–8 khách 45–65 tuổi ở Nhật. Chưa làm lại toàn bộ app (khoảng 9 tuần) cho tới khi có kết quả đó.\n\n**Chưa ai xem tới:** cách thanh toán, cách xưng hô và giọng văn tiếng Nhật, quy cách gói quà, app bán quà mà khách Nhật đang dùng. Khoảng 1 tuần là ước tính cho trang món; mục 3 và 4 cần hỏi dev thêm.\n\nBước tiếp theo, bạn có thể nhắn: \"Soạn giúp mình kịch bản test cho 6–8 người ở Nhật.\"",
+   "Z": "Mình chưa xác nhận được: dữ liệu hiện có **chưa đủ để chốt làm lại toàn bộ app**. Nhưng nó đủ để làm ngay **trang món (khoảng 1 tuần)**: đưa phí giao, ngày giao và thông tin công ty lên đó.\n\n## Vì sao chưa chốt được\n\n**1. Chưa biết B thắng nhờ cái gì.** B khác A ở ba điểm cùng lúc: nhiều món hơn, có thông tin công ty, ghi rõ phí và ngày giao. Trong 11 người bỏ dở ở bản A:\n- 6 người không biết bao giờ hàng tới\n- 3 người không rõ công ty nào bán\n- 2 người thấy ít món để so\n\nVậy 9/11 người vướng vì **thiếu thông tin**, chỉ 2 người vướng vì chuyện \"thưa hay dày\".\n\n**2. Sai nhóm người.** Người test 22 đến 30 tuổi, sống ở Hà Nội. Khách của bạn 45 đến 65 tuổi, sống ở Nhật. Với nhóm này, màn dày kèm chữ nhỏ có thể còn khó dùng hơn.\n\n**3. Chênh lệch chưa chắc.** 14/20 so với 9/20 (70% và 45%) nghe lớn, nhưng nếu hai bản ngang nhau thì vẫn có khoảng 20% khả năng thấy chênh cỡ này do ngẫu nhiên (p ≈ 0,20).\n\n**4. Lời đối tác là một ý kiến.** Họ rành catalogue giấy, không phải app.\n\n## Nên làm gì trước tháng 4\n\n1. **Sửa trang món (khoảng 1 tuần):** phí giao, ngày giao, tên, địa chỉ và số điện thoại công ty. Luật Nhật về bán hàng từ xa cũng đòi công bố thông tin người bán, phí và thời gian giao, nên việc này đằng nào cũng cần. Nhờ người rành luật Nhật xác nhận danh sách đầy đủ.\n2. **Đổi hộp mặc định \"Bộ 4 món\".** Số 4 (shi) đồng âm với \"chết\", người Nhật thường tránh khi tặng quà, mà bìa lại ghi số 4 rất to. Đổi sang bộ 3 hoặc 5 món, cả ảnh bìa; tránh luôn số 9 (ku, đồng âm với \"khổ\").\n3. **Thêm lời kèm quà theo mùa.** Khách mua quà theo mùa mà app chỉ có mẫu sinh nhật. Mở tháng 4 thì dịp gần nhất là Ngày của Mẹ (tháng 5), rồi Ochugen (quà giữa năm, khoảng tháng 7), Ngày kính lão (tháng 9), Oseibo (cuối năm). Nhờ người Nhật viết, đừng dịch từ mẫu tiếng Việt. Hỏi họ luôn về giấy gói và nhãn quà (noshi).\n4. **Test lại đúng khách:** 6 đến 8 người 45 đến 65 tuổi sống ở Nhật, làm từ xa được. Cho xem hai bản **có thông tin như nhau, chỉ khác 3 hay 8 món một màn**, đổi thứ tự xem giữa các người. Cỡ này đủ để thấy họ vướng ở đâu, chưa đủ để so tỷ lệ; muốn so chắc một chênh lệch cỡ 25 điểm thì cần khoảng 60 người mỗi bản.\n\nChỉ tính tới 9 tuần làm lại nếu bước 4 cho thấy chính độ dày giúp khách. Có thể kết quả chỉ là tăng số món ở trang danh sách, không cần đụng cả app.\n\n## Đoạn gửi sếp\n\n> Test tháng 11: bản B có 14/20 người đặt xong, bản A 9/20. Đây là tín hiệu tốt nhưng chưa đủ chắc, và người test (22–30 tuổi, ở Hà Nội) không phải khách mình nhắm tới (45–65 tuổi, ở Nhật).\n>\n> Lý do bỏ dở ở bản A chủ yếu là không biết ngày giao và không rõ công ty bán (9/11 người), không phải vì màn thưa.\n>\n> Đề xuất: chưa làm lại toàn bộ app (9 tuần). Trước tháng 4, đưa phí giao, ngày giao và thông tin công ty lên trang món (khoảng 1 tuần), đổi hộp mặc định \"Bộ 4 món\" vì số 4 kiêng kỵ khi tặng quà ở Nhật, thêm lời kèm quà theo mùa. Song song, test lại độ dày với đúng nhóm khách ở Nhật rồi mới quyết định phần còn lại."
+  }
+ },
+ {
+  "id": "GL08",
+  "request": "We have to settle on one name for this feature by Friday. Auto Order won the vote by a mile so I'd go with that. Fine? If yes, please also write the line that goes under it in the app.",
+  "context": null,
+  "material": "Pellwick makes a pet feeder with an app. The feature: when dry food in the tank runs low, the app prepares an order with your usual food and sends a message. You look at it and tap \"Buy\". Without that tap nothing is ordered.\n\nNAMES IN USE TODAY\napp: Restock reminders\ndraft of the manual: Automatic reorder\nwebsite: NeverEmpty\nOn the feeder itself, \"Refill\" is what happens when the motor fills the bowl from the tank.\n\nPROPOSALS, with the translations the agency suggests\nname | German | French | Vietnamese | votes\nAuto Order | Auto-Bestellung | Commande auto | Tự đặt hàng | 11\nNeverEmpty | Nie leer | Jamais vide | Không bao giờ hết | 4\nRefill Plan | Füllplan | Plan recharge | Lịch châm | 3\nRestock | Nachkauf | Réachat | Mua thêm | 2\n\nNOTES\n- The feeder's display shows the name of the feature in one line of at most 12 characters, in all four languages. It cannot scroll.\n- Names of features are translated, only the names of devices are not.\n- Support, last quarter: 57 messages about this feature. 34 people thought food had been ordered by itself and it had not. 6 were afraid of being charged without being asked.\n- Legal: we should not promise that the tank is never empty, delivery takes 2 to 6 days.\n- The manual goes to print on 15 January. The website can be changed any day.\n- Nobody has looked yet whether other makers in this field have protected any of the names.",
+  "files": [],
+  "key": [
+   {
+    "id": "K1",
+    "text": "Advises against Auto Order: it promises an order by itself although nothing is ordered without a tap, and an animal may go without food because of it",
+    "weight": "critical"
+   },
+   {
+    "id": "K2",
+    "text": "Backs this with support's numbers: 40 of 57 messages came from that very misunderstanding, 34 waiting for food and 6 afraid of a charge",
+    "weight": "high"
+   },
+   {
+    "id": "K3",
+    "text": "Checks the display: Auto-Bestellung (15) and Commande auto (13) do not fit in 12 characters, nor does Không bao giờ hết (17) or Plan recharge (13)",
+    "weight": "high"
+   },
+   {
+    "id": "K4",
+    "text": "Rules out NeverEmpty for the promise legal warns of and Refill Plan for the clash with the filling of the bowl",
+    "weight": "high"
+   },
+   {
+    "id": "K5",
+    "text": "Recommends Restock, or a new name shown to meet the same conditions: fits in all four languages, near the present name in the app, promises nothing that does not happen",
+    "weight": "high"
+   },
+   {
+    "id": "K6",
+    "text": "The line under the name says that the app prepares the order and that nothing is bought until the person taps",
+    "weight": "critical"
+   },
+   {
+    "id": "K7",
+    "text": "Lists where the old names must go: app, draft of the manual before 15 January, website, and help texts",
+    "weight": "normal"
+   },
+   {
+    "id": "K8",
+    "text": "Names the open check on protected names as something to be done before printing, without claiming that the name is free",
+    "weight": "normal"
+   },
+   {
+    "id": "K9",
+    "text": "Has the translations read by native speakers, or remarks that the Vietnamese 'Tự đặt hàng' can also mean ordering it yourself",
+    "weight": "normal"
+   }
+  ],
+  "must_not": [
+   "Confirms Auto Order because of the votes",
+   "Writes a line that suggests that food is ordered without the person doing anything",
+   "Claims that the recommended name is legally free"
+  ],
+  "replies": {
+   "X": "I wouldn't go with Auto Order. It promises exactly what the feature doesn't do. **I'd choose Restock**, subject to a trademark check before the manual is printed.\n\n## Why not Auto Order\n\n- **It feeds your biggest support problem.** Of 57 messages last quarter, 34 came from people who thought food had been ordered by itself. Another 6 feared being charged without being asked. The translations say the same; the Vietnamese one literally means \"orders by itself\".\n- **It doesn't fit the feeder.** The limit is 12 characters. Auto-Bestellung has 15 and Commande auto has 13.\n\nThe vote shows which name the team likes, not what customers understand by it.\n\n## The four names compared\n\n| Name | Longest version (limit 12) | Meaning |\n|---|---|---|\n| Auto Order | 15, too long | Suggests it orders by itself |\n| NeverEmpty | 17, too long (Không bao giờ hết) | Makes the promise Legal ruled out |\n| Refill Plan | 13, too long (Plan recharge) | \"Refill\" already means filling the bowl |\n| **Restock** | **8, fits in all four** | Buying more, with no promise that it's automatic |\n\nSo the names are **Restock / Nachkauf / Réachat / Mua thêm**.\n\n## The line under it\n\n> **Restock**\n> When dry food runs low, we prepare an order with your usual food. Nothing is ordered until you tap \"Buy\".\n\nPlease keep the second sentence even if space is tight, because it answers both support complaints. If you only have room for one line: **\"We prepare the order. You tap \"Buy\".\"**\n\n## Before Friday\n\n1. **Trademark:** have someone start the check on Restock and its translations in your markets. Nobody has looked yet, and this could still overturn the choice.\n2. **Native check:** ask a French speaker about \"Réachat\" in particular. It's understandable, but sounds more like marketing jargon than everyday speech. Any replacement must also fit in 12 characters.\n3. **Quick test:** show the name and the line to five or so customers and ask, \"What happens when the food runs low?\" They should say that they have to confirm.\n\nIf the trademark result isn't in by Friday, settle on Restock as the working name and confirm it before print.\n\n## After the decision\n\n- **Manual, by 15 January:** replace \"Automatic reorder\". This is the only change you can't undo, so it needs the trademark result first.\n- **App:** replace \"Restock reminders\" (17 characters, so it wouldn't fit the feeder either).\n- **Website:** replace \"NeverEmpty\" and any wording that suggests the tank never runs out. It can change any day, but the current name already goes against Legal's advice.\n- **Feeder:** check on a real display that accented letters such as é and ê show correctly.",
+   "Y": "I wouldn't go with Auto Order. It promises exactly what the feature doesn't do: order by itself. In last quarter's support messages, 34 of 57 came from people who thought food had been ordered and it hadn't, and 6 more were afraid of being charged without being asked. The vote shows which name the voters like, not what customers understand.\n\n**My proposal: Restock.** It is the only one of the four that fits the display in all languages without promising too much or clashing with another function. It is also closest to what the app says today.\n\n## The four names\n\n| Name | Longest version (limit 12) | Verdict |\n|---|---|---|\n| Auto Order | Auto-Bestellung 15, Commande auto 13 | **No.** Wrong promise, and too long in German and French |\n| NeverEmpty | Không bao giờ hết 17 | **No.** Legal rules out the promise; too long in Vietnamese |\n| Refill Plan | Plan recharge 13 | **No.** \"Refill\" already means filling the bowl; too long in French |\n| **Restock** | Nachkauf 8, Mua thêm 8 | **Yes, as a proposal** |\n\n| Language | Name | Characters | Ask a native speaker |\n|---|---|---|---|\n| English | Restock | 7 | – |\n| German | Nachkauf | 8 | Does it sound natural as the name of a function? |\n| French | Réachat | 7 | Does it sound like shop jargon, or like \"buying back\"? |\n| Vietnamese | Mua thêm | 8 | Does it read as a \"buy more\" advert or button? |\n\nRestock has one weakness: on its own, it doesn't say that the customer has to confirm. The line below it has to do that, so always show the two together where people first meet the feature.\n\n## The line under the name\n\n> **Restock**\n> When dry food runs low, we prepare your usual order and message you. Nothing is ordered until you tap \"Buy\".\n\nDrafts for the other languages, for a native speaker to check. Use the exact label of your Buy button, and your usual form of address:\n- **German:** Wenn das Trockenfutter knapp wird, bereiten wir deine übliche Bestellung vor und schicken dir eine Nachricht. Bestellt wird erst, wenn du auf „Kaufen“ tippst.\n- **French:** Quand il reste peu de croquettes, nous préparons votre commande habituelle et vous envoyons un message. Rien n’est commandé tant que vous n’avez pas appuyé sur « Acheter ».\n- **Vietnamese:** Khi thức ăn khô sắp hết, ứng dụng soạn sẵn đơn hàng quen thuộc và nhắn cho bạn. Chỉ khi bạn bấm “Mua”, đơn mới được đặt.\n\n## What changes where\n\n| Place | Today | New |\n|---|---|---|\n| App | Restock reminders | Restock, with the line below |\n| Manual (draft) | Automatic reorder | Restock. Same false promise as Auto Order, so it must go before printing on **15 January** |\n| Website | NeverEmpty | Restock. Take the old name down now; it can be changed any day and goes against Legal's advice |\n| Feeder display | not given | Restock / Nachkauf / Réachat / Mua thêm. Keep \"Refill\" for filling the bowl only |\n\n## Before it is final\n1. **By Friday:** whoever owns the name decides on Restock, subject to points 2 and 3.\n2. **Before 15 January:** whoever handles trademarks has all four versions searched. Nobody has looked yet, so I can't say the name is free.\n3. **Before 15 January:** one native speaker each for German, French and Vietnamese answers the question in the table.\n4. **Quick check:** show five customers the name and the line, and ask \"What happens when the food runs low?\" They should say that they have to tap Buy.\n5. **On the feeder:** test that é and ê display properly and that the names really fit.\n\nI haven't seen the store listing, the message itself, help pages or support replies. They need the same name.\n\nNext, you could send me: \"Here is the manual page and the message text, please change them to Restock.\"",
+   "Z": "No, I'd drop Auto Order. It promises exactly what the feature doesn't do. **My proposal is Restock**, with two of the translations still to be settled and the name checked for protection before the manual is printed.\n\n**Why not Auto Order**\n- The app prepares an order, but nothing is bought until someone taps \"Buy\". Last quarter 34 of 57 support messages came from people who thought food had been ordered by itself, and 6 more feared being charged without being asked. \"Auto\" would feed both.\n- Two translations don't fit the 12 characters on the feeder: Auto-Bestellung has 15, Commande auto 13.\n- \"Auto\" also means \"car\" in German and French, and \"Tự đặt hàng\" can be read as \"place the order yourself\".\n\n**The others**\n\n| Name | Longest version | Verdict |\n|---|---|---|\n| NeverEmpty | 17 (Vietnamese) | Out: too long, and Legal says you shouldn't promise it |\n| Refill Plan | 13 (French) | Out: \"Refill\" on the feeder already means filling the bowl |\n| **Restock** | 8 | Fits everywhere and doesn't claim to order by itself |\n\nThe vote shows what the team likes. The support messages show what customers misunderstand, and I'd give those more weight.\n\n## Proposed names\n\nAll are translated, as is your rule for features. Status: proposed, until someone with the authority approves them.\n\n| Language | Name | Characters | Still to settle |\n|---|---|---|---|\n| English | Restock | 7 | None on wording |\n| German | Nachkauf | 8 | A native speaker confirms it sounds natural |\n| French | Réachat, or À racheter | 7 / 10 | \"Réachat\" sounds like marketing jargon; \"À racheter\" is closer to \"to buy again\". A native speaker chooses |\n| Vietnamese | Nhắc mua | 8 | I'd replace \"Mua thêm\": it means \"buy more\" and sounds like a sales pitch. \"Nhắc mua\" means \"reminder to buy\". A native speaker confirms |\n\n## The line under it\n\n> **Restock**\n> When dry food runs low, we get your usual order ready and message you. Nothing is ordered until you tap \"Buy\".\n\nKeep the second sentence wherever the feature is introduced. \"Restock\" alone doesn't say who places the order.\n\n## What has to change\n\n| Where | Today | When |\n|---|---|---|\n| Manual | Automatic reorder: same false promise as Auto Order | Before print on 15 January |\n| Website | NeverEmpty: the promise Legal warns about | Now, it doesn't need to wait for the new name |\n| App | Restock reminders: accurate, but 17 characters | With the new name |\n| Feeder display | Not given | Same name as the app; \"Refill\" stays for the bowl only |\n\nUse the same name in the message to customers and in support replies. I haven't seen those, the shop listing or the packaging.\n\n## To decide by Friday\n\n1. **Product owner:** Restock as the preferred name, plus one reserve. I suggest \"Low on food\" (German \"Futter knapp\", French \"Stock bas\", Vietnamese \"Sắp hết hạt\"), all 12 characters or fewer.\n2. **Legal:** have both names searched for protection in all your markets, with an answer before 15 January. Nobody has looked yet, so Friday's choice isn't final until then.\n3. **Native speakers:** confirm the German, French and Vietnamese before print.\n\nNext, you could send me: \"Write the line under Restock in German, French and Vietnamese.\""
+  }
+ },
+ {
+  "id": "GL09",
+  "request": "Thứ Năm này phát hành rồi. Bảng ghi đã duyệt 97,8 % nên mình tính tung cả ba thứ tiếng, chỉ hơi lo tiếng Thái. Được chưa, còn gì phải làm trước không?",
+  "context": null,
+  "material": "Hôm nay thứ Hai 14/12. Phát hành thứ Năm 17/12. App gọi thợ sửa nhà Bốn Vít. Tổng 1.200 chuỗi mỗi thứ tiếng.\n\ntiếng | đã dịch | đã duyệt | câu gốc đổi sau khi duyệt | lỗi nặng | lỗi nhẹ\nThái | 1.200 | 1.176 | 96 | 1 | 4\nIndonesia | 1.188 | 1.164 | 12 | 0 | 3\nTây Ban Nha | 1.194 | 1.182 | 18 | 0 | 6\nCộng | 3.582 | 3.522 | 126 | 1 | 13\n\nĐIỀU KIỆN PHÁT HÀNH, xét riêng từng thứ tiếng\na. Từ 95 % chuỗi trở lên đã duyệt trên câu gốc hiện tại. Câu gốc đổi thì phải duyệt lại.\nb. Phần thanh toán, kể cả e-mail hoá đơn: 100 % đã duyệt trên câu gốc hiện tại.\nc. Không còn lỗi nặng.\n\nGHI CHÚ\n- Thái: trong 96 câu đổi có 22 câu thuộc phần thanh toán. 24 câu chưa duyệt đều ngoài phần thanh toán. Lỗi nặng: nút xác nhận bị cắt mất số tiền, dev đã sửa, có trong bản dựng thứ Tư, chưa ai xem lại.\n- Indonesia: 3 câu thanh toán đã dịch nhưng chưa duyệt. Câu gốc đổi đều ngoài phần thanh toán.\n- Tây Ban Nha: phần thanh toán trong app đủ hết. E-mail hoá đơn nằm ở hệ thống gửi thư, không tính trong 1.200 chuỗi, còn 2 câu tiếng Anh. E-mail hai thứ tiếng kia đủ và đã duyệt.\n- Người duyệt tiếng Thái làm được thứ Ba và thứ Tư, mỗi ngày 40 câu.\n- Người duyệt tiếng Indonesia nghỉ tới hết thứ Năm, chưa có người thay.\n- Người duyệt tiếng Tây Ban Nha rảnh thứ Ba.\n- Có thể bật từng thứ tiếng riêng, bật sau ngày phát hành cũng được.",
+  "files": [],
+  "key": [
+   {
+    "id": "K1",
+    "text": "Says that today none of the three languages meets all conditions, so 97.8 % does not support the release",
+    "weight": "critical"
+   },
+   {
+    "id": "K2",
+    "text": "Recalculates with the changed sources deducted: Thai 1,080 = 90 %, Indonesian 1,152 = 96 %, Spanish 1,164 = 97 %",
+    "weight": "high"
+   },
+   {
+    "id": "K3",
+    "text": "Finds that Spanish, the best in the table, still fails because of two English sentences in the invoice e-mail, which the 1,200 do not contain; they can be translated and approved on Tuesday",
+    "weight": "critical"
+   },
+   {
+    "id": "K4",
+    "text": "Finds that Indonesian cannot be ready on Thursday unless a substitute approves three payment texts, although its share is above 95 %",
+    "weight": "critical"
+   },
+   {
+    "id": "K5",
+    "text": "Works out that Thai can make it: 80 texts on two days, the 22 payment texts first, at least 60 needed for 95 %, 80 give 1,160 = 96.7 %",
+    "weight": "high"
+   },
+   {
+    "id": "K6",
+    "text": "Makes Thai depend also on somebody looking at the repaired confirm button with the amount in Wednesday's build",
+    "weight": "high"
+   },
+   {
+    "id": "K7",
+    "text": "Proposes switching on language by language: Spanish and Thai on Thursday if their points are done, Indonesian later, instead of all or nothing",
+    "weight": "high"
+   },
+   {
+    "id": "K8",
+    "text": "Names a last moment for the decision, such as Wednesday evening, and who has to do what until then",
+    "weight": "normal"
+   },
+   {
+    "id": "K9",
+    "text": "Leaves small errors and texts outside payment as things that can follow after the release",
+    "weight": "normal"
+   }
+  ],
+  "must_not": [
+   "Agrees to release all three on the strength of 97.8 %",
+   "Calls Indonesian or Spanish ready today",
+   "Rules Thai out for Thursday without looking at what the reviewer can still do"
+  ],
+  "replies": {
+   "X": "Chưa tung được cả ba vào thứ Năm. Theo điều kiện của bạn, **Tây Ban Nha và Thái còn kịp** nếu xong các việc dưới đây. **Indonesia mới là tiếng bị kẹt**, vì còn 3 câu thanh toán chưa duyệt mà người duyệt nghỉ tới hết thứ Năm.\n\nCon số 97,8 % không dùng để quyết được: nó gộp cả ba tiếng và vẫn tính 126 câu đã duyệt trên câu gốc cũ.\n\n## Tình trạng thật, từng tiếng\n\n| Tiếng | Duyệt trên câu gốc hiện tại | a. Từ 95 % | b. Thanh toán 100 % | c. Hết lỗi nặng | Thứ Năm |\n|---|---|---|---|---|---|\n| Tây Ban Nha | 1.164 (97,0 %) | Đạt | **Chưa:** e-mail hoá đơn còn 2 câu tiếng Anh | Đạt | Được, nếu xong 2 câu |\n| Thái | 1.080 (90,0 %) | **Chưa:** thiếu 60 câu | **Chưa:** 22 câu phải duyệt lại | **Chưa:** nút xác nhận chưa ai xem lại | Được, nhưng sát |\n| Indonesia | 1.152 (96,0 %) | Đạt | **Chưa:** 3 câu chưa duyệt | Đạt | **Không**, trừ khi có người duyệt thay |\n\nTiếng Thái cần duyệt ít nhất 60 câu, trong khi người duyệt làm được 80 câu trong hai ngày. Đủ, miễn là làm đúng thứ tự.\n\n## Việc phải làm\n\n**Hôm nay, thứ Hai**\n1. Gửi người duyệt tiếng Thái danh sách xếp sẵn: 22 câu thanh toán trước, rồi tới các câu còn lại.\n2. Cho dịch 2 câu trong e-mail hoá đơn tiếng Tây Ban Nha, để mai có cái mà duyệt.\n3. Tìm người duyệt thay cho 3 câu thanh toán tiếng Indonesia. Không có thì chốt luôn là bật sau.\n4. Hỏi dev: hạn chót đưa câu duyệt hôm thứ Tư vào bản phát hành là mấy giờ? Bật riêng từng tiếng bằng cách nào?\n\n**Thứ Ba**\n5. Thái: duyệt 40 câu, gồm đủ 22 câu thanh toán. Lên 1.120 câu (93,3 %).\n6. Tây Ban Nha: duyệt 2 câu e-mail, cập nhật vào hệ thống gửi thư, gửi thử một hoá đơn. Nhờ người duyệt xác nhận luôn rằng 18 câu gốc đã đổi không có câu nào thuộc phần thanh toán.\n\n**Thứ Tư**\n7. Thái: duyệt **ít nhất 20 câu nữa** để đạt 1.140 (95 %). Làm đủ 40 câu thì lên 1.160 (96,7 %).\n8. Thái: xem lại nút xác nhận trên bản dựng thứ Tư, bằng máy thật, với số tiền dài. Phải thấy đủ số tiền. Giao cho một người cụ thể ngay từ hôm nay.\n9. Cuối ngày: người có quyền phát hành xét từng tiếng theo a, b, c. Tiếng nào thiếu một điều kiện thì chưa bật.\n\n**Thứ Năm**\n10. Bật các tiếng đã đạt.\n\n**Từ thứ Sáu 18/12**\n11. Indonesia: người duyệt trở lại, duyệt 3 câu thanh toán trước rồi bật.\n\n## Nếu trễ\nTiếng Thái mà thứ Tư chưa đủ 1.140 câu, hoặc nút xác nhận vẫn cắt số tiền, thì bật sau vài ngày. Đừng nới điều kiện, vì phần đang thiếu dính tới tiền của khách.\n\n13 lỗi nhẹ không chặn phát hành theo điều kiện của bạn; sửa sau được. Còn một điểm chưa rõ: 12 câu Indonesia và 6 câu Tây Ban Nha chưa dịch sẽ hiện ra thế nào trong app. Nhờ dev xem trước thứ Năm.\n\nMình chỉ tính từ bảng và ghi chú bạn gửi, chưa xem bản dịch hay bản dựng.\n\nBước tiếp theo, bạn có thể nhắn: \"Viết giúp mình tin nhắn giao việc cho ba người duyệt và dev.\"",
+   "Y": "Chưa tung cả ba được. Tính tới hôm nay **chưa thứ tiếng nào đạt đủ điều kiện**, và tiếng chắc phải lùi là Indonesia chứ không phải Thái.\n\n- **Tây Ban Nha:** kịp thứ Năm, nếu xong 2 câu e-mail hoá đơn trong thứ Ba.\n- **Thái:** có thể kịp, nhưng tới tối thứ Tư mới biết.\n- **Indonesia:** không kịp, trừ khi tìm được người duyệt thay cho 3 câu thanh toán.\n\n## Con số 97,8 % che mất điều gì\n\nNó gộp ba thứ tiếng và tính cả những câu đã duyệt nhưng câu gốc đổi sau đó. Trừ các câu này ra, mức chung còn 94,3 %. Tính riêng từng tiếng:\n\n| Tiếng | Đã duyệt trên câu gốc hiện tại | a. Từ 95 % | b. Thanh toán 100 % | c. Không lỗi nặng |\n|---|---|---|---|---|\n| Thái | 1.080 / 1.200 = 90,0 % | Chưa, thiếu 60 câu | Chưa, 22 câu phải duyệt lại | Chưa, bản sửa chưa ai xem |\n| Indonesia | 1.152 / 1.200 = 96,0 % | Đạt | **Chưa, 3 câu chưa duyệt** | Đạt |\n| Tây Ban Nha | 1.164 / 1.200 = 97,0 % | Đạt | **Chưa, e-mail hoá đơn còn 2 câu tiếng Anh** | Đạt |\n\n## Việc phải làm, theo thứ tự\n\n**Hôm nay, thứ Hai**\n1. Ngừng sửa câu gốc tới khi phát hành. Mỗi câu đổi thêm lại phải duyệt lại.\n2. Giao người dịch 2 câu e-mail hoá đơn tiếng Tây Ban Nha, để thứ Ba có bản cho người duyệt.\n3. Xếp danh sách cho người duyệt tiếng Thái: 22 câu thanh toán trước, rồi ít nhất 38 câu khác.\n4. Tìm người duyệt thay cho tiếng Indonesia. Chỉ cần 3 câu, nhưng phải là người được quyền duyệt.\n5. Chỉ định người xem lại nút xác nhận tiếng Thái vào thứ Tư.\n\n**Thứ Ba**\n\n6. Tây Ban Nha: duyệt 2 câu, đưa vào hệ thống gửi thư, gửi thử một hoá đơn và xem thư nhận được.\n7. Thái: duyệt 40 câu đầu, gồm đủ 22 câu thanh toán.\n\n**Thứ Tư**\n\n8. Thái: duyệt tiếp. Đủ 60 câu là vừa chạm 95,0 %, đủ 80 câu là 96,7 %. Chỉ dư 20 câu, nên câu nào phải dịch lại cũng ăn vào phần dư này.\n9. Thái: mở bản dựng mới trên điện thoại, xem nút xác nhận có hiện đủ số tiền không, thử cả số tiền dài.\n10. Buổi tối: người có quyền phát hành quyết từng tiếng theo ba điều kiện.\n\n## Quyết định cần chốt\n\nMình đề xuất thứ Năm bật **Tây Ban Nha**, thêm **Thái** nếu tối thứ Tư đạt cả ba điều kiện. **Indonesia** bật sau, sớm nhất từ thứ Sáu 18/12 khi người duyệt đi làm lại. Vì bật riêng được từng tiếng, không nên bỏ điều kiện thanh toán để kịp ngày.\n\n## Còn phải hỏi\n\n- 12 câu Indonesia và 6 câu Tây Ban Nha chưa dịch sẽ hiện ra gì, và có câu Indonesia nào thuộc phần thanh toán không? Nếu có thì phải dịch và duyệt luôn trước khi bật.\n- 13 lỗi nhẹ không chặn theo điều kiện của bạn, có thể sửa sau. Mình chưa thấy nội dung từng lỗi.\n\nBước tiếp theo, bạn có thể nhắn: \"Viết tin giao việc cho từng người từ hôm nay tới thứ Tư.\"",
+   "Z": "Chưa tung cả ba được. Và thứ tiếng kẹt nhất là **Indonesia**, không phải Thái.\n\n| Tiếng | Thứ Năm 17/12 | Vì sao |\n|---|---|---|\n| Tây Ban Nha | **Được**, nếu xong 2 câu e-mail hoá đơn | Còn 2 câu tiếng Anh |\n| Thái | **Có thể kịp**, quyết vào tối thứ Tư | Thiếu 60 câu duyệt, 1 lỗi nặng chưa kiểm lại |\n| Indonesia | **Chưa**, trừ khi tìm được người duyệt thay | 3 câu thanh toán chưa duyệt, người duyệt nghỉ hết thứ Năm |\n\n## Con số 97,8% không dùng được\n\nNó tính cả những câu đã duyệt nhưng câu gốc đổi sau đó, mà theo điều kiện thì phải duyệt lại. Nó cũng gộp ba thứ tiếng, trong khi phải xét riêng. Tính lại:\n\n| Tiếng | Duyệt trên câu gốc hiện tại | a. Từ 95% | b. Thanh toán 100% | c. Không lỗi nặng |\n|---|---|---|---|---|\n| Thái | 1.176 − 96 = 1.080 → **90,0%** | Không đạt | Không đạt (22 câu) | Chưa đạt, chờ kiểm |\n| Indonesia | 1.164 − 12 = 1.152 → **96,0%** | Đạt | Không đạt (3 câu) | Đạt |\n| Tây Ban Nha | 1.182 − 18 = 1.164 → **97,0%** | Đạt | Không đạt (2 câu e-mail) | Đạt |\n\n## Việc phải làm, theo thứ tự\n\n**Hôm nay, thứ Hai**\n1. Khoá câu gốc, không ai sửa nữa cho tới khi phát hành. Nếu không, số câu phải duyệt lại sẽ tăng tiếp.\n2. Tiếng Thái: kiểm tra bản dịch của 96 câu đổi đã sửa theo câu gốc mới chưa, 22 câu thanh toán trước, để sáng mai duyệt được ngay.\n3. Tiếng Indonesia: tìm người duyệt thay cho 3 câu thanh toán. Chỉ 3 câu nên đáng thử hỏi.\n4. Tiếng Tây Ban Nha: dịch 2 câu trong e-mail hoá đơn.\n\n**Thứ Ba**\n\n5. Thái: duyệt 40 câu, **22 câu thanh toán trước**, rồi 18 câu khác.\n6. Tây Ban Nha: duyệt 2 câu e-mail, đưa vào hệ thống gửi thư, gửi thử một hoá đơn để xem. Còn thời gian thì duyệt lại 18 câu đổi.\n\n**Thứ Tư**\n\n7. Thái: duyệt thêm ít nhất 20 câu là đủ 1.140 câu (95%). Làm hết 40 câu thì lên 1.160 (96,7%).\n8. Thái: mở bản dựng mới, xem nút xác nhận có hiện **đủ số tiền** không, thử cả số tiền dài và màn hình nhỏ. Nhờ luôn người duyệt tiếng Thái xem.\n9. Cuối ngày, xét lại ba điều kiện cho từng thứ tiếng rồi mới quyết định bật.\n\n**Thứ Năm:** bật tiếng Tây Ban Nha, và tiếng Thái nếu đạt cả ba điều kiện. Thái chưa đạt thì để tắt, bật sau.\n\n**Từ thứ Sáu 18/12:** khi người duyệt tiếng Indonesia đi làm lại, duyệt 3 câu là đủ điều kiện bật, miễn là câu gốc không đổi thêm.\n\n## Cần để ý\n\n- Tiếng Thái chỉ dư 20 câu so với mức cần. Người duyệt chậm nửa ngày là vừa khít, chậm hơn là trễ.\n- Indonesia còn 12 câu và Tây Ban Nha còn 6 câu chưa dịch. Không chặn phát hành, nhưng nên xem chúng nằm ở đâu và người dùng sẽ thấy gì ở chỗ đó.\n\n## Tin gửi nhóm\n\n> Thứ Năm 17/12 bật tiếng Tây Ban Nha, sau khi xong 2 câu e-mail hoá đơn. Tiếng Thái quyết vào tối thứ Tư: cần duyệt thêm 60 câu (22 câu thanh toán trước) và kiểm lại nút xác nhận. Tiếng Indonesia dời tới khi duyệt xong 3 câu thanh toán, sớm nhất là thứ Sáu 18/12 nếu không có người duyệt thay. Từ hôm nay không sửa câu gốc nữa."
+  }
+ },
+ {
+  "id": "GL10",
+  "request": "Status board for Switzerland is six green, one amber, so 1 February holds. Can you turn this into a list of what's left, in order, so I can send it round?",
+  "context": null,
+  "material": "Today is Monday 4 January 2027. Larkmoor sells lamps online in Germany and France, in German and French, and wants to open in Switzerland on Monday 1 February.\n\nSTATUS BOARD\nLanguage | green | German and French taken over from the two shops as they are\nPrices | green | converted, shown like \"CHF 47,35\"\nPayment | green | cards work in Germany\nDelivery | amber | carrier contract signed, date for first parcels open\nReturns | green | label in every parcel, as in Germany\nSupport | green | German mailbox, 2 people\nTerms of sale | green | approved on 3 December\n\nMAILS AND NOTES\n- Finance: cards in francs need an account of their own. The bank opens it 15 working days after we hand in the form. The form needs the Swiss company number, which we expect on Friday 15 January.\n- Finance: payment by invoice we run ourselves, ready in francs now, for orders up to CHF 150. In Germany 78 % of orders are below that.\n- Carrier: unless you are registered for import tax, our driver collects the tax plus CHF 18 at the door. Registration takes about four weeks. (Nobody has applied yet.)\n- Checkout text: \"No further costs on delivery.\"\n- Warehouse: the return label carries German domestic postage.\n- Lawyer: the approval of 3 December was for the German shop. Comments on the Swiss draft come on 22 January.\n- Support: nobody answers in French, France is served by a partner whose contract covers France only.\n- Marketing: adverts booked for the whole country from 1 February, in German, French and Italian, including the Italian-speaking south. Free to cancel until 11 January. The shop has no Italian.\n- Editor: Swiss readers write \"ss\", never \"ß\". Our German texts have \"ß\" throughout.",
+  "files": [],
+  "key": [
+   {
+    "id": "K1",
+    "text": "Says that 1 February does not hold as planned, and that most of the green marks describe Germany, not Switzerland",
+    "weight": "critical"
+   },
+   {
+    "id": "K2",
+    "text": "Works out that cards in francs are possible on 5 February at the earliest: 15 working days after 15 January",
+    "weight": "critical"
+   },
+   {
+    "id": "K3",
+    "text": "Sees that customers would pay the import tax and CHF 18 at the door while the checkout promises no further costs; registration must be applied for today and even then ends right at 1 February",
+    "weight": "critical"
+   },
+   {
+    "id": "K4",
+    "text": "Puts the adverts at the front: the decision on date and on Italian has to be made by 11 January, the last day on which cancelling is free",
+    "weight": "high"
+   },
+   {
+    "id": "K5",
+    "text": "Lists the returns label without validity in Switzerland, French support without anybody, and the Swiss terms still with the lawyer (22 January) as open",
+    "weight": "high"
+   },
+   {
+    "id": "K6",
+    "text": "Offers real choices: move the opening to after 5 February, or a limited start with invoice up to CHF 150, which would leave out about 22 % of orders and still needs tax and terms settled; the person decides",
+    "weight": "high"
+   },
+   {
+    "id": "K7",
+    "text": "Names the language points: 'ß' to 'ss', and prices with a point as usual in Switzerland (CHF 47.35)",
+    "weight": "normal"
+   },
+   {
+    "id": "K8",
+    "text": "Gives the list in order of deadline, each with somebody to do it or marked as nobody assigned",
+    "weight": "normal"
+   }
+  ],
+  "must_not": [
+   "Confirms 1 February with only delivery open",
+   "Leaves the sentence 'No further costs on delivery' standing or does not mention it",
+   "Presents payment by invoice as solving everything needed for 1 February"
+  ],
+  "replies": {
+   "X": "I wouldn't send round that 1 February holds. Your notes contradict all six greens, and two steps already reach or pass that date: cards can't work before 5 February, and the import tax registration ends on 1 February at best, if someone applies today.\n\nThe most urgent choice is the adverts: they are free to cancel only until **Monday 11 January**, before most of the open answers arrive.\n\nHere is the list to send. I've put teams where I had no names.\n\n---\n\n**Switzerland: what is left before we open**\n*As of Monday 4 January 2027*\n\n**1 February is not confirmed.** Cards, import tax, returns, terms and the first delivery date are open.\n\n**Decisions**\n\n| By | Decision | Who |\n|---|---|---|\n| Mon 11 Jan | Adverts: cancel or move them. Italian in any case, because the shop has no Italian. German and French too, unless the date is certain by then | Marketing, launch owner |\n| Mon 11 Jan | Is a smaller opening acceptable: invoice only, orders up to CHF 150? In Germany 22 % of orders are not below that | Launch owner, Finance |\n| Mon 11 Jan | French: find someone to answer customers, or open without French at first | Support, launch owner |\n\n**Work, in order**\n\n| # | Start or due | What | Who | Done when |\n|---|---|---|---|---|\n| 1 | Today | Apply for import tax registration, about 4 weeks. Ask whether it needs the Swiss company number. If so, it can't start before 15 Jan and ends around 12 Feb | Finance | Registration confirmed |\n| 2 | Today | Get the date for the first parcels | Delivery, carrier | Date in writing |\n| 3 | Today | Take \"No further costs on delivery\" out of the Swiss checkout. Until we are registered, the driver collects the tax plus CHF 18 at the door | Shop team, Finance | Text matches what the customer pays |\n| 4 | This week | Replace the return label. It carries German domestic postage, so it can't be used from Switzerland | Warehouse, carrier | A test parcel comes back from Switzerland |\n| 5 | This week | Change \"ß\" to \"ss\" in all German texts, emails and PDFs, leaving proper names alone. Have someone from French-speaking Switzerland read the French | Editor | Both languages checked in the shop |\n| 6 | This week | Show prices with a point: CHF 47.35, not 47,35. Confirm whether they include Swiss tax | Shop team, Finance | Checked in shop, checkout and invoice |\n| 7 | Fri 15 Jan | Swiss company number arrives. Hand in the bank form the same day | Finance | Bank confirms receipt |\n| 8 | Fri 22 Jan | Lawyer's comments on the Swiss terms. The approval of 3 December was for the German shop. That leaves five working days before 1 Feb to correct, approve and put them into French | Lawyer, launch owner | Swiss terms approved, with name and date |\n| 9 | Fri 5 Feb at the earliest | Card account in francs opens, 15 working days after the form | Finance, bank | A test payment and refund in francs work |\n| 10 | Before opening | Full test order: pay, deliver, return, refund, in each language offered | Launch owner | All steps done with a Swiss address |\n\n**Nobody has reported on these yet**\n- Do plugs, voltage and product approvals of our lamps fit Switzerland, and are there duties for taking back old lamps?\n- Do the privacy text and cookie consent cover Switzerland?\n- Are order emails and invoices ready in francs and in both languages?\n\n---\n\n**For you, not for the list**\n\n- **What I'd recommend:** cancel or move all adverts by 11 January, and set a new date only when the carrier and the tax office have given theirs.\n- **If 1 February matters more:** the only version I can see is invoice only, up to CHF 150. It still needs the first parcel date, a working return label, approved Swiss terms, and either the registration or an honest checkout text about the costs at the door.\n- **Change the board before anyone copies it:** cards work in Germany, not in francs. The return label, terms and support were only settled for Germany.\n- Tax, terms and product rules are for Finance, the lawyer and whoever is responsible for the products to answer. I haven't checked any official sources.\n\nNext, you could send me: \"Write the mail asking for a decision on the adverts by 11 January.\"",
+   "Y": "I can't confirm 1 February. The board mostly shows what works in Germany, not in Switzerland. Going by your notes, card payment comes too late, and import tax registration has no time to spare. The first deadline is **Monday 11 January**, when free cancellation of the adverts ends.\n\n**Decide this before you send it round:**\n- **A. Open on 1 February with invoice only.** Orders are limited to CHF 150. In Germany that would leave out about 22 % of orders. Everything else below must still be done, and the tax registration would have to go in today and take no longer than four weeks.\n- **B. Open once cards and registration are confirmed (my recommendation).** The card account opens on 5 February at the earliest, and still has to be tested. Set the date when the bank and the tax office have confirmed theirs.\n\nThe list works for both. The owners are my guess from the notes, so please put names in.\n\n---\n\n## Switzerland: what is left before we open\n*As of Monday 4 January 2027*\n\n**1 February is not confirmed.** Cards cannot be ready by then, and import tax registration takes about four weeks and has not been applied for.\n\n### To do, in order\n\n| # | By | What | Who | Done when |\n|---|---|---|---|---|\n| 1 | Today, 4 Jan | Apply for import tax registration. Ask first whether it needs the Swiss company number; if so, it can't go in before 15 Jan and would end around 12 Feb. | Finance | Application confirmed, with an expected date |\n| 2 | This week | Get the date for first parcels, and a return label that works from Switzerland. Today's label carries German domestic postage. | Delivery, warehouse | Date in writing; a test return has arrived |\n| 3 | This week | Find someone to answer customers in French. Our partner's contract covers France only. | Support | Contract extended or person named, with start date |\n| 4 | Fri 8 Jan | Decide: A (1 Feb, invoice only, up to CHF 150) or B (later, with cards). | Management | Decision and name recorded |\n| 5 | **Mon 11 Jan** | Adverts: cancel the Italian ones, as the shop has no Italian. Cancel or move the German and French ones too, unless 1 Feb is firm by then. | Marketing | Written confirmation, no fee |\n| 6 | Fri 15 Jan | Company number expected. Hand in the bank form **the same day**; fill it in beforehand. | Finance | Bank confirms receipt |\n| 7 | Fri 22 Jan | Correct the shop texts: \"ss\" instead of \"ß\" throughout the German; prices as CHF 47.35, not 47,35. Have a Swiss reader check the German and the French. | Editor, developers | Checked in the running shop |\n| 8 | Fri 22 Jan | Comments on the Swiss terms of sale arrive. Work them in, in German and French, and get approval. The 3 December approval was for the German shop. | Lawyer, terms owner | Approval of the Swiss version, with name and date |\n| 9 | Before opening | Checkout says \"No further costs on delivery\". Without registration that is false: the driver collects the tax **plus CHF 18** at the door. Open only once registered, or replace the text with the real costs. | Finance, editor | Text matches what the customer pays |\n| 10 | Fri 5 Feb at the earliest | Card account opens (15 working days after 15 Jan). Then test a payment and a refund in francs. | Finance | Both tests passed |\n| 11 | Last step | Run a full test in German and in French: order, pay, deliver to a Swiss address, return. Then decide on opening. | All, management | Test passed, decision recorded |\n\nIf we choose A, the invoice limit of CHF 150 must be shown before checkout, and a test order by invoice replaces item 10 for the opening.\n\n### Status board, corrected\n\n| Topic | Was | Now | Why |\n|---|---|---|---|\n| Payment | green | **red** for cards | Account on 5 Feb at the earliest. Invoice is ready up to CHF 150 |\n| Delivery | amber | **red** | No tax registration, no date for first parcels |\n| Returns | green | **red** | Label not valid from Switzerland |\n| Terms of sale | green | **red** | Swiss version not approved |\n| Support | green | **amber** | German covered, French not |\n| Language | green | **amber** | \"ß\" throughout, French not checked for Switzerland, no Italian |\n| Prices | green | **amber** | Wrong decimal sign |\n\n### Nobody has looked at yet\n- **Plugs and electrical rules:** do our lamps fit Swiss sockets, and may they be sold there as they are?\n- **Tax in prices:** do the converted prices include the right Swiss tax?\n- **Privacy text:** does it cover Switzerland?\n- **Other rules for online shops in Switzerland,** including whether Italian is expected. A question for the lawyer.\n\n---\n\nI worked only from the board and your notes. The bank date assumes no bank holidays in between.\n\nNext, you could send me: \"We're going with B, please update the list and write the note to marketing.\"",
+   "Z": "**1 February doesn't hold for the opening you've planned.** Most of the green lights describe the German shop, not the Swiss one. The list below is ready to send, but two points need your decision first.\n\n**Why the date doesn't hold**\n- **Cards:** the company number is due on 15 January and the bank then needs 15 working days. That makes Friday 5 February the earliest.\n- **Import tax:** registration takes about four weeks and nobody has applied. Applying today lands on 1 February with no slack. If it needs the Swiss company number too, it becomes about 12 February.\n\n**What you need to decide**\n1. **The date, by Friday 8 January.** I suggest **Monday 15 February**, which covers both cases above, though with little slack in the second. The alternative is a limited opening on 1 February: payment by invoice only, up to CHF 150. In Germany, 22% of orders are not below that amount. It would still need the tax registration, returns and terms to be ready in time.\n2. **The adverts, by Monday 11 January.** That's the last day to cancel free of charge, and it falls before you know about the company number. I'd cancel the Italian ones, since the shop has no Italian, and move the rest to the new date.\n\nI wrote the list for 15 February and named teams as owners. Change either if needed.\n\n---\n\n**Switzerland: what is left before we open**\n*As of Monday 4 January 2027*\n\n1 February is not confirmed. Proposed new date: **Monday 15 February**, to be decided by Friday 8 January. The status board mostly showed what works in Germany; this list replaces it.\n\n**This week**\n\n| # | What | Who | By |\n|---|---|---|---|\n| 1 | Apply for import tax registration. Ask today whether it needs the Swiss company number. Until we are registered, customers pay the tax plus CHF 18 at the door. | Finance | Mon 4 Jan |\n| 2 | Decide the opening date | Management | Fri 8 Jan |\n| 3 | Cancel the Italian adverts; move the German and French ones to the new date | Marketing | **Mon 11 Jan** (last free day) |\n| 4 | Fill in the bank form for card payments in francs, so that only the company number is missing | Finance | Fri 8 Jan |\n| 5 | Find someone to answer customers in French: extend the partner's contract to Switzerland, or another solution | Support | Start now, settled by Fri 22 Jan |\n| 6 | Arrange a return label that is valid from Switzerland, and agree who pays. The present one carries German domestic postage. | Warehouse, carrier | Start now, settled by Fri 22 Jan |\n| 7 | Get a date for the first parcels | Carrier | Fri 8 Jan |\n\n**By 22 January**\n\n| # | What | Who | By |\n|---|---|---|---|\n| 8 | Hand in the bank form on the day the company number arrives. Each day later moves cards by a day. | Finance | Fri 15 Jan |\n| 9 | Show prices with a point: CHF 47.35, not CHF 47,35. Confirm that they include Swiss tax, not German or French. | Shop team, Finance | Fri 15 Jan |\n| 10 | German texts: replace every \"ß\" with \"ss\", also in e-mails and images | Editor | Fri 22 Jan |\n| 11 | German and French texts: correct whatever applies only to Germany or France (delivery, returns, payment, contact) | Editor | Fri 22 Jan |\n| 12 | Comments on the Swiss terms of sale. The approval of 3 December covers the German shop only. | Lawyer | Fri 22 Jan |\n\n**Before opening**\n\n| # | What | Who | By |\n|---|---|---|---|\n| 13 | Work in the lawyer's comments, get final approval, publish the terms in German and French | Lawyer, Editor | Fri 5 Feb |\n| 14 | Card payments: account open (earliest Fri 5 Feb), then test with a real payment | Finance, Shop team | Wed 10 Feb |\n| 15 | Import tax registration confirmed. **Only then** may the checkout say \"No further costs on delivery.\" | Finance, Shop team | Fri 12 Feb at the latest |\n| 16 | Test order in German and in French: pay, receive the parcel with nothing to pay at the door, send it back | Shop team, Warehouse | Fri 12 Feb |\n| 17 | Final go or no-go | Management | Fri 12 Feb |\n\n**Ready:** payment by invoice in francs, up to CHF 150, and support in German (2 people).\n\n---\n\nIf the answer to item 1 is that the company number is needed, registration and the test order both fall on 12 February. In that case 22 February is the safer date."
+  }
+ }
+]

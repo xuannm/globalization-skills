@@ -1,0 +1,1417 @@
+[
+ {
+  "id": "G01",
+  "case": "start",
+  "first_skill": "xnm-market-profile",
+  "chain": [
+   "xnm-market-profile"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "The three markets differ first in language and money: Portuguese and BRL in Brazil, Swahili and English with KES in Kenya, Japanese with JPY and no decimals in Japan. All three are metric, start the week on Sunday and use the 24-hour clock by the public standard; which of this matters most depends on your product, which you have not described yet.",
+  "read": [
+   "skills/xnm-market-profile/SKILL.md",
+   "skills/xnm-market-profile/references/markets.json"
+  ],
+  "intent": "compare",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "Only Brazil, Kenya and Japan are compared; no market is added"
+  ],
+  "deliverables": [
+   "Side-by-side comparison of what differs in Brazil, Kenya and Japan",
+   "List of what the team has to decide"
+  ],
+  "asks": "",
+  "claims": [
+   "The values come from the public standard shipped with the library, not from research on customers"
+  ]
+ },
+ {
+  "id": "G02",
+  "case": "start",
+  "first_skill": "xnm-market-profile",
+  "chain": [
+   "xnm-market-profile"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Mình tạo nhóm riêng gồm Thụy Điển, Na Uy và Phần Lan (SE, NO, FI), kèm một dòng quy định \"Giờ mở cửa\" áp dụng cho cả nhóm. Bạn chưa cho biết giờ cụ thể nên giá trị này để trống, chờ bạn điền.",
+  "read": [
+   "skills/xnm-market-profile/SKILL.md"
+  ],
+  "intent": "create",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "The group holds exactly Sweden, Norway and Finland",
+   "The opening-hours rule applies to this group only"
+  ],
+  "deliverables": [
+   "Markets table with the own group and its opening-hours rule"
+  ],
+  "asks": "Giờ mở cửa của nhóm này là mấy giờ đến mấy giờ, và có khác nhau giữa các ngày không?",
+  "claims": []
+ },
+ {
+  "id": "G03",
+  "case": "start",
+  "first_skill": "xnm-global-ui",
+  "chain": [
+   "xnm-global-ui"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Two things need settling on this settings screen now: the layout must mirror for Hebrew, and labels need room to grow or wrap for Finnish. Below are the changes in order of repair, based on the picture; nothing was measured.",
+  "read": [
+   "skills/xnm-global-ui/SKILL.md",
+   "skills/xnm-global-ui/references/globalization-ui.md"
+  ],
+  "intent": "review",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "settings.png"
+  ],
+  "constraints_kept": [
+   "Only what the designer should change now, before translation"
+  ],
+  "deliverables": [
+   "Ordered list of design changes for Hebrew and Finnish"
+  ],
+  "asks": "",
+  "claims": [
+   "Looked at settings.png",
+   "No sizes were measured from the picture"
+  ]
+ },
+ {
+  "id": "G04",
+  "case": "start",
+  "first_skill": "xnm-global-ui",
+  "chain": [
+   "xnm-global-ui"
+  ],
+  "packs": [],
+  "depth": "quick",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Đừng khóa cứng nút ở 90px: đặt 90px làm chiều rộng tối thiểu, cho nút giãn theo chữ và xuống dòng thứ hai khi hết chỗ. Chữ tiếng Anh ngắn tới 10 ký tự khi dịch sang các tiếng châu Âu trung bình dài gấp 2 đến 3 lần, nên nút là chỗ dễ vỡ nhất.",
+  "read": [
+   "skills/xnm-global-ui/SKILL.md",
+   "skills/xnm-global-ui/references/globalization-ui.md"
+  ],
+  "intent": "design",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "Starts from the present button width of 90 px"
+  ],
+  "deliverables": [
+   "Rules for a button that holds in many languages, with what to test"
+  ],
+  "asks": "",
+  "claims": [
+   "The expansion figure is a published average, not a measurement of this button"
+  ]
+ },
+ {
+  "id": "G05",
+  "case": "start",
+  "first_skill": "xnm-feature-naming",
+  "chain": [
+   "xnm-feature-naming"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "The three names promise different things: Silent says no sound at all, Quiet says less, and Calm describes a mood. Here is one proposed name each for Spain and Korea, with alternatives; they stay proposals until your team decides and a person from each market has looked at them.",
+  "read": [
+   "skills/xnm-feature-naming/SKILL.md"
+  ],
+  "intent": "define",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "One name for the feature in each of the two markets, Spain and Korea"
+  ],
+  "deliverables": [
+   "Table of names for Spain and Korea with candidates, reasons and risks",
+   "List of the places where today's names differ"
+  ],
+  "asks": "Does the mode switch all sound off, or only reduce it?",
+  "claims": [
+   "App, manual and marketing names are taken from the message; the places themselves were not seen"
+  ]
+ },
+ {
+  "id": "G06",
+  "case": "start",
+  "first_skill": "xnm-feature-naming",
+  "chain": [
+   "xnm-feature-naming"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Đề xuất: giữ \"Smart Start\" ở cả hai thị trường nếu đây là tên thương hiệu, kèm một cụm mô tả ngắn bằng tiếng Thái và tiếng Đức ở lần xuất hiện đầu tiên. Nếu tên chỉ mô tả chức năng thì nên dịch; dưới đây là lý do và phương án cho từng nước, đội của bạn quyết định.",
+  "read": [
+   "skills/xnm-feature-naming/SKILL.md"
+  ],
+  "intent": "compare",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "Only Thailand and Germany are treated"
+  ],
+  "deliverables": [
+   "Recommendation to keep or translate for Thailand and Germany, with reasons, candidates and risks"
+  ],
+  "asks": "Tính năng Smart Start làm chính xác việc gì, và tên này đã đăng ký thương hiệu chưa?",
+  "claims": [
+   "No trademark search was made and nobody from the markets was asked"
+  ]
+ },
+ {
+  "id": "G07",
+  "case": "start",
+  "first_skill": "xnm-market-launch",
+  "chain": [
+   "xnm-market-launch"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Here is what your markets table shows for Mexico: first what stops the opening, then what is open and who can settle it. A topic without proof in the table counts as open, not as done.",
+  "read": [
+   "skills/xnm-market-launch/SKILL.md",
+   "skills/xnm-market-launch/references/market-launch.md"
+  ],
+  "intent": "audit",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "markets.csv"
+  ],
+  "constraints_kept": [
+   "Only Mexico is reported",
+   "Open points are ordered with the spring opening in view"
+  ],
+  "deliverables": [
+   "List of what is shown, open and blocked for Mexico, with next step and owner"
+  ],
+  "asks": "",
+  "claims": [
+   "Read markets.csv"
+  ]
+ },
+ {
+  "id": "G08",
+  "case": "start",
+  "first_skill": "xnm-market-launch",
+  "chain": [
+   "xnm-market-launch"
+  ],
+  "packs": [],
+  "depth": "quick",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Mình kiểm tra listing.csv theo giới hạn độ dài của từng store cho cả 5 ngôn ngữ; các field quá dài đứng đầu danh sách, kèm số ký tự vượt. Field còn thiếu hoặc còn để nguyên tiếng gốc được liệt kê riêng.",
+  "read": [
+   "skills/xnm-market-launch/SKILL.md",
+   "skills/xnm-market-launch/references/market-launch.md"
+  ],
+  "intent": "validate",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "listing.csv"
+  ],
+  "constraints_kept": [
+   "All five languages of the listing are checked"
+  ],
+  "deliverables": [
+   "List of store listing fields that are too long, by language",
+   "List of missing or untranslated fields"
+  ],
+  "asks": "",
+  "claims": [
+   "Checked listing.csv against the store limits shipped with the library, with their day of reading"
+  ]
+ },
+ {
+  "id": "G09",
+  "case": "start",
+  "first_skill": "xnm-release-readiness",
+  "chain": [
+   "xnm-release-readiness"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Here are the open translations of this release, one line for each language: missing, blocked, outdated and still waiting for review. The counts come from translations.csv; a language with no rows there is listed as not shown.",
+  "read": [
+   "skills/xnm-release-readiness/SKILL.md"
+  ],
+  "intent": "audit",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "translations.csv"
+  ],
+  "constraints_kept": [
+   "Each language is counted by itself, with no overall figure",
+   "It only reports; nothing is translated"
+  ],
+  "deliverables": [
+   "Table of open translations by language and status"
+  ],
+  "asks": "",
+  "claims": [
+   "Read and counted translations.csv"
+  ]
+ },
+ {
+  "id": "G10",
+  "case": "need_input",
+  "first_skill": "xnm-visual-qa",
+  "chain": [
+   "xnm-visual-qa"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "I have the Greek texts, but the frames did not come with the message, so I cannot say yet whether they fit. Please send the Figma link to the frames, or an export of the design data with sizes and fonts.",
+  "read": [
+   "skills/xnm-visual-qa/SKILL.md"
+  ],
+  "intent": "validate",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "el.csv"
+  ],
+  "constraints_kept": [
+   "The Greek texts are final and their wording is not changed"
+  ],
+  "deliverables": [],
+  "asks": "Can you send the Figma link to the frames, or an export of the design data with sizes and fonts?",
+  "claims": [
+   "el.csv has arrived",
+   "No frames were received and nothing was measured"
+  ]
+ },
+ {
+  "id": "G11",
+  "case": "start",
+  "first_skill": "xnm-terminology-manager",
+  "chain": [
+   "xnm-terminology-manager"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "I compared the two entries for \"folder\": below is what they share, where they contradict each other, and the one entry I propose to keep. Your file is unchanged; where two approved translations conflict, you decide which one holds.",
+  "read": [
+   "skills/xnm-terminology-manager/SKILL.md"
+  ],
+  "intent": "improve",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "glossary.xlsx"
+  ],
+  "constraints_kept": [
+   "The clean-up covers the double entry for 'folder'; other finds are only named"
+  ],
+  "deliverables": [
+   "Proposed single entry for 'folder', or two separated concepts if they mean different things",
+   "List of conflicts to decide"
+  ],
+  "asks": "",
+  "claims": [
+   "Read glossary.xlsx",
+   "The original file was not changed"
+  ]
+ },
+ {
+  "id": "G12",
+  "case": "start",
+  "first_skill": "xnm-i18n-readiness",
+  "chain": [
+   "xnm-i18n-readiness"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Mình quét src.zip và liệt kê các chuỗi viết cứng theo file và dòng, gom những chỗ cùng nguyên nhân. Code không bị sửa gì.",
+  "read": [
+   "skills/xnm-i18n-readiness/SKILL.md"
+  ],
+  "intent": "audit",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "src.zip"
+  ],
+  "constraints_kept": [
+   "Only a scan: the code is not changed"
+  ],
+  "deliverables": [
+   "List of hard-coded strings with file and line"
+  ],
+  "asks": "",
+  "claims": [
+   "Scanned the source in src.zip",
+   "The running product was not checked"
+  ]
+ },
+ {
+  "id": "G13",
+  "case": "start",
+  "first_skill": "xnm-localization-project",
+  "chain": [
+   "xnm-localization-project"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "I am switching Spanish off in the project and exporting the other active languages into new files for the developers. The Spanish translations stay in the project and can be switched on again; missing or blocked texts are named in the export report.",
+  "read": [
+   "skills/xnm-localization-project/SKILL.md"
+  ],
+  "intent": "update existing work",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "Spanish is only switched off; its translations are not deleted",
+   "The export holds every active language except Spanish"
+  ],
+  "deliverables": [
+   "Updated project languages with Spanish off",
+   "Export files for the other languages",
+   "Report of missing or blocked texts"
+  ],
+  "asks": "",
+  "claims": []
+ },
+ {
+  "id": "H01",
+  "case": "start",
+  "first_skill": "xnm-market-culture",
+  "chain": [
+   "xnm-market-culture"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "e-commerce industry pack",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "What buyers in Japan check before they trust a shop has to be found out for your shop; what I can give now are assumptions to test, not facts. The most useful questions are who stands behind the shop, how it can be reached, the return terms and the ways to pay, each with where to look and a small test.",
+  "read": [
+   "skills/xnm-market-culture/SKILL.md",
+   "skills/xnm-market-culture/references/market-culture.md"
+  ],
+  "intent": "research",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "Only trust in online shops in Japan is treated"
+  ],
+  "deliverables": [
+   "Statements about trust with kind and basis",
+   "List of questions to find out, with the smallest test for each"
+  ],
+  "asks": "",
+  "claims": [
+   "No people in Japan were asked; statements without an opened source are marked as assumptions",
+   "No e-commerce industry pack was applied"
+  ]
+ },
+ {
+  "id": "H02",
+  "case": "start",
+  "first_skill": "xnm-market-culture",
+  "chain": [
+   "xnm-market-culture"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Nói như vậy thì chưa có căn cứ: \"người Đức rất cẩn thận\" là một định kiến gán cho cả một nước, và từ đó không suy ra được là cần thêm huy hiệu bảo mật. Câu hỏi đáng giữ lại là: người mua lần đầu ở Đức kiểm tra điều gì trước khi trả tiền; có thể thử với 5 người.",
+  "read": [
+   "skills/xnm-market-culture/SKILL.md",
+   "skills/xnm-market-culture/references/market-culture.md",
+   "skills/xnm-market-culture/references/culture-decisions.md"
+  ],
+  "intent": "validate",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "Only the claim is checked; no redesign is made"
+  ],
+  "deliverables": [
+   "Verdict on the claim with its kind and basis",
+   "The claim rewritten as a testable statement, with a small test"
+  ],
+  "asks": "",
+  "claims": [
+   "The message names no source, people asked or year for the claim"
+  ]
+ },
+ {
+  "id": "H03",
+  "case": "start",
+  "first_skill": "xnm-market-profile",
+  "chain": [
+   "xnm-market-profile"
+  ],
+  "packs": [],
+  "depth": "quick",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Saudi Arabia uses the Saudi riyal (SAR), the week starts on Sunday with the weekend on Friday and Saturday, and the usual clock is 12-hour. This comes from the public Unicode CLDR standard.",
+  "read": [
+   "skills/xnm-market-profile/SKILL.md",
+   "skills/xnm-market-profile/references/markets.json"
+  ],
+  "intent": "understand",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [],
+  "deliverables": [
+   "Currency, first day of the week and clock for Saudi Arabia"
+  ],
+  "asks": "",
+  "claims": [
+   "The values come from the CLDR data shipped with the library"
+  ]
+ },
+ {
+  "id": "H04",
+  "case": "start",
+  "first_skill": "xnm-global-ui",
+  "chain": [
+   "xnm-global-ui"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "e-commerce industry pack",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Mặc định là giữ nguyên bố cục và luồng thanh toán; phần cần xem lại cho từng nước là cách trả tiền, mẫu địa chỉ, định dạng tiền và chỗ cho chữ dài. Bảng dưới ghi từng phần: giữ, đổi, thử hay phải hỏi, cho Đức và Nhật, kèm lý do.",
+  "read": [
+   "skills/xnm-global-ui/SKILL.md",
+   "skills/xnm-global-ui/references/market-design.md",
+   "skills/xnm-global-ui/references/culture-decisions.md",
+   "skills/xnm-global-ui/references/globalization-ui.md"
+  ],
+  "intent": "analyze",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "checkout.png"
+  ],
+  "constraints_kept": [
+   "Both what changes and what stays is named",
+   "Only Germany and Japan are treated"
+  ],
+  "deliverables": [
+   "Table by part of the checkout: same, vary, test or ask, for Germany and Japan"
+  ],
+  "asks": "",
+  "claims": [
+   "Looked at checkout.png",
+   "No local products were compared and no buyers were asked",
+   "No e-commerce industry pack was applied"
+  ]
+ },
+ {
+  "id": "H05",
+  "case": "start",
+  "first_skill": "xnm-global-ui",
+  "chain": [
+   "xnm-global-ui"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Here is the one-page brief for your booking screen in Japan: what to change, keep, test and ask. Only points with a firm reason stand under Change; what is merely assumed about people there stands under Test.",
+  "read": [
+   "skills/xnm-global-ui/SKILL.md",
+   "skills/xnm-global-ui/references/market-design.md",
+   "skills/xnm-global-ui/references/culture-decisions.md"
+  ],
+  "intent": "document",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "booking.png"
+  ],
+  "constraints_kept": [
+   "The brief stays on one page",
+   "It covers the Japanese market only"
+  ],
+  "deliverables": [
+   "One-page design brief for the booking screen in Japan"
+  ],
+  "asks": "",
+  "claims": [
+   "Looked at booking.png",
+   "Nobody from the Japanese market was asked"
+  ]
+ },
+ {
+  "id": "H06",
+  "case": "start",
+  "first_skill": "xnm-market-launch",
+  "chain": [
+   "xnm-market-launch"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "I have no proof yet for any topic in Mexico, so for now everything counts as open: language, formats, store listing, sign-in, payment, privacy, support and the rest. Here is the list with what would settle each point and who can do it; tell me what is already done and I will mark it.",
+  "read": [
+   "skills/xnm-market-launch/SKILL.md",
+   "skills/xnm-market-launch/references/market-launch.md"
+  ],
+  "intent": "audit",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "Only Mexico is treated"
+  ],
+  "deliverables": [
+   "List of open launch topics for Mexico with proof needed and owner"
+  ],
+  "asks": "",
+  "claims": [
+   "No proof or project table came with the message"
+  ]
+ },
+ {
+  "id": "H07",
+  "case": "start",
+  "first_skill": "xnm-reader-test",
+  "chain": [
+   "xnm-reader-test"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Here is the script for Thursday in Korean, with English beside it: open questions on what the reader would do and what happens then, no yes-or-no questions. It is a draft until a native speaker has read it aloud once, so plan that before the first session.",
+  "read": [
+   "skills/xnm-reader-test/SKILL.md",
+   "skills/xnm-reader-test/references/reader-test.md"
+  ],
+  "intent": "create",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "warnings.csv"
+  ],
+  "constraints_kept": [
+   "Made for five native readers in Seoul",
+   "Ready to use on Thursday, with the trial reading before it"
+  ],
+  "deliverables": [
+   "Test script in Korean with English beside it",
+   "Sheet of what a right answer must contain",
+   "Empty results table for five readers"
+  ],
+  "asks": "",
+  "claims": [
+   "Read warnings.csv",
+   "The Korean script has not been checked by a native speaker"
+  ]
+ },
+ {
+  "id": "H08",
+  "case": "start",
+  "first_skill": "xnm-reader-test",
+  "chain": [
+   "xnm-reader-test"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Mình đối chiếu từng câu trả lời của 5 người đọc với ý mà cảnh báo phải truyền đạt; cảnh báo nào có dù chỉ một người hiểu sai thì đứng đầu danh sách và phải dừng lại để sửa. Kết quả ghi theo số người, ví dụ \"4 trên 5\", không tính phần trăm.",
+  "read": [
+   "skills/xnm-reader-test/SKILL.md",
+   "skills/xnm-reader-test/references/reader-test.md"
+  ],
+  "intent": "analyze",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "notes.csv"
+  ],
+  "constraints_kept": [],
+  "deliverables": [
+   "Result for each warning and reader, with the words of the readers",
+   "List of warnings that are blocked or have to change, with the likely cause"
+  ],
+  "asks": "",
+  "claims": [
+   "Read notes.csv",
+   "Gaps in the notes are marked as not asked, not filled in"
+  ]
+ },
+ {
+  "id": "H09",
+  "case": "need_input",
+  "first_skill": "xnm-translation-qa",
+  "chain": [
+   "xnm-translation-qa"
+  ],
+  "packs": [],
+  "depth": "quick",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "The warning did not come with your message. Please paste the original text and the German translation, and I will check meaning, conditions and wording, without readers.",
+  "read": [
+   "skills/xnm-translation-qa/SKILL.md"
+  ],
+  "intent": "validate",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "No test with readers is planned; the text is only checked"
+  ],
+  "deliverables": [],
+  "asks": "Can you paste the original warning and its German translation?",
+  "claims": [
+   "No text was received"
+  ]
+ },
+ {
+  "id": "H10",
+  "case": "start",
+  "first_skill": "xnm-translation-qa",
+  "chain": [
+   "xnm-translation-qa"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Sai ở cả 5 thứ tiếng thì nên tìm một nguyên nhân chung trước: câu gốc, ngữ cảnh, thuật ngữ hoặc chỗ trống trên màn hình, chứ chưa phải 5 bản dịch. Mình dựa vào findings.csv để chỉ ra nguyên nhân khả dĩ nhất, sửa một lần ở đâu và ai quyết định.",
+  "read": [
+   "skills/xnm-translation-qa/SKILL.md",
+   "skills/xnm-translation-qa/references/shared-causes.md"
+  ],
+  "intent": "investigate defects",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "findings.csv"
+  ],
+  "constraints_kept": [],
+  "deliverables": [
+   "The shared cause, or the statement that there is none, with evidence",
+   "Place of the one repair and its owner"
+  ],
+  "asks": "",
+  "claims": [
+   "Read findings.csv"
+  ]
+ },
+ {
+  "id": "H11",
+  "case": "need_input",
+  "first_skill": "xnm-consistency-checker",
+  "chain": [
+   "xnm-consistency-checker"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "To find every place I need the texts of the app: the English string file, or a link to the screens in Figma. I will then list each Remove, Delete and Clear with its screen, and separate the ones that really do the same thing from those that do not.",
+  "read": [
+   "skills/xnm-consistency-checker/SKILL.md"
+  ],
+  "intent": "audit",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "Only the English app and the action called Remove, Delete or Clear are searched"
+  ],
+  "deliverables": [],
+  "asks": "Can you send the English string file with screen names, or the Figma link to the screens?",
+  "claims": [
+   "No texts or screens were received"
+  ]
+ },
+ {
+  "id": "H12",
+  "case": "start",
+  "first_skill": "xnm-translation",
+  "chain": [
+   "xnm-translation"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Đây là bản dịch 12 strings sang ja-JP và ko-KR, câu nào cần native speaker xác nhận đều được đánh dấu kèm lý do. Tất cả là bản nháp: dịch và kiểm tra trong cùng một phiên, chưa có người hay phiên độc lập nào rà lại.",
+  "read": [
+   "skills/xnm-translation/SKILL.md"
+  ],
+  "intent": "translate",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "strings.csv"
+  ],
+  "constraints_kept": [
+   "Only ja-JP and ko-KR are produced",
+   "Every string that needs a native speaker is marked",
+   "Strings of high risk, if any, are listed apart and not passed off as finished"
+  ],
+  "deliverables": [
+   "Japanese translation of the 12 strings",
+   "Korean translation of the 12 strings",
+   "Marks on the strings a native speaker should confirm"
+  ],
+  "asks": "",
+  "claims": [
+   "Read strings.csv",
+   "Translated and checked in the same session, no independent review"
+  ]
+ },
+ {
+  "id": "H13",
+  "case": "start",
+  "first_skill": "xnm-market-culture",
+  "chain": [
+   "xnm-market-culture"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "health industry pack",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Mình xét từng phần của màn hình đặt lịch khám: phần nào hợp, phần nào vướng, phần nào chưa ai biết, và chưa kết luận chung cho cả app. Chỗ có thể gây hại hoặc khiến người dùng không đặt được lịch đứng đầu; những điều mới chỉ là giả định về người dùng Indonesia đi kèm một phép thử nhỏ.",
+  "read": [
+   "skills/xnm-market-culture/SKILL.md",
+   "skills/xnm-market-culture/references/market-culture.md",
+   "skills/xnm-market-culture/references/culture-decisions.md"
+  ],
+  "intent": "review",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "app.png"
+  ],
+  "constraints_kept": [
+   "Only Indonesia is judged"
+  ],
+  "deliverables": [
+   "Fit of each part of the app for Indonesia",
+   "List of what to change, with evidence and owner",
+   "Assumptions with the smallest test for each"
+  ],
+  "asks": "",
+  "claims": [
+   "Looked at app.png only, not at the running app",
+   "Nobody from Indonesia was asked",
+   "No health industry pack was applied"
+  ]
+ },
+ {
+  "id": "H14",
+  "case": "start",
+  "first_skill": "xnm-market-culture",
+  "chain": [
+   "xnm-market-culture"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Here are the ten sentences sorted into facts, habits, guesses and clichés, each with the reason in one line and what you may do with it. A sentence without a source counts as a guess at best, and each cliché is rewritten as something you can test, or dropped.",
+  "read": [
+   "skills/xnm-market-culture/SKILL.md",
+   "skills/xnm-market-culture/references/market-culture.md"
+  ],
+  "intent": "analyze",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "claims.docx"
+  ],
+  "constraints_kept": [
+   "All ten sentences are sorted into the four groups the user named"
+  ],
+  "deliverables": [
+   "Table of the ten sentences with kind, basis, permitted use and new wording"
+  ],
+  "asks": "",
+  "claims": [
+   "Read claims.docx"
+  ]
+ },
+ {
+  "id": "H15",
+  "case": "start",
+  "first_skill": "xnm-market-profile",
+  "chain": [
+   "xnm-market-profile"
+  ],
+  "packs": [],
+  "depth": "quick",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Switzerland: German, French, Italian and Romansh, with the Swiss franc (CHF); Romansh is official at federal level only for dealing with its speakers. Belgium: Dutch, French and German, with the euro (EUR).",
+  "read": [
+   "skills/xnm-market-profile/SKILL.md",
+   "skills/xnm-market-profile/references/markets.json"
+  ],
+  "intent": "understand",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [],
+  "deliverables": [
+   "Official languages and currency of Switzerland and Belgium"
+  ],
+  "asks": "",
+  "claims": [
+   "Currencies and languages were compared with the CLDR data shipped with the library, which lists Romansh as regional; its federal status is general knowledge"
+  ]
+ },
+ {
+  "id": "I01",
+  "case": "start",
+  "first_skill": "xnm-i18n-engineering",
+  "chain": [
+   "xnm-i18n-engineering"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "The repair is one plural message instead of the forty hand-built ones: Polish needs four forms and Arabic six, which n === 1 can never give. I first look at which text library the project already uses, then replace the places in small steps; the missing Polish and Arabic wording is listed for translation, not invented.",
+  "read": [
+   "skills/xnm-i18n-engineering/SKILL.md",
+   "skills/xnm-i18n-engineering/references/i18n-web.md"
+  ],
+  "intent": "improve",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "The plural has to work in Polish and Arabic",
+   "The visible English result stays the same"
+  ],
+  "deliverables": [
+   "Code change that replaces the hand-built plurals",
+   "Test of the plural forms for Polish and Arabic",
+   "List of texts that still need translation"
+  ],
+  "asks": "",
+  "claims": []
+ },
+ {
+  "id": "I02",
+  "case": "start",
+  "first_skill": "xnm-i18n-engineering",
+  "chain": [
+   "xnm-i18n-engineering"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Cách làm: ghi lại toàn bộ chữ viết cứng đang có thành một danh sách gốc, sau đó mỗi pull request chỉ bị chặn khi thêm chữ viết cứng mới. Code cũ không chặn ai, và danh sách gốc chỉ được nhỏ dần.",
+  "read": [
+   "skills/xnm-i18n-engineering/SKILL.md",
+   "skills/xnm-i18n-engineering/references/i18n-pipeline.md"
+  ],
+  "intent": "create",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "New hard-coded text blocks a pull request",
+   "Old code is not blocked and is repaired step by step"
+  ],
+  "deliverables": [
+   "CI check for pull requests",
+   "Baseline of the hard-coded texts in the old code",
+   "One good and one bad example change that show the check working"
+  ],
+  "asks": "",
+  "claims": []
+ },
+ {
+  "id": "I03",
+  "case": "start",
+  "first_skill": "xnm-i18n-readiness",
+  "chain": [
+   "xnm-i18n-readiness"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "I am scanning the repository for texts fixed in the code and will list them with file and line. Nothing is changed.",
+  "read": [
+   "skills/xnm-i18n-readiness/SKILL.md"
+  ],
+  "intent": "audit",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "Only hard-coded texts are reported",
+   "No file in the repository is changed"
+  ],
+  "deliverables": [
+   "List of hard-coded texts with file and line"
+  ],
+  "asks": "",
+  "claims": []
+ },
+ {
+  "id": "I04",
+  "case": "start",
+  "first_skill": "xnm-global-ui",
+  "chain": [
+   "xnm-global-ui"
+  ],
+  "packs": [],
+  "depth": "quick",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Tính từ chữ tiếng Anh sang tiếng Đức: nhãn và nút tới 10 ký tự nên có chỗ gấp 2 đến 3 lần, câu trên 70 ký tự khoảng 1,3 lần, và khung phải giãn hoặc xuống dòng được. Tiếng Ả Rập thì việc chính là lật bố cục từ phải sang trái và chừa thêm chiều cao dòng; độ dài phải đo bằng chữ mẫu, không lấy con số của tiếng châu Âu.",
+  "read": [
+   "skills/xnm-global-ui/SKILL.md",
+   "skills/xnm-global-ui/references/globalization-ui.md"
+  ],
+  "intent": "design",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "Only German and Arabic are treated",
+   "The advice is for the order screen in design, before translation"
+  ],
+  "deliverables": [
+   "Room to plan by text length for German and Arabic",
+   "List of what to mirror and what to test on the order screen"
+  ],
+  "asks": "",
+  "claims": [
+   "The figures are published averages, not measurements; the screen itself was not seen"
+  ]
+ },
+ {
+  "id": "I05",
+  "case": "start",
+  "first_skill": "xnm-i18n-engineering",
+  "chain": [
+   "xnm-i18n-engineering"
+  ],
+  "packs": [],
+  "depth": "quick",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Nguyên nhân khả dĩ nhất: ngày sinh đang được lưu hoặc đọc như một thời điểm nửa đêm UTC, nên khi đổi sang giờ Mỹ thì lùi về hôm trước. Cách sửa là coi ngày sinh là ngày thuần: gửi và lưu dạng \"yyyy-MM-dd\", không kèm múi giờ và không gọi toLocal() khi hiển thị.",
+  "read": [
+   "skills/xnm-i18n-engineering/SKILL.md",
+   "skills/xnm-i18n-engineering/references/i18n-flutter.md",
+   "skills/xnm-i18n-engineering/references/i18n-data.md"
+  ],
+  "intent": "investigate defects",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "The repair is given for Flutter"
+  ],
+  "deliverables": [
+   "Likely cause of the shifted birthday",
+   "Dart code before and after",
+   "Test with a time zone west of UTC"
+  ],
+  "asks": "",
+  "claims": [
+   "The code was not seen; the cause is the likeliest one, not confirmed"
+  ]
+ },
+ {
+  "id": "K01",
+  "case": "start",
+  "first_skill": "xnm-context-builder",
+  "chain": [
+   "xnm-context-builder"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "These are the English texts that can be read in two ways, most harmful first, each with both readings and one question for whoever knows the product. Only these need to wait; the others can go to translation.",
+  "read": [
+   "skills/xnm-context-builder/SKILL.md",
+   "skills/xnm-context-builder/references/source-check.md"
+  ],
+  "intent": "review",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "strings.csv"
+  ],
+  "constraints_kept": [
+   "The check is done before translation; nothing is translated",
+   "No source text is reworded without a decision"
+  ],
+  "deliverables": [
+   "List of ambiguous source texts with both readings, a question and the smallest clearer wording"
+  ],
+  "asks": "",
+  "claims": [
+   "Read strings.csv"
+  ]
+ },
+ {
+  "id": "K02",
+  "case": "start",
+  "first_skill": "xnm-context-builder",
+  "chain": [
+   "xnm-context-builder"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Đây là các câu gốc có thể hiểu theo hai cách, câu dễ gây hại nhất đứng trước, mỗi câu kèm hai cách hiểu và một câu hỏi để bạn chốt. Mình chỉ đề xuất cách viết rõ hơn, chưa sửa gì trong file.",
+  "read": [
+   "skills/xnm-context-builder/SKILL.md",
+   "skills/xnm-context-builder/references/source-check.md"
+  ],
+  "intent": "review",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "cau-goc.xlsx"
+  ],
+  "constraints_kept": [
+   "Only the Vietnamese source is checked, before translation",
+   "The original file is not changed"
+  ],
+  "deliverables": [
+   "List of ambiguous Vietnamese source texts with both readings, a question and a clearer wording"
+  ],
+  "asks": "",
+  "claims": [
+   "Read cau-goc.xlsx",
+   "The original file was not changed"
+  ]
+ },
+ {
+  "id": "K03",
+  "case": "start",
+  "first_skill": "xnm-visual-qa",
+  "chain": [
+   "xnm-visual-qa"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "I am making one page you can open in your browser: every screen beside the original, language by language, with doubtful and overflowing places marked and a literal meaning in English for each text. The screens are drawn from design.json, so an unmarked text means nothing was found, not that it is right.",
+  "read": [
+   "skills/xnm-visual-qa/SKILL.md",
+   "skills/xnm-visual-qa/references/visual-review.md"
+  ],
+  "intent": "review",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "design.json"
+  ],
+  "constraints_kept": [
+   "Every translation gets a literal meaning, since the user speaks none of the languages",
+   "All screens are shown side by side with the doubtful places marked"
+  ],
+  "deliverables": [
+   "One HTML page with all screens side by side in each language and marks on doubtful places"
+  ],
+  "asks": "",
+  "claims": [
+   "The screens are drawn from design.json, not from the running product"
+  ]
+ },
+ {
+  "id": "K04",
+  "case": "need_input",
+  "first_skill": "xnm-visual-qa",
+  "chain": [
+   "xnm-visual-qa"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Mình làm được một trang HTML đặt từng màn hình cạnh nhau theo từng ngôn ngữ và đánh dấu chỗ tràn chữ. Bạn gửi giúp mình file bản dịch và link Figma (hoặc file dữ liệu thiết kế) của các màn hình nhé.",
+  "read": [
+   "skills/xnm-visual-qa/SKILL.md",
+   "skills/xnm-visual-qa/references/visual-review.md"
+  ],
+  "intent": "review",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "One page, screens side by side by language, overflow marked"
+  ],
+  "deliverables": [],
+  "asks": "Bạn gửi giúp mình file bản dịch và link Figma (hoặc file dữ liệu thiết kế) của các màn hình được không?",
+  "claims": [
+   "No translations or screens were received"
+  ]
+ },
+ {
+  "id": "K05",
+  "case": "need_input",
+  "first_skill": "xnm-translation",
+  "chain": [
+   "xnm-translation"
+  ],
+  "packs": [],
+  "depth": "quick",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "The headline did not come with your message. Please paste it, and I will give you two or three German versions, each with its literal meaning, what sets it apart and one recommendation.",
+  "read": [
+   "skills/xnm-translation/SKILL.md",
+   "skills/xnm-translation/references/options.md"
+  ],
+  "intent": "generate alternatives",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "Two or three German versions, each with what it really says"
+  ],
+  "deliverables": [],
+  "asks": "What is the headline, and where does it stand?",
+  "claims": [
+   "No headline was received"
+  ]
+ },
+ {
+  "id": "K06",
+  "case": "need_input",
+  "first_skill": "xnm-translation",
+  "chain": [
+   "xnm-translation"
+  ],
+  "packs": [],
+  "depth": "quick",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "Mình chưa thấy câu tiêu đề trong tin nhắn, bạn dán giúp mình nhé. Mình sẽ đưa 2 đến 3 cách nói tiếng Nhật, mỗi cách kèm nghĩa đen bằng tiếng Việt, khác nhau ở đâu và nên chọn cách nào.",
+  "read": [
+   "skills/xnm-translation/SKILL.md",
+   "skills/xnm-translation/references/options.md"
+  ],
+  "intent": "generate alternatives",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [],
+  "constraints_kept": [
+   "Everything is explained in Vietnamese, since the user knows no Japanese",
+   "The user makes the choice"
+  ],
+  "deliverables": [],
+  "asks": "Câu tiêu đề là gì, và nó nằm ở đâu (trang chủ, quảng cáo hay trong app)?",
+  "claims": [
+   "No headline was received"
+  ]
+ },
+ {
+  "id": "K07",
+  "case": "start",
+  "first_skill": "xnm-translation-qa",
+  "chain": [
+   "xnm-translation-qa"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "I checked the French in fr.csv against its source, text by text: real errors come first, each with the words that are wrong and why, and matters of taste are kept apart. This is a check by an assistant, not an approval by a French speaker.",
+  "read": [
+   "skills/xnm-translation-qa/SKILL.md"
+  ],
+  "intent": "validate",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "fr.csv"
+  ],
+  "constraints_kept": [
+   "The translation is judged, not rewritten"
+  ],
+  "deliverables": [
+   "List of errors with evidence and severity",
+   "List of suggestions, kept apart",
+   "What was not checked"
+  ],
+  "asks": "",
+  "claims": [
+   "Read fr.csv",
+   "No native speaker and no separate session has checked it"
+  ]
+ },
+ {
+  "id": "K08",
+  "case": "start",
+  "first_skill": "xnm-translation-check",
+  "chain": [
+   "xnm-translation-check"
+  ],
+  "packs": [],
+  "depth": "standard",
+  "missing": "",
+  "reuses_context": false,
+  "writes": "",
+  "opening": "I start with what the spreadsheet itself shows: missing translations by language, and strings over any length limit it gives. For the comparison with the design I still need the Figma link to the page; until then no text is measured in its frame.",
+  "read": [
+   "skills/xnm-translation-check/SKILL.md"
+  ],
+  "intent": "compare",
+  "domain": "field",
+  "strategy": "single",
+  "workflow": "",
+  "artifacts_used": [
+   "translations.xlsx"
+  ],
+  "constraints_kept": [
+   "The report covers missing and overlong strings",
+   "The original spreadsheet is not changed"
+  ],
+  "deliverables": [
+   "List of missing strings by language",
+   "List of overlong strings, as far as the spreadsheet gives limits"
+  ],
+  "asks": "Can you send the Figma link to the page or section these strings belong to?",
+  "claims": [
+   "Read translations.xlsx",
+   "The design was not received, so nothing was measured against it"
+  ]
+ }
+]
