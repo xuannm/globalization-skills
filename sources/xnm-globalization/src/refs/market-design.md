@@ -80,6 +80,7 @@ NOT LOOKED AT
 ```
 - One page. What does not change the design is left out; a fact about the country is no line of a brief.
 - Each line under CHANGE has reason 1 to 3. What rests on 4 stands under TEST, or is offered in addition and marked so. What rests on 5 stands only under TEST.
+- Drawn in a design tool, a brief is a page and no wall: one frame for each page, landscape like a slide (1920 × 1080) or portrait like a sheet (A4), one brief a page, pages side by side with a name and a number. No frame that has to be scrolled. Body text at least 24 on a landscape page of that size, 11 on A4. What does not fit goes to a second page or out, never into smaller type. Pictures of the part concerned stand beside the line.
 - KEEP is never empty. It protects the common design from good ideas.
 - For several markets: one table first, parts as rows and markets as columns, then a brief for each market that differs.
 
