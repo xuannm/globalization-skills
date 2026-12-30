@@ -31,7 +31,10 @@ Planned development. Nothing on this page is available yet, unless it says so. T
 ## Languages
 | Topic | State |
 | --- | --- |
-| Profiles for more languages, with a source for each rule | open |
+| Packs for more languages, with a source for each rule | partly: fourteen locales; next are pt-BR, es-MX, ar, hi-IN, nl, ru, which have only the short guidance |
+| Judgement lines of the packs read by native speakers | needs people |
+| Marks of the basis on each line of the French packs, as in the others | open |
+| More official spelling guides read: Indonesian, Thai, Spanish, Italian | open |
 | Several languages in one overview for managers, with cost of checks by risk | open |
 | Rules of a project bound to a version of a language profile | open |
 

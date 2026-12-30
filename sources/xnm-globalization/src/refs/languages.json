@@ -118,6 +118,12 @@
     "level": "ADVICE",
     "basis": "STANDARD",
     "text": "The font needs stacked marks (ế, ộ, Ữ), and lines enough height for them."
+   },
+   {
+    "topic": "plural",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "No các or những after a number, no brackets for a plural: 3 tệp."
    }
   ],
   "en": [
@@ -144,6 +150,42 @@
     "level": "ADVICE",
     "basis": "GUIDE",
     "text": "Speak to \"you\"; contractions fit a friendly product, not a legal text."
+   },
+   {
+    "topic": "plural",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "The noun follows the number, also after a variable: 1 file, 2 files. Never file(s)."
+   },
+   {
+    "topic": "error",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Say what happened and what helps. No blame, no \"oops\"."
+   },
+   {
+    "topic": "please",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "No \"please\" by habit; keep it where something is really asked of the reader."
+   },
+   {
+    "topic": "state",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "A state is an adjective or participle (Off, Saved), a running action an -ing form (Saving…)."
+   },
+   {
+    "topic": "article",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "a or an depends on the next sound: no article right before a variable."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"successfully\" in every message, \"kindly\", nouns instead of verbs (perform the deletion of), missing articles."
    }
   ],
   "de": [
@@ -194,6 +236,24 @@
     "level": "RULE",
     "basis": "STANDARD",
     "text": "Quotation marks „ “."
+   },
+   {
+    "topic": "email",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "E-Mail with a hyphen; \"Email\" is enamel."
+   },
+   {
+    "topic": "space",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A no-break space before % and units: 80 %, 21,5 °C."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"erfolgreich\" in every message, \"wird ... löschen\" for a plain statement, \"Willkommen zu\", \"macht Sinn\"."
    }
   ],
   "fr": [
@@ -288,6 +348,24 @@
     "level": "ADVICE",
     "basis": "ASSISTANT",
     "text": "Signs of a translation: 〜することができます for every \"can\", あなたの, stacked の."
+   },
+   {
+    "topic": "kana",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Helping words in hiragana: できる, ください, とき, こと, ため."
+   },
+   {
+    "topic": "counter",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A number takes its counter: 3件, 3枚, 3台."
+   },
+   {
+    "topic": "state",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "A state as noun with 済み, 中 or オフ, not as a sentence: 接続済み."
    }
   ],
   "ko": [
@@ -332,6 +410,24 @@
     "level": "ADVICE",
     "basis": "ASSISTANT",
     "text": "Signs of a translation: 그것, 에 의해, -들 on every plural, 가지고 있다 for \"have\"."
+   },
+   {
+    "topic": "dependent",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Dependent nouns stand apart: 할 수 있습니다, 알 수 없는 오류."
+   },
+   {
+    "topic": "state",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "State and command differ: 꺼짐 is a state, 끄기 a command."
+   },
+   {
+    "topic": "counter",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A number takes its counter: 사진 3장, 파일 3개."
    }
   ],
   "zh": [
@@ -364,6 +460,24 @@
     "level": "ADVICE",
     "basis": "GUIDE",
     "text": "Names and codes in Latin letters stay half width."
+   },
+   {
+    "topic": "ellipsis",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "…… in sentences, … on labels, never three full stops."
+   },
+   {
+    "topic": "state",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A state needs 已, 正在, 中 or 未: 已关闭 is a state, 关闭 a command."
+   },
+   {
+    "topic": "measure",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A counted noun takes its measure word: 3 个文件, 3 张照片."
    }
   ],
   "zh-Hans": [
@@ -474,6 +588,18 @@
     "level": "ADVICE",
     "basis": "GUIDE",
     "text": "Known loan words stay: file, email, password or kata sandi, one of them."
+   },
+   {
+    "topic": "di",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "di- is attached to a verb (dihapus), di stands apart before a place (di sini)."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"berhasil\" in every message, \"ini akan\" for \"this will\", \"adalah\" for every \"is\", doubled nouns."
    }
   ],
   "es": [
@@ -880,6 +1006,12 @@
     "level": "ADVICE",
     "basis": "ASSISTANT",
     "text": "Signs of a translation: \"con successo\" in every message, possessives everywhere, \"è stato\" for every state, \"si prega di\"."
+   },
+   {
+    "topic": "plural",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Loan words take no plural s: 3 file, i cookie."
    }
   ],
   "sl": [
@@ -1064,6 +1196,18 @@
     "level": "RULE",
     "basis": "STANDARD",
     "text": "British spelling: colour, organise or organize (one of them), licence as a noun."
+   },
+   {
+    "topic": "formats",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Day first (21/12/2026), A, B and C without a comma before \"and\"."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons begin with a verb; \"Sign in\" rather than \"Log in\"."
    }
   ],
   "en-US": [
@@ -1072,6 +1216,12 @@
     "level": "RULE",
     "basis": "STANDARD",
     "text": "American spelling: color, organize, center, canceled."
+   },
+   {
+    "topic": "formats",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Month first (12/21/26), 2:30 PM, A, B, and C with a comma before \"and\"."
    }
   ],
   "script:Deva": [
@@ -1088,6 +1238,14 @@
     "level": "ADVICE",
     "basis": "STANDARD",
     "text": "Check that the font has the Cyrillic letters in every weight; otherwise another font appears."
+   }
+  ],
+  "es-ES": [
+   {
+    "topic": "space",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A no-break space before % in Spain; none in Mexico."
    }
   ]
  }

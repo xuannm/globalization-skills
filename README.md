@@ -2,7 +2,7 @@
 
 AI agent skills to take a product to any market and any language: choose markets, prepare screens, translate, check, and see what is left before a launch.
 
-**19 skills in 1 plugin** · [Skill catalogue](SKILLS.md) · [Translating step by step](docs/localization-workflow.md) · [Languages and markets](docs/languages-and-markets.md) · [Your own files](docs/project-knowledge.md) · [Latest release](https://github.com/xuannm/globalization-skills/releases/latest)
+**21 skills in 1 plugin** · [Skill catalogue](SKILLS.md) · [Translating step by step](docs/localization-workflow.md) · [Languages and markets](docs/languages-and-markets.md) · [Your own files](docs/project-knowledge.md) · [Latest release](https://github.com/xuannm/globalization-skills/releases/latest)
 
 ## Getting started
 
@@ -80,6 +80,9 @@ Attach your file and say what you need, in any language. To be sure that the lib
 | "This term changed. What does it touch?" | The texts concerned |
 | "Is this screen ready for Arabic and German?" | What to repair before translation |
 | "We sell in Germany and India. What differs?" | A table of your markets |
+| "What should change on this checkout for Germany and Japan?" | What stays, what changes, why, and a one-page brief for each market |
+| "Do people in Thailand understand this warning?" | A script for native readers, and a reading of their answers |
+| "This text is wrong in five languages." | The one cause, and where to repair it |
 | "What is left before we open in India?" | Open topics, and who decides |
 
 In Claude Code there are also `/xnm-globalization:xnm-translate` and `/xnm-globalization:xnm-check-translations`.
@@ -90,8 +93,9 @@ In Claude Code there are also `/xnm-globalization:xnm-translate` and `/xnm-globa
 | --- | --- |
 | `xnm-glob` | Chooses the skill and says where a project stands |
 | `xnm-market-profile` | Shows what holds in each market |
+| `xnm-market-culture` | Finds out what people of a market expect, with evidence |
 | `xnm-market-launch` | Lists what is left before a market opens |
-| `xnm-global-ui` | Prepares screens for many languages |
+| `xnm-global-ui` | Prepares screens for many languages, and says what changes by market |
 | `xnm-feature-naming` | Finds one name for a feature in each market |
 | `xnm-localization-project` | Sets up source and target languages |
 | `xnm-project-knowledge` | Reads and writes your own Excel files |
@@ -100,7 +104,8 @@ In Claude Code there are also `/xnm-globalization:xnm-translate` and `/xnm-globa
 | `xnm-terminology-manager` | Builds and checks the glossary |
 | `xnm-competitor-benchmark` | Finds the words other brands use |
 | `xnm-translation` | Translates, explains versions to choose from |
-| `xnm-translation-qa` | Checks meaning and language |
+| `xnm-translation-qa` | Checks meaning and language, finds causes across languages |
+| `xnm-reader-test` | Tests texts with native readers |
 | `xnm-translation-check` | Compares a spreadsheet with the design |
 | `xnm-visual-qa` | Checks whether texts fit, shows all languages side by side |
 | `xnm-consistency-checker` | Finds one thing worded in several ways |
@@ -113,7 +118,7 @@ In Claude Code there are also `/xnm-globalization:xnm-translate` and `/xnm-globa
 | Status | Means |
 | --- | --- |
 | `DRAFT` | Translated, not checked |
-| `CHECKED` | Checked, but in the same session or without guidance for the language |
+| `CHECKED` | Checked, but in the same session, without guidance for the language, or a warning no native speaker has read |
 | `AI_CHECKED` | Passed every step for its risk in separate sessions. Not approved |
 | `BLOCKED` | An error or a question is left |
 | `APPROVED` | Approved by a person. Never set by the AI |
@@ -121,6 +126,20 @@ In Claude Code there are also `/xnm-globalization:xnm-translate` and `/xnm-globa
 ## Files
 
 Reads and writes CSV, XLSX, JSON, XLIFF, Android, Apple, PO, ARB, YAML and other resource files. Your own Excel headings are understood.
+
+## Languages
+
+Every language works. Detailed guidance, with good and weak examples for each kind of text, ships for:
+
+| | |
+| --- | --- |
+| English | US, UK |
+| Chinese | Simplified (mainland), Traditional (Taiwan) |
+| French | France, Canada |
+| Asia | Indonesian, Japanese, Korean, Thai, Vietnamese |
+| Europe | German, Italian, Spanish (Spain) |
+
+Shorter guidance ships for Arabic, Croatian, Dutch, Finnish, Hindi, Portuguese, Russian, Slovenian and Uzbek. No native speaker has confirmed the guidance yet; it shows which lines have a source and which are judgement.
 
 ## Requirements
 

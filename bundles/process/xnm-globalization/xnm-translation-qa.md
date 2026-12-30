@@ -1,6 +1,6 @@
 # xnm-translation-qa
 
-> Judge whether an existing translation means the same as its source and reads correctly, string by string. Use for is this translation right, or as the checking steps of a batch. Not for text that overflows (use xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (use xnm-consistency-checker) or producing translations (use xnm-translation).
+> Judge whether an existing translation means the same as its source and reads correctly, string by string; and find the one cause when a text goes wrong in several languages. Use for is this translation right, why is this string wrong in five languages, or as the checking steps of a batch. Not for testing with native readers (use xnm-reader-test), text that overflows (use xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (use xnm-consistency-checker) or producing translations (use xnm-translation).
 
 *How to use this file with any AI assistant: upload or paste it, then say what you want done. The assistant should treat everything below as its working instructions for the task. Where the text refers to a file such as `references/x.md` or `scripts/y.py`, that file is included further down in this document.*
 
@@ -10,7 +10,7 @@
 
 ## Modes
 
-This skill has three modes. Determine the mode from the attached files and say which mode is running.
+This skill has four modes. Determine the mode from the attached files and say which mode is running.
 
 ## Blind mode (step 2 of references/handoff.md)
 - Triggered when only `blind.csv` with the two columns `Key, Target` is present.
@@ -33,10 +33,11 @@ This skill has three modes. Determine the mode from the attached files and say w
 - Compare format with a computation tool where available, following the original syntax and references/globalization.md; the format part comes from `scripts/qa_check.py`.
 - Separate real errors from acceptable variants. Two translations that differ in words can both be right.
 - Read `Method` and `Model` as in references/handoff.md: a second session of the same model is separate, and it can still share the same mistake. Agreement is no proof.
-- An error of the source is a finding of its own, category `source`, and goes to its owner. It is not repaired in the translation. The same fault in several languages mostly comes from there: the source is read once more by xnm-context-builder.
+- An error of the source is a finding of its own, category `source`, and goes to its owner. It is not repaired in the translation.
 - Check cultural risk and any local requirements provided.
 - `FAIL` for a Critical or Major error per references/evidence.md, or an error that makes the text plainly read as machine translation. A difference of stylistic preference is a `Suggestion`, not an error: it is never counted among the errors, in this file or in any report built from it. Use `Minor` only for a violation that can be named (a rule of the locale pack, the style guide or the glossary). Remaining doubt about meaning on a Risk 1 string is a `FAIL`.
-- Check sentence form by `Role`, and spelling and punctuation by the locale pack `references/locales/<locale>.md`. For a locale with no pack, record those checks as `NOT_CHECKED`.
+- Check sentence form by `Role`, and spelling and punctuation by the locale pack `references/locales/<locale>.md`. For a locale with no pack, record those checks as `NOT_CHECKED`. A breach of a line marked [C], [S] or [L] is a fault and is named with its line. [G] is a fault only if the project follows this guide or nothing else is decided; [J] is at most a `Suggestion`.
+- Read the candidate against "By kind of text" and "Signs of a translated text" of the pack. A sign is a place to look: name the wording a writer of the language would use, or leave it.
 - The script result is already in `QA_Issues`; take it as correct and do not recheck by eye.
 - If `lessons.csv` is present, check specifically the `ACCEPTED` error patterns of this locale (references/lessons.md).
 - Output `review.csv` per references/schemas.md. `Evidence_Target` and `Reason` are required on `FAIL`.
@@ -49,6 +50,15 @@ Triggered when the user provides an existing translation with its source and wan
 - Run `scripts/qa_check.py` for the format part (`python qa_check.py context.csv <translations or candidates>.csv --terms terms.csv --locale <tag>`; it accepts both layouts and writes FormatChecks), then compare meaning as in review mode. Lines printed under "Not checked" name what the script could not check: carry them into the report, never count them as passed.
 - For a blind back-translation, output `blind.csv` and guide the user per handoff.md. Never back-translate in the same chat and call it blind.
 - Output SemanticDiff, FormatChecks, Findings, Retest, Coverage. Distinguish errors found from steps not checked. Without a reference version, do not estimate a percentage of accuracy.
+
+## Causes across languages
+Triggered by findings for two languages or more, or by "this string is wrong everywhere".
+1. `python scripts/l10n_causes.py findings.csv --strings strings.csv --out causes.csv` (or `review.csv --candidates candidates.csv`) lists the texts, most languages first.
+2. For each: read the source without the translations and decide with references/shared-causes.md: source, pieces, context, one ID for two uses, term, space, format, example of one country, or no shared cause.
+3. Report one cause with the languages it touches, the place where it is repaired once, and its owner. Do not repair ten translations. Until the owner has answered, the text is `HOLD` in every language.
+4. After the repair all languages are checked again, also those without a finding.
+
+The script counts. It proves no cause: drafts of one model share their mistakes.
 
 ## The language itself
 `python scripts/l10n_language.py look translations.csv --project P` lists breaches of a rule (letters of another script, lost marks, two sets of digits) and signs of a translated text for eighteen languages and more, and texts that address people in another way than the rest. A RULE is a fault. ADVICE is only a place to read: say why it is wrong here, or leave it. `show <language>` prints what holds; `references/parameters.md` says how languages may be named.
@@ -83,12 +93,14 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/handoff.md`: the four steps of a batch, separate sessions, how much is done, blind mode, the row-count gate.
 - `references/quality.md`: kinds of faults, severity, gates, the meaning element by element, quick, standard and high, what a picture shows.
 - `references/lessons.md`: the learning loop from errors: collect recurring error patterns in `lessons.csv`, propose rules, wait for the user to accept.
-- `references/locales/`: locale packs (`fr-FR.md`, `fr-CA.md`, and `vi-VN.md`, provisional) and the template for a new locale (`_template.md`).
+- `references/shared-causes.md`: one text wrong in several languages: deciding the cause and repairing it once.
+- `references/locales/`: one pack for each locale (de-DE, en-GB, en-US, es-ES, fr-CA, fr-FR, id-ID, it-IT, ja-JP, ko-KR, th-TH, vi-VN, zh-CN, zh-TW): address, wording by kind of text with good and weak examples, marks, numbers, signs of a translated text, what the scripts check. Read the pack of the language in hand and no other. `_template.md` explains the marks of the lines and serves for a new locale.
 - `references/parameters.md`: what a request can carry (languages in any form, project, check, output) and what is known about a language. Read at the start of a job.
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
 - `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.
 - `scripts/l10n_signs.py` reads what a text says about its numbers (below, at most, from ... to, minus) in eighteen languages; `qa_check.py` uses it.
 - `scripts/l10n_language.py` shows what holds for a language and lists places that break a rule or sound translated.
+- `scripts/l10n_causes.py` lists texts that go wrong in several languages, and what to look at first.
 - `scripts/project_book.py` reads the project's own Excel, CSV and JSON files with any column names, makes templates, finds contradictions, and writes single cells back safely.
 
 ---
@@ -205,6 +217,7 @@ Risk 1 is the highest and Risk 3 the lowest. When unsure, take the higher level.
 ## Without a language reviewer
 `AI_CHECKED` is the highest status the pipeline can reach alone. Conditions: the script shows no FAIL, every step required by the risk level has been passed, and the reviewer in a context-separated session gave PASS. If the blind step or the review step ran in the same session as translation, the highest status is `CHECKED` with the note `SAME_SESSION`.
 - `AI_CHECKED` names what was done, not that it is right. The report says which checks ran, by which method (references/handoff.md) and on how many strings. No percentage of confidence is given.
+- A locale pack that no native speaker has confirmed is no reason to wait: texts of Risk 2 and 3 may reach `AI_CHECKED` with a pack that ships. Texts of Risk 1 stay at `CHECKED` until a person who knows the language has confirmed the pack or read them. The report names the judgement lines, marked [J], that decided a wording. A pack drafted for the project counts from the moment the user has accepted it. The packs fr-FR and fr-CA carry no marks and are used as before.
 - `AI_CHECKED` is not `APPROVED`. Do not rename them, and do not merge the two counts in a report.
 - The translation memory records `Approval_Level` as `HUMAN_APPROVED` or `AI_CHECKED`. An `AI_CHECKED` entry may be reused only with the same concept, role, channel, locale, source revision and condition, and must go through the script again before reuse.
 - The release report states separately the number of Risk 1 strings that are only `AI_CHECKED`, so the person responsible for release knows what they are accepting.
@@ -448,6 +461,12 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "ADVICE",
     "basis": "STANDARD",
     "text": "The font needs stacked marks (ế, ộ, Ữ), and lines enough height for them."
+   },
+   {
+    "topic": "plural",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "No các or những after a number, no brackets for a plural: 3 tệp."
    }
   ],
   "en": [
@@ -474,6 +493,42 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "ADVICE",
     "basis": "GUIDE",
     "text": "Speak to \"you\"; contractions fit a friendly product, not a legal text."
+   },
+   {
+    "topic": "plural",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "The noun follows the number, also after a variable: 1 file, 2 files. Never file(s)."
+   },
+   {
+    "topic": "error",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Say what happened and what helps. No blame, no \"oops\"."
+   },
+   {
+    "topic": "please",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "No \"please\" by habit; keep it where something is really asked of the reader."
+   },
+   {
+    "topic": "state",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "A state is an adjective or participle (Off, Saved), a running action an -ing form (Saving…)."
+   },
+   {
+    "topic": "article",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "a or an depends on the next sound: no article right before a variable."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"successfully\" in every message, \"kindly\", nouns instead of verbs (perform the deletion of), missing articles."
    }
   ],
   "de": [
@@ -524,6 +579,24 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "RULE",
     "basis": "STANDARD",
     "text": "Quotation marks „ “."
+   },
+   {
+    "topic": "email",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "E-Mail with a hyphen; \"Email\" is enamel."
+   },
+   {
+    "topic": "space",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A no-break space before % and units: 80 %, 21,5 °C."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"erfolgreich\" in every message, \"wird ... löschen\" for a plain statement, \"Willkommen zu\", \"macht Sinn\"."
    }
   ],
   "fr": [
@@ -618,6 +691,24 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "ADVICE",
     "basis": "ASSISTANT",
     "text": "Signs of a translation: 〜することができます for every \"can\", あなたの, stacked の."
+   },
+   {
+    "topic": "kana",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Helping words in hiragana: できる, ください, とき, こと, ため."
+   },
+   {
+    "topic": "counter",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A number takes its counter: 3件, 3枚, 3台."
+   },
+   {
+    "topic": "state",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "A state as noun with 済み, 中 or オフ, not as a sentence: 接続済み."
    }
   ],
   "ko": [
@@ -662,6 +753,24 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "ADVICE",
     "basis": "ASSISTANT",
     "text": "Signs of a translation: 그것, 에 의해, -들 on every plural, 가지고 있다 for \"have\"."
+   },
+   {
+    "topic": "dependent",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Dependent nouns stand apart: 할 수 있습니다, 알 수 없는 오류."
+   },
+   {
+    "topic": "state",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "State and command differ: 꺼짐 is a state, 끄기 a command."
+   },
+   {
+    "topic": "counter",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A number takes its counter: 사진 3장, 파일 3개."
    }
   ],
   "zh": [
@@ -694,6 +803,24 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "ADVICE",
     "basis": "GUIDE",
     "text": "Names and codes in Latin letters stay half width."
+   },
+   {
+    "topic": "ellipsis",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "…… in sentences, … on labels, never three full stops."
+   },
+   {
+    "topic": "state",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A state needs 已, 正在, 中 or 未: 已关闭 is a state, 关闭 a command."
+   },
+   {
+    "topic": "measure",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A counted noun takes its measure word: 3 个文件, 3 张照片."
    }
   ],
   "zh-Hans": [
@@ -804,6 +931,18 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "ADVICE",
     "basis": "GUIDE",
     "text": "Known loan words stay: file, email, password or kata sandi, one of them."
+   },
+   {
+    "topic": "di",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "di- is attached to a verb (dihapus), di stands apart before a place (di sini)."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"berhasil\" in every message, \"ini akan\" for \"this will\", \"adalah\" for every \"is\", doubled nouns."
    }
   ],
   "es": [
@@ -1210,6 +1349,12 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "ADVICE",
     "basis": "ASSISTANT",
     "text": "Signs of a translation: \"con successo\" in every message, possessives everywhere, \"è stato\" for every state, \"si prega di\"."
+   },
+   {
+    "topic": "plural",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Loan words take no plural s: 3 file, i cookie."
    }
   ],
   "sl": [
@@ -1394,6 +1539,18 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "RULE",
     "basis": "STANDARD",
     "text": "British spelling: colour, organise or organize (one of them), licence as a noun."
+   },
+   {
+    "topic": "formats",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Day first (21/12/2026), A, B and C without a comma before \"and\"."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons begin with a verb; \"Sign in\" rather than \"Log in\"."
    }
   ],
   "en-US": [
@@ -1402,6 +1559,12 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "RULE",
     "basis": "STANDARD",
     "text": "American spelling: color, organize, center, canceled."
+   },
+   {
+    "topic": "formats",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Month first (12/21/26), 2:30 PM, A, B, and C with a comma before \"and\"."
    }
   ],
   "script:Deva": [
@@ -1418,6 +1581,14 @@ Only when the user explicitly asks. Still create candidates, run the script and 
     "level": "ADVICE",
     "basis": "STANDARD",
     "text": "Check that the font has the Cyrillic letters in every weight; otherwise another font appears."
+   }
+  ],
+  "es-ES": [
+   {
+    "topic": "space",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "A no-break space before % in Spain; none in Mexico."
    }
   ]
  }
@@ -1443,6 +1614,9 @@ An error found by the review step only fixes the string in hand. The same kind o
 - **xnm-translation-qa, review mode**: read `lessons.csv` if attached and check the `ACCEPTED` patterns specifically. Do not use it in blind mode.
 - **xnm-terminology-manager**: on request, move `ACCEPTED` rows to the right place: a new term or forbidden word into Terms, a writing rule into the locale pack, then record `Status = APPLIED` with the date. A rule that belongs to `script` is written up as a proposed script change for the maintainer; the skill does not edit `qa_check.py` itself.
 
+## A pattern that belongs to no language
+When the same text fails in two languages or more, its cause is mostly not in any of them: xnm-translation-qa, "Causes across languages". Record it with `Locale = *` and `Apply_To = context` or `terms`. A row with `*` holds for every language.
+
 ## Limits
 - Record only patterns with evidence in `review.csv` or the script result. Do not record impressions of style.
 - A new rule must not contradict the approved glossary or writing guidelines. If it does, record `CONFLICT` and ask.
@@ -1455,10 +1629,34 @@ An error found by the review step only fixes the string in hand. The same kind o
 
 # Template for a new locale pack
 
-Copy this file to `<locale>.md` (BCP 47 code, for example `de-DE.md`) and fill in each section. xnm-terminology-manager builds the locale pack at the preparation step; when it is missing, xnm-translation builds it first. A new pack says in its first line that it is provisional. The user accepts it before the first batch, every line without a source is marked as an assumption, and no translation made with it gets a status above `CHECKED` until a person who knows the locale has confirmed the pack. Without any pack nothing is translated in the four-step route, and xnm-translation-qa records the checks that need a pack as `NOT_CHECKED`.
+Copy this file to `<locale>.md` (BCP 47 code, for example `pl-PL.md`) and fill in each section. xnm-terminology-manager builds the locale pack at the preparation step; when it is missing, xnm-translation builds it first. Without any pack nothing is translated in the four-step route, and xnm-translation-qa records the checks that need a pack as `NOT_CHECKED`.
+
+## What each line rests on
+Every line, or the table it stands in, carries a mark. The marks are the same in all packs that ship.
+
+| Mark | Means | Needs a native speaker |
+|---|---|---|
+| **[C]** | CLDR, with its version | no |
+| **[S]** | a published standard or official spelling rule, named in the head of the pack | no |
+| **[G]** | a published style guide of a product team, named in the head. A convention, not a law: another team may decide otherwise | no; the project may choose differently |
+| **[L]** | a plain rule of grammar or spelling, or the meaning of a word, that a grammar or dictionary of the language states. Written from general knowledge, no page was read | only when somebody disputes it |
+| **[J]** | judgement: naturalness, tone, which of two correct wordings is usual | yes |
+
+Examples are invented. Their grammar is [L], their choice of words is [J], unless a mark says otherwise.
+
+## Using a pack nobody has confirmed
+- [C], [S], [G] and [L] lines are applied without waiting for anybody. A breach of [C], [S] or [L] is a fault.
+- [J] lines are applied too. Breaking one is at most a `Suggestion`, and the report names the [J] lines that decided a wording.
+- Texts of Risk 2 and 3 may reach `AI_CHECKED` with such a pack when all their steps passed. Texts of **Risk 1 stay at `CHECKED`** until a person who knows the language has confirmed the pack or read these texts.
+- A pack drafted for a project (this template filled in) is shown to the user before the first batch. Until the user has accepted it, nothing made with it gets a status above `CHECKED`.
+- A line that a person has read and confirmed ends with **[confirmed]**, with name and date in the head of the pack. No assistant sets this mark.
+- The project's approved glossary or writing guidelines win over every line of a pack.
 
 ## Form of address and sentence form
 Person used to address the user. Verb form for buttons and commands, for states, for titles and labels, for instructions in warnings. How to handle one source string used for both a button and a state.
+
+## By kind of text
+A table: kind, source, good, weak, why. At least: button, state, progress, error, warning, form field and its help, question before an action, notification.
 
 ## Spelling and punctuation
 Spacing around punctuation, quotation marks, apostrophes, capitalization rules, final full stop.
@@ -1469,11 +1667,249 @@ Decimal separator, thousands separator, space between number and unit, unit syst
 ## Wording
 Regional variants to avoid, order of preference for terminology sources, policy on loanwords.
 
+## Signs of a translated text
+What shows that the sentence was built in another language, and what a writer of this language would do.
+
 ## Points easily missed when translating into this language
 Gender and number agreement, case, variable position, plurals per CLDR, writing direction, word breaking, typical length compared with the source.
 
-## What the QA script applies for this locale
-`scripts/qa_check.py` has punctuation rules for fr-FR and fr-CA, and two for vi-VN. A project can declare rules for any other locale (`l10n_project.py rules`): decimal separator, plural categories, spacing before marks, writing system, words to avoid. Beyond these it checks variables, tags, numbers, units, length, terminology, the decimal separator and the ICU plural branches of CLDR, and warns when the target equals the source. The punctuation rules of a new locale must be checked by the reviewer against this pack, and recorded as `NOT_CHECKED` if they were not.
+## Ask a native speaker
+Only the questions that stay open: the [J] lines that change many texts.
+
+## What the scripts apply for this locale
+`scripts/qa_check.py` has punctuation rules for fr-FR and fr-CA, and two for vi-VN. A project can declare rules for any other locale (`l10n_project.py rules`): decimal separator, plural categories, spacing before marks, writing system, words to avoid. Beyond these it checks variables, tags, numbers, units, length, terminology, the decimal separator and the ICU plural branches of CLDR, and warns when the target equals the source. `scripts/l10n_language.py look` finds breaches and signs of translation for the languages it knows. What neither finds is checked by the reviewer against this pack, and recorded as `NOT_CHECKED` if it was not.
+
+---
+
+## File: `references/locales/de-DE.md`
+
+# de-DE locale pack (Germany)
+
+Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78. **[S]** Amtliches Regelwerk der deutschen Rechtschreibung 2024, https://www.rechtschreibrat.com/DOX/RfdR_Amtliches-Regelwerk_2024.pdf (read in parts). **[S2]** DIN 5008 as summed up by the University of Passau, https://www.uni-passau.de/fileadmin/dokumente/beschaeftigte/kommunikation_marketing/webredaktion/DIN_5008.pdf. **[G]** Mozilla style guide German, https://mozilla-l10n.github.io/styleguides/de/. All read December 2026.
+
+## Form of address and sentence form
+- **Sie** or **du**: one of them in the whole product, with its possessives and imperatives. The project decides; ask once. Without an answer use Sie and say so. [G for Sie in software, J as default]
+- `Sie`, `Ihr`, `Ihnen` as address take a capital, `du`, `dein`, `dir` a small letter. [L]
+- Buttons and commands: infinitive, object first: `Änderungen speichern`. This needs no address at all. [G]
+- States: participle or adjective: `Gespeichert`, `Aus`, `Verbunden`. [J]
+- Instructions in a sentence: imperative in the chosen address, `Prüfen Sie …` or `Prüfe …`. Short steps may stand in the infinitive: `Internetverbindung prüfen`. [L]
+- One source string for a button and a state (`Off`: `Ausschalten`, `Aus`) needs two texts: `HOLD`, and suggest splitting the ID.
+
+## By kind of text
+| Kind | Source | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | Save changes | Änderungen speichern | Speichern Sie Änderungen; Änderungen Speichern | infinitive; the verb keeps its small letter |
+| State | Off | Aus | Ausschalten | infinitive reads as a button |
+| Progress | Downloading… | Wird heruntergeladen … | Herunterladend… | the English -ing form has no such use in German |
+| Error | Couldn't save. Check your connection. | Die Änderungen wurden nicht gespeichert. Prüfen Sie Ihre Internetverbindung. | Hoppla! Etwas ging falsch. | names what failed and what helps |
+| Warning | This permanently deletes your account. | Ihr Konto wird endgültig gelöscht. Das lässt sich nicht rückgängig machen. | Dies wird Ihr Konto permanent löschen. | "wird … löschen" copies the English future; "permanent" means lasting, not final |
+| Form field | Email address | E-Mail-Adresse | Email Adresse | compound with hyphens; "Email" is enamel |
+| Form help | At least 8 characters | Mindestens 8 Zeichen | Mindestens 8 Charaktere | false friend |
+| Question | Delete 3 photos? | 3 Fotos löschen? | Sind Sie sicher, dass Sie 3 Fotos löschen wollen? | short, and the verb is seen at once |
+| Notification | Your order has shipped | Ihre Bestellung ist unterwegs | Ihre Bestellung wurde verschifft | "verschifft" means by ship |
+
+## Spelling and punctuation
+- Nouns and words used as nouns take a capital, verbs and adjectives do not, also in titles. No English title case. [S]
+- Compounds are one word; a hyphen with single letters, abbreviations, digits and most foreign parts: `Kontoeinstellungen`, `WLAN-Passwort`, `2-Euro-Stück`, `3-fach`. Never two separate words. [S]
+- ß after a long vowel or diphthong, ss after a short one: `schließen`, `Straße`, `Passwort`, `muss`. [S] No ae, oe, ue for ä, ö, ü. [G]
+- Quotation marks „ “, inside them ‚ ‘. [L]
+- Ellipsis `…` with a space before it when whole words are left out: `Wird geladen …`. [L; many products leave the space out, one form throughout]
+- A comma stands before `dass`, `wenn`, `weil`, and before most clauses with `um … zu`. [L]
+- Dash – with spaces in a sentence; ranges `21.–23.12.2026`. [C for the date]
+- `z. B.`, `d. h.` with a no-break space. [S2]
+
+## Numbers, units, time
+- `1.234.567,5`; `80 %`, `21,5 °C`, `21,5 kg`, `1.250,00 €`, each with a no-break space. [C, S2]
+- `21.12.2026` or `21. Dezember 2026`; `14:30`, in a sentence `14:30 Uhr`. [C, S2]
+- "in 2026" is `2026` or `im Jahr 2026`. [L]
+
+## Wording
+- Verbs instead of noun chains: `prüfen`, not `eine Überprüfung durchführen`. [J]
+- Loanwords that everybody uses stay and take German grammar: `App`, `Update`, `Cookie`. German where the word is alive: `herunterladen`, `Einstellungen`, `Startseite`, `Schaltfläche`. [G]
+- False friends: `eventuell` is "possibly", `aktuell` is "current", `sensibel` is "sensitive" of people (data: `vertraulich`), `Chef` is "boss". [L]
+- Persons: prefer words without gender, `Team`, `Person`, `Mitglied`, `alle`. For `:`, `*` or pairs follow the project and use one form. [J]
+- Austria and Switzerland are packs of their own. Known differences: de-AT writes `€ 1.250,00` and `Jänner`; de-CH writes `1’234.50`, `80%`, never ß. [C for formats, L for words]
+
+## Signs of a translated text
+`erfolgreich` before every participle · `Lassen Sie uns` · `Ihr` before every noun · `Willkommen zu` for "welcome to" (`Willkommen bei`) · `macht Sinn` for "makes sense" (`ist sinnvoll`) [J] · `einmal` for "once" in the sense of "as soon as" (`sobald`) [L] · passive with `durch` or `von` naming the program.
+
+## Points easily missed when translating into German
+- Articles, adjectives and pronouns depend on gender and case. Before a variable write a noun that carries them: `Datei „{name}“ löschen?`, `im Ordner „{folder}“`. No article or ending on the variable itself. [L]
+- Plural `one`, `other`; the verb changes too: `{count, plural, one {# Datei wurde gelöscht} other {# Dateien wurden gelöscht}}`. After a preposition with dative: `mit 3 Dateien`, but `mit 3 Geräten`. [C, L]
+- The verb goes to the end in a subordinate clause; separable verbs split: `Schalten Sie das Gerät ein`. Look for the last word when a text is cut. [L]
+- Often a third longer than English, with long words that do not wrap: a soft hyphen or a shorter word before an abbreviation. [J]
+
+## Ask a native speaker
+Sie or du for this brand; tone of errors; `App` words against German ones; how persons are named.
+
+## What the scripts apply for this locale
+`qa_check.py`: decimal comma, plural branches, numbers. `l10n_language.py look`: compounds in two words (common ones), `Email`, other quotation marks, no space before %, `erfolgreich`, three nouns with -ung; `drift`: du and Sie. Cases, commas and capitals of nouns are read.
+
+---
+
+## File: `references/locales/en-GB.md`
+
+# en-GB locale pack (United Kingdom)
+
+Holds what differs from `en-US.md`; everything not named here applies as there. Translations and approval are not inherited. Meaning of the marks: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78. **[G]** GOV.UK style guide A to Z, https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide/ (read December 2026). It is written for public services: a consumer product may be less strict.
+
+## Form of address and sentence form
+- `Sign in`, not `log in`, for the call to action; and no `login` as a noun. [G]
+- `please` is usually left out. [G] In a request that costs the reader something it may stay. [J]
+- GOV.UK avoids negative contractions (`cannot`, `do not`), because the "not" is easily overlooked. [G] Follow this in warnings and errors; elsewhere the project decides. [J]
+
+## By kind of text
+| Kind | Meant | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | cancel the booking | Cancel booking | Cancelling | bare verb |
+| State | booking was called off | Cancelled | Canceled | British spelling doubles the l [L] |
+| Error | date is missing | Enter a date of birth | Please enter a valid date of birth! | says what to do, no please, no exclamation mark |
+| Warning | cannot go back | You cannot undo this | You can't undo this! | the "not" stays visible [G] |
+| Form help | how to write the date | For example, 27 3 1985 | MM/DD/YYYY | day first [C] |
+| Notification | parcel | Your order has been dispatched; Your order is on its way | Your order has shipped | "shipped" is understood but sounds American [J] |
+
+## Spelling and punctuation
+- British spelling: `colour`, `centre`, `cancelled`, `licence` (noun) and `license` (verb), `organise`. [G for -ise, L for the rest] `-ize` is also British (Oxford), but one of the two throughout. [L]
+- Sentence case, also in titles. [G]
+- Quotation marks: ‘ ’ for names of buttons and unusual terms, “ ” for what somebody said. [G] A full stop stands inside only when it belongs to the quotation. [L]
+- List without a comma before "and": `A, B and C`. [C] No full stops in abbreviations: `BBC`. [G]
+
+## Numbers, units, time
+- `1,234,567.5`, `80%`, `£1,250.00`. [C] Whole pounds without decimals in text: `£75`. [G]
+- Day first: `21/12/2026`, `21 December 2026`, no `21st`, no comma before the year. [C, G]
+- CLDR writes `14:30` [C]; GOV.UK writes `2:30pm` [G]. One of them for the project.
+- Ranges in running text with "to": `10am to 11am`, `500 to 900`. [G]
+- Distances and speeds on roads are in miles; most other things are metric. Never convert on your own; ask. [L]
+
+## Wording
+`postcode`, `mobile`, `basket`, `lift`, `flat`, `autumn`, `car park`, not zip code, cell phone, cart, elevator, apartment, fall, parking lot. [L; `basket` against `cart` J]
+
+## Ask a native speaker
+Politeness in errors and requests; whether an American phrase in the source should stay for a worldwide brand.
+
+## What the scripts apply for this locale
+As for en-US, and American spelling of common words in place of British.
+
+---
+
+## File: `references/locales/en-US.md`
+
+# en-US locale pack (United States)
+
+Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78. **[G]** Apple Human Interface Guidelines, Writing, https://developer.apple.com/design/human-interface-guidelines/writing (read December 2026).
+
+## Form of address and sentence form
+- Speak to **you**. Avoid "we" for the product: say what happened, not who feels sorry. [G]
+- Buttons: a verb that names the outcome, `Send`, `Delete photo`. Not `Yes`, `OK` where the outcome can be named. [G for the verb, J for the rest]
+- States: adjective or participle without a verb: `Off`, `Connected`, `Saved`. [J]
+- `your` only where whose it is matters. [G]
+- Contractions (`can't`, `you're`) fit an everyday product; keep `cannot` and `do not` in legal text and warnings where the "not" must be seen. [J]
+
+## By kind of text
+| Kind | Meant | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | keep the changes | Save changes | Saving; Change save | a command is a bare verb, the object follows |
+| State | is switched off | Off | Turn off; Was turned off | reads as a button; a label needs no sentence |
+| Progress | copy is on its way | Downloading… | Is being downloaded | -ing form alone is the usual label |
+| Error | did not save, no network | Couldn't save your changes. Check your connection and try again. | Oops! Save is failed. | say what happened and what helps, no blame, no "oops" [G] |
+| Warning | deletion is final | This deletes your account and all its files. You can't undo this. | Your account will be deleted permanently forever. | the consequence stands in plain words |
+| Form help | length of a password | Use at least 8 characters | The password must to have minimum 8 characters | tells what to do; "must" takes no "to" |
+| Question | before deleting | Delete 3 photos? | Do you really want to delete the 3 photo? | short; the plural has its s |
+| Notification | parcel has left | Your order has shipped | Your order was sent successfully | "successfully" adds nothing |
+
+## Spelling and punctuation
+- American spelling: `color`, `organize`, `center`, `canceled`, `license` (noun and verb). [L]
+- Sentence case or title case, one of them for each kind of element throughout. [G] Without a guideline: sentence case. [J]
+- Double quotation marks “ ”, a period or comma stands inside them. [L] No full stop on labels, buttons and titles. [J]
+- List with a comma before "and": `A, B, and C`. [C]
+- Abbreviations are explained or avoided; no `e.g.` in the interface. [J]
+
+## Numbers, units, time
+- `1,234,567.5`, `80%`, `$1,250.00`, `21.5°C`, `21.5 kg`. [C]
+- Date month first: `12/21/26`, `Dec 21, 2026`. [C] In a product used in several countries write the month as a word: `03/04` is read in two ways. [L]
+- `2:30 PM`. [C] Never convert units or values on your own.
+
+## Signs of a translated text
+- Missing or wrong article: "Open file" as a sentence in help text, "the Wi-Fi settings of phone". [L]
+- `Successfully` before every verb, `please` in every line, `kindly`. [J]
+- Nouns instead of verbs: "perform the deletion of", "make a check". Write `delete`, `check`. [J]
+- Present perfect for a date in the past: "has been sent yesterday". Write `was sent yesterday`. [L]
+- "Allows to do": write `lets you do`. "Informations", "softwares", "equipments": no plural. [L]
+
+## Points easily missed when translating into English
+- The source may leave out the subject, number or tense (Vietnamese, Japanese, Korean, Chinese). English has to name them: take them from the context, or ask. Never invent an actor.
+- Singular and plural differ, also after a variable: `{count, plural, one {# file} other {# files}}`. Never `file(s)`. Ordinals have four forms: 1st, 2nd, 3rd, 4th. [C]
+- `a` or `an` depends on the sound after it: do not put an article before a variable. [L]
+- One word is noun and verb: `Order`, `Record`, `Open`. Say which it is in the notes for other languages.
+- English is mostly shorter than the source. A gap is no fault.
+
+## Ask a native speaker
+Tone of errors and notifications; contractions; whether one phrase is too informal for the brand.
+
+## What the scripts apply for this locale
+`l10n_language.py look`: "successfully", "kindly", a singular or plural that does not fit the number 1, `(s)`, British spelling of common words; `drift` finds two spellings in one language. Articles, tense and tone are read, not computed.
+
+---
+
+## File: `references/locales/es-ES.md`
+
+# es-ES locale pack (Spain)
+
+Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78. **[G]** Mozilla style guide es-ES, https://mozilla-l10n.github.io/styleguides/es-ES/. **[G2]** Mozilla Hispano, guide for its site, https://github.com/mozilla-l10n/styleguides/blob/main/docs/es/ff.md. All read December 2026. No official orthography was read: such lines are [L].
+
+## Form of address and sentence form
+- **tú** or **usted**, one of them, or sentences without a person. Mozilla has all three: usted or impersonal in the product [G], tú on its sites [G, G2]. The project decides; without an answer tú for a consumer product, and say so. [J]
+- Several persons: `vosotros` in Spain, `ustedes` in Latin America. [L]
+- Buttons: infinitive without article: `Guardar cambios`. Titles of tasks in the infinitive, not the gerund: `Personalizar el escritorio`, not `Personalizando`. [G for titles, L]
+- States: participle that agrees with its noun: `Wifi desactivado`, `Cámara desactivada`. A lone "Off" needs its noun. [L]
+
+## By kind of text
+| Kind | Source | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | Save changes | Guardar cambios | Guarde los cambios | infinitive, no article |
+| State | Signed in | Sesión iniciada | Estás logueado | no gender of the reader, no borrowed verb |
+| Progress | Downloading… | Descargando… | Está siendo descargado | short gerund is right here |
+| Error | Couldn't save. Check your connection. | No se han guardado los cambios. Comprueba la conexión a internet. | ¡Ups! Algo salió mal. | what failed and what helps |
+| Warning | This permanently deletes your account. | La cuenta se eliminará definitivamente. Esta acción no se puede deshacer. | Esto eliminará permanentemente tu cuenta. | "esto" as an actor copies the English |
+| Form field | Email address | Correo electrónico | Dirección de email | [G2] prefers the Spanish word |
+| Form help | At least 8 characters | 8 caracteres como mínimo | Al menos 8 carácteres | the plural is caracteres, without accent |
+| Question | Delete 3 photos? | ¿Eliminar 3 fotos? | Eliminar 3 fotos? | the opening mark |
+| Notification | Your order has shipped | Tu pedido está en camino | Tu orden ha sido enviada | in Spain an order of goods is a pedido |
+
+## Spelling and punctuation
+- `¿ … ?` and `¡ … !`, opening and closing. [L] Commas and full stops stand outside brackets and quotation marks. [G]
+- Capitals only for the first word and names, never for each word [G, G2]; languages, nationalities [G2], months and weekdays in small letters [L]. Capitals keep their accents. [G]
+- Quotation marks « » in print, “ ” on many screens; one form for the project. [J]
+- `solo`, `este` without accent; `más`, `sí`, `tú` with it where the meaning asks. [L]
+- `y` becomes `e` before an i sound, `o` becomes `u` before an o sound: watch a variable after them. [L]
+
+## Numbers, units, time
+- `1.234.567,5`, four digits without a point: `1234,5`. `80 %`, `21,5 °C`, `21,5 kg`, `1250,00 €`, with a no-break space. [C]
+- `21/12/2026`, `21 de diciembre de 2026`, `14:30`. [C; four digits of the year in the short date J]
+- Plural has `one`, `many`, `other`; `many` is for millions (`1 millón de archivos`). [C]
+
+## Wording
+- Spain: `ordenador`, `móvil`, `vale`, `coger`. Latin America: `computadora`, `celular`, and `coger` is vulgar in several countries. [L]
+- Latin America is no copy of this pack. es-MX writes `1,234,567.5`, `80%`, `$1,250.00`, `2:30 p.m.`; other countries again differ. [C]
+- Spanish word before a loanword that is not needed. [G2] `internet` in small letters; `wifi`. [L]
+
+## Signs of a translated text
+`ser` with participle for every passive (`se` is shorter: `Se ha guardado`) · `su` or `tu` before every noun · `por favor` in every request · `con éxito`, `exitosamente` · a gerund as a title [G] · `aplicar para`, `asumir` for "apply for", "assume" · capital letters in each word. [J except where marked]
+
+## Points easily missed when translating into Spanish
+- Articles, adjectives and participles agree. Before a variable write a noun: `Se eliminará el archivo {name}`. [L]
+- Avoid forms that show the gender of the reader: `Te damos la bienvenida`, not `Bienvenido`. [J]
+- About a quarter longer than English. [J]
+
+## Ask a native speaker
+tú or usted; one Spanish for all countries or several; tone of errors.
+
+## What the scripts apply for this locale
+`qa_check.py`: numbers, plural branches. `l10n_language.py look`: missing `¿` `¡`, weekdays and months with a capital, words of the other side of the ocean, `con éxito`, no space before %; `drift`: tú and usted.
 
 ---
 
@@ -1550,62 +1986,527 @@ Applies to every channel unless the project's approved glossary or writing guide
 
 ---
 
+## File: `references/locales/id-ID.md`
+
+# id-ID locale pack (Indonesia)
+
+Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78. **[G]** Mozilla style guide Indonesian, https://mozilla-l10n.github.io/styleguides/id/ (read December 2026). It points to the official spelling guide (PUEBI), which was not read here: such lines are [L].
+
+## Form of address and sentence form
+- **Anda**, always with a capital, for one person and for several. [G] `kamu` only for a brand that wants it, then everywhere. [J] Not `kau`, `engkau`. [G]
+- Formal, simple, no slang and no dialect. [G]
+- Buttons: verb without prefix: `Simpan`, `Hapus`, `Batalkan`. In sentences the full form: `Anda dapat menyimpan perubahan`. [L]
+- States: `di-` form, `ter-` form or adjective: `Disimpan`, `Tersambung`, `Nonaktif`. [L; the choice J]
+
+## By kind of text
+| Kind | Source | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | Create | Buat | Ciptakan | everyday word [G] |
+| Button | Save changes | Simpan perubahan | Menyimpan perubahan | the stem is the command |
+| State | Connected | Tersambung | Sambungkan | -kan is the command |
+| Progress | Downloading… | Mengunduh… | Sedang di unduh… | di- is attached to its verb |
+| Error | Couldn't save. Check your connection. | Perubahan tidak dapat disimpan. Periksa koneksi internet Anda. | Ups! Sesuatu telah salah. | what failed and what helps |
+| Warning | This permanently deletes your account. | Akun akan dihapus secara permanen dan tidak dapat dipulihkan. | Ini akan menghapus akun Anda selamanya. | "ini" as an actor copies the English |
+| Form help | At least 8 characters | Minimal 8 karakter | Setidaknya 8 huruf-huruf | no doubling after a number |
+| Question | Delete 3 photos? | Hapus 3 foto? | Apakah Anda yakin ingin menghapus 3 foto-foto? | short; no doubling |
+| Notification | Your order has shipped | Pesanan Anda sudah dikirim | Pesanan Anda telah berhasil dikirim | "berhasil" adds nothing |
+
+## Spelling and punctuation
+- The prefix `di-` is attached to a verb, the preposition `di` stands apart before a place: `dihapus`, `di perangkat`, `di sini`. The most frequent spelling fault. [L]
+- `Anda` with a capital [G]; days, months and languages take a capital too: `Senin`, `Desember`, `bahasa Indonesia` (the name). [L]
+- Doubling with a hyphen: `file-file`, `masing-masing`. [L] Western marks without a space before them; quotation marks “ ”. [L]
+- Capital for the first word only, or for each word in titles: one way for the project. [J]
+
+## Numbers, units, time
+- `1.234.567,5`, `80%`, `21,5°C`, `21,5 kg`, `50 km/j`. [C] `km/h` is also understood. [J]
+- `Rp 1.250` with a no-break space, without decimals. [C]
+- `21/12/2026`, `21 Desember 2026`, time with a point: `14.30`. [C; four digits of the year in the short date J]
+- Plural only `other`. [C]
+
+## Wording
+- Indonesian word where it is alive: `unduh`, `unggah`, `tautan`, `surel` or `email` (one of them), `kata sandi` or `password`. [J; `email` and `password` occur in products everywhere]
+- Idioms: find an Indonesian one, or write the plain meaning. [G]
+- Malaysian is another language in words and forms of address. Never reuse. [L]
+
+## Signs of a translated text
+`adalah` for every "is" · doubled nouns for every plural · `Anda` in each clause · `ini akan` for "this will" · `telah berhasil` · `silakan` in each line · `untuk` before every verb. [J]
+
+## Points easily missed when translating into Indonesian
+- No tense: `sudah` (done), `sedang` (now), `akan` (to come), `belum` (not yet) carry it. `belum` and `tidak` differ: not yet, not. [L]
+- `tidak` denies verbs and adjectives, `bukan` nouns. [L]
+- `kita` includes the reader, `kami` does not: a company says `kami`. [L]
+- The passive with `di-` is natural here where English has the active. [J]
+- Some words are long and need room: `pemberitahuan`, `mempertimbangkan`. [J]
+
+## Ask a native speaker
+Anda or kamu; loanword or Indonesian word for central terms; title case.
+
+## What the scripts apply for this locale
+`qa_check.py`: numbers, plural branches. `l10n_language.py look`: `anda` in small letters, a doubled noun after a number, `di` split from common verbs, `disini`; `drift`: Anda and kamu.
+
+---
+
+## File: `references/locales/it-IT.md`
+
+# it-IT locale pack (Italy)
+
+Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78. **[G]** Mozilla style guide Italian, https://mozilla-l10n.github.io/styleguides/it/ (read December 2026). Its impersonal style is that of classic software; many consumer products say tu.
+
+## Form of address and sentence form
+- Choose one: **impersonal** (`Controllare la connessione`), as the guide asks [G], or **tu** (`Controlla la connessione`), warmer. [J] `Lei` in formal services. [L] Without an answer: tu for a consumer product, impersonal for tools, and say so. [J]
+- Buttons: imperative, second person, without article: `Salva modifiche`, `Annulla`. [G]
+- Titles of windows: noun of the action: `Creazione account`. [G]
+- Progress: noun with `in corso`: `Caricamento in corso…`. [G]
+- States: participle that agrees with its noun: `Profilo salvato`, `Rete disattivata`. [L]
+
+## By kind of text
+| Kind | Source | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | Save changes | Salva modifiche | Salvare le modifiche | imperative, no article [G] |
+| State | Off (camera) | Disattivata | Spegni | agrees with its noun; the imperative is a command |
+| Progress | Downloading… | Download in corso… | Scaricando… | a lone gerund is not used so [G] |
+| Error | Couldn't save. Check your connection. | Impossibile salvare le modifiche. Controlla la connessione. | Oops! Qualcosa è andato storto! | what failed and what helps; no emphasis [G] |
+| Warning | This permanently deletes your account. | L’account verrà eliminato definitivamente. L’operazione non può essere annullata. | Questo eliminerà permanentemente il tuo account. | "questo" as an actor copies the English |
+| Form help | At least 8 characters | Almeno 8 caratteri | Minimo 8 personaggi | false friend |
+| Question | Delete 3 photos? | Eliminare 3 foto? | Si è sicuri di voler eliminare 3 foto? | the short question is enough [G] |
+| Notification | Your order has shipped | Il tuo ordine è stato spedito | Il tuo ordine è stato spedito con successo | "con successo" adds nothing |
+
+## Spelling and punctuation
+- Capital only for the first word and names, no English title case. [G] Months and weekdays in small letters. [L]
+- Accents: `è`, `più`, `può`, `già`, `perché` (acute), `cioè` (grave). `È` with its accent, not `E'`. [L]
+- Apostrophe ’ after elision: `l’app`, `un’immagine`, but `un account`. [L]
+- Quotation marks “ ” or « », one form for the project. [J] No exclamation mark for emphasis. [G]
+
+## Numbers, units, time
+- `1.234.567,5`, four digits without a point: `1234,5`. `80%` without space, `21,5 °C`, `21,5 kg`, `1250,00 €`. [C]
+- `21/12/2026`, `21 dicembre 2026`, `14:30`. [C; four digits of the year in the short date J]
+- Plural `one`, `many`, `other`; `many` for millions. Ordinals `many` for 8, 11, 80, 800, others `other`. [C]
+
+## Wording
+- Loanwords stay: `file`, `browser`, `server`, `cookie`, `menu`; and they have no plural s: `3 file`, `i cookie`. [G]
+- `clic`, `fare clic`, not `click`, `cliccare`. `accesso` for login, `cartella` for directory. [G]
+- `eventualmente` is "if need be", `attualmente` is "at present", `sensibile` is "sensitive" (of people; data are `riservati` or, in law, `sensibili`). [L]
+
+## Signs of a translated text
+`con successo` · `si prega di`, `per favore` in every request [G] · `Si è sicuri di voler` [G] · `il tuo` before every noun · the program as a person that does things (`verranno eliminati i dati`, not `l’app eliminerà`) [G] · plural s on loanwords [G]. [J except where marked]
+
+## Points easily missed when translating into Italian
+- Article and preposition depend on the next letter: `il file`, `lo schermo`, `l’app`, `nello`, `dell’`. Before a variable write a known noun or a colon: `Elimina file: {name}`. [L]
+- Avoid forms that show the gender of the reader: `Accesso effettuato`, not `Sei connesso`. [J]
+- About a quarter longer than English. [J]
+
+## Ask a native speaker
+tu or impersonal; loanword or Italian word for new terms; tone of notifications.
+
+## What the scripts apply for this locale
+`qa_check.py`: numbers, plural branches. `l10n_language.py look`: lost accents, `con successo`, `si prega di`, `si è sicuri di`, plural s on common loanwords; `drift`: tu and Lei.
+
+---
+
+## File: `references/locales/ja-JP.md`
+
+# ja-JP locale pack (Japan)
+
+Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78. **[S]** Agency for Cultural Affairs, 公用文作成の考え方, https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/93731901_01.pdf. **[S2]** W3C, Requirements for Japanese Text Layout, https://www.w3.org/TR/jlreq/. **[G]** Mozilla style guide Japanese, https://mozilla-l10n.github.io/styleguides/ja/. All read December 2026. [S] is written for authorities: products follow it in spelling, not in tone.
+
+## Form of address and sentence form
+- No `あなた`. Leave the subject out, or name the thing: `アカウント`, `お使いの端末`. [G for leaving the subject out, L]
+- Sentences in です/ます, one level in the whole product. [G, S for one style in a document]
+- Buttons, menu items, titles: noun without する, `保存`, `削除`, or the plain verb where a noun would be unclear: `開く`, `もう一度試す`. One pattern for each kind of element. [G for nouns, J for the choice]
+- A check box ends in a verb: `通知を受け取る`. [G]
+- States: noun with `済み`, `中`, or オン/オフ: `接続済み`, `接続中`, `オフ`. [J]
+- Requests: `〜してください`. In service texts `ご確認ください`. Not `〜しなさい`, and no stacked honorifics (`ご覧になられる`). [L; the level J]
+- One source string for a button and a state needs two texts: `接続` (button), `接続済み` (state). `HOLD`, and suggest splitting the ID.
+
+## By kind of text
+| Kind | Source | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | Save changes | 変更を保存 | 変更を保存してください | a button is no request |
+| State | Connected | 接続済み | 接続されました | a sentence in place of a label |
+| Progress | Downloading… | ダウンロード中… | ダウンロードする… | the plain verb reads as a command |
+| Error | Couldn't save. Check your connection. | 保存できませんでした。ネットワーク接続を確認してください。 | おっと！何かが間違っていました。 | says what failed; the joke does not carry over |
+| Warning | This permanently deletes your account. | アカウントを削除すると、元に戻せません。 | これはあなたのアカウントを永久に削除します。 | condition first, consequence last; no "this" as an actor |
+| Form help | At least 8 characters | 8文字以上で入力してください | 最低8つのキャラクターが必要です | false friend; 以上 keeps the edge |
+| Question | Delete 3 photos? | 3枚の写真を削除しますか？ | あなたは3の写真を削除したいですか？ | counter 枚; no question about wishes |
+| Notification | Your order has shipped | ご注文の商品を発送しました | あなたの注文は出荷されました | the shop speaks, politely, in the active |
+
+## Spelling and punctuation
+- `。` and `、`, full width. No `。` on buttons, labels and titles. [S for the marks, J for labels] `？` and `！` full width. [G]
+- Quotation marks `「 」`, inside them `『 』`. [G]
+- Katakana full width, Latin letters and digits half width. [G]
+- Long sound at the end of loanwords with ー: `コンピューター`, `ユーザー`, `サーバー`. [S, G] Settled exceptions: `ソフトウェア`, `エンジニア`, `セキュリティ`. [G]
+- Compound loanwords without space and without `・`: `ファイル名`, `ホームページ`. [G]
+- Helping words in hiragana: `できる`, `ください`, `とき`, `こと`, `ため`, not 出来る, 下さい, 時, 事, 為. [S, G]
+- Space between Japanese and Latin letters: layout can make it (a quarter em) [S2]; some guides type a half-width space [G]. Choose one for the project.
+- A line does not begin with `。、」）`, ー or a small kana, and does not end with an opening mark. [S2]
+
+## Numbers, units, time
+- `1,234,567.5`, `80%`, `21.5°C`, `21.5 kg`. Large numbers: `1235万`. [C]
+- Money: `￥1,250` [C] or `1,250円` [L]. No decimals in yen. One form in the project.
+- `2026/12/21`, `2026年12月21日`, `14:30`. [C] Year first, always. Western years; the Japanese era only when the project asks for it. [J]
+- Range with `～`. List: `A、B、C`. [C]
+- A limit keeps its edge: `以上` and `以下` include the number, `超える` and `未満` do not. [S] `から` for a start, `より` only for a comparison. [S]
+
+## Wording
+- Kanji for the meaning, katakana for words of technology that everybody uses. Do not coin a katakana word where a usual Japanese one exists: `設定`, `検索`, `共有`. [J]
+- Names of customers with `様`, in a neutral list `さん` or nothing. Family name first. [L; which one J]
+- Set the language of the text to `ja` in the product: the same code point has other shapes in a Chinese font. [L]
+
+## Signs of a translated text
+`することができます` for every "can" (`できます`) [G] · `あなたの` · three `の` in a row · `これは`, `それは` for "this" and "it" · passive with a thing as the subject · `〜のために`, `〜に関して` for every "for" and "about" · an exclamation mark in every greeting · the order of the English sentence, with the condition at the end. [J except where marked]
+
+## Points easily missed when translating into Japanese
+- A number needs its counter: `件` for entries and messages, `個` for things, `人` or `名`, `枚` for photos and sheets, `台` for devices, `回` for times. With an unknown noun: `{name}：{count}件`. [L]
+- Plural only `other`. No plural mark. [C]
+- The verb comes last, and the negation in it: look at the end when a text is cut. A condition stands first. [L]
+- Word order changes: number the variables and never build a sentence from pieces. [L]
+- Forms: family name and given name in this order, and a field for the reading (フリガナ) where the business needs it. [L]
+- Shorter in characters than English, but wider and with more height. Reckon in full widths. [J]
+
+## Ask a native speaker
+Politeness for this brand (する, してください, ご〜ください, させていただく); noun or verb on buttons; loanword or Japanese word for each central term.
+
+## What the scripts apply for this locale
+`qa_check.py`: numbers, plural branches. `l10n_language.py look`: `あなた`, half-width katakana, full-width digits and letters, Western marks after Japanese, `することができます`, helping words in kanji; `drift`: です/ます and だ/である. Counters, politeness and line breaks are read or seen in the picture.
+
+---
+
+## File: `references/locales/ko-KR.md`
+
+# ko-KR locale pack (Korea)
+
+Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78. **[S]** 한글 맞춤법 with its appendix on punctuation, https://korean.go.kr/kornorms/regltn/regltnView.do. **[S2]** W3C, Requirements for Hangul Text Layout, https://www.w3.org/TR/klreq/. **[G]** Mozilla style guide Korean, https://mozilla-l10n.github.io/styleguides/ko/. **[G2]** Toss, consumer UX guide, https://developers-apps-in-toss.toss.im/landing-page/landing-page-en/design/consumer-ux-guide. All read December 2026.
+
+## Form of address and sentence form
+- No `당신`. Leave the subject out. [G for avoiding literal pronouns, L]
+- One speech level for sentences: `합니다` style or `해요` style. [L] Both are in use in products: the first in formal software, the second for example in the guide [G2]. The project decides; without an answer 합니다 with requests in `〜하세요`, and say so. [J]
+- Requests: `확인하세요`, not `확인하십시오`. [G]
+- Buttons: noun, `저장`, `삭제`, `로그인`; native verbs as noun with -기: `열기`, `닫기`, `공유하기`. [G]
+- A sentence with a full stop stays a sentence, a source without one becomes a noun phrase: `Update failed.` is `업데이트에 실패했습니다.`, `Update failed` is `업데이트 실패`. [G]
+- States: noun with `됨`, `중`, or the adjective noun: `연결됨`, `꺼짐`, `사용 중`. The button is `끄기`, the state `꺼짐`: two texts, `HOLD` if there is one ID. [J]
+
+## By kind of text
+| Kind | Source | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | Save changes | 변경 사항 저장 | 변경 사항을 저장하십시오 | a button is no request |
+| State | Off | 꺼짐 | 끄기 | -기 is the command |
+| Progress | Downloading… | 다운로드 중… | 다운로딩… | the English -ing form is not taken over |
+| Error | Couldn't save. Check your connection. | 저장하지 못했습니다. 인터넷 연결을 확인하세요. | 저장이 실패되었습니다. | 실패하다 is no verb that can be made passive |
+| Warning | This permanently deletes your account. | 계정을 삭제하면 복구할 수 없습니다. | 이것은 당신의 계정을 영구적으로 삭제할 것입니다. | condition first; no "this", no 당신, no English future |
+| Form help | At least 8 characters | 8자 이상 입력하세요 | 최소 8 캐릭터가 필요합니다 | 자 counts characters; 이상 keeps the edge |
+| Question | Delete 3 photos? | 사진 3장을 삭제할까요? | 3 사진들을 삭제하는 것을 원하십니까? | counter 장, no 들, no question about wishes |
+| Notification | Your order has shipped | 주문하신 상품이 발송되었습니다 | 당신의 주문이 배송되었습니다 | 배송되다 is read as delivered; politeness sits in 주문하신 |
+
+## Spelling and punctuation
+- Words are separated by spaces; a particle is attached to its word, also after Latin letters and digits: `PDF를`, `3을`. [S, S2]
+- Dependent nouns stand apart: `할 수 있습니다`, `알 수 없는 오류`, `삭제한 것`. [S]
+- Counters stand apart after a word, and may be attached after a digit: `사진 3장`, `3개`. [S]
+- Western `.` `,` `?` `!`, quotation marks “ ” and inside them ‘ ’. [S] No full stop on titles, labels and buttons. [S for titles]
+- A colon is attached to the word before it, a space follows; none in a clock time. [S] Ellipsis: six dots, three are allowed; on screen `…`. [S]
+- `~` for ranges without spaces: `9시~18시`. [S] CLDR formats a range with spaces: ` ~ `. [C] One form in the project.
+- Line breaks: between words or between syllables, chosen once. For titles and buttons between words is easier to read (`word-break: keep-all`). [S2 for the choice, J for the advice] No break inside a number or between number and unit. [S2]
+
+## Numbers, units, time
+- `1,234,567.5`, `80%`, `21.5°C`, `21.5kg`, `50km/h`: no space before the unit. Large numbers `1235만`. [C]
+- `₩1,250` [C] or `1,250원` [L]. No decimals. One form in the project.
+- `2026. 12. 21.` with the last full stop, `2026년 12월 21일`, `오후 2:30`. [C, S]
+- A limit keeps its edge: `이상` and `이하` include the number, `초과` and `미만` do not. [L]
+- List: `A, B 및 C`. [C] In friendly texts `A, B, C`. [J]
+
+## Wording
+- Short, active, positive: say what can be done. Few 시 of respect; no chains of Sino-Korean nouns. [G2]
+- A dialog that is only closed has `닫기`, not `취소`: 취소 suggests that something is undone. [G2]
+- Loanwords as products use them: `로그인`, `다운로드`, `파일`. Follow the glossary for the rest. [J]
+
+## Signs of a translated text
+`당신`, `그것` · `에 의해` for "by" · `되어지다`, a passive made twice · `들` on every plural · `가지고 있다` for "have" · `〜하는 것을 원하십니까` for "do you want to" · an English passive kept as it is [G] · `성공적으로` before every verb. [J except where marked]
+
+## Points easily missed when translating into Korean
+- The particle depends on the last letter: 을/를, 이/가, 은/는, 과/와, (으)로. After a variable put a noun that is known: `{name} 항목을 삭제할까요?` [G]; `을(를)` only where nothing else is possible. [L]
+- Counters: `개` things, `명` people, `장` photos and sheets, `건` messages and cases, `대` devices, `번` times. [L]
+- Plural only `other`. [C]
+- The verb and its negation come last: look at the end when a text is cut. [L]
+- One name field; the family name comes first and has mostly one syllable. [L]
+
+## Ask a native speaker
+합니다 or 해요 for this brand; how much 시; loanword or Korean word for central terms.
+
+## What the scripts apply for this locale
+`qa_check.py`: numbers, plural branches. `l10n_language.py look`: `당신`, `에 의해`, `되어지`, a particle right after a variable, `할수 있` without its space; `drift`: 합니다 and 해요. Other spacing is read: there is no safe pattern for it.
+
+---
+
+## File: `references/locales/th-TH.md`
+
+# th-TH locale pack (Thailand)
+
+Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78. **[G]** Mozilla style guide Thai, https://mozilla-l10n.github.io/styleguides/th/ (read December 2026). No text of the Royal Society was read: such lines are [L].
+
+## Form of address and sentence form
+- `คุณ` once, or leave it out. [J] No ครับ or ค่ะ in an interface unless the voice wants it. [J]
+- Neutral tone, words that everybody understands. [G]
+- Buttons: verb, or verb with object: `บันทึก`, `ลบรูปภาพ`. [L]
+- States: `แล้ว` for done, `กำลัง` for running, `อยู่` for lasting, `ยังไม่` for not yet: `บันทึกแล้ว`, `กำลังเชื่อมต่อ`, `ปิดอยู่`. Verbs do not change form, so without such a word a state reads as a command. [L]
+- One source string for a button and a state needs two texts: `HOLD`, and suggest splitting the ID.
+
+## By kind of text
+| Kind | Source | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | OK | ตกลง | โอเค | the usual word [G] |
+| Button | Save changes | บันทึกการเปลี่ยนแปลง | ทำการบันทึกการเปลี่ยนแปลง | ทำการ adds nothing |
+| State | Off | ปิดอยู่ | ปิด | reads as a command |
+| Progress | Downloading… | กำลังดาวน์โหลด… | การดาวน์โหลด… | การ makes a noun |
+| Error | Couldn't save. Check your connection. | บันทึกไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ต | อุ๊ปส์! มีบางอย่างผิดพลาด. | what failed and what helps; no full stop |
+| Warning | This permanently deletes your account. | บัญชีจะถูกลบอย่างถาวรและกู้คืนไม่ได้ | มันจะลบบัญชีของคุณตลอดไป | มัน for "it" is unusual [G] |
+| Form help | At least 8 characters | อย่างน้อย 8 อักขระ | อย่างน้อยที่สุด 8 ตัวละคร | ตัวละคร is a figure in a play |
+| Question | Delete 3 photos? | ลบรูปภาพ 3 รูปใช่ไหม | ลบ 3 รูปภาพทั้งหลาย? | noun, number, classifier |
+| Notification | Your order has shipped | จัดส่งคำสั่งซื้อแล้ว | คำสั่งซื้อของคุณถูกส่งโดยเรา | no passive for a good thing |
+
+## Spelling and punctuation
+- No space between words, a space between clauses and around numbers and Latin letters. [L; around numbers J]
+- No full stop at the end of a sentence. [G] A question with `ไหม` or `หรือไม่` needs no `?`; the mark is allowed, without a space before it. [L, G]
+- Colon attached, one space after it. No commas between Thai words where a space does it. [G]
+- `ๆ` with a space before and after; no space before it is also allowed by the guide, not both ways in one product. [G, simplified]
+- Vowel and tone marks stay with their consonant. Two marks above each other need line height: `ที่`, `ปุ่ม`, `น้ำ`. [L]
+
+## Numbers, units, time
+- `1,234,567.5`, `80%`, `21.5°C`, `21.5 กก.`, `฿1,250.00`. Digits 0 to 9, not Thai digits. [C, G]
+- **Year**: CLDR formats Thai dates in the Buddhist era: `21 ธันวาคม 2569` for 2026 [C]. The guide writes `21 ธันวาคม 2026` [G]. Both are correct; mixed they are a fault. The project decides, and says พ.ศ. or ค.ศ. where it could be misread.
+- `14:30` [C] or `14.30 น.` [G]; one form.
+- Plural only `other`. [C]
+
+## Wording
+- Translate where the Thai word is known; otherwise write the usual loanword in Thai letters (`เซิร์ฟเวอร์`, `ไฟล์`); product names stay in Latin letters. In this order. [G]
+- `โปรด` or `กรุณา`, one of them, and only where something is asked. [J]
+
+## Signs of a translated text
+`ทำการ`, `มีการ` before a verb · `ถูก` for every passive (it fits what is bad for the reader) · `มัน` for things [G] · a plural made with `หลาย` or `ทั้งหลาย` · `ของคุณ` after every noun · the order of an English question: `Pontoon คืออะไร`, not `อะไรคือ Pontoon` [G] · an s kept on a Latin word: `URL`, not `URLs` [G]. [J except where marked]
+
+## Points easily missed when translating into Thai
+- A counted noun needs its classifier behind the number: `รูปภาพ 3 รูป`, `อุปกรณ์ 2 เครื่อง`, `ข้อความ 5 ข้อความ`, `ไฟล์ 4 ไฟล์`. [L]
+- Lines break between words, and there are no spaces to find them: the platform needs a dictionary. Look at the picture; mark breaks in titles by hand where the platform allows it. [L]
+- The font must have Thai letters at the size used; loopless fonts are harder to read in small sizes for some readers. [J]
+
+## Ask a native speaker
+Politeness; Buddhist or common era; loanword or Thai word for central terms; line breaks in titles.
+
+## What the scripts apply for this locale
+`qa_check.py`: numbers, plural branches. `l10n_language.py look`: marks without their consonant, a full stop at the end, `ทำการ`, `มัน`; `drift`: โปรด and กรุณา. Word breaks are seen only in the picture.
+
+---
+
 ## File: `references/locales/vi-VN.md`
 
 # vi-VN locale pack (Vietnam)
 
-This pack is **provisional** until a native speaker who knows interface copy confirms it. No translation made with it gets a status above `CHECKED` until then.
-
-Sources: **[C]** CLDR 48, locale `vi`, as formatted by ICU 78. **[M]** Mozilla localization, Vietnamese style guide, https://mozilla-l10n.github.io/styleguides/vi/ (accessed 27 December 2026). **[A]** assumption: common practice in interface copy, no source read; confirm it first. The project's approved glossary or writing guidelines win over every line here.
-
-Confirmation: a line that the author, a native speaker, has read and confirmed ends with **[confirmed]**. Confirmed so far: none.
+Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none. The project's approved glossary or writing guidelines win over every line here.
+**[C]** CLDR 48, formatted by ICU 78. **[S]** Quyết định 1989/QĐ-BGDĐT (2018), spelling in school books, read in a legal database. **[S2]** Nghị định 30/2020/NĐ-CP, appendix on capitals in official documents, read in a legal database. Both bind schools and authorities, not products. **[G]** Mozilla style guide Vietnamese, https://mozilla-l10n.github.io/styleguides/vi/. All read December 2026.
 
 ## Form of address and sentence form
-- Address the user as **bạn**, or leave the pronoun out where the sentence stays clear. Choose another form (`quý khách`, `anh/chị`) only when the project's guidelines ask for it, and then everywhere. [A]
-- Requests: `Vui lòng …`. Not `Làm ơn …` or `Xin hãy …`. [M]
-- Buttons and commands: verb first, short, no pronoun. `Lưu`, `Hủy`, `Xóa tài khoản`. [M for short, A for the rest]
-- States: name the state with `đã`, `đang`, `chưa` or `không` as the meaning asks. `Đã tắt`, `Đang tải`, `Chưa kết nối`. Vietnamese verbs do not change form, so without such a word a state reads as a command: `Tắt` is a button, `Đã tắt` is a state. [A]
-- One source string used for both a button and a state (for example "Off") needs two Vietnamese versions. If there is only one String ID, record `HOLD` and suggest splitting the ID.
-- Active voice. An English passive becomes an active sentence, or a sentence without a subject. `Đã lưu các thay đổi`, not `Các thay đổi đã được lưu bởi hệ thống`. [M]
-- `bị` marks something bad for the user, `được` something good or neutral. `Tài khoản đã bị khóa`, `Đơn hàng đã được giao`. [A]
+- Address the user as **bạn**, once, or leave the pronoun out where the sentence stays clear. Another form (`quý khách`, `anh/chị`) only when the project's guidelines ask for it, and then everywhere. [J]
+- Requests: `Vui lòng …`. Not `Làm ơn …` or `Xin hãy …`. [G] Not in every line: a short instruction needs none. [J]
+- Buttons and commands: verb first, short [G], no pronoun: `Lưu`, `Hủy`, `Xóa tài khoản`. [G for Hủy, L]
+- States: `đã`, `đang`, `chưa` or `không` as the meaning asks: `Đã tắt`, `Đang tải`, `Chưa kết nối`. Verbs do not change form, so without such a word a state reads as a command: `Tắt` is a button, `Đã tắt` is a state. [L]
+- One source string used for both a button and a state (for example "Off") needs two versions. If there is only one String ID, record `HOLD` and suggest splitting the ID.
+- Active voice. An English passive becomes an active sentence, or one without a subject: `Đã lưu các thay đổi`, not `Các thay đổi đã được lưu bởi hệ thống`. [G]
+- `bị` marks something bad for the user, `được` something good or neutral: `Tài khoản đã bị khóa`, `Đơn hàng đã được giao`. [L]
+
+## By kind of text
+| Kind | Source | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | Save changes | Lưu thay đổi | Lưu những sự thay đổi | no plural mark and no "sự" where nothing asks for them |
+| State | Off | Đã tắt | Tắt | reads as a command |
+| Progress | Downloading… | Đang tải xuống… | Tải xuống… | the same |
+| Error | Couldn't save. Check your connection. | Chưa lưu được thay đổi. Kiểm tra kết nối mạng rồi thử lại. | Ối! Một cái gì đó đã sai. | says what failed and what helps |
+| Warning | This permanently deletes your account. | Tài khoản sẽ bị xóa vĩnh viễn và không thể khôi phục. | Điều này sẽ xóa tài khoản của bạn một cách vĩnh viễn. | "điều này" as an actor and "một cách" copy the English |
+| Form help | At least 8 characters | Ít nhất 8 ký tự | Mật khẩu của bạn phải là ít nhất 8 ký tự dài | the help stands under its field already |
+| Question | Delete 3 photos? | Xóa 3 ảnh? | Bạn có chắc chắn rằng bạn muốn xóa 3 các ảnh? | short; no "các" after a number |
+| Notification | Your order has shipped | Đơn hàng đang trên đường giao đến bạn | Đơn hàng của bạn đã được vận chuyển bởi chúng tôi | "được … bởi" is not said so |
 
 ## Spelling and punctuation
-- All diacritics are kept, also in capitals. A string without them is wrong and often ambiguous.
-- One form of Unicode for the whole project (NFC), so that search and comparison work. [A]
-- Tone mark placement (`hoà` or `hòa`) and the spelling with i or y (`kỹ` or `kĩ`): choose one form for the project. Where there are no guidelines, use `hòa`, `kỹ`. [A]
-- Sentence case. Only the first word and proper names take a capital: `Thiết lập hệ thống`. [M]
-- Punctuation stands directly after the word, then one space. No space before `? ! : ;`. [M]
-- The ellipsis is the single character `…`. [M]
-- Quotation marks `“ ”`. [A; used so in the examples of M]
-- No final full stop on labels, buttons and titles. A final full stop on full sentences in body text. [A]
+- All marks are kept, also in capitals. A string without them is wrong and often ambiguous. [L]
+- One form of Unicode for the whole project (NFC), so that search and comparison work. [L]
+- Place of the tone mark and i or y: school books write the mark on the main vowel and i after the first consonant: `hoà`, `thuỷ`, `kĩ`, `lí do`. [S] Many products write `hòa`, `thủy`, `kỹ`, `lý do`. [J] Both are understood; mixed they are a fault. Without guidelines: `hòa`, `kỹ`, as in the examples here. [J]
+- Sentence case. Only the first word and proper names take a capital: `Thiết lập hệ thống`. [G; the same principle in S2]
+- Punctuation stands directly after the word, then one space. No space before `? ! : ;`. [G]
+- The ellipsis is the single character `…`. [G]
+- Quotation marks `“ ”`. [L; used so in G]
+- No final full stop on labels, buttons and titles; one on full sentences in body text. [J]
 
 ## Numbers, units, time
 - Decimal comma, thousands separated by a point: `1.234.567,5`. [C]
 - No space before `%` and `°C`: `80%`, `21,5°C`. A no-break space between number and other units: `50 km/h`, `21,5 kg`. [C]
-- Currency after the amount with a no-break space: `1.250.000 ₫`. [C]
+- Currency after the amount with a no-break space: `1.250.000 ₫`. [C] `đ` is also usual in shops. [J]
 - 24-hour clock: `14:30`. [C]
-- Date, day first: `21/12/26` short, `21 tháng 12, 2026` long. [C] Many products write `21/12/2026`; choose one form for the project. [A]
+- Date, day first: `21/12/26` short, `21 tháng 12, 2026` long. [C] Many products write `21/12/2026`; one form for the project. [J]
 - Metric units. Never convert units or values on your own.
 
 ## Wording
-- Everyday words. Short, without sounding curt. [M]
-- Do not mark the plural by habit: "Settings" is `Cài đặt`, not `Các cài đặt`. [M] Use `các` or `những` only when several known items are meant.
-- A counted noun needs its classifier or unit: `3 tệp`, `2 thiết bị`, `5 tin nhắn`. No `s`, no brackets such as `tệp(s)`. [A]
-- Common terms to choose once and record in Terms: Settings `Cài đặt` or `Thiết lập`; Sign in `Đăng nhập`; Download `Tải xuống`; Upload `Tải lên`; File `Tệp`; Folder `Thư mục`; Password `Mật khẩu`; Cart `Giỏ hàng`; Home screen `Màn hình chính`. [A]
-- English words stay where products in Vietnam use them (`Wi-Fi`, `Bluetooth`, `email`, `OK`). [M for OK, A for the rest]
+- Everyday words. Short, without sounding curt. [G]
+- Do not mark the plural by habit: "Settings" is `Cài đặt`, not `Các cài đặt`. [G] `các` or `những` only when several known items are meant, never after a number. [L]
+- A counted noun needs its classifier or unit: `3 tệp`, `2 thiết bị`, `5 tin nhắn`. No `s`, no brackets such as `tệp(s)`. [L]
+- Terms to choose once and record in Terms: Settings `Cài đặt` or `Thiết lập` [G has Thiết lập]; Download `Tải xuống` or `Tải về` [G has Tải về]; Upload `Tải lên`; File `Tệp`; Folder `Thư mục`; Sign in `Đăng nhập`; Password `Mật khẩu`; Cart `Giỏ hàng`; Home screen `Màn hình chính` [G]. [J for what is usual now]
+- Foreign technical words are written in their original form, not respelled. [S] Usual ones stay: `Wi-Fi`, `Bluetooth`, `email`, `OK`. [G for OK, J]
+
+## Signs of a translated text
+`một cách` before an adjective · `sự`, `việc` before a verb that could stand alone · `các` for every plural · `của bạn` after every noun · `điều này`, `nó` for "this" and "it" · `được … bởi` [G] · `có thể` for every "can" and "may" · `Bạn có chắc chắn rằng` · `vui lòng` in each line · the condition behind the consequence. [J except where marked]
 
 ## Points easily missed when translating from English
-- `tải` alone does not say whether something is downloaded or uploaded. Write `Tải xuống` or `Tải lên`.
-- "Up to", "from", "at least" are easily lost: `tối đa`, `từ`, `ít nhất`.
-- Time words carry the meaning of the tense: `đã` (done), `đang` (in progress), `sẽ` (to come). `đã` and `đang` for the same action do not stand together.
-- The adjective follows the noun: `tài khoản mới`, not `mới tài khoản`.
+- `tải` alone does not say whether something is downloaded or uploaded. Write `Tải xuống` or `Tải lên`. [L]
+- "Up to", "from", "at least" are easily lost: `tối đa`, `từ`, `ít nhất`. [L]
+- Time words carry the tense: `đã` (done), `đang` (in progress), `sẽ` (to come). `đã` and `đang` for the same action do not stand together. [L]
+- The adjective follows the noun: `tài khoản mới`, not `mới tài khoản`. [L]
 - A variable needs no agreement, but its place in the sentence changes: check `{count}`, `{date}` and `{name}` in the full sentence.
 - Plurals per CLDR: only `other`. An ICU plural has one branch; `=0` and `=1` may be added for wording. An ordinal has `one` (for the first: `thứ nhất`) and `other`. [C]
-- Vietnamese is written with a space between syllables. A line must not break inside a word of two syllables in a button or title when the design can prevent it. [A]
-- Marks above and below the letters need line height. Check `Ế`, `Ộ`, `Ữ`, `ỹ` in the product font. [A]
+- A name field is one field; people are addressed by the given name, which stands last. [L]
+- A line must not break inside a word of two syllables in a button or title when the design can prevent it. [J]
+- Marks above and below the letters need line height. Check `Ế`, `Ộ`, `Ữ`, `ỹ` in the product font. [L]
 
-## What the QA script applies for this locale
-`scripts/qa_check.py` checks variables, tags, numbers by the Vietnamese format, units, length, terminology and the ICU plural branch, and warns about a decimal point, text without diacritics, a target equal to the source, a space before `? ! : ;` and title case in a sentence of three or more words. It does not check tone mark placement, title case of two words or wording: the reviewer checks them against this pack, and records `NOT_CHECKED` if they were not.
+## Ask a native speaker
+bạn or another form for this brand; `hòa`, `kỹ` or the school spelling; `Cài đặt` or `Thiết lập`; tone of errors and warnings.
+
+## What the scripts apply for this locale
+`scripts/qa_check.py` checks variables, tags, numbers by the Vietnamese format, units, length, terminology and the ICU plural branch, and warns about a decimal point, text without marks, a target equal to the source, a space before `? ! : ;` and title case in a sentence of three or more words. `l10n_language.py look` finds `được … bởi`, `một cách`, `bạn` twice, `các` after a number, `tệp(s)`. Place of the tone mark, title case of two words and wording are read by the reviewer, or recorded as `NOT_CHECKED`.
+
+---
+
+## File: `references/locales/zh-CN.md`
+
+# zh-CN locale pack (mainland China, Simplified)
+
+Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78. **[S]** GB/T 15834-2011, use of punctuation marks, https://journals.xmu.edu.cn/download/bzgf/biaodianfuhaoyongfa.pdf. **[S2]** W3C, Requirements for Chinese Text Layout, https://www.w3.org/TR/clreq/. **[G]** Ant Design, copywriting and data formats, https://ant.design/docs/spec/copywriting-cn. **[G2]** Mozilla style guide zh-CN, https://mozilla-l10n.github.io/styleguides/zh-CN/. All read December 2026.
+
+## Form of address and sentence form
+- **你** or **您**, one of them in the whole product; leave it out where the sentence is clear without it. Ant Design uses 你. [G] 您 is usual where a business serves a customer (bank, hotel). [J] The project decides; without an answer 你, and say so.
+- Buttons: verb, or verb with object: `保存`, `删除照片`. [G]
+- States: `已` for done, `正在` or `中` for running, `未` for not: `已关闭`, `连接中`, `未连接`. Without them `关闭` is a command. [L]
+- One source string for a button and a state needs two texts: `HOLD`, and suggest splitting the ID.
+
+## By kind of text
+| Kind | Source | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | Save changes | 保存更改 | 对更改进行保存 | 进行 before a verb adds nothing |
+| State | Off | 已关闭 | 关闭 | reads as a command |
+| Progress | Downloading… | 正在下载… | 正在进行下载 | the same |
+| Error | Couldn't save. Check your connection. | 保存失败，请检查网络连接 | 哎呀，有些东西出错了！ | says what failed and what helps |
+| Warning | This permanently deletes your account. | 删除账号后将无法恢复。 | 这将会永久性地删除您的帐号。 | condition first; no "this" as an actor, no 地 for every -ly |
+| Form help | At least 8 characters | 至少 8 个字符 | 最少8角色 | measure word 个; 角色 is a role |
+| Question | Delete 3 photos? | 删除 3 张照片？ | 您确定您想要删除3照片吗？ | measure word 张; no question about wishes |
+| Notification | Your order has shipped | 订单已发货 | 您的订单已经被运送了 | no 被 where nothing bad happens |
+
+## Spelling and punctuation
+- Simplified characters only. [L] Region decides script and words, not the script alone. [S2]
+- Full width `，。？！：；`, `、` between parallel words, titles of works in `《 》`. [S]
+- Quotation marks “ ”, inside them ‘ ’. [S]
+- Ellipsis `……` in running text (six dots, two characters wide) [S]; labels often carry one `…` [J]. Never `...` or `。。。`. Dash `——`. [S]
+- No `。` at the end of buttons, labels, titles, hints; full sentences in body text have it. `！` hardly ever. [G]
+- No space beside full-width marks. [G, G2] Space between Chinese and Latin letters or digits: both guides type one [G, G2]; the W3C text treats it as a matter of layout [S2]. One way for the project.
+- Closing marks and `，。、` do not begin a line, opening marks do not end one. [S2]
+
+## Numbers, units, time
+- `1,234,567.5`, `80%`, `21.5 kg`, `¥1,250.00`. Large numbers count in ten thousands: `1235万`, 亿 for a hundred million. "2 million" is `200 万`. [C, L]
+- `2026/12/21` or `2026年12月21日`, `14:30`. [C] Range with `～`. [G]
+- Digits, not characters, for counts in an interface: `2 个文件`; the word 两 only in running text (`两个`, never `二个`). [G, L]
+- List: `A、B和C`. [C]
+- A limit keeps its edge: `以上` is mostly read with the number included, `超过` without; write `至少`, `不超过`, `少于` where it matters. [L; how 以上 is read J]
+
+## Wording
+- `登录` (sign in), not 登陆, which means to land. `其他`, not 其它. [G]
+- `账号` or `账户`, with 账, not 帐; one of the two for the project. [L for 账, J for the choice]
+- Words of the mainland: 软件, 信息, 默认, 视频, 网络, 屏幕, 打印. Taiwan and Hong Kong use others, see `zh-TW.md`. [L]
+- Apology (`抱歉`) only when the product is at fault. [G]
+
+## Signs of a translated text
+`被` for every passive · `进行`, `作出` before a verb · chains with `的` (three in a row) · `当……的时候` for every "when" · `它`, `这` for "it" and "this" · `们` on things · `一个` for every "a" · `成功地` before a verb (`保存成功` is fine) · the condition behind the consequence. [J]
+
+## Points easily missed when translating into Chinese
+- A counted noun needs its measure word: `个` in general, `张` photos and cards, `条` messages, `台` devices, `位` people politely, `次` times. A variable noun: `{name}：{count} 个`. [L]
+- Plural only `other`. No plural of things. [C]
+- 的, 地, 得 are three words: `我的文件`, `安全地删除`, `运行得很快`. [L]
+- Word order: time and place stand before the verb. Build no sentence from pieces. [L]
+- Half as long as English or less, but every character needs its full width and height; small sizes that work for Latin letters become unreadable. [J]
+- One name field; the family name comes first. Set the language to `zh-Hans` in the product, or a font of Japan may be used. [L]
+
+## Ask a native speaker
+你 or 您 for this brand; space beside Latin letters; central terms.
+
+## What the scripts apply for this locale
+`qa_check.py`: numbers, plural branches. `l10n_language.py look`: characters of the other script, Western marks and three dots after Chinese, straight quotation marks, spaces between characters, `进行` before a verb, `登陆`, words of Taiwan; `drift`: 你 and 您. Measure words and 的 地 得 are read.
+
+---
+
+## File: `references/locales/zh-TW.md`
+
+# zh-TW locale pack (Taiwan, Traditional)
+
+Not a conversion of zh-CN: words, quotation marks and some formats differ. Translate from the source. Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78. **[S]** Ministry of Education, 重訂標點符號手冊, https://language.moe.gov.tw/001/Upload/FILES/SITE_CONTENT/M0001/HAU/Revised_Handbook_of_Punctuation.pdf. **[S2]** W3C, https://www.w3.org/TR/clreq/. **[G]** Mozilla style guide zh-TW, https://mozilla-l10n.github.io/styleguides/zh-TW/. All read December 2026.
+
+## Form of address and sentence form
+- **您** in products, and only once in a sentence: `若您忘記密碼`, not `若您忘記您的密碼`. [G] A young brand may choose 你, then everywhere. [J]
+- Buttons: verb, or verb with object: `儲存`, `刪除相片`. States: `已`, `正在` or `中`, `未`: `已關閉`, `安裝中`, `未連線`. [G for 安裝中, L]
+- One source string for a button and a state needs two texts: `HOLD`, and suggest splitting the ID.
+
+## By kind of text
+| Kind | Source | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | Save changes | 儲存變更 | 保存更改 | words of the mainland |
+| State | Off | 已關閉 | 關閉 | reads as a command |
+| Progress | Downloading… | 下載中… | 正在進行下載 | 進行 before a verb adds nothing |
+| Error | Couldn't save. Check your connection. | 無法儲存，請檢查網路連線。 | 哎呀，有些東西出錯了！ | says what failed and what helps |
+| Warning | This permanently deletes your account. | 帳號刪除後就無法復原。 | 這將會永久地刪除您的賬戶。 | condition first; 賬戶 is not usual in Taiwan |
+| Form help | At least 8 characters | 至少 8 個字元 | 最少8字符 | measure word; 字符 is of the mainland |
+| Question | Delete 3 photos? | 要刪除 3 張相片嗎？ | 您確定您想要刪除 3 相片嗎？ | measure word 張; 您 once at most |
+| Notification | Your order has shipped | 您的訂單已出貨 | 您的訂單已經被運送了 | no 被 where nothing bad happens |
+
+## Spelling and punctuation
+- Traditional characters only; a script conversion leaves faults: 后 is 後 (after) or 后 (queen), 发 is 發 or 髮, 里 is 裡 or 里. [L]
+- Full width `，。？！：；` and `、`. [S] Quotation marks 「 」, inside them 『 』. [S]
+- Dash `──` and ellipsis `……` take two characters [S]; labels carry one `…` [G].
+- Books 《 》, articles 〈 〉. [S]
+- A space between Chinese and half-width letters or digits, none beside full-width marks. [G] In layout this is a matter of style. [S2] One way for the project.
+- Marks stand in the middle of their square in Taiwan and Hong Kong, at the lower left on the mainland: use a font for the region and set the language to `zh-Hant-TW`. [S2, L]
+
+## Numbers, units, time
+- `1,234,567.5`, `80%`, `$1,250.00`, large numbers `1235萬`. Units in characters: `21.5 公斤`, `50 公里/小時`. [C] `kg` and `km/h` are understood too. [J]
+- Money may need `NT$` where other dollars occur. [L]
+- `2026/12/21`, `2026年12月21日`, `下午2:30`. [C] Years of the Republic (民國) only when the project asks for them. [L]
+- Range with `至`. [C]
+
+## Wording
+| English | Taiwan | not (mainland) |
+|---|---|---|
+| software, program | 軟體, 程式 | 軟件, 程序 |
+| network, connection | 網路, 連線 | 網絡, 連接 |
+| information, message | 資訊, 訊息 | 信息, 消息 |
+| default | 預設 | 默認 |
+| video | 影片 | 視頻 |
+| screen | 螢幕 | 屏幕 |
+| sign in, account | 登入, 帳號 or 帳戶 | 登錄, 賬號 |
+| save, delete, settings | 儲存, 刪除, 設定 | 保存, 刪除, 設置 |
+| print, file | 列印, 檔案 | 打印, 文件 |
+
+[G for 網路, L for the rest]
+
+- Hong Kong is a locale of its own: 軟件, 網絡, 登入, 短片 or 影片, `HK$1,250.00`, `21/12/2026` with the day first, `A、B及C`. [C for formats, L for words]
+
+## Signs of a translated text
+As in `zh-CN.md`: `被`, `進行`, chains with `的`, `當……的時候`, `它`, `們` on things. In addition: 您 twice in one sentence [G], and words of the mainland that a conversion let through.
+
+## Points easily missed when translating into Chinese
+Measure words, order, plural `other`, width and height: as in `zh-CN.md`. No plural is marked: "Tabs" is `分頁`. [G]
+
+## Ask a native speaker
+您 or 你 for this brand; 相片 or 照片, 帳號 or 帳戶; whether one text can serve Hong Kong (usually not).
+
+## What the scripts apply for this locale
+As for zh-CN; in addition Simplified characters, “ ” in place of 「 」, and common words of the mainland.
 
 ---
 
@@ -1621,6 +2522,10 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Markets: We sell in these countries. What differs between them? Make a group of our own.
 - Screens for many languages: Is this screen ready for Arabic and German? How much room does this button need?
 - Names: Give this feature one name on the product, in the app and in the manual, for each market.
+- Culture: What should we find out about our users in Brazil? Is this picture right for the Gulf?
+- Design by market: What should change on this checkout for Germany and Japan, and what stays? A one-page brief for the Japanese market.
+- Readers: A script for five Korean readers. Here are the notes, what do they show?
+- Wrong everywhere: This string is wrong in five languages. Where is the cause?
 - Launch: What is left before we open in India? Are the texts of our store listing short enough?
 - Product and language: Is our app ready for German? What stands in the way in the code?
 - As good as before: Compare these translations with those of our agency, without names.
@@ -1639,7 +2544,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Trust: Run the seeded error set and report the catch rate.
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
-Guidance for a language ships for fr-FR, fr-CA and, provisional, vi-VN. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
+Detailed guidance ships for de-DE, en-GB, en-US, es-ES, fr-CA, fr-FR, id-ID, it-IT, ja-JP, ko-KR, th-TH, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
 
 ---
 
@@ -1673,7 +2578,7 @@ Every part may be said in a sentence, given as `name=value`, or stand in the pro
 4. A name without a region stays without one: `es`, `pt`, `ar`. Ask for the region only where it changes the text.
 
 ## What is known about a language
-`references/languages.json` holds short general guidance in layers (all languages, language, script, region) for ar, de, en, es, fi, fr, fr-CA, hi, hr, id, it, ja, ko, nl, pt, ru, sl, th, uz, vi, zh. `python scripts/l10n_language.py show hr` prints what holds and where from; `look translations.csv` lists places to look at. RULE: a breach is a fault. ADVICE: a reason to look. Basis: STANDARD, GUIDE or ASSISTANT; **no speaker has confirmed any line**. The project's sheet Languages goes before all of it, and a locked line of the brand before a narrower one.
+`references/languages.json` holds short general guidance in layers (all languages, language, script, region) for ar, de, en, es, fi, fr, fr-CA, hi, hr, id, it, ja, ko, nl, pt, ru, sl, th, uz, vi, zh. `python scripts/l10n_language.py show hr` prints what holds and where from; `look translations.csv` lists places to look at. RULE: a breach is a fault. ADVICE: a reason to look. Basis: STANDARD, GUIDE or ASSISTANT; **no speaker has confirmed any line**. The locale packs in the translation skills go further for fourteen locales. The project's sheet Languages goes before all of it, and a locked line of the brand before a narrower one.
 
 Any other language works as well: `l10n_language.py add sw-KE --out Languages.csv` gives a table of proposals to correct, in Excel, without a change of code. Drafts never wait for it; say that the language is not described.
 
@@ -1792,6 +2697,12 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **Delta**: `Project, ProductVersion, FileKey, NodeID, StringID, Channel, State, Concept, Source_before, Source_after, SpecRef, SourceRevision, Risk, LocalesAffected, ChangeClass, NextStep`
 - **FitMatrix**: `Key, Channel, Frame_Or_Turn, Locale, Revision, Case, Input_Type, Screen, Font, Scale, Available_px, Measured_px, Line_Count, Clipping, Overlap, Sibling_Shift, Missing_Glyph, Method, Result, Fit_Evidence, Evidence, Fallback`
 
+## Markets, readers, shared causes
+- **Culture**: `Market, Group, Topic, Statement, Basis, Source, Date, Counter, Would_Change, Test, Decided_By` (`Basis`: `MEASURED, OBSERVED, SOURCE, TOLD, HYPOTHESIS`)
+- **MarketDesign**: `Part, Market, Decision, Step, Reason, Basis, Source, Owner, Test, Status` (`Decision`: `SAME, VARY, TEST, ASK`; `Status`: `PROPOSED, DECIDED`)
+- **ReaderTest**: `Session, Locale, Reader, Key, Version, Task, Said, Did, Probe_Answer, Read_As, Result, Kind` (`Result`: `RIGHT, PARTLY, WRONG, NOT_FOUND, NOT_ASKED`; `Kind`: `translation, source, term, layout, market, reader, none`)
+- **Causes** (written by `scripts/l10n_causes.py`): `Key, Source_Text, Languages_With_Fault, Languages_Looked_At, Locales, Faults, Look_At, Ask, Cause, Repaired_In`
+
 ## Consistency, change, release
 - **Consistency**: `Group, Concept_ID, Locale, Keys, Variants, Type, Evidence, Allowed_Exception, Proposed_Standard`
 - **Diff**: `Key, Change, Before, After, Evidence` (`Change`: added, removed, moved, text, behavior, locale_rule, term, layout, voice_slot, unchanged)
@@ -1810,12 +2721,53 @@ JSON files with a field `contract`, described in `references/contracts/` of xnm-
 
 ---
 
+## File: `references/shared-causes.md`
+
+# One text, several languages, one cause
+
+When a text is wrong in one language, the language is the first place to look. When the same text is wrong in several, look at what all of them share first: the source, its context, the term, the space. Repaired there, it is repaired for every language, also for those that come later. Handbooks for surveys in several languages sort problems the same way: choice of translation, question in the source, matter of the culture; and testing in several languages may bring up more problems of the source than of the translations (Cross-Cultural Survey Guidelines, cognitive interviewing, https://ccsg.isr.umich.edu/chapters/pretesting/cognitive-interviewing/, read December 2026).
+
+## Find them
+`python scripts/l10n_causes.py findings.csv --strings strings.csv --out causes.csv`, or `review.csv --candidates candidates.csv`. It lists texts with a fault in two languages or more, two regions of one language counted once. Without Python: sort all findings by `Key`, then count languages. A question that translators of two languages asked, or a remark of readers in two countries, counts like a finding.
+
+A check of the source text before translation (xnm-context-builder) finds part of these earlier. This page is for what shows only afterwards.
+
+It is a place to look, no proof. Drafts written by one model share its mistakes, and close languages stumble over the same sentence for reasons of their own.
+
+## Decide the cause
+Read the source without the translations, as somebody who does not know the product. Take the first that fits.
+
+| Cause | Seen by | Repair once in | Example, invented |
+|---|---|---|---|
+| Source is wrong or unclear | two honest readings; the answer is not on the screen | source text, by its owner | "Clear" for `delete all` or `easy to see` |
+| Source is built from pieces | order or ending wrong in languages with other grammar | one full sentence with named variables | `"Delete " + n + " file(s)"` |
+| Context is missing | right word, wrong role: a noun for a verb, a state for a button | `Role`, `Screen`, `Meaning` in the context | "Order" as a button, translated as a noun in German and Korean |
+| One ID for two uses | right in one place and wrong in the other, in each language | two IDs | "Off" on a switch and in a list of states |
+| Term is not settled | several words for one thing within each language | definition in the glossary, then the term for each language | "case" as a box and as a matter |
+| Space is too small | cut or shortened in all longer languages | room in the design, or a second line | a button of eight letters |
+| Format is fixed in the text | dates, decimals, plurals wrong in many | variable with a format from the system | "12/03" typed into the text |
+| The picture or example is of one country | reviewers of several markets stumble over it | another example in the source | a joke about a national sport |
+| None of these | the faults differ, or are all grammar | each language; if one instruction led all astray, the instruction | |
+
+## Repair
+1. Write the cause and the place of the repair into `Cause` and `Repaired_In`. One sentence, with the words that show it.
+2. The owner of the source, term or design decides. An unclear source is a question, not something to be guessed in ten languages. Until then the text is `HOLD` in all of them, also where the translation happens to be right.
+3. After the repair every language is checked again, also those without a finding: they may have guessed right by luck, or wrong without anybody seeing it. The change goes through xnm-change-detection.
+4. A cause that comes back (three buttons without a role) is a lesson with `Locale = *` in `lessons.csv`: it concerns the context or the source, not a language.
+
+## Do not
+- Do not change a right translation to be like the others. Languages may differ in words, length and order.
+- Do not call it a cause of the source because many languages are concerned, if each has another fault.
+- Do not count "wrong in 8 of 10 languages" as eight faults of eight translators. It is one, with eight places.
+
+---
+
 ## File: `references/workflow.md`
 
 # How a translation project runs
 Two ways in. **A few strings:** xnm-translation, short route, one answer. **A project:** set up the languages with xnm-localization-project, then the order below. Once the request is clear, do the work; do not make the user pick from a menu. When the user asks where they are or what to do next, use xnm-glob.
 
-The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. Screens before translation: xnm-global-ui. Obstacles in the code: xnm-i18n-readiness. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed. The one exception is a source text that can be read in two ways: xnm-context-builder asks, and proposes the smallest repair (source-check).
+The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. What people of a market expect: xnm-market-culture. Screens before translation, and what of a design changes for a market: xnm-global-ui. A test with native readers: xnm-reader-test. Obstacles in the code: xnm-i18n-readiness. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed. The one exception is a source text that can be read in two ways: xnm-context-builder asks, and proposes the smallest repair (source-check).
 
 Hand work over only when the environment really supports it. Do not claim to have run another plugin, coordinated background agents, updated a spreadsheet or synced a design when you have not.
 
@@ -1850,6 +2802,152 @@ After a change in the design, return the Delta in chat or as a new table on requ
 
 ## Response format
 Show first the number of items processed, what is blocked, and what needs a human decision. By default name only the 3 most important errors in chat. The full report keeps every position. When the writer asks to trace an ID, show the source data, the translation, the rules, the evidence, the impact and the redo step. Never invent a pass rate or show "approved" for a sentence the AI assessed itself.
+
+---
+
+## File: `scripts/l10n_causes.py`
+
+```python
+#!/usr/bin/env python3
+"""Finds texts that go wrong in several languages, so that the cause is repaired once. Standard library only.
+
+  python l10n_causes.py findings.csv [--strings strings.csv] [--min 2] [--out causes.csv]
+  python l10n_causes.py review.csv --candidates candidates.csv [--strings strings.csv]
+
+findings.csv: Findings, FormatChecks or Review of the schemas, for one or more locales; several files may be named. Rows that passed, and rows
+that are only a Suggestion, are left out. --strings gives the texts and the locales that were looked at (column Locale), if there is one.
+The output names places to look at first, never a cause: several drafts of one model share their mistakes without any fault of the source.
+"""
+import collections, csv, pathlib, sys
+
+LANGUAGE = {"grammar", "style", "spacing", "decimal", "diacritics", "typo", "punct", "quote", "culture"}
+LOOK_AT = (                                                                            # (look at, categories and checks that point there, what to ask)
+    ("source", {"source", "icu", "variable", "variables", "tag", "tags", "placeholder"}, "Is the source text itself wrong, put together from pieces, or hard to build a sentence from?"),
+    ("context", {"meaning", "role", "urgency"}, "Can the source be read in two ways? Is place, role, actor or condition missing in the context?"),
+    ("term", {"terminology", "glossary", "forbidden"}, "Is the term defined, one thing for one word, and approved in every language?"),
+    ("space", {"length", "fit", "lines"}, "Is the room too small for any longer language? Change the design or the limit, not each translation."),
+    ("format", {"format", "number", "unit", "plural"}, "Is a number, date or plural fixed in the text instead of coming from the system?"),
+)
+
+
+def rows(path):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return [{k: (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(f)]
+
+
+def kinds(r):
+    """What went wrong in a row: categories of a reader and checks of the script; empty when nothing did."""
+    out = []
+    if r.get("Severity", "").lower() == "suggestion" or r.get("Verdict", "").upper() == "PASS":
+        reader = ""
+    else:
+        reader = r.get("Category", "").lower()
+    if reader:
+        out.append(reader)
+    if r.get("Check") and r.get("Result", "").upper().startswith("FAIL"):
+        out.append(r["Check"].lower())
+    out += [part.strip()[5:].split(" ")[0].lower() for part in r.get("QA_Issues", "").split(" | ") if part.strip().startswith("FAIL:")]
+    return out
+
+
+def collect(findings, candidates=()):
+    """{key: {locale: set of kinds}}, and rows that cannot be placed."""
+    by_id, out, lost = {c["Cand_ID"]: c for c in candidates}, collections.OrderedDict(), []
+    for r in list(findings) + [c for c in candidates if c.get("QA_Issues")]:
+        c = by_id.get(r.get("Cand_ID", "") or r.get("Key", ""), {})
+        key, loc, what = c.get("Source_Key") or r.get("Source_Key") or r.get("Key", ""), r.get("Locale") or c.get("Locale", ""), kinds(r)
+        if not what:
+            continue
+        if not key or not loc:
+            lost.append(r)
+            continue
+        out.setdefault(key, collections.OrderedDict()).setdefault(loc.replace("_", "-"), set()).update(what)
+    return out, lost
+
+
+def language(loc):
+    return loc.split("-")[0].lower()
+
+
+def causes(found, least=2, texts=None, looked=None):
+    """Rows for causes.csv: most languages first. Two regions of one language count once."""
+    out = []
+    for key, locs in found.items():
+        langs = {language(x) for x in locs}
+        if len(langs) < least:
+            continue
+        count = collections.Counter(k for ks in ({k for l, ks in locs.items() if language(l) == lang for k in ks} for lang in sorted(langs)) for k in ks)
+        votes = []
+        for order, (place, words, ask) in enumerate(LOOK_AT):
+            n = len({language(l) for l, ks in locs.items() if ks & words})
+            if n >= least:
+                votes.append((-n, order, place, ask))
+        votes.sort()
+        shared = [k for k, n in count.items() if n >= least]
+        if votes:
+            place, ask = " + ".join(v[2] for v in votes), " ".join(v[3] for v in votes)
+        elif shared and set(shared) <= LANGUAGE:
+            place, ask = "translation", "The same slip in several languages: look at the instruction and the guidance the translations were made with."
+        else:
+            place, ask = "unclear", "Different faults in one text: read the source as somebody who does not know the product."
+        out.append({"Key": key, "Languages_With_Fault": len(langs), "Languages_Looked_At": len({language(x) for x in looked.get(key, ())}) if looked and looked.get(key) else "", "Locales": ", ".join(sorted(locs)),
+                    "Faults": ", ".join("%s %d" % x for x in sorted(count.items(), key=lambda x: (-x[1], x[0]))), "Look_At": place, "Ask": ask, "Source_Text": (texts or {}).get(key, ""), "Cause": "", "Repaired_In": ""})
+    return sorted(out, key=lambda r: (-r["Languages_With_Fault"], r["Key"]))
+
+
+HEADS = ["Key", "Source_Text", "Languages_With_Fault", "Languages_Looked_At", "Locales", "Faults", "Look_At", "Ask", "Cause", "Repaired_In"]
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    take, files, i = {}, [], 0
+    while i < len(argv):
+        if argv[i] in ("--strings", "--candidates", "--min", "--out") and i + 1 < len(argv):
+            take[argv[i][2:]] = argv[i + 1]
+            i += 2
+        elif argv[i].startswith("--"):
+            print("stopped: %s is not known, or its value is missing" % argv[i])
+            return 2
+        else:
+            files.append(argv[i])
+            i += 1
+    if not files:
+        print(__doc__)
+        return 2
+    try:
+        least = int(take.get("min", 2))
+        if least < 2:
+            raise ValueError("--min is at least 2: one language says nothing about the source")
+        findings = [r for f in files for r in rows(f)]
+        cands = rows(take["candidates"]) if "candidates" in take else []
+        strings = rows(take["strings"]) if "strings" in take else []
+        found, lost = collect(findings, cands)
+        texts = {r.get("Key") or r.get("Source_Key", ""): r.get("Source_Text", "") for r in cands + strings}
+        looked = collections.defaultdict(set)
+        for r in findings + cands + strings:
+            key = r.get("Source_Key") or r.get("Key", "")
+            if key and r.get("Locale"):
+                looked[key].add(r["Locale"])
+        out = causes(found, least, texts, looked)
+        if "out" in take:
+            with open(pathlib.Path(take["out"]), "w", encoding="utf-8-sig", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=HEADS)
+                w.writeheader()
+                w.writerows(out)
+    except (OSError, ValueError, KeyError) as err:
+        print("stopped: %s" % err)
+        return 2
+    for r in out[:40]:
+        print("%s: %d languages (%s), %s. Look at: %s" % (r["Key"], r["Languages_With_Fault"], r["Locales"], r["Faults"], r["Look_At"]))
+    if lost:
+        print("%d rows have no key or no locale and were not counted" % len(lost))
+    print("%d texts with a fault, %d of them in %d languages or more. A place to look, no proof of the cause" % (len(found), len(out), least))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
 
 ---
 
@@ -1944,28 +3042,31 @@ HANT_ = "設軟網絡錄視頻認顯關閉開錯誤請檢查連斷電動車門�
 S_ONLY, T_ONLY = {a for a, b in zip(HANS, HANT_) if a != b}, {b for a, b in zip(HANS, HANT_) if a != b}
 W = lambda pattern, flags=re.I: re.compile(pattern, flags)
 LOOK = {
-    "vi": [("passive", W(r"\bđược\b[^.!?]{1,40}\bbởi\b"), "\"được ... bởi\""), ("person", W(r"\b(?:của )?bạn\b[^.!?]*\bcủa bạn\b"), "\"bạn\" twice in one sentence"), ("translationese", W(r"\bmột cách\b"), "\"một cách\""), ("space", W(r" [?!:;](?=\s|$)"), "a space before the mark")],
-    "de": [("compound", W(r"\b(?:Software|Benutzer|Konto|System|Passwort|Online|Daten|Service) (?:Update|Name|Einstellungen|Fehler|Center|Konto|Shop|Sicherung)\b", 0), "a compound in two words"), ("invitation", W(r"^(?:Finden|Starten|Machen|Beginnen|Schauen|Gehen) wir\b[^?]*[.!]?$"), "\"... wir\" as an invitation"), ("nouns", W(r"(?:\w+ung(?:en)?\b[^.!?]*){3}"), "three nouns with -ung"), ("quotes", W(r"[\"”][^\"”“„]+[\"”]"), "other quotation marks than „ “")],
+    "en": [("plural", W(r"(?<![\d.,:/-])(?<!version )(?<!step )(?<!level )(?<!day )1 (?:files|items|photos|messages|days|minutes|hours|devices|users|people|accounts|orders)\b|(?<![\d.,])(?:[2-9]|[1-9]\d+) (?:file|item|photo|message|minute|device|user|account)(?=$|[.!?]| (?:deleted|selected|left|remaining|added|saved|found|failed|copied|moved)\b)|\b[a-z]+\(s\)", re.I), "number and noun do not agree"), ("translationese", W(r"\bsuccessfully\b|\bkindly\b"), "\"successfully\" or \"kindly\"")],
+    "vi": [("plural", W(r"(?<![\w.,])\d+ (?:các|những)\b(?! phút)|\w\(s\)", 0), "a plural mark after a number, or (s)"), ("passive", W(r"\bđược\b[^.!?]{1,40}\bbởi\b"), "\"được ... bởi\""), ("person", W(r"\b(?:của )?bạn\b[^.!?]*\bcủa bạn\b"), "\"bạn\" twice in one sentence"), ("translationese", W(r"\bmột cách\b"), "\"một cách\""), ("space", W(r" [?!:;](?=\s|$)"), "a space before the mark")],
+    "de": [("compound", W(r"\b(?:Software|Benutzer|Konto|System|Passwort|Online|Daten|Service) (?:Update|Name|Einstellungen|Fehler|Center|Konto|Shop|Sicherung)\b", 0), "a compound in two words"), ("invitation", W(r"^(?:Finden|Starten|Machen|Beginnen|Schauen|Gehen) wir\b[^?]*[.!]?$"), "\"... wir\" as an invitation"), ("nouns", W(r"(?:\w+ung(?:en)?\b[^.!?]*){3}"), "three nouns with -ung"), ("quotes", W(r"[\"”][^\"”“„]+[\"”]"), "other quotation marks than „ “"),
+           ("email", W(r"\b[Ee]mails?\b(?![@.])|\bEmail(?=-)", 0), "Email without its hyphen"), ("space", W(r"\d%(?!-|ig)"), "no space before %"), ("translationese", W(r"\berfolgreich (?:gespeichert|gelöscht|aktualisiert|geändert|hinzugefügt|gesendet|erstellt|entfernt|installiert)\b|\bmacht Sinn\b|\bWillkommen zu\b"), "\"erfolgreich\", \"macht Sinn\" or \"Willkommen zu\"")],
     "fr": [("anglicism", W(r"\bsauver (?:les|vos|le|la)\b|\bdigital(?:e|es|aux)?\b|\bsupporter (?:le|la|les) (?:format|fichier|langue)"), "a word taken from English"), ("space", W(r"[^\s\u00a0\u202f?!][;!?]"), "no space before the mark")],
     "fr-CA": [("space", W(r"[\s\u00a0\u202f][;!?](?=\s|$)"), "a space before ; ! or ?, which Canada does not use")],
-    "ja": [("person", W("あなた"), "あなた"), ("width", W("[\uff61-\uff9f]"), "half-width katakana"), ("width", W("[０-９Ａ-Ｚａ-ｚ]", 0), "full-width letters or digits"), ("marks", W("[ぁ-んァ-ヶ一-龠][,.!?](?:\\s|$)"), "a Western mark after Japanese"), ("translationese", W("することができます"), "することができます: できます is often enough")],
-    "ko": [("person", W("당신"), "당신"), ("particle", W(r"\}(?:은|는|이|가|을|를|과|와|로|으로)(?=\s|$)"), "a particle that depends on the variable before it"), ("translationese", W("에 의해"), "에 의해")],
-    "zh": [("marks", W("[一-龠][,!?;:](?:\\s|$|[一-龠])"), "a Western mark after Chinese"), ("marks", W("[一-龠] +[一-龠]"), "a space between characters"), ("translationese", W("进行(?:了)?[一-龠]{2}|進行(?:了)?[一-龠]{2}"), "进行 before a verb")],
+    "ja": [("person", W("あなた"), "あなた"), ("width", W("[\uff61-\uff9f]"), "half-width katakana"), ("width", W("[０-９Ａ-Ｚａ-ｚ]", 0), "full-width letters or digits"), ("marks", W("[ぁ-んァ-ヶ一-龠][,.!?](?:\\s|$)"), "a Western mark after Japanese"), ("translationese", W("することができます"), "することができます: できます is often enough"), ("kana", W("出来(?:る|ます|ません|ない|た)|下さい|(?:する|した|の)(?:時は|事が|為に)"), "a helping word in kanji")],
+    "ko": [("person", W("당신"), "당신"), ("particle", W(r"\}(?:은|는|이|가|을|를|과|와|로|으로)(?=\s|$)"), "a particle that depends on the variable before it"), ("translationese", W("에 의해"), "에 의해"), ("translationese", W("되어(?:지|진|집|졌)"), "되어지다, a passive made twice"), ("dependent", W("[할될볼갈올쓸열알킬낼줄을]수 ?(?:있|없)"), "수 without the space before it")],
+    "zh": [("marks", W("[一-龠][,!?;:](?:\\s|$|[一-龠])"), "a Western mark after Chinese"), ("marks", W("[一-龠] +[一-龠]"), "a space between characters"), ("translationese", W("进行(?:了)?[一-龠]{2}|進行(?:了)?[一-龠]{2}"), "进行 before a verb"), ("ellipsis", W(r"[一-龠](?:\.{3}|。{2,})"), "three full stops as an ellipsis"), ("quotes", W("[一-龠]\"|\"[一-龠]"), "straight quotation marks")],
     "th": [("clusters", W("(?:^|\\s)[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]|[\u0e48-\u0e4b]{2}"), "a mark without its consonant, or twice"), ("space", W("[\u0e00-\u0e7f]{2}\\.$"), "a full stop at the end"), ("translationese", W("ทำการ"), "ทำการ before a verb"), ("person", W("มัน"), "มัน for a thing")],
-    "id": [("person", W(r"\banda\b", 0), "anda without a capital"), ("plural", W(r"\b\d+ (\w+)-\1\b"), "a doubled noun after a number")],
-    "es": [("marks", W(r"^[^¿]*\?"), "no ¿ before the question"), ("marks", W(r"^[^¡]*!"), "no ¡ before the exclamation"), ("capitals", W(r"(?<=\w )(?:Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo|Enero|Febrero|Marzo|Abril|Mayo|Junio|Julio|Agosto|Septiembre|Octubre|Noviembre|Diciembre)\b", 0), "a weekday or month with a capital")],
+    "id": [("person", W(r"\banda\b", 0), "anda without a capital"), ("plural", W(r"\b\d+ (\w+)-\1\b"), "a doubled noun after a number"), ("di", W(r"\bdi (?:hapus|simpan|unduh|unggah|kirim|batalkan|perbarui|tambahkan|pasang|aktifkan|nonaktifkan|ubah|pilih|buat)\b|\bdi(?:sini|sana|situ|mana)\b"), "di split from its verb, or joined to a place"), ("translationese", W(r"\bberhasil di\w+"), "\"berhasil\" before the verb")],
+    "es": [("marks", W(r"^[^¿]*\?"), "no ¿ before the question"), ("marks", W(r"^[^¡]*!"), "no ¡ before the exclamation"), ("capitals", W(r"(?<=\w )(?:Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo|Enero|Febrero|Marzo|Abril|Mayo|Junio|Julio|Agosto|Septiembre|Octubre|Noviembre|Diciembre)\b", 0), "a weekday or month with a capital"), ("translationese", W(r"\bcon éxito\b|\bexitosamente\b"), "\"con éxito\" or \"exitosamente\"")],
+    "es-ES": [("space", W(r"\d%"), "no space before %")],
     "nl": [("compound", W(r"\b(?:software|account|systeem|wachtwoord|gebruikers|online) (?:update|instellingen|fout|naam|winkel)\b"), "a compound in two words"), ("capitals", W(r"\bIj(?=[a-z])", 0), "IJ is one letter at the start"), ("translationese", W(r"\bsuccesvol\b"), "\"succesvol\"")],
     "ru": [("quotes", W(r"[\"\u201c\u201d][^\"\u201c\u201d]+[\"\u201c\u201d]"), "other quotation marks than \u00ab \u00bb"), ("script", W(r"(?<!\w)(?=\w*[а-яё])(?=\w*[a-z])\w+(?!\w)"), "Latin and Russian letters in one word"), ("address", W(r"(?<=[а-яё,] )(?:Вы|Вас|Вам|Ваш\w*)(?!\w)", 0), "\u0412\u044b with a capital inside of a sentence"), ("translationese", W(r"(?<!\w)явля[ею]тся(?!\w)"), "\u044f\u0432\u043b\u044f\u0435\u0442\u0441\u044f")],
     "hi": [("clusters", W("(?:^|\\s)[\u093a-\u094f]"), "a mark without its consonant"), ("clusters", W("[a-z][\u0904-\u0939]|[\u0904-\u094f][a-z]"), "Latin letters inside of a Hindi word"), ("translationese", W("के द्वारा"), "\u0915\u0947 \u0926\u094d\u0935\u093e\u0930\u093e")],
     "fi": [("case", W(r"(?:\}|%s|%\d\$s)(?::?(?:n|ssa|ssä|sta|stä|lla|llä|lle|lta|ltä|ksi))\b"), "an ending on a variable"), ("compound", W(r"\b(?:ohjelmisto|käyttäjä|järjestelmä|verkko) (?:päivitys|tunnus|virhe|kauppa|asetukset)\b"), "a compound in two words"), ("translationese", W(r"\btoimesta\b"), "\"toimesta\"")],
-    "it": [("accents", W(r"\b(?:perche|piu|puo|cioe|gia|cosi|citta)(?:'|\u2019)?(?!\w)|(?<!\w)[Ee]['\u2019](?=\s)", 0), "an accent is missing"), ("translationese", W(r"\bcon successo\b"), "\"con successo\""), ("translationese", W(r"\bsi prega di\b"), "\"si prega di\"")],
+    "it": [("accents", W(r"\b(?:perche|piu|puo|cioe|gia|cosi|citta)(?:'|\u2019)?(?!\w)|(?<!\w)[Ee]['\u2019](?=\s)", 0), "an accent is missing"), ("translationese", W(r"\bcon successo\b"), "\"con successo\""), ("translationese", W(r"\bsi prega di\b"), "\"si prega di\""), ("translationese", W(r"\bsi è sicuri di\b"), "\"si è sicuri di\""), ("plural", W(r"\b(?:files|cookies|plugins|browsers|servers|passwords)\b"), "a loan word with a plural s")],
     "sl": [("space", W(r"\d%"), "no space before %"), ("translationese", W(r"\bs strani\b"), "\"s strani\"")],
     "hr": [("translationese", W(r"\bod strane\b"), "\"od strane\""), ("words", W(r"\b(?:hiljad\w*|opšt\w*|fajl\w*)\b"), "a word of a neighbouring language")],
     "uz": [("letters", W(r"[og]['`\u2018\u2019](?=\w|\b|\s|$)"), "o\u02bb or g\u02bb written with another sign"), ("number", W(r"\b\d+ (?:ta )?[^\W\d_]+lar(?!\w)"), "a plural after a number"), ("case", W(r"\}(?:ni|ga|da|dan|ning)(?!\w)"), "an ending on a variable"), ("translationese", W(r"\btomonidan\b"), "\"tomonidan\"")],
     "pt": [("translationese", W(r"\bcom sucesso\b"), "\"com sucesso\"")],
     "ar": [("marks", W("[\u0621-\u064a]\\s?[,;?]"), ", ; or ? instead of ، ؛ ؟"), ("translationese", W("(?:^|\\s)(?:قم|قومي) ب"), "قم بـ before a verb"), ("shaping", W("\u0640{2}"), "stretched letters")],
 }
-WORDS = {"zh-Hans": "軟體|資訊|預設|登入|網路", "zh-Hant": "软件|信息|默认|视频", "pt-BR": r"\becrã\b|\bficheiros?\b|\butilizador|\btelemóvel\b|\bpalavra-passe\b", "pt-PT": r"\btela\b|\barquivos?\b|\busuári[oa]s?\b|\bcelular\b", "es-ES": r"\bcomputadora\b|\bcelular\b", "es-MX": r"\bordenador\b|\bmóvil\b|\bvosotros\b"}
+WORDS = {"zh-Hans": "軟體|資訊|預設|登入|網路|登陆|缺省|信箱", "zh-Hant": "软件|信息|默认|视频|登陸", "zh-TW": "軟件|默認|視頻|屏幕|打印|網絡", "en-GB": r"\b(?:color|favorite|center|canceled|canceling|gray|zip code)s?\b", "en-US": r"\b(?:colour|favourite|centre|behaviour|catalogue|postcode)s?\b", "pt-BR": r"\becrã\b|\bficheiros?\b|\butilizador|\btelemóvel\b|\bpalavra-passe\b", "pt-PT": r"\btela\b|\barquivos?\b|\busuári[oa]s?\b|\bcelular\b", "es-ES": r"\bcomputadora\b|\bcelular\b", "es-MX": r"\bordenador\b|\bmóvil\b|\bvosotros\b"}
 # forms of address and speech levels: more than one of them across the texts is a drift
 ADDRESS = {"de": {"du": r"\b(?:du|dich|dir|dein\w*)\b", "Sie": r"(?<!^)(?<![.!?] )\b(?:Sie|Ihnen|Ihr\w*)\b"}, "fr": {"tu": r"\b(?:tu|toi|ton|ta|tes)\b", "vous": r"\b(?:vous|votre|vos)\b"}, "es": {"tú": r"\b(?:tú|tu|tus|contigo)\b", "usted": r"\b(?:usted|ustedes|su cuenta)\b"}, "vi": {"bạn": r"\bbạn\b", "quý khách": r"\bquý khách\b"}, "id": {"Anda": r"\bAnda\b", "kamu": r"\bkamu\b"}, "zh": {"你": "你", "您": "您"},
            "ja": {"です/ます": "(?:です|ます|ません|ました)(?:。|$)", "だ/である": "(?:である|だ|だった)(?:。|$)"}, "ko": {"합니다": r"(?:니다|십시오)[.!?]?$", "해요": r"(?:해요|세요|어요|아요|예요|이에요)[.!?]?$"}, "nl": {"je": r"\b(?:je|jij|jouw|jou)\b", "u": r"\b(?:u|uw)\b"}, "ru": {"вы": r"(?<!\w)(?:вы|вас|вам|ваш\w*)(?!\w)", "ты": r"(?<!\w)(?:ты|тебя|тебе|тво[йяёеи]\w*)(?!\w)"}, "hi": {"आप": "(?:^|\\s)(?:आप|आपक[ाेी])(?=\\s|$)", "तुम": "(?:^|\\s)(?:तुम|तुम्हार[ाेी])(?=\\s|$)"}, "fi": {"sinä": r"\b(?:sinä|sinun|sinua|sinulle)\b", "te": r"\b(?:te|teidän|teitä|teille)\b"}, "it": {"tu": r"\b(?:tu|tuo|tua|tuoi|tue|ti)\b", "Lei": r"(?<!^)(?<![.!?] )\b(?:Lei|Suo|Sua|Suoi|Sue|Le)\b"}, "sl": {"vi": r"\b(?:vi|vas|vam|vaš\w*)\b", "ti": r"\b(?:tvoj\w*|tebi|tebe)\b"}, "hr": {"vi": r"\b(?:vi|vas|vam|vaš\w*)\b", "ti": r"\b(?:tvoj\w*|tebi|tebe)\b"}, "uz": {"siz": r"\b(?:siz|sizning|sizga)\b", "sen": r"\b(?:sen|sening|senga)\b"}, "pt": {"você": r"\bvocê\b", "tu": r"\b(?:tu|teu|tua|teus|tuas)\b"},
@@ -1991,6 +3092,8 @@ def look(text, locale, held=None):
     for name in ("%s-%s" % (lang, script), "%s-%s" % (lang, region)):
         if name in WORDS and re.search(WORDS[name], clean, re.I):
             out.append(("ADVICE", "words", "a word of another region: " + re.search(WORDS[name], clean, re.I).group(0)))
+    if script == "Hant" and re.search("[一-龠][“”]|[“”][一-龠]", clean):
+        out.append((level("quotes"), "quotes", "“ ” instead of 「 」"))
     if lang == "uz" and script != "Cyrl" and re.search("[\u0400-\u04ff]", clean) or script == "Cyrl" and lang == "uz" and re.search("[a-z]{3}", clean):
         out.append(("RULE", "script", "letters of the other script"))
     if lang == "ar" and re.search("[\u0660-\u0669]", clean) and re.search("[0-9]", clean):

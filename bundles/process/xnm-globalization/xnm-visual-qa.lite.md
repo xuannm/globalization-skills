@@ -168,6 +168,7 @@ Risk 1 is the highest and Risk 3 the lowest. When unsure, take the higher level.
 ## Without a language reviewer
 `AI_CHECKED` is the highest status the pipeline can reach alone. Conditions: the script shows no FAIL, every step required by the risk level has been passed, and the reviewer in a context-separated session gave PASS. If the blind step or the review step ran in the same session as translation, the highest status is `CHECKED` with the note `SAME_SESSION`.
 - `AI_CHECKED` names what was done, not that it is right. The report says which checks ran, by which method (references/handoff.md) and on how many strings. No percentage of confidence is given.
+- A locale pack that no native speaker has confirmed is no reason to wait: texts of Risk 2 and 3 may reach `AI_CHECKED` with a pack that ships. Texts of Risk 1 stay at `CHECKED` until a person who knows the language has confirmed the pack or read them. The report names the judgement lines, marked [J], that decided a wording. A pack drafted for the project counts from the moment the user has accepted it. The packs fr-FR and fr-CA carry no marks and are used as before.
 - `AI_CHECKED` is not `APPROVED`. Do not rename them, and do not merge the two counts in a report.
 - The translation memory records `Approval_Level` as `HUMAN_APPROVED` or `AI_CHECKED`. An `AI_CHECKED` entry may be reused only with the same concept, role, channel, locale, source revision and condition, and must go through the script again before reuse.
 - The release report states separately the number of Risk 1 strings that are only `AI_CHECKED`, so the person responsible for release knows what they are accepting.
@@ -336,6 +337,10 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Markets: We sell in these countries. What differs between them? Make a group of our own.
 - Screens for many languages: Is this screen ready for Arabic and German? How much room does this button need?
 - Names: Give this feature one name on the product, in the app and in the manual, for each market.
+- Culture: What should we find out about our users in Brazil? Is this picture right for the Gulf?
+- Design by market: What should change on this checkout for Germany and Japan, and what stays? A one-page brief for the Japanese market.
+- Readers: A script for five Korean readers. Here are the notes, what do they show?
+- Wrong everywhere: This string is wrong in five languages. Where is the cause?
 - Launch: What is left before we open in India? Are the texts of our store listing short enough?
 - Product and language: Is our app ready for German? What stands in the way in the code?
 - As good as before: Compare these translations with those of our agency, without names.
@@ -354,7 +359,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Trust: Run the seeded error set and report the catch rate.
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
-Guidance for a language ships for fr-FR, fr-CA and, provisional, vi-VN. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
+Detailed guidance ships for de-DE, en-GB, en-US, es-ES, fr-CA, fr-FR, id-ID, it-IT, ja-JP, ko-KR, th-TH, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
 
 ---
 
@@ -522,6 +527,12 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **Delta**: `Project, ProductVersion, FileKey, NodeID, StringID, Channel, State, Concept, Source_before, Source_after, SpecRef, SourceRevision, Risk, LocalesAffected, ChangeClass, NextStep`
 - **FitMatrix**: `Key, Channel, Frame_Or_Turn, Locale, Revision, Case, Input_Type, Screen, Font, Scale, Available_px, Measured_px, Line_Count, Clipping, Overlap, Sibling_Shift, Missing_Glyph, Method, Result, Fit_Evidence, Evidence, Fallback`
 
+## Markets, readers, shared causes
+- **Culture**: `Market, Group, Topic, Statement, Basis, Source, Date, Counter, Would_Change, Test, Decided_By` (`Basis`: `MEASURED, OBSERVED, SOURCE, TOLD, HYPOTHESIS`)
+- **MarketDesign**: `Part, Market, Decision, Step, Reason, Basis, Source, Owner, Test, Status` (`Decision`: `SAME, VARY, TEST, ASK`; `Status`: `PROPOSED, DECIDED`)
+- **ReaderTest**: `Session, Locale, Reader, Key, Version, Task, Said, Did, Probe_Answer, Read_As, Result, Kind` (`Result`: `RIGHT, PARTLY, WRONG, NOT_FOUND, NOT_ASKED`; `Kind`: `translation, source, term, layout, market, reader, none`)
+- **Causes** (written by `scripts/l10n_causes.py`): `Key, Source_Text, Languages_With_Fault, Languages_Looked_At, Locales, Faults, Look_At, Ask, Cause, Repaired_In`
+
 ## Consistency, change, release
 - **Consistency**: `Group, Concept_ID, Locale, Keys, Variants, Type, Evidence, Allowed_Exception, Proposed_Standard`
 - **Diff**: `Key, Change, Before, After, Evidence` (`Change`: added, removed, moved, text, behavior, locale_rule, term, layout, voice_slot, unchanged)
@@ -591,7 +602,7 @@ Read `decisions.csv` back with `take`. `change` and `ask` become open rows with 
 # How a translation project runs
 Two ways in. **A few strings:** xnm-translation, short route, one answer. **A project:** set up the languages with xnm-localization-project, then the order below. Once the request is clear, do the work; do not make the user pick from a menu. When the user asks where they are or what to do next, use xnm-glob.
 
-The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. Screens before translation: xnm-global-ui. Obstacles in the code: xnm-i18n-readiness. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed. The one exception is a source text that can be read in two ways: xnm-context-builder asks, and proposes the smallest repair (source-check).
+The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. What people of a market expect: xnm-market-culture. Screens before translation, and what of a design changes for a market: xnm-global-ui. A test with native readers: xnm-reader-test. Obstacles in the code: xnm-i18n-readiness. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed. The one exception is a source text that can be read in two ways: xnm-context-builder asks, and proposes the smallest repair (source-check).
 
 Hand work over only when the environment really supports it. Do not claim to have run another plugin, coordinated background agents, updated a spreadsheet or synced a design when you have not.
 

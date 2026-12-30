@@ -42,7 +42,7 @@ For a handful of texts without files, do the same in the answer: one line for ea
 - An answer about one text can settle others: look for the same word, and put a repeated one into the terms.
 
 ## Say at the end
-Texts read and by whom (script, this session, a person); questions open; assumptions made; what nobody read. Never "the source is clear".
+Texts read and by whom (script, this session, a person); questions open; assumptions made; what nobody read. Never "the source is clear". What shows only afterwards, as the same fault in several languages, is traced to its cause by xnm-translation-qa.
 
 ## Where the signs come from
 - One idea in a sentence, no idioms, articles kept, no stacks of modifiers, one word for one thing, care with words in -ing and -ed: [Microsoft Writing Style Guide, global communications](https://learn.microsoft.com/en-us/style-guide/global-communications/writing-tips).

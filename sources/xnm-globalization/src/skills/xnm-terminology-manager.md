@@ -34,7 +34,8 @@ description: "Build, merge and audit the glossary. Use when terms are missing or
 ## Lessons and locale packs
 
 When `lessons.csv` exists, move its `ACCEPTED` rows into Terms or the locale pack per references/lessons.md, and record `APPLIED`.
-- Build a locale pack for each project locale from `references/locales/_template.md` if none exists, based on the writing guidelines and checklists provided, recording the source of each rule.
+- Build a locale pack for each project locale from `references/locales/_template.md` if none exists, based on the writing guidelines and checklists provided, with the mark of its basis on each line and the table by kind of text. Fourteen packs ship; take one over only for its own region, and let the guidelines of the project win.
+- A native speaker is asked only for lines marked [J], beginning with "Ask a native speaker" at the end of the pack. Lines with a source are not put to a vote.
 - A pack holds for its own region. `fr-FR.md` is no default for another French-speaking market or another language.
 - Check the concept list and Terms themselves for internal consistency: one concept must not use two different roots within the same locale.
 

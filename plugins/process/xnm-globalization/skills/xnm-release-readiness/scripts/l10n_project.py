@@ -49,7 +49,8 @@ ALIASES = {"traditional chinese": "zh-Hant", "simplified chinese": "zh-Hans", "t
            "farsi": "fa", "mandarin": "zh", "bahasa": "id", "latin american spanish": "es-419"}
 SCRIPT = {("zh", "TW"): "Hant", ("zh", "HK"): "Hant", ("zh", "MO"): "Hant", ("zh", "CN"): "Hans", ("zh", "SG"): "Hans", ("zh", "MY"): "Hans", ("sr", ""): "", ("pa", "PK"): "Arab"}
 RTL_LANG, RTL_SCRIPT = {"ar", "he", "fa", "ur", "yi", "ps", "sd", "ug", "dv", "ckb", "syr"}, {"Arab", "Hebr", "Thaa", "Syrc", "Nkoo", "Adlm"}
-PACKS = {"fr-FR": "pack", "fr-CA": "pack", "vi-VN": "provisional pack"}                # references/locales/ of the translation skills
+PACKS = {"fr-FR": "pack", "fr-CA": "pack"}                # references/locales/ of the translation skills
+PACKS.update({x: "pack with the basis of each line, not confirmed by a native speaker" for x in "vi-VN en-US en-GB de-DE ja-JP ko-KR zh-CN zh-TW es-ES it-IT id-ID th-TH".split()})
 MEASURED = {"fr-FR": "90 seeded cases", "vi-VN": "80 seeded cases, not confirmed by a native speaker"}
 STATES = ("active", "disabled", "removed")
 DONE = {"APPROVED": "approved", "AI_CHECKED": "checked by AI", "CHECKED": "checked, not independent", "DRAFT": "waiting for checks", "PENDING_REVIEW": "waiting for a person", "BLOCKED": "blocked"}

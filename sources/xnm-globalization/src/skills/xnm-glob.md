@@ -38,13 +38,16 @@ Any language, mixed languages, missing accents and typing mistakes are fine. `Di
 | The team's glossary, brand voice, terms or memory read from Excel, or put there | `xnm-project-knowledge` |
 | Terms settled, bans, conflicts | `xnm-terminology-manager` |
 | A translation checked by another AI session, or translated back | `xnm-translation-qa` |
+| One text wrong in several languages: the shared cause | `xnm-translation-qa` |
+| Whether native readers understand it: script and results | `xnm-reader-test` |
 | A spreadsheet against the design: missing, too long, variables | `xnm-translation-check` |
 | Whether the texts fit the frame; all screens and languages side by side on one page | `xnm-visual-qa` |
 | Two or three versions of an important text, explained | `xnm-translation` |
 | The same word everywhere | `xnm-consistency-checker` |
 | What changed, what to do again | `xnm-change-detection` |
 | Which markets, what differs there, own markets and groups | `xnm-market-profile` |
-| Screens that hold in many languages, before translation | `xnm-global-ui` |
+| What people of a market expect, a claim about a culture, a picture or symbol | `xnm-market-culture` |
+| Screens that hold in many languages, before translation; what of a design changes for a market; a brief for a market | `xnm-global-ui` |
 | Whether code and text files can take another language | `xnm-i18n-readiness` |
 | One name for a feature everywhere, in each market | `xnm-feature-naming` |
 | What is left before a market opens, the store listing | `xnm-market-launch` |
@@ -59,8 +62,8 @@ Read the project's glossary, voice and languages before translating when they ex
 1. Translate texts or a file
 2. Add or change languages
 3. Glossary, brand voice and earlier translations from your Excel files
-4. Cross-check a translation, and whether it fits the design
-5. Markets: what differs, screens and feature names that hold there
+4. Cross-check a translation, whether it fits the design, and a test with native readers
+5. Markets: what differs, what people there expect, what of the design changes, feature names
 6. What changed, and what has to be done again
 7. Where the project stands, and what is left before a language or market opens
 

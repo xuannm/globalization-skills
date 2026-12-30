@@ -7,9 +7,9 @@ The questions are a start for any product [assumption from practice]. They ask, 
 | languages | Which languages are offered; which does the market expect or require; what happens with the others | decision with name and date | product owner; law: people responsible |
 | formats | Number, date, clock, week, units, money, digits in the running product | record of samples | tester |
 | interface | Longest texts, direction, fonts, text size | pictures of real screens | tester, designer |
-| wording | Translated, checked, nothing old left | release status for this language | language reviewer |
+| wording | Translated, checked, nothing old left | release status for this language; for warnings and consequences a test with readers (xnm-reader-test) | language reviewer |
 | names | One name for each feature in all places; name looked at for this market | register of names | brand owner, person of the market |
-| content | Pictures, symbols, examples, holidays | remark of a person who knows the market | person of the market |
+| content | Pictures, symbols, examples, holidays | `culture.csv` (xnm-market-culture) and a remark of a person who knows the market | person of the market |
 | store | Listing, pictures, age rating, address of support and of the privacy text, countries switched on | check of the listing, picture of the store page | who runs the store account |
 | account | Which way to sign in works there: telephone codes, mail, other accounts; age; more than one user | test with a number of this market | tester |
 | payment | Money, ways to pay, tax in the price, bill, refund, subscriptions | test payment, answer of finance | finance |

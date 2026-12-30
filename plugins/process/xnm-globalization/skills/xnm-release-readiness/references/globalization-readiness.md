@@ -30,6 +30,7 @@ Language and market are two things. German in Germany, Austria and Switzerland; 
 A state is never reached by time or by use.
 
 ## Questions for a market
+For what people expect, with basis and test: xnm-market-culture. The short list here is for a first look.
 What the standard says about a country: `l10n_market.py show`. The rest is asked:
 How people are addressed, and by whom · directness in errors, thanks, warnings · order and form of names, titles · addresses, postcodes, telephone · money: position, decimals, which currency · measures in daily life · first day of the week, holidays, seasons · colours, hands, animals, religious signs, flags, maps · people, clothes, food in pictures · symbols that mean something else · humour, proverbs, references to films or sport: write anew instead of translating · what stands from right to left, and what never turns (numbers, players, clocks, vehicles, places in the world) · payments and forms people expect.
 

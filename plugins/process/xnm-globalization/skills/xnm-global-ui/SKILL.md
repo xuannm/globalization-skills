@@ -1,9 +1,17 @@
 ---
 name: xnm-global-ui
-description: "Design or review screens so that they work in many languages and markets before anything is translated: room for longer text, right to left, scripts and fonts, digits, dates, units, names, addresses, language choice, pictures and symbols. For any display, app or web page. Use for make this screen ready for Arabic and German, how much room does this button need, mirror this layout, review our components for other languages, a brief for designers. Not for measuring finished translations in the design (use xnm-visual-qa), faults in source code (use xnm-i18n-readiness), or choosing markets (use xnm-market-profile)."
+description: "Design or review screens so that they work in many languages and markets before anything is translated: room for longer text, right to left, scripts and fonts, digits, dates, units, names, addresses, language choice, pictures and symbols. Also decides, part by part, what of a design stays the same worldwide and what changes for a market, and writes a one-page design brief for each market. Use for make this screen ready for Arabic and German, how much room does this button need, mirror this layout, what should change on this checkout for Germany and Japan, design brief for the Japanese market. Not for measuring finished translations in the design (use xnm-visual-qa), faults in source code (use xnm-i18n-readiness), choosing markets (use xnm-market-profile), or finding out what people of a market expect (use xnm-market-culture)."
 ---
 
 # Globalization · xnm-global-ui
+
+## Two questions
+| Asked | Do |
+|---|---|
+| Does the screen hold in other languages? | "Work" below |
+| Should the design differ from market to market, and how? A brief for a market? | "Same or different" below, then "Brief" |
+
+The first comes first: a screen that breaks in a language is repaired before anybody adapts it.
 
 ## Before translation, not after
 A screen drawn around short English words has to be drawn again for each language. This skill settles the room, direction and formats while it is still cheap. It gives rules and findings; changing a design file needs a yes.
@@ -29,8 +37,21 @@ A screen drawn around short English words has to be drawn again for each languag
 
 A limit is no reason to shorten a text until it says something else, least of all a warning or a consequence. If the meaning does not fit, the design changes: second line, larger part, less beside it.
 
+## Same or different
+Read `references/market-design.md`. It decides what differs, not how to design.
+1. The screens or the flow, the markets, the people. Facts of a market come from `l10n_market.py show` and are linked, not retold.
+2. Go through the parts: layout, flow, navigation, pictures, icons and colour, content, payment, sign-in, forms, notifications. For each: `SAME`, `VARY`, `TEST` or `ASK`, the lowest step that is enough, the reason and its basis.
+3. The default is `SAME`. Law, something that does not work there, or a measurement can change it. What local products do leads to a test or an additional offer; what a cultural model or a feeling says leads to a question.
+4. What people there expect is a statement with a basis from `culture.csv` (xnm-market-culture), or an assumption marked as one. Never "people in X like ...".
+5. Write `market-design.csv`. All rows are `PROPOSED`; the owner of the design decides.
+
+Comparing products, building themes and tokens, and designing the changed part itself belong to general design work: use a skill for it if one is installed, and hand over the table.
+
+## Brief
+One page for one market: CHANGE, KEEP, TEST, ASK, NOT LOOKED AT, in the form of `references/market-design.md`. KEEP is never empty. Nothing under CHANGE rests on a model or on "usual there" alone. For several markets first the table, parts by markets, then a brief only where a market differs.
+
 ## Answer
-The findings in the order of repair: place, what goes wrong and in which language, what to change, basis (source, rule of the project, or assumption). Mark what is a component and will be right everywhere after one repair. Then what was not checked: real translations (`xnm-visual-qa`), the running product, a person who reads the language.
+For a screen: the findings in the order of repair: place, what goes wrong and in which language, what to change, basis (source, rule of the project, or assumption). Mark what is a component and will be right everywhere after one repair. Then what was not checked: real translations (`xnm-visual-qa`), the running product, a person who reads the language.
 
 ## Ground rules
 - Before reading or writing any project file, read `references/contract.md`: the shared data contract of these skills.
@@ -49,6 +70,8 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: required column names of every table. Read before reading or writing any file.
 - `references/globalization-ui.md`: room for longer text, right to left, scripts, formats, forms, with the source of each line. Read before giving a number.
+- `references/market-design.md`: what of a design stays the same worldwide and what changes, part by part, and the one-page brief for a market.
+- `references/market-culture.md`: what people of a market may expect: questions for each topic, the basis of a statement, how far cultural models carry.
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/markets.json`: what a public standard says about every country, groups to start from, questions with an official source; read by `l10n_market.py`. Never edited by a project.
 - `scripts/l10n_market.py` keeps the markets of a project: shows and compares what holds, adds markets and groups, finds contradictions, lists what is left before a launch.

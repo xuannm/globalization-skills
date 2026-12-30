@@ -1,13 +1,13 @@
 ---
 name: xnm-translation-qa
-description: "Judge whether an existing translation means the same as its source and reads correctly, string by string. Use for is this translation right, or as the checking steps of a batch. Not for text that overflows (use xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (use xnm-consistency-checker) or producing translations (use xnm-translation)."
+description: "Judge whether an existing translation means the same as its source and reads correctly, string by string; and find the one cause when a text goes wrong in several languages. Use for is this translation right, why is this string wrong in five languages, or as the checking steps of a batch. Not for testing with native readers (use xnm-reader-test), text that overflows (use xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (use xnm-consistency-checker) or producing translations (use xnm-translation)."
 ---
 
 # Globalization · xnm-translation-qa
 
 ## Modes
 
-This skill has three modes. Determine the mode from the attached files and say which mode is running.
+This skill has four modes. Determine the mode from the attached files and say which mode is running.
 
 ## Blind mode (step 2 of references/handoff.md)
 - Triggered when only `blind.csv` with the two columns `Key, Target` is present.
@@ -30,10 +30,11 @@ This skill has three modes. Determine the mode from the attached files and say w
 - Compare format with a computation tool where available, following the original syntax and references/globalization.md; the format part comes from `scripts/qa_check.py`.
 - Separate real errors from acceptable variants. Two translations that differ in words can both be right.
 - Read `Method` and `Model` as in references/handoff.md: a second session of the same model is separate, and it can still share the same mistake. Agreement is no proof.
-- An error of the source is a finding of its own, category `source`, and goes to its owner. It is not repaired in the translation. The same fault in several languages mostly comes from there: the source is read once more by xnm-context-builder.
+- An error of the source is a finding of its own, category `source`, and goes to its owner. It is not repaired in the translation.
 - Check cultural risk and any local requirements provided.
 - `FAIL` for a Critical or Major error per references/evidence.md, or an error that makes the text plainly read as machine translation. A difference of stylistic preference is a `Suggestion`, not an error: it is never counted among the errors, in this file or in any report built from it. Use `Minor` only for a violation that can be named (a rule of the locale pack, the style guide or the glossary). Remaining doubt about meaning on a Risk 1 string is a `FAIL`.
-- Check sentence form by `Role`, and spelling and punctuation by the locale pack `references/locales/<locale>.md`. For a locale with no pack, record those checks as `NOT_CHECKED`.
+- Check sentence form by `Role`, and spelling and punctuation by the locale pack `references/locales/<locale>.md`. For a locale with no pack, record those checks as `NOT_CHECKED`. A breach of a line marked [C], [S] or [L] is a fault and is named with its line. [G] is a fault only if the project follows this guide or nothing else is decided; [J] is at most a `Suggestion`.
+- Read the candidate against "By kind of text" and "Signs of a translated text" of the pack. A sign is a place to look: name the wording a writer of the language would use, or leave it.
 - The script result is already in `QA_Issues`; take it as correct and do not recheck by eye.
 - If `lessons.csv` is present, check specifically the `ACCEPTED` error patterns of this locale (references/lessons.md).
 - Output `review.csv` per references/schemas.md. `Evidence_Target` and `Reason` are required on `FAIL`.
@@ -46,6 +47,15 @@ Triggered when the user provides an existing translation with its source and wan
 - Run `scripts/qa_check.py` for the format part (`python qa_check.py context.csv <translations or candidates>.csv --terms terms.csv --locale <tag>`; it accepts both layouts and writes FormatChecks), then compare meaning as in review mode. Lines printed under "Not checked" name what the script could not check: carry them into the report, never count them as passed.
 - For a blind back-translation, output `blind.csv` and guide the user per handoff.md. Never back-translate in the same chat and call it blind.
 - Output SemanticDiff, FormatChecks, Findings, Retest, Coverage. Distinguish errors found from steps not checked. Without a reference version, do not estimate a percentage of accuracy.
+
+## Causes across languages
+Triggered by findings for two languages or more, or by "this string is wrong everywhere".
+1. `python scripts/l10n_causes.py findings.csv --strings strings.csv --out causes.csv` (or `review.csv --candidates candidates.csv`) lists the texts, most languages first.
+2. For each: read the source without the translations and decide with references/shared-causes.md: source, pieces, context, one ID for two uses, term, space, format, example of one country, or no shared cause.
+3. Report one cause with the languages it touches, the place where it is repaired once, and its owner. Do not repair ten translations. Until the owner has answered, the text is `HOLD` in every language.
+4. After the repair all languages are checked again, also those without a finding.
+
+The script counts. It proves no cause: drafts of one model share their mistakes.
 
 ## The language itself
 `python scripts/l10n_language.py look translations.csv --project P` lists breaches of a rule (letters of another script, lost marks, two sets of digits) and signs of a translated text for eighteen languages and more, and texts that address people in another way than the rest. A RULE is a fault. ADVICE is only a place to read: say why it is wrong here, or leave it. `show <language>` prints what holds; `references/parameters.md` says how languages may be named.
@@ -80,12 +90,14 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/handoff.md`: the four steps of a batch, separate sessions, how much is done, blind mode, the row-count gate.
 - `references/quality.md`: kinds of faults, severity, gates, the meaning element by element, quick, standard and high, what a picture shows.
 - `references/lessons.md`: the learning loop from errors: collect recurring error patterns in `lessons.csv`, propose rules, wait for the user to accept.
-- `references/locales/`: locale packs (`fr-FR.md`, `fr-CA.md`, and `vi-VN.md`, provisional) and the template for a new locale (`_template.md`).
+- `references/shared-causes.md`: one text wrong in several languages: deciding the cause and repairing it once.
+- `references/locales/`: one pack for each locale (de-DE, en-GB, en-US, es-ES, fr-CA, fr-FR, id-ID, it-IT, ja-JP, ko-KR, th-TH, vi-VN, zh-CN, zh-TW): address, wording by kind of text with good and weak examples, marks, numbers, signs of a translated text, what the scripts check. Read the pack of the language in hand and no other. `_template.md` explains the marks of the lines and serves for a new locale.
 - `references/parameters.md`: what a request can carry (languages in any form, project, check, output) and what is known about a language. Read at the start of a job.
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
 - `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.
 - `scripts/l10n_signs.py` reads what a text says about its numbers (below, at most, from ... to, minus) in eighteen languages; `qa_check.py` uses it.
 - `scripts/l10n_language.py` shows what holds for a language and lists places that break a rule or sound translated.
+- `scripts/l10n_causes.py` lists texts that go wrong in several languages, and what to look at first.
 - `scripts/project_book.py` reads the project's own Excel, CSV and JSON files with any column names, makes templates, finds contradictions, and writes single cells back safely.
 
 ---
