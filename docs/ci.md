@@ -23,7 +23,7 @@ The job `kept-out` looks for texts the author does not want here. The list is th
 - **It runs after a push.** It stops a release, not the push itself. What pictures and PDF files show is not read.
 
 ## Shared
-The same file, byte for byte, in the libraries of this family; changed in Product Design Skills first: `tools/build_packages.py`, `tools/build_universal.py`, `tools/check_docs.py`, `tools/check_repo.py`, `tools/check_workflows.py`, `tools/check_dependencies.py`, `tools/install_test.py`, `tools/run_checks.py`, `tools/release_ready.py`, `tools/set_version.py`, `tools/check_kept_out.py`, their tests, and the scripts in `evals/ask/`. They are copies: nothing is loaded from there.
+The same file, byte for byte, in the libraries of this family; changed in Product Design Skills first: `tools/build_packages.py`, `tools/build_universal.py`, `tools/check_docs.py`, `tools/check_repo.py`, `tools/check_workflows.py`, `tools/check_dependencies.py`, `tools/install_test.py`, `tools/run_checks.py`, `tools/release_ready.py`, `tools/set_version.py`, `tools/check_kept_out.py`, their tests, the scripts in `evals/ask/`, and of the entry skill `scripts/together.py` with its test and the page `references/together.md` (apart from its last line). They are copies: nothing is loaded from there.
 
 ---
 

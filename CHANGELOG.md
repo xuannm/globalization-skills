@@ -4,6 +4,7 @@ Versions have three numbers: the last for corrections, the middle for new skills
 
 ## Not released yet
 
+- **Working with other skill libraries:** the entry skill recognises another entry skill that is installed, hands over a part once, takes the result back and gives one answer: the same problem stands in it once, a contradiction stays visible, approvals come only from people. The library still works alone.
 - **A short menu in Claude Code:** only `xnm-glob` and the commands are listed. The other skills work as before: Claude loads them when a request needs them, or when you name one in your sentence. Typing a slash and the name of such a skill no longer starts it.
 - **Commands by task:** `xnm-set-up-terms`, `xnm-prepare-screens`, `xnm-compare-markets` and `xnm-before-launch` join `xnm-translate` and `xnm-check-translations`.
 - **[Quick guide](docs/quick-guide.md):** what you have, what you want, what to say, on one page.

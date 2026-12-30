@@ -107,7 +107,7 @@ None when the user asked for the bare result, or nothing sensible is left. Marke
 Close with: "Say what you need, or send the file." No number is required.
 
 ## With other libraries
-This library works alone. A part that belongs elsewhere (new source texts, screens, the approval of a text in a regulated product) is named and left to its owner: hand over what was made here with its status, once, and do not take the request back. A good translation is no release of the product it stands in. Whether another library is there shows only in the skills that can be loaded now.
+This library works alone. A part that belongs elsewhere (new source texts, screens, what is right or allowed in a field, the approval of a text in a regulated product) goes to its owner. If another entry skill that covers it can be loaded here (its description begins with "Start here"), hand the part over once and take the result back; if this skill was given a part itself, give the result back to the one that leads. How to see what is there, divide, hand over and make one answer: `references/together.md`. What cannot be seen in this session is not mentioned as a library: name the part as open. A good translation is no release of the product it stands in.
 
 # Where a project stands
 This part translates, checks and fixes nothing. It reads what exists and points to exactly one next step.
@@ -174,6 +174,9 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/schemas.md`: required column names of every table. Read before reading or writing any file.
 - `references/handoff.md`: the four steps of a batch, separate sessions, how much is done, blind mode, the row-count gate.
 - `references/parameters.md`: what a request can carry (languages in any form, project, check, output) and what is known about a language. Read at the start of a job.
+- `references/together.md`: working with other installed libraries: seeing what is there, dividing, handing over, one answer. Read when a part belongs to another entry skill or comes from one.
+- `scripts/together.py` checks a handover between skills and joins several results into one; it counts that nothing was lost.
+- `scripts/test_together.py` tests it; it must print ALL PASSED.
 
 ---
 
