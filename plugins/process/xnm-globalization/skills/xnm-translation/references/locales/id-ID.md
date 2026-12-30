@@ -40,7 +40,17 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - Malaysian is another language in words and forms of address. Never reuse. [L]
 
 ## Signs of a translated text
-`adalah` for every "is" · doubled nouns for every plural · `Anda` in each clause · `ini akan` for "this will" · `telah berhasil` · `silakan` in each line · `untuk` before every verb. [J]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| adalah for every "is" | Kata sandi adalah salah | Kata sandi salah |
+| a doubled noun for every plural | Pilih foto-foto untuk dihapus | Pilih foto yang akan dihapus |
+| Anda in each clause | Jika Anda keluar, Anda harus masuk lagi. | Jika keluar, Anda harus masuk lagi. |
+| "this will" | Ini akan menghapus akun Anda. | Akun Anda akan dihapus. |
+| telah berhasil, berhasil di- | Aplikasi telah berhasil diperbarui | Aplikasi sudah diperbarui |
+| silakan in each line | Silakan masukkan kata sandi | Masukkan kata sandi |
+| "by" where it is known | Pesanan Anda telah dikirim oleh kami | Pesanan Anda telah dikirim |
+
+`adalah` is right between two nouns in a definition. `oleh` is right where who did it is the news. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into Indonesian
 - No tense: `sudah` (done), `sedang` (now), `akan` (to come), `belum` (not yet) carry it. `belum` and `tidak` differ: not yet, not. [L]

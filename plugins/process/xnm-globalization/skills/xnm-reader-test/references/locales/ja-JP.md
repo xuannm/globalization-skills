@@ -47,7 +47,18 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - Set the language of the text to `ja` in the product: the same code point has other shapes in a Chinese font. [L]
 
 ## Signs of a translated text
-`することができます` for every "can" (`できます`) [G] · `あなたの` · three `の` in a row · `これは`, `それは` for "this" and "it" · passive with a thing as the subject · `〜のために`, `〜に関して` for every "for" and "about" · an exclamation mark in every greeting · the order of the English sentence, with the condition at the end. [J except where marked]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| することができます [G] | 名前を変更することができます。 | 名前を変更できます。 |
+| あなたの | あなたのパスワードを入力してください | パスワードを入力してください |
+| three の in a row | アカウントの設定の言語の変更 | アカウント設定で言語を変更 |
+| これは, それは for "this" and "it" | これはダウンロードを停止します。 | ダウンロードを停止します。 |
+| によって for "by" | ファイルは管理者によって削除されました。 | 管理者がファイルを削除しました。 |
+| "successfully" | 正常に保存されました。 | 保存しました。 |
+| the condition at the end | 接続を確認してください、保存できない場合は。 | 保存できない場合は、接続を確認してください。 |
+| "in order to" | 続けるために、ログインしてください。 | 続けるにはログインしてください。 |
+
+`によって` is right for a cause or a means. `これは` is right where a thing on the screen is pointed at. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into Japanese
 - A number needs its counter: `件` for entries and messages, `個` for things, `人` or `名`, `枚` for photos and sheets, `台` for devices, `回` for times. With an unknown noun: `{name}：{count}件`. [L]

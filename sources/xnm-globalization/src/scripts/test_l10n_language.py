@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests of l10n_language.py: layers and overriding, what is found in thirteen languages, and correct texts that must stay quiet."""
+"""Tests of l10n_language.py: layers and overriding, what is found in each language, and correct texts that must stay quiet."""
 import contextlib, io, json, pathlib, shutil, sys, tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -48,13 +48,17 @@ FOUND = [("vi-VN", "Tệp đã được xóa bởi hệ thống", "passive", "H�
          ("zh-CN", "正在加载...", "ellipsis", "正在加载…"), ("zh-CN", '点击"继续"', "quotes", "点击“继续”"), ("zh-TW", "點選“繼續”", "quotes", "點選「繼續」"), ("zh-CN", "请先登陆", "words", "请先登录"), ("zh-TW", "屏幕亮度", "words", "螢幕亮度"),
          ("id-ID", "File akan di hapus", "di", "File akan dihapus"), ("id", "Ketuk disini", "di", "Ketuk di sini"), ("id", "Foto berhasil disimpan", "translationese", "Foto disimpan"),
          ("es-ES", "Guardado con éxito", "translationese", "Guardado"), ("es-ES", "Batería: 80%", "space", "Batería: 80\u00a0%"),
-         ("it-IT", "Elimina 3 files", "plural", "Elimina 3 file"), ("it", "Si è sicuri di voler uscire?", "translationese", "Uscire?")]
+         ("it-IT", "Elimina 3 files", "plural", "Elimina 3 file"), ("it", "Si è sicuri di voler uscire?", "translationese", "Uscire?"),
+         ("ar-SA", "هل تريد الحذف ؟", "space", "هل تريد الحذف؟"), ("ar-SA", "حذف الملف نهائیا", "letters", "حذف الملف نهائيا"), ("ar", "تم حذف الملف من قبل المدير", "translationese", "حذف المدير الملف"), ("ar", "تم الحفظ بنجاح", "translationese", "تم الحفظ"), ("ar", "حفـــظ", "shaping", "حفظ"),
+         ("fa-IR", "حذف شود?", "marks", "حذف شود؟"), ("fa-IR", "رمز عبور يکسان نیست", "letters", "رمز عبور یکسان نیست"), ("fa-IR", "٤ عکس", "digits", "۴ عکس"), ("fa-IR", "۴ عکس از 10", "digits", "۴ عکس از ۱۰"), ("fa-IR", "حساب حذف می شود", "halfspace", "حساب حذف می\u200cشود"), ("fa-IR", "عکس ها", "halfspace", "عکس\u200cها"), ("fa-IR", "حذف نمیشود", "halfspace", "حذف نمی\u200cشود"), ("fa-IR", "حذف شده توسط مدیر", "translationese", "مدیر حذف کرد"), ("fa-IR", "با موفقیت ذخیره شد", "translationese", "ذخیره شد"),
+         ("ur-PK", "فائل محفوظ ہو گئی.", "marks", "فائل محفوظ ہو گئی۔"), ("ur-PK", "حذف کریں?", "marks", "حذف کریں؟"), ("ur-PK", "فائل محفوظ كریں", "letters", "فائل محفوظ کریں"), ("ur-PK", "٣ تصاویر", "digits", "3 تصاویر"), ("ur-PK", "تبدیلیاں محفوظ کرو", "address", "تبدیلیاں محفوظ کریں"), ("ur-PK", "کامیابی سے محفوظ ہو گیا", "translationese", "محفوظ ہو گیا"),
+         ("he-IL", "בחר/י קובץ", "gender", "בחירת קובץ"), ("he-IL", "האם אתה בטוח?", "gender", "למחוק?"), ("he-IL", "שְׁמִירַת הַקֹּבֶץ", "niqqud", "שמירת הקובץ"), ("he-IL", "חיבור לWi-Fi", "prefix", "חיבור ל־Wi-Fi"), ("he-IL", "נותרו 1 קבצים", "agreement", "נותר קובץ אחד"), ("he-IL", "נמחק על ידי המנהל", "translationese", "המנהל מחק"), ("he-IL", "הקובץ נשמר בהצלחה", "translationese", "הקובץ נשמר")]
 FOUND = [x for x in FOUND if not x[2].endswith("0")]
 for loc, wrong, topic, right in FOUND:
     case("%s %s: found, and quiet when it is said well" % (loc, topic), topic in topics(wrong, loc) and not topics(right, loc), (topics(wrong, loc), topics(right, loc)))
 
 # ---- names and codes are no fault
-for loc, text in (("ja-JP", "ToolBox 2.0を開く"), ("zh-CN", "通过 Bluetooth 连接"), ("vi-VN", "Phiên bản 2.0: %1$s"), ("fr-FR", "Ouvrir https://example.org"), ("de-DE", "Öffne %s"), ("th-TH", "ก่อน 18:00 น."), ("es-ES", "Enero"), ("ar-SA", "إعدادات Bluetooth"), ("en-GB", "Colour"), ("ko-KR", "을지로 3가"),
+for loc, text in (("ja-JP", "ToolBox 2.0を開く"), ("zh-CN", "通过 Bluetooth 连接"), ("vi-VN", "Phiên bản 2.0: %1$s"), ("fr-FR", "Ouvrir https://example.org"), ("de-DE", "Öffne %s"), ("th-TH", "ก่อน 18:00 น."), ("es-ES", "Enero"), ("ar-SA", "إعدادات Bluetooth"), ("en-GB", "Colour"), ("ko-KR", "을지로 3가"), ("ar-SA", "يعمل مع Bluetooth 5 منذ ٣ أيام"), ("ar-SA", "من قبل"), ("fa-IR", "Bluetooth 5 با ۳ دستگاه"), ("fa-IR", "میان دو میز"), ("he-IL", "צה״ל 24/7"), ("he-IL", "בית־ספר"), ("he-IL", "בהצלחה!"), ("ur-PK", "بھائی کے ساتھ USB 3.0"),
                   ("ko-KR", "실수 없이 진행하세요"), ("ko-KR", "점수 없음"), ("es-MX", "Batería: 80%"), ("de-DE", "5%-Klausel"), ("de-DE", "support@email.example.com"), ("en-US", "Version 1 files a report"), ("en-US", "3-day pass, 2 user accounts"), ("en-US", "10:01 messages"), ("vi-VN", "Tầng 3 còn các phòng"), ("id-ID", "Buka di perangkat ini"), ("zh-HK", "軟件更新"), ("it-IT", "File e cookie"), ("ja-JP", "時間を選んでください"), ("en", "{count, plural, one {# file} other {# files}}")):
     case("%s: a right text with a name, code or usual form stays quiet" % loc, not topics(text, loc), topics(text, loc))
 
@@ -85,7 +89,7 @@ case("one form is no drift", not ll.drift([dict(Key="a", Locale="fr-FR", Target=
 case("two speech levels in Korean", len(ll.drift([dict(Key="a", Locale="ko-KR", Target="저장했습니다."), dict(Key="b", Locale="ko-KR", Target="다시 시도하세요.")])) == 1)
 case("two spellings of English, words that only look so do not count", len(ll.drift([dict(Key="a", Locale="en-US", Target="Customize color"), dict(Key="b", Locale="en-US", Target="Organise files")])) == 1 and not ll.drift([dict(Key="a", Locale="en-US", Target="Customize"), dict(Key="b", Locale="en-US", Target="Otherwise, advise")]))
 
-for loc, one, two in (("nl", "Je bestand", "Uw account"), ("ru", "Ваш файл", "Твой профиль"), ("hi", "आप लॉग इन हैं", "तुम लॉग इन हो"), ("fi", "Sinun tiedostosi", "Teidän tilinne"), ("it", "Il tuo file", "Il file e il Suo account"), ("sl", "Vaša datoteka", "Tvoj račun"), ("hr", "Vaša datoteka", "Tvoj račun"), ("uz", "Sizning faylingiz", "Sening hisobing")):
+for loc, one, two in (("fa", "حساب شما", "حساب تو"), ("ur", "آپ کی فائل", "تمہارا اکاؤنٹ"), ("he", "החשבון שלך", "הקבצים שלכם"), ("nl", "Je bestand", "Uw account"), ("ru", "Ваш файл", "Твой профиль"), ("hi", "आप लॉग इन हैं", "तुम लॉग इन हो"), ("fi", "Sinun tiedostosi", "Teidän tilinne"), ("it", "Il tuo file", "Il file e il Suo account"), ("sl", "Vaša datoteka", "Tvoj račun"), ("hr", "Vaša datoteka", "Tvoj račun"), ("uz", "Sizning faylingiz", "Sening hisobing")):
     case("%s: two forms of address" % loc, len(ll.drift([dict(Key="a", Locale=loc, Target=one), dict(Key="b", Locale=loc, Target=two)])) == 1)
 WANTED = "en_English (Final) | vi_Vietnamese | ar_Arabic | nl_Dutch | fr_FR (French) | fr_CA (French Canada) | de_German | ru_Russian | es_Spanish | hi_Hindi | id_Indonesian | th_Thai | pt_Portuguese | fi_Finnish | it_Italian | sl_Slovenian | uz_Uzbek | hr_Croatian"
 tags = ll.pb_locales(WANTED)
@@ -122,6 +126,7 @@ case("advice of an assistant never binds", not [x for v in data["layers"].values
 import l10n_project as lp
 packs = {p.stem: p.read_text(encoding="utf-8") for p in (pathlib.Path(__file__).resolve().parent.parent / "refs/locales").glob("*.md") if p.stem != "_template"}
 case("the project tool knows exactly the packs that ship", set(packs) == set(lp.PACKS), set(packs) ^ set(lp.PACKS))
+case("an Arab country without a pack of its own is led to the one that names its differences", all(lp.maturity({"locales": []}, x)["guidance"].startswith("pack ar-SA") and x[3:] in packs["ar-SA"] for x in lp.NEAR if x != "ar") and lp.maturity({"locales": []}, "ar-IQ")["guidance"] == "none")
 KINDS = ("Button", "State", "Error", "Warning", "Form help", "Question", "Notification")
 for loc, text in sorted(packs.items()):
     if loc.startswith("fr-"):
@@ -133,6 +138,15 @@ for loc, text in sorted(packs.items()):
         if len(cells) == 7 and cells[1] in KINDS + ("Progress", "Form field"):
             hard = [x for x in ll.look(cells[3], loc) if x[0] == "RULE"]
             case("%s %s: the good example breaks no rule the script knows" % (loc, cells[1]), not hard, (cells[3], hard))
+
+# ---- signs of a translated text: a table of before and after in each pack, and the better text carries no sign itself
+for loc, text in sorted(packs.items()):
+    part = text.split("## Signs of a translated text")[1].split("\n## ")[0]
+    rows = [[c.strip() for c in r.split("|")[1:-1]] for r in part.split("\n") if r.startswith("| ")][1:]
+    case("%s: signs with before and after" % loc, len(rows) >= (4 if loc in ("fr-CA", "en-GB") else 6) and all(len(r) == 3 and all(r) and r[1] != r[2] for r in rows), rows)
+    case("%s: the better text shows none of the signs the script knows" % loc, not [r[2] for r in rows if ll.look(r[2], loc)], [(r[2], ll.look(r[2], loc)) for r in rows if ll.look(r[2], loc)])
+    case("%s: the script sees at least one of the signs" % loc, any(ll.look(r[1], loc) for r in rows))
+case("each described language has a line on signs, and an example where no pack ships", all(any(x["topic"] == "translationese" and (k in {p.split("-")[0] for p in packs} or "Before: " in x["text"] and "After: " in x["text"]) for x in v) for k, v in data["layers"].items() if len(k) == 2), [k for k in data["layers"] if len(k) == 2])
 
 shutil.rmtree(TMP)
 print("%d tests: %s" % (n, "ALL PASSED" if not bad else "%d FAILED" % bad))

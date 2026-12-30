@@ -45,7 +45,18 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - Loanwords as products use them: `로그인`, `다운로드`, `파일`. Follow the glossary for the rest. [J]
 
 ## Signs of a translated text
-`당신`, `그것` · `에 의해` for "by" · `되어지다`, a passive made twice · `들` on every plural · `가지고 있다` for "have" · `〜하는 것을 원하십니까` for "do you want to" · an English passive kept as it is [G] · `성공적으로` before every verb. [J except where marked]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| 당신의 | 당신의 비밀번호를 입력하세요 | 비밀번호를 입력하세요 |
+| 에 의해 for "by" | 파일이 관리자에 의해 삭제되었습니다. | 관리자가 파일을 삭제했습니다. |
+| a passive made twice | 설정이 변경되어졌습니다. | 설정이 변경되었습니다. |
+| 들 on every plural | 사진들을 선택하세요 | 사진을 선택하세요 |
+| "have" | 3개의 새 메시지를 가지고 있습니다. | 새 메시지가 3개 있습니다. |
+| "do you want to" | 로그아웃하는 것을 원하십니까? | 로그아웃할까요? |
+| 성공적으로 | 성공적으로 저장되었습니다. | 저장했습니다. |
+| "it" and "this" | 이것은 다운로드를 중지합니다. | 다운로드가 중지됩니다. |
+
+`들` is right for people and where the many are meant one by one. `에 의해` stays in law and science. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into Korean
 - The particle depends on the last letter: 을/를, 이/가, 은/는, 과/와, (으)로. After a variable put a noun that is known: `{name} 항목을 삭제할까요?` [G]; `을(를)` only where nothing else is possible. [L]

@@ -21,7 +21,11 @@ A translation does not have to wait for the end of this way. It says on which st
 **Vietnamese:** "App mình bán ở Đức được chưa, còn vướng gì?"
 
 ## A language in detail
-Fourteen locales have a pack of their own: address, wording for each kind of text with good and weak examples, marks, numbers, signs of a translated text. Each line says what it rests on.
+Eighteen locales have a pack of their own: address, wording for each kind of text with good and weak examples, marks, numbers, signs of a translated text. Each line says what it rests on.
+
+**Right to left:** Arabic, Hebrew, Persian and Urdu. Arabic is written alike in all countries, but digits, months and money differ: the pack is for Saudi Arabia, and a table says what changes for the Emirates, Egypt and Morocco.
+
+**Does it sound translated?** Each pack has a table of the usual signs: the sentence as a translation says it, and as somebody writes it there. It also says where the same words are right. Such a sign is a suggestion, not an error.
 
 | Mark | Rests on | Ask a native speaker? |
 | --- | --- | --- |
@@ -34,6 +38,7 @@ Fourteen locales have a pack of their own: address, wording for each kind of tex
 You do not have to wait for a native speaker. Ordinary texts can reach `AI_CHECKED`; warnings, money and legal texts stay at `CHECKED` until somebody who knows the language has read them.
 
 **Vietnamese:** "Dịch sang tiếng Nhật, chỗ nào cần người Nhật xác nhận thì ghi ra."
+**Vietnamese:** "Bản tiếng Ả Rập này đọc có giống văn dịch không, sửa lại giúp và cho mình xem trước sau."
 
 ## Readers
 `xnm-reader-test` writes a script in the language of the readers: read, retell, act. It reads the notes afterwards and says whether the translation, the source, a term or the layout is at fault. Finding and paying people is up to you.

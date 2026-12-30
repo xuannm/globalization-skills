@@ -34,6 +34,17 @@ Holds what differs from `en-US.md`; everything not named here applies as there. 
 ## Wording
 `postcode`, `mobile`, `basket`, `lift`, `flat`, `autumn`, `car park`, not zip code, cell phone, cart, elevator, apartment, fall, parking lot. [L; `basket` against `cart` J]
 
+## Signs of a translated text
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| the English of the US pack, unchanged | Your file has been successfully saved. | File saved |
+| "actual" for "current" [L] | See the actual version | See the current version |
+| "until" for "by" [L] | Pay until Friday to avoid a fee. | Pay by Friday to avoid a fee. |
+| "make a photo" [L] | Make a photo of your card | Take a photo of your card |
+| a US date inside a UK sentence [L] | Closed on December 25th, 2026 | Closed on 25 December 2026 |
+
+The other signs stand in `en-US.md` and hold here too. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
+
 ## Ask a native speaker
 Politeness in errors and requests; whether an American phrase in the source should stay for a worldwide brand.
 

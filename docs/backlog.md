@@ -31,7 +31,8 @@ Planned development. Nothing on this page is available yet, unless it says so. T
 ## Languages
 | Topic | State |
 | --- | --- |
-| Packs for more languages, with a source for each rule | partly: fourteen locales; next are pt-BR, es-MX, ar, hi-IN, nl, ru, which have only the short guidance |
+| Packs for more languages, with a source for each rule | partly: eighteen locales; next are pt-BR, es-MX, hi-IN, nl, ru, which have only the short guidance |
+| Rules of the academies for Arabic and Urdu, and the newest edition for Persian; none was read | open |
 | Judgement lines of the packs read by native speakers | needs people |
 | Marks of the basis on each line of the French packs, as in the others | open |
 | More official spelling guides read: Indonesian, Thai, Spanish, Italian | open |

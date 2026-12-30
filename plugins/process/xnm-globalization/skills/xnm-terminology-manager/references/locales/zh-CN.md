@@ -44,7 +44,19 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - Apology (`抱歉`) only when the product is at fault. [G]
 
 ## Signs of a translated text
-`被` for every passive · `进行`, `作出` before a verb · chains with `的` (three in a row) · `当……的时候` for every "when" · `它`, `这` for "it" and "this" · `们` on things · `一个` for every "a" · `成功地` before a verb (`保存成功` is fine) · the condition behind the consequence. [J]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| 被 for every passive | 文件已被保存 | 文件已保存 |
+| 进行, 作出 before a verb | 对照片进行删除 | 删除照片 |
+| three 的 in a row | 您的账户的密码的修改 | 修改账户密码 |
+| 当……的时候 for "when" | 当下载完成的时候，您会收到通知。 | 下载完成后，您会收到通知。 |
+| 它, 这 for "it" and "this" | 这将停止下载。 | 下载将停止。 |
+| 们 on things | 选择照片们 | 选择照片 |
+| 一个 for "a" | 输入一个密码 | 输入密码 |
+| 成功地 before a verb | 应用已成功地更新 | 应用已更新 |
+| the condition at the end | 请检查网络，如果无法保存。 | 如果无法保存，请检查网络。 |
+
+`被` is right for what is bad for the reader: `账户被锁定`. `保存成功` is usual. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into Chinese
 - A counted noun needs its measure word: `个` in general, `张` photos and cards, `条` messages, `台` devices, `位` people politely, `次` times. A variable noun: `{name}：{count} 个`. [L]

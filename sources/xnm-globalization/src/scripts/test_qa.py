@@ -272,6 +272,8 @@ def main():
         ("vi capitals throughout", "WARNING: BATTERY LOW", "CẢNH BÁO: PIN YẾU", V, None, []),
         ("vi short sentences", "Done. Thank you!", "Xong. Cảm ơn!", V, None, []),
         ("vi ICU correct", "{n, plural, one {# file: open} other {# files: open}}", "{n, plural, other {# tệp: đang mở}}", V, None, []),
+        ("ar percent sign", "80% charged", "الشحن ٨٠٪", "ar-SA", None, []),
+        ("fa percent sign, other number", "80% charged", "شارژ ۸۱٪", "fa-IR", "number", []),
         ("fr space stays", "Delete profile?", "Supprimer le profil\u202f?", "fr-FR", None, []),
         ("de title case is no matter", "Account settings", "Neue Datei Öffnen", "de-DE", None, []),
     ]
