@@ -43,10 +43,10 @@ NEEDS = {
 }
 ABOUT = {
     "contract.md": "the shared data contract: sources, records and IDs, batches, files, statuses, images, industry packs. Read before the first project file.",
-    "workflow.md": "choosing a skill, the order of a translation project, the Figma and Excel handover, how to present a reply, pages of a drawn report. Read at the start or when several roles must work together.",
+    "workflow.md": "choosing a skill, the order of a translation project, the Figma and Excel handover, how to present a reply, pages of a drawn report. Read when several skills, roles or files work together, or to find the step.",
     "menu.md": "the list of functions with example prompts. Read when asked how to use this.",
     "evidence.md": "error severity, risk level of a string, the status table, rules when there is no human reviewer.",
-    "schemas.md": "required column names of every table. Read before reading or writing any file.",
+    "schemas.md": "column names of every table. Search it for the table in hand; do not read it whole.",
     "channels.md": "rules by channel (device display, mobile, web, voice) and the checks against real conditions.",
     "globalization.md": "locale, variables, printf, ICU, numbers, RTL, translation memory.",
     "lessons.md": "the learning loop from errors: collect recurring error patterns in `lessons.csv`, propose rules, wait for the user to accept.",
@@ -160,7 +160,8 @@ def build():
                 for name_ in it.split(":", 1)[1].split(","):
                     file_ = name_ if name_.endswith(".js") else name_ + ".py"
                     shutil.copy(SRC / "scripts" / file_, out / "scripts" / file_)
-                    listing.append("- " + SCRIPTS[name_])
+                    if not name_.startswith("test_"):              # tests are for whoever changes a script, not for a job
+                        listing.append("- " + SCRIPTS[name_])
                 continue
             p = ROOT.parent.parent / "contracts" if it == "contracts" else SRC / "refs" / it
             if p.is_dir():

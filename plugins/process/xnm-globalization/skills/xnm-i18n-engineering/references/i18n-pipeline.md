@@ -2,6 +2,8 @@
 
 The commands of `i18n_check.py` and the exit codes below were run on 2026-12-30. The workflow file is an example to be fitted, it has not run in your project. [P] is practice.
 
+**Contents:** What stops a change, and what only speaks · Old code: nothing new, then less · GitHub Actions · Beside it, the tools of the platform · In the running product · The way of a text · Rule for "on" · After the release · Who · Order for a team that starts today
+
 ## What stops a change, and what only speaks
 | Stop | Say | Only watch |
 |---|---|---|

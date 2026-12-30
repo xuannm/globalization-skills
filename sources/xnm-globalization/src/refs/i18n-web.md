@@ -2,6 +2,8 @@
 
 Run on 2026-12-30 with Node 22 (CLDR 48), react-intl 13, i18next 27, FormatJS CLI 7. Sources at the end. The library of the project stays; these are the patterns, not a reason to change it.
 
+**Contents:** Text and sentence (I18-01, I18-02) · Plural (I18-03) · Numbers, dates, money, lists (I18-04) · Which language, on the server · Page and direction (I18-06, I18-14) · Order, cutting, days (I18-11, I18-12, I18-13) · Room · In the pipeline · Sources
+
 ## Text and sentence (I18-01, I18-02)
 ```tsx
 // before

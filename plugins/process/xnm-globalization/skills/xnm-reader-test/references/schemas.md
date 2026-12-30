@@ -1,6 +1,22 @@
 # Table columns
 
+Look up only the table in hand: search this file for its name in bold, such as `**Terms**`. Its values stand on the same line or in the points below it.
+
 Every table is a UTF-8 CSV with BOM and a header row with exactly the names below. Keep the column names so other skills can read the file. Columns may be added at the end; none may be removed or renamed. `Key` is the stable code of one position (project + String ID + occurrence + channel + variant); the same `Key` serves every locale, and the `Locale` column tells them apart. IDs stay as text.
+
+**Contents:**
+
+| Section | Tables |
+| --- | --- |
+| Source intake | Sources, Context, ContextAudit, SourceCheck, Exceptions |
+| Terminology and benchmark | Terms, Conflicts, MissingTerms, Benchmark, BenchmarkSummary, Golden |
+| Translation | Strings, Candidates, Blind, Back, Review, Translations, ReviewQueue, Options, Decisions, Progress, Lessons, Work, TM, Reuse |
+| Auditing an existing translation | SemanticDiff, FormatChecks, Findings, Sample, Quality, Read, Faults, Retest, Coverage |
+| Design | Delta, FitMatrix |
+| Markets, readers, shared causes | Culture, MarketDesign, ReaderTest, Causes |
+| Consistency, change, release | Consistency, Diff, Impact, Blockers, Approvals, ChangeLog |
+| Measuring the pipeline | Pairs, EvalReport, SeededResult |
+| Between teams | files between teams |
 
 ## Source intake
 - **Sources**: `Source, Type, Version, Scope_Read, Scope_Unread, Access, Note`

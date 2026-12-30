@@ -5,6 +5,8 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 
 **Why this locale:** interfaces are written in Modern Standard Arabic in every Arab country, so wording, grammar and marks below hold for all. Countries differ in digits, separators, month names, calendar and money. Saudi Arabia has the most of these to get right: Eastern digits in CLDR, two calendars, a currency symbol of its own. The table "Other Arab countries" says what to change for the Emirates, Egypt and Morocco. [C for the formats, J for the choice]
 
+**Contents:** Form of address and sentence form · By kind of text · Spelling and punctuation · Numbers, units, time · Number and noun · Other Arab countries · Wording · Signs of a translated text · Points easily missed when translating into Arabic · Ask a native speaker · What the scripts apply for this locale
+
 ## Form of address and sentence form
 - Modern Standard Arabic, no dialect, plain words. [G2 for formal texts, J]
 - Verbs, adjectives and "you" show the gender of the reader. Do not take the masculine for granted: rephrase. `في حال عدم رضاك`, not `إذا لم تكن راضيًا`. [G] The endings `ـك` and `ـتَ/ـتِ` look the same for both without vowel signs: `حسابك`, `طلبك` are safe. [L]

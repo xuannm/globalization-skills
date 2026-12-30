@@ -4,6 +4,8 @@ Versions have three numbers: the last for corrections, the middle for new skills
 
 ## Not released yet
 
+- **Results for their reader:** every skill gives the conclusion first, then the evidence, what has to be decided and by whom, and what to do next. Who decides, who translates and who builds get another order and length, never another finding.
+- **Less to read for the same work:** a skill looks up the table it needs in the list of columns instead of reading all of them, long reference files begin with their contents, and tests of the scripts no longer stand in the list of files. No rule, check or language was taken out.
 - **Working with other skill libraries:** the entry skill recognises another entry skill that is installed, hands over a part once, takes the result back and gives one answer: the same problem stands in it once, a contradiction stays visible, approvals come only from people. The library still works alone.
 - **A short menu in Claude Code:** only `xnm-glob` and the commands are listed. The other skills work as before: Claude loads them when a request needs them, or when you name one in your sentence. Typing a slash and the name of such a skill no longer starts it.
 - **Commands by task:** `xnm-set-up-terms`, `xnm-prepare-screens`, `xnm-compare-markets` and `xnm-before-launch` join `xnm-translate` and `xnm-check-translations`.
