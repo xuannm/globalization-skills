@@ -1536,6 +1536,12 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "level": "ADVICE",
     "basis": "ASSISTANT",
     "text": "Avoid \"supporter\", \"digital\" for numérique, \"sauver\" for enregistrer."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"avec succès\" in every message, a passive with \"par\", \"votre\" before every noun, \"cela\" for \"this\" as subject."
    }
   ],
   "ja": [
@@ -1901,7 +1907,7 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: \"seu/sua\" everywhere, passive with \"foi\", gerund in Portugal."
+    "text": "Signs of a translation: \"seu/sua\" everywhere, passive with \"foi\", gerund in Portugal. Before: A foto foi excluída pelo administrador. After: O administrador excluiu a foto."
    }
   ],
   "pt-BR": [
@@ -1940,22 +1946,178 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "text": "، ؛ ؟ instead of , ; ?"
    },
    {
-    "topic": "digits",
-    "level": "RULE",
-    "basis": "STANDARD",
-    "text": "One set of digits: 123 or ١٢٣, by region."
-   },
-   {
     "topic": "mixed",
     "level": "ADVICE",
     "basis": "STANDARD",
     "text": "Latin names, numbers with units and variables may jump: look at the picture, isolate variables."
    },
    {
+    "topic": "digits",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "One set of digits in a text: 123 or ١٢٣, by country (CLDR: Eastern in Saudi Arabia and Egypt, Western in the Emirates and Morocco); a version beside a Latin name keeps 123."
+   },
+   {
+    "topic": "space",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "No space before ، ؛ ؟, one after."
+   },
+   {
+    "topic": "letters",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Arabic ي and ك, not the Persian ی and ک that look alike."
+   },
+   {
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: تم + verbal noun in every sentence, قم بـ before a verb."
+    "text": "Signs of a translation: تم + verbal noun in every sentence, من قبل for \"by\", قم بـ before a verb, بنجاح for \"successfully\"."
+   }
+  ],
+  "fa": [
+   {
+    "topic": "address",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "شما with the plural verb, or no pronoun; one form in the product."
+   },
+   {
+    "topic": "letters",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "ی U+06CC and ک U+06A9, not the Arabic ي ى ك."
+   },
+   {
+    "topic": "digits",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "۰ to ۹ (U+06F0 to U+06F9), not the Arabic ٤٥٦; one set in a text; a version beside a Latin name may keep 123."
+   },
+   {
+    "topic": "halfspace",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "می, نمی and ها stand apart with the half space (U+200C): می‌شود, عکس‌ها; no full space."
+   },
+   {
+    "topic": "marks",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "، ؛ ؟ instead of , ; ? and « » as quotation marks."
+   },
+   {
+    "topic": "number",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "The noun stays singular after a number."
+   },
+   {
+    "topic": "calendar",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Dates in the Persian calendar; name the calendar where another is meant."
+   },
+   {
+    "topic": "mixed",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Latin names, signs and variables may jump: look at the picture, isolate variables."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: توسط for every \"by\", می‌باشد for است, با موفقیت for \"successfully\"."
+   }
+  ],
+  "he": [
+   {
+    "topic": "gender",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Wording without the gender of the reader: verbal noun on buttons (שמירה), infinitive in questions (למחוק?); plural before masculine; no בחר/י."
+   },
+   {
+    "topic": "agreement",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "States and numbers agree with their noun; branches one, two, other; שני and שתי before a noun."
+   },
+   {
+    "topic": "niqqud",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "No vowel signs in running text; full spelling after the rules of the Academy of 2017."
+   },
+   {
+    "topic": "prefix",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "ב ל מ ה ו ש כ take a hyphen before Latin letters, digits and variables."
+   },
+   {
+    "topic": "mixed",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Digits 0 to 9 run left to right; Latin names and variables may jump: look at the picture, isolate variables."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: על ידי for every \"by\", בהצלחה for \"successfully\", זה for \"this\" as subject."
+   }
+  ],
+  "ur": [
+   {
+    "topic": "address",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "آپ with the polite verb: کریں, not کرو."
+   },
+   {
+    "topic": "letters",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "ی ک ہ (U+06CC, U+06A9, U+06C1), not the Arabic ي ى ك ه."
+   },
+   {
+    "topic": "digits",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "0 to 9 in Pakistan; never the Arabic ٤٥٦; one set in a text."
+   },
+   {
+    "topic": "marks",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "۔ ، ؛ ؟ instead of . , ; ?"
+   },
+   {
+    "topic": "font",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Nastaliq needs much more space between lines; Naskh is the same text in another font."
+   },
+   {
+    "topic": "agreement",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Verbs, adjectives and کا کے کی follow gender and number of the noun, not of a variable."
+   },
+   {
+    "topic": "mixed",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Latin names and variables may jump: look at the picture, isolate variables."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: کے ذریعے for every \"by\", کامیابی سے for \"successfully\", یہ for \"this\" as subject."
    }
   ],
   "script:Arab": [
@@ -2037,7 +2199,7 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: \"succesvol\" for every success, \"alstublieft\" in instructions, \"u kunt\" before every verb."
+    "text": "Signs of a translation: \"succesvol\" for every success, \"alstublieft\" in instructions, \"u kunt\" before every verb. Before: Het bestand is succesvol opgeslagen. After: Bestand opgeslagen."
    }
   ],
   "ru": [
@@ -2087,7 +2249,7 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: является, Ваш before every noun, chains of nouns in the genitive, успешно in every message."
+    "text": "Signs of a translation: является, Ваш before every noun, chains of nouns in the genitive, успешно in every message. Before: Ваш файл был успешно сохранён. After: Файл сохранён."
    }
   ],
   "hi": [
@@ -2149,7 +2311,7 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: द्वारा for every \"by\", कृपया in every sentence, a passive for every message."
+    "text": "Signs of a translation: द्वारा for every \"by\", कृपया in every sentence, a passive for every message. Before: फ़ाइल व्यवस्थापक द्वारा हटाई गई. After: व्यवस्थापक ने फ़ाइल हटाई."
    }
   ],
   "fi": [
@@ -2199,7 +2361,7 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: sinun before every noun, toimesta for \"by\", onnistuneesti in every message."
+    "text": "Signs of a translation: sinun before every noun, toimesta for \"by\", onnistuneesti in every message. Before: Tiedosto poistettiin käyttäjän toimesta. After: Käyttäjä poisti tiedoston."
    }
   ],
   "it": [
@@ -2299,7 +2461,7 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: \"s strani\" for \"by\", \"uspešno\" in every message, possessives before every noun."
+    "text": "Signs of a translation: \"s strani\" for \"by\", \"uspešno\" in every message, possessives before every noun. Before: Datoteka je bila uspešno shranjena. After: Datoteka je shranjena."
    }
   ],
   "uz": [
@@ -2349,7 +2511,7 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: tomonidan for every \"by\", muvaffaqiyatli in every message, Russian words where an Uzbek one is usual."
+    "text": "Signs of a translation: tomonidan for every \"by\", muvaffaqiyatli in every message, Russian words where an Uzbek one is usual. Before: Fayl administrator tomonidan oʻchirildi. After: Administrator faylni oʻchirdi."
    }
   ],
   "hr": [
@@ -2399,7 +2561,7 @@ Do not write "people in X like ...". Write what is unusual, uncertain or known, 
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: \"od strane\" for \"by\", \"uspješno\" in every message, \"vaš\" before every noun."
+    "text": "Signs of a translation: \"od strane\" for \"by\", \"uspješno\" in every message, \"vaš\" before every noun. Before: Datoteka je uspješno spremljena. After: Datoteka je spremljena."
    }
   ],
   "fr-CA": [
@@ -2526,7 +2688,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Trust: Run the seeded error set and report the catch rate.
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
-Detailed guidance ships for de-DE, en-GB, en-US, es-ES, fr-CA, fr-FR, id-ID, it-IT, ja-JP, ko-KR, th-TH, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
+Detailed guidance ships for ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, id-ID, it-IT, ja-JP, ko-KR, th-TH, ur-PK, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
 
 ---
 
@@ -2560,7 +2722,7 @@ Every part may be said in a sentence, given as `name=value`, or stand in the pro
 4. A name without a region stays without one: `es`, `pt`, `ar`. Ask for the region only where it changes the text.
 
 ## What is known about a language
-`references/languages.json` holds short general guidance in layers (all languages, language, script, region) for ar, de, en, es, fi, fr, fr-CA, hi, hr, id, it, ja, ko, nl, pt, ru, sl, th, uz, vi, zh. `python scripts/l10n_language.py show hr` prints what holds and where from; `look translations.csv` lists places to look at. RULE: a breach is a fault. ADVICE: a reason to look. Basis: STANDARD, GUIDE or ASSISTANT; **no speaker has confirmed any line**. The locale packs in the translation skills go further for fourteen locales. The project's sheet Languages goes before all of it, and a locked line of the brand before a narrower one.
+`references/languages.json` holds short general guidance in layers (all languages, language, script, region) for ar, de, en, es, fa, fi, fr, fr-CA, he, hi, hr, id, it, ja, ko, nl, pt, ru, sl, th, ur, uz, vi, zh. `python scripts/l10n_language.py show hr` prints what holds and where from; `look translations.csv` lists places to look at. RULE: a breach is a fault. ADVICE: a reason to look. Basis: STANDARD, GUIDE or ASSISTANT; **no speaker has confirmed any line**. The locale packs in the translation skills go further for eighteen locales. The project's sheet Languages goes before all of it, and a locked line of the brand before a narrower one.
 
 Any other language works as well: `l10n_language.py add sw-KE --out Languages.csv` gives a table of proposals to correct, in Excel, without a change of code. Drafts never wait for it; say that the language is not described.
 
@@ -5856,14 +6018,14 @@ S_ONLY, T_ONLY = {a for a, b in zip(HANS, HANT_) if a != b}, {b for a, b in zip(
 W = lambda pattern, flags=re.I: re.compile(pattern, flags)
 LOOK = {
     "en": [("plural", W(r"(?<![\d.,:/-])(?<!version )(?<!step )(?<!level )(?<!day )1 (?:files|items|photos|messages|days|minutes|hours|devices|users|people|accounts|orders)\b|(?<![\d.,])(?:[2-9]|[1-9]\d+) (?:file|item|photo|message|minute|device|user|account)(?=$|[.!?]| (?:deleted|selected|left|remaining|added|saved|found|failed|copied|moved)\b)|\b[a-z]+\(s\)", re.I), "number and noun do not agree"), ("translationese", W(r"\bsuccessfully\b|\bkindly\b"), "\"successfully\" or \"kindly\"")],
-    "vi": [("plural", W(r"(?<![\w.,])\d+ (?:các|những)\b(?! phút)|\w\(s\)", 0), "a plural mark after a number, or (s)"), ("passive", W(r"\bđược\b[^.!?]{1,40}\bbởi\b"), "\"được ... bởi\""), ("person", W(r"\b(?:của )?bạn\b[^.!?]*\bcủa bạn\b"), "\"bạn\" twice in one sentence"), ("translationese", W(r"\bmột cách\b"), "\"một cách\""), ("space", W(r" [?!:;](?=\s|$)"), "a space before the mark")],
+    "vi": [("plural", W(r"(?<![\w.,])\d+ (?:các|những)\b(?! phút)|\w\(s\)", 0), "a plural mark after a number, or (s)"), ("passive", W(r"\bđược\b[^.!?]{1,40}\bbởi\b"), "\"được ... bởi\""), ("person", W(r"\b(?:của )?bạn\b[^.!?]*\bcủa bạn\b"), "\"bạn\" twice in one sentence"), ("translationese", W(r"\bmột cách\b"), "\"một cách\""), ("translationese", W(r"\bchắc chắn rằng bạn\b"), "\"chắc chắn rằng bạn\""), ("space", W(r" [?!:;](?=\s|$)"), "a space before the mark")],
     "de": [("compound", W(r"\b(?:Software|Benutzer|Konto|System|Passwort|Online|Daten|Service) (?:Update|Name|Einstellungen|Fehler|Center|Konto|Shop|Sicherung)\b", 0), "a compound in two words"), ("invitation", W(r"^(?:Finden|Starten|Machen|Beginnen|Schauen|Gehen) wir\b[^?]*[.!]?$"), "\"... wir\" as an invitation"), ("nouns", W(r"(?:\w+ung(?:en)?\b[^.!?]*){3}"), "three nouns with -ung"), ("quotes", W(r"[\"”][^\"”“„]+[\"”]"), "other quotation marks than „ “"),
            ("email", W(r"\b[Ee]mails?\b(?![@.])|\bEmail(?=-)", 0), "Email without its hyphen"), ("space", W(r"\d%(?!-|ig)"), "no space before %"), ("translationese", W(r"\berfolgreich (?:gespeichert|gelöscht|aktualisiert|geändert|hinzugefügt|gesendet|erstellt|entfernt|installiert)\b|\bmacht Sinn\b|\bWillkommen zu\b"), "\"erfolgreich\", \"macht Sinn\" or \"Willkommen zu\"")],
-    "fr": [("anglicism", W(r"\bsauver (?:les|vos|le|la)\b|\bdigital(?:e|es|aux)?\b|\bsupporter (?:le|la|les) (?:format|fichier|langue)"), "a word taken from English"), ("space", W(r"[^\s\u00a0\u202f?!][;!?]"), "no space before the mark")],
+    "fr": [("translationese", W(r"\bavec succès\b"), "\"avec succès\""), ("anglicism", W(r"\bsauver (?:les|vos|le|la)\b|\bdigital(?:e|es|aux)?\b|\bsupporter (?:le|la|les) (?:format|fichier|langue)"), "a word taken from English"), ("space", W(r"[^\s\u00a0\u202f?!][;!?]"), "no space before the mark")],
     "fr-CA": [("space", W(r"[\s\u00a0\u202f][;!?](?=\s|$)"), "a space before ; ! or ?, which Canada does not use")],
     "ja": [("person", W("あなた"), "あなた"), ("width", W("[\uff61-\uff9f]"), "half-width katakana"), ("width", W("[０-９Ａ-Ｚａ-ｚ]", 0), "full-width letters or digits"), ("marks", W("[ぁ-んァ-ヶ一-龠][,.!?](?:\\s|$)"), "a Western mark after Japanese"), ("translationese", W("することができます"), "することができます: できます is often enough"), ("kana", W("出来(?:る|ます|ません|ない|た)|下さい|(?:する|した|の)(?:時は|事が|為に)"), "a helping word in kanji")],
-    "ko": [("person", W("당신"), "당신"), ("particle", W(r"\}(?:은|는|이|가|을|를|과|와|로|으로)(?=\s|$)"), "a particle that depends on the variable before it"), ("translationese", W("에 의해"), "에 의해"), ("translationese", W("되어(?:지|진|집|졌)"), "되어지다, a passive made twice"), ("dependent", W("[할될볼갈올쓸열알킬낼줄을]수 ?(?:있|없)"), "수 without the space before it")],
-    "zh": [("marks", W("[一-龠][,!?;:](?:\\s|$|[一-龠])"), "a Western mark after Chinese"), ("marks", W("[一-龠] +[一-龠]"), "a space between characters"), ("translationese", W("进行(?:了)?[一-龠]{2}|進行(?:了)?[一-龠]{2}"), "进行 before a verb"), ("ellipsis", W(r"[一-龠](?:\.{3}|。{2,})"), "three full stops as an ellipsis"), ("quotes", W("[一-龠]\"|\"[一-龠]"), "straight quotation marks")],
+    "ko": [("person", W("당신"), "당신"), ("particle", W(r"\}(?:은|는|이|가|을|를|과|와|로|으로)(?=\s|$)"), "a particle that depends on the variable before it"), ("translationese", W("에 의해"), "에 의해"), ("translationese", W("성공적으로"), "성공적으로"), ("translationese", W("되어(?:지|진|집|졌)"), "되어지다, a passive made twice"), ("dependent", W("[할될볼갈올쓸열알킬낼줄을]수 ?(?:있|없)"), "수 without the space before it")],
+    "zh": [("marks", W("[一-龠][,!?;:](?:\\s|$|[一-龠])"), "a Western mark after Chinese"), ("marks", W("[一-龠] +[一-龠]"), "a space between characters"), ("translationese", W("进行(?:了)?[一-龠]{2}|進行(?:了)?[一-龠]{2}"), "进行 before a verb"), ("translationese", W("[当當][^，。]{1,20}的[时時]候"), "当……的时候 for \"when\""), ("ellipsis", W(r"[一-龠](?:\.{3}|。{2,})"), "three full stops as an ellipsis"), ("quotes", W("[一-龠]\"|\"[一-龠]"), "straight quotation marks")],
     "th": [("clusters", W("(?:^|\\s)[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]|[\u0e48-\u0e4b]{2}"), "a mark without its consonant, or twice"), ("space", W("[\u0e00-\u0e7f]{2}\\.$"), "a full stop at the end"), ("translationese", W("ทำการ"), "ทำการ before a verb"), ("person", W("มัน"), "มัน for a thing")],
     "id": [("person", W(r"\banda\b", 0), "anda without a capital"), ("plural", W(r"\b\d+ (\w+)-\1\b"), "a doubled noun after a number"), ("di", W(r"\bdi (?:hapus|simpan|unduh|unggah|kirim|batalkan|perbarui|tambahkan|pasang|aktifkan|nonaktifkan|ubah|pilih|buat)\b|\bdi(?:sini|sana|situ|mana)\b"), "di split from its verb, or joined to a place"), ("translationese", W(r"\bberhasil di\w+"), "\"berhasil\" before the verb")],
     "es": [("marks", W(r"^[^¿]*\?"), "no ¿ before the question"), ("marks", W(r"^[^¡]*!"), "no ¡ before the exclamation"), ("capitals", W(r"(?<=\w )(?:Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo|Enero|Febrero|Marzo|Abril|Mayo|Junio|Julio|Agosto|Septiembre|Octubre|Noviembre|Diciembre)\b", 0), "a weekday or month with a capital"), ("translationese", W(r"\bcon éxito\b|\bexitosamente\b"), "\"con éxito\" or \"exitosamente\"")],
@@ -5877,13 +6039,21 @@ LOOK = {
     "hr": [("translationese", W(r"\bod strane\b"), "\"od strane\""), ("words", W(r"\b(?:hiljad\w*|opšt\w*|fajl\w*)\b"), "a word of a neighbouring language")],
     "uz": [("letters", W(r"[og]['`\u2018\u2019](?=\w|\b|\s|$)"), "o\u02bb or g\u02bb written with another sign"), ("number", W(r"\b\d+ (?:ta )?[^\W\d_]+lar(?!\w)"), "a plural after a number"), ("case", W(r"\}(?:ni|ga|da|dan|ning)(?!\w)"), "an ending on a variable"), ("translationese", W(r"\btomonidan\b"), "\"tomonidan\"")],
     "pt": [("translationese", W(r"\bcom sucesso\b"), "\"com sucesso\"")],
-    "ar": [("marks", W("[\u0621-\u064a]\\s?[,;?]"), ", ; or ? instead of ، ؛ ؟"), ("translationese", W("(?:^|\\s)(?:قم|قومي) ب"), "قم بـ before a verb"), ("shaping", W("\u0640{2}"), "stretched letters")],
+    "ar": [("marks", W("[\u0621-\u064a]\\s?[,;?]"), ", ; or ? instead of ، ؛ ؟"), ("space", W("[\u0621-\u064a]\\s+[\u060c\u061b\u061f]"), "a space before the mark"), ("letters", W("[\u06cc\u06a9\u06c1\u06be]"), "a Persian or Urdu letter that looks like an Arabic one"),
+           ("translationese", W("(?:^|\\s)(?:قم|قومي) ب"), "قم بـ before a verb"), ("translationese", W("(?:^|\\s)تمت? [^.\u060c\u061b\u061f]{1,40} من قبل(?=\\s)"), "تم ... من قبل"), ("translationese", W("[\u0621-\u0652] بنجاح(?=$|[\\s.!])"), "بنجاح"), ("translationese", W("الخاصة? ب(?:ك|كم)(?![\u0621-\u064a])"), "الخاص بك for a possessive"), ("shaping", W("\u0640{2}"), "stretched letters")],
+    "fa": [("marks", W("[\u0621-\u064a\u0671-\u06d3]\\s?[,;?]"), ", ; or ? instead of ، ؛ ؟"), ("letters", W("[\u064a\u0649\u0643]"), "Arabic ي, ى or ك instead of ی or ک"), ("digits", W("[\u0660-\u0669]"), "Arabic digits instead of ۰ to ۹"),
+           ("halfspace", W("(?:^|\\s)ن?می (?=[\u0621-\u064a\u0671-\u06d3])|[\u0621-\u064a\u0671-\u06d3] (?:ها|های|هایی|ترین)(?=$|[\\s.\u060c\u061b\u061f!])"), "a full space inside of a word: the half space (U+200C) is missing"), ("halfspace", W("(?:^|\\s)ن?می(?:خواه|شو|توان|کن|باش)"), "می joined to its verb: the half space (U+200C) is missing"),
+           ("translationese", W("(?:^|\\s)توسط(?=\\s)"), "توسط"), ("translationese", W("می\u200c?باشد"), "می‌باشد"), ("translationese", W("با موفقیت"), "با موفقیت"), ("shaping", W("\u0640{2}"), "stretched letters")],
+    "ur": [("marks", W("[\u0621-\u064a\u0671-\u06d3]\\s?[,;?]|[\u0621-\u064a\u0671-\u06d3]\\.(?=\\s|$)"), ". , ; or ? instead of ۔ ، ؛ ؟"), ("letters", W("[\u064a\u0649\u0643\u0647]"), "Arabic ي, ى, ك or ه instead of ی, ک or ہ"), ("digits", W("[\u0660-\u0669]"), "digits of the Arabic set"),
+           ("address", W("(?:^|\\s)کرو(?=$|[\\s۔!])"), "کرو, the familiar command"), ("translationese", W("کامیابی سے"), "کامیابی سے"), ("shaping", W("\u0640{2}"), "stretched letters")],
+    "he": [("gender", W("[א-ת]/(?:י|ת|ה|ים|ות|נה)(?![א-ת])"), "two genders with a slash"), ("gender", W("(?<![א-ת])ש?אתה(?![א-ת])"), "אתה: the reader is taken for a man"), ("niqqud", W("(?:[\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c7][^\u05b0-\u05bd]{0,3}){4}"), "vowel signs in running text"),
+           ("prefix", W("(?<![א-ת\"״׳'])[בלמהוכש](?=[a-z])"), "a prefix right before Latin letters"), ("agreement", W("(?<![\\d.,:/-])1 [א-ת]{2,}(?:ים|ות)(?![א-ת])"), "a plural after 1"), ("translationese", W("על[ \u05be-]ידי"), "על ידי"), ("translationese", W("[א-ת] בהצלחה"), "בהצלחה")],
 }
 WORDS = {"zh-Hans": "軟體|資訊|預設|登入|網路|登陆|缺省|信箱", "zh-Hant": "软件|信息|默认|视频|登陸", "zh-TW": "軟件|默認|視頻|屏幕|打印|網絡", "en-GB": r"\b(?:color|favorite|center|canceled|canceling|gray|zip code)s?\b", "en-US": r"\b(?:colour|favourite|centre|behaviour|catalogue|postcode)s?\b", "pt-BR": r"\becrã\b|\bficheiros?\b|\butilizador|\btelemóvel\b|\bpalavra-passe\b", "pt-PT": r"\btela\b|\barquivos?\b|\busuári[oa]s?\b|\bcelular\b", "es-ES": r"\bcomputadora\b|\bcelular\b", "es-MX": r"\bordenador\b|\bmóvil\b|\bvosotros\b"}
 # forms of address and speech levels: more than one of them across the texts is a drift
 ADDRESS = {"de": {"du": r"\b(?:du|dich|dir|dein\w*)\b", "Sie": r"(?<!^)(?<![.!?] )\b(?:Sie|Ihnen|Ihr\w*)\b"}, "fr": {"tu": r"\b(?:tu|toi|ton|ta|tes)\b", "vous": r"\b(?:vous|votre|vos)\b"}, "es": {"tú": r"\b(?:tú|tu|tus|contigo)\b", "usted": r"\b(?:usted|ustedes|su cuenta)\b"}, "vi": {"bạn": r"\bbạn\b", "quý khách": r"\bquý khách\b"}, "id": {"Anda": r"\bAnda\b", "kamu": r"\bkamu\b"}, "zh": {"你": "你", "您": "您"},
            "ja": {"です/ます": "(?:です|ます|ません|ました)(?:。|$)", "だ/である": "(?:である|だ|だった)(?:。|$)"}, "ko": {"합니다": r"(?:니다|십시오)[.!?]?$", "해요": r"(?:해요|세요|어요|아요|예요|이에요)[.!?]?$"}, "nl": {"je": r"\b(?:je|jij|jouw|jou)\b", "u": r"\b(?:u|uw)\b"}, "ru": {"вы": r"(?<!\w)(?:вы|вас|вам|ваш\w*)(?!\w)", "ты": r"(?<!\w)(?:ты|тебя|тебе|тво[йяёеи]\w*)(?!\w)"}, "hi": {"आप": "(?:^|\\s)(?:आप|आपक[ाेी])(?=\\s|$)", "तुम": "(?:^|\\s)(?:तुम|तुम्हार[ाेी])(?=\\s|$)"}, "fi": {"sinä": r"\b(?:sinä|sinun|sinua|sinulle)\b", "te": r"\b(?:te|teidän|teitä|teille)\b"}, "it": {"tu": r"\b(?:tu|tuo|tua|tuoi|tue|ti)\b", "Lei": r"(?<!^)(?<![.!?] )\b(?:Lei|Suo|Sua|Suoi|Sue|Le)\b"}, "sl": {"vi": r"\b(?:vi|vas|vam|vaš\w*)\b", "ti": r"\b(?:tvoj\w*|tebi|tebe)\b"}, "hr": {"vi": r"\b(?:vi|vas|vam|vaš\w*)\b", "ti": r"\b(?:tvoj\w*|tebi|tebe)\b"}, "uz": {"siz": r"\b(?:siz|sizning|sizga)\b", "sen": r"\b(?:sen|sening|senga)\b"}, "pt": {"você": r"\bvocê\b", "tu": r"\b(?:tu|teu|tua|teus|tuas)\b"},
-           "ar": {}, "th": {"โปรด": "โปรด", "กรุณา": "กรุณา"}, "en": {"-ise, -our": r"\b\w+(?:ise|ised|ising|isation)\b|\bcolour|\bcentre\b", "-ize, -or": r"\b\w+(?:ize|ized|izing|ization)\b|\bcolor\b|\bcenter\b"}}
+           "ar": {}, "fa": {"شما": "(?:^|\\s)شما(?=$|[\\s.،؟])", "تو": "(?:^|\\s)تو(?=$|[\\s.،؟])"}, "ur": {"آپ": "(?:^|\\s)آپ(?=$|[\\s۔،؟])", "تم": "(?:^|\\s)(?:تم|تمہیں|تمہار[اےی])(?=$|[\\s۔،؟])"}, "he": {"שלך": "(?<![א-ת])(?:שלך|לך)(?![א-ת])", "שלכם": "(?<![א-ת])(?:שלכם|לכם)(?![א-ת])"}, "th": {"โปรด": "โปรด", "กรุณา": "กรุณา"}, "en": {"-ise, -our": r"\b\w+(?:ise|ised|ising|isation)\b|\bcolour|\bcentre\b", "-ize, -or": r"\b\w+(?:ize|ized|izing|ization)\b|\bcolor\b|\bcenter\b"}}
 SAME = r"\b(?:rise|wise|otherwise|exercise|advise|surprise|promise|size|prize|raise|noise|precise|advertise)\w*\b"
 
 
@@ -5909,8 +6079,10 @@ def look(text, locale, held=None):
         out.append((level("quotes"), "quotes", "“ ” instead of 「 」"))
     if lang == "uz" and script != "Cyrl" and re.search("[\u0400-\u04ff]", clean) or script == "Cyrl" and lang == "uz" and re.search("[a-z]{3}", clean):
         out.append(("RULE", "script", "letters of the other script"))
-    if lang == "ar" and re.search("[\u0660-\u0669]", clean) and re.search("[0-9]", clean):
-        out.append((level("digits"), "digits", "two sets of digits"))
+    if script == "Arab":
+        own = re.sub(r"[A-Za-z][\w.+-]*(?: \d[\d.]*)?", " ", clean)                    # a name, with its version: Bluetooth 5, H2O
+        if re.search("[\u0660-\u0669\u06f0-\u06f9]", own) and re.search("[0-9]", own):
+            out.append((level("digits"), "digits", "two sets of digits"))
     return out
 
 
@@ -6717,7 +6889,8 @@ ALIASES = {"traditional chinese": "zh-Hant", "simplified chinese": "zh-Hans", "t
 SCRIPT = {("zh", "TW"): "Hant", ("zh", "HK"): "Hant", ("zh", "MO"): "Hant", ("zh", "CN"): "Hans", ("zh", "SG"): "Hans", ("zh", "MY"): "Hans", ("sr", ""): "", ("pa", "PK"): "Arab"}
 RTL_LANG, RTL_SCRIPT = {"ar", "he", "fa", "ur", "yi", "ps", "sd", "ug", "dv", "ckb", "syr"}, {"Arab", "Hebr", "Thaa", "Syrc", "Nkoo", "Adlm"}
 PACKS = {"fr-FR": "pack", "fr-CA": "pack"}                # references/locales/ of the translation skills
-PACKS.update({x: "pack with the basis of each line, not confirmed by a native speaker" for x in "vi-VN en-US en-GB de-DE ja-JP ko-KR zh-CN zh-TW es-ES it-IT id-ID th-TH".split()})
+PACKS.update({x: "pack with the basis of each line, not confirmed by a native speaker" for x in "vi-VN en-US en-GB de-DE ja-JP ko-KR zh-CN zh-TW es-ES it-IT id-ID th-TH ar-SA he-IL fa-IR ur-PK".split()})
+NEAR = {x: ("ar-SA", "pack ar-SA with its table for other Arab countries, not confirmed by a native speaker") for x in ("ar", "ar-AE", "ar-EG", "ar-MA")}      # one pack that names the differences of these
 MEASURED = {"fr-FR": "90 seeded cases", "vi-VN": "80 seeded cases, not confirmed by a native speaker"}
 STATES = ("active", "disabled", "removed")
 DONE = {"APPROVED": "approved", "AI_CHECKED": "checked by AI", "CHECKED": "checked, not independent", "DRAFT": "waiting for checks", "PENDING_REVIEW": "waiting for a person", "BLOCKED": "blocked"}
@@ -6857,7 +7030,8 @@ def effective(data, tag):
     rows.append(("decimal", conv or "not known", "CLDR 48, in qa_check.py" if conv else ""))
     for kind, table in (("plural", qa.CARDINAL), ("ordinal", qa.ORDINAL)):
         rows.append((kind, sorted(table[lang]) + ["other"] if lang in table else "not known", "CLDR 48, in qa_check.py" if lang in table else ""))
-    given = {k: (v, "guidance of the language, references/locales/%s.md" % tag) for k, v in (("guidance", PACKS.get(tag)),) if v}
+    near = NEAR.get(tag, (tag, ""))
+    given = {k: (v, "guidance of the language, references/locales/%s.md" % near[0]) for k, v in (("guidance", PACKS.get(tag) or near[1]),) if v}
     rows += [(k, v, w) for k, (v, w) in given.items()] or [("guidance", "none", "")]
     for k, v, part in qa.project_rules(data, tag):
         rows = [r for r in rows if r[0] != k] + [(k, v, "project, %s" % part)]
@@ -6869,7 +7043,7 @@ def maturity(data, tag):
     x, lang = entry(data, tag) or {}, tag.split("-")[0]
     rules = {r[0] for r in effective(data, tag) if str(r[2]).startswith("project")}
     checks = ["variables, tags, numbers, units, length, terms"] + (["plural"] if lang in qa.CARDINAL or "plural" in rules else []) + (["spacing"] if lang in ("fr", "vi") or rules & {"no_space_before", "nbsp_before"} else [])
-    return {"recognised": lang in NAMES or qa.convention(tag) is not None, "guidance": PACKS.get(tag, "none"), "automatic checks": ", ".join(checks),
+    return {"recognised": lang in NAMES or qa.convention(tag) is not None, "guidance": PACKS.get(tag) or NEAR.get(tag, ("", "none"))[1], "automatic checks": ", ".join(checks),
             "measured": MEASURED.get(tag, "no"), "confirmed by a native speaker": x.get("confirmed_by", "no"), "approved for the project": x.get("approved_by", "no")}
 
 
@@ -10337,6 +10511,7 @@ def _numbers(text, locale="en", conv=None):
 
 
 def _units(text):
+    text = re.sub("(?<=\\d) ?\u066a", "%", text)                                     # the Arabic percent sign is the same unit
     found = Counter(m.group(3) for m in UNIT_AFTER_NUM.finditer(text))
     found.update(m.group(1) for m in UNIT_AFTER_VAR.finditer(text))
     return found

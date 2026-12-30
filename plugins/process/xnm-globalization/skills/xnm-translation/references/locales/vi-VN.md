@@ -50,7 +50,19 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - Foreign technical words are written in their original form, not respelled. [S] Usual ones stay: `Wi-Fi`, `Bluetooth`, `email`, `OK`. [G for OK, J]
 
 ## Signs of a translated text
-`một cách` before an adjective · `sự`, `việc` before a verb that could stand alone · `các` for every plural · `của bạn` after every noun · `điều này`, `nó` for "this" and "it" · `được … bởi` [G] · `có thể` for every "can" and "may" · `Bạn có chắc chắn rằng` · `vui lòng` in each line · the condition behind the consequence. [J except where marked]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| một cách before an adjective | Tệp được lưu một cách tự động | Tệp được lưu tự động |
+| sự, việc where a verb stands alone | Việc xóa ảnh không thể thực hiện | Không xóa được ảnh |
+| các for every plural | Chọn các ảnh để xóa các ảnh đó | Chọn ảnh cần xóa |
+| của bạn after every noun | Nhập mật khẩu của bạn cho tài khoản của bạn | Nhập mật khẩu tài khoản |
+| điều này, nó for "this" and "it" | Điều này sẽ dừng việc tải xuống | Quá trình tải xuống sẽ dừng |
+| được … bởi [G] | Ảnh đã được xóa bởi quản trị viên | Quản trị viên đã xóa ảnh |
+| the whole English question | Bạn có chắc chắn rằng bạn muốn đăng xuất không? | Đăng xuất? |
+| "successfully" | Ứng dụng đã được cập nhật một cách thành công | Đã cập nhật ứng dụng |
+| the condition at the end | Kiểm tra kết nối nếu không lưu được | Nếu không lưu được, hãy kiểm tra kết nối |
+
+`các` is right where all of a known group are meant. `được` is right for what is good for the reader: `được miễn phí`. `thành công` is usual after a payment or a registration. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating from English
 - `tải` alone does not say whether something is downloaded or uploaded. Write `Tải xuống` or `Tải lên`. [L]

@@ -204,7 +204,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Trust: Run the seeded error set and report the catch rate.
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
-Detailed guidance ships for de-DE, en-GB, en-US, es-ES, fr-CA, fr-FR, id-ID, it-IT, ja-JP, ko-KR, th-TH, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
+Detailed guidance ships for ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, id-ID, it-IT, ja-JP, ko-KR, th-TH, ur-PK, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
 
 ---
 
@@ -752,7 +752,8 @@ ALIASES = {"traditional chinese": "zh-Hant", "simplified chinese": "zh-Hans", "t
 SCRIPT = {("zh", "TW"): "Hant", ("zh", "HK"): "Hant", ("zh", "MO"): "Hant", ("zh", "CN"): "Hans", ("zh", "SG"): "Hans", ("zh", "MY"): "Hans", ("sr", ""): "", ("pa", "PK"): "Arab"}
 RTL_LANG, RTL_SCRIPT = {"ar", "he", "fa", "ur", "yi", "ps", "sd", "ug", "dv", "ckb", "syr"}, {"Arab", "Hebr", "Thaa", "Syrc", "Nkoo", "Adlm"}
 PACKS = {"fr-FR": "pack", "fr-CA": "pack"}                # references/locales/ of the translation skills
-PACKS.update({x: "pack with the basis of each line, not confirmed by a native speaker" for x in "vi-VN en-US en-GB de-DE ja-JP ko-KR zh-CN zh-TW es-ES it-IT id-ID th-TH".split()})
+PACKS.update({x: "pack with the basis of each line, not confirmed by a native speaker" for x in "vi-VN en-US en-GB de-DE ja-JP ko-KR zh-CN zh-TW es-ES it-IT id-ID th-TH ar-SA he-IL fa-IR ur-PK".split()})
+NEAR = {x: ("ar-SA", "pack ar-SA with its table for other Arab countries, not confirmed by a native speaker") for x in ("ar", "ar-AE", "ar-EG", "ar-MA")}      # one pack that names the differences of these
 MEASURED = {"fr-FR": "90 seeded cases", "vi-VN": "80 seeded cases, not confirmed by a native speaker"}
 STATES = ("active", "disabled", "removed")
 DONE = {"APPROVED": "approved", "AI_CHECKED": "checked by AI", "CHECKED": "checked, not independent", "DRAFT": "waiting for checks", "PENDING_REVIEW": "waiting for a person", "BLOCKED": "blocked"}
@@ -892,7 +893,8 @@ def effective(data, tag):
     rows.append(("decimal", conv or "not known", "CLDR 48, in qa_check.py" if conv else ""))
     for kind, table in (("plural", qa.CARDINAL), ("ordinal", qa.ORDINAL)):
         rows.append((kind, sorted(table[lang]) + ["other"] if lang in table else "not known", "CLDR 48, in qa_check.py" if lang in table else ""))
-    given = {k: (v, "guidance of the language, references/locales/%s.md" % tag) for k, v in (("guidance", PACKS.get(tag)),) if v}
+    near = NEAR.get(tag, (tag, ""))
+    given = {k: (v, "guidance of the language, references/locales/%s.md" % near[0]) for k, v in (("guidance", PACKS.get(tag) or near[1]),) if v}
     rows += [(k, v, w) for k, (v, w) in given.items()] or [("guidance", "none", "")]
     for k, v, part in qa.project_rules(data, tag):
         rows = [r for r in rows if r[0] != k] + [(k, v, "project, %s" % part)]
@@ -904,7 +906,7 @@ def maturity(data, tag):
     x, lang = entry(data, tag) or {}, tag.split("-")[0]
     rules = {r[0] for r in effective(data, tag) if str(r[2]).startswith("project")}
     checks = ["variables, tags, numbers, units, length, terms"] + (["plural"] if lang in qa.CARDINAL or "plural" in rules else []) + (["spacing"] if lang in ("fr", "vi") or rules & {"no_space_before", "nbsp_before"} else [])
-    return {"recognised": lang in NAMES or qa.convention(tag) is not None, "guidance": PACKS.get(tag, "none"), "automatic checks": ", ".join(checks),
+    return {"recognised": lang in NAMES or qa.convention(tag) is not None, "guidance": PACKS.get(tag) or NEAR.get(tag, ("", "none"))[1], "automatic checks": ", ".join(checks),
             "measured": MEASURED.get(tag, "no"), "confirmed by a native speaker": x.get("confirmed_by", "no"), "approved for the project": x.get("approved_by", "no")}
 
 
@@ -3130,6 +3132,7 @@ def _numbers(text, locale="en", conv=None):
 
 
 def _units(text):
+    text = re.sub("(?<=\\d) ?\u066a", "%", text)                                     # the Arabic percent sign is the same unit
     found = Counter(m.group(3) for m in UNIT_AFTER_NUM.finditer(text))
     found.update(m.group(1) for m in UNIT_AFTER_VAR.finditer(text))
     return found

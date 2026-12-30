@@ -52,7 +52,18 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - Prefer the Persian plural `ها` to Arabic ones for new words: `فایل‌ها`. [J]
 
 ## Signs of a translated text
-`توسط` for every "by" · `می‌باشد` and `گردید` for plain `است` and `شد` · `با موفقیت` for "successfully" · `آیا مطمئن هستید که می‌خواهید` for every short question · `این` for "this" as subject · `یک` for every English "a" · a plural after a number · `شما` in every sentence. [J]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| توسط for "by" | پرونده توسط مدیر حذف شد | مدیر پرونده را حذف کرد |
+| می‌باشد for است | حساب شما فعال می‌باشد | حساب شما فعال است |
+| گردید for شد | تنظیمات ذخیره گردید | تنظیمات ذخیره شد |
+| با موفقیت for "successfully" | برنامه با موفقیت به‌روز شد | برنامه به‌روز شد |
+| the whole English question | آیا مطمئن هستید که می‌خواهید خارج شوید؟ | خارج می‌شوید؟ |
+| یک for "a" | یک رمز عبور وارد کنید | رمز عبور را وارد کنید |
+| "this" as subject | این بارگیری را متوقف خواهد کرد | بارگیری متوقف می‌شود |
+| a plural after a number | ۵ پیام‌ها | ۵ پیام |
+
+`یک` is right where it means the number one or "some". The long question fits where the loss is great. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into Persian
 - Not every tool keeps the half space: compare the file after export and import. [J] It must not be the place where a line breaks. [L]

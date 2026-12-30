@@ -39,7 +39,7 @@
 ## Lessons and locale packs
 
 When `lessons.csv` exists, move its `ACCEPTED` rows into Terms or the locale pack per references/lessons.md, and record `APPLIED`.
-- Build a locale pack for each project locale from `references/locales/_template.md` if none exists, based on the writing guidelines and checklists provided, with the mark of its basis on each line and the table by kind of text. Fourteen packs ship; take one over only for its own region, and let the guidelines of the project win.
+- Build a locale pack for each project locale from `references/locales/_template.md` if none exists, based on the writing guidelines and checklists provided, with the mark of its basis on each line and the table by kind of text. Eighteen packs ship; take one over only for its own region (ar-SA also names what changes for the Emirates, Egypt and Morocco), and let the guidelines of the project win.
 - A native speaker is asked only for lines marked [J], beginning with "Ask a native speaker" at the end of the pack. Lines with a source are not put to a vote.
 - A pack holds for its own region. `fr-FR.md` is no default for another French-speaking market or another language.
 - Check the concept list and Terms themselves for internal consistency: one concept must not use two different roots within the same locale.
@@ -78,7 +78,7 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/channels.md`: rules by channel (device display, mobile, web, voice) and the checks against real conditions.
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/lessons.md`: the learning loop from errors: collect recurring error patterns in `lessons.csv`, propose rules, wait for the user to accept.
-- `references/locales/`: one pack for each locale (de-DE, en-GB, en-US, es-ES, fr-CA, fr-FR, id-ID, it-IT, ja-JP, ko-KR, th-TH, vi-VN, zh-CN, zh-TW): address, wording by kind of text with good and weak examples, marks, numbers, signs of a translated text, what the scripts check. Read the pack of the language in hand and no other. `_template.md` explains the marks of the lines and serves for a new locale.
+- `references/locales/`: one pack for each locale (ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, id-ID, it-IT, ja-JP, ko-KR, th-TH, ur-PK, vi-VN, zh-CN, zh-TW): address, wording by kind of text with good and weak examples, marks, numbers, signs of a translated text with before and after, what the scripts check. Read the pack of the language in hand and no other. `_template.md` explains the marks of the lines and serves for a new locale.
 - `scripts/l10n_memory.py` finds earlier translations and says what each still needs.
 - `scripts/l10n_project.py` keeps the languages of a project and lists what is left to do for each.
 - `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.
@@ -265,6 +265,115 @@ When the same text fails in two languages or more, its cause is mostly not in an
 
 ---
 
+## File: `references/locales/ar-SA.md`
+
+# ar-SA locale pack (Saudi Arabia, with what changes for other Arab countries)
+
+Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78. **[S]** W3C, Arabic and Persian Layout Requirements, https://www.w3.org/TR/alreq/. **[S2]** Saudi Council of Ministers on the calendar, as reported by the Saudi Gazette, https://saudigazette.com.sa/article/637258. **[S3]** Rule for the riyal symbol, as reported by Arabian Business, https://www.arabianbusiness.com/industries/banking-finance/saudi-arabia-announces-new-rules-for-use-of-riyal-symbol. **[G]** Proton, guidance for Arabic, https://localize.proton.me/t/guidance-for-arabic/3339. **[G2]** Unbabel, language guidelines Arabic, https://help.unbabel.com/hc/en-us/articles/360008930373-Language-Guidelines-Arabic. **[G3]** Arabic texts of Firefox and GNOME: what products do, no rule. All read December 2026. The Arabic guide of Mozilla was read and not used: its examples are Swahili.
+
+**Why this locale:** interfaces are written in Modern Standard Arabic in every Arab country, so wording, grammar and marks below hold for all. Countries differ in digits, separators, month names, calendar and money. Saudi Arabia has the most of these to get right: Eastern digits in CLDR, two calendars, a currency symbol of its own. The table "Other Arab countries" says what to change for the Emirates, Egypt and Morocco. [C for the formats, J for the choice]
+
+## Form of address and sentence form
+- Modern Standard Arabic, no dialect, plain words. [G2 for formal texts, J]
+- Verbs, adjectives and "you" show the gender of the reader. Do not take the masculine for granted: rephrase. `في حال عدم رضاك`, not `إذا لم تكن راضيًا`. [G] The endings `ـك` and `ـتَ/ـتِ` look the same for both without vowel signs: `حسابك`, `طلبك` are safe. [L]
+- Buttons, two schools: verbal noun, `حفظ`, `حذف`, `نسخ الرابط` [G], which addresses nobody; or the imperative, `احفظ`, `ألغِ` [G3], which is masculine. Verbal noun unless the project says otherwise; never both in one product. [J]
+- Titles and settings: verbal noun or noun, with the article where the thing is known: `إدارة الحساب`, `الإشعارات`. [G for the verbal noun, J]
+- Instructions: `يُرجى` with the verbal noun is neutral: `يُرجى إدخال كلمة المرور`. Leave "please" out where the English is only a habit. [G, J]
+- States: participle or adjective, `متصل`, `غير مفعّل`; running: `جارٍ` with the verbal noun. [G for جارٍ, L] The state agrees with its noun: `الشبكة متصلة`, `الجهاز متصل`. One ID for several nouns: `HOLD`, and suggest splitting it. [L]
+
+## By kind of text
+| Kind | Source | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | Save changes | حفظ التغييرات | قم بحفظ التغييرات | قم بـ adds nothing and is masculine |
+| State | Off | غير مفعّل | إيقاف | names the action, not the state |
+| Progress | Downloading… | جارٍ التنزيل… | تنزيل… | reads as the button; جارٍ shows that it runs [G] |
+| Error | Couldn't save. Check your connection. | تعذّر الحفظ. يُرجى التحقق من الاتصال بالإنترنت. | فشل في الحفظ. تحقق من اتصالك. | no word for word "failed" [G]; the imperative is masculine |
+| Warning | This permanently deletes your account. | سيُحذف حسابك نهائيًا ولن تمكن استعادته. | هذا يقوم بحذف حسابك بشكل دائم. | the consequence first; no "this", no بشكل |
+| Form help | At least 8 characters | ٨ أحرف على الأقل | على الأقل ٨ حرف | after 3 to 10 the noun is plural |
+| Question | Delete 3 photos? | هل تريد حذف ٣ صور؟ | حذف ٣ صورة? | plural after 3; Arabic question mark |
+| Notification | Your order has shipped | تم شحن طلبك | تم شحن طلبك من قبلنا | no "by us" after a passive |
+
+## Spelling and punctuation
+- `،` `؛` `؟`, no space before them, one after. Full stop, colon and exclamation mark as in English. [G2 for ، and ؟ and the space, L]
+- No full stop on titles, buttons and noun phrases such as `خطأ غير معروف`. [G]
+- Quotation marks: " " [G] or “ ” [G2] or « » [L]. One form in the project.
+- In a list `و` stands before every item but the first: `A وB وC` [C]; no comma before `و` or `أو` [G].
+- Hamza and dots are spelling, not decoration: `إ أ آ` are not `ا`; `ة` is not `ه`; `ي` is not `ى`. `إعدادات`, not `اعدادات`. [L]
+- Vowel signs only where a word would be misread: `يُحذف`, `جارٍ`, `تعذّر`. [G2 that they are usually left out, L]
+- No italics [S names no such style; L], no spacing between letters: joined letters are stretched, not spaced [S]. Tatweel `ـ` is not typed to fill a line. [J]
+- `&` becomes `و` unless it belongs to a name. [G]
+
+## Numbers, units, time
+- **Digits**: CLDR formats ar-SA with Eastern digits: `١٬٢٣٤٬٥٦٧٫٥`, `٨٠٪`, `٢١٫٥°م`, `٢١٫٥ كغم`. [C] Many products in the Gulf use 0 to 9. [J] The project decides once, for all screens; the two sets never mix in one text. [G2]
+- Separators belong to the digits: `٫` and `٬` with Eastern digits, `.` and `,` with Western ones. [S, C]
+- **Percent**: CLDR writes the sign after the number, `80%`; the guide [G2] writes `%100`, sign on the left. Let the formatter write it, do not place it by hand.
+- **Money**: `١٬٢٥٠٫٠٠ ر.س.` [C]. The riyal symbol of 2025 stands to the left of the number with a space between. [S3] Fonts may lack it: look at the picture, keep `ر.س.` as the way out. [J]
+- **Calendar**: official periods are counted in the Gregorian calendar, except where religious law or a rule names the Hijri one. [S2] CLDR 48 formats ar-SA in the Gregorian calendar, `٢١ ديسمبر ٢٠٢٦` [C]; older systems may give Hijri dates, so set the calendar in the code [L]. Hijri beside it: `١٢ رجب ١٤٤٨ هـ`. [C]
+- `٢١/١٢/٢٠٢٦`, `٢:٣٠ م`, with `ص` and `م`. [C] Names of days and months are not shortened. [G]
+- Digits inside a number run left to right. [S] A range is safer in words: `من ١٠ إلى ٢٠ سبتمبر`. [G]
+
+## Number and noun
+Six branches: zero, one, two, few (3 to 10), many (11 to 99), other (100 and more). [C]
+
+| Branch | Text for "files" | Note |
+|---|---|---|
+| zero | لا توجد ملفات | a sentence, not "0" |
+| one | ملف واحد | the word, without a digit |
+| two | ملفان | the dual; after a verbal noun `ملفين` |
+| few | {count} ملفات | plural |
+| many | {count} ملفًا | singular with tanwin |
+| other | {count} ملف | singular |
+
+[C for the branches; G for writing 1 and 2 in words; L for the forms] The number itself is mostly shown as a digit, so the reversed gender of 3 to 10 shows only when it is written in words: `ثلاث صور`, `ثلاثة ملفات`. [G2]
+
+## Other Arab countries
+| | Saudi Arabia ar-SA | Emirates ar-AE | Egypt ar-EG | Morocco ar-MA |
+|---|---|---|---|---|
+| Digits | ١٢٣ | 123 | ١٢٣ | 123 |
+| Number | ١٬٢٣٤٫٥ | 1,234.5 | ١٬٢٣٤٫٥ | 1.234,5 |
+| Money | ١٬٢٥٠٫٠٠ ر.س. | 1,250.00 د.إ. | ١٬٢٥٠٫٠٠ ج.م. | 1.250,00 د.م. |
+| December | ديسمبر | ديسمبر | ديسمبر | دجنبر |
+| Clock | ٢:٣٠ م | 2:30 م | ٢:٣٠ م | 14:30 |
+
+All of it [C]. For these three countries the rest of this pack holds, with this table instead of the section above. The good examples then take the digits of the country. Iraq, Syria, Lebanon and Jordan have other month names (`كانون الأول`): ask CLDR. [L] One product for all countries: tag it `ar`, CLDR gives Western digits. [C]
+
+## Wording
+- Names of products stay in Latin letters; well known loan words in Arabic letters: `بلوتوث`, `إنترنت`. Follow the glossary for the rest. [J]
+- One word for one thing: `تنزيل` or `تحميل` for download; `تحميل` is also used for upload and for loading, so `تنزيل` is clearer. [J]
+- `الإعدادات`, `الحساب`, `كلمة المرور`, `تسجيل الدخول`. [J]
+- Shortened words only where room is short. [G]
+
+## Signs of a translated text
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| قم بـ or يقوم بـ before a verbal noun | قم بإدخال كلمة المرور | يُرجى إدخال كلمة المرور |
+| من قبل for "by" | تم حذف الملف من قبل المدير | حذف المدير الملف |
+| بنجاح for "successfully" [G] | تم تحديث التطبيق بنجاح | تم تحديث التطبيق |
+| بشكل with an adjective for an adverb | يُحفظ الملف بشكل تلقائي | يُحفظ الملف تلقائيًا |
+| أنت where the verb says it [G] | أنت تستطيع تغيير اللغة | يمكنك تغيير اللغة |
+| the noun first, as in English | الاتصال انقطع | انقطع الاتصال |
+| "this" as subject | هذا سوف يوقف التنزيل | سيتوقف التنزيل |
+| the possessive split with خاص بـ | الحساب الخاص بك | حسابك |
+
+`تم` alone is usual in notifications; it is a sign only when every sentence starts with it. A noun first is right in a title and for contrast. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
+
+## Points easily missed when translating into Arabic
+- A variable does not tell its gender: `{name} أضاف` is masculine. Put a noun that is known before it: `المستخدم {name}`, or use the verbal noun: `إضافة من {name}`. [L]
+- `الـ`, `بـ`, `لـ`, `و` join the next word. Before a variable or a Latin name put a noun: `في تطبيق {name}`, not `بـ{name}`. [L, J]
+- Latin names, versions, telephone numbers and paths jump inside an Arabic line: isolate each variable (`<bdi>`, U+2068 and U+2069) and look at the picture. [L; how: W3C, https://www.w3.org/International/articles/inline-bidi-markup/]
+- Opening brackets are typed as opening brackets; the system turns them. [L]
+- Letters reach further up and down than Latin ones: more space between lines, and signs above letters must not be cut. [S]
+- "Left" and "right" in the source: does the text mean the mirrored place or a real direction? [L]
+
+## Ask a native speaker
+Eastern or Western digits for this product; verbal noun or imperative on buttons; `تم` or a passive verb in notifications; loan words among the central terms; the riyal symbol or `ر.س.`.
+
+## What the scripts apply for this locale
+`qa_check.py`: numbers in both sets of digits, the six plural branches, decimal comma for Morocco. `l10n_language.py look`: `, ; ?` after an Arabic letter, a space before `،` or `؟`, Persian letters that look like Arabic ones, two sets of digits, stretched letters, `قم بـ`, `تم … من قبل`, `بنجاح`. `screen_fit.py`: spaced letters, mixed direction. Gender, hamza and the order in the line are read by a person or an assistant.
+
+---
+
 ## File: `references/locales/de-DE.md`
 
 # de-DE locale pack (Germany)
@@ -316,7 +425,18 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - Austria and Switzerland are packs of their own. Known differences: de-AT writes `€ 1.250,00` and `Jänner`; de-CH writes `1’234.50`, `80%`, never ß. [C for formats, L for words]
 
 ## Signs of a translated text
-`erfolgreich` before every participle · `Lassen Sie uns` · `Ihr` before every noun · `Willkommen zu` for "welcome to" (`Willkommen bei`) · `macht Sinn` for "makes sense" (`ist sinnvoll`) [J] · `einmal` for "once" in the sense of "as soon as" (`sobald`) [L] · passive with `durch` or `von` naming the program.
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| erfolgreich before a participle | Die App wurde erfolgreich aktualisiert. | Die App ist aktualisiert. |
+| "let us" as an invitation | Lassen Sie uns beginnen | Los geht’s |
+| "welcome to" | Willkommen zu Ihrem Konto | Willkommen in Ihrem Konto |
+| "make sense" [J] | Das macht Sinn, wenn Sie reisen. | Das ist sinnvoll, wenn Sie reisen. |
+| "once" as einmal [L] | Einmal gespeichert, erscheint die Datei hier. | Sobald die Datei gespeichert ist, erscheint sie hier. |
+| a passive that names who did it | Die Datei wurde vom Administrator gelöscht. | Der Administrator hat die Datei gelöscht. |
+| nouns instead of verbs | Eine Aktualisierung der Seite durchführen | Seite aktualisieren |
+| "in order to" and "you can" in a chain | Um Ihren Namen ändern zu können, können Sie hier tippen. | Tippen Sie hier, um Ihren Namen zu ändern. |
+
+`erfolgreich` is right where success is the news: `erfolgreich abgeschlossene Bestellungen`. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into German
 - Articles, adjectives and pronouns depend on gender and case. Before a variable write a noun that carries them: `Datei „{name}“ löschen?`, `im Ordner „{folder}“`. No article or ending on the variable itself. [L]
@@ -370,6 +490,17 @@ Holds what differs from `en-US.md`; everything not named here applies as there. 
 ## Wording
 `postcode`, `mobile`, `basket`, `lift`, `flat`, `autumn`, `car park`, not zip code, cell phone, cart, elevator, apartment, fall, parking lot. [L; `basket` against `cart` J]
 
+## Signs of a translated text
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| the English of the US pack, unchanged | Your file has been successfully saved. | File saved |
+| "actual" for "current" [L] | See the actual version | See the current version |
+| "until" for "by" [L] | Pay until Friday to avoid a fee. | Pay by Friday to avoid a fee. |
+| "make a photo" [L] | Make a photo of your card | Take a photo of your card |
+| a US date inside a UK sentence [L] | Closed on December 25th, 2026 | Closed on 25 December 2026 |
+
+The other signs stand in `en-US.md` and hold here too. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
+
 ## Ask a native speaker
 Politeness in errors and requests; whether an American phrase in the source should stay for a worldwide brand.
 
@@ -417,11 +548,18 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - `2:30 PM`. [C] Never convert units or values on your own.
 
 ## Signs of a translated text
-- Missing or wrong article: "Open file" as a sentence in help text, "the Wi-Fi settings of phone". [L]
-- `Successfully` before every verb, `please` in every line, `kindly`. [J]
-- Nouns instead of verbs: "perform the deletion of", "make a check". Write `delete`, `check`. [J]
-- Present perfect for a date in the past: "has been sent yesterday". Write `was sent yesterday`. [L]
-- "Allows to do": write `lets you do`. "Informations", "softwares", "equipments": no plural. [L]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| "successfully", "please", "kindly" everywhere [J] | Your file has been successfully saved. | File saved |
+| a noun for the verb [J] | Perform the deletion of the photo | Delete the photo |
+| an article missing or wrong [L] | Open Wi-Fi settings of phone. | Open the phone’s Wi-Fi settings. |
+| present perfect with a past date [L] | The code has been sent yesterday. | The code was sent yesterday. |
+| "allows to do" [L] | This option allows to change the name. | This option lets you change the name. |
+| a plural that does not exist [L] | Download informations | Download information |
+| the condition with its commas from elsewhere [J] | In case of you lose the connection, please retry. | If you lose the connection, try again. |
+| "the" and "of" chains [J] | The change of the password of the account | Change the account password |
+
+"Please" is right where the product asks a favour or is at fault. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into English
 - The source may leave out the subject, number or tense (Vietnamese, Japanese, Korean, Chinese). English has to name them: take them from the context, or ask. Never invent an actor.
@@ -482,7 +620,18 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - Spanish word before a loanword that is not needed. [G2] `internet` in small letters; `wifi`. [L]
 
 ## Signs of a translated text
-`ser` with participle for every passive (`se` is shorter: `Se ha guardado`) · `su` or `tu` before every noun · `por favor` in every request · `con éxito`, `exitosamente` · a gerund as a title [G] · `aplicar para`, `asumir` for "apply for", "assume" · capital letters in each word. [J except where marked]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| ser with participle for a passive | El archivo ha sido guardado. | Se ha guardado el archivo. |
+| con éxito, exitosamente | La aplicación se ha actualizado con éxito. | La aplicación se ha actualizado. |
+| por favor in every request | Por favor, introduce tu contraseña. | Introduce tu contraseña. |
+| "your" before every noun | Protege tu teléfono con tu huella | Protege el teléfono con la huella |
+| a gerund as a title [G] | Cambiando la contraseña | Cambiar la contraseña |
+| a false friend | Aplicar para una cuenta | Solicitar una cuenta |
+| capitals in each word | Ajustes De La Cuenta | Ajustes de la cuenta |
+| "this" as subject | Esto borrará tus fotos. | Se borrarán tus fotos. |
+
+`tu` is right where the thing could belong to somebody else. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into Spanish
 - Articles, adjectives and participles agree. Before a variable write a noun: `Se eliminará el archivo {name}`. [L]
@@ -494,6 +643,93 @@ tú or usted; one Spanish for all countries or several; tone of errors.
 
 ## What the scripts apply for this locale
 `qa_check.py`: numbers, plural branches. `l10n_language.py look`: missing `¿` `¡`, weekdays and months with a capital, words of the other side of the ocean, `con éxito`, no space before %; `drift`: tú and usted.
+
+---
+
+## File: `references/locales/fa-IR.md`
+
+# fa-IR locale pack (Iran)
+
+Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78, and its notes for Persian, https://cldr.unicode.org/translation/language-specific/persian. **[S]** Academy of Persian Language and Literature, دستور خط فارسی, edition of 1380 (2001), https://kelk.iaus.ac.ir/attachments/076_Dastoor.pdf. A newer edition exists and was not read: where the spelling of a word is in dispute, look there. **[S2]** W3C, Arabic and Persian Layout Requirements, https://www.w3.org/TR/alreq/. **[G]** Rules of the Persian teams of Mozilla and Ubuntu, https://wiki.mozilla.org/L10n:Teams:fa/Rules and https://wiki.ubuntu.com/PersianTranslationTeam/TeamRules. **[G2]** Persian HIG, a guide for Persian interfaces, https://github.com/shervinafshar/Persian-HIG. **[G3]** Persian texts of Firefox and GNOME: what products do, no rule. **[G4]** R. Ishida, Persian orthography notes, https://r12a.github.io/scripts/arab/pes. All read December 2026.
+
+## Form of address and sentence form
+- `شما` with the plural verb, `وارد کنید`; often the ending `ـتان` or no pronoun is enough. No `تو` unless the brand speaks so. [J]
+- Written language, not spoken: `است`, `می‌خواهید`, not `ـه`, `می‌خواین`. [J]
+- No grammatical gender: `او` is he and she. [L]
+- Buttons: verbal noun or infinitive, `حذف`, `ذخیره`, `بستن`, `تغییر نام`. [G3] No command in the familiar form. [J]
+- Instructions: polite plural command, `گذرواژه را وارد کنید`. [J]
+- States: adjective or participle, `خاموش`, `متصل`, `ذخیره شد`; running: `در حال` with the noun. [L]
+- The verb comes last, the object that is known takes `را`. [L]
+
+## By kind of text
+| Kind | Source | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | Save changes | ذخیرهٔ تغییرات | تغییرات را ذخیره کن | a command in the familiar form |
+| State | Off | خاموش | خاموش کردن | the infinitive names the action |
+| Progress | Downloading… | در حال بارگیری… | بارگیری کردن… | an infinitive does not say that it runs |
+| Error | Couldn't save. Check your connection. | ذخیره نشد. اتصال اینترنت را بررسی کنید. | عملیات ذخیره‌سازی با شکست مواجه گردید. | a chain of nouns, and no help |
+| Warning | This permanently deletes your account. | حساب شما برای همیشه حذف می‌شود و قابل بازیابی نیست. | این حساب شما را به طور دائمی حذف خواهد کرد. | "this" reads as "this account" |
+| Form help | At least 8 characters | دست‌کم ۸ نویسه | حداقل ۸ شخصیت | شخصیت is a figure in a story |
+| Question | Delete 3 photos? | ۳ عکس حذف شود؟ | آیا ۳ عکس‌ها را حذف می‌کنید؟ | singular after a number |
+| Notification | Your order has shipped | سفارش شما ارسال شد | سفارش شما توسط ما ارسال گردید | no "by us" after a passive; گردید is office language |
+
+## Spelling and punctuation
+- **Half space** (ZWNJ, U+200C) inside a word whose parts are not joined: `می‌خواهم`, `نمی‌شود`, `کتاب‌ها`, `خانه‌ها`. A full space is a fault, `می خواهم`; so is joining, `میخواهم`. [G; S that می stands apart from its verb]
+- `ها`: joined or with the half space, `کتابها` or `کتاب‌ها`; after a silent `ه` always apart. [S] In an interface the half space everywhere: one form, easy to search. [J]
+- `تر` and `ترین` apart with the half space, `بزرگ‌تر`; fixed: `بهتر`, `بیشتر`, `کمتر`. [S]
+- `به` apart from its noun: `به شما`. [S]
+- After a silent `ه` the link to the next word is written `هٔ`: `ذخیرهٔ تغییرات`, `پوشهٔ من`. [G4] `ه‌ی` is also seen; one form in the project. [L]
+- **Letters**: `ی` U+06CC and `ک` U+06A9, never the Arabic `ي` and `ك`: they look alike and break search and sorting. [C, G4]
+- `،` `؛` `؟`; full stop, colon and exclamation mark as in English. Quotation marks `« »`. [G4] No space before a mark, one after. [L]
+- No italics: the style does not exist and is hardly seen. Underlining cuts dots: avoid it. [G2] No spacing between letters. [S2]
+
+## Numbers, units, time
+- Digits `۰۱۲۳۴۵۶۷۸۹` U+06F0 to U+06F9, not the Arabic `٤٥٦`: 4, 5 and 6 have another shape. [C, G4] `۱٬۲۳۴٬۵۶۷٫۵` with `٬` and `٫`, not a slash or a comma. [C]
+- Codes, versions and what people type in Latin stay in Latin digits: `Bluetooth 5`. [J] Fields accept Persian, Arabic and Latin digits. [J]
+- `۸۰٪`, `۲۱٫۵ کیلوگرم`, `۲۱٫۵°C`. [C]
+- **Calendar**: Persian: `۳۰ آذر ۱۴۰۵`, `۱۴۰۵/۹/۳۰` for 21 December 2026. [C] A Gregorian date needs its name or month: `۲۱ دسامبر ۲۰۲۶`. [L] Week starts on Saturday. [L]
+- `۱۴:۳۰`. [C]
+- **Money**: CLDR writes `ریال ۱٬۲۵۰`. [C] People count in `تومان`, ten rials. Name the unit at every amount and never convert without the team. [L]
+- A list: `A، B، و C`. [C]
+
+## Number and noun
+- Branches one (0 and 1) and other. [C] The noun stays singular after a number: `۱ عکس`, `۳ عکس`. [L] So both branches are mostly the same text; keep both.
+- Without a number the plural stands: `عکس‌ها`. [L]
+
+## Wording
+- Persian words where people use them, `رایانه`, `پرونده`, `گذرواژه`, or the usual loan word, `کامپیوتر`, `فایل`, `رمز عبور`: both are found, even in one product [G3]. The glossary decides, one word for one thing. [J]
+- Prefer the Persian plural `ها` to Arabic ones for new words: `فایل‌ها`. [J]
+
+## Signs of a translated text
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| توسط for "by" | پرونده توسط مدیر حذف شد | مدیر پرونده را حذف کرد |
+| می‌باشد for است | حساب شما فعال می‌باشد | حساب شما فعال است |
+| گردید for شد | تنظیمات ذخیره گردید | تنظیمات ذخیره شد |
+| با موفقیت for "successfully" | برنامه با موفقیت به‌روز شد | برنامه به‌روز شد |
+| the whole English question | آیا مطمئن هستید که می‌خواهید خارج شوید؟ | خارج می‌شوید؟ |
+| یک for "a" | یک رمز عبور وارد کنید | رمز عبور را وارد کنید |
+| "this" as subject | این بارگیری را متوقف خواهد کرد | بارگیری متوقف می‌شود |
+| a plural after a number | ۵ پیام‌ها | ۵ پیام |
+
+`یک` is right where it means the number one or "some". The long question fits where the loss is great. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
+
+## Points easily missed when translating into Persian
+- Not every tool keeps the half space: compare the file after export and import. [J] It must not be the place where a line breaks. [L]
+- A variable ending in a vowel or a silent `ه` needs another link than one ending in a consonant: put a noun that is known before it: `پروندهٔ {name}`. [L]
+- Isolate variables and Latin names (`<bdi>`, U+2068 and U+2069) and look at the picture. [L; how: W3C, https://www.w3.org/International/articles/inline-bidi-markup/]
+- Persian digits run left to right and behave differently from Arabic ones beside signs: try `%`, `-`, `/` with real texts. [S2]
+- Persian looks smaller than Latin of the same size, 5 to 20 percent more is recommended, and needs more space between lines. [G2]
+- Diagrams and tables with numbers may run left to right in Iran: ask before mirroring. [G2]
+
+## Ask a native speaker
+Persian or loan word for central terms; `شما` or a closer tone; rial or toman; which numbers stay in Latin digits.
+
+## What the scripts apply for this locale
+`qa_check.py`: numbers in Persian digits, plural branches. `l10n_language.py look`: `, ; ?` after a Persian letter, Arabic `ي ك ى`, Arabic digits, two sets of digits, `می` and `ها` after a full space, common verbs joined to `می`, `توسط`, `می‌باشد`, `با موفقیت`; `drift`: `شما` and `تو`. `screen_fit.py`: spaced letters, mixed direction. Other compounds and the link `هٔ` are read.
+
+Dari in Afghanistan has other words and formats: this pack is not for fa-AF.
 
 ---
 
@@ -519,6 +755,16 @@ Following the spacing table of the Office québécois de la langue française:
 - Product terminology in Canada often differs from France. Do not reuse the fr-FR Terms; run xnm-competitor-benchmark with the brands' `.ca` sources and build separate Terms.
 - Prefer a French word over an English loanword, even where France uses the loanword: `courriel`, `stationnement`, `fin de semaine`.
 - Address the user as vous, as in fr-FR.
+
+## Signs of a translated text
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| a word taken from English | Sauver les changements | Enregistrer les modifications |
+| canceller for annuler | Canceller la commande | Annuler la commande |
+| "on" as sur | Vous êtes sur l’appel | Vous êtes en communication |
+| adresser un problème | Nous adressons ce problème. | Nous nous occupons de ce problème. |
+
+The other signs stand in `fr-FR.md` and hold here too. English is near in Canada, so words copied from it are the first thing to look for. Basis: [J]. A sign is a place to look, no fault by itself.
 
 ## What the QA script applies for this locale
 `scripts/qa_check.py` with `locale="fr-CA"`: flags and removes a space before `; ! ?`; requires a no-break space before `:`, inside `« »`, and between number and unit; does not warn about Canadian wording.
@@ -559,6 +805,20 @@ Applies to every channel unless the project's approved glossary or writing guide
 - Keep one word for one concept across the project. For example, once `recharge` is chosen, do not mix in `charge`.
 - Use an English loanword only when brands in France use it too (for example `Bluetooth`, `GPS`). Never leave an English word in place for lack of space.
 
+## Signs of a translated text
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| avec succès | Le fichier a été enregistré avec succès. | Fichier enregistré |
+| a passive with par | La photo a été supprimée par l’administrateur. | L’administrateur a supprimé la photo. |
+| "please" in every line | Veuillez s’il vous plaît saisir votre code. | Saisissez votre code. |
+| "your" before every noun | Entrez votre nom et votre prénom dans votre profil | Indiquez vos nom et prénom dans le profil |
+| the English question | Êtes-vous sûr de vouloir supprimer cette photo ? | Supprimer cette photo ? |
+| capitals in each word | Paramètres Du Compte | Paramètres du compte |
+| "this" as subject | Cela supprimera votre compte. | Votre compte sera supprimé. |
+| a chain of nouns for a verb | Effectuer la modification du mot de passe | Modifier le mot de passe |
+
+The long question fits where the loss is great. A passive with `par` is right where who did it is the news. Basis: [J], the capitals [L]. A sign is a place to look, no fault by itself.
+
 ## Points easily missed when translating from English
 - English compound nouns become prepositional phrases in French and get much longer. Check `Max_Chars` early.
 - A variable after an article or preposition may need elision (`de` to `d’`, `le` to `l’`). If the variable's value is not known in advance, rewrite so the variable does not follow these words, for example with a colon.
@@ -567,6 +827,90 @@ Applies to every channel unless the project's approved glossary or writing guide
 
 ## What the QA script applies for this locale
 `scripts/qa_check.py` with `locale="fr-FR"` checks and fixes spacing before punctuation, inside `« »`, and between number and unit; it warns about a decimal point, straight quotes and Canadian wording. When matching terminology, the script accepts common plural and feminine forms.
+
+---
+
+## File: `references/locales/he-IL.md`
+
+# he-IL locale pack (Israel)
+
+Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78. **[S]** Academy of the Hebrew Language, rules of full spelling of 2017, https://hebrew-academy.org.il/wp-content/uploads/klalei-haktiv-2017.pdf, and its page on hyphen and dash, https://hebrew-academy.org.il/wp-content/uploads/Newsletter-05.05.21.pdf. **[S2]** W3C, Hebrew Layout Requirements, a draft, https://www.w3.org/TR/2024/DNOTE-hebr-lreq-20240709. **[S3]** Israeli Ministry of Education, on numerals, https://meyda.education.gov.il/files/Pop/0files/ivrit_habaah_lashon/pedagogia/shem-mispar.pdf. **[G]** Unbabel, language guidelines Hebrew, https://help.unbabel.com/hc/en-us/articles/4413927494167-Language-Guidelines-Hebrew. **[G2]** How Google Israel reworked its Hebrew, told by one of the team, https://medium.com/@Kinneret/a-glimpse-into-google-israels-great-language-and-localization-update-project-9fa83f4489c9. **[G3]** Hebrew texts of Firefox and GNOME: what products do, no rule. All read December 2026.
+
+## Form of address and sentence form
+- Verbs, adjectives and pronouns show the gender of the reader. In this order: wording without gender; plural, `שלכם`, `בחרו`; masculine singular only where the rest sounds clumsy. [G, G2 for the order; the plural there for help pages]
+- `שלך` and `לך` are written the same for both. [L] Singular and plural address do not mix in one product. [J]
+- No slashes and dots for two genders in running text, `בחר/י`: hard to read, and read aloud badly. [J]
+- Buttons: verbal noun, `שמירה`, `ביטול`, `מחיקה`. [G, G3] Before its object it takes the joined form: `שמירת השינויים`, `מחיקת הקובץ`. [L]
+- Instructions without gender: `יש` or `אפשר` with the infinitive: `יש להזין סיסמה`. [J] Future forms as commands (`תלחץ`) are spoken language. [G]
+- "Please" is mostly left out. [G]
+- States: adjective or participle that agrees with its noun: `כבוי`, `המצלמה כבויה`, `מחובר`, `מחוברת`. One ID for several nouns: `HOLD`, and suggest splitting it. [L]
+
+## By kind of text
+| Kind | Source | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | Save changes | שמירת השינויים | שמור שינויים | a command to a man |
+| State | Off | כבוי | כיבוי | names the action, not the state |
+| Progress | Downloading… | מתבצעת הורדה… | מוריד… | "he downloads" |
+| Error | Couldn't save. Check your connection. | השמירה נכשלה. יש לבדוק את החיבור לאינטרנט. | נכשל לשמור. בדוק את החיבור שלך. | English construction, and a command to a man |
+| Warning | This permanently deletes your account. | החשבון יימחק לצמיתות ולא יהיה אפשר לשחזר אותו. | זה ימחק את החשבון שלך באופן קבוע. | the consequence; no "this" |
+| Form help | At least 8 characters | לפחות 8 תווים | לפחות 8 דמויות | דמות is a figure in a story |
+| Question | Delete 3 photos? | למחוק 3 תמונות? | האם אתה בטוח שאתה רוצה למחוק 3 תמונות? | the infinitive asks everybody, and is short |
+| Notification | Your order has shipped | ההזמנה שלך נשלחה | ההזמנה שלך נשלחה על ידינו | no "by us" after a passive |
+
+## Spelling and punctuation
+- Full spelling without vowel signs, after the rules of 2017: `תוכנית`, `כוח`, `צוהריים`, `עיתון`, `עניין`; yes: `מיסים`, `ליבי`. Not a mixture of old and new forms. [S]
+- Vowel signs only for a single word that would be misread. [S2 that everyday text has none, J]
+- `. , : ; ? !` as in English, no space before them. [S2 for the marks, L] Few exclamation marks. [G]
+- Hyphen joins without spaces, `שיתופי־פעולה`; dash separates with a space on both sides, `–`. [S] The hyphen of Hebrew is `־`; `-` is what most keyboards give. One of the two in the project. [J]
+- Shortened words: `עמ'` or `עמ׳`; words made of first letters: `צה"ל` or `צה״ל`, the mark before the last letter. [G for the straight form] The marks `׳` `״` are the right letters; one form in the project. In JSON and code `״` also avoids a broken string. [J]
+- Quotation marks: " " or “ ”, single ones inside. [S2]
+- No capitals; emphasis with weight, rarely slanted. [S2] Spacing between letters is known for emphasis in print [S2], but do not use it in an interface. [J]
+- `&` and `#` become words. [G]
+
+## Numbers, units, time
+- Digits 0 to 9: `1,234,567.5`, `80%`, `21.5°C`, `21.5 ק״ג`, `50 קמ״ש`. [C]
+- `1,250.00 ₪`: the amount first. [C, G]
+- `21.12.2026`, `21 בדצמבר 2026`, `14:30`. [C] The guide [G] writes `DD-MM-YYYY`; take the formatter.
+- A list: `A, B ו-C`. [C]
+- Week starts on Sunday. [L]
+
+## Number and noun
+- Branches one, two, other. [C] `קובץ אחד`, `שני קבצים`, `{count} קבצים`. After one: noun first, then the word. [L]
+- Two has its joined form before a noun: `שני קבצים`, `שתי תמונות`, not `שתיים תמונות`. [L] Several units have a dual: `שעתיים`, `יומיים`, `שבועיים`. [L]
+- Written in words, the number takes the gender of the noun, and its endings look reversed: `ארבע מחברות` feminine, `ארבעה שולחנות` masculine. Numbers that count nothing (codes, telephone numbers) are feminine: important for voice. [S3]
+- From 11 the noun may stay in the singular: `20 שנה` or `20 שנים`. [S3] One form in the project. [J]
+
+## Wording
+- A Hebrew word where people use one, the English word where that is better known: `לשונית` for tab stayed, "campaign" went back to the borrowed word. [G2] Ask what the readers say.
+- `הגדרות`, `חשבון`, `סיסמה`, `התחברות`. [J] Names of products in Latin letters. [J]
+
+## Signs of a translated text
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| אתה for a reader nobody knows | אם אתה רוצה לשנות את השפה | לשינוי השפה |
+| על ידי for "by" | הקובץ נמחק על ידי המנהל | המנהל מחק את הקובץ |
+| בהצלחה for "successfully" | האפליקציה עודכנה בהצלחה | האפליקציה עודכנה |
+| אנא before a request [G] | אנא הזן סיסמה | יש להזין סיסמה |
+| זה for "this" as subject | זה יעצור את ההורדה | ההורדה תיעצר |
+| באופן with an adjective | הקובץ נשמר באופן אוטומטי | הקובץ נשמר אוטומטית |
+| "be able" in every sentence | אתה יכול לשנות את השם | אפשר לשנות את השם |
+| "in order to" as three words | על מנת להמשיך, יש להתחבר | כדי להמשיך, יש להתחבר |
+
+`בהצלחה` as a wish is right. `על ידי` stands where who did it is the news and the active voice does not fit. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
+
+## Points easily missed when translating into Hebrew
+- `ב`, `ל`, `מ`, `ה`, `ו`, `ש`, `כ` join the next word. Before Latin letters, digits and variables they take a hyphen: `מ־{url}`. [G3] The article hides in `ב` and `ל`, so a variable cannot show it: put a noun that is known before it: `באתר {url}`. [L]
+- Isolate variables and Latin names (`<bdi>`, U+2068 and U+2069); a mark at the end after a Latin word jumps to the wrong side. [L; how: W3C, https://www.w3.org/International/articles/inline-bidi-markup/] Look at the picture.
+- Digits inside a number run left to right. [S2]
+- Hebrew is mostly shorter than English and looks smaller beside Latin capitals. [L for the first; Apple, Right to left, for the second]
+- "Left" and "right" in the source: the mirrored place or a real direction? [L]
+
+## Ask a native speaker
+Plural or wording without gender for this brand; which terms stay English; `־` or `-`; `׳ ״` or straight marks; whether `יש` with the infinitive sounds too official.
+
+## What the scripts apply for this locale
+`qa_check.py`: numbers, the plural branches one, two, other. `l10n_language.py look`: two genders with a slash, `אתה`, vowel signs in running text, a prefix right before Latin letters, a plural after 1, `על ידי`, `בהצלחה`; `drift`: `שלך` and `שלכם`. The gender of a verb form is not seen by a script: `שמור` can be a command or an adjective.
 
 ---
 
@@ -614,7 +958,17 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - Malaysian is another language in words and forms of address. Never reuse. [L]
 
 ## Signs of a translated text
-`adalah` for every "is" · doubled nouns for every plural · `Anda` in each clause · `ini akan` for "this will" · `telah berhasil` · `silakan` in each line · `untuk` before every verb. [J]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| adalah for every "is" | Kata sandi adalah salah | Kata sandi salah |
+| a doubled noun for every plural | Pilih foto-foto untuk dihapus | Pilih foto yang akan dihapus |
+| Anda in each clause | Jika Anda keluar, Anda harus masuk lagi. | Jika keluar, Anda harus masuk lagi. |
+| "this will" | Ini akan menghapus akun Anda. | Akun Anda akan dihapus. |
+| telah berhasil, berhasil di- | Aplikasi telah berhasil diperbarui | Aplikasi sudah diperbarui |
+| silakan in each line | Silakan masukkan kata sandi | Masukkan kata sandi |
+| "by" where it is known | Pesanan Anda telah dikirim oleh kami | Pesanan Anda telah dikirim |
+
+`adalah` is right between two nouns in a definition. `oleh` is right where who did it is the news. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into Indonesian
 - No tense: `sudah` (done), `sedang` (now), `akan` (to come), `belum` (not yet) carry it. `belum` and `tidak` differ: not yet, not. [L]
@@ -674,7 +1028,17 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - `eventualmente` is "if need be", `attualmente` is "at present", `sensibile` is "sensitive" (of people; data are `riservati` or, in law, `sensibili`). [L]
 
 ## Signs of a translated text
-`con successo` · `si prega di`, `per favore` in every request [G] · `Si è sicuri di voler` [G] · `il tuo` before every noun · the program as a person that does things (`verranno eliminati i dati`, not `l’app eliminerà`) [G] · plural s on loanwords [G]. [J except where marked]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| con successo | L’app è stata aggiornata con successo. | App aggiornata |
+| si prega di, per favore [G] | Si prega di inserire la password. | Inserisci la password. |
+| Si è sicuri di [G] | Si è sicuri di voler uscire? | Uscire? |
+| "your" before every noun | Proteggi il tuo telefono con la tua impronta | Proteggi il telefono con l’impronta |
+| the program as a person [G] | L’app eliminerà i dati. | I dati verranno eliminati. |
+| a plural s [G] | Scarica i files | Scarica i file |
+| a passive with da | La foto è stata eliminata dall’amministratore. | L’amministratore ha eliminato la foto. |
+
+`tuo` is right where the thing could belong to somebody else. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into Italian
 - Article and preposition depend on the next letter: `il file`, `lo schermo`, `l’app`, `nello`, `dell’`. Before a variable write a known noun or a colon: `Elimina file: {name}`. [L]
@@ -740,7 +1104,18 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - Set the language of the text to `ja` in the product: the same code point has other shapes in a Chinese font. [L]
 
 ## Signs of a translated text
-`することができます` for every "can" (`できます`) [G] · `あなたの` · three `の` in a row · `これは`, `それは` for "this" and "it" · passive with a thing as the subject · `〜のために`, `〜に関して` for every "for" and "about" · an exclamation mark in every greeting · the order of the English sentence, with the condition at the end. [J except where marked]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| することができます [G] | 名前を変更することができます。 | 名前を変更できます。 |
+| あなたの | あなたのパスワードを入力してください | パスワードを入力してください |
+| three の in a row | アカウントの設定の言語の変更 | アカウント設定で言語を変更 |
+| これは, それは for "this" and "it" | これはダウンロードを停止します。 | ダウンロードを停止します。 |
+| によって for "by" | ファイルは管理者によって削除されました。 | 管理者がファイルを削除しました。 |
+| "successfully" | 正常に保存されました。 | 保存しました。 |
+| the condition at the end | 接続を確認してください、保存できない場合は。 | 保存できない場合は、接続を確認してください。 |
+| "in order to" | 続けるために、ログインしてください。 | 続けるにはログインしてください。 |
+
+`によって` is right for a cause or a means. `これは` is right where a thing on the screen is pointed at. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into Japanese
 - A number needs its counter: `件` for entries and messages, `個` for things, `人` or `名`, `枚` for photos and sheets, `台` for devices, `回` for times. With an unknown noun: `{name}：{count}件`. [L]
@@ -807,7 +1182,18 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - Loanwords as products use them: `로그인`, `다운로드`, `파일`. Follow the glossary for the rest. [J]
 
 ## Signs of a translated text
-`당신`, `그것` · `에 의해` for "by" · `되어지다`, a passive made twice · `들` on every plural · `가지고 있다` for "have" · `〜하는 것을 원하십니까` for "do you want to" · an English passive kept as it is [G] · `성공적으로` before every verb. [J except where marked]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| 당신의 | 당신의 비밀번호를 입력하세요 | 비밀번호를 입력하세요 |
+| 에 의해 for "by" | 파일이 관리자에 의해 삭제되었습니다. | 관리자가 파일을 삭제했습니다. |
+| a passive made twice | 설정이 변경되어졌습니다. | 설정이 변경되었습니다. |
+| 들 on every plural | 사진들을 선택하세요 | 사진을 선택하세요 |
+| "have" | 3개의 새 메시지를 가지고 있습니다. | 새 메시지가 3개 있습니다. |
+| "do you want to" | 로그아웃하는 것을 원하십니까? | 로그아웃할까요? |
+| 성공적으로 | 성공적으로 저장되었습니다. | 저장했습니다. |
+| "it" and "this" | 이것은 다운로드를 중지합니다. | 다운로드가 중지됩니다. |
+
+`들` is right for people and where the many are meant one by one. `에 의해` stays in law and science. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into Korean
 - The particle depends on the last letter: 을/를, 이/가, 은/는, 과/와, (으)로. After a variable put a noun that is known: `{name} 항목을 삭제할까요?` [G]; `을(를)` only where nothing else is possible. [L]
@@ -869,7 +1255,18 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - `โปรด` or `กรุณา`, one of them, and only where something is asked. [J]
 
 ## Signs of a translated text
-`ทำการ`, `มีการ` before a verb · `ถูก` for every passive (it fits what is bad for the reader) · `มัน` for things [G] · a plural made with `หลาย` or `ทั้งหลาย` · `ของคุณ` after every noun · the order of an English question: `Pontoon คืออะไร`, not `อะไรคือ Pontoon` [G] · an s kept on a Latin word: `URL`, not `URLs` [G]. [J except where marked]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| ทำการ before a verb | ทำการลบไฟล์ | ลบไฟล์ |
+| มีการ before a verb | มีการเปลี่ยนแปลงรหัสผ่านแล้ว | เปลี่ยนรหัสผ่านแล้ว |
+| ถูก for every passive | รูปภาพถูกบันทึกแล้ว | บันทึกรูปภาพแล้ว |
+| มัน for a thing [G] | มันจะหยุดการดาวน์โหลด | การดาวน์โหลดจะหยุดลง |
+| ของคุณ after every noun | ใส่รหัสผ่านของคุณในบัญชีของคุณ | ใส่รหัสผ่านของบัญชี |
+| the order of an English question [G] | อะไรคือรหัสยืนยัน | รหัสยืนยันคืออะไร |
+| an s on a Latin word [G] | ลบ URLs | ลบ URL |
+| "successfully" | บันทึกไฟล์อย่างประสบความสำเร็จ | บันทึกไฟล์แล้ว |
+
+`ถูก` is right for what is bad for the reader: `บัญชีถูกระงับ`. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into Thai
 - A counted noun needs its classifier behind the number: `รูปภาพ 3 รูป`, `อุปกรณ์ 2 เครื่อง`, `ข้อความ 5 ข้อความ`, `ไฟล์ 4 ไฟล์`. [L]
@@ -881,6 +1278,86 @@ Politeness; Buddhist or common era; loanword or Thai word for central terms; lin
 
 ## What the scripts apply for this locale
 `qa_check.py`: numbers, plural branches. `l10n_language.py look`: marks without their consonant, a full stop at the end, `ทำการ`, `มัน`; `drift`: โปรด and กรุณา. Word breaks are seen only in the picture.
+
+---
+
+## File: `references/locales/ur-PK.md`
+
+# ur-PK locale pack (Pakistan)
+
+Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78. **[S]** R. Ishida (W3C), Urdu orthography notes, https://r12a.github.io/scripts/arab/ur. No text of a Pakistani language authority was read. **[G]** Mozilla style guide Urdu, https://mozilla-l10n.github.io/styleguides/ur. **[G2]** Unbabel, language guidelines Urdu, https://help.unbabel.com/hc/en-us/articles/16469197544087-Language-Guidelines-Urdu. **[G3]** Urdu texts of Firefox: what a product does, no rule; they hold spelling mistakes. All read December 2026.
+
+## Form of address and sentence form
+- `آپ` with the polite verb, `کریں`; not `تم`, not `تو`. [G for آپ, G2]
+- Clear, friendly, everyday words, not office Urdu. [G]
+- Buttons: polite command, verb last: `محفوظ کریں`, `حذف کریں`, `منسوخ کریں`. [G3] One word is enough where the noun is clear: `تلاش`, `ترتیبات`. [J]
+- Verbs show gender and number. `چاہتے ہیں` takes the masculine plural for everybody; that is accepted for a person nobody knows [G2]. A question with `کریں؟` avoids it. [J]
+- States: adjective or participle, `بند`, `منسلک`, `محفوظ ہو گیا`; running: `ہو رہا ہے`, which agrees with the thing: `فائل ڈاؤن لوڈ ہو رہی ہے`. [L]
+
+## By kind of text
+| Kind | Source | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | Save changes | تبدیلیاں محفوظ کریں | تبدیلیاں محفوظ کرو | the familiar form |
+| State | Off | بند | بند کریں | reads as a command |
+| Progress | Downloading… | ڈاؤن لوڈ ہو رہا ہے… | ڈاؤن لوڈنگ… | the English -ing form is not taken over |
+| Error | Couldn't save. Check your connection. | محفوظ نہیں ہو سکا۔ اپنا انٹرنیٹ کنکشن چیک کریں۔ | محفوظ کرنے میں ناکام۔ | half a sentence, and no help |
+| Warning | This permanently deletes your account. | آپ کا اکاؤنٹ ہمیشہ کے لیے حذف ہو جائے گا اور بحال نہیں ہو سکے گا۔ | یہ آپ کے اکاؤنٹ کو مستقل حذف کرتا ہے۔ | the consequence; no "this" |
+| Form help | At least 8 characters | کم از کم 8 حروف | کم از کم 8 کردار | کردار is a figure in a story |
+| Question | Delete 3 photos? | 3 تصاویر حذف کریں؟ | کیا آپ 3 تصویر کو حذف کرنا چاہتے ہیں؟ | plural after 3; short, without gender |
+| Notification | Your order has shipped | آپ کا آرڈر روانہ کر دیا گیا ہے | آپ کا آرڈر ہمارے ذریعے بھیجا گیا | no "by us" after a passive |
+
+## Spelling and punctuation
+- `۔` ends a sentence, not `.`; `،` `؛` `؟`. [G, S] No full stop on buttons and titles. [J]
+- Quotation marks “ ”. They are not mirrored: check on the screen which one stands at the start. [G, S]
+- **Letters**: `ی` U+06CC, `ک` U+06A9, `ہ` U+06C1, not the Arabic `ي`, `ك`, `ه`: they look alike in many fonts and break search. [S] `ھ` only in letter pairs such as `بھ`, `کھ`: `ہ` and `ھ` are two letters. [S for the pairs, L]
+- `ں` and `ن`, `ے` and `ی` are different letters. [L]
+- Postpositions stand apart: `علی نے`, `اس کی`. [G2] `کے لیے`, `کر دیا`, `جائے گا` with spaces. [L]
+- Words are separated by spaces, also after a letter that does not join. [S] Without the space the text looks right and cannot be found. [J]
+- Tatweel is not used in Urdu. [S] No spacing between letters. [L]
+- A list: CLDR writes `A، B، اور C` [C]; the guide [G2] leaves out the comma before `اور`. One form in the project.
+
+## Numbers, units, time
+- Digits 0 to 9: `1,234,567.5`, `80%` without a space. [C, G, G2] India uses other digits in CLDR: this pack is not for ur-IN. [C]
+- `21.5°C`, `21.5 kg`; in words `کلو گرام`, `کلو میٹر`. [C, G] One form in the project.
+- `Rs 1,250`. [C] The guide [G] writes `روپیہ 100`. Large amounts are spoken in `لاکھ` and `کروڑ`: ask whether they are wanted in texts. [J]
+- `21 دسمبر، 2026`, short `21/12/26`, `2:30 PM`. [C] In running text `دوپہر 2:30 بجے`. [G2] The guide [G] also shows month first for the short form: not for Pakistan, take CLDR.
+- Month names are not shortened. [G]
+
+## Number and noun
+- Branches one and other. [C] `1 تصویر`, `3 تصاویر`; masculine nouns in ا change to ے: `1 پیغام`, `3 پیغامات`, `1 گھنٹہ`, `3 گھنٹے`. [L]
+- Before a postposition the noun changes: `3 گھنٹے`, `3 گھنٹوں میں`. A counted noun inside a sentence needs the whole sentence in each branch. [L]
+
+## Wording
+- The word people know, often English in Urdu letters: `سیکورٹی`, not `سلامتی`. [G] Translate where a common Urdu word exists, otherwise write it in Urdu letters. [G2] `پاس ورڈ`, `اکاؤنٹ`, `ڈاؤن لوڈ`. [J]
+- Names by their sound or their known Urdu form: `نیو یارک`, `دمشق`. [G]
+- `فائل`, not `مسل`: the second is found in products [G3], few readers know it. [J]
+
+## Signs of a translated text
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| کے ذریعے for "by" | فائل منتظم کے ذریعے حذف کی گئی | منتظم نے فائل حذف کر دی |
+| کامیابی سے for "successfully" | ایپ کامیابی سے اپ ڈیٹ ہو گئی | ایپ اپ ڈیٹ ہو گئی |
+| براہ کرم in every line | براہ کرم پاس ورڈ درج کریں | پاس ورڈ درج کریں |
+| یہ for "this" as subject | یہ ڈاؤن لوڈ کو روک دے گا | ڈاؤن لوڈ رک جائے گا |
+| the verb in the middle | آپ بدل سکتے ہیں زبان ترتیبات میں | آپ ترتیبات میں زبان بدل سکتے ہیں |
+| the whole English question | کیا آپ واقعی باہر نکلنا چاہتے ہیں؟ | باہر نکلیں؟ |
+| an office word for a daily one | معلومات کا اندراج فرمائیں | معلومات درج کریں |
+
+`کے ذریعے` is right for a means: `ای میل کے ذریعے بھیجیں`. One `براہ کرم` is right where something is really asked as a favour. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
+
+## Points easily missed when translating into Urdu
+- **Font**: Urdu is normally written in Nastaliq, which steps down along the word and needs much more space between lines; the letters are the same as in Naskh, only the font differs. [S] Naskh fonts are common on small screens. The project chooses; with Nastaliq try the tallest line in buttons and lists for cut letters. [J]
+- Test the language tag `ur` on the element: without it the system may take an Arabic font, with other shapes. [L]
+- Variables have no gender: `{name} نے شامل کیا` works, because with `نے` the verb follows the object. `{name} آیا` does not. [L]
+- The word before a variable or after it changes with `کا`, `کے`, `کی`: they follow the thing that is owned: `{name} کی فائل`. [L]
+- Isolate variables and Latin names (`<bdi>`, U+2068 and U+2069) and look at the picture. [L; how: W3C, https://www.w3.org/International/articles/inline-bidi-markup/]
+
+## Ask a native speaker
+Nastaliq or Naskh; loan word or Urdu word for central terms; `لاکھ` and `کروڑ`; whether the polite command on buttons is wanted or a noun.
+
+## What the scripts apply for this locale
+`qa_check.py`: numbers, plural branches. `l10n_language.py look`: `. , ; ?` after an Urdu letter, Arabic `ي ك ه ى`, digits of the Arabic set, two sets of digits, stretched letters, `کرو` at the end, `کامیابی سے`; `drift`: `آپ` and `تم`. `screen_fit.py`: spaced letters, mixed direction. Agreement and missing spaces are read.
 
 ---
 
@@ -938,7 +1415,19 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - Foreign technical words are written in their original form, not respelled. [S] Usual ones stay: `Wi-Fi`, `Bluetooth`, `email`, `OK`. [G for OK, J]
 
 ## Signs of a translated text
-`một cách` before an adjective · `sự`, `việc` before a verb that could stand alone · `các` for every plural · `của bạn` after every noun · `điều này`, `nó` for "this" and "it" · `được … bởi` [G] · `có thể` for every "can" and "may" · `Bạn có chắc chắn rằng` · `vui lòng` in each line · the condition behind the consequence. [J except where marked]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| một cách before an adjective | Tệp được lưu một cách tự động | Tệp được lưu tự động |
+| sự, việc where a verb stands alone | Việc xóa ảnh không thể thực hiện | Không xóa được ảnh |
+| các for every plural | Chọn các ảnh để xóa các ảnh đó | Chọn ảnh cần xóa |
+| của bạn after every noun | Nhập mật khẩu của bạn cho tài khoản của bạn | Nhập mật khẩu tài khoản |
+| điều này, nó for "this" and "it" | Điều này sẽ dừng việc tải xuống | Quá trình tải xuống sẽ dừng |
+| được … bởi [G] | Ảnh đã được xóa bởi quản trị viên | Quản trị viên đã xóa ảnh |
+| the whole English question | Bạn có chắc chắn rằng bạn muốn đăng xuất không? | Đăng xuất? |
+| "successfully" | Ứng dụng đã được cập nhật một cách thành công | Đã cập nhật ứng dụng |
+| the condition at the end | Kiểm tra kết nối nếu không lưu được | Nếu không lưu được, hãy kiểm tra kết nối |
+
+`các` is right where all of a known group are meant. `được` is right for what is good for the reader: `được miễn phí`. `thành công` is usual after a payment or a registration. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating from English
 - `tải` alone does not say whether something is downloaded or uploaded. Write `Tải xuống` or `Tải lên`. [L]
@@ -1007,7 +1496,19 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - Apology (`抱歉`) only when the product is at fault. [G]
 
 ## Signs of a translated text
-`被` for every passive · `进行`, `作出` before a verb · chains with `的` (three in a row) · `当……的时候` for every "when" · `它`, `这` for "it" and "this" · `们` on things · `一个` for every "a" · `成功地` before a verb (`保存成功` is fine) · the condition behind the consequence. [J]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| 被 for every passive | 文件已被保存 | 文件已保存 |
+| 进行, 作出 before a verb | 对照片进行删除 | 删除照片 |
+| three 的 in a row | 您的账户的密码的修改 | 修改账户密码 |
+| 当……的时候 for "when" | 当下载完成的时候，您会收到通知。 | 下载完成后，您会收到通知。 |
+| 它, 这 for "it" and "this" | 这将停止下载。 | 下载将停止。 |
+| 们 on things | 选择照片们 | 选择照片 |
+| 一个 for "a" | 输入一个密码 | 输入密码 |
+| 成功地 before a verb | 应用已成功地更新 | 应用已更新 |
+| the condition at the end | 请检查网络，如果无法保存。 | 如果无法保存，请检查网络。 |
+
+`被` is right for what is bad for the reader: `账户被锁定`. `保存成功` is usual. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into Chinese
 - A counted noun needs its measure word: `个` in general, `张` photos and cards, `条` messages, `台` devices, `位` people politely, `次` times. A variable noun: `{name}：{count} 个`. [L]
@@ -1081,7 +1582,17 @@ Not a conversion of zh-CN: words, quotation marks and some formats differ. Trans
 - Hong Kong is a locale of its own: 軟件, 網絡, 登入, 短片 or 影片, `HK$1,250.00`, `21/12/2026` with the day first, `A、B及C`. [C for formats, L for words]
 
 ## Signs of a translated text
-As in `zh-CN.md`: `被`, `進行`, chains with `的`, `當……的時候`, `它`, `們` on things. In addition: 您 twice in one sentence [G], and words of the mainland that a conversion let through.
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| 被 for every passive | 檔案已被儲存 | 檔案已儲存 |
+| 進行 before a verb | 對相片進行刪除 | 刪除相片 |
+| three 的 in a row | 您的帳號的密碼的變更 | 變更帳號密碼 |
+| 當……的時候 for "when" | 當下載完成的時候，您會收到通知。 | 下載完成後，您會收到通知。 |
+| 您 twice in one sentence [G] | 您可以變更您的密碼 | 您可以變更密碼 |
+| 它, 這 for "it" and "this" | 這將停止下載。 | 下載將會停止。 |
+| a word a conversion let through [L] | 軟件默認設置 | 軟體預設設定 |
+
+`被` is right for what is bad for the reader: `帳號被鎖定`. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into Chinese
 Measure words, order, plural `other`, width and height: as in `zh-CN.md`. No plural is marked: "Tabs" is `分頁`. [G]
@@ -1128,7 +1639,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Trust: Run the seeded error set and report the catch rate.
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
-Detailed guidance ships for de-DE, en-GB, en-US, es-ES, fr-CA, fr-FR, id-ID, it-IT, ja-JP, ko-KR, th-TH, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
+Detailed guidance ships for ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, id-ID, it-IT, ja-JP, ko-KR, th-TH, ur-PK, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
 
 ---
 

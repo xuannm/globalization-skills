@@ -52,7 +52,17 @@ Not a conversion of zh-CN: words, quotation marks and some formats differ. Trans
 - Hong Kong is a locale of its own: 軟件, 網絡, 登入, 短片 or 影片, `HK$1,250.00`, `21/12/2026` with the day first, `A、B及C`. [C for formats, L for words]
 
 ## Signs of a translated text
-As in `zh-CN.md`: `被`, `進行`, chains with `的`, `當……的時候`, `它`, `們` on things. In addition: 您 twice in one sentence [G], and words of the mainland that a conversion let through.
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| 被 for every passive | 檔案已被儲存 | 檔案已儲存 |
+| 進行 before a verb | 對相片進行刪除 | 刪除相片 |
+| three 的 in a row | 您的帳號的密碼的變更 | 變更帳號密碼 |
+| 當……的時候 for "when" | 當下載完成的時候，您會收到通知。 | 下載完成後，您會收到通知。 |
+| 您 twice in one sentence [G] | 您可以變更您的密碼 | 您可以變更密碼 |
+| 它, 這 for "it" and "this" | 這將停止下載。 | 下載將會停止。 |
+| a word a conversion let through [L] | 軟件默認設置 | 軟體預設設定 |
+
+`被` is right for what is bad for the reader: `帳號被鎖定`. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into Chinese
 Measure words, order, plural `other`, width and height: as in `zh-CN.md`. No plural is marked: "Tabs" is `分頁`. [G]

@@ -39,7 +39,17 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - `eventualmente` is "if need be", `attualmente` is "at present", `sensibile` is "sensitive" (of people; data are `riservati` or, in law, `sensibili`). [L]
 
 ## Signs of a translated text
-`con successo` · `si prega di`, `per favore` in every request [G] · `Si è sicuri di voler` [G] · `il tuo` before every noun · the program as a person that does things (`verranno eliminati i dati`, not `l’app eliminerà`) [G] · plural s on loanwords [G]. [J except where marked]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| con successo | L’app è stata aggiornata con successo. | App aggiornata |
+| si prega di, per favore [G] | Si prega di inserire la password. | Inserisci la password. |
+| Si è sicuri di [G] | Si è sicuri di voler uscire? | Uscire? |
+| "your" before every noun | Proteggi il tuo telefono con la tua impronta | Proteggi il telefono con l’impronta |
+| the program as a person [G] | L’app eliminerà i dati. | I dati verranno eliminati. |
+| a plural s [G] | Scarica i files | Scarica i file |
+| a passive with da | La foto è stata eliminata dall’amministratore. | L’amministratore ha eliminato la foto. |
+
+`tuo` is right where the thing could belong to somebody else. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into Italian
 - Article and preposition depend on the next letter: `il file`, `lo schermo`, `l’app`, `nello`, `dell’`. Before a variable write a known noun or a colon: `Elimina file: {name}`. [L]

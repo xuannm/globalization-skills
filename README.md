@@ -139,8 +139,9 @@ Every language works. Detailed guidance, with good and weak examples for each ki
 | French | France, Canada |
 | Asia | Indonesian, Japanese, Korean, Thai, Vietnamese |
 | Europe | German, Italian, Spanish (Spain) |
+| Right to left | Arabic (Saudi Arabia, with the differences for the Emirates, Egypt and Morocco), Hebrew, Persian, Urdu |
 
-Shorter guidance ships for Arabic, Croatian, Dutch, Finnish, Hindi, Portuguese, Russian, Slovenian and Uzbek. No native speaker has confirmed the guidance yet; it shows which lines have a source and which are judgement.
+Shorter guidance ships for Croatian, Dutch, Finnish, Hindi, Portuguese, Russian, Slovenian and Uzbek. No native speaker has confirmed the guidance yet; it shows which lines have a source and which are judgement.
 
 ## Requirements
 

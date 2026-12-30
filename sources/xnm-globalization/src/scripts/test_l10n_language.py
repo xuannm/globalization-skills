@@ -139,6 +139,15 @@ for loc, text in sorted(packs.items()):
             hard = [x for x in ll.look(cells[3], loc) if x[0] == "RULE"]
             case("%s %s: the good example breaks no rule the script knows" % (loc, cells[1]), not hard, (cells[3], hard))
 
+# ---- signs of a translated text: a table of before and after in each pack, and the better text carries no sign itself
+for loc, text in sorted(packs.items()):
+    part = text.split("## Signs of a translated text")[1].split("\n## ")[0]
+    rows = [[c.strip() for c in r.split("|")[1:-1]] for r in part.split("\n") if r.startswith("| ")][1:]
+    case("%s: signs with before and after" % loc, len(rows) >= (4 if loc in ("fr-CA", "en-GB") else 6) and all(len(r) == 3 and all(r) and r[1] != r[2] for r in rows), rows)
+    case("%s: the better text shows none of the signs the script knows" % loc, not [r[2] for r in rows if ll.look(r[2], loc)], [(r[2], ll.look(r[2], loc)) for r in rows if ll.look(r[2], loc)])
+    case("%s: the script sees at least one of the signs" % loc, any(ll.look(r[1], loc) for r in rows))
+case("each described language has a line on signs, and an example where no pack ships", all(any(x["topic"] == "translationese" and (k in {p.split("-")[0] for p in packs} or "Before: " in x["text"] and "After: " in x["text"]) for x in v) for k, v in data["layers"].items() if len(k) == 2), [k for k in data["layers"] if len(k) == 2])
+
 shutil.rmtree(TMP)
 print("%d tests: %s" % (n, "ALL PASSED" if not bad else "%d FAILED" % bad))
 sys.exit(1 if bad else 0)

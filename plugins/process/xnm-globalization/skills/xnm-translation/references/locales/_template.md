@@ -39,7 +39,12 @@ Decimal separator, thousands separator, space between number and unit, unit syst
 Regional variants to avoid, order of preference for terminology sources, policy on loanwords.
 
 ## Signs of a translated text
-What shows that the sentence was built in another language, and what a writer of this language would do.
+What shows that the sentence was built in another language, and what a writer of this language would do. A table, at least six rows of the most frequent signs:
+
+| Sign | Sounds translated | Written here |
+|---|---|---|
+
+Below it where the same words are right, so that nobody hunts for words. A sign is a place to look, no fault by itself; at most a `Suggestion`. The sentence in the second column is correct or nearly so: what is plainly wrong belongs under spelling or grammar.
 
 ## Points easily missed when translating into this language
 Gender and number agreement, case, variable position, plurals per CLDR, writing direction, word breaking, typical length compared with the source.

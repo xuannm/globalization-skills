@@ -49,7 +49,17 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - `فائل`, not `مسل`: the second is found in products [G3], few readers know it. [J]
 
 ## Signs of a translated text
-`تم` or `تو` · `کے ذریعے` or `کی طرف سے` for every "by" · `کامیابی سے` for "successfully" · `براہ کرم` before every request · `یہ` for "this" as subject · English word order, with the verb in the middle · `کو` after every object, also a thing · Persian and Arabic compounds where an everyday word exists. [J]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| کے ذریعے for "by" | فائل منتظم کے ذریعے حذف کی گئی | منتظم نے فائل حذف کر دی |
+| کامیابی سے for "successfully" | ایپ کامیابی سے اپ ڈیٹ ہو گئی | ایپ اپ ڈیٹ ہو گئی |
+| براہ کرم in every line | براہ کرم پاس ورڈ درج کریں | پاس ورڈ درج کریں |
+| یہ for "this" as subject | یہ ڈاؤن لوڈ کو روک دے گا | ڈاؤن لوڈ رک جائے گا |
+| the verb in the middle | آپ بدل سکتے ہیں زبان ترتیبات میں | آپ ترتیبات میں زبان بدل سکتے ہیں |
+| the whole English question | کیا آپ واقعی باہر نکلنا چاہتے ہیں؟ | باہر نکلیں؟ |
+| an office word for a daily one | معلومات کا اندراج فرمائیں | معلومات درج کریں |
+
+`کے ذریعے` is right for a means: `ای میل کے ذریعے بھیجیں`. One `براہ کرم` is right where something is really asked as a favour. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into Urdu
 - **Font**: Urdu is normally written in Nastaliq, which steps down along the word and needs much more space between lines; the letters are the same as in Naskh, only the font differs. [S] Naskh fonts are common on small screens. The project chooses; with Nastaliq try the tallest line in buttons and lists for cut letters. [J]

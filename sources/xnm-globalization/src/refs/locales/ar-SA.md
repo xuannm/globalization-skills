@@ -76,7 +76,18 @@ All of it [C]. For these three countries the rest of this pack holds, with this 
 - Shortened words only where room is short. [G]
 
 ## Signs of a translated text
-`قم بـ` or `يقوم بـ` before a verbal noun · `تم` in every sentence: a passive verb or `تعذّر` often does it · `من قبل` for "by" · `بنجاح` for "successfully" [G] · `بشكل` with an adjective for every adverb · `أنت` where the verb already says it [G] · a noun first in every sentence, as in English, where Arabic may start with the verb. [J except where marked]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| قم بـ or يقوم بـ before a verbal noun | قم بإدخال كلمة المرور | يُرجى إدخال كلمة المرور |
+| من قبل for "by" | تم حذف الملف من قبل المدير | حذف المدير الملف |
+| بنجاح for "successfully" [G] | تم تحديث التطبيق بنجاح | تم تحديث التطبيق |
+| بشكل with an adjective for an adverb | يُحفظ الملف بشكل تلقائي | يُحفظ الملف تلقائيًا |
+| أنت where the verb says it [G] | أنت تستطيع تغيير اللغة | يمكنك تغيير اللغة |
+| the noun first, as in English | الاتصال انقطع | انقطع الاتصال |
+| "this" as subject | هذا سوف يوقف التنزيل | سيتوقف التنزيل |
+| the possessive split with خاص بـ | الحساب الخاص بك | حسابك |
+
+`تم` alone is usual in notifications; it is a sign only when every sentence starts with it. A noun first is right in a title and for contrast. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into Arabic
 - A variable does not tell its gender: `{name} أضاف` is masculine. Put a noun that is known before it: `المستخدم {name}`, or use the verbal noun: `إضافة من {name}`. [L]

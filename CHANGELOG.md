@@ -9,6 +9,8 @@ Versions have three numbers: the last for corrections, the middle for new skills
 - **Versions to choose from:** for an important text `xnm-translation` explains two or three right versions to somebody who does not know the language, and recommends one. A choice is no approval of the language.
 - The drawing of a design on this computer now shows its colours.
 - **Languages in detail:** packs for German, English (US, UK), Spanish (Spain), Indonesian, Italian, Japanese, Korean, Thai and Chinese (Simplified, Traditional); the Vietnamese one is reworked. Each has good and weak examples for buttons, states, progress, errors, warnings, forms, questions and notifications, and signs of a translated text. Every line says whether it rests on CLDR, a standard, a style guide, grammar or judgement.
+- **Right to left in detail:** packs for Arabic (Saudi Arabia, with a table for the Emirates, Egypt and Morocco), Hebrew, Persian and Urdu. `l10n_language.py look` finds letters that only look right, a missing half space, two sets of digits, wrong marks and two genders with a slash.
+- **Does it sound translated?** Each of the 18 packs shows the usual signs of a translation with the text before and after, and says where the same words are right.
 - **No waiting for a native speaker:** texts of Risk 2 and 3 can reach `AI_CHECKED` with a shipped pack. Until now nothing went above `CHECKED` in Vietnamese. Texts of Risk 1 still stay at `CHECKED` until a person has read them or confirmed the pack.
 - **New skill `xnm-market-culture`:** what people of a market may expect, as questions, evidence and small tests.
 - **New skill `xnm-reader-test`:** a script for native readers to read, retell and act, and a way to judge the answers.

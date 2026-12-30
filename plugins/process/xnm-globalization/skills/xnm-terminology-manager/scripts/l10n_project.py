@@ -50,7 +50,8 @@ ALIASES = {"traditional chinese": "zh-Hant", "simplified chinese": "zh-Hans", "t
 SCRIPT = {("zh", "TW"): "Hant", ("zh", "HK"): "Hant", ("zh", "MO"): "Hant", ("zh", "CN"): "Hans", ("zh", "SG"): "Hans", ("zh", "MY"): "Hans", ("sr", ""): "", ("pa", "PK"): "Arab"}
 RTL_LANG, RTL_SCRIPT = {"ar", "he", "fa", "ur", "yi", "ps", "sd", "ug", "dv", "ckb", "syr"}, {"Arab", "Hebr", "Thaa", "Syrc", "Nkoo", "Adlm"}
 PACKS = {"fr-FR": "pack", "fr-CA": "pack"}                # references/locales/ of the translation skills
-PACKS.update({x: "pack with the basis of each line, not confirmed by a native speaker" for x in "vi-VN en-US en-GB de-DE ja-JP ko-KR zh-CN zh-TW es-ES it-IT id-ID th-TH".split()})
+PACKS.update({x: "pack with the basis of each line, not confirmed by a native speaker" for x in "vi-VN en-US en-GB de-DE ja-JP ko-KR zh-CN zh-TW es-ES it-IT id-ID th-TH ar-SA he-IL fa-IR ur-PK".split()})
+NEAR = {x: ("ar-SA", "pack ar-SA with its table for other Arab countries, not confirmed by a native speaker") for x in ("ar", "ar-AE", "ar-EG", "ar-MA")}      # one pack that names the differences of these
 MEASURED = {"fr-FR": "90 seeded cases", "vi-VN": "80 seeded cases, not confirmed by a native speaker"}
 STATES = ("active", "disabled", "removed")
 DONE = {"APPROVED": "approved", "AI_CHECKED": "checked by AI", "CHECKED": "checked, not independent", "DRAFT": "waiting for checks", "PENDING_REVIEW": "waiting for a person", "BLOCKED": "blocked"}
@@ -190,7 +191,8 @@ def effective(data, tag):
     rows.append(("decimal", conv or "not known", "CLDR 48, in qa_check.py" if conv else ""))
     for kind, table in (("plural", qa.CARDINAL), ("ordinal", qa.ORDINAL)):
         rows.append((kind, sorted(table[lang]) + ["other"] if lang in table else "not known", "CLDR 48, in qa_check.py" if lang in table else ""))
-    given = {k: (v, "guidance of the language, references/locales/%s.md" % tag) for k, v in (("guidance", PACKS.get(tag)),) if v}
+    near = NEAR.get(tag, (tag, ""))
+    given = {k: (v, "guidance of the language, references/locales/%s.md" % near[0]) for k, v in (("guidance", PACKS.get(tag) or near[1]),) if v}
     rows += [(k, v, w) for k, (v, w) in given.items()] or [("guidance", "none", "")]
     for k, v, part in qa.project_rules(data, tag):
         rows = [r for r in rows if r[0] != k] + [(k, v, "project, %s" % part)]
@@ -202,7 +204,7 @@ def maturity(data, tag):
     x, lang = entry(data, tag) or {}, tag.split("-")[0]
     rules = {r[0] for r in effective(data, tag) if str(r[2]).startswith("project")}
     checks = ["variables, tags, numbers, units, length, terms"] + (["plural"] if lang in qa.CARDINAL or "plural" in rules else []) + (["spacing"] if lang in ("fr", "vi") or rules & {"no_space_before", "nbsp_before"} else [])
-    return {"recognised": lang in NAMES or qa.convention(tag) is not None, "guidance": PACKS.get(tag, "none"), "automatic checks": ", ".join(checks),
+    return {"recognised": lang in NAMES or qa.convention(tag) is not None, "guidance": PACKS.get(tag) or NEAR.get(tag, ("", "none"))[1], "automatic checks": ", ".join(checks),
             "measured": MEASURED.get(tag, "no"), "confirmed by a native speaker": x.get("confirmed_by", "no"), "approved for the project": x.get("approved_by", "no")}
 
 

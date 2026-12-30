@@ -41,7 +41,18 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - `โปรด` or `กรุณา`, one of them, and only where something is asked. [J]
 
 ## Signs of a translated text
-`ทำการ`, `มีการ` before a verb · `ถูก` for every passive (it fits what is bad for the reader) · `มัน` for things [G] · a plural made with `หลาย` or `ทั้งหลาย` · `ของคุณ` after every noun · the order of an English question: `Pontoon คืออะไร`, not `อะไรคือ Pontoon` [G] · an s kept on a Latin word: `URL`, not `URLs` [G]. [J except where marked]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| ทำการ before a verb | ทำการลบไฟล์ | ลบไฟล์ |
+| มีการ before a verb | มีการเปลี่ยนแปลงรหัสผ่านแล้ว | เปลี่ยนรหัสผ่านแล้ว |
+| ถูก for every passive | รูปภาพถูกบันทึกแล้ว | บันทึกรูปภาพแล้ว |
+| มัน for a thing [G] | มันจะหยุดการดาวน์โหลด | การดาวน์โหลดจะหยุดลง |
+| ของคุณ after every noun | ใส่รหัสผ่านของคุณในบัญชีของคุณ | ใส่รหัสผ่านของบัญชี |
+| the order of an English question [G] | อะไรคือรหัสยืนยัน | รหัสยืนยันคืออะไร |
+| an s on a Latin word [G] | ลบ URLs | ลบ URL |
+| "successfully" | บันทึกไฟล์อย่างประสบความสำเร็จ | บันทึกไฟล์แล้ว |
+
+`ถูก` is right for what is bad for the reader: `บัญชีถูกระงับ`. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into Thai
 - A counted noun needs its classifier behind the number: `รูปภาพ 3 รูป`, `อุปกรณ์ 2 เครื่อง`, `ข้อความ 5 ข้อความ`, `ไฟล์ 4 ไฟล์`. [L]

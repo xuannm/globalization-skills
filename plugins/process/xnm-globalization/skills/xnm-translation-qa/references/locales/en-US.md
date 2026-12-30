@@ -35,11 +35,18 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - `2:30 PM`. [C] Never convert units or values on your own.
 
 ## Signs of a translated text
-- Missing or wrong article: "Open file" as a sentence in help text, "the Wi-Fi settings of phone". [L]
-- `Successfully` before every verb, `please` in every line, `kindly`. [J]
-- Nouns instead of verbs: "perform the deletion of", "make a check". Write `delete`, `check`. [J]
-- Present perfect for a date in the past: "has been sent yesterday". Write `was sent yesterday`. [L]
-- "Allows to do": write `lets you do`. "Informations", "softwares", "equipments": no plural. [L]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| "successfully", "please", "kindly" everywhere [J] | Your file has been successfully saved. | File saved |
+| a noun for the verb [J] | Perform the deletion of the photo | Delete the photo |
+| an article missing or wrong [L] | Open Wi-Fi settings of phone. | Open the phone’s Wi-Fi settings. |
+| present perfect with a past date [L] | The code has been sent yesterday. | The code was sent yesterday. |
+| "allows to do" [L] | This option allows to change the name. | This option lets you change the name. |
+| a plural that does not exist [L] | Download informations | Download information |
+| the condition with its commas from elsewhere [J] | In case of you lose the connection, please retry. | If you lose the connection, try again. |
+| "the" and "of" chains [J] | The change of the password of the account | Change the account password |
+
+"Please" is right where the product asks a favour or is at fault. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into English
 - The source may leave out the subject, number or tense (Vietnamese, Japanese, Korean, Chinese). English has to name them: take them from the context, or ask. Never invent an actor.

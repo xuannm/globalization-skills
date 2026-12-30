@@ -36,7 +36,7 @@ description: "Build, merge and audit the glossary. Use when terms are missing or
 ## Lessons and locale packs
 
 When `lessons.csv` exists, move its `ACCEPTED` rows into Terms or the locale pack per references/lessons.md, and record `APPLIED`.
-- Build a locale pack for each project locale from `references/locales/_template.md` if none exists, based on the writing guidelines and checklists provided, with the mark of its basis on each line and the table by kind of text. Fourteen packs ship; take one over only for its own region, and let the guidelines of the project win.
+- Build a locale pack for each project locale from `references/locales/_template.md` if none exists, based on the writing guidelines and checklists provided, with the mark of its basis on each line and the table by kind of text. Eighteen packs ship; take one over only for its own region (ar-SA also names what changes for the Emirates, Egypt and Morocco), and let the guidelines of the project win.
 - A native speaker is asked only for lines marked [J], beginning with "Ask a native speaker" at the end of the pack. Lines with a source are not put to a vote.
 - A pack holds for its own region. `fr-FR.md` is no default for another French-speaking market or another language.
 - Check the concept list and Terms themselves for internal consistency: one concept must not use two different roots within the same locale.
@@ -75,7 +75,7 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/channels.md`: rules by channel (device display, mobile, web, voice) and the checks against real conditions.
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/lessons.md`: the learning loop from errors: collect recurring error patterns in `lessons.csv`, propose rules, wait for the user to accept.
-- `references/locales/`: one pack for each locale (de-DE, en-GB, en-US, es-ES, fr-CA, fr-FR, id-ID, it-IT, ja-JP, ko-KR, th-TH, vi-VN, zh-CN, zh-TW): address, wording by kind of text with good and weak examples, marks, numbers, signs of a translated text, what the scripts check. Read the pack of the language in hand and no other. `_template.md` explains the marks of the lines and serves for a new locale.
+- `references/locales/`: one pack for each locale (ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, id-ID, it-IT, ja-JP, ko-KR, th-TH, ur-PK, vi-VN, zh-CN, zh-TW): address, wording by kind of text with good and weak examples, marks, numbers, signs of a translated text with before and after, what the scripts check. Read the pack of the language in hand and no other. `_template.md` explains the marks of the lines and serves for a new locale.
 - `scripts/l10n_memory.py` finds earlier translations and says what each still needs.
 - `scripts/l10n_project.py` keeps the languages of a project and lists what is left to do for each.
 - `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.

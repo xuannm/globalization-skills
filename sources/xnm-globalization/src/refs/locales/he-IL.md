@@ -52,7 +52,18 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - `הגדרות`, `חשבון`, `סיסמה`, `התחברות`. [J] Names of products in Latin letters. [J]
 
 ## Signs of a translated text
-`אתה` for a reader nobody knows · `על ידי` for every "by" · `בהצלחה` for "successfully": it also means "good luck" · `אנא` before every request [G] · `זה` for "this" as subject · `באופן` with an adjective for every adverb · `שלך` after every noun · a full sentence with `האם אתה בטוח` where the infinitive asks. [J except where marked]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| אתה for a reader nobody knows | אם אתה רוצה לשנות את השפה | לשינוי השפה |
+| על ידי for "by" | הקובץ נמחק על ידי המנהל | המנהל מחק את הקובץ |
+| בהצלחה for "successfully" | האפליקציה עודכנה בהצלחה | האפליקציה עודכנה |
+| אנא before a request [G] | אנא הזן סיסמה | יש להזין סיסמה |
+| זה for "this" as subject | זה יעצור את ההורדה | ההורדה תיעצר |
+| באופן with an adjective | הקובץ נשמר באופן אוטומטי | הקובץ נשמר אוטומטית |
+| "be able" in every sentence | אתה יכול לשנות את השם | אפשר לשנות את השם |
+| "in order to" as three words | על מנת להמשיך, יש להתחבר | כדי להמשיך, יש להתחבר |
+
+`בהצלחה` as a wish is right. `על ידי` stands where who did it is the news and the active voice does not fit. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into Hebrew
 - `ב`, `ל`, `מ`, `ה`, `ו`, `ש`, `כ` join the next word. Before Latin letters, digits and variables they take a hyphen: `מ־{url}`. [G3] The article hides in `ב` and `ל`, so a variable cannot show it: put a noun that is known before it: `באתר {url}`. [L]

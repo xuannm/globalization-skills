@@ -30,6 +30,20 @@ Applies to every channel unless the project's approved glossary or writing guide
 - Keep one word for one concept across the project. For example, once `recharge` is chosen, do not mix in `charge`.
 - Use an English loanword only when brands in France use it too (for example `Bluetooth`, `GPS`). Never leave an English word in place for lack of space.
 
+## Signs of a translated text
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| avec succès | Le fichier a été enregistré avec succès. | Fichier enregistré |
+| a passive with par | La photo a été supprimée par l’administrateur. | L’administrateur a supprimé la photo. |
+| "please" in every line | Veuillez s’il vous plaît saisir votre code. | Saisissez votre code. |
+| "your" before every noun | Entrez votre nom et votre prénom dans votre profil | Indiquez vos nom et prénom dans le profil |
+| the English question | Êtes-vous sûr de vouloir supprimer cette photo ? | Supprimer cette photo ? |
+| capitals in each word | Paramètres Du Compte | Paramètres du compte |
+| "this" as subject | Cela supprimera votre compte. | Votre compte sera supprimé. |
+| a chain of nouns for a verb | Effectuer la modification du mot de passe | Modifier le mot de passe |
+
+The long question fits where the loss is great. A passive with `par` is right where who did it is the news. Basis: [J], the capitals [L]. A sign is a place to look, no fault by itself.
+
 ## Points easily missed when translating from English
 - English compound nouns become prepositional phrases in French and get much longer. Check `Max_Chars` early.
 - A variable after an article or preposition may need elision (`de` to `d’`, `le` to `l’`). If the variable's value is not known in advance, rewrite so the variable does not follow these words, for example with a colon.

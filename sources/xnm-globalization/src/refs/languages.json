@@ -298,6 +298,12 @@
     "level": "ADVICE",
     "basis": "ASSISTANT",
     "text": "Avoid \"supporter\", \"digital\" for numérique, \"sauver\" for enregistrer."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"avec succès\" in every message, a passive with \"par\", \"votre\" before every noun, \"cela\" for \"this\" as subject."
    }
   ],
   "ja": [
@@ -663,7 +669,7 @@
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: \"seu/sua\" everywhere, passive with \"foi\", gerund in Portugal."
+    "text": "Signs of a translation: \"seu/sua\" everywhere, passive with \"foi\", gerund in Portugal. Before: A foto foi excluída pelo administrador. After: O administrador excluiu a foto."
    }
   ],
   "pt-BR": [
@@ -955,7 +961,7 @@
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: \"succesvol\" for every success, \"alstublieft\" in instructions, \"u kunt\" before every verb."
+    "text": "Signs of a translation: \"succesvol\" for every success, \"alstublieft\" in instructions, \"u kunt\" before every verb. Before: Het bestand is succesvol opgeslagen. After: Bestand opgeslagen."
    }
   ],
   "ru": [
@@ -1005,7 +1011,7 @@
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: является, Ваш before every noun, chains of nouns in the genitive, успешно in every message."
+    "text": "Signs of a translation: является, Ваш before every noun, chains of nouns in the genitive, успешно in every message. Before: Ваш файл был успешно сохранён. After: Файл сохранён."
    }
   ],
   "hi": [
@@ -1067,7 +1073,7 @@
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: द्वारा for every \"by\", कृपया in every sentence, a passive for every message."
+    "text": "Signs of a translation: द्वारा for every \"by\", कृपया in every sentence, a passive for every message. Before: फ़ाइल व्यवस्थापक द्वारा हटाई गई. After: व्यवस्थापक ने फ़ाइल हटाई."
    }
   ],
   "fi": [
@@ -1117,7 +1123,7 @@
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: sinun before every noun, toimesta for \"by\", onnistuneesti in every message."
+    "text": "Signs of a translation: sinun before every noun, toimesta for \"by\", onnistuneesti in every message. Before: Tiedosto poistettiin käyttäjän toimesta. After: Käyttäjä poisti tiedoston."
    }
   ],
   "it": [
@@ -1217,7 +1223,7 @@
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: \"s strani\" for \"by\", \"uspešno\" in every message, possessives before every noun."
+    "text": "Signs of a translation: \"s strani\" for \"by\", \"uspešno\" in every message, possessives before every noun. Before: Datoteka je bila uspešno shranjena. After: Datoteka je shranjena."
    }
   ],
   "uz": [
@@ -1267,7 +1273,7 @@
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: tomonidan for every \"by\", muvaffaqiyatli in every message, Russian words where an Uzbek one is usual."
+    "text": "Signs of a translation: tomonidan for every \"by\", muvaffaqiyatli in every message, Russian words where an Uzbek one is usual. Before: Fayl administrator tomonidan oʻchirildi. After: Administrator faylni oʻchirdi."
    }
   ],
   "hr": [
@@ -1317,7 +1323,7 @@
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: \"od strane\" for \"by\", \"uspješno\" in every message, \"vaš\" before every noun."
+    "text": "Signs of a translation: \"od strane\" for \"by\", \"uspješno\" in every message, \"vaš\" before every noun. Before: Datoteka je uspješno spremljena. After: Datoteka je spremljena."
    }
   ],
   "fr-CA": [

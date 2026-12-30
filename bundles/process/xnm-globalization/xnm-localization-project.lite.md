@@ -1477,6 +1477,12 @@ Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKE
     "level": "ADVICE",
     "basis": "ASSISTANT",
     "text": "Avoid \"supporter\", \"digital\" for numérique, \"sauver\" for enregistrer."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: \"avec succès\" in every message, a passive with \"par\", \"votre\" before every noun, \"cela\" for \"this\" as subject."
    }
   ],
   "ja": [
@@ -1842,7 +1848,7 @@ Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKE
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: \"seu/sua\" everywhere, passive with \"foi\", gerund in Portugal."
+    "text": "Signs of a translation: \"seu/sua\" everywhere, passive with \"foi\", gerund in Portugal. Before: A foto foi excluída pelo administrador. After: O administrador excluiu a foto."
    }
   ],
   "pt-BR": [
@@ -1881,22 +1887,178 @@ Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKE
     "text": "، ؛ ؟ instead of , ; ?"
    },
    {
-    "topic": "digits",
-    "level": "RULE",
-    "basis": "STANDARD",
-    "text": "One set of digits: 123 or ١٢٣, by region."
-   },
-   {
     "topic": "mixed",
     "level": "ADVICE",
     "basis": "STANDARD",
     "text": "Latin names, numbers with units and variables may jump: look at the picture, isolate variables."
    },
    {
+    "topic": "digits",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "One set of digits in a text: 123 or ١٢٣, by country (CLDR: Eastern in Saudi Arabia and Egypt, Western in the Emirates and Morocco); a version beside a Latin name keeps 123."
+   },
+   {
+    "topic": "space",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "No space before ، ؛ ؟, one after."
+   },
+   {
+    "topic": "letters",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Arabic ي and ك, not the Persian ی and ک that look alike."
+   },
+   {
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: تم + verbal noun in every sentence, قم بـ before a verb."
+    "text": "Signs of a translation: تم + verbal noun in every sentence, من قبل for \"by\", قم بـ before a verb, بنجاح for \"successfully\"."
+   }
+  ],
+  "fa": [
+   {
+    "topic": "address",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "شما with the plural verb, or no pronoun; one form in the product."
+   },
+   {
+    "topic": "letters",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "ی U+06CC and ک U+06A9, not the Arabic ي ى ك."
+   },
+   {
+    "topic": "digits",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "۰ to ۹ (U+06F0 to U+06F9), not the Arabic ٤٥٦; one set in a text; a version beside a Latin name may keep 123."
+   },
+   {
+    "topic": "halfspace",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "می, نمی and ها stand apart with the half space (U+200C): می‌شود, عکس‌ها; no full space."
+   },
+   {
+    "topic": "marks",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "، ؛ ؟ instead of , ; ? and « » as quotation marks."
+   },
+   {
+    "topic": "number",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "The noun stays singular after a number."
+   },
+   {
+    "topic": "calendar",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Dates in the Persian calendar; name the calendar where another is meant."
+   },
+   {
+    "topic": "mixed",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Latin names, signs and variables may jump: look at the picture, isolate variables."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: توسط for every \"by\", می‌باشد for است, با موفقیت for \"successfully\"."
+   }
+  ],
+  "he": [
+   {
+    "topic": "gender",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Wording without the gender of the reader: verbal noun on buttons (שמירה), infinitive in questions (למחוק?); plural before masculine; no בחר/י."
+   },
+   {
+    "topic": "agreement",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "States and numbers agree with their noun; branches one, two, other; שני and שתי before a noun."
+   },
+   {
+    "topic": "niqqud",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "No vowel signs in running text; full spelling after the rules of the Academy of 2017."
+   },
+   {
+    "topic": "prefix",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "ב ל מ ה ו ש כ take a hyphen before Latin letters, digits and variables."
+   },
+   {
+    "topic": "mixed",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Digits 0 to 9 run left to right; Latin names and variables may jump: look at the picture, isolate variables."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: על ידי for every \"by\", בהצלחה for \"successfully\", זה for \"this\" as subject."
+   }
+  ],
+  "ur": [
+   {
+    "topic": "address",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "آپ with the polite verb: کریں, not کرو."
+   },
+   {
+    "topic": "letters",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "ی ک ہ (U+06CC, U+06A9, U+06C1), not the Arabic ي ى ك ه."
+   },
+   {
+    "topic": "digits",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "0 to 9 in Pakistan; never the Arabic ٤٥٦; one set in a text."
+   },
+   {
+    "topic": "marks",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "۔ ، ؛ ؟ instead of . , ; ?"
+   },
+   {
+    "topic": "font",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Nastaliq needs much more space between lines; Naskh is the same text in another font."
+   },
+   {
+    "topic": "agreement",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Verbs, adjectives and کا کے کی follow gender and number of the noun, not of a variable."
+   },
+   {
+    "topic": "mixed",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Latin names and variables may jump: look at the picture, isolate variables."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: کے ذریعے for every \"by\", کامیابی سے for \"successfully\", یہ for \"this\" as subject."
    }
   ],
   "script:Arab": [
@@ -1978,7 +2140,7 @@ Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKE
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: \"succesvol\" for every success, \"alstublieft\" in instructions, \"u kunt\" before every verb."
+    "text": "Signs of a translation: \"succesvol\" for every success, \"alstublieft\" in instructions, \"u kunt\" before every verb. Before: Het bestand is succesvol opgeslagen. After: Bestand opgeslagen."
    }
   ],
   "ru": [
@@ -2028,7 +2190,7 @@ Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKE
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: является, Ваш before every noun, chains of nouns in the genitive, успешно in every message."
+    "text": "Signs of a translation: является, Ваш before every noun, chains of nouns in the genitive, успешно in every message. Before: Ваш файл был успешно сохранён. After: Файл сохранён."
    }
   ],
   "hi": [
@@ -2090,7 +2252,7 @@ Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKE
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: द्वारा for every \"by\", कृपया in every sentence, a passive for every message."
+    "text": "Signs of a translation: द्वारा for every \"by\", कृपया in every sentence, a passive for every message. Before: फ़ाइल व्यवस्थापक द्वारा हटाई गई. After: व्यवस्थापक ने फ़ाइल हटाई."
    }
   ],
   "fi": [
@@ -2140,7 +2302,7 @@ Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKE
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: sinun before every noun, toimesta for \"by\", onnistuneesti in every message."
+    "text": "Signs of a translation: sinun before every noun, toimesta for \"by\", onnistuneesti in every message. Before: Tiedosto poistettiin käyttäjän toimesta. After: Käyttäjä poisti tiedoston."
    }
   ],
   "it": [
@@ -2240,7 +2402,7 @@ Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKE
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: \"s strani\" for \"by\", \"uspešno\" in every message, possessives before every noun."
+    "text": "Signs of a translation: \"s strani\" for \"by\", \"uspešno\" in every message, possessives before every noun. Before: Datoteka je bila uspešno shranjena. After: Datoteka je shranjena."
    }
   ],
   "uz": [
@@ -2290,7 +2452,7 @@ Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKE
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: tomonidan for every \"by\", muvaffaqiyatli in every message, Russian words where an Uzbek one is usual."
+    "text": "Signs of a translation: tomonidan for every \"by\", muvaffaqiyatli in every message, Russian words where an Uzbek one is usual. Before: Fayl administrator tomonidan oʻchirildi. After: Administrator faylni oʻchirdi."
    }
   ],
   "hr": [
@@ -2340,7 +2502,7 @@ Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKE
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: \"od strane\" for \"by\", \"uspješno\" in every message, \"vaš\" before every noun."
+    "text": "Signs of a translation: \"od strane\" for \"by\", \"uspješno\" in every message, \"vaš\" before every noun. Before: Datoteka je uspješno spremljena. After: Datoteka je spremljena."
    }
   ],
   "fr-CA": [
@@ -2466,7 +2628,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Trust: Run the seeded error set and report the catch rate.
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
-Detailed guidance ships for de-DE, en-GB, en-US, es-ES, fr-CA, fr-FR, id-ID, it-IT, ja-JP, ko-KR, th-TH, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
+Detailed guidance ships for ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, id-ID, it-IT, ja-JP, ko-KR, th-TH, ur-PK, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
 
 ---
 
@@ -2500,7 +2662,7 @@ Every part may be said in a sentence, given as `name=value`, or stand in the pro
 4. A name without a region stays without one: `es`, `pt`, `ar`. Ask for the region only where it changes the text.
 
 ## What is known about a language
-`references/languages.json` holds short general guidance in layers (all languages, language, script, region) for ar, de, en, es, fi, fr, fr-CA, hi, hr, id, it, ja, ko, nl, pt, ru, sl, th, uz, vi, zh. `python scripts/l10n_language.py show hr` prints what holds and where from; `look translations.csv` lists places to look at. RULE: a breach is a fault. ADVICE: a reason to look. Basis: STANDARD, GUIDE or ASSISTANT; **no speaker has confirmed any line**. The locale packs in the translation skills go further for fourteen locales. The project's sheet Languages goes before all of it, and a locked line of the brand before a narrower one.
+`references/languages.json` holds short general guidance in layers (all languages, language, script, region) for ar, de, en, es, fa, fi, fr, fr-CA, he, hi, hr, id, it, ja, ko, nl, pt, ru, sl, th, ur, uz, vi, zh. `python scripts/l10n_language.py show hr` prints what holds and where from; `look translations.csv` lists places to look at. RULE: a breach is a fault. ADVICE: a reason to look. Basis: STANDARD, GUIDE or ASSISTANT; **no speaker has confirmed any line**. The locale packs in the translation skills go further for eighteen locales. The project's sheet Languages goes before all of it, and a locked line of the brand before a narrower one.
 
 Any other language works as well: `l10n_language.py add sw-KE --out Languages.csv` gives a table of proposals to correct, in Excel, without a change of code. Drafts never wait for it; say that the language is not described.
 

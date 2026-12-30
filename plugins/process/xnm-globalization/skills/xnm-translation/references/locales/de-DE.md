@@ -47,7 +47,18 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - Austria and Switzerland are packs of their own. Known differences: de-AT writes `€ 1.250,00` and `Jänner`; de-CH writes `1’234.50`, `80%`, never ß. [C for formats, L for words]
 
 ## Signs of a translated text
-`erfolgreich` before every participle · `Lassen Sie uns` · `Ihr` before every noun · `Willkommen zu` for "welcome to" (`Willkommen bei`) · `macht Sinn` for "makes sense" (`ist sinnvoll`) [J] · `einmal` for "once" in the sense of "as soon as" (`sobald`) [L] · passive with `durch` or `von` naming the program.
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| erfolgreich before a participle | Die App wurde erfolgreich aktualisiert. | Die App ist aktualisiert. |
+| "let us" as an invitation | Lassen Sie uns beginnen | Los geht’s |
+| "welcome to" | Willkommen zu Ihrem Konto | Willkommen in Ihrem Konto |
+| "make sense" [J] | Das macht Sinn, wenn Sie reisen. | Das ist sinnvoll, wenn Sie reisen. |
+| "once" as einmal [L] | Einmal gespeichert, erscheint die Datei hier. | Sobald die Datei gespeichert ist, erscheint sie hier. |
+| a passive that names who did it | Die Datei wurde vom Administrator gelöscht. | Der Administrator hat die Datei gelöscht. |
+| nouns instead of verbs | Eine Aktualisierung der Seite durchführen | Seite aktualisieren |
+| "in order to" and "you can" in a chain | Um Ihren Namen ändern zu können, können Sie hier tippen. | Tippen Sie hier, um Ihren Namen zu ändern. |
+
+`erfolgreich` is right where success is the news: `erfolgreich abgeschlossene Bestellungen`. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into German
 - Articles, adjectives and pronouns depend on gender and case. Before a variable write a noun that carries them: `Datei „{name}“ löschen?`, `im Ordner „{folder}“`. No article or ending on the variable itself. [L]

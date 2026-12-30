@@ -40,7 +40,18 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - Spanish word before a loanword that is not needed. [G2] `internet` in small letters; `wifi`. [L]
 
 ## Signs of a translated text
-`ser` with participle for every passive (`se` is shorter: `Se ha guardado`) · `su` or `tu` before every noun · `por favor` in every request · `con éxito`, `exitosamente` · a gerund as a title [G] · `aplicar para`, `asumir` for "apply for", "assume" · capital letters in each word. [J except where marked]
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| ser with participle for a passive | El archivo ha sido guardado. | Se ha guardado el archivo. |
+| con éxito, exitosamente | La aplicación se ha actualizado con éxito. | La aplicación se ha actualizado. |
+| por favor in every request | Por favor, introduce tu contraseña. | Introduce tu contraseña. |
+| "your" before every noun | Protege tu teléfono con tu huella | Protege el teléfono con la huella |
+| a gerund as a title [G] | Cambiando la contraseña | Cambiar la contraseña |
+| a false friend | Aplicar para una cuenta | Solicitar una cuenta |
+| capitals in each word | Ajustes De La Cuenta | Ajustes de la cuenta |
+| "this" as subject | Esto borrará tus fotos. | Se borrarán tus fotos. |
+
+`tu` is right where the thing could belong to somebody else. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
 
 ## Points easily missed when translating into Spanish
 - Articles, adjectives and participles agree. Before a variable write a noun: `Se eliminará el archivo {name}`. [L]
