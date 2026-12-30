@@ -36,3 +36,12 @@ After a change in the design, return the Delta in chat or as a new table on requ
 
 ## Response format
 Show first the number of items processed, what is blocked, and what needs a human decision. By default name only the 3 most important errors in chat. The full report keeps every position. When the writer asks to trace an ID, show the source data, the translation, the rules, the evidence, the impact and the redo step. Never invent a pass rate or show "approved" for a sentence the AI assessed itself.
+
+## A result drawn as a document
+When a report, comparison or overview is drawn in a design tool or made as slides, it is a row of pages and no wall that has to be scrolled.
+- One frame for each page, landscape like a slide (1920 × 1080) or portrait like a sheet (A4), one format in one document, side by side in reading order, each with a name and a number.
+- One message on each page, and the title says it: "German: 4 of 38 buttons do not fit", not "Results German". The first page holds the result and the decision asked for.
+- Body text at least 24 on a landscape page of that size, 11 on A4. What does not fit goes to a second page or out, never into smaller type.
+- Picture or chart before table: the screen with the text in place, bars for each language, a map of what is ready. A table holds what has to be looked up, seven rows a page at most; all rows stay in the workbook.
+- Screens with their translations: one part of the screen a page, source first, the languages beside it in the same order on every page, room for the longest.
+- Exported as PDF, one frame is one page. Look at each page once at the size it will be read.
