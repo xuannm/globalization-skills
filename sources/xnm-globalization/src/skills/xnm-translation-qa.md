@@ -28,7 +28,7 @@ This skill has three modes. Determine the mode from the attached files and say w
 - Compare format with a computation tool where available, following the original syntax and references/globalization.md; the format part comes from `scripts/qa_check.py`.
 - Separate real errors from acceptable variants. Two translations that differ in words can both be right.
 - Read `Method` and `Model` as in references/handoff.md: a second session of the same model is separate, and it can still share the same mistake. Agreement is no proof.
-- An error of the source is a finding of its own, category `source`, and goes to its owner. It is not repaired in the translation.
+- An error of the source is a finding of its own, category `source`, and goes to its owner. It is not repaired in the translation. The same fault in several languages mostly comes from there: the source is read once more by xnm-context-builder.
 - Check cultural risk and any local requirements provided.
 - `FAIL` for a Critical or Major error per references/evidence.md, or an error that makes the text plainly read as machine translation. A difference of stylistic preference is a `Suggestion`, not an error: it is never counted among the errors, in this file or in any report built from it. Use `Minor` only for a violation that can be named (a rule of the locale pack, the style guide or the glossary). Remaining doubt about meaning on a Risk 1 string is a `FAIL`.
 - Check sentence form by `Role`, and spelling and punctuation by the locale pack `references/locales/<locale>.md`. For a locale with no pack, record those checks as `NOT_CHECKED`.

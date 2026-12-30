@@ -44,7 +44,8 @@ Any language, mixed languages, missing accents and typing mistakes are fine. `Di
 | Terms settled, bans, conflicts | `xnm-terminology-manager` |
 | A translation checked by another AI session, or translated back | `xnm-translation-qa` |
 | A spreadsheet against the design: missing, too long, variables | `xnm-translation-check` |
-| Whether the texts fit the frame | `xnm-visual-qa` |
+| Whether the texts fit the frame; all screens and languages side by side on one page | `xnm-visual-qa` |
+| Two or three versions of an important text, explained | `xnm-translation` |
 | The same word everywhere | `xnm-consistency-checker` |
 | What changed, what to do again | `xnm-change-detection` |
 | Which markets, what differs there, own markets and groups | `xnm-market-profile` |
@@ -55,7 +56,7 @@ Any language, mixed languages, missing accents and typing mistakes are fine. `Di
 | What brands write | `xnm-competitor-benchmark` |
 | Which languages can go out, what is open | `xnm-release-readiness` |
 | How far the process can be trusted | `xnm-pipeline-eval` |
-| Where the texts stand and what they mean | `xnm-context-builder` |
+| Where the texts stand and what they mean; whether the source is clear enough to translate | `xnm-context-builder` |
 
 Read the project's glossary, voice and languages before translating when they exist; which files count stands in `xnm-project-knowledge`. Markets, languages, terms and voice belong to the project and are never taken from another one, nor from an example in this library. What a request can carry (to, from, project, check, output): `references/parameters.md`.
 
@@ -362,12 +363,15 @@ Say it in your own words; no skill has to be named. When the sources are already
 - As good as before: Compare these translations with those of our agency, without names.
 - Sources: Join spreadsheet, design and specs. Show what is missing.
 - Context: Audit the context table and show doubtful roles and risk levels.
+- Source: Read our source texts before we translate. Which can be misunderstood?
 - Terms: Align the terms across our channels, with separate spoken forms for voice.
 - Brands: Look up how brands name [concept] in [market], with sources.
 - Only what changed: Translate the new and changed strings, keep what is approved.
 - Two versions: Have two independent translations made and compared.
 - Check: Compare this translation with its source and explain each problem.
 - Design: Which translations do not fit on this frame?
+- See it: Show me every screen in all languages side by side, with the doubtful places marked.
+- Choose: Give me two or three versions of this title, with what each really says.
 - Consistency: Compare a feature across device display, app, web and voice.
 - Trust: Run the seeded error set and report the catch rate.
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
@@ -425,6 +429,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
   - `Source_Text` was called `EN` before and meant English. Files with `EN` are still read; new files use `Source_Text` with `Source_Locale`. The same holds for `Term_EN` and `Term_Source`.
   - Fill `Max_Chars` only when the spec or design states it. Never estimate it.
 - **ContextAudit**: `Key, Severity, Code, Detail` (`Severity`: `FAIL, REVIEW`; written by `scripts/context_check.py`)
+- **SourceCheck**: `Key, Source_Text, Sign, Found, Why, Outcome, Reading_A, Reading_B, Question, Proposed_Source, Answer, New_Source, Decided_By` (`Outcome`: `LOOK` as the script leaves it, then `ASK, REPAIR, NOTE, CLEAR`; written by `scripts/source_check.py`)
 - **Exceptions**: `Key, Type, Detail, Evidence_A, Evidence_B, Owner, Question`
 
 ## Terminology and benchmark
@@ -448,6 +453,8 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
   - `Verdict`: `PASS`, `FAIL`. `Score`: 1 to 5 (5 = nothing to change; 4 = correct, with a `Suggestion`; 3 = correct, with a `Minor` error; 2 and 1 go with `FAIL`). `Severity`: `Critical, Major, Minor, Suggestion`; a `Suggestion` is not an error and is left out of every error count. `Category`: `meaning, role, urgency, terminology, grammar, style, format, culture, source` (`source`: the source text itself is wrong).
 - **Translations**: `Key, Locale, Source_Revision, Target_Revision, Target, Target_Status, Origin, Rounds, QA_Issues, Review_Reason, Back_EN, Isolation, Change_Reason, Source_Locale`
 - **ReviewQueue**: `Key, Locale, Risk, Source_Text, Target, Back_EN, Issue, Options, Owner, Return_To`
+- **Options**: `Key, Locale, Option, Target, Literal, Literal_By, Differs, Effect, Basis, Recommended, Reason`
+- **Decisions** (saved by the review page): `Key, Locale, Seen, Decision, Option, Target, Comment, Decided_By` (`Decision`: `ok, option, change, ask`; `Seen`: the words on the page when it was made)
 - **Progress**: `Batch, Locale, Channel, Total, Ready, Hold, Translated, AI_Checked, Checked, Blocked, Not_Checked, Next_Step`
 - **Lessons**: `Lesson_ID, Locale, Category, Pattern, Example_Keys, Count, Proposed_Rule, Apply_To, Status, Decided_By, Date` (`Status`: `OBSERVED, PROPOSED, ACCEPTED, REJECTED, APPLIED, CONFLICT`)
 - **Work** (written by `scripts/l10n_project.py`): `Key, Locale, Work, Target_Status, Risk`
@@ -488,7 +495,7 @@ JSON files with a field `contract`, described in `references/contracts/` of xnm-
 # How a translation project runs
 Two ways in. **A few strings:** xnm-translation, short route, one answer. **A project:** set up the languages with xnm-localization-project, then the order below. Once the request is clear, do the work; do not make the user pick from a menu. When the user asks where they are or what to do next, use xnm-glob.
 
-The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. Screens before translation: xnm-global-ui. Obstacles in the code: xnm-i18n-readiness. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed.
+The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. Screens before translation: xnm-global-ui. Obstacles in the code: xnm-i18n-readiness. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed. The one exception is a source text that can be read in two ways: xnm-context-builder asks, and proposes the smallest repair (source-check).
 
 Hand work over only when the environment really supports it. Do not claim to have run another plugin, coordinated background agents, updated a spreadsheet or synced a design when you have not.
 
@@ -499,12 +506,12 @@ Steps 1–4 are done once per project and locale. Step 5 repeats for each batch.
 |---|---|---|---|---|
 | before | xnm-market-profile, xnm-global-ui, when several markets or new screens are concerned | Markets of the product, designs | `Markets.csv`, findings on the screens | Fill in own rules, repair components |
 | 0 | xnm-localization-project | Source and target languages, an incoming request | `l10n-project.json`, `strings.csv`, `work.csv` | Name what may not be translated |
-| 1 | xnm-context-builder, then audit mode | Excel, specs, Figma through MCP or permitted design data | `sources.csv`, `context.csv`, `exceptions.csv`, `context_audit.csv` | Answer the `HOLD` rows, look at the `REVIEW` rows |
+| 1 | xnm-context-builder, then audit mode | Excel, specs, Figma through MCP or permitted design data | `sources.csv`, `context.csv`, `exceptions.csv`, `context_audit.csv`, `source_check.csv` | Answer the `HOLD` rows and the questions about unclear source texts, look at the `REVIEW` rows |
 | 2 | xnm-competitor-benchmark | Concept list from `context.csv` or the glossary | `benchmark.csv`, `benchmark_summary.csv`, `golden.csv` | Open a few sources to spot-check |
 | 3 | xnm-terminology-manager | Glossary, `benchmark_summary.csv`, writing guidelines | `terms.csv`, `conflicts.csv`, locale pack | Review rows with `Confidence = low` and `CONFLICT` |
 | 4 | xnm-pipeline-eval | `golden.csv`, the seeded error set | `eval_report.csv`, `seeded_result.csv` | Decide whether it is trustworthy enough for bulk translation |
 | 5 | translation and xnm-translation-qa | One batch `strings.csv` | `translations.csv`, `review_queue.csv`, `progress.csv` | Pass files between four chats per handoff.md; a light batch needs only two |
-| 6 | xnm-visual-qa | Real translations, Figma | `fit_matrix.csv` | Overflowing strings return to step 5 with a tighter `Max_Chars` |
+| 6 | xnm-visual-qa | Real translations, Figma | `fit_matrix.csv`, on request `review.html` | Look through the screens, choose versions, save `decisions.csv`. Overflowing strings return to step 5 with a tighter `Max_Chars` |
 | 7 | xnm-consistency-checker, xnm-release-readiness | Every `translations.csv` | Consistency report, Coverage, Blockers, ReviewQueue | Work through the queue |
 | after | xnm-market-launch | `Markets.csv`, proof from all steps, the store listing | `ready.csv` | Settle what is open; decide |
 

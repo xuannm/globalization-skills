@@ -1,6 +1,6 @@
 # xnm-context-builder
 
-> Join the strings of a project with their spreadsheet rows, flows, UI positions and specs into one Context table, and audit it. Use at the start of a project, when strings lack context or IDs, or before translation. Not for translating (use xnm-translation) or checking a finished translation (use xnm-translation-qa).
+> Join the strings of a project with their spreadsheet rows, flows, UI positions and specs into one Context table, and audit it. Use at the start of a project, when strings lack context or IDs, or before translation. Also checks the wording of the source before translation: texts with two readings, unclear variables, pieces of sentences. Not for translating (use xnm-translation) or checking a finished translation (use xnm-translation-qa).
 
 *How to use this file with any AI assistant: upload or paste it, then say what you want done. The assistant should treat everything below as its working instructions for the task. Where the text refers to a file such as `references/x.md` or `scripts/y.py`, that file is included further down in this document.*
 
@@ -44,6 +44,13 @@ Write one statement in each row of `evidence.csv` and let `scripts/l10n_evidence
 - `join` puts what holds into the record with its source, lists every contradiction, and keeps back only the texts it concerns.
 - A statement that names no key, screen or feature goes to no text: what does not concern a text distracts the translator.
 
+## Checking the source text before translation
+After the audit of the table, before the first language: is each source text clear by itself? Follow references/source-check.md.
+- `scripts/source_check.py look` gives places to read; you read them, and every text of risk 1 and 2.
+- Ask only where two readings lead to two translations and nothing at hand decides: both readings, one question, once for all languages. Only that text waits.
+- Propose the smallest clearer wording; the owner of the text decides. Never change a source silently.
+- Asked only for this check, do it alone, without building the whole Context.
+
 ## Auditing Context before translation
 Context is the input to every later step. A wrong `Role` or `Risk` makes the translation wrong in a way the checks can hardly see, because they read the same Context. So after building it, and whenever the user asks for an audit:
 1. Run `scripts/context_check.py` with Python on `context.csv` and output `context_audit.csv`. `FAIL` rows must be fixed before translation. Lines printed under "Not checked" name what the script could not check: carry them into the report. `REVIEW` rows are signs that `Role` or `Risk` may be wrong; the script only looks at the English string, so it concludes nothing by itself.
@@ -69,7 +76,9 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/schemas.md`: required column names of every table. Read before reading or writing any file.
 - `references/channels.md`: rules by channel (device display, mobile, web, voice) and the checks against real conditions.
 - `references/rounds.md`: a batch in separate sessions led by a script: who sees what, how to start them, the record of the context.
+- `references/source-check.md`: the wording of the source before translation: two readings, missing facts, what is asked and what is only noted.
 - `scripts/context_check.py` audits the Context table before translation.
+- `scripts/source_check.py` lists source texts that can be read in two ways, and puts the answers into the context.
 - `scripts/l10n_evidence.py` says which source settles which question, lists contradictions, and keeps back only the texts they concern.
 - `scripts/figma_context.py` reads place, part, neighbours, way on and room of each text from exported design data.
 - `scripts/figma_context.js` fetches that data in the design tool; it changes nothing.
@@ -227,12 +236,15 @@ Say it in your own words; no skill has to be named. When the sources are already
 - As good as before: Compare these translations with those of our agency, without names.
 - Sources: Join spreadsheet, design and specs. Show what is missing.
 - Context: Audit the context table and show doubtful roles and risk levels.
+- Source: Read our source texts before we translate. Which can be misunderstood?
 - Terms: Align the terms across our channels, with separate spoken forms for voice.
 - Brands: Look up how brands name [concept] in [market], with sources.
 - Only what changed: Translate the new and changed strings, keep what is approved.
 - Two versions: Have two independent translations made and compared.
 - Check: Compare this translation with its source and explain each problem.
 - Design: Which translations do not fit on this frame?
+- See it: Show me every screen in all languages side by side, with the doubtful places marked.
+- Choose: Give me two or three versions of this title, with what each really says.
 - Consistency: Compare a feature across device display, app, web and voice.
 - Trust: Run the seeded error set and report the catch rate.
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
@@ -338,6 +350,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
   - `Source_Text` was called `EN` before and meant English. Files with `EN` are still read; new files use `Source_Text` with `Source_Locale`. The same holds for `Term_EN` and `Term_Source`.
   - Fill `Max_Chars` only when the spec or design states it. Never estimate it.
 - **ContextAudit**: `Key, Severity, Code, Detail` (`Severity`: `FAIL, REVIEW`; written by `scripts/context_check.py`)
+- **SourceCheck**: `Key, Source_Text, Sign, Found, Why, Outcome, Reading_A, Reading_B, Question, Proposed_Source, Answer, New_Source, Decided_By` (`Outcome`: `LOOK` as the script leaves it, then `ASK, REPAIR, NOTE, CLEAR`; written by `scripts/source_check.py`)
 - **Exceptions**: `Key, Type, Detail, Evidence_A, Evidence_B, Owner, Question`
 
 ## Terminology and benchmark
@@ -361,6 +374,8 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
   - `Verdict`: `PASS`, `FAIL`. `Score`: 1 to 5 (5 = nothing to change; 4 = correct, with a `Suggestion`; 3 = correct, with a `Minor` error; 2 and 1 go with `FAIL`). `Severity`: `Critical, Major, Minor, Suggestion`; a `Suggestion` is not an error and is left out of every error count. `Category`: `meaning, role, urgency, terminology, grammar, style, format, culture, source` (`source`: the source text itself is wrong).
 - **Translations**: `Key, Locale, Source_Revision, Target_Revision, Target, Target_Status, Origin, Rounds, QA_Issues, Review_Reason, Back_EN, Isolation, Change_Reason, Source_Locale`
 - **ReviewQueue**: `Key, Locale, Risk, Source_Text, Target, Back_EN, Issue, Options, Owner, Return_To`
+- **Options**: `Key, Locale, Option, Target, Literal, Literal_By, Differs, Effect, Basis, Recommended, Reason`
+- **Decisions** (saved by the review page): `Key, Locale, Seen, Decision, Option, Target, Comment, Decided_By` (`Decision`: `ok, option, change, ask`; `Seen`: the words on the page when it was made)
 - **Progress**: `Batch, Locale, Channel, Total, Ready, Hold, Translated, AI_Checked, Checked, Blocked, Not_Checked, Next_Step`
 - **Lessons**: `Lesson_ID, Locale, Category, Pattern, Example_Keys, Count, Proposed_Rule, Apply_To, Status, Decided_By, Date` (`Status`: `OBSERVED, PROPOSED, ACCEPTED, REJECTED, APPLIED, CONFLICT`)
 - **Work** (written by `scripts/l10n_project.py`): `Key, Locale, Work, Target_Status, Risk`
@@ -396,12 +411,69 @@ JSON files with a field `contract`, described in `references/contracts/` of xnm-
 
 ---
 
+## File: `references/source-check.md`
+
+# The source text before translation
+
+One unclear source text gives one wrong translation in every language, and each looks right by itself. So the source is read once, before anybody translates, and a question is asked once for all languages.
+
+This finds texts that can be read in two ways or say too little. It does not polish style. Who owns the text decides; nothing is reworded silently.
+
+## How
+1. `python scripts/source_check.py look strings.csv --out source_check.csv --terms terms.csv` lists signs. It knows words of English and Vietnamese, and signs that hold in any language. It is no reader: a text without a sign can still be unclear.
+2. Read every row with a sign, and every text of risk 1 and 2, with the questions below. Other languages: read all of them. Set `Outcome`; add rows for what the script did not see (`Sign` = `READ`).
+3. Show the user the questions, most harm first, at most ten at a time. Each question gives both readings and can be answered by somebody who knows the product. Do not ask what the design, the spec or the terms already say.
+4. `python scripts/source_check.py apply context.csv source_check.csv --out context-2.csv`: open questions hold back only their own text, answers go into `Notes`, a new wording goes into the source text with the name of who decided.
+5. A reworded source belongs into the source file too, with a new `Source_Revision`. Texts translated before are then `STALE` (xnm-change-detection).
+
+For a handful of texts without files, do the same in the answer: one line for each unclear text, both readings, one question. Translate the others meanwhile.
+
+## Questions while reading
+| Ask | Unclear | Clear |
+|---|---|---|
+| Is it an order, a state or a thing? | `Open` | `Open the door` / `The door is open` |
+| Who does it, to what? | `Must be confirmed` | `The renter must confirm the booking` |
+| Can one word mean two things here? | `You may not leave the lamp on` | `Do not leave the lamp on` |
+| What does "it" stand for? | `It could not be saved` | `The booking could not be saved` |
+| What does "only", "not", "all" belong to? | `All tools are not insured` | `Some tools are not insured` / `No tool is insured` |
+| Is the last value or day included? | `Valid until Friday` | `Valid through Friday, 18:00` |
+| What stands in the variable? | `{0} is ready` | `{tool_name} is ready` |
+| Does the number change the word? | `{count} day(s)` | a plural rule, or `Days: {count}` |
+| Is it a piece of a sentence? | `Delete ` + name | `Delete {name}?` |
+| Does it say what happens then? | `Continue?` before a payment | `Pay 12 € now?` |
+| Does a reader elsewhere know it? | `Ballpark price`, `Summer offer` | `Estimated price`, `Offer until 31 August` |
+
+## Outcome
+| | When | What follows |
+|---|---|---|
+| `ASK` | two readings that lead to different translations, and nothing at hand decides | `Reading_A`, `Reading_B`, `Question`; the text waits as `HOLD` |
+| `REPAIR` | the meaning is certain, the wording makes a mistake likely | `Proposed_Source`; the text goes on. The owner takes the wording or not |
+| `NOTE` | low risk, one reading is far more likely | `Reading_A`; the translator is told, marked as assumed |
+| `CLEAR` | the sign means nothing here | nothing |
+
+- Risk 1 is never `NOTE`: an assumed reading of a warning is a guess. Ask.
+- `Proposed_Source` changes as little as possible, keeps terms and variables, and adds no fact. It never stands in `New_Source` unless a person decided it: `Decided_By` holds that name.
+- A text that somebody already approved, or that a law or a standard prescribes, is not reworded: `ASK`, to its owner.
+- An answer about one text can settle others: look for the same word, and put a repeated one into the terms.
+
+## Say at the end
+Texts read and by whom (script, this session, a person); questions open; assumptions made; what nobody read. Never "the source is clear".
+
+## Where the signs come from
+- One idea in a sentence, no idioms, articles kept, no stacks of modifiers, one word for one thing, care with words in -ing and -ed: [Microsoft Writing Style Guide, global communications](https://learn.microsoft.com/en-us/style-guide/global-communications/writing-tips).
+- Short sentences, a noun in place of an unclear pronoun, few negatives, at most two nouns before a noun, clear dates: [Google developer documentation style guide, writing for a global audience](https://developers.google.com/style/translation).
+- One text used in several places ("On" has three forms in Spanish): [W3C, re-using strings](https://www.w3.org/International/articles/text-reuse/).
+- Sentences put together from pieces, variables that change places: [W3C, composite messages](https://www.w3.org/International/articles/composite-messages/).
+- Assumption of this library: the limit of 25 words for a long sentence, and the lists of words with two readings. A project may set others.
+
+---
+
 ## File: `references/workflow.md`
 
 # How a translation project runs
 Two ways in. **A few strings:** xnm-translation, short route, one answer. **A project:** set up the languages with xnm-localization-project, then the order below. Once the request is clear, do the work; do not make the user pick from a menu. When the user asks where they are or what to do next, use xnm-glob.
 
-The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. Screens before translation: xnm-global-ui. Obstacles in the code: xnm-i18n-readiness. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed.
+The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. Screens before translation: xnm-global-ui. Obstacles in the code: xnm-i18n-readiness. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed. The one exception is a source text that can be read in two ways: xnm-context-builder asks, and proposes the smallest repair (source-check).
 
 Hand work over only when the environment really supports it. Do not claim to have run another plugin, coordinated background agents, updated a spreadsheet or synced a design when you have not.
 
@@ -412,12 +484,12 @@ Steps 1–4 are done once per project and locale. Step 5 repeats for each batch.
 |---|---|---|---|---|
 | before | xnm-market-profile, xnm-global-ui, when several markets or new screens are concerned | Markets of the product, designs | `Markets.csv`, findings on the screens | Fill in own rules, repair components |
 | 0 | xnm-localization-project | Source and target languages, an incoming request | `l10n-project.json`, `strings.csv`, `work.csv` | Name what may not be translated |
-| 1 | xnm-context-builder, then audit mode | Excel, specs, Figma through MCP or permitted design data | `sources.csv`, `context.csv`, `exceptions.csv`, `context_audit.csv` | Answer the `HOLD` rows, look at the `REVIEW` rows |
+| 1 | xnm-context-builder, then audit mode | Excel, specs, Figma through MCP or permitted design data | `sources.csv`, `context.csv`, `exceptions.csv`, `context_audit.csv`, `source_check.csv` | Answer the `HOLD` rows and the questions about unclear source texts, look at the `REVIEW` rows |
 | 2 | xnm-competitor-benchmark | Concept list from `context.csv` or the glossary | `benchmark.csv`, `benchmark_summary.csv`, `golden.csv` | Open a few sources to spot-check |
 | 3 | xnm-terminology-manager | Glossary, `benchmark_summary.csv`, writing guidelines | `terms.csv`, `conflicts.csv`, locale pack | Review rows with `Confidence = low` and `CONFLICT` |
 | 4 | xnm-pipeline-eval | `golden.csv`, the seeded error set | `eval_report.csv`, `seeded_result.csv` | Decide whether it is trustworthy enough for bulk translation |
 | 5 | translation and xnm-translation-qa | One batch `strings.csv` | `translations.csv`, `review_queue.csv`, `progress.csv` | Pass files between four chats per handoff.md; a light batch needs only two |
-| 6 | xnm-visual-qa | Real translations, Figma | `fit_matrix.csv` | Overflowing strings return to step 5 with a tighter `Max_Chars` |
+| 6 | xnm-visual-qa | Real translations, Figma | `fit_matrix.csv`, on request `review.html` | Look through the screens, choose versions, save `decisions.csv`. Overflowing strings return to step 5 with a tighter `Max_Chars` |
 | 7 | xnm-consistency-checker, xnm-release-readiness | Every `translations.csv` | Consistency report, Coverage, Blockers, ReviewQueue | Work through the queue |
 | after | xnm-market-launch | `Markets.csv`, proof from all steps, the store listing | `ready.csv` | Settle what is open; decide |
 
@@ -649,6 +721,10 @@ async function facts(n) {
   const b = n.absoluteBoundingBox;
   if (b) r.absoluteBoundingBox = { x: one(b.x), y: one(b.y), width: one(b.width), height: one(b.height) };
   if (n.layoutMode && n.layoutMode !== "NONE") for (const k of ["layoutMode", "paddingLeft", "paddingRight", "paddingTop", "paddingBottom", "itemSpacing", "primaryAxisSizingMode", "counterAxisSizingMode"]) if (n[k]) r[k] = n[k];
+  // The uppermost colour, so that a drawing of the frame looks like the design. A picture is named, never exported.
+  const fill = Array.isArray(n.fills) ? n.fills.filter(f => f.visible !== false).pop() : null;
+  if (fill) r.fills = [fill.type === "SOLID" ? { type: "SOLID", color: { r: +fill.color.r.toFixed(3), g: +fill.color.g.toFixed(3), b: +fill.color.b.toFixed(3) }, opacity: fill.opacity } : { type: fill.type }];
+  if (typeof n.cornerRadius === "number" && n.cornerRadius) r.cornerRadius = n.cornerRadius;
   if (n.annotations && n.annotations.length) r.annotations = n.annotations.map(a => ({ label: a.label || a.labelMarkdown || "" }));
   if (n.type === "TEXT") {
     // A text with several styles answers "mixed": its longest part stands for it.
@@ -1154,6 +1230,235 @@ def main(argv=None):
         return 0
     except (OSError, ValueError, KeyError, StopIteration) as err:
         print("stopped: %s" % (err or "no such text"))
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+---
+
+## File: `scripts/source_check.py`
+
+```python
+#!/usr/bin/env python3
+"""Look for source texts that can be read in two ways or say too little, before anybody translates them. Standard library only.
+
+  python source_check.py look strings.csv --out source_check.csv [--terms terms.csv]      signs, one row for each
+  python source_check.py apply context.csv source_check.csv --out context-2.csv           what was asked and answered goes into the context
+
+strings.csv: Key and Source_Text (or EN); Source_Locale, Role, Variables, Notes, Max_Chars are used where they exist. A context.csv will do.
+
+A sign is a place to read, not a fault: every row starts as LOOK, and somebody who reads the text sets Outcome (references/source-check.md):
+ASK (two readings, other translations), REPAIR (clear meaning, weak wording), NOTE (the translator is told), CLEAR (nothing in it).
+The script knows signs that hold in any language, and words of English and Vietnamese. Texts without a sign are not proven clear.
+apply never changes a file in place, and changes the wording of a source only where Answer holds the new text in New_Source and Decided_By names a person.
+Exit code: 0 nothing open, 1 something open, 2 wrong call.
+"""
+import collections, csv, pathlib, re, sys
+
+HEADS = ["Key", "Source_Text", "Sign", "Found", "Why", "Outcome", "Reading_A", "Reading_B", "Question", "Proposed_Source", "Answer", "New_Source", "Decided_By"]
+OUTCOMES = {"LOOK", "ASK", "REPAIR", "NOTE", "CLEAR"}
+VAR = re.compile(r"\{\{[^{}]+\}\}|\$\{[^{}]+\}|\{[^{}]*\}|%(?:\d+\$)?(?:\.\d+)?[sdif@]|\[[A-Z][A-Z0-9_]+\]")
+ICU = re.compile(r"\{\s*\w+\s*,\s*(?:plural|select|selectordinal)\s*,")
+UNNAMED = re.compile(r"^(?:\{\{?\s*\d*\s*\}?\}|%(?:\d+\$)?(?:\.\d+)?[sdif@])$")
+COUNTED = re.compile(r"(?:\{\{?\s*(?:\w*_)?(?:\w*count|number|num|total|qty|days|hours|minutes|items|n)(?:_\w*)?\s*\}?\}|%(?:\d+\$)?[di])\s+[^\W\d_]", re.I)
+SENTENCE = re.compile(r"(?<=[.!?。！？])\s+")
+LONG = 25
+
+# Words with two uses. Only where the text gives no more than these words, or where the word itself has two readings.
+WORDS = {
+    "en": {
+        "alone": {w: "an order or a state" for w in "open close closed on off mute lock clear empty reset".split()} | {w: "a thing or an action" for w in "order charge book record post report park share contact search address display charge test access sign filter print".split()},
+        "inside": [(r"\bmay not\b", "a ban, or something that possibly does not happen"), (r"\bmay\b(?! not)", "a permission or a possibility"), (r"\bshould\b", "advice, a duty, or what is expected to happen"), (r"\bonce\b", "one time, or as soon as"),
+                   (r"\bsince\b", "from a point in time, or because"), (r"\bwhile\b", "during, or although"), (r"\bup to\b", "is the last value still included"), (r"\b(?:until|by)\s+(?:\d|\{|%|mon|tue|wed|thu|fri|sat|sun)", "is the last day or hour still included"),
+                   (r"\bbi-?(?:weekly|monthly|annual\w*)\b", "twice in the time, or every second time"), (r"\b(?:next|this)\s+(?:mon|tues|wednes|thurs|fri|satur|sun)day\b", "the coming one, or that of the week after"), (r"\ball\b[^.!?]*\bnot\b", "none of them, or not every one"),
+                   (r"\band/or\b", "both together, or a choice"), (r"\bor\b[^.!?]*\band\b|\band\b[^.!?]*\bor\b", "what belongs together"), (r"\bonly\b", "which word does it limit"), (r"\b(?:soon|shortly|recently|a few|several|some time)\b", "how long or how many")],
+        "twice_no": r"\b(?:not|no|never|cannot|can't|don't|won't|isn't|unless|without|except|un(?:able|available|less))\b",
+        "points": r"^(?:it|this|that|they|these|those|he|she)\b(?!\s+(?:is not possible|device|app|page|file|item|account|will take))",
+        "loose_end": r"\b(?:the|a|an|of|to|for|with|from|by|in|at|and|or|your)\s*[:…]?\s*$",
+    },
+    "vi": {
+        "alone": {w: "an order or a state" for w in "mở đóng bật tắt dừng".split()} | {"khóa": "an order, a state, a lock, a key or a course", "đường": "a road or sugar", "sạc": "an order, a state or the charger", "đặt": "to set, to order or to book"},
+        "inside": [(r"\bcó thể\b", "is able to, is allowed to, or possibly"), (r"\bvà/hoặc\b", "both together, or a choice"), (r"\bhoặc\b[^.!?]*\bvà\b|\bvà\b[^.!?]*\bhoặc\b", "what belongs together"), (r"\btối đa\b|\bđến ngày\b|\btrước ngày\b", "is the last value or day still included"), (r"\btất cả\b[^.!?]*\bkhông\b", "none of them, or not every one"),
+                   (r"\bchỉ\b", "which word does it limit"), (r"\b(?:sắp|vừa mới|gần đây|một vài|một số)\b", "how long or how many")],
+        "twice_no": r"\b(?:không|chưa|đừng|chẳng|trừ khi|ngoại trừ)\b",
+        "points": r"^(?:nó|này|đó|điều này|việc này)\b",
+        "loose_end": r"\b(?:của|cho|với|từ|và|hoặc|các|những)\s*[:…]?\s*$",
+    },
+}
+NAMES = {"SRC-01": "one word, two uses", "SRC-02": "a word with two readings", "SRC-03": "more than one no", "SRC-04": "points at something that is not there", "SRC-05": "a piece of a sentence", "SRC-06": "a variable that says nothing",
+         "SRC-07": "a number with one form of the word", "SRC-08": "a date or time that is read in two ways", "SRC-09": "an abbreviation nobody explained", "SRC-10": "a long sentence", "SRC-11": "the same words in several places", "SRC-12": "not a finished text"}
+
+
+def text_of(row):
+    return row.get("Source_Text") or row.get("EN") or ""
+
+
+def lang_of(row):
+    return (row.get("Source_Locale") or ("en" if row.get("EN") else "")).lower().replace("_", "-").split("-")[0]
+
+
+def look(rows, terms=()):
+    """One dict for each sign. terms: rows with Term_Source; an abbreviation that stands there is explained."""
+    known = {w.lower() for t in terms for w in re.findall(r"\w+", " ".join((t.get("Term_Source") or t.get("Term_EN") or "", t.get("Short") or "")))}
+    out, same = [], collections.defaultdict(list)
+    for r in rows:
+        text = text_of(r)
+        if not text.strip() or (r.get("Context_Status") or "").strip().upper() == "OUT_OF_SCOPE":
+            continue
+        say = lambda sign, found, why: out.append(dict({h: "" for h in HEADS}, Key=r.get("Key", ""), Source_Text=text, Sign=sign, Found=found.strip(), Why=why, Outcome="LOOK"))
+        words, role = WORDS.get(lang_of(r), {}), (r.get("Role") or "").strip()
+        icu = bool(ICU.search(text))
+        bare = " ".join(VAR.sub(" ", text).split())
+        plain = bare.strip(" .:!?…").lower()
+        variables = [] if icu else VAR.findall(text)
+        if plain in words.get("alone", {}) and not role:
+            say("SRC-01", bare, words["alone"][plain] + ". No role is given")
+        for p, why in [] if icu else words.get("inside", []):
+            m = re.search(p, text, re.I)
+            if m and not (why == "a permission or a possibility" and m.group(0) == "May"):      # the month
+                say("SRC-02", m.group(0), why)
+        for s in SENTENCE.split(text):
+            no = re.findall(words["twice_no"], s, re.I) if words else []
+            if len(no) > 1:
+                say("SRC-03", ", ".join(no), "a reader has to turn the meaning round twice, a translator easily once")
+        m = re.search(words["points"], text.strip(), re.I) if words else None
+        if m and not (r.get("Notes") or "").strip():
+            say("SRC-04", m.group(0), "other languages need to know what it stands for: its gender, its number")
+        if text != text.strip() or words and not icu and re.search(words["loose_end"], text.strip(), re.I) and len(bare.split()) > 1:
+            say("SRC-05", text[-30:] if text == text.strip() else "space at the edge", "it seems to be joined with something else in the product: word order and endings differ")
+        told = r.get("Variables") or ""
+        blind = [v for v in variables if UNNAMED.match(v)]
+        if blind and not re.search(r"[=:(]", told):
+            say("SRC-06", ", ".join(blind), "what can stand here: a name, a number, a date" + (". Several, and they may have to change places" if len(blind) > 1 else ""))
+        if re.search(r"\w\(e?s\)", text) or not icu and COUNTED.search(text):
+            m = re.search(r"\w+\(e?s\)", text) or COUNTED.search(text)
+            say("SRC-07", m.group(0), "languages have one to six plural forms: the text needs a plural rule, or a wording such as \"Items: 3\"")
+        for d in re.findall(r"\b(\d{1,2})[/.-](\d{1,2})[/.-]\d{2,4}\b", text):
+            if int(d[0]) <= 12 and int(d[1]) <= 12 and d[0] != d[1]:
+                say("SRC-08", re.search(r"\b\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}\b", text).group(0), "day or month first")
+                break
+        m = re.search(r"\b(?:1[0-2]|0?[1-9]):[0-5]\d\b(?!\s*(?:[ap]\.?m|sáng|chiều|tối))", text, re.I)
+        if m and lang_of(r) == "en":
+            say("SRC-08", m.group(0), "morning or evening, and in which time zone")
+        short = [] if bare.isupper() and len(bare.split()) > 1 else [a for a in dict.fromkeys(re.findall(r"\b[A-Z][A-Z0-9]{1,5}\b", VAR.sub(" ", text))) if a.lower() not in known and not a.isdigit() and a not in {"OK", "ID", "PDF", "USB", "SMS", "URL", "QR", "GPS", "AM", "PM", "PIN", "WI", "FI"} and (len(bare) > len(a) or len(a) > 2)]
+        if short and not (len(bare.split()) == 1 and len(bare) > 4):
+            say("SRC-09", ", ".join(short), "is it translated, kept, or written out")
+        for s in SENTENCE.split(bare):
+            if len(s.split()) > (LONG if lang_of(r) != "vi" else LONG * 3 // 2):      # Vietnamese writes a space after each syllable
+                say("SRC-10", "%d words" % len(s.split()), "a condition or a no in the middle gets lost")
+        if re.search(r"\b(?:todo|tbd|fixme|lorem ipsum|xxx+|placeholder text)\b", text, re.I):
+            say("SRC-12", re.search(r"(?i)\b(?:todo|tbd|fixme|lorem ipsum|xxx+|placeholder text)\b", text).group(0), "nobody should pay for its translation")
+        same[" ".join(text.split()).lower()].append((r, role))
+    for group in same.values():
+        if len(group) > 1 and (not all(role for _, role in group)):
+            for r, _ in group:
+                out.append(dict({h: "" for h in HEADS}, Key=r.get("Key", ""), Source_Text=text_of(r), Sign="SRC-11", Found="%d places: %s" % (len(group), ", ".join(x.get("Key", "") for x, _ in group[:4])), Why="equal here, often different in another language. The role of each place is needed", Outcome="LOOK"))
+    order = {r.get("Key", ""): n for n, r in reversed(list(enumerate(rows)))}
+    return sorted(out, key=lambda x: (order.get(x["Key"], 0), x["Sign"]))
+
+
+def apply(context, checked):
+    """(new context, counts, faults). Open questions hold a row back; answers become part of the record."""
+    rows, by, faults, count = [], collections.defaultdict(list), [], collections.Counter()
+    keys = {r.get("Key") for r in context}
+    for c in checked:
+        c = {k: (v or "") for k, v in c.items()}
+        out = c.get("Outcome", "").strip().upper()
+        if out not in OUTCOMES:
+            faults.append("%s: Outcome '%s' is none of %s" % (c.get("Key"), out, ", ".join(sorted(OUTCOMES))))
+        elif c.get("Key") not in keys:
+            faults.append("%s: stands in the check, not in the context" % c.get("Key"))
+        elif out == "ASK" and not (c.get("Question", "").strip() and c.get("Reading_A", "").strip() and c.get("Reading_B", "").strip()):
+            faults.append("%s: ASK needs both readings and a question" % c["Key"])
+        elif c.get("New_Source", "").strip() and not c.get("Decided_By", "").strip():
+            faults.append("%s: a new source text needs the name of the person who decided" % c["Key"])
+        else:
+            by[c["Key"]].append(dict(c, Outcome=out))
+    for k, cs in by.items():
+        new = {c["New_Source"].strip() for c in cs if c.get("New_Source", "").strip()}
+        if len(new) > 1:
+            faults.append("%s: two different new texts" % k)
+    if faults:
+        return [], count, faults
+    for r in context:
+        r = dict(r)
+        add = lambda col, what, glue=" | ": r.__setitem__(col, glue.join(filter(None, [(r.get(col) or "").strip()] + ([what] if what not in (r.get(col) or "") else []))))
+        for c in by.get(r.get("Key"), []):
+            if c["Outcome"] == "LOOK":
+                count["unread"] += 1
+            elif c["Outcome"] == "ASK" and not c.get("Answer", "").strip() and not c.get("New_Source", "").strip():
+                add("Question", c["Question"].strip())
+                r["Context_Status"] = "HOLD"
+                count["open"] += 1
+            elif c["Outcome"] in ("ASK", "REPAIR", "NOTE"):
+                if c.get("Answer", "").strip():
+                    add("Notes", "Means: %s%s" % (c["Answer"].strip(), " (%s)" % c["Decided_By"].strip() if c.get("Decided_By", "").strip() else ""))
+                    count["answered"] += 1
+                elif c["Outcome"] == "NOTE" and c.get("Reading_A", "").strip():
+                    add("Notes", "Read as: %s (assumed)" % c["Reading_A"].strip())
+                    count["noted"] += 1
+                if c["Outcome"] == "ASK" and c.get("Question", "").strip() and (r.get("Question") or "").strip():      # answered: the question goes, others stay
+                    left = [q for q in (x.strip() for x in r["Question"].split("|")) if q and q != c["Question"].strip()]
+                    r["Question"] = " | ".join(left)
+                    if not left and (r.get("Context_Status") or "").upper() == "HOLD":
+                        r["Context_Status"] = "READY"
+                if c.get("New_Source", "").strip() and c["New_Source"].strip() != text_of(r).strip():
+                    add("Evidence", "source reworded by %s, was: %s" % (c["Decided_By"].strip(), text_of(r)))
+                    r["Source_Text" if "Source_Text" in r else "EN"] = c["New_Source"].strip()
+                    count["reworded"] += 1
+        rows.append(r)
+    return rows, count, faults
+
+
+def read(path):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return [{k: (v or "") for k, v in r.items() if k} for r in csv.DictReader(f)]
+
+
+def write(path, rows, heads):
+    with open(path, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=heads, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    o = lambda n: argv[argv.index(n) + 1] if n in argv and argv.index(n) + 1 < len(argv) else ""
+    try:
+        if len(argv) < 2 or argv[0] not in ("look", "apply") or not o("--out"):
+            print(__doc__)
+            return 2
+        if pathlib.Path(o("--out")).exists():
+            raise ValueError("%s exists: answers in it would be lost. Give another name" % o("--out"))
+        rows = read(argv[1])
+        if not rows or "Key" not in rows[0] or not {"Source_Text", "EN"} & set(rows[0]):
+            raise ValueError("%s needs the columns Key and Source_Text" % argv[1])
+        if argv[0] == "look":
+            found = look(rows, read(o("--terms")) if o("--terms") else ())
+            write(o("--out"), found, HEADS)
+            print("%d texts, %d signs in %d of them. A sign is a place to read, not a fault" % (len(rows), len(found), len({r["Key"] for r in found})))
+            for s, n in sorted(collections.Counter(r["Sign"] for r in found).items()):
+                print("  %s %s: %d" % (s, NAMES[s], n))
+            other = collections.Counter(lang_of(r) or "language not named" for r in rows if lang_of(r) not in WORDS)
+            print("\nNot checked:\n- not checked: whether the texts without a sign are clear. Somebody reads those with a risk")
+            for l, n in other.items():
+                print("- not checked: words with two readings in %d texts (%s): the script knows them for English and Vietnamese only" % (n, l))
+            return 1 if found else 0
+        heads = list(rows[0]) + [h for h in ("Notes", "Question", "Evidence", "Context_Status") if h not in rows[0]]
+        new, count, faults = apply(rows, read(argv[2]))
+        if faults:
+            raise ValueError("; ".join(faults[:8]))
+        write(o("--out"), new, heads)
+        print("%d rows: %d questions open and held back, %d answered, %d assumed readings noted, %d source texts reworded, %d signs nobody has read" % (len(new), count["open"], count["answered"], count["noted"], count["reworded"], count["unread"]))
+        if count["reworded"]:
+            print("The new wording belongs into the source file as well, with a new Source_Revision. That is for its owner")
+        return 1 if count["open"] or count["unread"] else 0
+    except (OSError, ValueError, IndexError) as err:
+        print("stopped: %s" % err)
         return 2
 
 

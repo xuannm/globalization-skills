@@ -1,6 +1,6 @@
 ---
 name: xnm-context-builder
-description: "Join the strings of a project with their spreadsheet rows, flows, UI positions and specs into one Context table, and audit it. Use at the start of a project, when strings lack context or IDs, or before translation. Not for translating (use xnm-translation) or checking a finished translation (use xnm-translation-qa)."
+description: "Join the strings of a project with their spreadsheet rows, flows, UI positions and specs into one Context table, and audit it. Use at the start of a project, when strings lack context or IDs, or before translation. Also checks the wording of the source before translation: texts with two readings, unclear variables, pieces of sentences. Not for translating (use xnm-translation) or checking a finished translation (use xnm-translation-qa)."
 ---
 
 # Globalization · xnm-context-builder
@@ -41,6 +41,13 @@ Write one statement in each row of `evidence.csv` and let `scripts/l10n_evidence
 - `join` puts what holds into the record with its source, lists every contradiction, and keeps back only the texts it concerns.
 - A statement that names no key, screen or feature goes to no text: what does not concern a text distracts the translator.
 
+## Checking the source text before translation
+After the audit of the table, before the first language: is each source text clear by itself? Follow references/source-check.md.
+- `scripts/source_check.py look` gives places to read; you read them, and every text of risk 1 and 2.
+- Ask only where two readings lead to two translations and nothing at hand decides: both readings, one question, once for all languages. Only that text waits.
+- Propose the smallest clearer wording; the owner of the text decides. Never change a source silently.
+- Asked only for this check, do it alone, without building the whole Context.
+
 ## Auditing Context before translation
 Context is the input to every later step. A wrong `Role` or `Risk` makes the translation wrong in a way the checks can hardly see, because they read the same Context. So after building it, and whenever the user asks for an audit:
 1. Run `scripts/context_check.py` with Python on `context.csv` and output `context_audit.csv`. `FAIL` rows must be fixed before translation. Lines printed under "Not checked" name what the script could not check: carry them into the report. `REVIEW` rows are signs that `Role` or `Risk` may be wrong; the script only looks at the English string, so it concludes nothing by itself.
@@ -66,7 +73,9 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/schemas.md`: required column names of every table. Read before reading or writing any file.
 - `references/channels.md`: rules by channel (device display, mobile, web, voice) and the checks against real conditions.
 - `references/rounds.md`: a batch in separate sessions led by a script: who sees what, how to start them, the record of the context.
+- `references/source-check.md`: the wording of the source before translation: two readings, missing facts, what is asked and what is only noted.
 - `scripts/context_check.py` audits the Context table before translation.
+- `scripts/source_check.py` lists source texts that can be read in two ways, and puts the answers into the context.
 - `scripts/l10n_evidence.py` says which source settles which question, lists contradictions, and keeps back only the texts they concern.
 - `scripts/figma_context.py` reads place, part, neighbours, way on and room of each text from exported design data.
 - `scripts/figma_context.js` fetches that data in the design tool; it changes nothing.

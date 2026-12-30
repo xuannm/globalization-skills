@@ -149,6 +149,11 @@
    "skills",
    "Markets of a project over the shipped ones, launch topics, store listing",
    "sources/xnm-globalization/src/scripts/test_l10n_market.py"
+  ],
+  [
+   "skills",
+   "Unclear source texts, versions to choose from, the page for looking through",
+   "sources/xnm-globalization/src/scripts/test_l10n_review.py"
   ]
  ],
  "routing_cover": {

@@ -2,6 +2,13 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
+## Not released yet
+
+- **Unclear source texts** are found before translation: `xnm-context-builder` names both readings and asks once for all languages. Only the text concerned waits, and its owner decides on the wording.
+- **A page to look through all languages:** `xnm-visual-qa` writes one HTML file with every screen beside the original, what does not fit or is doubtful marked in its place, literal meanings, and decisions that can be saved. One screen a page, and landscape pages for print or PDF.
+- **Versions to choose from:** for an important text `xnm-translation` explains two or three right versions to somebody who does not know the language, and recommends one. A choice is no approval of the language.
+- The drawing of a design on this computer now shows its colours.
+
 ## 1.0.1 (2026-12-29)
 
 The marketplace is now called `globalization-skills`, like the repository, and the library calls itself Globalization Skills everywhere. Skills, commands and files are unchanged. Whoever added the marketplace under its earlier name `localization-skills` [adds it again once](docs/migration.md#from-100-to-101).

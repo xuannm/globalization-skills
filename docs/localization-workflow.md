@@ -18,10 +18,12 @@
 | --- | --- | --- |
 | Languages, incoming files | `xnm-localization-project` | `l10n-project.json`, `strings.csv` |
 | Place, role and risk of each text | `xnm-context-builder` | `context.csv` |
+| Is the source clear enough? | `xnm-context-builder` | `source_check.csv`, questions |
 | Terms, guidance for a language | `xnm-terminology-manager` | `terms.csv` |
 | Can the process be trusted? | `xnm-pipeline-eval` | catch rate |
 | Translate, back-translate, review, finish | `xnm-translation`, `xnm-translation-qa` | `translations.csv`, `review_queue.csv` |
 | Does it fit? | `xnm-visual-qa` | `fit_matrix.csv` |
+| Look through all screens and languages, choose versions | `xnm-visual-qa` | `review.html`, `decisions.csv` |
 | Same words, open points | `xnm-consistency-checker`, `xnm-release-readiness` | report |
 
 Small jobs skip most of it. Any step can be the first.

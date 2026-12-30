@@ -39,7 +39,8 @@ Any language, mixed languages, missing accents and typing mistakes are fine. `Di
 | Terms settled, bans, conflicts | `xnm-terminology-manager` |
 | A translation checked by another AI session, or translated back | `xnm-translation-qa` |
 | A spreadsheet against the design: missing, too long, variables | `xnm-translation-check` |
-| Whether the texts fit the frame | `xnm-visual-qa` |
+| Whether the texts fit the frame; all screens and languages side by side on one page | `xnm-visual-qa` |
+| Two or three versions of an important text, explained | `xnm-translation` |
 | The same word everywhere | `xnm-consistency-checker` |
 | What changed, what to do again | `xnm-change-detection` |
 | Which markets, what differs there, own markets and groups | `xnm-market-profile` |
@@ -50,7 +51,7 @@ Any language, mixed languages, missing accents and typing mistakes are fine. `Di
 | What brands write | `xnm-competitor-benchmark` |
 | Which languages can go out, what is open | `xnm-release-readiness` |
 | How far the process can be trusted | `xnm-pipeline-eval` |
-| Where the texts stand and what they mean | `xnm-context-builder` |
+| Where the texts stand and what they mean; whether the source is clear enough to translate | `xnm-context-builder` |
 
 Read the project's glossary, voice and languages before translating when they exist; which files count stands in `xnm-project-knowledge`. Markets, languages, terms and voice belong to the project and are never taken from another one, nor from an example in this library. What a request can carry (to, from, project, check, output): `references/parameters.md`.
 

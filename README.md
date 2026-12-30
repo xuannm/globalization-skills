@@ -74,6 +74,9 @@ Attach your file and say what you need, in any language. To be sure that the lib
 | "Read my glossary first, then translate." | A translation that uses your terms |
 | "Make me an Excel file for our terms and our voice." | A workbook ready to fill |
 | "Add Polish, leave the others alone." | Only the missing Polish texts |
+| "Which of our source texts can be misunderstood?" | Both readings and one question for each, before translation |
+| "Show me every screen in all languages, side by side." | One page to open in the browser, with doubtful places marked |
+| "Give me two or three versions of this title." | Versions with what each really says, and a recommendation |
 | "This term changed. What does it touch?" | The texts concerned |
 | "Is this screen ready for Arabic and German?" | What to repair before translation |
 | "We sell in Germany and India. What differs?" | A table of your markets |
@@ -93,13 +96,13 @@ In Claude Code there are also `/xnm-globalization:xnm-translate` and `/xnm-globa
 | `xnm-localization-project` | Sets up source and target languages |
 | `xnm-project-knowledge` | Reads and writes your own Excel files |
 | `xnm-i18n-readiness` | Finds what in code and text files blocks a language |
-| `xnm-context-builder` | Adds place, role and risk to each text |
+| `xnm-context-builder` | Adds place, role and risk to each text, finds unclear source texts |
 | `xnm-terminology-manager` | Builds and checks the glossary |
 | `xnm-competitor-benchmark` | Finds the words other brands use |
-| `xnm-translation` | Translates |
+| `xnm-translation` | Translates, explains versions to choose from |
 | `xnm-translation-qa` | Checks meaning and language |
 | `xnm-translation-check` | Compares a spreadsheet with the design |
-| `xnm-visual-qa` | Checks whether texts fit |
+| `xnm-visual-qa` | Checks whether texts fit, shows all languages side by side |
 | `xnm-consistency-checker` | Finds one thing worded in several ways |
 | `xnm-change-detection` | Finds what changed and has to be done again |
 | `xnm-pipeline-eval` | Measures how many errors the process finds |

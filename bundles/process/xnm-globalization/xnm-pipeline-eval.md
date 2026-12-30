@@ -1465,12 +1465,15 @@ Say it in your own words; no skill has to be named. When the sources are already
 - As good as before: Compare these translations with those of our agency, without names.
 - Sources: Join spreadsheet, design and specs. Show what is missing.
 - Context: Audit the context table and show doubtful roles and risk levels.
+- Source: Read our source texts before we translate. Which can be misunderstood?
 - Terms: Align the terms across our channels, with separate spoken forms for voice.
 - Brands: Look up how brands name [concept] in [market], with sources.
 - Only what changed: Translate the new and changed strings, keep what is approved.
 - Two versions: Have two independent translations made and compared.
 - Check: Compare this translation with its source and explain each problem.
 - Design: Which translations do not fit on this frame?
+- See it: Show me every screen in all languages side by side, with the doubtful places marked.
+- Choose: Give me two or three versions of this title, with what each really says.
 - Consistency: Compare a feature across device display, app, web and voice.
 - Trust: Run the seeded error set and report the catch rate.
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
@@ -1549,6 +1552,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
   - `Source_Text` was called `EN` before and meant English. Files with `EN` are still read; new files use `Source_Text` with `Source_Locale`. The same holds for `Term_EN` and `Term_Source`.
   - Fill `Max_Chars` only when the spec or design states it. Never estimate it.
 - **ContextAudit**: `Key, Severity, Code, Detail` (`Severity`: `FAIL, REVIEW`; written by `scripts/context_check.py`)
+- **SourceCheck**: `Key, Source_Text, Sign, Found, Why, Outcome, Reading_A, Reading_B, Question, Proposed_Source, Answer, New_Source, Decided_By` (`Outcome`: `LOOK` as the script leaves it, then `ASK, REPAIR, NOTE, CLEAR`; written by `scripts/source_check.py`)
 - **Exceptions**: `Key, Type, Detail, Evidence_A, Evidence_B, Owner, Question`
 
 ## Terminology and benchmark
@@ -1572,6 +1576,8 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
   - `Verdict`: `PASS`, `FAIL`. `Score`: 1 to 5 (5 = nothing to change; 4 = correct, with a `Suggestion`; 3 = correct, with a `Minor` error; 2 and 1 go with `FAIL`). `Severity`: `Critical, Major, Minor, Suggestion`; a `Suggestion` is not an error and is left out of every error count. `Category`: `meaning, role, urgency, terminology, grammar, style, format, culture, source` (`source`: the source text itself is wrong).
 - **Translations**: `Key, Locale, Source_Revision, Target_Revision, Target, Target_Status, Origin, Rounds, QA_Issues, Review_Reason, Back_EN, Isolation, Change_Reason, Source_Locale`
 - **ReviewQueue**: `Key, Locale, Risk, Source_Text, Target, Back_EN, Issue, Options, Owner, Return_To`
+- **Options**: `Key, Locale, Option, Target, Literal, Literal_By, Differs, Effect, Basis, Recommended, Reason`
+- **Decisions** (saved by the review page): `Key, Locale, Seen, Decision, Option, Target, Comment, Decided_By` (`Decision`: `ok, option, change, ask`; `Seen`: the words on the page when it was made)
 - **Progress**: `Batch, Locale, Channel, Total, Ready, Hold, Translated, AI_Checked, Checked, Blocked, Not_Checked, Next_Step`
 - **Lessons**: `Lesson_ID, Locale, Category, Pattern, Example_Keys, Count, Proposed_Rule, Apply_To, Status, Decided_By, Date` (`Status`: `OBSERVED, PROPOSED, ACCEPTED, REJECTED, APPLIED, CONFLICT`)
 - **Work** (written by `scripts/l10n_project.py`): `Key, Locale, Work, Target_Status, Risk`
@@ -1986,7 +1992,7 @@ V80,FAIL,meaning,Rear became front,
 # How a translation project runs
 Two ways in. **A few strings:** xnm-translation, short route, one answer. **A project:** set up the languages with xnm-localization-project, then the order below. Once the request is clear, do the work; do not make the user pick from a menu. When the user asks where they are or what to do next, use xnm-glob.
 
-The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. Screens before translation: xnm-global-ui. Obstacles in the code: xnm-i18n-readiness. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed.
+The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. Screens before translation: xnm-global-ui. Obstacles in the code: xnm-i18n-readiness. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed. The one exception is a source text that can be read in two ways: xnm-context-builder asks, and proposes the smallest repair (source-check).
 
 Hand work over only when the environment really supports it. Do not claim to have run another plugin, coordinated background agents, updated a spreadsheet or synced a design when you have not.
 
@@ -1997,12 +2003,12 @@ Steps 1–4 are done once per project and locale. Step 5 repeats for each batch.
 |---|---|---|---|---|
 | before | xnm-market-profile, xnm-global-ui, when several markets or new screens are concerned | Markets of the product, designs | `Markets.csv`, findings on the screens | Fill in own rules, repair components |
 | 0 | xnm-localization-project | Source and target languages, an incoming request | `l10n-project.json`, `strings.csv`, `work.csv` | Name what may not be translated |
-| 1 | xnm-context-builder, then audit mode | Excel, specs, Figma through MCP or permitted design data | `sources.csv`, `context.csv`, `exceptions.csv`, `context_audit.csv` | Answer the `HOLD` rows, look at the `REVIEW` rows |
+| 1 | xnm-context-builder, then audit mode | Excel, specs, Figma through MCP or permitted design data | `sources.csv`, `context.csv`, `exceptions.csv`, `context_audit.csv`, `source_check.csv` | Answer the `HOLD` rows and the questions about unclear source texts, look at the `REVIEW` rows |
 | 2 | xnm-competitor-benchmark | Concept list from `context.csv` or the glossary | `benchmark.csv`, `benchmark_summary.csv`, `golden.csv` | Open a few sources to spot-check |
 | 3 | xnm-terminology-manager | Glossary, `benchmark_summary.csv`, writing guidelines | `terms.csv`, `conflicts.csv`, locale pack | Review rows with `Confidence = low` and `CONFLICT` |
 | 4 | xnm-pipeline-eval | `golden.csv`, the seeded error set | `eval_report.csv`, `seeded_result.csv` | Decide whether it is trustworthy enough for bulk translation |
 | 5 | translation and xnm-translation-qa | One batch `strings.csv` | `translations.csv`, `review_queue.csv`, `progress.csv` | Pass files between four chats per handoff.md; a light batch needs only two |
-| 6 | xnm-visual-qa | Real translations, Figma | `fit_matrix.csv` | Overflowing strings return to step 5 with a tighter `Max_Chars` |
+| 6 | xnm-visual-qa | Real translations, Figma | `fit_matrix.csv`, on request `review.html` | Look through the screens, choose versions, save `decisions.csv`. Overflowing strings return to step 5 with a tighter `Max_Chars` |
 | 7 | xnm-consistency-checker, xnm-release-readiness | Every `translations.csv` | Consistency report, Coverage, Blockers, ReviewQueue | Work through the queue |
 | after | xnm-market-launch | `Markets.csv`, proof from all steps, the store listing | `ready.csv` | Settle what is open; decide |
 
@@ -7822,13 +7828,13 @@ import figma_context as fc
 RTL = ("ar", "he", "fa", "ur")
 HEADS = ["Key", "Node_ID", "Screen", "Role", "Locale", "Source", "Target", "Verdict", "Finding", "Room_px", "Needs_px", "Lines", "Lines_allowed", "Try_first", "Picture", "Evidence"]
 STEPS = "1 another natural wording that says the same; 2 a short form the project approved; 3 an abbreviation it approved; 4 let the part grow; 5 change the layout; 6 give it to design. Never a smaller font or a lost condition"
-MEASURE = r"""() => {
+MEASURE = r"""(root) => {
   const c = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
   const has = f => ['monospace', 'serif'].some(b => { c.font = '40px ' + b; const w = c.measureText('mmmwwwiiilll').width; c.font = `40px "${f}", ` + b; return Math.abs(c.measureText('mmmwwwiiilll').width - w) > .5; });
   const draw = ch => { c.canvas.width = 48; c.canvas.height = 48; c.font = '32px "Noto Sans", sans-serif'; c.fillText(ch, 6, 36); return c.canvas.toDataURL(); };
   const none = draw('\u{10FFFE}'), known = {}, seen = {};
   const fonts = {};
-  return [...document.querySelectorAll('[data-text]')].map(e => {
+  return [...(root || document).querySelectorAll('[data-text]')].map(e => {
     const s = getComputedStyle(e), box = e.getBoundingClientRect(), pa = e.closest('[data-part]') || e.parentElement, p = pa.getBoundingClientRect(), scr = e.closest('[data-screen]').getBoundingClientRect();
     const r = document.createRange(); r.selectNodeContents(e); const ink = r.getBoundingClientRect(), lines = new Set([...r.getClientRects()].map(x => Math.round(x.top / 4))).size;
     const lh = parseFloat(s.lineHeight), f = e.dataset.font; if (!(f in fonts)) fonts[f] = has(f);
@@ -7867,16 +7873,33 @@ def longest(text):
     return longest(text[:m.start()] + max((longest(b) for b in branches), key=len).replace("#", "12") + text[i:])
 
 
-def page(design, targets, locale, screens=(), scale=1.0):
-    """HTML of the frames. Containers with a layout flow as in the design; other things keep their place."""
+def colour(fills):
+    """(css, seen): the uppermost visible fill. A picture or a gradient is a grey area, on which dark and light letters can both be read."""
+    for f in reversed([f for f in fills or [] if isinstance(f, dict) and f.get("visible") is not False]):
+        c = f.get("color")
+        if f.get("type") == "SOLID" and isinstance(c, dict):
+            return "rgba(%d,%d,%d,%.2f)" % tuple([round(255 * float(c.get(k, 0))) for k in "rgb"] + [float(f.get("opacity", 1)) * float(c.get("a", 1))]), True
+        return "#8a8f98", True
+    return "", False
+
+
+def sections(design, targets, locale, screens=(), scale=1.0):
+    """One dict for each frame: id, name, width, height, html. Containers with a layout flow as in the design; other things keep their place.
+    Colours are taken where the data has them; the measurement does not depend on them."""
     doc, out = design.get("document", design), []
-    def node(n, origin, flow, mirrored):
+    def node(n, origin, flow, mirrored, painted):
         if n.get("visible") is False:
             return ""
         x, y, w, h = fc.box(n)
         st = n.get("style") or {}
         kids, layout = n.get("children") or [], n.get("layoutMode")
         css = ["width:%.1fpx" % w] if w else []
+        paint, seen = colour(n.get("fills"))
+        if paint and (n["type"] != "TEXT" or painted):                   # letters keep a dark colour where the ground is not known
+            css.append(("color:" if n["type"] == "TEXT" else "background:") + paint)
+        if n["type"] != "TEXT" and isinstance(n.get("cornerRadius"), (int, float)):
+            css.append("border-radius:%.0fpx" % n["cornerRadius"])
+        painted = painted or seen
         if not flow:
             css += ["position:absolute", "top:%.1fpx" % (y - origin[1]), ("right" if mirrored else "left") + ":%.1fpx" % (x - origin[0])]
         if n["type"] == "TEXT":
@@ -7891,7 +7914,7 @@ def page(design, targets, locale, screens=(), scale=1.0):
             if mode == "WIDTH_AND_HEIGHT":
                 css = [c for c in css if not c.startswith("width")] + ["white-space:pre"]
             return '<div data-text="%s" data-font="%s"%s dir="%s" style="%s">%s</div>' % (n["id"], html.escape(st.get("fontFamily") or ""), fixed, "auto" if mirrored else "ltr", html.escape(";".join(css)), html.escape(longest(targets.get(n["id"], fc.text_of(n)))))
-        inner = "".join(node(c, (x, y), bool(layout), mirrored) for c in kids)
+        inner = "".join(node(c, (x, y), bool(layout), mirrored, painted) for c in kids)
         part = n["type"] == "INSTANCE"
         if layout:
             sizes = [fc.box(c) for c in kids if c.get("visible") is not False]
@@ -7905,7 +7928,15 @@ def page(design, targets, locale, screens=(), scale=1.0):
         if n["type"] in ("FRAME", "COMPONENT") and way and way[-1]["type"] in ("CANVAS", "SECTION") and (not screens or n["name"] in screens):
             x, y, w, h = fc.box(n)
             layout = dict(n, children=n.get("children"))
-            out.append('<section data-screen="%s" data-name="%s" dir="%s" style="position:relative;width:%.0fpx;height:%.0fpx;margin:12px;background:#fff;float:left">%s</section>' % (n["id"], html.escape(n["name"]), "rtl" if rtl(locale) else "ltr", w, h, "".join(node(c, (x, y), False, rtl(locale)) for c in layout["children"] or [])))
+            ground, seen = colour(n.get("fills"))
+            out.append({"id": n["id"], "name": n["name"], "width": w, "height": h, "html": '<section data-screen="%s" data-name="%s" dir="%s" style="position:relative;width:%.0fpx;height:%.0fpx;background:%s">%s</section>' % (
+                n["id"], html.escape(n["name"]), "rtl" if rtl(locale) else "ltr", w, h, ground or "#fff", "".join(node(c, (x, y), False, rtl(locale), seen) for c in layout["children"] or []))})
+    return out
+
+
+def page(design, targets, locale, screens=(), scale=1.0):
+    """One HTML page with the frames beside each other."""
+    out = [s["html"].replace('style="position:relative;', 'style="margin:12px;float:left;position:relative;', 1) for s in sections(design, targets, locale, screens, scale)]
     return '<!doctype html><html lang="%s"><meta charset="utf-8"><title>Drawn from exported data, %s</title><body style="background:#ddd;color:#111">%s</body></html>' % (locale, locale, "".join(out))
 
 

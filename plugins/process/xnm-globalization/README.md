@@ -19,13 +19,13 @@ Other assistants: [getting started](https://github.com/xuannm/globalization-skil
 | `xnm-i18n-readiness` | What in code and text files stands in the way of a language |
 | `xnm-project-knowledge` | Reads and writes the glossary, voice and markets in your own Excel files |
 | `xnm-localization-project` | Source and target languages, what is missing in each, earlier translations, files between teams |
-| `xnm-context-builder` | Joins texts with their place, role and risk, and audits the table |
+| `xnm-context-builder` | Joins texts with their place, role and risk, audits the table, and finds source texts that can be misunderstood |
 | `xnm-terminology-manager` | Glossary, bans, guidance for a new language |
 | `xnm-competitor-benchmark` | Which words brands really use, with sources |
-| `xnm-translation` | Translates, in a short way or in four steps |
+| `xnm-translation` | Translates, in a short way or in four steps; explains two or three versions of an important text |
 | `xnm-translation-qa` | Blind back-translation, review, audit of what exists |
 | `xnm-translation-check` | A spreadsheet against the design: missing, too long, variables, units |
-| `xnm-visual-qa` | Whether real text fits its place, for each language |
+| `xnm-visual-qa` | Whether real text fits its place, for each language; a page with all screens and languages side by side |
 | `xnm-consistency-checker` | The same thing worded in several ways |
 | `xnm-change-detection` | What changed, and what has to be done again |
 | `xnm-pipeline-eval` | How many planted errors the process finds |
@@ -41,6 +41,8 @@ Other assistants: [getting started](https://github.com/xuannm/globalization-skil
 - "We sell in France, Canada and Vietnam. What is different there, and what is left before we open?"
 - "Translate this file into Vietnamese, German and Thai, and check the result."
 - "Check this translated spreadsheet against the source: what is missing, too long or wrong?"
+- "Which of our source texts can be misunderstood? Check them before we translate."
+- "Show me every screen in all languages side by side, and mark what looks wrong."
 - "Will these screens still work in Arabic and German?"
 
 ## What it runs, reads and sends

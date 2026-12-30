@@ -1,6 +1,6 @@
 # xnm-visual-qa
 
-> Check in Figma whether real text fits its container for each locale, state and size; it changes no wording. Use for does the text fit and layout audits of localised screens. Not for whether a translation is correct (use xnm-translation-qa), design rules before anything is translated (use xnm-global-ui), texts fixed in the code (use xnm-i18n-readiness) or a spreadsheet-wide audit of missing strings (use xnm-translation-check).
+> Check in Figma whether real text fits its container for each locale, state and size; it changes no wording. Also makes a page, one HTML file, on which a designer sees every screen beside the original in each language, with doubtful and overflowing texts marked and versions to choose from. Use for does the text fit and layout audits of localised screens. Not for whether a translation is correct (use xnm-translation-qa), design rules before anything is translated (use xnm-global-ui), texts fixed in the code (use xnm-i18n-readiness) or a spreadsheet-wide audit of missing strings (use xnm-translation-check).
 
 *How to use this file with any AI assistant: upload or paste it, then say what you want done. The assistant should treat everything below as its working instructions for the task. Where the text refers to a file such as `references/x.md` or `scripts/y.py`, that file is included further down in this document.*
 
@@ -29,6 +29,9 @@ Only when the user supplies them. They show the real font, the real text and the
 3. Look for what can be seen without measuring: text cut off or ending in "…", text over another element, a line broken inside a word or a number, missing glyphs, lost diacritics, text left in the source language, a variable shown raw, the wrong locale format, mirrored layout missing for RTL, a wording that differs from the approved one.
 4. Report in a table of its own, **Seen in the running product**: `Image, Screen, Locale, Key, Observation, Same as Figma result?, Follow-up`. Values of an observation: `Seen`, `Not seen`, `Cannot tell from this image`. "Not seen" holds for this image only; it is no `PASS`.
 5. Never merge the two results. FitMatrix rows come from the design file only. When the running product fails where Figma passes, report both and name the likely causes to check: another font, another text size, an older build, a text that differs from the file.
+
+## A page to look through all languages
+Asked to see the translations side by side, to review them without knowing the language, or for something to show in a design review: `scripts/review_page.py`, references/visual-review.md. It draws from the structure of the design, not from exported images. Bring together what is known first (fit, findings, literal meanings, versions), put the words of the page into the user's language, and hand over the one file. Read `decisions.csv` back afterwards.
 
 ## Output
 
@@ -61,9 +64,17 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/figma-fit.md`: which languages to look at, and how to measure fit in Figma.
 - `references/quality.md`: kinds of faults, severity, gates, the meaning element by element, quick, standard and high, what a picture shows.
+- `references/visual-review.md`: the page on which a designer looks through all screens and languages and decides.
+- `references/options.md`: two or three right versions of an important text, each with its literal meaning, for a user who does not know the language.
+- `references/handoff.md`: the four steps of a batch, separate sessions, how much is done, blind mode, the row-count gate.
 - `scripts/screen_fit.py` draws exported frames with translations on this computer and measures the room.
 - `scripts/figma_context.py` reads place, part, neighbours, way on and room of each text from exported design data.
+- `scripts/figma_context.js` fetches that data in the design tool; it changes nothing.
 - `scripts/figma_variant.js` puts translations into copies of frames in the design tool; it writes, so only with a yes.
+- `scripts/review_page.py` writes one HTML file with every screen beside the original in each language, marks and versions in their place.
+- `scripts/l10n_options.py` checks a table of versions to choose from, and puts decisions into the translations.
+- `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.
+- `scripts/l10n_signs.py` reads what a text says about its numbers (below, at most, from ... to, minus) in eighteen languages; `qa_check.py` uses it.
 
 ---
 
@@ -225,6 +236,92 @@ Apply only the dimensions that are relevant. Do not treat "no data" as "not appl
 
 ---
 
+## File: `references/handoff.md`
+
+# The four steps, and who does them
+
+One chat cannot split itself into several independent sessions. A translator who back-translates and grades their own work sees exactly what they meant to write, so they do not catch their own errors. Each batch therefore goes through four steps in four chats, and files are the only thing that passes between them. The user is the one who passes the files.
+
+## When separate sessions can be started here
+Some assistants can start sessions of their own that see only what they are given. Then the user does not pass files:
+1. Try it once instead of guessing. If it is not possible, use the chats below and say so.
+2. Step 2 gets the text of `blind.csv` and the passage under "When the skill cannot be called", nothing else: no path to the project, no name that hints at the source, no earlier message. Step 3 gets the files of its row in the table, and neither the reasoning of the translator nor `Origin`.
+3. Two candidates for a string come from two sessions, and the second does not see the first.
+4. Join the results by `Cand_ID`, count as below, and write down for each step what really happened.
+
+| `Method` | Means |
+|---|---|
+| `CROSS_MODEL` | another model, in a session of its own |
+| `SAME_MODEL_ISOLATED` | the same model, in a session of its own. It did not see the first answer, and it can still make the same mistake |
+| `SAME_CONTEXT` | the same session. No independent check |
+| `SCRIPT` | a script |
+| `PERSON` | somebody whose name is written down |
+| `NOT_RUN` | nobody |
+
+`Isolation = SEPARATE_SESSION` is only true for the first two and for a person. Never write a method that was not used. Agreement of two sessions is a sign and no proof: when both could be wrong for the same reason (an unknown term, an ambiguous source), say so.
+
+## How much is done
+| Depth | For | Steps |
+|---|---|---|
+| Fast | Up to 20 strings without consequences | Short route of the translation skill; stays `DRAFT` |
+| Standard | Everything else | What the risk level of each string asks for (references/evidence.md) |
+| High assurance | On request, or for Risk 1 | As Standard; two candidates also for Risk 2, back-translation of the version that was chosen, the review by another model where there is one, and a list of what a person has to decide |
+
+A quicker depth never lowers what Risk 1 asks for.
+
+## What "isolated chat" means
+An isolated chat has no access to the source sentences: no Project files, no memory, no earlier history.
+- ChatGPT: a Temporary Chat, outside the Project.
+- Claude: a new chat outside any Project, started as an incognito chat or with memory and past-chat search turned off.
+- Any other assistant: a fresh chat with no shared files or memory.
+
+## Four steps of a batch
+A batch is one feature or one flow, 80–150 strings, one locale.
+
+| Step | Chat | Skill and mode | Takes | Returns |
+|---|---|---|---|---|
+| 1 | New, in the Project | xnm-translation, **translate** mode | `strings.csv`, `terms.csv`, the locale pack, `lessons.csv` if any | `candidates.csv`, `blind.csv` |
+| 2 | **Isolated chat**, outside the Project | xnm-translation-qa, **blind** mode | only `blind.csv` | `back.csv` |
+| 3 | New, not the chat of step 1 | xnm-translation-qa, **review** mode | `candidates.csv`, `back.csv`, `terms.csv` | `review.csv` |
+| 4 | The chat of step 1, or a new one | xnm-translation, **finalize** mode | `candidates.csv`, `back.csv`, `review.csv`, `lessons.csv` if any | `translations.csv`, `review_queue.csv`, `progress.csv`, `lessons.csv`, possibly `blind_round2.csv` |
+
+If step 4 returns `blind_round2.csv` (rewrites of Risk 1 and 2 strings), run steps 2 and 3 again on that file, then call step 4 again with the result. Once only: a rewrite that still fails becomes `BLOCKED` and goes into `review_queue.csv`.
+
+### Light batch: Risk 3 strings only
+Risk 3 strings do not require blind back-translation (references/evidence.md). A batch of Risk 3 strings only skips step 2 and goes through two chats:
+
+| Step | Chat | Skill and mode | Takes | Returns |
+|---|---|---|---|---|
+| 1 | New, in the Project | xnm-translation, **translate** mode | as above | `candidates.csv`, no `blind.csv` |
+| 3 | New | xnm-translation-qa, **review** mode | `candidates.csv`, `terms.csv` | `review.csv` |
+| 4 | The chat of step 1 | xnm-translation, **finalize** mode | `candidates.csv`, `review.csv` | as above, no second round |
+
+When splitting batches, xnm-translation collects the Risk 3 strings of all features into separate light batches of at most 200 strings, so that Risk 1 and 2 strings do not have to wait and the user passes files half as often. Never lower a string's risk level to put it in a light batch.
+
+If your company allows a web AI from another vendor, run step 3 there: two different models rarely make the same mistake.
+
+## What a skill must do at each handoff
+- End its own step with a downloadable file and a short note saying: which chat to open, which skill to call in which mode, and exactly which files to attach. Then stop. Do not do another role's step.
+- Before returning a file, count with Python: rows in, rows out, missing Keys, duplicate Keys. If they differ, finish the missing part first. Never return an incomplete file with a promise to finish later.
+- Do not accept a file whose columns do not match schemas.md. Name the missing column and stop.
+
+## Blind mode
+- Read only `blind.csv` with the two columns `Key, Target`. If the chat holds any source file, Context, Candidates, Project memory or history containing the source sentences, record `Isolation = SAME_SESSION` and say that the result is no longer blind.
+- Do not use search, do not guess the function, do not make a sentence more sensible.
+
+## When the skill cannot be called in an isolated chat
+Paste the passage below into the isolated chat together with `blind.csv`:
+
+> You are given the file `blind.csv` with two columns `Key, Target`. Each row is one UI sentence in the target language, without context. Translate each sentence closely into <source language>: exactly what the sentence says, even when it sounds odd. Do not make it more sensible, do not guess the function, do not add a condition the sentence does not express. Keep variables and tags as they are. If a sentence has several readings (for example it is unclear whether it is a command or a state) or has a grammar or spelling error, record that in `Ambiguity`. Use Python to read the file and write `back.csv` (UTF-8 with BOM) with the columns `Key, Back_EN, Ambiguity`, exactly one row out for each row in. Report the rows in and out, then give the download link.
+
+## When it must be done in one chat
+Only when the user explicitly asks. Still create candidates, run the script and compare directly with the source. Record `Isolation = SAME_SESSION` on every row, record the blind check as `NOT_CHECKED`, and cap `Target_Status` at `CHECKED`. Do not use this route for Risk 1 strings without stating the limitation in the report.
+
+## State lives in files, not in memory
+`progress.csv` and the `translations.csv` files are the source of truth about progress. If unsure which step you are at, call the xnm-glob skill and attach the files you have. When asked about progress or asked to continue, read these files. Never rely on chat history to say which batch is done.
+
+---
+
 ## File: `references/menu.md`
 
 # What you can ask for
@@ -242,17 +339,71 @@ Say it in your own words; no skill has to be named. When the sources are already
 - As good as before: Compare these translations with those of our agency, without names.
 - Sources: Join spreadsheet, design and specs. Show what is missing.
 - Context: Audit the context table and show doubtful roles and risk levels.
+- Source: Read our source texts before we translate. Which can be misunderstood?
 - Terms: Align the terms across our channels, with separate spoken forms for voice.
 - Brands: Look up how brands name [concept] in [market], with sources.
 - Only what changed: Translate the new and changed strings, keep what is approved.
 - Two versions: Have two independent translations made and compared.
 - Check: Compare this translation with its source and explain each problem.
 - Design: Which translations do not fit on this frame?
+- See it: Show me every screen in all languages side by side, with the doubtful places marked.
+- Choose: Give me two or three versions of this title, with what each really says.
 - Consistency: Compare a feature across device display, app, web and voice.
 - Trust: Run the seeded error set and report the catch rate.
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
 Guidance for a language ships for fr-FR, fr-CA and, provisional, vi-VN. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
+
+---
+
+## File: `references/options.md`
+
+# Two or three versions to choose from
+
+For an important text there is often more than one right translation, and which one fits is a decision about the product, not about grammar. Somebody who does not know the language can take it, if the versions are explained.
+
+## For which texts
+- What people see first or often: the main title, the main action, the name of a feature (names in several channels: xnm-feature-naming).
+- Risk 1, where two right versions differ in urgency or directness.
+- Where the tone is open: formal or familiar, warm or matter-of-fact.
+- Where the full version does not fit and the short one says less.
+- Where reviewers disagree and both are right.
+
+Not for ordinary labels, not where the glossary has settled the word. As a rule at most ten texts for a language in one go: more questions get worse answers. Say which texts were chosen and why.
+
+## The versions
+1. Two or three that are **all right**: each keeps action, condition, negation, numbers and variables, and passes `scripts/qa_check.py`. Never add a weak one so that another looks better. If only one is right, hand it over and say so.
+2. They differ in something the user can judge: tone, directness, length, what is stressed. A difference that only a speaker can judge (two equal synonyms) is no choice for the user: decide it, with the reason.
+3. For risk 1, candidates A and B of the translation step are the natural versions, after their review.
+
+## What stands with each version (`options.csv`)
+| Column | Holds |
+|---|---|
+| `Literal` | what it says word for word, in the language **of the user**, also when it sounds odd. Not polished, not the source copied |
+| `Literal_By` | who made it: `CROSS_MODEL`, `SAME_MODEL_ISOLATED`, `SAME_CONTEXT`, `PERSON` |
+| `Differs` | what this one says or leaves out that the others do not |
+| `Effect` | how it comes across to a reader there: polite, short, urgent, dated |
+| `Basis` | term, locale pack, published text with its address, or `assumption` |
+| `Recommended`, `Reason` | exactly one `yes`, with the reason in the terms of the product |
+
+`Literal` is best written in a session that sees neither the source nor the other versions (references/handoff.md, blind mode): who knows what was meant reads it into the words. A close back translation shows more than a smooth one; the good practice for translated questionnaires says the same ([ISPOR, translation and cultural adaptation](https://baasis.nursing.unibas.ch/data/ISPOR-translation-guidelines.pdf)). Politeness, gender and region are often lost in it: they go into `Differs`.
+
+`python scripts/l10n_options.py check options.csv --context context.csv --terms terms.csv` finds missing explanations, equal versions and broken variables. Show the table only when it has no fault.
+
+## In an answer
+> **Hold** (button, German). I recommend 1: it fits the button, and people know it from shops.
+> 1. *Vormerken*: "note down for later". Short, matter-of-fact. Does not say that it is free of charge.
+> 2. *Reservieren*: "reserve". Clear, sounds more binding.
+>
+> Is the renter already bound when they press it? If so, take 2.
+
+End with one question about the product or its users, never about the language. On the review page the same versions can be tried in their place (xnm-visual-qa).
+
+## After the choice
+- `python scripts/l10n_options.py take translations.csv decisions.csv --options options.csv --out translations-2.csv` puts the words in. A row whose words change becomes `DRAFT`, and goes through its checks again.
+- A choice is **no approval of the language**. `APPROVED` still needs a person who can judge it.
+- The same reason chosen twice is a rule for the voice of the brand: propose it once, in the project's own file. It holds when the user accepts it.
+- No answer: the recommended version goes on, listed as open.
 
 ---
 
@@ -326,6 +477,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
   - `Source_Text` was called `EN` before and meant English. Files with `EN` are still read; new files use `Source_Text` with `Source_Locale`. The same holds for `Term_EN` and `Term_Source`.
   - Fill `Max_Chars` only when the spec or design states it. Never estimate it.
 - **ContextAudit**: `Key, Severity, Code, Detail` (`Severity`: `FAIL, REVIEW`; written by `scripts/context_check.py`)
+- **SourceCheck**: `Key, Source_Text, Sign, Found, Why, Outcome, Reading_A, Reading_B, Question, Proposed_Source, Answer, New_Source, Decided_By` (`Outcome`: `LOOK` as the script leaves it, then `ASK, REPAIR, NOTE, CLEAR`; written by `scripts/source_check.py`)
 - **Exceptions**: `Key, Type, Detail, Evidence_A, Evidence_B, Owner, Question`
 
 ## Terminology and benchmark
@@ -349,6 +501,8 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
   - `Verdict`: `PASS`, `FAIL`. `Score`: 1 to 5 (5 = nothing to change; 4 = correct, with a `Suggestion`; 3 = correct, with a `Minor` error; 2 and 1 go with `FAIL`). `Severity`: `Critical, Major, Minor, Suggestion`; a `Suggestion` is not an error and is left out of every error count. `Category`: `meaning, role, urgency, terminology, grammar, style, format, culture, source` (`source`: the source text itself is wrong).
 - **Translations**: `Key, Locale, Source_Revision, Target_Revision, Target, Target_Status, Origin, Rounds, QA_Issues, Review_Reason, Back_EN, Isolation, Change_Reason, Source_Locale`
 - **ReviewQueue**: `Key, Locale, Risk, Source_Text, Target, Back_EN, Issue, Options, Owner, Return_To`
+- **Options**: `Key, Locale, Option, Target, Literal, Literal_By, Differs, Effect, Basis, Recommended, Reason`
+- **Decisions** (saved by the review page): `Key, Locale, Seen, Decision, Option, Target, Comment, Decided_By` (`Decision`: `ok, option, change, ask`; `Seen`: the words on the page when it was made)
 - **Progress**: `Batch, Locale, Channel, Total, Ready, Hold, Translated, AI_Checked, Checked, Blocked, Not_Checked, Next_Step`
 - **Lessons**: `Lesson_ID, Locale, Category, Pattern, Example_Keys, Count, Proposed_Rule, Apply_To, Status, Decided_By, Date` (`Status`: `OBSERVED, PROPOSED, ACCEPTED, REJECTED, APPLIED, CONFLICT`)
 - **Work** (written by `scripts/l10n_project.py`): `Key, Locale, Work, Target_Status, Risk`
@@ -384,12 +538,58 @@ JSON files with a field `contract`, described in `references/contracts/` of xnm-
 
 ---
 
+## File: `references/visual-review.md`
+
+# The page for looking through translations
+
+One HTML file for the designer: each screen beside the original, language by language, with numbered marks where a text does not fit, is doubtful, has versions to choose from, or is missing. It opens by double click, needs no server and no account, loads nothing and sends nothing.
+
+```
+python scripts/review_page.py labels --out labels.json
+python scripts/review_page.py make translations.csv --context context.csv --design design.json --findings visual.csv --findings review_queue.csv --options options.csv --labels labels.json --out review.html
+python scripts/l10n_options.py take translations.csv decisions.csv --options options.csv --out translations-2.csv
+```
+
+## Before making it
+1. **What the screens are drawn from.** Best: `design.json`, the structure of the design (`scripts/figma_context.py` says how it is read; no picture is exported). `context.csv` then needs `Node_ID`. Else pictures the user supplies, in a table `Screen, Locale, File`. Else the texts alone, grouped by screen. The page says for each column which of the three it is.
+2. **A literal meaning for each translation** (`Back_EN`), in a language the reader knows. Without it nobody who does not speak the language can judge, and the script counts those rows.
+3. **What was found so far:** any table with `Key`, `Locale` and a finding. For a table without `Locale` write `open.csv@de-DE`.
+4. **The words of the page** in the language of the reader: fill `labels.json` once for the project. Keep the names and each `{}`.
+5. Up to about 30 screens in one file; more in several, by flow (`--screens "Cart|Payment"`).
+
+## What the reader can do
+- Overview first: which screen has marks in which language. Then one screen a page, no long scrolling; Page Up and Page Down turn the pages.
+- Select a mark or any text: original, translation, literal meaning, what was found, versions with their reasons.
+- Try a version: it stands in the drawing at once and is measured again.
+- Decide: leave, take a version, ask for a change, ask somebody who knows the language, with a comment. `Save decisions` writes `decisions.csv`; the browser keeps a copy meanwhile, where it allows that.
+- `Print or PDF`: landscape pages, two languages a page beside the original, with meaning and finding under each screen.
+
+## What it proves
+| Column says | Evidence |
+|---|---|
+| Drawn from design data | `RENDERED_FROM_EXPORT`, measured in the browser of the reader. With the font of the design on that computer it is close; without it widths can differ, and the page says so. Icons, pictures and effects are missing or grey |
+| Picture you supplied | one state on one device; nothing is measured |
+| Text only | nothing about fit |
+
+- Never `PASS` in FitMatrix because of this page. No mark means that nothing was found, not that the text is right.
+- A finding of the design tool or of the running product (references/figma-fit.md) weighs more than the drawing.
+- Where the original does not fit either, it is a question for design.
+- The file holds the texts of the project. It stays with the user, who decides whom to give it to. Do not upload it.
+
+## When it cannot be made
+No Python: give the overview and the marked texts as a table (`Screen, Locale, Text, Literal meaning, Found, Versions`), and say that nobody looked at the screens.
+
+## Afterwards
+Read `decisions.csv` back with `take`. `change` and `ask` become open rows with their comment. Changed words go through their checks again. Then make the page anew: old decisions about words that have changed since are not taken over.
+
+---
+
 ## File: `references/workflow.md`
 
 # How a translation project runs
 Two ways in. **A few strings:** xnm-translation, short route, one answer. **A project:** set up the languages with xnm-localization-project, then the order below. Once the request is clear, do the work; do not make the user pick from a menu. When the user asks where they are or what to do next, use xnm-glob.
 
-The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. Screens before translation: xnm-global-ui. Obstacles in the code: xnm-i18n-readiness. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed.
+The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. Screens before translation: xnm-global-ui. Obstacles in the code: xnm-i18n-readiness. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed. The one exception is a source text that can be read in two ways: xnm-context-builder asks, and proposes the smallest repair (source-check).
 
 Hand work over only when the environment really supports it. Do not claim to have run another plugin, coordinated background agents, updated a spreadsheet or synced a design when you have not.
 
@@ -400,12 +600,12 @@ Steps 1–4 are done once per project and locale. Step 5 repeats for each batch.
 |---|---|---|---|---|
 | before | xnm-market-profile, xnm-global-ui, when several markets or new screens are concerned | Markets of the product, designs | `Markets.csv`, findings on the screens | Fill in own rules, repair components |
 | 0 | xnm-localization-project | Source and target languages, an incoming request | `l10n-project.json`, `strings.csv`, `work.csv` | Name what may not be translated |
-| 1 | xnm-context-builder, then audit mode | Excel, specs, Figma through MCP or permitted design data | `sources.csv`, `context.csv`, `exceptions.csv`, `context_audit.csv` | Answer the `HOLD` rows, look at the `REVIEW` rows |
+| 1 | xnm-context-builder, then audit mode | Excel, specs, Figma through MCP or permitted design data | `sources.csv`, `context.csv`, `exceptions.csv`, `context_audit.csv`, `source_check.csv` | Answer the `HOLD` rows and the questions about unclear source texts, look at the `REVIEW` rows |
 | 2 | xnm-competitor-benchmark | Concept list from `context.csv` or the glossary | `benchmark.csv`, `benchmark_summary.csv`, `golden.csv` | Open a few sources to spot-check |
 | 3 | xnm-terminology-manager | Glossary, `benchmark_summary.csv`, writing guidelines | `terms.csv`, `conflicts.csv`, locale pack | Review rows with `Confidence = low` and `CONFLICT` |
 | 4 | xnm-pipeline-eval | `golden.csv`, the seeded error set | `eval_report.csv`, `seeded_result.csv` | Decide whether it is trustworthy enough for bulk translation |
 | 5 | translation and xnm-translation-qa | One batch `strings.csv` | `translations.csv`, `review_queue.csv`, `progress.csv` | Pass files between four chats per handoff.md; a light batch needs only two |
-| 6 | xnm-visual-qa | Real translations, Figma | `fit_matrix.csv` | Overflowing strings return to step 5 with a tighter `Max_Chars` |
+| 6 | xnm-visual-qa | Real translations, Figma | `fit_matrix.csv`, on request `review.html` | Look through the screens, choose versions, save `decisions.csv`. Overflowing strings return to step 5 with a tighter `Max_Chars` |
 | 7 | xnm-consistency-checker, xnm-release-readiness | Every `translations.csv` | Consistency report, Coverage, Blockers, ReviewQueue | Work through the queue |
 | after | xnm-market-launch | `Markets.csv`, proof from all steps, the store listing | `ready.csv` | Settle what is open; decide |
 
@@ -424,6 +624,90 @@ After a change in the design, return the Delta in chat or as a new table on requ
 
 ## Response format
 Show first the number of items processed, what is blocked, and what needs a human decision. By default name only the 3 most important errors in chat. The full report keeps every position. When the writer asks to trace an ID, show the source data, the translation, the rules, the evidence, the impact and the redo step. Never invent a pass rate or show "approved" for a sentence the AI assessed itself.
+
+---
+
+## File: `scripts/figma_context.js`
+
+// Reads texts of a Figma file with what stands around them, and changes nothing. Run it with the tool that runs plugin code in a file.
+// Put the IDs of frames, sections or pages into ROOTS. Save what comes back as design.json for figma_context.py.
+// Frames that hold translations already do not belong into ROOTS: a translator must not see them.
+// One answer of such a tool holds about 64 000 bytes. If `next` is not null, run it again with START = next and the same ROOTS, save that answer
+// in a second file and join them: python figma_context.py join design.json part-1.json part-2.json
+const ROOTS = ["0:1"];
+const START = 0;
+const BYTES = 45000;
+let count = 0, used = 0, next = null;
+const components = {}, componentSets = {};
+const keep = v => v === undefined || typeof v === "symbol" ? undefined : v;
+const one = v => Math.round(v * 10) / 10;
+const size = r => { let b = 1; for (const c of JSON.stringify(r)) b += c.charCodeAt(0) < 128 ? 1 : c.length > 1 ? 4 : 3; return b; };
+// Lines, pictures and shapes say nothing about a text, except in automatic layout, where they take room from it.
+const wanted = n => n.type === "TEXT" || "children" in n || (n.reactions || []).length > 0 || n.parent.layoutMode && n.parent.layoutMode !== "NONE";
+async function facts(n) {
+  const r = { id: n.id, name: n.name, type: n.type === "PAGE" ? "CANVAS" : n.type };
+  if (n.visible === false) r.visible = false;
+  if (n.layoutPositioning === "ABSOLUTE") r.layoutPositioning = "ABSOLUTE";
+  const b = n.absoluteBoundingBox;
+  if (b) r.absoluteBoundingBox = { x: one(b.x), y: one(b.y), width: one(b.width), height: one(b.height) };
+  if (n.layoutMode && n.layoutMode !== "NONE") for (const k of ["layoutMode", "paddingLeft", "paddingRight", "paddingTop", "paddingBottom", "itemSpacing", "primaryAxisSizingMode", "counterAxisSizingMode"]) if (n[k]) r[k] = n[k];
+  // The uppermost colour, so that a drawing of the frame looks like the design. A picture is named, never exported.
+  const fill = Array.isArray(n.fills) ? n.fills.filter(f => f.visible !== false).pop() : null;
+  if (fill) r.fills = [fill.type === "SOLID" ? { type: "SOLID", color: { r: +fill.color.r.toFixed(3), g: +fill.color.g.toFixed(3), b: +fill.color.b.toFixed(3) }, opacity: fill.opacity } : { type: fill.type }];
+  if (typeof n.cornerRadius === "number" && n.cornerRadius) r.cornerRadius = n.cornerRadius;
+  if (n.annotations && n.annotations.length) r.annotations = n.annotations.map(a => ({ label: a.label || a.labelMarkdown || "" }));
+  if (n.type === "TEXT") {
+    // A text with several styles answers "mixed": its longest part stands for it.
+    const parts = n.characters ? n.getStyledTextSegments(["fontName", "fontSize"]) : [], main = parts.sort((a, b) => b.characters.length - a.characters.length)[0];
+    r.characters = n.characters;
+    r.style = { fontFamily: main ? main.fontName.family : keep(n.fontName) && n.fontName.family, fontSize: main ? main.fontSize : keep(n.fontSize), textAutoResize: n.textAutoResize, maxLines: n.maxLines || undefined,
+      lineHeightPx: keep(n.lineHeight) && n.lineHeight.unit === "PIXELS" ? n.lineHeight.value : undefined, letterSpacing: keep(n.letterSpacing) && n.letterSpacing.unit === "PIXELS" && n.letterSpacing.value ? n.letterSpacing.value : undefined };
+    if (n.boundVariables && n.boundVariables.characters) r.boundVariables = { characters: { id: n.boundVariables.characters.id } };
+  }
+  if (n.type === "INSTANCE") {
+    const main = await n.getMainComponentAsync();
+    if (main) {
+      const set = main.parent && main.parent.type === "COMPONENT_SET" ? main.parent : null;
+      r.componentId = main.id;
+      components[main.id] = { name: main.name, componentSetId: set ? set.id : undefined };
+      if (set) componentSets[set.id] = { name: set.name };
+    }
+    const p = Object.entries(n.componentProperties).map(([k, v]) => [k, { value: v.value, type: v.type }]);
+    if (p.length) r.componentProperties = Object.fromEntries(p);
+  }
+  const to = (n.reactions || []).map(x => ({ actions: (x.actions || [x.action]).filter(a => a && a.type === "NODE").map(a => ({ destinationId: a.destinationId })) })).filter(x => x.actions.length);
+  if (to.length) r.interactions = to;
+  return r;
+}
+// Layers are counted in the order of the file. What was given before START comes again only where it holds something new.
+async function visit(n) {
+  const i = count++;
+  let r = null;
+  if (i >= START && next === null) {
+    r = await facts(n);
+    used += size(r);
+    if (used > BYTES && i > START) { next = i; r = null; }
+  }
+  if (n.visible === false && r) return r;                    // a hidden part is named, not read
+  const kids = [];
+  if (n.children && n.visible !== false && next === null) for (const c of n.children) if (wanted(c)) { const x = await visit(c); if (x) kids.push(x); if (next !== null) break; }
+  if (!r && kids.length) r = await facts(n);
+  if (r && kids.length) r.children = kids;
+  return r;
+}
+const pages = {};
+for (const id of ROOTS) {
+  const root = await figma.getNodeByIdAsync(id);
+  if (!root) return { error: "no node " + id };
+  let page = root;
+  while (page.type !== "PAGE") page = page.parent;
+  if (figma.currentPage.id !== page.id) await figma.setCurrentPageAsync(page);
+  if (next !== null) break;
+  const seen = await visit(root);
+  pages[page.id] = pages[page.id] || { id: page.id, name: page.name, type: "CANVAS", children: [] };
+  if (seen) pages[page.id].children.push(...(root.type === "PAGE" ? seen.children || [] : [seen]));
+}
+return { document: { id: "0:0", name: "Document", type: "DOCUMENT", children: Object.values(pages) }, components, componentSets, start: START, next };
 
 ---
 
@@ -784,6 +1068,1470 @@ return { locale: LOCALE, evidence: "RENDERED_IN_DESIGN_TOOL", createdNodeIds: ma
 
 ---
 
+## File: `scripts/l10n_options.py`
+
+```python
+#!/usr/bin/env python3
+"""Two or three versions of an important text, explained for somebody who does not know the language. Standard library only.
+
+  python l10n_options.py check options.csv --context context.csv [--terms terms.csv]      can the user choose on this table
+  python l10n_options.py take translations.csv decisions.csv --options options.csv --out translations-2.csv [--open questions.csv]
+
+options.csv: Key, Locale, Option (1 to 3), Target, Literal, Literal_By, Differs, Effect, Basis, Recommended, Reason (references/options.md).
+decisions.csv: Key, Locale, Seen, Decision (ok, option, change, ask), Option, Target, Comment, Decided_By, as review_page.py saves it.
+
+A choice says which of several right wordings is wanted. It is no approval of the language: a row whose words change becomes DRAFT and goes
+through its checks again, and nothing is ever set to APPROVED here. Exit code: 0 fine, 1 something open, 2 wrong call or a table with faults.
+"""
+import collections, csv, pathlib, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import qa_check as qa
+
+HEADS = ["Key", "Locale", "Option", "Target", "Literal", "Literal_By", "Differs", "Effect", "Basis", "Recommended", "Reason"]
+METHODS = {"CROSS_MODEL", "SAME_MODEL_ISOLATED", "SAME_CONTEXT", "PERSON"}
+YES = {"yes", "y", "x", "1", "true"}
+flat = lambda t: " ".join((t or "").split())
+
+
+def read(path):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return [{k: (v or "") for k, v in r.items() if k} for r in csv.DictReader(f)]
+
+
+def write(path, rows, heads):
+    if pathlib.Path(path).exists():
+        raise ValueError("%s exists. Give another name" % path)
+    with open(path, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=heads, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def check(options, context=(), terms=()):
+    """(faults, remarks). A fault keeps the table from the user."""
+    faults, remarks, groups = [], [], collections.OrderedDict()
+    place = {r.get("Key"): r for r in context}
+    for r in options:
+        groups.setdefault((r.get("Key", ""), r.get("Locale", "")), []).append(r)
+    for (key, loc), rows in groups.items():
+        at = "%s (%s)" % (key or "no Key", loc or "no Locale")
+        bad = lambda what: faults.append("%s: %s" % (at, what))
+        if not key or not loc:
+            bad("Key and Locale are needed")
+        if len(rows) == 1:
+            bad("one version is no choice: hand it over as the translation")
+        if len(rows) > 3:
+            bad("%d versions: three at most" % len(rows))
+        if len({flat(r.get("Option")) for r in rows}) < len(rows) or not all(flat(r.get("Option")) for r in rows):
+            bad("each version needs its own number in Option")
+        if len({flat(r.get("Target")).casefold() for r in rows}) < len(rows):
+            bad("two versions have the same words")
+        best = [r for r in rows if flat(r.get("Recommended")).lower() in YES]
+        if len(best) != 1:
+            bad("exactly one version is recommended, here %d" % len(best))
+        elif not flat(best[0].get("Reason")):
+            bad("the recommendation has no Reason")
+        for r in rows:
+            n = "version %s: " % flat(r.get("Option"))
+            for h in ("Target", "Literal", "Differs", "Effect"):
+                if not flat(r.get(h)):
+                    bad(n + h + " is empty")
+            if flat(r.get("Literal_By")) not in METHODS:
+                bad(n + "Literal_By says who made the literal meaning: " + ", ".join(sorted(METHODS)))
+            src = place.get(key)
+            if src is None:
+                if context:
+                    bad("not in the context")
+                    break
+                continue
+            for level, code, what in qa.check_row(src, r.get("Target", ""), terms, locale=loc):
+                (bad if level == "FAIL" else lambda t: remarks.append("%s: %s" % (at, t)))(n + "%s, %s" % (code, what))
+        if len({flat(r.get("Literal")).casefold() for r in rows}) < len(rows):
+            remarks.append("%s: two versions have the same literal meaning. Differs must say what the user would not see" % at)
+        if any(flat(r.get("Literal_By")) == "SAME_CONTEXT" for r in rows):
+            remarks.append("%s: the literal meaning comes from the session that wrote the version. Say so to the user" % at)
+    return faults, remarks
+
+
+def take(translations, decisions, options=()):
+    """(new translations, open questions, counts). Nothing is guessed: a decision about words that have changed since stays open."""
+    given = {(o["Key"], o["Locale"], flat(o["Option"])): o["Target"] for o in options}
+    by, new, open_, count = {}, [], [], collections.Counter()
+    for d in decisions:
+        kind, at = flat(d.get("Decision")).lower(), (d.get("Key", ""), d.get("Locale", ""))
+        if kind not in ("ok", "option", "change", "ask"):
+            raise ValueError("%s: Decision '%s' is none of ok, option, change, ask" % (at[0], d.get("Decision")))
+        if not flat(d.get("Decided_By")):
+            raise ValueError("%s: Decided_By is empty. A decision needs a name" % at[0])
+        if at in by:
+            raise ValueError("%s (%s): two decisions" % at)
+        if kind == "option" and given.get(at + (flat(d.get("Option")),)) is None:
+            raise ValueError("%s (%s): version %s is not in the options" % (at + (d.get("Option"),)))
+        by[at] = dict(d, Decision=kind)
+    seen = set()
+    for r in translations:
+        r, at = dict(r), (r.get("Key", ""), r.get("Locale", ""))
+        d = by.get(at)
+        if d:
+            seen.add(at)
+            ask = lambda issue: open_.append({"Key": at[0], "Locale": at[1], "Target": r.get("Target", ""), "Issue": issue, "Options": d.get("Option", ""), "Owner": d["Decided_By"]})
+            if flat(d.get("Seen")) != flat(r.get("Target")):
+                ask("the words have changed since the decision (%s): look again" % d["Decision"])
+                count["changed since"] += 1
+            elif d["Decision"] == "option":
+                words = given[at + (flat(d["Option"]),)]
+                note = "version %s chosen by %s%s" % (flat(d["Option"]), flat(d["Decided_By"]), ": " + flat(d["Comment"]) if flat(d.get("Comment")) else "")
+                r["Change_Reason"] = " | ".join(filter(None, [r.get("Change_Reason", ""), note]))
+                if words != r.get("Target"):
+                    r.update(Target=words, Target_Status="DRAFT", QA_Issues="", Review_Reason="", Back_EN="", Isolation="")
+                    count["reworded"] += 1
+                else:
+                    count["kept"] += 1
+            elif d["Decision"] == "ok":
+                count["seen"] += 1
+            else:
+                ask(("asked to change: " if d["Decision"] == "change" else "for somebody who knows the language: ") + (flat(d.get("Comment")) or "no comment"))
+                count["open"] += 1
+        new.append(r)
+    lost = [k for k in by if k not in seen]
+    if lost:
+        raise ValueError("decisions without a translation: " + ", ".join("%s (%s)" % k for k in lost[:5]))
+    return new, open_, count
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    o = lambda n: argv[argv.index(n) + 1] if n in argv and argv.index(n) + 1 < len(argv) else ""
+    try:
+        if len(argv) >= 2 and argv[0] == "check":
+            options = read(argv[1])
+            missing = [h for h in HEADS if not options or h not in options[0]]
+            if missing:
+                raise ValueError("%s is empty or lacks: %s" % (argv[1], ", ".join(missing)))
+            faults, remarks = check(options, read(o("--context")) if o("--context") else (), read(o("--terms")) if o("--terms") else ())
+            for x in faults:
+                print("FAULT " + x)
+            for x in remarks:
+                print("look  " + x)
+            print("%d texts with versions to choose from, %d faults, %d remarks%s" % (len({(r["Key"], r["Locale"]) for r in options}), len(faults), len(remarks), "" if o("--context") else "\n- not checked: variables, numbers, length: no --context was given"))
+            return 2 if faults else 0
+        if len(argv) >= 3 and argv[0] == "take" and o("--out"):
+            rows = read(argv[1])
+            if not rows or not {"Key", "Locale", "Target"} <= set(rows[0]):
+                raise ValueError("%s needs Key, Locale, Target" % argv[1])
+            new, open_, count = take(rows, read(argv[2]), read(o("--options")) if o("--options") else ())
+            write(o("--out"), new, list(rows[0]) + [h for h in ("Target_Status", "Change_Reason", "QA_Issues", "Review_Reason", "Back_EN", "Isolation") if h not in rows[0] and count["reworded"] + count["kept"]])
+            if open_:
+                write(o("--open") or str(pathlib.Path(o("--out")).with_suffix("")) + "-open.csv", open_, ["Key", "Locale", "Target", "Issue", "Options", "Owner"])
+            print("%d rows: %d reworded (DRAFT, their checks run again), %d chosen as they stood, %d seen and left, %d open, %d changed since they were seen" % (len(new), count["reworded"], count["kept"], count["seen"], count["open"], count["changed since"]))
+            return 1 if open_ else 0
+        print(__doc__)
+        return 2
+    except (OSError, ValueError, KeyError) as err:
+        print("stopped: %s" % err)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+---
+
+## File: `scripts/l10n_signs.py`
+
+```python
+#!/usr/bin/env python3
+"""What a text says about its numbers: less, more, at most, at least, plus or minus, from ... to, a clock time. Standard library only.
+
+  python l10n_signs.py "Keep below < 5 °C" "5 °C未満に保つ" --locale ja-JP [--source en]
+
+A sign may become words when the words say the same: < 5 and "unter 5", "dưới 5", "5未満". What is looked for is a changed direction (below becomes
+above), a changed edge (below becomes at most), and a relation that is gone. The words below are everyday grammar of a language, no terms of a
+project. For a language that is not listed only signs are compared, and the answer is a question, never a pass.
+"""
+import collections, html, re, sys, unicodedata
+
+SIGN = {"<": "lt", ">": "gt", "\u2264": "le", "\u2265": "ge", "=": "eq", "\u2260": "ne", "\u00b1": "pm", "\u2248": "about", "~": "about"}
+SAYS = {"lt": "less than", "gt": "more than", "le": "at most", "ge": "at least", "eq": "equal to", "ne": "not equal to", "pm": "plus or minus", "about": "about", "before": "before", "after": "after"}
+SIDE = {"lt": -1, "le": -1, "before": -1, "gt": 1, "ge": 1, "after": 1}
+# language: {relation: (words before the number, words after it)}. Longer ones are tried first, so "no more than" is not read as "more than".
+WORDS = {
+    "en": {"lt": ("less than|below|under|fewer than|lower than", ""), "gt": ("more than|above|over|greater than|higher than|exceeds|exceeding|exceed", ""), "le": ("at most|up to|no more than|not more than|not above|not over|maximum of|max\\.?|until|within", "or less|or fewer|or below|at most|maximum|max"), "ge": ("at least|no less than|not less than|not below|not under|minimum of|min\\.?|starting at", "or more|or above|or higher|at least|minimum"), "before": ("before", ""), "after": ("after|past", ""), "pm": ("plus or minus|give or take", ""), "about": ("about|around|approximately|approx\\.?|roughly", "")},
+    "de": {"lt": ("weniger als|kleiner als|unter|unterhalb von", ""), "gt": ("mehr als|gr\u00f6\u00dfer als|h\u00f6her als|\u00fcber|oberhalb von", ""), "le": ("h\u00f6chstens|bis zu|bis|maximal|max\\.?|nicht mehr als|nicht \u00fcber|innerhalb von", "oder weniger"), "ge": ("mindestens|ab|wenigstens|nicht weniger als|nicht unter|min\\.?", "oder mehr"), "before": ("vor", ""), "after": ("nach", ""), "pm": ("plus/minus|plus minus", ""), "about": ("etwa|ca\\.?|circa|rund|ungef\u00e4hr", "")},
+    "fr": {"lt": ("moins de|inf\u00e9rieure? \u00e0|au-dessous de|en dessous de|sous", ""), "gt": ("plus de|sup\u00e9rieure? \u00e0|au-dessus de|au-del\u00e0 de|d\u00e9passe|d\u00e9passant", ""), "le": ("au plus|jusqu['\u2019]\u00e0|maximum|pas plus de|au maximum", "au plus|au maximum|maximum|ou moins|max\\.?"), "ge": ("au moins|\u00e0 partir de|pas moins de|minimum|d\u00e8s", "au moins|au minimum|minimum|ou plus"), "before": ("avant", ""), "after": ("apr\u00e8s", ""), "pm": ("plus ou moins", ""), "about": ("environ|\u00e0 peu pr\u00e8s", "environ")},
+    "vi": {"lt": ("d\u01b0\u1edbi|nh\u1ecf h\u01a1n|\u00edt h\u01a1n|th\u1ea5p h\u01a1n|ch\u01b0a \u0111\u1ebfn|ch\u01b0a t\u1edbi", ""), "gt": ("tr\u00ean|l\u1edbn h\u01a1n|nhi\u1ec1u h\u01a1n|cao h\u01a1n|h\u01a1n|v\u01b0\u1ee3t qu\u00e1|qu\u00e1", ""), "le": ("t\u1ed1i \u0111a|kh\u00f4ng qu\u00e1|kh\u00f4ng h\u01a1n|kh\u00f4ng v\u01b0\u1ee3t qu\u00e1|nhi\u1ec1u nh\u1ea5t|cho \u0111\u1ebfn|\u0111\u1ebfn|trong v\u00f2ng|trong", "tr\u1edf xu\u1ed1ng|ho\u1eb7c \u00edt h\u01a1n"), "ge": ("\u00edt nh\u1ea5t|t\u1ed1i thi\u1ec3u|kh\u00f4ng d\u01b0\u1edbi|kh\u00f4ng \u00edt h\u01a1n|t\u1eeb", "tr\u1edf l\u00ean|ho\u1eb7c nhi\u1ec1u h\u01a1n"), "before": ("tr\u01b0\u1edbc", ""), "after": ("sau", ""), "pm": ("c\u1ed9ng tr\u1eeb", ""), "about": ("kho\u1ea3ng|ch\u1eebng|t\u1ea7m", "")},
+    "ja": {"lt": ("", "\u672a\u6e80|\u3088\u308a\u5c11\u306a|\u3088\u308a\u4f4e|\u3092\u4e0b\u56de|\u3088\u308a\u5c0f\u3055"), "gt": ("", "\u3092\u8d85\u3048|\u3092\u3053\u3048|\u8d85|\u3088\u308a\u591a|\u3088\u308a\u5927\u304d|\u3088\u308a\u9ad8|\u3092\u4e0a\u56de"), "le": ("\u6700\u5927|\u6700\u5927\u3067|\u9577\u304f\u3066\u3082", "\u4ee5\u4e0b|\u4ee5\u5185|\u307e\u3067"), "ge": ("\u5c11\u306a\u304f\u3068\u3082|\u6700\u4f4e", "\u4ee5\u4e0a|\u304b\u3089|\u4ee5\u964d"), "before": ("", "\u3088\u308a\u524d|\u524d|\u307e\u3067\u306b"), "after": ("", "\u3092\u904e\u304e|\u3088\u308a\u5f8c|\u5f8c"), "pm": ("\u30d7\u30e9\u30b9\u30de\u30a4\u30ca\u30b9", ""), "about": ("\u7d04|\u304a\u3088\u305d", "\u524d\u5f8c|\u307b\u3069|\u304f\u3089\u3044|\u7a0b\u5ea6")},
+    "th": {"lt": ("\u0e19\u0e49\u0e2d\u0e22\u0e01\u0e27\u0e48\u0e32|\u0e15\u0e48\u0e33\u0e01\u0e27\u0e48\u0e32|\u0e44\u0e21\u0e48\u0e16\u0e36\u0e07", ""), "gt": ("\u0e21\u0e32\u0e01\u0e01\u0e27\u0e48\u0e32|\u0e2a\u0e39\u0e07\u0e01\u0e27\u0e48\u0e32|\u0e40\u0e01\u0e34\u0e19\u0e01\u0e27\u0e48\u0e32|\u0e40\u0e01\u0e34\u0e19", ""), "le": ("\u0e44\u0e21\u0e48\u0e40\u0e01\u0e34\u0e19|\u0e2a\u0e39\u0e07\u0e2a\u0e38\u0e14|\u0e16\u0e36\u0e07|\u0e20\u0e32\u0e22\u0e43\u0e19", "\u0e2b\u0e23\u0e37\u0e2d\u0e19\u0e49\u0e2d\u0e22\u0e01\u0e27\u0e48\u0e32"), "ge": ("\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e19\u0e49\u0e2d\u0e22|\u0e15\u0e31\u0e49\u0e07\u0e41\u0e15\u0e48|\u0e44\u0e21\u0e48\u0e19\u0e49\u0e2d\u0e22\u0e01\u0e27\u0e48\u0e32|\u0e44\u0e21\u0e48\u0e15\u0e48\u0e33\u0e01\u0e27\u0e48\u0e32", "\u0e02\u0e36\u0e49\u0e19\u0e44\u0e1b|\u0e2b\u0e23\u0e37\u0e2d\u0e21\u0e32\u0e01\u0e01\u0e27\u0e48\u0e32"), "before": ("\u0e01\u0e48\u0e2d\u0e19", ""), "after": ("\u0e2b\u0e25\u0e31\u0e07\u0e08\u0e32\u0e01|\u0e2b\u0e25\u0e31\u0e07", ""), "about": ("\u0e1b\u0e23\u0e30\u0e21\u0e32\u0e13|\u0e23\u0e32\u0e27", "")},
+    "ar": {"lt": ("\u0623\u0642\u0644 \u0645\u0646|\u062f\u0648\u0646|\u062a\u062d\u062a|\u064a\u0642\u0644 \u0639\u0646|\u062a\u0642\u0644 \u0639\u0646", ""), "gt": ("\u0623\u0643\u062b\u0631 \u0645\u0646|\u0623\u0639\u0644\u0649 \u0645\u0646|\u0641\u0648\u0642|\u064a\u0632\u064a\u062f \u0639\u0646|\u062a\u0632\u064a\u062f \u0639\u0646|\u062a\u062a\u062c\u0627\u0648\u0632|\u064a\u062a\u062c\u0627\u0648\u0632", ""), "le": ("\u0628\u062d\u062f \u0623\u0642\u0635\u0649|\u0644\u0627 \u064a\u0632\u064a\u062f \u0639\u0646|\u0644\u0627 \u062a\u0632\u064a\u062f \u0639\u0646|\u0644\u0627 \u064a\u062a\u062c\u0627\u0648\u0632|\u062d\u062a\u0649|\u062e\u0644\u0627\u0644", "\u0643\u062d\u062f \u0623\u0642\u0635\u0649|\u0623\u0648 \u0623\u0642\u0644"), "ge": ("\u0644\u0627 \u064a\u0642\u0644 \u0639\u0646|\u0644\u0627 \u062a\u0642\u0644 \u0639\u0646|\u0627\u0628\u062a\u062f\u0627\u0621\u064b \u0645\u0646|\u0628\u062f\u0621\u064b\u0627 \u0645\u0646", "\u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644|\u0623\u0648 \u0623\u0643\u062b\u0631"), "before": ("\u0642\u0628\u0644", ""), "after": ("\u0628\u0639\u062f", ""), "about": ("\u062d\u0648\u0627\u0644\u064a|\u0646\u062d\u0648", "\u062a\u0642\u0631\u064a\u0628\u064b\u0627")},
+    "nl": {"lt": ("minder dan|onder|onder de|lager dan|kleiner dan", ""), "gt": ("meer dan|boven|boven de|hoger dan|groter dan", ""), "le": ("maximaal|hoogstens|ten hoogste|niet meer dan|tot|tot en met|binnen|max\\.?", "of minder"), "ge": ("minstens|ten minste|minimaal|niet minder dan|vanaf|min\\.?", "of meer"), "before": ("voor|vóór", ""), "after": ("na", ""), "pm": ("plus of min", ""), "about": ("ongeveer|circa|ca\\.?", "")},
+    "ru": {"lt": ("меньше|менее|ниже|меньше чем|менее чем", ""), "gt": ("больше|более|выше|свыше|больше чем|более чем", ""), "le": ("не более|не больше|не выше|не позднее|до|максимум|в течение", "или меньше|или менее|и менее"), "ge": ("не менее|не меньше|не ниже|минимум|как минимум|хотя бы|от|начиная с", "или больше|или более|и более|и выше"), "before": ("", ""), "after": ("после", ""), "pm": ("плюс-минус", ""), "about": ("около|примерно|приблизительно", "")},
+    "es": {"lt": ("menos de|inferior a|por debajo de|menor que|menor de|bajo", ""), "gt": ("más de|superior a|por encima de|mayor que|mayor de|supera", ""), "le": ("como máximo|hasta|máximo|máximo de|no más de|a lo sumo", "como máximo|o menos|máximo"), "ge": ("al menos|como mínimo|mínimo|mínimo de|por lo menos|a partir de|desde", "como mínimo|o más|mínimo"), "before": ("antes de", ""), "after": ("después de|pasadas", ""), "pm": ("más o menos", ""), "about": ("unos|unas|aproximadamente|alrededor de|cerca de", "")},
+    "it": {"lt": ("meno di|inferiore a|sotto|sotto i|al di sotto di|minore di", ""), "gt": ("più di|superiore a|sopra|sopra i|oltre|al di sopra di|maggiore di", ""), "le": ("al massimo|fino a|massimo|non più di|entro|max\\.?", "al massimo|o meno"), "ge": ("almeno|minimo|come minimo|non meno di|a partire da", "o più|almeno"), "before": ("prima di|prima delle", ""), "after": ("dopo|dopo le", ""), "pm": ("più o meno", ""), "about": ("circa|all'incirca", "circa")},
+    "pt": {"lt": ("menos de|inferior a|abaixo de|abaixo dos|menor que", ""), "gt": ("mais de|superior a|acima de|acima dos|maior que", ""), "le": ("no máximo|até|até às|máximo|máximo de|não mais de", "no máximo|ou menos"), "ge": ("pelo menos|no mínimo|mínimo|mínimo de|ao menos|a partir de", "no mínimo|ou mais"), "before": ("antes de|antes das", ""), "after": ("depois de|depois das|após|após as", ""), "pm": ("mais ou menos", ""), "about": ("cerca de|aproximadamente", "")},
+    "id": {"lt": ("kurang dari|di bawah|lebih rendah dari", ""), "gt": ("lebih dari|di atas|melebihi|lebih tinggi dari", ""), "le": ("paling banyak|maksimal|maksimum|hingga|sampai|tidak lebih dari|paling lama|dalam", "atau kurang"), "ge": ("minimal|minimum|setidaknya|paling sedikit|sekurang-kurangnya|tidak kurang dari|mulai", "atau lebih"), "before": ("sebelum|sebelum pukul", ""), "after": ("setelah|setelah pukul", ""), "pm": ("plus minus", ""), "about": ("sekitar|kira-kira", "")},
+    "hi": {"lt": ("", "से कम|से नीचे"), "gt": ("", "से ज़्यादा|से ज्यादा|से अधिक|से ऊपर"), "le": ("अधिकतम|ज़्यादा से ज़्यादा|ज्यादा से ज्यादा", "तक|या उससे कम|या इससे कम|या कम"), "ge": ("कम से कम|न्यूनतम", "या उससे अधिक|या उससे ज़्यादा|या इससे अधिक|या अधिक"), "before": ("", "से पहले|बजे से पहले"), "after": ("", "के बाद|बजे के बाद"), "pm": ("", ""), "about": ("लगभग|करीब", "")},
+    "fi": {"lt": ("alle|vähemmän kuin|pienempi kuin", ""), "gt": ("yli|enemmän kuin|suurempi kuin", ""), "le": ("enintään|korkeintaan|enimmillään|viimeistään", "tai vähemmän|tai alle"), "ge": ("vähintään|ainakin", "tai enemmän|tai yli"), "before": ("ennen|ennen klo|ennen kello", ""), "after": ("", "jälkeen"), "pm": ("plus miinus", ""), "about": ("noin|suunnilleen", "")},
+    "sl": {"lt": ("manj kot|manj od|pod|nižje od|nižja od", ""), "gt": ("več kot|več od|nad|višje od|višja od", ""), "le": ("največ|do|ne več kot|najpozneje", "ali manj"), "ge": ("vsaj|najmanj|ne manj kot", "ali več"), "before": ("pred", ""), "after": ("po", ""), "pm": ("plus minus", ""), "about": ("približno|okoli|okrog", "")},
+    "hr": {"lt": ("manje od|ispod|niže od|niža od", ""), "gt": ("više od|iznad|preko|viša od|veće od", ""), "le": ("najviše|do|maksimalno|ne više od|najkasnije do", "ili manje"), "ge": ("najmanje|barem|minimalno|ne manje od", "ili više"), "before": ("prije", ""), "after": ("nakon|poslije", ""), "pm": ("plus minus", ""), "about": ("oko|otprilike|približno", "")},
+    "uz": {"lt": ("", "dan kam|dan past"), "gt": ("", "dan ko.p|dan ortiq|dan yuqori|dan baland"), "le": ("ko.pi bilan|eng ko.pi|maksimal", "gacha|yoki undan kam|dan oshmasin|dan oshmagan"), "ge": ("kamida|eng kamida|minimal", "yoki undan ko.p|dan boshlab"), "before": ("", "dan oldin"), "after": ("", "dan keyin"), "pm": ("", ""), "about": ("taxminan", "")},
+}
+MINUS = {"nl": "min|minus", "ru": "минус", "es": "(?<!o )(?<!al )(?<!lo )menos(?! de)", "it": "(?<!o )meno(?! di)", "pt": "(?<!ou )(?<!pelo )(?<!ao )menos(?! de)", "id": "minus", "hi": "माइनस|ऋण", "fi": "miinus", "sl": "minus", "hr": "minus", "uz": "minus", "en": "minus|negative", "de": "minus", "fr": "(?<!au )(?<!ou )moins(?! de)", "vi": "\u00e2m|tr\u1eeb", "ja": "\u30de\u30a4\u30ca\u30b9|\u6c37\u70b9\u4e0b", "th": "\u0e25\u0e1a|\u0e15\u0e34\u0e14\u0e25\u0e1a", "ar": "\u0633\u0627\u0644\u0628|\u062a\u062d\u062a \u0627\u0644\u0635\u0641\u0631"}
+SOFT = {"nl", "ru", "es", "it", "pt", "id", "hi", "fi", "sl", "hr", "uz"}      # these lists are younger: a relation that is not found is a question here, a turned one is a fault
+NUMBER = re.compile(r"\{\w+\}|%(?:\d+\$)?[ds]|\d+(?:[.,:\u066b\u066c]\d+)*")
+# the "not" can belong to the verb as well: "do not charge below 0" and "not below 20 %" look alike
+NEGATED = {"not above", "not over", "not below", "not under", "nicht unter", "nicht \u00fcber", "kh\u00f4ng d\u01b0\u1edbi"}
+TURN = {"lt": "ge", "ge": "lt", "gt": "le", "le": "gt"}
+GLUE = ("ja", "th", "zh")                                                   # written without spaces: no word edge to look for
+
+
+def lang(locale):
+    return (locale or "").lower().replace("_", "-").split("-")[0]
+
+
+def plain(text):
+    """Entities, full-width forms, digits of other scripts and the ways to write a sign, brought to one form. Tags are taken out, signs stay."""
+    t = html.unescape(html.unescape(text))
+    t = "".join(str(unicodedata.digit(c)) if c.isdigit() and not c.isascii() and unicodedata.digit(c, None) is not None and unicodedata.category(c) == "Nd" else c for c in t)
+    t = t.translate({0xFF1C: "<", 0xFF1E: ">", 0xFF1D: "=", 0xFF05: "%", 0x066A: "%", 0xFF0B: "+", 0x2212: "-", 0xFF0D: "-", 0x2A7D: "\u2264", 0x2A7E: "\u2265", 0x2266: "\u2264", 0x2267: "\u2265", 0xFF5E: "~", 0x301C: "~", 0x200E: None, 0x200F: None, 0x061C: None})
+    t = re.sub(r"</?[A-Za-z][^<>]*>", " ", t)
+    for a, b in ((r"<\s?=", "\u2264"), (r">\s?=", "\u2265"), (r"!=", "\u2260"), (r"\+\s?/\s?-", "\u00b1")):
+        t = re.sub(a, b, t)
+    return t
+
+
+def value(token, locale=""):
+    if not token[0].isdigit():
+        return token
+    t = token.replace("\u066b", ".").replace("\u066c", "")
+    if ":" in t:
+        return ":".join(str(int(x)) if not i else x for i, x in enumerate(t.split(":")))
+    if re.fullmatch(r"\d{1,3}([.,]\d{3})+", t):
+        return re.sub(r"[.,]", "", t)
+    t = t.replace(",", ".")
+    return t.rstrip("0").rstrip(".") if "." in t else str(int(t))
+
+
+def relations(text, locale):
+    """[(value, relation, how it was said)] for the numbers and variables of a text, in their order. relation is "" where none was found."""
+    t, code, out = plain(text), lang(locale), []
+    table = WORDS.get(code, {})
+    before = sorted(((w, rel) for rel, (a, _) in table.items() for w in a.split("|") if w), key=lambda x: -len(x[0]))
+    after = sorted(((w, rel) for rel, (_, b) in table.items() for w in b.split("|") if w), key=lambda x: -len(x[0]))
+    found = list(NUMBER.finditer(t))
+    for n, m in enumerate(found):
+        left = t[(found[n - 1].end() if n else 0):m.start()][-40:]
+        right = t[m.end():(found[n + 1].start() if n + 1 < len(found) else len(t))][:26]
+        rel = how = ""
+        neg = not (n and re.fullmatch(r"\s?[-\u2013]\s?", left)) and bool(re.search(r"(?:^|[\s(<>=\u2264\u2265\u00b1])-\s?$", left))
+        said = re.search(("" if code in GLUE else r"(?<!\w)") + "(?:" + MINUS[code] + r")\s*$", left, re.I) if code in MINUS else None
+        if said:
+            neg, left = True, left[:said.start()]
+        s = re.search(r"([<>=~\u2264\u2265\u2260\u00b1\u2248])\s*[-+]?\s*(?:[$\u20ac\u00a3\u00a5]\s?)?$", left)
+        if s and not (s.group(1) == "~" and n and re.fullmatch(r"\s*[^\s\d]{0,3}\s*~\s*", left)):
+            rel, how = SIGN[s.group(1)], "sign"
+        if not rel:
+            for w, r in before:
+                edge = "" if code in GLUE else r"(?<!\w)"
+                filler = r"[\s\u00a0\u202f]*(?:the |a |an |den |der |dem |die |l[ea]s? |de |\u0627\u0644)?[-+]?\s*(?:[$\u20ac\u00a3\u00a5]\s?)?$"
+                if re.search(edge + "(?:" + w + ")" + ("" if code in GLUE else r"(?!\w)" if w[-1].isalnum() else "") + filler, left, re.I):
+                    rel, how = r, "negated" if w in NEGATED else "words"
+                    break
+        if not rel:
+            for w, r in after:
+                if re.match(r"\s*(?:%|\u00b0\s?[CFK]?|[^\s\d,.;:!?\u3002\u3001]{0,4}|\w+)?\s*(?:" + w + ")", right, re.I):
+                    rel, how = r, "words"
+                    break
+        out.append((("-" if neg else "") + value(m.group(0), code), rel, how))
+    return out
+
+
+def clock(text):
+    """Numbers of clock times in one form: 6 pm, 6:00 p.m. and 18:00 are the same."""
+    t = plain(text)
+    out = set()
+    for m in re.finditer(r"(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s?m\b\.?", t, re.I):
+        out.add("%d:%s" % (int(m.group(1)) % 12 + (12 if m.group(3).lower() == "p" else 0), m.group(2) or "00"))
+    return out
+
+
+def compare(source, target, source_locale="en", locale=""):
+    """[(level, what)] with FAIL for a changed or lost relation, WARN for a question."""
+    a, b, out = relations(source, source_locale), relations(target, locale), []
+    known = lang(locale) in WORDS
+    pool = collections.defaultdict(list)
+    for v, rel, how in b:
+        pool[v].append((rel, how))
+    times = clock(source)
+    for v, rel, how in a:
+        if not rel:
+            continue
+        if v not in pool:
+            same = next((x for x in times if x in pool and x.split(":")[0] in (v, str(int(v) + 12) if v.isdigit() else "")), None) if times else None
+            if same is None:
+                continue                                                    # the number itself is missing: another check says so
+            v = same
+        got = pool[v].pop(0) if len(pool[v]) > 1 else pool[v][0]
+        r = got[0]
+        if r == rel or {r, rel} in ({"lt", "before"}, {"gt", "after"}, {"ge", "after"}, {"le", "before"}):
+            continue
+        if "negated" in (got[1], how) and TURN.get(r) == rel:
+            if got[1] != how and not re.search(r"(?i)\b(not|n't|never|nicht|kein\w*|kh\u00f4ng|ch\u1edb|\u0111\u1eebng|ne|pas)\b", plain(source) if how != "negated" else plain(target)):
+                out.append(("WARN", "%s: a \"not\" stands before the limit on one side only: confirm" % v))
+        elif r and SIDE.get(r, 0) * SIDE.get(rel, 0) == -1:
+            out.append(("FAIL", "%s: \"%s\" became \"%s\"" % (v, SAYS[rel], SAYS[r])))
+        elif r:
+            out.append(("WARN", "%s: \"%s\" became \"%s\": confirm the edge" % (v, SAYS[rel], SAYS[r])))
+        elif how == "sign" and rel in ("lt", "gt", "le", "ge", "ne", "pm"):
+            out.append(("FAIL" if known and lang(locale) not in SOFT else "WARN", "%s: \"%s\" was found nowhere in the translation" % (v, SAYS[rel])))
+        elif known:
+            out.append(("WARN", "%s: \"%s\" was not found: confirm" % (v, SAYS[rel])))
+    turned = {("-" + v) for v, _, _ in a} & {v for v, _, _ in b} | {v for v, _, _ in b if "-" + v in {x for x, _, _ in a} and v not in {x for x, _, _ in a}}
+    if turned:
+        out.append(("FAIL", "a minus was added or lost: %s" % ", ".join(sorted(turned))))
+    pairs = lambda t: [(value(m.group(1)), value(m.group(2))) for m in re.finditer(r"(\d+(?:[.,]\d+)?)\s*[^\d\s]{0,3}\s*(?:-|\u2013|\u2014|~|to|bis|\u00e0|\u0111\u1ebfn|\u0e16\u0e36\u0e07|\u0e2d\u0e36\u0e07|\u0625\u0644\u0649|\u304b\u3089)\s*(\d+(?:[.,]\d+)?)", plain(t))]
+    for x, y in pairs(source):
+        if (y, x) in pairs(target) and x != y:
+            out.append(("FAIL", "the range %s to %s was turned round" % (x, y)))
+    return out
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    pos = [x for i, x in enumerate(a) if not x.startswith("--") and (not i or not a[i - 1].startswith("--"))]
+    get = lambda n, d: a[a.index(n) + 1] if n in a else d
+    if len(pos) < 2:
+        print(__doc__)
+        sys.exit(2)
+    found = compare(pos[0], pos[1], get("--source", "en"), get("--locale", ""))
+    print("\n".join("%s %s" % f for f in found) or "every relation of the source was found")
+    sys.exit(1 if any(f[0] == "FAIL" for f in found) else 0)
+```
+
+---
+
+## File: `scripts/qa_check.py`
+
+```python
+#!/usr/bin/env python3
+"""Technical checks for translated UI strings (device display, mobile, web, voice). Standard library only.
+
+In Python:
+    import qa_check as qa
+    target = qa.fix_typo(target, locale="fr-FR")            # fix spacing for the locale
+    issues = qa.check_row(row, target, glossary, locale="fr-FR")
+    qa.has_fail(issues); qa.fmt(issues)
+row is a dict with the source text and (optionally) Source_Locale, Max_Chars, Role and Channel. The source text stands in Source_Text, or in the
+older column EN, which means English. glossary is a list of dicts with Term_Source (or the older Term_EN), Term_Target (several forms separated
+by |) and Forbidden_Target. For French, common plural and feminine forms
+are accepted automatically, so they need not be listed. The legacy column names Term_FR and
+Forbidden_FR are also accepted.
+
+Command line:  python qa_check.py context.csv candidates.csv [terms.csv] [locale] [--source en-US] [--project l10n-project.json]
+--terms <file> and --locale <tag> may be given by name instead, in any place.
+No locale is assumed. The order is: Locale column of the row, locale argument, nothing. Without a locale only the checks that hold for every
+language run, and the end of the output says so. (A file with the older column FR and no Target is French by its form: fr-FR.)
+--project reads the rules that a project declares for a locale, see set_rules(): a new language needs a line there and no change of this script.
+The second file is either Candidates (Cand_ID, Source_Key, Target, ...) or Translations (Key, Target, ...); its
+Locale column, when filled, wins over the locale argument. Writes qa_report.csv in the FormatChecks layout:
+Key, Locale, Check, Result, Detail, one row per issue, or one PASS row for a clean string.
+A glossary row applies to a string only when its Role, Channel and Locale columns are empty or match the string.
+FAIL blocks the string; WARN is for information. The spacing rules are for fr-FR and fr-CA, and for vi-VN
+in part (no space before ? ! : ; and no title case); other locales get the other checks and the rules a project declares.
+
+At the end it prints "Not checked": the checks that could not run, on how many strings, and why. A PASS row does not cover
+them.
+
+What the script does not know:
+- Numbers are read by the separator convention of the target locale (decimal comma or decimal point).
+  For a locale outside its tables, a number such as "1.000" that fits either reading gives a WARN, not a FAIL.
+- Units are compared as written. Locales that usually localise unit symbols (Cyrillic, Arabic, CJK and
+  other non-Latin scripts) get a WARN on a difference, not a FAIL. Change the list with set_units().
+- Max_Chars is a count of characters. Full-width characters take about two columns each, so a string that
+  passes the count can still overflow: the script warns, and real fit is checked in the design.
+- An ICU message is checked for its structure and for the plural branches of the locale (CLDR 48). Its rendered length is not
+  measured. In fr, es, it, pt and ca the branch "many" (round millions) is allowed and not asked for.
+- "Target equals source" is a WARN. Wi-Fi, Bluetooth, USB, NFC, GPS, email, PIN and QR may stay as they are, unless the terms
+  file has an entry for the name: then that entry decides. Other names and terms that stay as they are belong in the terms file, with the same text in
+  both columns of the terms file; abbreviations of up to five capitals, units, variables and addresses are left out.
+- The warning for Vietnamese text without diacritics needs at least two words. A short correct phrase ("Tham gia") gives none;
+  a phrase with a loanword ("Chat nhanh") can give one.
+- Title case in Vietnamese is a WARN when every word of a sentence of three or more words has a capital. A name of people, places
+  or products in the terms file is left out; one that is not there can give a warning when it stands alone ("Hồ Chí Minh").
+- A decimal number after a word such as "version", "USB" or "Android" keeps its point.
+"""
+import csv
+import re
+import sys
+import unicodedata
+from collections import Counter
+
+NBSP_SET = "\u00a0\u202f"
+UNITS = ["km/h", "kWh", "kW", "km", "kg", "mg", "ml", "cm", "mm", "Hz", "°C", "%", "bar"]
+# languages that write a decimal comma; every other known language writes a decimal point
+DECIMAL_COMMA = {"fr", "de", "es", "it", "nl", "pt", "tr", "id", "da", "pl", "ru", "sv", "nb", "no", "nn", "fi",
+                 "cs", "sk", "hu", "ro", "bg", "uk", "el", "hr", "sl", "sr", "lt", "lv", "et", "vi", "ca", "gl",
+                 "eu", "is", "mk", "sq", "az", "kk", "be", "ka", "hy", "uz", "ky", "af", "lb", "br", "bs", "lo"}
+DECIMAL_POINT = {"en", "ja", "zh", "ko", "th", "he", "hi", "bn", "ta", "te", "mr", "ms", "fil", "tl", "sw", "ur",
+                 "ar", "fa", "gu", "kn", "ml", "pa", "ne", "si", "am", "my", "km", "mn", "ga", "cy", "mt", "gd"}
+# exceptions, from CLDR 48
+POINT_LOCALES = {"es-419", "es-mx", "es-us", "es-pr", "es-gt", "es-hn", "es-ni", "es-pa", "es-pe", "es-sv", "es-do", "es-cu",
+                 "de-ch", "de-li", "it-ch"}
+COMMA_LOCALES = {"ar-ma", "ar-dz", "en-za", "ms-bn"}
+# Plural categories by language, from CLDR 48. "other" is in every language and is checked apart.
+_LANGS = lambda table: {lang: set(cats.split()) for cats, langs in table for lang in langs.split()}
+CARDINAL = _LANGS([
+    ("one", "en de nl sv da nb nn no fi et gl eu el hu tr bg fa hi bn ta te mr gu ur kn ml ne pa si am sw fil is sq mk az kk ka "
+            "hy uz ky af lb fr es it pt ca"),
+    ("one few many", "pl cs sk ru uk be lt"), ("zero one", "lv"), ("one few", "hr sr bs ro"), ("one two few", "sl gd"),
+    ("zero one two few many", "ar cy"), ("one two", "he"), ("one two few many", "ga mt br"),
+    ("", "vi th id ms ja ko zh km lo my")])
+ORDINAL = _LANGS([
+    ("one two few", "en ca mr gd"), ("one", "sv fr hu ne fil hy ro ga vi ms lo"), ("many", "it kk"),
+    ("one two few many", "hi bn gu"), ("one many", "sq ka"), ("one two many", "mk"), ("one few many", "az"), ("few", "uk be"),
+    ("zero one two few many", "cy"),
+    ("", "de nl da nb nn no fi et es pt gl eu el tr bg fa ta te ur kn ml pa si am sw is uz ky af lb pl cs sk ru lt lv hr sr bs sl "
+         "ar he mt br th id ja ko zh km my")])
+# "many" of these languages stands for round millions ("1 000 000 de fichiers"): allowed, not required.
+MANY_OPTIONAL = {"fr", "es", "it", "pt", "ca"}
+# Categories that stand for one or two whole numbers only: explicit branches (=1) cover them.
+ONLY = {"one": {lang: {"0", "1"} for lang in "fr pt fa hi bn gu kn pa si am hy".split()}, "zero": {}, "two": {}}
+ONLY["one"].update({lang: {"1"} for lang in "en de nl sv da nb nn no fi et it es ca gl eu el hu tr bg ta te mr ur ml ne sw sq az "
+                                            "kk ka uz ky af lb pl cs sk ro ar cy he ga mt".split()})
+ONLY["zero"].update({"ar": {"0"}, "cy": {"0"}})
+ONLY["two"].update({lang: {"2"} for lang in "ar cy he ga mt".split()})
+try:
+    import l10n_signs as signs                                              # beside this file where the skill has it; without it signs are not compared
+except ImportError:
+    signs = None
+MONTHS = "January February March April May June July August September October November December".split()
+MONTH_AS_NUMBER = {"vi", "ja", "zh", "ko"}
+# Names that stay as they are in most locales. An entry of the terms file for the same name wins over this list.
+KEEP_NAMES = re.compile(r"(?<!\w)(?:(?i:Wi-Fi|Bluetooth|email)|USB|NFC|GPS|PIN|QR)(?!\w)")
+VERSION = re.compile(r"(?:\b(?:version|ver\.?|release|firmware|build|android|ios|ipados|macos|windows|bluetooth|usb|hdmi|wcag)\s*|\bv)"
+                     r"(\d+(?:\.\d+)+)", re.I)
+VI_STOP = re.compile(r"(?:c|ch|p|t)$", re.I)      # a Vietnamese syllable with one of these endings always carries a tone mark
+SPACE_GROUP = {"fr", "pl", "cs", "sk", "sv", "nb", "no", "fi", "ru", "uk", "bg", "hu", "lt", "lv", "et"}
+LOCALISED_UNITS = {"ru", "uk", "bg", "sr", "mk", "be", "kk", "el", "ar", "he", "fa", "ur", "hi", "bn", "ta", "te",
+                   "mr", "th", "zh", "ja", "ko", "ka", "hy", "am", "km", "my"}
+IMPERIAL = ["mph", "°F", "psi"]
+CANADIAN = ["courriel", "clavardage", "magasiner", "fin de semaine", "cellulaire"]
+
+PLACEHOLDER = re.compile(
+    r"\{\{[^{}]+\}\}|\$\{[^{}]+\}|\{[^{}]*\}"
+    # printf: position, flags (no space flag: "20% discount" is not "% d"), width, precision, length, conversion.
+    # A percent sign straight after a digit is a percentage ("50%s" is ambiguous), unless it carries a position (%1$s).
+    r"|(?<!\d)%(?:\d+\$)?[-+0#]*\d*(?:\.\d+)?(?:hh|h|ll|l|L|z|j|t)?[sdiufFeEgGxXc@]|(?<=\d)%\d+\$[sdiufc@]"
+    r"|\[[A-Z][A-Z0-9_]+\]")
+TAG = re.compile(r"</?[A-Za-z][^<>]*>")
+ICU = re.compile(r"\{\s*(\w+)\s*,\s*(plural|select|selectordinal)\s*,")
+NUMBER = re.compile(r"\d(?:[\d.,'\u2019\u066b\u066c]*\d)?")
+SIGN = re.compile(r"(?:^|[^\w.,)\]}%\u00b0])[-\u2212]$")      # "-" or U+2212 that is not joining two values
+UNIT_ALT = UNIT_AFTER_NUM = UNIT_AFTER_VAR = None
+
+
+def set_units(units):
+    """Replace the list of unit symbols that must be the same in source and target."""
+    global UNITS, UNIT_ALT, UNIT_AFTER_NUM, UNIT_AFTER_VAR
+    UNITS = sorted(set(units), key=len, reverse=True)
+    UNIT_ALT = "|".join(re.escape(u) for u in UNITS)
+    UNIT_AFTER_NUM = re.compile(r"(\d)([ \u00a0\u202f]?)(" + UNIT_ALT + r")(?![A-Za-z/])")
+    # a unit that follows a variable: "{speed} km/h", "%1$d km", "[COUNT] kg"
+    UNIT_AFTER_VAR = re.compile(r"(?:" + PLACEHOLDER.pattern + r")[ \u00a0\u202f]?(" + UNIT_ALT + r")(?![A-Za-z/])")
+
+
+set_units(UNITS)
+
+# ---------------------------------------------------------------- rules that a project declares for a locale
+RULES = {}
+RULE_KEYS = {"decimal": "comma or point", "plural": "list of plural categories besides other", "ordinal": "the same for ordinals",
+             "no_space_before": "marks that take no space before them", "nbsp_before": "marks that take a no-break space before them",
+             "script": "name of the writing system as Unicode names it, for example THAI", "avoid": "words not used in this market",
+             "forbidden_characters": "characters that must not occur"}
+
+
+def rule_faults(rules):
+    """What is wrong with declared rules. Data only: nothing in them is ever run, and marks are taken literally."""
+    out = ["%s is no rule; there are: %s" % (k, ", ".join(sorted(RULE_KEYS))) for k in rules if k not in RULE_KEYS]
+    if rules.get("decimal", "comma") not in ("comma", "point"):
+        out.append("decimal is 'comma' or 'point'")
+    for k in ("plural", "ordinal"):
+        bad = [c for c in rules.get(k, []) if c not in ("zero", "one", "two", "few", "many")] if isinstance(rules.get(k, []), list) else [rules[k]]
+        out += ["%s: %r is no plural category" % (k, c) for c in bad]
+    out += ["%s is a list of words" % k for k in ("avoid",) if not (isinstance(rules.get(k, []), list) and all(isinstance(x, str) for x in rules.get(k, [])))]
+    out += ["%s is a text" % k for k in ("no_space_before", "nbsp_before", "script", "forbidden_characters") if not isinstance(rules.get(k, ""), str)]
+    return out
+
+
+def set_rules(table):
+    """{locale: {rule: value}}. A rule of "pl" holds for pl-PL as well, a rule of "pl-PL" only there. Replaces what was set before."""
+    global RULES
+    for loc, rules in table.items():
+        bad = rule_faults(rules)
+        if bad:
+            raise ValueError("%s: %s" % (loc, "; ".join(bad)))
+    RULES = {loc.lower().replace("_", "-"): dict(rules) for loc, rules in table.items()}
+
+
+def rules_for(locale):
+    parts, out = (locale or "").lower().replace("_", "-").split("-"), {}
+    for n in range(1, len(parts) + 1):
+        out.update(RULES.get("-".join(parts[:n]), {}))
+    return out
+
+
+def project_rules(project, locale):
+    """[(rule, value, entry it comes from)] that a project file declares for a locale: its language, then its region; a declared parent comes first."""
+    table = {x["locale"].lower(): x for x in project.get("locales", [])}
+    way, at = [], locale
+    while at:
+        if at.lower() in [w.lower() for w in way]:
+            raise ValueError("the parents go round in a circle: %s" % " -> ".join(way + [at]))
+        way.insert(0, at)
+        at = table.get(at.lower(), {}).get("parent")
+    out, seen = {}, set()
+    for tag in way:
+        parts = tag.split("-")
+        for part in ["-".join(parts[:n]) for n in range(1, len(parts) + 1)]:
+            if part.lower() not in seen:
+                seen.add(part.lower())
+                for rule, value in (table.get(part.lower(), {}).get("rules") or {}).items():
+                    out[rule] = (value, part)
+    return [(rule, value, part) for rule, (value, part) in out.items()]
+
+
+def source_of(row):
+    """(source text, source locale) of a row. The older column EN is English; Source_Text without Source_Locale has no known language."""
+    if (row.get("Source_Text") or "") or "EN" not in row:
+        return row.get("Source_Text") or "", (row.get("Source_Locale") or "").strip()
+    return row.get("EN") or "", (row.get("Source_Locale") or "en").strip()
+
+
+def _source_term(g):
+    return (g.get("Term_Source") or g.get("Term_EN") or "").strip()
+
+
+def convention(locale):
+    """'comma', 'point', or None when the locale's number format is not in the tables."""
+    loc = (locale or "").lower().replace("_", "-")
+    lang = loc.split("-")[0]
+    declared = rules_for(loc).get("decimal")
+    if declared:
+        return declared
+    if loc in COMMA_LOCALES:
+        return "comma"
+    if loc in POINT_LOCALES or lang in DECIMAL_POINT:
+        return "point"
+    if lang in DECIMAL_COMMA:
+        return "comma"
+    return None
+
+
+def display_width(text):
+    """Columns the text takes when full-width characters count as two and combining marks as none."""
+    return sum(0 if unicodedata.combining(c) else 2 if unicodedata.east_asian_width(c) in "WF" else 1
+               for c in unicodedata.normalize("NFC", text))
+
+
+def _strip_tokens(text):
+    return TAG.sub(" ", PLACEHOLDER.sub(" ", text))
+
+
+def _canon(tok, conv):
+    """One number token -> list of canonical numbers ('1000', '2.5'). A token that is not one number
+    (a date, a version) is returned as its separate parts."""
+    tok = "".join(str(unicodedata.digit(c)) if c.isdigit() else c for c in tok)
+    tok = tok.replace("\u066c", "").replace("\u066b", "D")            # Arabic thousands / decimal marks
+    tok = re.sub(r"(?<=\d)['\u2019](?=\d{3}(?!\d))", "", tok)        # 5'000 (Swiss)
+    def dec(whole, frac):
+        frac = frac.rstrip("0")
+        return whole + ("." + frac if frac else "")
+    if "D" in tok:
+        whole, frac = tok.split("D", 1)
+        return [dec(re.sub(r"\D", "", whole), re.sub(r"\D", "", frac))]
+    kinds = {c for c in tok if c in ".,"}
+    if not kinds:
+        return [tok]
+    def grouped(parts):                      # 1,000,000 or the Indian 1,00,000
+        return (1 <= len(parts[0]) <= 3 and len(parts[-1]) == 3
+                and all(len(p) in (2, 3) for p in parts[1:-1]) and parts[0] != "0")
+    if len(kinds) == 2:
+        d = "." if tok.rfind(".") > tok.rfind(",") else ","
+        whole, frac = tok.rsplit(d, 1)
+        parts = re.split(r"[.,]", whole)
+        return [dec("".join(parts), frac)] if (len(parts) == 1 or grouped(parts)) and d not in whole else re.split(r"[.,]", tok)
+    sep = kinds.pop()
+    parts = tok.split(sep)
+    if len(parts) > 2:
+        return ["".join(parts)] if grouped(parts) else parts
+    whole, frac = parts
+    if len(frac) == 3 and 1 <= len(whole) <= 3 and whole != "0":
+        group_sep = "." if conv == "comma" else ","                    # the ambiguous case: 1.000 / 1,000
+        return [whole + frac] if sep == group_sep else [dec(whole, frac)]
+    return [dec(whole, frac)]
+
+
+def _numbers(text, locale="en", conv=None):
+    """Counter of the numbers in a string, read by the locale's separator convention."""
+    conv = conv or convention(locale) or "point"
+    t = _strip_tokens(text)
+    t = re.sub(r"(?<=\d)[\u00a0\u202f](?=\d{3}(?!\d))", "", t)        # 1 000 with a no-break space
+    if (locale or "").lower().split("-")[0] in SPACE_GROUP:
+        t = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "", t)                   # 1 000 with a plain space
+    out = Counter()
+    for m in NUMBER.finditer(t):
+        nums = _canon(m.group(0), conv)
+        # a minus sign directly before the number, not part of a range (5-10) or a date (2026-05-11)
+        if len(nums) == 1 and SIGN.search(t[:m.start()]) and not re.match(r"[-\u2212\u2013]\d", t[m.end():]):
+            nums = ["-" + nums[0]]
+        out.update(nums)
+    return out
+
+
+def _units(text):
+    found = Counter(m.group(3) for m in UNIT_AFTER_NUM.finditer(text))
+    found.update(m.group(1) for m in UNIT_AFTER_VAR.finditer(text))
+    return found
+
+
+def fix_typo(fr, nbsp="\u202f", locale=""):
+    """Fix spacing automatically for the locale. Never changes wording. Every locale but French is returned unchanged."""
+    if not fr or not locale.lower().startswith("fr") or ICU.search(fr):
+        return fr
+    high = locale.lower() != "fr-ca"          # fr-CA: no space before ; ! ?
+    parts, out, pos = [], [], 0
+    for m in re.finditer(PLACEHOLDER.pattern + "|" + TAG.pattern + r"|https?://\S+", fr):
+        parts.append((fr[pos:m.start()], False))
+        parts.append((m.group(0), True))
+        pos = m.end()
+    parts.append((fr[pos:], False))
+    for text, keep in parts:
+        if not keep:
+            if high:
+                text = re.sub(r"(?<=[^\s\u00a0\u202f])[ \u00a0\u202f]*([;!?])", nbsp + r"\1", text)
+            else:
+                text = re.sub(r"(?<=[^\s\u00a0\u202f])[ \u00a0\u202f]+([;!?])", r"\1", text)
+            text = re.sub(r"(?<=[^\s\u00a0\u202f\d])[ \u00a0\u202f]*:(?!\S*//)", nbsp + ":", text)
+            text = re.sub(r"(?<=\d)[ \u00a0\u202f]*:(?!\d)", nbsp + ":", text)
+            text = re.sub(r"«[ \u00a0\u202f]*", "«" + nbsp, text)
+            text = re.sub(r"[ \u00a0\u202f]*»", nbsp + "»", text)
+            text = UNIT_AFTER_NUM.sub(lambda m: m.group(1) + nbsp + m.group(3), text)
+        out.append(text)
+    return "".join(out)
+
+
+NO_SPACES = "\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff"          # Thai, Lao, Burmese, Khmer, kana, Chinese characters
+KATAKANA = "\u30a1-\u30fa\u30fc"
+DATE = re.compile(r"(?<!\d)\d{1,2}[/.-]\d{1,2}(?:[/.-]\d{2,4})?(?![\d/])|(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)")
+NUMBER_WORDS = re.compile(r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|once|twice|single|half|quarter|dozen|double|each|every|per|first|second|third)\b", re.I)
+
+
+def _other_form(term, text):
+    """The beginning of the term stands at the start of a word: perhaps an inflected form. A person or reviewer decides."""
+    w = term.strip()
+    return len(w) >= 5 and not re.search("[%s]" % NO_SPACES, w) and re.search(r"(?<!\w)" + re.escape(w[:max(4, len(w) - 2)]), text, re.I) is not None
+
+
+def _term_in(term, text, locale="", alone=False):
+    """Find a term in a sentence. For French, accept common plural and feminine forms
+    (portes verrouillees, sieges chauffants, regeneratif/regenerative, frontal/frontaux)."""
+    words = term.strip().split()
+    if not words:
+        return False
+    if not locale.lower().startswith("fr"):
+        pat = re.escape(term.strip())
+    else:
+        parts = []
+        for i, w in enumerate(words):
+            low = w.lower()
+            if len(w) <= 3 or not w[-1].isalpha():
+                parts.append(re.escape(w))                       # function words, abbreviations: keep as is
+            elif low.endswith("al"):
+                parts.append(re.escape(w[:-2]) + r"(?:al|ale|ales|aux)")
+            elif low.endswith("if"):
+                parts.append(re.escape(w[:-2]) + r"(?:if|ifs|ive|ives)")
+            elif low.endswith("eux"):
+                parts.append(re.escape(w[:-1]) + r"(?:x|se|ses)")
+            elif low.endswith(("s", "x", "z")):
+                parts.append(re.escape(w))
+            elif i == 0:
+                parts.append(re.escape(w) + r"(?:s|x)?")         # head noun: plural only
+            else:
+                parts.append(re.escape(w) + r"(?:e|s|es|x)?")    # adjectives, participles: gender and number
+        pat = r"[\s\u00a0\u202f]+".join(parts)
+    first, last = term.strip()[0], term.strip()[-1]
+    def edge(ch, behind):
+        """What may not stand next to the term. Languages that write without spaces have no word edge; a forbidden katakana word inside of a longer one is another word."""
+        if re.match("[%s]" % NO_SPACES, ch):
+            return "(?%s![%s])" % ("<" if behind else "", KATAKANA) if alone and re.match("[%s]" % KATAKANA, ch) else ""
+        return "(?%s!(?![%s])\\w)" % ("", NO_SPACES) if not behind else "(?<![^\\W%s])" % NO_SPACES
+    return re.search(edge(first, True) + pat + edge(last, False), text, re.I) is not None
+
+
+def _applies(entry, row, loc):
+    """Does a glossary entry apply to this row? An empty Role, Channel or Locale on the entry means "any".
+    Several values may be given separated by |. A row without that column matches every entry."""
+    for col in ("Role", "Channel"):
+        want, have = (entry.get(col) or "").strip().casefold(), (row.get(col) or "").strip().casefold()
+        if want and have and have not in [w.strip() for w in want.split("|")]:
+            return False
+    want = (entry.get("Locale") or "").strip().lower().replace("_", "-")
+    if want and loc and not any(loc == w.strip() or loc.startswith(w.strip() + "-") for w in want.split("|")):
+        return False
+    return True
+
+
+def _plurals(text):
+    """[(type, set of branch names)] for every plural and selectordinal argument of an ICU message, nested ones included."""
+    out = []
+    for m in ICU.finditer(text):
+        if m.group(2) == "select":
+            continue
+        depth, start, names, i = 0, m.end(), set(), m.end()
+        while i < len(text):
+            c = text[i]
+            if c == "'" and text[i + 1:i + 2] in ("{", "}", "#"):       # quoted syntax characters
+                end = text.find("'", i + 1)
+                i = end if end > 0 else len(text)
+            elif c == "{":
+                if depth == 0:
+                    names.add(text[start:i].split()[-1] if text[start:i].split() else "")
+                depth += 1
+            elif c == "}":
+                depth -= 1
+                if depth < 0:
+                    break
+                start = i + 1
+            i += 1
+        out.append((m.group(2), names))
+    return out
+
+
+def _check_plurals(text, loc):
+    """Messages about plural branches that the locale needs and the text lacks, or that it never selects."""
+    lang, msgs = loc.split("-")[0], []
+    declared = rules_for(loc)
+    for kind, names in _plurals(text):
+        table = ORDINAL if kind == "selectordinal" else CARDINAL
+        given = declared.get("ordinal" if kind == "selectordinal" else "plural")
+        if given is not None:
+            table = {lang: set(given)}
+        if lang not in table:
+            msgs.append("The plural categories of locale '%s' are not known to the script: check with a parser and CLDR" % (loc or "unknown"))
+            continue
+        exact = {n[1:] for n in names if n.startswith("=")}
+        covered = {c for c in ONLY if kind == "plural" and ONLY[c].get(lang) and ONLY[c][lang] <= exact}
+        missing = table[lang] - names - covered
+        unused = {n for n in names if not n.startswith("=")} - table[lang] - {"other"}
+        if lang in MANY_OPTIONAL and kind == "plural":
+            unused.discard("many")
+        if missing:
+            msgs.append("Plural branch missing for %s: %s" % (loc, ", ".join(sorted(missing))))
+        if unused:
+            msgs.append("Plural branch never used in %s: %s" % (loc, ", ".join(sorted(unused))))
+    return msgs
+
+
+def _wording(text, glossary, row, loc):
+    """The words of a string without variables, tags, addresses, units, abbreviations and terms that stay as they are."""
+    t = _strip_tokens(re.sub(r"https?://\S+|\S+@\S+", " ", unicodedata.normalize("NFC", text)))
+    for g in sorted(glossary, key=lambda g: -len(_source_term(g))):
+        term = _source_term(g)
+        same = [v.strip().casefold() for v in (g.get("Term_Target") or g.get("Term_FR") or "").split("|")]
+        if term and term.casefold() in same and _applies(g, row, loc):
+            t = re.sub(r"(?<!\w)" + re.escape(term) + r"(?!\w)", " ", t, flags=re.I)
+    listed = {_source_term(g).casefold() for g in glossary if _applies(g, row, loc)}
+    t = KEEP_NAMES.sub(lambda m: m.group(0) if m.group(0).casefold() in listed else " ", t)
+    t = re.sub(r"(?<![A-Za-z])(?:" + UNIT_ALT + r")(?![A-Za-z/])", " ", t)
+    return [w for w in re.findall(r"[^\W\d_]+", t) if not (len(w) < 2 or (w.isupper() and w.isascii() and len(w) <= 5))]
+
+
+def _check_language(en, target, glossary, row, loc, src="en"):
+    """Warnings for a target that was not translated, or that lost its diacritics."""
+    msgs = []
+    if src and loc.split("-")[0] == src.split("-")[0]:                  # an adaptation for another market may stay as it is
+        return msgs
+    if ICU.search(en) or ICU.search(target):                           # compare the text of the branches only
+        drop = lambda s: re.sub(r"\{\s*\w+\s*,\s*\w+\s*,|(?:=\d+|\w+)\s*\{|[{}#]", " ", s)
+        en, target = drop(en), drop(target)
+    words = _wording(target, glossary, row, loc)
+    if words and [w.casefold() for w in words] == [w.casefold() for w in _wording(en, glossary, row, loc)]:
+        msgs.append(("untranslated", "The target equals the source: translate it, or add the name or term to the terms file"))
+    elif loc.split("-")[0] == "vi" and len(words) > 1:
+        plain = all(ord(c) < 128 for w in words for c in w)
+        if plain and (len(words) > 2 or any(VI_STOP.search(w) for w in words)):
+            msgs.append(("diacritics", "Vietnamese text without any diacritic: check whether the marks were lost"))
+    return msgs
+
+
+def _check_vietnamese(target, glossary, row, loc):
+    """Warnings for the spacing of punctuation and for English-style title case."""
+    msgs = []
+    text = re.sub(r"https?://\S+", " ", target)
+    if ICU.search(text):
+        text = re.sub(r"\{\s*\w+\s*,\s*\w+\s*,|(?:=\d+|\w+)\s*\{|[{}]", " \n ", text)
+    plain = re.sub(TAG.pattern + "|" + PLACEHOLDER.pattern, "x", text)
+    # a space between a word, number or closing mark and the punctuation; not in an emoticon such as ":)" or a ratio such as "16 : 9"
+    if re.search(r"[\w%°)\]”\"'][ \u00a0\u202f]+(?:[?!;](?![\w(])|:(?=\s*$|\s+[^\W\d_]|\n))", plain):
+        msgs.append(("spacing", "Vietnamese takes no space before ? ! : ;"))
+    # names of the terms file, abbreviations and the first word of each sentence say nothing about title case
+    for g in sorted(glossary, key=lambda g: -len(g.get("Term_Target") or g.get("Term_FR") or "")):
+        for form in (g.get("Term_Target") or g.get("Term_FR") or "").split("|"):
+            if form.strip() and form.strip()[:1].isupper() and _applies(g, row, loc):
+                text = re.sub(r"(?<!\w)" + re.escape(form.strip()) + r"(?!\w)", " ", text)
+    text = KEEP_NAMES.sub(" ", TAG.sub(" ", PLACEHOLDER.sub(" ", text)))
+    for sentence in re.split(r"[.!?…:\n]+", text):
+        words = [w for w in re.findall(r"[^\W\d_]+", sentence) if not (len(w) > 1 and w.isupper())]
+        if len(words) >= 3 and all(w[:1].isupper() for w in words):
+            msgs.append(("titlecase", "English-style title case: '%s'. Vietnamese capitalises the first word and names" % sentence.strip()))
+            break
+    return msgs
+
+
+def _check_decimal(en, target, loc):
+    """Decimal numbers of the target that use the other separator than the locale."""
+    conv = convention(loc)
+    if not conv:
+        return []
+    wrong = "." if conv == "comma" else ","
+    keep = {m.group(1) for m in VERSION.finditer(en)}
+    out = []
+    for m in NUMBER.finditer(_strip_tokens(target)):
+        tok = m.group(0)
+        if wrong in tok and tok.rfind(wrong) > tok.rfind("," if wrong == "." else ".") > 0:      # 1,250.50 in a comma locale
+            out.append(tok)
+            continue
+        parts = tok.split(wrong)
+        if tok in keep or len(parts) != 2 or not all(p.isdigit() for p in parts):
+            continue
+        if len(parts[1]) != 3 or parts[0] == "0":
+            out.append(tok)
+    return out
+
+
+def _check_rules(text, loc):
+    """Warnings from the rules a project declared for the locale."""
+    rules, msgs = rules_for(loc), []
+    plain = _strip_tokens(re.sub(r"https?://\S+", " ", text))
+    for c in rules.get("no_space_before", ""):
+        if re.search(r"\S[ \u00a0\u202f]+" + re.escape(c), plain):
+            msgs.append(("spacing", "No space before %s in %s" % (c, loc)))
+    for c in rules.get("nbsp_before", ""):
+        if re.search(r"[^\u00a0\u202f]" + re.escape(c), plain):
+            msgs.append(("spacing", "A no-break space stands before %s in %s" % (c, loc)))
+    for c in rules.get("forbidden_characters", ""):
+        if c in plain:
+            msgs.append(("character", "The character %s is not used in %s" % (c, loc)))
+    for w in rules.get("avoid", []):
+        if _term_in(w, plain):
+            msgs.append(("locale", "'%s' is not used in this market" % w))
+    script = rules.get("script", "").upper()
+    letters = [c for c in plain if c.isalpha()]
+    if script and len(letters) > 3 and not any(script in unicodedata.name(c, "") for c in letters):
+        msgs.append(("script", "No letter of the writing system %s" % script))
+    return msgs
+
+
+def check_row(row, fr, glossary=(), locale="", source_locale=""):
+    """Return a list of (severity, code, description). row is one Context row. Without a locale only the checks for every language run."""
+    loc = (locale or "").lower().replace("_", "-")
+    french, high = loc.startswith("fr"), loc.startswith("fr") and loc != "fr-ca"
+    en, src = source_of(row)
+    src = (source_locale or src).lower().replace("_", "-")
+    issues = []
+    add = lambda sev, code, msg: issues.append((sev, code, msg))
+    if not fr.strip():
+        return [("FAIL", "empty", "Translation is empty")]
+
+    for code, msg in _check_language(en, fr, glossary, row, loc, src):
+        add("WARN", code, msg)
+    if loc.split("-")[0] == "vi":
+        for code, msg in _check_vietnamese(fr, glossary, row, loc):
+            add("WARN", code, msg)
+    for code, msg in _check_rules(fr, loc):
+        add("WARN", code, msg)
+    for tok in _check_decimal(en, fr, loc):
+        add("WARN", "decimal", "'%s': the decimal separator of %s is a %s" % (tok, locale, convention(loc)))
+    if ICU.search(en) or ICU.search(fr):
+        if en.count("{") != en.count("}") or fr.count("{") != fr.count("}") or fr.count("{") == 0:
+            add("FAIL", "icu", "ICU: unbalanced braces")
+        if Counter(a for a, _ in ICU.findall(en)) != Counter(a for a, _ in ICU.findall(fr)):
+            add("FAIL", "icu", "ICU: variable name or type (plural/select) differs from the source")
+        if len(re.findall(r"(?<![\w=#])other\s*\{", fr)) < len(ICU.findall(fr)):
+            add("FAIL", "icu", "ICU: missing the other branch")
+        for msg in _check_plurals(fr, loc):
+            add("WARN", "plural", msg)
+        if (row.get("Max_Chars") or "").strip().isdigit():
+            add("WARN", "length", "Max_Chars is set but an ICU message has several rendered forms: "
+                "measure each branch with real values")
+        return issues
+    if Counter(PLACEHOLDER.findall(en)) != Counter(PLACEHOLDER.findall(fr)):
+        add("FAIL", "placeholder", "Variables do not match: source %s / target %s"
+            % (PLACEHOLDER.findall(en), PLACEHOLDER.findall(fr)))
+    if Counter(TAG.findall(en)) != Counter(TAG.findall(fr)):
+        add("FAIL", "tag", "Tags do not match")
+    if signs and not ICU.search(en):
+        for level, what in signs.compare(en, fr, src, loc):
+            add(level, "relation", what)
+    if en.count("\n") != fr.count("\n"):
+        add("FAIL", "linebreak", "Line break count differs from the source")
+    n_en, n_tg = _numbers(en, src), _numbers(fr, loc)
+    if signs and n_en != n_tg:                                              # digits of another script, minus in words, a clock time in the other form
+        one = lambda text, where: Counter(v for v, _, _ in signs.relations(text, where) if v[0] in "-0123456789")
+        a, b, times = one(en, src), one(fr, loc), signs.clock(en)
+        if a == b and (any(c.isdigit() and not c.isascii() for c in fr) or any(v[0] == "-" for v in a)):
+            n_en = n_tg
+        elif times and {x for x in times} <= {v if ":" in v else v + ":00" for v in b} and sum((b - a).values()) <= len(times):
+            n_en = n_tg
+            add("WARN", "number", "The clock time is written in another way: confirm %s" % ", ".join(sorted(times)))
+    if n_en != n_tg and re.search(r"(?<!\d)\d{1,2}:\d{2}(?!\d)", en):               # 18:00 is 18.00 in Finnish, 18 h in French
+        same = fr
+        for h, m in re.findall(r"(?<!\d)(\d{1,2}):(\d{2})(?!\d)", en):
+            forms = r"(?<!\d)0?%d(?:\s?[.:]|[\s\u00a0\u202f]?[hH][\s\u00a0\u202f]?)%s(?!\d)" % (int(h), m) + (r"|(?<!\d)0?%d(?![\d.,:]*\d)" % int(h) if m == "00" else "")
+            same = re.sub(forms, "%s:%s" % (h, m), same, count=1)
+        if _numbers(same, loc) == n_en:
+            n_tg = n_en
+            add("WARN", "number", "The clock time is written in another way: confirm it")
+    if src.split("-")[0] == "en" and loc.split("-")[0] in MONTH_AS_NUMBER:                            # "31 March" -> "31 tháng 3"
+        extra = n_tg - n_en
+        for i, name in enumerate(MONTHS, 1):
+            if extra[str(i)] and re.search(r"\b(?:%s|%s)\b" % (name, name[:3]), en):
+                n_en[str(i)] += 1
+    if n_en != n_tg:
+        both = lambda text, where: [_numbers(text, where, c) for c in ([convention(where)] if convention(where) else ["comma", "point"])]
+        if None in (convention(loc), convention(src)) and any(a == b for a in both(en, src) for b in both(fr, loc)):
+            add("WARN", "number", "Numbers match only under one reading of the separators; the number format "
+                "of %s is not known to the script: confirm it" % ("locale '%s'" % locale if convention(src) and locale else "the source or target"))
+        elif not n_en - n_tg and NUMBER_WORDS.search(en) and all(re.fullmatch(r"\d{1,2}|0[.,]5", x) for x in n_tg - n_en):
+            add("WARN", "number", "The source says a number in words, the target in digits: confirm source %s / target %s" % (sorted(n_en), sorted(n_tg)))
+        elif not n_en - n_tg and n_tg - n_en and all(x == "1" and re.search(r"(?i)\b(?:an?|another)\s+\w+", en) or x in ("0", "00", "12", "24") and re.search(r"(?i)\b(?:midnight|noon|midday)\b", en) for x in n_tg - n_en):
+            add("WARN", "number", "\"a year\" or \"midnight\" of the source stands as a digit: confirm target %s" % sorted(n_tg))
+        elif DATE.search(en) and not {x.lstrip("0") for x in n_en - n_tg} - {x.lstrip("0") for m in DATE.findall(en) for x in re.split(r"\D", m)} and not {x.lstrip("0") for x in n_tg} - {x.lstrip("0") for x in n_en}:
+            add("WARN", "number", "The date is written in another way: confirm day and month. Source %s" % ", ".join(DATE.findall(en)))
+        else:
+            add("FAIL", "number", "Numbers do not match: source %s / target %s" % (sorted(n_en), sorted(n_tg)))
+    if _units(en) != _units(fr):
+        localised = loc.split("-")[0] in LOCALISED_UNITS
+        add("WARN" if localised else "FAIL", "unit", "Units do not match: source %s / target %s%s"
+            % (dict(_units(en)), dict(_units(fr)),
+               " (this locale often localises unit symbols: confirm)" if localised else ""))
+
+    mx = (row.get("Max_Chars") or "").strip()
+    n_chars = len(unicodedata.normalize("NFC", fr))
+    if mx.isdigit() and n_chars > int(mx):
+        add("FAIL", "length", "Length %d characters, limit %s" % (n_chars, mx))
+    elif mx.isdigit() and display_width(fr) > int(mx):
+        add("WARN", "width", "Fits the count (%d characters, limit %s) but full-width characters make it about "
+            "%d columns wide: check the fit in the design" % (n_chars, mx, display_width(fr)))
+
+    # One English term can have several entries (by role, channel or locale): "Open" is "Ouvrir" on a button
+    # and "Ouvert" as a state. Entries that do not apply to this row are left out; among those that apply,
+    # any accepted form passes, and a form accepted by one entry is not forbidden by another.
+    groups = {}
+    for g in glossary:
+        t_en = _source_term(g)
+        if t_en and _applies(g, row, loc) and _term_in(t_en, en, src):
+            groups.setdefault(t_en.casefold(), []).append(g)
+    for entries in groups.values():
+        t_en = _source_term(entries[0])
+        variants = [v.strip() for g in entries for v in (g.get("Term_Target") or g.get("Term_FR") or "").split("|") if v.strip()]
+        if variants and not any(_term_in(v, fr, loc) for v in variants):
+            other = [v for v in variants if _other_form(v, fr)]
+            add("WARN" if other else "FAIL", "glossary", "Perhaps another form of the term '%s' for '%s': confirm" % (other[0], t_en) if other else "Missing term '%s' for '%s'" % (" / ".join(dict.fromkeys(variants)), t_en))
+        accepted = {v.casefold() for v in variants}
+        for g in entries:
+            for bad in (g.get("Forbidden_Target") or g.get("Forbidden_FR") or "").split("|"):
+                if bad.strip() and bad.strip().casefold() not in accepted and _term_in(bad, fr, loc, alone=True):
+                    add("FAIL", "forbidden", "Uses forbidden term '%s'" % bad.strip())
+
+    plain = _strip_tokens(re.sub(r"https?://\S+", " ", fr))
+    if high and (re.search(r"[^\s\u00a0\u202f][;!?]", plain) or re.search(r" [;!?]", plain)):
+        add("FAIL", "typo", "Missing non-breaking space before ; ! ?")
+    if loc == "fr-ca" and re.search(r"[ \u00a0\u202f][;!?]", plain):
+        add("FAIL", "typo", "fr-CA takes no space before ; ! ?")
+    if french and re.search(r"[^\u00a0\u202f\d]:", plain.replace("://", "")):
+        add("FAIL", "typo", "Missing non-breaking space before :")
+    if french and re.search(r"«[^\u00a0\u202f]|[^\u00a0\u202f]»", plain):
+        add("FAIL", "typo", "Missing non-breaking space inside « »")
+    if french and re.search(r"\d( ?)(" + UNIT_ALT + r")(?![A-Za-z/])", plain):
+        add("FAIL", "typo", "Number and unit must be separated by a non-breaking space")
+    if "  " in fr:
+        add("WARN", "space", "Two consecutive spaces")
+    if fr != fr.strip() and en == en.strip():
+        add("WARN", "space", "Extra leading or trailing space")
+    if french and '"' in plain:
+        add("WARN", "quote", "Use « » instead of straight quotes")
+    if en[:1].isupper() and fr[:1].islower():
+        add("WARN", "case", "The source starts with a capital, the target does not")
+    if en.rstrip()[-1:] in ".!?" and fr.rstrip()[-1:] not in ".!?…。！？؟।។።":
+        add("WARN", "punct", "The source ends with punctuation, the target does not")
+    for u in IMPERIAL:
+        if _term_in(u, fr) and not _term_in(u, en):
+            add("WARN", "imperial", "Unit '%s' is not in the source" % u)
+    if loc == "fr-fr":
+        for w in CANADIAN:
+            if _term_in(w, fr):
+                add("WARN", "locale", "Canadian wording: '%s'" % w)
+    return issues
+
+
+def has_fail(issues):
+    return any(s == "FAIL" for s, _, _ in issues)
+
+
+def fmt(issues):
+    return " | ".join("%s:%s %s" % i for i in issues)
+
+
+def check_consistency(pairs):
+    """pairs: list of (Key, source text, Role, Target) for ONE locale. Same source + role but different translations."""
+    seen, out = {}, []
+    for key, en, typ, fr in pairs:
+        k = (en.strip().casefold(), (typ or "").strip().casefold())
+        if k in seen and seen[k][1] != fr:
+            out.append((key, "Differs from the translation of %s: '%s'" % seen[k]))
+        seen.setdefault(k, (key, fr))
+    return out
+
+
+def _read(path):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def main(argv):
+    options = {}
+    for name in ("--source", "--project", "--locale", "--terms"):
+        if name in argv:
+            i = argv.index(name)
+            if i + 1 >= len(argv):
+                print("%s needs a value" % name)
+                return 2
+            options[name] = argv[i + 1]
+            argv = argv[:i] + argv[i + 2:]
+    if "--project" in options:
+        import json
+        with open(options["--project"], encoding="utf-8-sig") as f:
+            project = json.load(f)
+        try:
+            set_rules({x["locale"]: {rule: value for rule, value, _ in project_rules(project, x["locale"])} for x in project.get("locales", [])})
+        except ValueError as why:
+            print("The rules in %s cannot be used: %s" % (options["--project"], why))
+            return 2
+        options.setdefault("--source", project.get("source_locale", ""))
+    if len(argv) < 3:
+        print(__doc__)
+        return 2
+    master = {r["Key"]: r for r in _read(argv[1])}
+    terms = options.get("--terms") or (argv[3] if len(argv) > 3 else "")
+    glossary = _read(terms) if terms else []
+    default_locale = options.get("--locale") or (argv[4] if len(argv) > 4 else "")
+    rows, checked, fails, skipped = [], 0, 0, Counter()
+    for n, t in enumerate(_read(argv[2]), 2):
+        # Candidates: Cand_ID + Source_Key.  Translations and audits: Key.
+        ident = (t.get("Cand_ID") or t.get("Key") or "").strip()
+        source_key = (t.get("Source_Key") or t.get("Key") or "").strip()
+        locale = (t.get("Locale") or default_locale).strip() or ("fr-FR" if "FR" in t and "Target" not in t else "")
+        checked += 1
+        if not ident or not source_key:
+            rows.append((ident or "row %d" % n, locale, "schema", "FAIL", "Row has neither Cand_ID + Source_Key nor Key"))
+            fails += 1
+            skipped["every check of the translation: the row has no key"] += 1
+            continue
+        src = master.get(source_key)
+        if not src:
+            rows.append((ident, locale, "key", "FAIL", "Source key '%s' not found in Context" % source_key))
+            fails += 1
+            skipped["every check of the translation: its source is not in Context"] += 1
+            continue
+        if "Target" not in t and "FR" not in t:
+            rows.append((ident, locale, "schema", "FAIL", "No Target column"))
+            fails += 1
+            skipped["every check of the translation: there is no Target column"] += 1
+            continue
+        # the candidate's own Role and Max_Chars win over the Context row when present
+        merged = dict(src, **{k: v for k, v in t.items() if k in ("Role", "Channel", "Max_Chars") and (v or "").strip()})
+        iss = check_row(merged, t.get("Target") or t.get("FR") or "", glossary, locale, options.get("--source") or "")
+        if not locale:
+            skipped["every rule of a language: neither the file nor the call names a locale"] += 1
+        fails += has_fail(iss)
+        if ICU.search(source_of(merged)[0]) or ICU.search(t.get("Target") or t.get("FR") or ""):
+            skipped["rendered length, terms and spacing: ICU message, its rendered forms are not known"] += 1
+            rows += [(ident, locale, code, sev, msg) for sev, code, msg in iss]
+            continue
+        if not (merged.get("Max_Chars") or "").strip().isdigit():
+            skipped["length: no Max_Chars"] += 1
+        if not glossary:
+            skipped["terminology: no terms file, or an empty one"] += 1
+        if locale and locale.lower().split("-")[0] not in ("fr", "vi") and not rules_for(locale):
+            skipped["spacing and punctuation rules of %s: the script has them for fr-FR, fr-CA and, in part, vi-VN, and the project declares none" % locale] += 1
+        rows += [(ident, locale, code, sev, msg) for sev, code, msg in iss] or [(ident, locale, "all", "PASS", "")]
+    with open("qa_report.csv", "w", encoding="utf-8-sig", newline="") as f:
+        csv.writer(f).writerows([("Key", "Locale", "Check", "Result", "Detail")] + rows)
+    print("Checked %d rows, %d with a FAIL. See qa_report.csv" % (checked, fails))
+    if not checked:
+        skipped["every check: the translation file has no rows"] = 0
+    if skipped:
+        print("\nNot checked:")
+        for what, n in skipped.items():
+            print("- not checked: %s%s" % (what, " (%d of %d rows)" % (n, checked) if checked else ""))
+    return 1 if fails or not checked else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
+```
+
+---
+
+## File: `scripts/review_page.py`
+
+```python
+#!/usr/bin/env python3
+"""One HTML file in which a designer looks through the translations: each screen beside the original, language by language, with what is too long and
+what is doubtful marked in its place. It opens without a server, loads nothing from anywhere, and sends nothing.
+
+  python review_page.py make translations.csv [more.csv] --context context.csv --out review.html [--design design.json] [--pictures pictures.csv]
+         [--findings visual.csv] [--findings open.csv@de-DE] [--options options.csv] [--locales de-DE,ja-JP] [--screens "Name|Name"] [--labels labels.json] [--title T]
+  python review_page.py labels --out labels.json      the words of the page itself, to be put into the language of the reader
+
+What a screen is drawn from: --design, data exported from the design tool (as for figma_context.py): drawn in the browser of the reader and measured
+there. Else --pictures (Screen, Locale, File): pictures the user supplied; nothing is measured in them. Else the texts alone, in a list.
+--findings: any table with Key and what was found (visual.csv, review_queue.csv, findings.csv, open.csv ...); without a column Locale, name it after @.
+The page saves decisions.csv; l10n_options.py take puts it into the translations. The file holds the texts of the project: it stays with the user.
+"""
+import base64, collections, hashlib, html, json, pathlib, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import figma_context as fc
+import screen_fit as sf
+
+KINDS = {".png": "png", ".jpg": "jpeg", ".jpeg": "jpeg", ".webp": "webp"}
+QUIET = {"PASS", "SUGGESTION", "PREFERENCE", "TASTE", "VARIANT", "N/A", "SAME", "ACCEPTABLE"}
+HARD = {"FAIL", "CRITICAL", "MAJOR", "BLOCKED"}
+LABELS = {
+    "overview": "Overview", "original": "Original", "screen": "Screen", "back": "Previous", "next": "Next", "languages": "Languages", "show": "Show", "all": "All screens", "marked": "Only screens with marks", "undecided": "Only what is not decided",
+    "real": "Actual size", "fit": "Fit to window", "print": "Print or PDF", "save": "Save decisions", "copy": "Copy decisions", "copied": "Copied", "name": "Your name", "need_name": "Write your name first: a decision needs a name.",
+    "decided": "decided", "problem": "Does not fit", "doubt": "Doubtful", "choice": "Choose a version", "missing": "Not translated", "nothing": "No marks", "no_place": "Texts without a drawn place",
+    "how": "Open a screen and select a numbered mark, or any text. You need not know the language: the meaning stands beside it.",
+    "limit": "Drawn from exported data and measured in this browser. That is neither the design tool nor the product. No mark does not mean the text is right.",
+    "drawn": "Drawn from design data, measured here", "picture": "Picture you supplied, not measured", "text_only": "Text only, not seen in place",
+    "translation": "Translation", "meaning": "What it says, word for word", "meaning_same": "Written by the same session as the translation: not an independent reading.", "no_meaning": "No literal meaning was supplied.", "found": "What was found", "versions": "Versions", "recommended": "Recommended", "because": "Why", "differs": "What is different", "effect": "How it comes across", "basis": "Based on", "present": "in use now",
+    "your": "Your decision", "ok": "Leave it so", "option": "Take this version", "change": "Please change", "ask": "Ask somebody who knows the language", "comment": "Comment", "clear": "Take back", "close": "Close",
+    "note": "Your choice says which wording you want. It does not confirm that the language is right.", "select": "Select a text to see its meaning and decide.",
+    "f_lost": "Letters are missing in the font: {}", "f_word": "A word is wider than its room ({} px, needs {} px)", "f_lines": "{} lines, room for {}", "f_own": "Higher than its box: cut off", "f_out": "Runs out of its part", "f_off": "Runs off the screen", "f_over": "Lies on another text", "f_tall": "Marks above or below the letters are higher than the line", "f_spaced": "Letter spacing tears joined letters apart",
+    "f_font": "The font of the design is not on this computer: widths can differ", "f_source": "The original does not fit here either: a question for design",
+}
+PAGE = r"""<!doctype html><html lang="@LANG@"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><title>@TITLE@</title><style>
+:root{--ink:#16202b;--soft:#51606f;--line:#c9d2db;--ground:#eef1f4;--card:#fff;--act:#0b57a4;--bad:#b3261e;--look:#8a5300;--pick:#5b3fa8}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,"Noto Sans",sans-serif;color:var(--ink);background:var(--ground);height:100vh;display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit;color:inherit}button,select,input,textarea{border:1px solid #7b8794;border-radius:6px;background:var(--card);padding:6px 12px;min-height:36px}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}button.main{background:var(--act);border-color:var(--act);color:#fff}button[aria-pressed=true]{background:var(--ink);color:#fff}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:10px 20px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}h1{font-size:18px;margin:0 auto 0 0}header label{display:flex;gap:8px;align-items:center}
+main{flex:1;min-height:0;display:flex}#stage{flex:1;min-width:0;display:flex;flex-direction:column;padding:14px 20px;overflow:auto}#bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}#bar h2{font-size:20px;margin:0 auto 0 0}
+.row{display:flex;gap:16px;align-items:flex-start;flex:1;min-height:0}.col{flex:1 1 0;min-width:0}.col h3{font-size:16px;margin:0}.col p.how{margin:0 0 8px;color:var(--soft);font-size:14px}
+.view{position:relative;overflow:auto;border:1px solid var(--line);background:#dde3e9;border-radius:4px}.zoom{transform-origin:0 0;position:relative}.zoom section{overflow:visible;color:#111}.view img{display:block;width:100%}
+[data-text]{cursor:pointer}[data-text].m-problem{outline:3px solid var(--bad);outline-offset:1px}[data-text].m-doubt{outline:3px dashed var(--look);outline-offset:1px}[data-text].m-choice{outline:3px dotted var(--pick);outline-offset:1px}[data-text].m-missing{outline:2px dashed #66707a}[data-text].sel{background:#ffe58a!important;color:#111!important}
+.pin{position:absolute;z-index:9;min-width:24px;height:24px;border-radius:12px;background:var(--bad);color:#fff;font:700 14px/24px system-ui,sans-serif;text-align:center;padding:0 6px;pointer-events:none}.pin.doubt{background:var(--look)}.pin.choice{background:var(--pick)}.pin.missing{background:#55606b}
+ol.marks{list-style:none;margin:8px 0 0;padding:0}ol.marks button{width:100%;text-align:start;margin-bottom:6px;font-size:15px;line-height:1.4}ol.marks b.problem{color:var(--bad)}ol.marks b.doubt{color:var(--look)}ol.marks b.choice{color:var(--pick)}ol.marks b.missing{color:#55606b}ol.marks .more{display:block;font-size:14px;color:var(--soft)}ol.marks .yes{color:#1b6b34;font-weight:600}
+[hidden]{display:none!important}aside{width:380px;max-width:42vw;background:var(--card);border-inline-start:1px solid var(--line);padding:16px 20px;overflow:auto}aside h2{font-size:18px;margin:0 0 4px}aside h3{font-size:14px;color:var(--soft);margin:14px 0 2px;font-weight:600}aside p{margin:0 0 4px;overflow-wrap:anywhere}.big{font-size:19px;line-height:1.4}.soft{color:var(--soft);font-size:14px}
+.ver{border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:8px 0}.ver.on{border:2px solid var(--pick)}.tag{display:inline-block;background:var(--pick);color:#fff;border-radius:4px;padding:0 8px;font-size:14px}.acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}textarea{width:100%;min-height:64px}
+table{border-collapse:collapse;background:var(--card);width:100%}th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}td button{border:0;background:none;padding:0;min-height:0;color:var(--act);text-decoration:underline;text-align:start}
+#test{position:absolute;left:0;top:0;visibility:hidden;width:0;height:0;overflow:hidden}#paper{display:none}
+@media (max-width:900px){body{height:auto}main{flex-direction:column}aside{width:auto;max-width:none;border-inline-start:0;border-top:1px solid var(--line)}.row{flex-direction:column}.col{width:100%}}
+@media print{@page{size:A4 landscape;margin:12mm}body{height:auto;background:#fff;display:block}header,main{display:none}#paper{display:block}.sheet{break-after:page}.sheet:last-child{break-after:auto}.sheet h2{font-size:18px;margin:0 0 8px}.sheet .row{display:flex;flex-direction:row}.sheet .col{break-inside:avoid}.sheet .view{overflow:hidden}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><header><h1></h1><label><span id="lshow"></span><select id="show"></select></label><label><span id="lname"></span><input id="name" size="14" autocomplete="off"></label><span id="done" role="status"></span><button id="copy"></button><button id="print"></button><button id="save" class="main"></button></header>
+<main><div id="stage"></div><aside id="side" aria-live="polite"></aside></main><div id="test" aria-hidden="true"></div><div id="paper"></div>
+<script type="application/json" id="data">@DATA@</script><script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent), L = D.labels, MEASURE = @MEASURE@;
+const $ = i => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+const act = (x, f, c) => { const b = el("button", c, x); b.type = "button"; b.addEventListener("click", f); return b; };
+const say = (k, ...a) => a.reduce((s, v) => s.replace("{}", v), L[k]), id = (k, l) => k + "\u0000" + l, rtl = l => D.rtl.includes(l);
+const store = "l10n-review-" + D.print; let dec = {}, at = -1, sheet = 0, first = 0, real = false, sel = null, fits = {};
+try { const s = JSON.parse(localStorage.getItem(store) || "{}"); dec = s.dec || {}; $("name").value = s.name || ""; } catch (e) { }
+const keep = () => { try { localStorage.setItem(store, JSON.stringify({ dec, name: $("name").value })); } catch (e) { } count(); };
+const row = (k, l) => D.texts[k] && D.texts[k].to[l], now = (k, l) => { const d = dec[id(k, l)], r = row(k, l); if (d && d.kind === "option") { const o = (r.options || []).find(o => o.n === d.option); if (o) return o.target; } return r ? r.target : ""; };
+function put(html, l, screen) {                       // the frame with the words that are wanted now
+  const box = el("div"); box.innerHTML = html;
+  if (l) for (const t of box.querySelectorAll("[data-text]")) { const k = screen.nodes[t.dataset.text], d = k && dec[id(k, l)]; if (d && d.kind === "option") t.textContent = now(k, l); }
+  return box;
+}
+function measure(screen, l) {
+  const box = put(l ? screen.html[l] : screen.source, l, screen); box.style.width = screen.width + "px"; $("test").replaceChildren(box);
+  const out = {}; for (const m of MEASURE(box)) out[m.id] = m; $("test").replaceChildren(); return out;
+}
+const open_ = /[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff]/;
+function judge(m, key, words, l) {
+  const f = [], n = D.texts[key].lines; if (!m) return f;
+  if (m.lost) f.push(say("f_lost", m.lost));
+  if (m.word > m.room + 1 && !open_.test(words)) f.push(say("f_word", m.room, m.word));
+  if (n && m.lines > n) f.push(say("f_lines", m.lines, n));
+  for (const x of ["own", "out", "off", "over", "tall"]) if (m[x]) f.push(L["f_" + x]);
+  if (m.spaced && /^(ar|fa|ur)(-|$)/.test(l)) f.push(L.f_spaced);
+  return f;
+}
+function look(s, l) {
+  if (!s.html || !s.html[l]) return;
+  s.base = s.base || measure(s, ""); const m = measure(s, l), r = fits[s.id + l] = {};
+  for (const [node, key] of Object.entries(s.nodes)) { const t = row(key, l); if (!t || !t.target) continue; const f = judge(m[node], key, now(key, l), l); if (f.length) { if (judge(s.base[node], key, D.texts[key].source, "").length) f.push(L.f_source); if (m[node] && !m[node].font) f.push(L.f_font); r[node] = f; } }
+}
+function marks(s, l) {                                // one for each text that needs a look, in reading order
+  const out = [], drawn = s.html && s.html[l], places = drawn ? Object.entries(s.nodes) : s.keys.map(k => ["", k]);
+  for (const [node, key] of places) {
+    const t = row(key, l), d = dec[id(key, l)];
+    if (!t || !t.target) { if (D.texts[key].wanted) out.push({ node, key, kind: "missing", why: [L.missing] }); continue; }
+    const same = now(key, l) === t.target, fit = [...((fits[s.id + l] || {})[node] || []), ...(same ? t.found.filter(f => f.fit).map(f => f.text) : [])], other = same ? t.found.filter(f => !f.fit) : [];
+    const hard = other.some(f => f.hard), kind = fit.length ? "problem" : other.length ? "doubt" : (t.options || []).length ? "choice" : "";
+    if (kind) out.push({ node, key, kind, hard, why: [...fit, ...other.map(f => f.text), ...(kind === "choice" ? [L.choice] : [])] });
+  }
+  return out;
+}
+const todo = (s, l) => marks(s, l).filter(m => !dec[id(m.key, l)]);
+function shown() { const w = $("show").value; return D.screens.filter(s => w === "all" || D.locales.some(l => (w === "marked" ? marks(s, l) : todo(s, l)).length)); }
+function count() { let n = 0, d = 0; const seen = new Set(); for (const s of D.screens) for (const l of D.locales) for (const m of marks(s, l)) { const i = id(m.key, l); if (!seen.has(i)) { seen.add(i); n++; if (dec[i]) d++; } } $("done").textContent = d + " / " + n + " " + L.decided; }
+function column(s, l, high, wide, live) {
+  const c = el("div", "col"), h = el("h3", "", l || L.original + " (" + D.source + ")"), list = l ? marks(s, l) : [];
+  const drawn = l ? s.html && s.html[l] : s.source, pic = (s.pictures || {})[l || D.source];
+  c.append(h, el("p", "how", drawn ? L.drawn : pic ? L.picture : L.text_only));
+  if (drawn) {
+    const v = el("div", "view"), z = put(drawn, l, s); z.className = "zoom"; z.style.width = s.width + "px"; z.style.height = s.height + "px";
+    const k = real && live ? 1 : Math.min(1, wide / s.width, Math.max(high / s.height, .5)), hold = el("div"); hold.style.cssText = `width:${s.width * k}px;height:${s.height * k}px`; z.style.transform = `scale(${k})`; hold.append(z); v.append(hold); if (k < 1) v.style.maxWidth = Math.ceil(s.width * k) + 2 + "px"; v.style.maxHeight = high + "px"; if (live) v.tabIndex = 0; c.append(v);
+    list.forEach((m, i) => { const t = [...z.querySelectorAll("[data-text]")].find(e => e.dataset.text === m.node); if (!t) return; t.classList.add("m-" + m.kind); m.el = t; });
+    if (l && live) z.addEventListener("click", e => { const t = e.target.closest("[data-text]"), k = t && s.nodes[t.dataset.text]; if (k && row(k, l)) pick(k, l); });
+    requestAnimationFrame(() => pins(z, list, k));
+    c.pins = () => pins(z, list, k);
+  } else if (pic) { const v = el("div", "view"), i = el("img"); i.src = pic; i.alt = s.name + ", " + (l || D.source); v.append(i); v.style.maxHeight = high + "px"; c.append(v); }
+  const ol = el("ol", "marks"), all = drawn ? [] : s.keys.filter(k => !list.some(m => m.key === k));
+  const line = (key, head, kind, words) => { const li = el("li"), b = act("", () => l && pick(key, l)), x = el("span", "", words); if (head) b.append(el("b", kind, head + " "));
+    x.dir = "auto"; x.lang = l || D.source; b.append(x); if (l && dec[id(key, l)]) b.append(el("span", "yes", " \u2713 " + L.decided)); if (l && !live) { const t = row(key, l), m = list.find(m => m.key === key), o = t && (t.options || []).find(o => o.target === words), lit = o ? o.literal : t && t.literal; if (lit) b.append(el("span", "more", "\u201c" + lit + "\u201d")); if (m && kind !== "choice" && kind !== "missing") m.why.forEach(w => b.append(el("span", "more", w))); }
+    if (!l) b.disabled = true, b.style.opacity = 1; li.append(b); return li; };
+  list.forEach((m, i) => ol.append(line(m.key, (i + 1) + ". " + L[m.kind], m.kind, now(m.key, l) || D.texts[m.key].source)));
+  all.forEach(k => ol.append(line(k, "", "", l ? now(k, l) : D.texts[k].source)));
+  if (l && !list.length && drawn) ol.append(el("li", "soft", L.nothing)); c.append(ol); return c;
+}
+function pins(z, list, k) { z.querySelectorAll(".pin").forEach(p => p.remove()); const b = z.getBoundingClientRect(); if (!b.width) return; list.forEach((m, i) => { if (!m.el) return; const r = m.el.getBoundingClientRect(), p = el("span", "pin " + m.kind, i + 1); p.style.left = Math.max(0, (r.left - b.left) / k - 10) + "px"; p.style.top = Math.max(0, (r.top - b.top) / k - 24 / k) + "px"; p.style.transform = `scale(${1 / k})`; z.append(p); }); }
+const wide_ = w => innerWidth <= 900 ? $("stage").clientWidth - 44 : w;
+function per() { return Math.max(1, Math.min(3, Math.floor(($("stage").clientWidth - 40) / 300) - 1)); }
+function overview(part) {
+  const t = el("table"), h = el("tr"); h.append(el("th", "", L.screen), ...D.locales.map(l => el("th", "", l))); t.append(h);
+  const all = shown(); (part === undefined ? all : all.slice(part * 10, part * 10 + 10)).forEach(s => { const i = D.screens.indexOf(s), r = el("tr"), n = el("td"); n.append(act(s.name || L.no_place, () => go(i, 0))); r.append(n);
+    D.locales.forEach((l, j) => { const c = el("td"), m = marks(s, l), k = ["problem", "doubt", "choice", "missing"].map(x => [x, m.filter(y => y.kind === x).length]).filter(x => x[1]); if (k.length) c.append(act(k.map(x => L[x[0]] + ": " + x[1]).join(", "), () => go(i, j))); else c.textContent = L.nothing; r.append(c); }); t.append(r); });
+  return t;
+}
+function go(n, j) { at = n; $("side").hidden = at < 0; if (j !== undefined) first = Math.floor(j / per()) * per(); sel = null; draw(); }
+function draw() {
+  $("side").hidden = at < 0;                          // before anything is measured: it takes room from the screens
+  const st = $("stage"), bar = el("div"), list = shown(); bar.id = "bar"; st.replaceChildren(bar);
+  if (at < 0) { const h = el("h2", "", L.overview); bar.append(h, act(L.next, () => list.length && go(D.screens.indexOf(list[0])), "main")); st.append(el("p", "", L.how), el("p", "soft", L.limit));
+    const more = Math.ceil(list.length / 10); if (sheet >= more) sheet = 0;
+    if (more > 1) { const b1 = act("\u2039", () => { sheet--; draw(); }), b2 = act("\u203a", () => { sheet++; draw(); }); b1.disabled = !sheet; b2.disabled = sheet + 1 >= more; b1.setAttribute("aria-label", L.overview + ": " + L.back); b2.setAttribute("aria-label", L.overview + ": " + L.next); bar.insertBefore(b1, bar.lastChild); bar.insertBefore(el("span", "", (sheet + 1) + " / " + more), bar.lastChild); bar.insertBefore(b2, bar.lastChild); }
+    st.append(overview(sheet)); side(); count(); return; }
+  const s = D.screens[at], n = per(), pos = list.indexOf(s), prev = pos > 0 ? D.screens.indexOf(list[pos - 1]) : -1, after = list.find(x => D.screens.indexOf(x) > at);
+  if (first >= D.locales.length) first = 0;
+  bar.append(el("h2", "", (s.name || L.no_place) + "  (" + (at + 1) + " / " + D.screens.length + ")"));
+  if (D.locales.length > n) { const part = D.locales.slice(first, first + n).join(", "), b1 = act("\u2039", () => { first -= n; sel = null; draw(); }), b2 = act("\u203a", () => { first += n; sel = null; draw(); }); b1.disabled = first <= 0; b2.disabled = first + n >= D.locales.length; b1.setAttribute("aria-label", L.languages + ": " + L.back); b2.setAttribute("aria-label", L.languages + ": " + L.next); bar.append(b1, el("span", "", L.languages + ": " + part), b2); }
+  if (s.source) { const b = act(real ? L.fit : L.real, () => { real = !real; draw(); }); bar.append(b); }
+  bar.append(act(L.overview, () => go(-1)), act(L.back, () => go(prev))); const nx = act(L.next, () => go(D.screens.indexOf(after)), "main"); nx.disabled = !after; bar.append(nx);
+  const r = el("div", "row"), some = D.locales.slice(first, first + n), wide = (st.clientWidth - 40 - 16 * some.length) / (some.length + 1) - 4, high = innerWidth <= 900 ? 2000 : Math.max(320, st.clientHeight - 190);
+  r.append(column(s, "", high, wide_(wide), true), ...some.map(l => column(s, l, high, wide_(wide), true))); st.append(r); side(); count(); paint();
+}
+function paint() { document.querySelectorAll(".sel").forEach(e => e.classList.remove("sel")); if (!sel || at < 0) return; const s = D.screens[at], cols = [...document.querySelectorAll("#stage .col")], j = D.locales.indexOf(sel.l) - first; for (const c of [cols[0], cols[j + 1]]) if (c) for (const t of c.querySelectorAll("[data-text]")) if (s.nodes[t.dataset.text] === sel.k) t.classList.add("sel"); }
+function pick(k, l) { sel = { k, l }; side(); paint(); if (innerWidth <= 900) $("side").scrollIntoView(); }
+function decide(kind, option) { const i = id(sel.k, sel.l), old = dec[i] || {}, c = $("comment"); dec[i] = { kind, option: option || "", comment: c ? c.value : old.comment || "" }; again(); }
+function again() { for (const s of D.screens) if (s.html && Object.values(s.nodes).includes(sel.k)) look(s, sel.l); keep(); draw(); }
+function side() {
+  const a = $("side"); a.replaceChildren(); a.hidden = at < 0; if (!sel) { a.append(el("p", "soft", L.select)); return; }
+  const { k, l } = sel, x = D.texts[k], t = row(k, l) || { target: "", found: [] }, d = dec[id(k, l)] || {}, put_ = (h, v, c, lang) => { if (!v) return; a.append(el("h3", "", h)); const p = el("p", c || "", v); if (lang) { p.lang = lang; p.dir = "auto"; } a.append(p); };
+  a.append(el("h2", "", l), el("p", "soft", [k, x.role, t.status].filter(Boolean).join(" \u00b7 ")));
+  put_(L.original, x.source, "big", D.source); put_(L.translation, now(k, l) || L.missing, "big", l);
+  const o = (t.options || []).find(o => o.target === now(k, l)), lit = o ? o.literal : t.literal; put_(L.meaning, lit || L.no_meaning); if (o ? o.same : t.same) a.append(el("p", "soft", L.meaning_same));
+  const m = at >= 0 && marks(D.screens[at], l).find(m => m.key === k); if (m && m.kind !== "choice" && m.kind !== "missing") { a.append(el("h3", "", L.found)); m.why.forEach(w => a.append(el("p", "", w))); }
+  if ((t.options || []).length) { a.append(el("h3", "", L.versions)); t.options.forEach(o => { const v = el("div", "ver" + (d.kind === "option" && d.option === o.n ? " on" : "")), w = el("p", "big", o.target); w.lang = l; w.dir = "auto"; if (o.best) v.append(el("span", "tag", L.recommended)); v.append(w, el("p", "", "\u201c" + o.literal + "\u201d"), el("p", "soft", L.differs + ": " + o.differs), el("p", "soft", L.effect + ": " + o.effect)); if (o.best) v.append(el("p", "soft", L.because + ": " + o.reason)); if (o.basis) v.append(el("p", "soft", L.basis + ": " + o.basis)); if (o.target === t.target) v.append(el("p", "soft", "(" + L.present + ")")); const b = act(L.option, () => decide("option", o.n)); b.setAttribute("aria-pressed", d.kind === "option" && d.option === o.n); v.append(b); a.append(v); }); }
+  if (!t.target) return;
+  a.append(el("h3", "", L.your)); const g = el("div", "acts"); for (const n of ["ok", "change", "ask"]) { const b = act(L[n], () => decide(n)); b.setAttribute("aria-pressed", d.kind === n); g.append(b); } a.append(g);
+  const lab = el("label", "soft", L.comment), c = el("textarea"); c.id = "comment"; c.value = d.comment || ""; c.addEventListener("input", () => { const i = id(k, l); if (dec[i]) { dec[i].comment = c.value; keep(); } }); lab.append(c); a.append(lab);
+  if (d.kind) a.append(act(L.clear, () => { delete dec[id(k, l)]; again(); })); a.append(el("p", "soft", L.note));
+}
+function table() {
+  const safe = v => /^[=+\-@\t]/.test(v) ? "'" + v : v;       // a comment is never a formula in Excel
+  const q = v => '"' + String(v).replace(/"/g, '""') + '"', out = [["Key", "Locale", "Seen", "Decision", "Option", "Target", "Comment", "Decided_By"].join(",")];
+  for (const [i, d] of Object.entries(dec)) { const [k, l] = i.split("\u0000"); if (row(k, l)) out.push([k, l, row(k, l).target, d.kind, d.kind === "option" ? d.option : "", now(k, l), safe(d.comment), safe($("name").value.trim())].map(q).join(",")); }
+  return "\ufeff" + out.join("\r\n") + "\r\n";
+}
+const named = () => { if ($("name").value.trim()) return true; $("done").textContent = L.need_name; $("name").focus(); return false; };
+function sheets() {
+  const p = $("paper"); p.replaceChildren(); const o = el("div", "sheet"); o.append(el("h2", "", D.title), el("p", "", L.limit), overview()); p.append(o);
+  for (const s of shown()) for (let j = 0; j < D.locales.length; j += 2) { const h = el("div", "sheet"), r = el("div", "row"), some = D.locales.slice(j, j + 2), wide = (1030 - 16 * some.length) / (some.length + 1); h.append(el("h2", "", s.name || L.no_place)); r.append(column(s, "", 480, wide, false), ...some.map(l => column(s, l, 480, wide, false))); h.append(r); p.append(h); }
+  p.style.cssText = "display:block;position:absolute;left:0;top:0;width:1030px;visibility:hidden"; p.querySelectorAll(".col").forEach(c => c.pins && c.pins()); p.style.cssText = "";
+}
+$("print").addEventListener("click", () => print()); addEventListener("beforeprint", sheets); addEventListener("afterprint", () => $("paper").replaceChildren());
+$("save").addEventListener("click", () => { if (!named()) return; const a = el("a"); a.href = URL.createObjectURL(new Blob([table()], { type: "text/csv" })); a.download = "decisions.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); count(); });
+$("copy").addEventListener("click", async () => { if (!named()) return; const t = table().slice(1); try { await navigator.clipboard.writeText(t); } catch (e) { const x = el("textarea"); x.value = t; document.body.append(x); x.select(); document.execCommand("copy"); x.remove(); } $("done").textContent = L.copied; });
+$("name").addEventListener("input", keep); $("show").addEventListener("change", () => { if (at >= 0 && !shown().includes(D.screens[at])) at = -1; draw(); });
+addEventListener("keydown", e => { if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; const l = shown(), i = at < 0 ? -1 : l.indexOf(D.screens[at]); if (e.key === "PageDown" && l[i + 1]) { e.preventDefault(); go(D.screens.indexOf(l[i + 1])); } if (e.key === "PageUp" && i >= 0) { e.preventDefault(); go(i ? D.screens.indexOf(l[i - 1]) : -1); } });
+let wait; addEventListener("resize", () => { clearTimeout(wait); wait = setTimeout(draw, 150); });
+document.querySelector("h1").textContent = D.title; $("lshow").textContent = L.show; $("lname").textContent = L.name; $("save").textContent = L.save; $("copy").textContent = L.copy; $("print").textContent = L.print;
+for (const v of ["all", "marked", "undecided"]) { const o = el("option", "", L[v]); o.value = v; $("show").append(o); }
+(async () => { draw(); if (document.fonts) await document.fonts.ready; for (const s of D.screens) for (const l of D.locales) { look(s, l); await new Promise(r => setTimeout(r)); } draw(); document.body.dataset.ready = "1"; })();
+</script></body></html>"""
+
+
+def findings(path, locale=""):
+    """Rows of any table of findings as (Key, Locale, {text, hard, fit})."""
+    out = []
+    for r in fc.rows_of(path):
+        get = lambda *names: next((r[n].strip() for n in names if (r.get(n) or "").strip()), "")
+        if "Key" not in r or not (r.get("Locale") or locale):
+            raise ValueError("%s: findings need the columns Key and Locale (or %s@de-DE)" % (path, path))
+        level = get("Verdict", "Severity", "Result").upper()
+        text = get("Finding", "Issue", "Reason", "Detail", "Consequence", "What", "Findings")
+        if level in QUIET or not text and level not in HARD:
+            continue
+        quote, fix = get("Evidence_Target"), get("Fix", "Try_first")
+        text = text + (" [%s]" % quote if quote and quote not in text else "") + (". %s" % fix if fix and "Try_first" not in r else "")
+        out.append((r["Key"], r.get("Locale") or locale, {"text": text or level, "hard": level in HARD, "fit": "Room_px" in r or "Available_px" in r}))
+    return out
+
+
+def picture(path, base):
+    p = pathlib.Path(path) if pathlib.Path(path).is_absolute() else base / path
+    if p.suffix.lower() not in KINDS:
+        raise ValueError("%s: a picture is PNG, JPEG or WebP" % p)
+    return "data:image/%s;base64,%s" % (KINDS[p.suffix.lower()], base64.b64encode(p.read_bytes()).decode())
+
+
+def make(context, translations, design=None, pictures=(), found=(), options=(), locales=(), screens=(), labels=None, title="", base=pathlib.Path(".")):
+    """(html, what to say about it)."""
+    label = dict(LABELS, **{k: v for k, v in (labels or {}).items() if k in LABELS and str(v).strip()})
+    for k, v in label.items():
+        if v.count("{}") != LABELS[k].count("{}"):
+            raise ValueError("labels: %s needs %d {}" % (k, LABELS[k].count("{}")))
+    locales = list(locales) or list(dict.fromkeys(r["Locale"] for r in translations if r.get("Locale")))
+    if not locales:
+        raise ValueError("the translations name no Locale")
+    if not context or "Key" not in context[0]:
+        raise ValueError("the context is empty or has no column Key")
+    source = next((r["Source_Locale"] for r in context if r.get("Source_Locale")), "en" if "EN" in context[0] else "und")
+    texts, say = {}, []
+    for r in context:
+        if r.get("Key") and r["Key"] not in texts:
+            texts[r["Key"]] = {"source": r.get("Source_Text") or r.get("EN") or "", "role": r.get("Role", ""), "lines": int(r["Max_Lines"]) if (r.get("Max_Lines") or "").isdigit() else 0, "wanted": (r.get("Context_Status") or "").upper() != "OUT_OF_SCOPE", "to": {}}
+    unknown = collections.Counter()
+    for r in translations:
+        if r.get("Locale") not in locales:
+            continue
+        if r["Key"] not in texts:
+            unknown["translations"] += 1
+            continue
+        if r["Locale"] in texts[r["Key"]]["to"]:
+            raise ValueError("%s (%s): two translations" % (r["Key"], r["Locale"]))
+        texts[r["Key"]]["to"][r["Locale"]] = {"target": r.get("Target", ""), "status": r.get("Target_Status", ""), "literal": r.get("Back_EN") or r.get("Back") or r.get("Literal") or "", "same": (r.get("Isolation") or r.get("Literal_By") or "") in ("SAME_SESSION", "SAME_CONTEXT"), "found": [], "options": []}
+    for key, loc, f in found:
+        if loc not in locales:
+            continue
+        t = texts.get(key, {}).get("to", {}).get(loc)
+        if not t:
+            unknown["findings"] += 1
+        elif f not in t["found"]:
+            t["found"].append(f)
+    for o in options:
+        t = texts.get(o["Key"], {}).get("to", {}).get(o["Locale"])
+        if not t:
+            unknown["versions"] += o["Locale"] in locales
+            continue
+        t["options"].append({"n": o["Option"].strip(), "target": o["Target"], "literal": o["Literal"], "differs": o["Differs"], "effect": o["Effect"], "basis": o.get("Basis", ""), "reason": o.get("Reason", ""), "best": o.get("Recommended", "").strip().lower() in ("yes", "y", "x", "1", "true"), "same": o.get("Literal_By", "") == "SAME_CONTEXT"})
+    pages, placed = [], set()
+    if design:
+        at = {r["Node_ID"]: r["Key"] for r in context if r.get("Node_ID") and r.get("Key")}
+        frames = {f["id"]: f for f, way in fc.walk(design.get("document", design)) if f.get("type") in ("FRAME", "COMPONENT")}
+        drawn = {l: {s["id"]: s for s in sf.sections(design, {n: texts[k]["to"][l]["target"] for n, k in at.items() if texts[k]["to"].get(l, {}).get("target")}, l, screens)} for l in locales}
+        for s in sf.sections(design, {}, source, screens):
+            nodes = {n["id"]: at[n["id"]] for n, _ in fc.walk(frames[s["id"]]) if n["type"] == "TEXT" and n["id"] in at}
+            if not nodes:
+                continue                                                 # a frame without a text of this work
+            keys = list(dict.fromkeys(nodes.values()))
+            placed |= set(keys)
+            pages.append({"id": s["id"], "name": s["name"], "width": s["width"], "height": s["height"], "source": s["html"], "html": {l: drawn[l][s["id"]]["html"] for l in locales}, "nodes": nodes, "keys": keys})
+        if not pages:
+            raise ValueError("no text of the context stands in this design: Node_ID is missing or belongs to another file")
+    shots = collections.defaultdict(dict)
+    for p in pictures:
+        shots[p["Screen"]][p["Locale"]] = picture(p["File"], base)
+    rest = collections.OrderedDict()
+    for r in context:
+        name = r.get("Screen", "")
+        if r.get("Key") in texts and r["Key"] not in placed and (not screens or name in screens) and texts[r["Key"]]["wanted"]:
+            if r["Key"] not in rest.setdefault(name, []):
+                rest[name].append(r["Key"])
+    for name, keys in rest.items():                                     # nobody scrolls through a long list: eight texts a page, a picture keeps its own together
+        step = len(keys) if name in shots else 8
+        for n in range(0, len(keys), step):
+            pages.append({"id": "list:%s:%d" % (name, n), "name": name + (" (%d)" % (n // step + 1) if len(keys) > step else ""), "keys": keys[n:n + step], "nodes": {}, "pictures": shots.get(name, {})})
+    lone = [n for n in shots if n not in rest]
+    if lone:
+        say.append("pictures of screens that are not listed as text and are left out: " + ", ".join(lone[:5]))
+    say += ["%d %s belong to no text of the context and are left out" % (n, w) for w, n in unknown.items() if n]
+    none = sum(1 for t in texts.values() for l in locales for x in [t["to"].get(l)] if x and x["target"] and not x["literal"] and not x["options"])
+    if none:
+        say.append("%d translations have no literal meaning (Back_EN): a reader who does not know the language cannot judge them" % none)
+    data = {"title": title or "Translations to look at", "source": source, "locales": locales, "rtl": [l for l in locales if sf.rtl(l)], "labels": label, "texts": texts, "screens": pages}
+    data["print"] = hashlib.sha256(json.dumps([texts, [p["id"] for p in pages]], sort_keys=True).encode()).hexdigest()[:16]
+    safe = json.dumps(data, ensure_ascii=False).replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+    parts = {"@LANG@": html.escape((labels or {}).get("lang", "en")), "@TITLE@": html.escape(data["title"]), "@MEASURE@": sf.MEASURE, "@DATA@": safe}
+    out = PAGE
+    for k in ("@LANG@", "@MEASURE@", "@TITLE@", "@DATA@"):               # the data last: what stands in it is never looked at again
+        out = out.replace(k, parts[k], 1)
+    return out, ["%d screens, %d of them drawn, %d with pictures; %s" % (len(pages), sum("source" in p for p in pages), sum(bool(p.get("pictures")) for p in pages), ", ".join(locales))] + say
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    try:
+        many = lambda n: [argv[i + 1] for i, a in enumerate(argv[:-1]) if a == n]
+        o = lambda n: (many(n) or [""])[-1]
+        if not argv or argv[0] not in ("make", "labels") or not o("--out"):
+            print(__doc__)
+            return 2
+        out = pathlib.Path(o("--out"))
+        if out.exists() and argv[0] == "labels":
+            raise ValueError("%s exists" % out)
+        if argv[0] == "labels":
+            out.write_text(json.dumps(dict({"lang": "en"}, **LABELS), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            print("written: %s. Put the values into the language of the reader, keep the names and each {}, set lang" % out)
+            return 0
+        files = []
+        for a in argv[1:]:
+            if a.startswith("--"):
+                break
+            files.append(a)
+        if not files or not o("--context"):
+            raise ValueError("translations and --context are needed")
+        found = []
+        for f in many("--findings"):
+            path, _, loc = f.rpartition("@") if "@" in pathlib.Path(f).name and not pathlib.Path(f).is_file() else (f, "", "")
+            found += findings(path, loc)
+        load = lambda n: json.loads(pathlib.Path(o(n)).read_text(encoding="utf-8")) if o(n) else None
+        shots = fc.rows_of(o("--pictures")) if o("--pictures") else []
+        text, say = make(fc.rows_of(o("--context")), [r for f in files for r in fc.rows_of(f)], load("--design"), shots, found, fc.rows_of(o("--options")) if o("--options") else (), [x.strip() for x in o("--locales").split(",") if x.strip()],
+                         [x for x in o("--screens").split("|") if x], load("--labels"), o("--title"), pathlib.Path(o("--pictures") or ".").resolve().parent)
+        out.write_text(text, encoding="utf-8")
+        print("written: %s (%.1f MB). %s" % (out, len(text.encode()) / 1e6, "\n".join(say)))
+        print("What does not fit is measured when the page is opened, with the fonts of that computer. Nothing was measured now")
+        return 0
+    except (OSError, ValueError, KeyError) as err:
+        print("stopped: %s" % err)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+---
+
 ## File: `scripts/screen_fit.py`
 
 ```python
@@ -808,13 +2556,13 @@ import figma_context as fc
 RTL = ("ar", "he", "fa", "ur")
 HEADS = ["Key", "Node_ID", "Screen", "Role", "Locale", "Source", "Target", "Verdict", "Finding", "Room_px", "Needs_px", "Lines", "Lines_allowed", "Try_first", "Picture", "Evidence"]
 STEPS = "1 another natural wording that says the same; 2 a short form the project approved; 3 an abbreviation it approved; 4 let the part grow; 5 change the layout; 6 give it to design. Never a smaller font or a lost condition"
-MEASURE = r"""() => {
+MEASURE = r"""(root) => {
   const c = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
   const has = f => ['monospace', 'serif'].some(b => { c.font = '40px ' + b; const w = c.measureText('mmmwwwiiilll').width; c.font = `40px "${f}", ` + b; return Math.abs(c.measureText('mmmwwwiiilll').width - w) > .5; });
   const draw = ch => { c.canvas.width = 48; c.canvas.height = 48; c.font = '32px "Noto Sans", sans-serif'; c.fillText(ch, 6, 36); return c.canvas.toDataURL(); };
   const none = draw('\u{10FFFE}'), known = {}, seen = {};
   const fonts = {};
-  return [...document.querySelectorAll('[data-text]')].map(e => {
+  return [...(root || document).querySelectorAll('[data-text]')].map(e => {
     const s = getComputedStyle(e), box = e.getBoundingClientRect(), pa = e.closest('[data-part]') || e.parentElement, p = pa.getBoundingClientRect(), scr = e.closest('[data-screen]').getBoundingClientRect();
     const r = document.createRange(); r.selectNodeContents(e); const ink = r.getBoundingClientRect(), lines = new Set([...r.getClientRects()].map(x => Math.round(x.top / 4))).size;
     const lh = parseFloat(s.lineHeight), f = e.dataset.font; if (!(f in fonts)) fonts[f] = has(f);
@@ -853,16 +2601,33 @@ def longest(text):
     return longest(text[:m.start()] + max((longest(b) for b in branches), key=len).replace("#", "12") + text[i:])
 
 
-def page(design, targets, locale, screens=(), scale=1.0):
-    """HTML of the frames. Containers with a layout flow as in the design; other things keep their place."""
+def colour(fills):
+    """(css, seen): the uppermost visible fill. A picture or a gradient is a grey area, on which dark and light letters can both be read."""
+    for f in reversed([f for f in fills or [] if isinstance(f, dict) and f.get("visible") is not False]):
+        c = f.get("color")
+        if f.get("type") == "SOLID" and isinstance(c, dict):
+            return "rgba(%d,%d,%d,%.2f)" % tuple([round(255 * float(c.get(k, 0))) for k in "rgb"] + [float(f.get("opacity", 1)) * float(c.get("a", 1))]), True
+        return "#8a8f98", True
+    return "", False
+
+
+def sections(design, targets, locale, screens=(), scale=1.0):
+    """One dict for each frame: id, name, width, height, html. Containers with a layout flow as in the design; other things keep their place.
+    Colours are taken where the data has them; the measurement does not depend on them."""
     doc, out = design.get("document", design), []
-    def node(n, origin, flow, mirrored):
+    def node(n, origin, flow, mirrored, painted):
         if n.get("visible") is False:
             return ""
         x, y, w, h = fc.box(n)
         st = n.get("style") or {}
         kids, layout = n.get("children") or [], n.get("layoutMode")
         css = ["width:%.1fpx" % w] if w else []
+        paint, seen = colour(n.get("fills"))
+        if paint and (n["type"] != "TEXT" or painted):                   # letters keep a dark colour where the ground is not known
+            css.append(("color:" if n["type"] == "TEXT" else "background:") + paint)
+        if n["type"] != "TEXT" and isinstance(n.get("cornerRadius"), (int, float)):
+            css.append("border-radius:%.0fpx" % n["cornerRadius"])
+        painted = painted or seen
         if not flow:
             css += ["position:absolute", "top:%.1fpx" % (y - origin[1]), ("right" if mirrored else "left") + ":%.1fpx" % (x - origin[0])]
         if n["type"] == "TEXT":
@@ -877,7 +2642,7 @@ def page(design, targets, locale, screens=(), scale=1.0):
             if mode == "WIDTH_AND_HEIGHT":
                 css = [c for c in css if not c.startswith("width")] + ["white-space:pre"]
             return '<div data-text="%s" data-font="%s"%s dir="%s" style="%s">%s</div>' % (n["id"], html.escape(st.get("fontFamily") or ""), fixed, "auto" if mirrored else "ltr", html.escape(";".join(css)), html.escape(longest(targets.get(n["id"], fc.text_of(n)))))
-        inner = "".join(node(c, (x, y), bool(layout), mirrored) for c in kids)
+        inner = "".join(node(c, (x, y), bool(layout), mirrored, painted) for c in kids)
         part = n["type"] == "INSTANCE"
         if layout:
             sizes = [fc.box(c) for c in kids if c.get("visible") is not False]
@@ -891,7 +2656,15 @@ def page(design, targets, locale, screens=(), scale=1.0):
         if n["type"] in ("FRAME", "COMPONENT") and way and way[-1]["type"] in ("CANVAS", "SECTION") and (not screens or n["name"] in screens):
             x, y, w, h = fc.box(n)
             layout = dict(n, children=n.get("children"))
-            out.append('<section data-screen="%s" data-name="%s" dir="%s" style="position:relative;width:%.0fpx;height:%.0fpx;margin:12px;background:#fff;float:left">%s</section>' % (n["id"], html.escape(n["name"]), "rtl" if rtl(locale) else "ltr", w, h, "".join(node(c, (x, y), False, rtl(locale)) for c in layout["children"] or [])))
+            ground, seen = colour(n.get("fills"))
+            out.append({"id": n["id"], "name": n["name"], "width": w, "height": h, "html": '<section data-screen="%s" data-name="%s" dir="%s" style="position:relative;width:%.0fpx;height:%.0fpx;background:%s">%s</section>' % (
+                n["id"], html.escape(n["name"]), "rtl" if rtl(locale) else "ltr", w, h, ground or "#fff", "".join(node(c, (x, y), False, rtl(locale), seen) for c in layout["children"] or []))})
+    return out
+
+
+def page(design, targets, locale, screens=(), scale=1.0):
+    """One HTML page with the frames beside each other."""
+    out = [s["html"].replace('style="position:relative;', 'style="margin:12px;float:left;position:relative;', 1) for s in sections(design, targets, locale, screens, scale)]
     return '<!doctype html><html lang="%s"><meta charset="utf-8"><title>Drawn from exported data, %s</title><body style="background:#ddd;color:#111">%s</body></html>' % (locale, locale, "".join(out))
 
 

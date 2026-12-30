@@ -1,6 +1,6 @@
 ---
 name: xnm-visual-qa
-description: "Check in Figma whether real text fits its container for each locale, state and size; it changes no wording. Use for does the text fit and layout audits of localised screens. Not for whether a translation is correct (use xnm-translation-qa), design rules before anything is translated (use xnm-global-ui), texts fixed in the code (use xnm-i18n-readiness) or a spreadsheet-wide audit of missing strings (use xnm-translation-check)."
+description: "Check in Figma whether real text fits its container for each locale, state and size; it changes no wording. Also makes a page, one HTML file, on which a designer sees every screen beside the original in each language, with doubtful and overflowing texts marked and versions to choose from. Use for does the text fit and layout audits of localised screens. Not for whether a translation is correct (use xnm-translation-qa), design rules before anything is translated (use xnm-global-ui), texts fixed in the code (use xnm-i18n-readiness) or a spreadsheet-wide audit of missing strings (use xnm-translation-check)."
 ---
 
 ## What to check
@@ -24,6 +24,9 @@ Only when the user supplies them. They show the real font, the real text and the
 3. Look for what can be seen without measuring: text cut off or ending in "…", text over another element, a line broken inside a word or a number, missing glyphs, lost diacritics, text left in the source language, a variable shown raw, the wrong locale format, mirrored layout missing for RTL, a wording that differs from the approved one.
 4. Report in a table of its own, **Seen in the running product**: `Image, Screen, Locale, Key, Observation, Same as Figma result?, Follow-up`. Values of an observation: `Seen`, `Not seen`, `Cannot tell from this image`. "Not seen" holds for this image only; it is no `PASS`.
 5. Never merge the two results. FitMatrix rows come from the design file only. When the running product fails where Figma passes, report both and name the likely causes to check: another font, another text size, an older build, a text that differs from the file.
+
+## A page to look through all languages
+Asked to see the translations side by side, to review them without knowing the language, or for something to show in a design review: `scripts/review_page.py`, references/visual-review.md. It draws from the structure of the design, not from exported images. Bring together what is known first (fit, findings, literal meanings, versions), put the words of the page into the user's language, and hand over the one file. Read `decisions.csv` back afterwards.
 
 ## Output
 
