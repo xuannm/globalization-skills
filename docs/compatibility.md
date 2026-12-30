@@ -5,8 +5,7 @@
 | --- | --- |
 | This library alone | everything described here |
 | With Product Design Skills | its skills write and review source texts and hand over a request |
-| With a library for one field | it adds facts of the field and judges the result for it |
-| With both | the same, in this order |
+| With any other library | its entry skill is found in the session by its description; each part has one owner, and one skill gives the answer |
 
 No order of installation matters.
 

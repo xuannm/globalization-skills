@@ -39,7 +39,7 @@ The table and back is without loss. The tables of the former handoff (`Key, Targ
 flowchart TD
   F["Files of your project"] --> W["A design library: writes texts<br/>with your voice"]
   F --> L["This library: terms, translation,<br/>checks, languages"]
-  F --> V["A library for a field: its words,<br/>its rules"]
+  F --> V["Any other tool or team:<br/>its words, its rules"]
   W -- "request" --> L
   L -- "result" --> W
   V -- "request with facts of the field" --> L
@@ -54,10 +54,17 @@ flowchart TD
   D["A design library has texts"] --> Q{"Is this library installed"}
   Q -- "yes" --> L["Translation and checks here,<br/>result back"]
   Q -- "no" --> F["A request file is ready,<br/>nothing is called translated or checked"]
-  L --> V["The library of the field judges its own rules"]
+  L --> V["Whoever owns the rules of a field judges them"]
 ```
 
 How a companion finds out: it looks whether the skill `xnm-localization-project` can be loaded. A name in a list is no proof.
+
+## A part of a larger job
+Texts travel as `localization-request/1`. When a job has other parts too, or its results have to become one answer, two small forms go around it: `handoff/1` for what is asked and `handoff-result/1` for what came of it. They are explained, with an example each, in [working with other installed libraries](../plugins/process/xnm-globalization/skills/xnm-glob/references/together.md).
+```
+python together.py check handover.json
+python together.py join handover.json result-1.json result-2.json --markdown
+```
 
 ---
 
