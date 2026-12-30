@@ -41,10 +41,10 @@ A limit is no reason to shorten a text until it says something else, least of al
 ## Same or different
 Read `references/market-design.md`. It decides what differs, not how to design.
 1. The screens or the flow, the markets, the people. Facts of a market come from `l10n_market.py show` and are linked, not retold.
-2. Go through the parts: layout, flow, navigation, pictures, icons and colour, content, payment, sign-in, forms, notifications. For each: `SAME`, `VARY`, `TEST` or `ASK`, the lowest step that is enough, the reason and its basis.
+2. Go through the parts: layout, flow, navigation, pictures, icons and colour, content, payment, sign-in, forms, notifications, behaviour. For each: `SAME`, `VARY`, `TEST` or `ASK`, the lowest step that is enough, the reason and its basis.
 3. The default is `SAME`. Law, something that does not work there, or a measurement can change it. What local products do leads to a test or an additional offer; what a cultural model or a feeling says leads to a question.
-4. What people there expect is a statement with a basis from `culture.csv` (xnm-market-culture), or an assumption marked as one. Never "people in X like ...".
-5. Write `market-design.csv`. All rows are `PROPOSED`; the owner of the design decides.
+4. What people there expect is a statement with kind and basis from `culture.csv` (xnm-market-culture), or an assumption marked as one. Never "people in X like ...". How far each kind may go stands in `references/culture-decisions.md`; a stereotype carries nothing.
+5. Write `market-design.csv`: for each row the area (UX, UI, content, behaviour of the product), from what to what, the IDs of its evidence, and how one sees that it is right. All rows are `PROPOSED`; the owner of the design decides. With both tables there, `python scripts/l10n_culture.py check culture.csv --design market-design.csv` finds rows that go further than their evidence.
 
 Comparing products, building themes and tokens, and designing the changed part itself belong to general design work: use a skill for it if one is installed, and hand over the table.
 
@@ -73,11 +73,13 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/schemas.md`: required column names of every table. Read before reading or writing any file.
 - `references/globalization-ui.md`: room for longer text, right to left, scripts, formats, forms, with the source of each line. Read before giving a number.
 - `references/market-design.md`: what of a design stays the same worldwide and what changes, part by part, and the one-page brief for a market.
-- `references/market-culture.md`: what people of a market may expect: questions for each topic, the basis of a statement, how far cultural models carry.
+- `references/market-culture.md`: what people of a market may expect: questions for each topic, kind and basis of a statement, how far cultural models carry.
+- `references/culture-decisions.md`: how well a part fits a market, how far each kind of statement may go, and the way to a decision on UX, UI, content and behaviour. Read before judging fit or proposing a change for a market.
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/markets.json`: what a public standard says about every country, groups to start from, questions with an official source; read by `l10n_market.py`. Never edited by a project.
 - `scripts/l10n_market.py` keeps the markets of a project: shows and compares what holds, adds markets and groups, finds contradictions, lists what is left before a launch.
 - `scripts/project_book.py` reads the project's own Excel, CSV and JSON files with any column names, makes templates, finds contradictions, and writes single cells back safely.
+- `scripts/l10n_culture.py` checks statements about a market and the decisions made from them: kind against basis, evidence, what may harm and is still open.
 
 ---
 

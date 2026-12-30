@@ -228,7 +228,7 @@ The questions are a start for any product [assumption from practice]. They ask, 
 | interface | Longest texts, direction, fonts, text size | pictures of real screens | tester, designer |
 | wording | Translated, checked, nothing old left | release status for this language; for warnings and consequences a test with readers (xnm-reader-test) | language reviewer |
 | names | One name for each feature in all places; name looked at for this market | register of names | brand owner, person of the market |
-| content | Pictures, symbols, examples, holidays | `culture.csv` (xnm-market-culture) and a remark of a person who knows the market | person of the market |
+| content | Pictures, symbols, examples, holidays; is something open that may harm somebody | `culture.csv` and `market-design.csv` (xnm-market-culture) and a remark of a person who knows the market. An open row that may harm is `blocked` | person of the market |
 | store | Listing, pictures, age rating, address of support and of the privacy text, countries switched on | check of the listing, picture of the store page | who runs the store account |
 | account | Which way to sign in works there: telephone codes, mail, other accounts; age; more than one user | test with a number of this market | tester |
 | payment | Money, ways to pay, tax in the price, bill, refund, subscriptions | test payment, answer of finance | finance |
@@ -570,7 +570,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Markets: We sell in these countries. What differs between them? Make a group of our own.
 - Screens for many languages: Is this screen ready for Arabic and German? How much room does this button need?
 - Names: Give this feature one name on the product, in the app and in the manual, for each market.
-- Culture: What should we find out about our users in Brazil? Is this picture right for the Gulf?
+- Culture: What should we find out about our users in Brazil? Is this picture right for the Gulf? How well does our app fit Indonesia, and what follows from it? Which of these sentences about our customers are facts, which are clichés?
 - Design by market: What should change on this checkout for Germany and Japan, and what stays? A one-page brief for the Japanese market.
 - Readers: A script for five Korean readers. Here are the notes, what do they show, and which texts may not go out?
 - Quality model: Set up how we count faults: strict for warnings, voice of the brand first for marketing. Did this delivery pass?
@@ -660,8 +660,8 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **FitMatrix**: `Key, Channel, Frame_Or_Turn, Locale, Revision, Case, Input_Type, Screen, Font, Scale, Available_px, Measured_px, Line_Count, Clipping, Overlap, Sibling_Shift, Missing_Glyph, Method, Result, Fit_Evidence, Evidence, Fallback`
 
 ## Markets, readers, shared causes
-- **Culture**: `Market, Group, Topic, Statement, Basis, Source, Date, Counter, Would_Change, Test, Decided_By` (`Basis`: `MEASURED, OBSERVED, SOURCE, TOLD, HYPOTHESIS`)
-- **MarketDesign**: `Part, Market, Decision, Step, Reason, Basis, Source, Owner, Test, Status` (`Decision`: `SAME, VARY, TEST, ASK`; `Status`: `PROPOSED, DECIDED`)
+- **Culture**: `ID, Market, Group, Topic, Statement, Kind, Basis, Source, Date, Counter, If_Ignored, Would_Change, Test, Becomes, Decided_By` (`Kind`: `FACT, CONVENTION, ASSUMPTION, STEREOTYPE`; `Basis`: `MEASURED, OBSERVED, SOURCE, TOLD, HYPOTHESIS`; `If_Ignored`: `HARM, LOSS, FRICTION, NONE`; `Becomes`: ID of the row that takes the place of a stereotype). Without `Kind` a row counts as an assumption
+- **MarketDesign**: `ID, Area, Part, Market, Fit, Decision, Step, Reason, Change, Evidence, Basis, Source, Owner, Test, Accept, Status, Decided_By, Review_By` (`Area`: `UX, UI, CONTENT, BEHAVIOUR`; `Fit`: `FITS, RUBS, BREAKS, HARMS, UNKNOWN`; `Decision`: `SAME, VARY, TEST, ASK`; `Evidence`: IDs of Culture, with commas; `Status`: `PROPOSED, DECIDED`). Both tables: `scripts/l10n_culture.py` of xnm-market-culture
 - **ReaderTest**: `Session, Locale, Reader, Key, Version, Task, Said, Did, Probe_Answer, Read_As, Result, Kind, Round, Place_Version, Excluded_By, Why_Excluded` (`Result`: `RIGHT, PARTLY, WRONG, NOT_FOUND, NOT_ASKED`; `Kind`: `translation, source, term, layout, market, reader, none`; `Version`: the `Target_Revision` or `Target_Sha` that was read; `Round`: 1, 2, ..., empty is 1; the last two only for a reader who is left out). What it does to a status: `scripts/l10n_readers.py` of xnm-reader-test
 - **Causes** (written by `scripts/l10n_causes.py`): `Key, Source_Text, Languages_With_Fault, Languages_Looked_At, Locales, Faults, Look_At, Ask, Cause, Repaired_In, Defect_ID`
 

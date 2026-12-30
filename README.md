@@ -104,7 +104,7 @@ In Claude Code the menu shows `xnm-glob` and these commands. Claude uses the oth
 | --- | --- |
 | `xnm-glob` | Chooses the skill and says where a project stands |
 | `xnm-market-profile` | Shows what holds in each market |
-| `xnm-market-culture` | Finds out what people of a market expect, with evidence |
+| `xnm-market-culture` | Judges how well a product fits a market, sorts facts from clichés, and says what to change |
 | `xnm-market-launch` | Lists what is left before a market opens |
 | `xnm-global-ui` | Prepares screens for many languages, and says what changes by market |
 | `xnm-feature-naming` | Finds one name for a feature in each market |

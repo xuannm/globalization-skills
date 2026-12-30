@@ -8,7 +8,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Markets: We sell in these countries. What differs between them? Make a group of our own.
 - Screens for many languages: Is this screen ready for Arabic and German? How much room does this button need?
 - Names: Give this feature one name on the product, in the app and in the manual, for each market.
-- Culture: What should we find out about our users in Brazil? Is this picture right for the Gulf?
+- Culture: What should we find out about our users in Brazil? Is this picture right for the Gulf? How well does our app fit Indonesia, and what follows from it? Which of these sentences about our customers are facts, which are clichés?
 - Design by market: What should change on this checkout for Germany and Japan, and what stays? A one-page brief for the Japanese market.
 - Readers: A script for five Korean readers. Here are the notes, what do they show, and which texts may not go out?
 - Quality model: Set up how we count faults: strict for warnings, voice of the brand first for marketing. Did this delivery pass?
