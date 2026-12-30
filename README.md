@@ -8,7 +8,7 @@ Your AI assistant helps you take a product to other languages and markets: it tr
 
 **22 skills in 1 plugin.** For designers, writers, product managers and translators. Any language. You do not have to learn the skills.
 
-[How it works](#how-it-works) · [Example](#see-it-on-a-real-task) · [Install](#getting-started) · [Start here](#start-here) · [What you can ask](#what-you-can-ask) · [Problems](#when-something-goes-wrong) · [All skills](SKILLS.md) · [Latest release](https://github.com/xuannm/globalization-skills/releases/latest)
+[How it works](#how-it-works) · [Example](#see-it-on-a-real-task) · [Install](#getting-started) · [Start here](#start-here) · [What you can ask](#what-you-can-ask) · [What is inside](#what-is-inside) · [Problems](#when-something-goes-wrong) · [All skills](SKILLS.md) · [Latest release](https://github.com/xuannm/globalization-skills/releases/latest)
 
 ## How it works
 
@@ -183,6 +183,22 @@ In Claude the full command is `/xnm-globalization:` and the name in the last col
 | In a new chat it does not know the project | Attach the files of the project. They hold its state |
 
 Still stuck? [Open an issue](https://github.com/xuannm/globalization-skills/issues) with your sentence and what you expected. Leave out confidential content.
+
+## What is inside
+
+```mermaid
+flowchart TD
+  brand["<b>XNM Design Intelligence</b>"] --> product["<b>Product Design Skills</b><br/>a library of its own:<br/>design of products"]
+  brand --> glob["<b>Globalization Skills</b><br/>this library"]
+  glob --> words["<b>Texts</b><br/>terms, translation,<br/>checks"]
+  glob --> screens["<b>Screens and code</b><br/>what breaks in<br/>other languages"]
+  glob --> markets["<b>Markets</b><br/>culture, rules,<br/>launch"]
+  words -.-> know["<b>Knowledge of languages and countries</b><br/>read for the ones you name"]
+  screens -.-> know
+  markets -.-> know
+```
+
+One plugin holds everything in the lower part. Dashed means only when your request needs it. The two libraries work alone; with both installed they share a job and give one answer.
 
 ## More you can ask
 
