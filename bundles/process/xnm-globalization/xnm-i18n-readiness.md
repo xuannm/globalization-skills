@@ -1,6 +1,6 @@
 # xnm-i18n-readiness
 
-> Find what stands in the way of other languages and markets, before or beside the translation: texts fixed in the code, sentences put together, plurals by hand, broken letters, right to left, fixed formats; and prepare what is known about a new language. Use for is our app ready for German, check the code for translation, which texts are hard coded, make a test language. Not for whether a translation is right (use xnm-translation-qa), whether text fits on a screen (use xnm-visual-qa), rules for designing screens (use xnm-global-ui), what is left before a market opens (use xnm-market-launch) or the release of finished translations (use xnm-release-readiness).
+> Find what stands in the way of other languages and markets, before or beside the translation: texts fixed in the code, sentences put together, plurals by hand, broken letters, right to left, fixed formats, sorting, days, page language; a list of findings; and prepare what is known about a new language. Use for is our app ready for German, check the code for translation, which texts are hard coded, make a test language. Not for repairing the code, architecture or checks in CI (use xnm-i18n-engineering), whether a translation is right (use xnm-translation-qa), whether text fits on a screen (use xnm-visual-qa), rules for designing screens (use xnm-global-ui), what is left before a market opens (use xnm-market-launch) or the release of finished translations (use xnm-release-readiness).
 
 *How to use this file with any AI assistant: upload or paste it, then say what you want done. The assistant should treat everything below as its working instructions for the task. Where the text refers to a file such as `references/x.md` or `scripts/y.py`, that file is included further down in this document.*
 
@@ -15,8 +15,9 @@
 | Is the text right for these people? | wording, examples, pictures, forms | what a market allows by law |
 
 ## The code and the text files
-1. `python scripts/i18n_check.py code src/` gives signs with their lines: fixed texts, sentences from pieces, plurals by hand, fixed formats, capitals by code, left and right. A sign is no fault: read the line, drop what is right, join what has one cause.
-2. `python scripts/i18n_check.py texts en.json de.json`: missing and old keys, variables, broken or split letters, direction marks.
+1. `python scripts/i18n_check.py code src/` gives signs with their lines: fixed texts, sentences from pieces, plurals by hand, fixed formats, capitals by code, left and right, sorting by code, text cut by units, days counted in hours, rules that let only English letters pass. It reads web, Android, Apple, Flutter, Qt, Java and Python. A sign is no fault: read the line, drop what is right, join what has one cause.
+2. `python scripts/i18n_check.py texts en.json de.json --locale de`: missing and old keys, variables, plural forms this language needs, broken or split letters, direction marks.
+   Built pages: `python scripts/i18n_check.py pages dist/ --base https://example.com` for the language of the page and the links between the languages.
 3. `python scripts/i18n_check.py pseudo en.json --out en-XA.json`: a test language that is longer and stands in brackets. Load it into the product: text without brackets is fixed in the code, a missing last bracket is cut text. With `--rtl` for the other direction.
 4. What needs the running product is listed as not checked: cut text, fallback, real formats, fonts. A look into a spreadsheet or into code is never called a test of the product.
 
@@ -29,7 +30,7 @@ A table by language: language, terms, formats, culture, look, technology, field,
 A new language: `python scripts/l10n_locale.py profile th-TH --out profile.csv` and `samples`, as described in `references/globalization-readiness.md`.
 
 ## Answer
-First whether something stops the plan, and what. Then the points in the order of repair: cause, place, example, what to do. Then what was not checked and what it needs.
+First whether something stops the plan, and what. Then the points in the order of repair: cause, place, example, what to do. When the code is to be changed or kept clean with every change: `xnm-i18n-engineering`. Then what was not checked and what it needs.
 
 ## Ground rules
 - Before reading or writing any project file, read `references/contract.md`: the shared data contract of these skills.
@@ -50,7 +51,7 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/globalization-readiness.md`: languages and markets: the basis of a statement, adding a language, states of a profile, questions for a market, readiness.
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
-- `scripts/i18n_check.py` looks for what is hard to translate in source code and text files, and makes a pseudo language.
+- `scripts/i18n_check.py` looks for what is hard to translate in source code, text files and built pages, shows only new signs beside a baseline, and makes a pseudo language.
 - `scripts/l10n_locale.py` prepares a language profile from CLDR data (package babel, if installed), samples to try, and the readiness table.
 - `scripts/project_book.py` reads the project's own Excel, CSV and JSON files with any column names, makes templates, finds contradictions, and writes single cells back safely.
 - `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.
@@ -1433,7 +1434,7 @@ JSON files with a field `contract`, described in `references/contracts/` of xnm-
 # How a translation project runs
 Two ways in. **A few strings:** xnm-translation, short route, one answer. **A project:** set up the languages with xnm-localization-project, then the order below. Once the request is clear, do the work; do not make the user pick from a menu. When the user asks where they are or what to do next, use xnm-glob.
 
-The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. Screens before translation: xnm-global-ui. Obstacles in the code: xnm-i18n-readiness. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed.
+The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. Screens before translation: xnm-global-ui. Obstacles in the code: xnm-i18n-readiness. Repairing them, structure and checks with every change: xnm-i18n-engineering. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed.
 
 Hand work over only when the environment really supports it. Do not claim to have run another plugin, coordinated background agents, updated a spreadsheet or synced a design when you have not.
 
@@ -1477,57 +1478,118 @@ Show first the number of items processed, what is blocked, and what needs a huma
 #!/usr/bin/env python3
 """Look for what makes an interface hard to translate, in source code and text files; make a pseudo language. Standard library only.
 
-  python i18n_check.py code file-or-folder ...        texts in code, sentences put together, plurals by hand, fixed formats, left and right
-  python i18n_check.py texts en.json de.json          keys, letters that are broken or not in the usual form, direction marks, fallback
+  python i18n_check.py code file-or-folder ...        texts in code, sentences put together, plurals by hand, fixed formats, left and right, sorting, cutting, days
+  python i18n_check.py texts en.json de.json [--locale de]     keys, variables, plural forms of the language, broken letters, direction marks (JSON, ARB)
+  python i18n_check.py pages site/ --base https://example.com  built HTML: language of the page, links between the language versions (hreflang)
   python i18n_check.py pseudo en.json --out en-XA.json [--rtl]      longer texts with marks, to see in the running product what is fixed or cut
 
+For every change of the code (continuous integration):
+  code ... --baseline i18n-baseline.json --write      keep the signs of today as known; a person reads the file before it is committed
+  code ... --baseline i18n-baseline.json              only new signs are shown and counted
+  --block I18-01,I18-02     only these codes fail the run, the others are shown      --skip '*/legacy/*'     leave files out (repeat for more)
+  --report github           the lines that GitHub shows beside the change            --report json           for other tools
+A line with i18n-ok and a reason in a comment is left out and counted.
+
 It reads files. Whether something is cut, falls back or is formatted rightly shows only in the running product; it is listed as not checked.
-Findings in code are signs: a person looks. Exit code: 0 nothing found, 1 found, 2 wrong call.
+Findings in code are signs: a person looks. Exit code: 0 nothing found (or nothing that blocks), 1 found, 2 wrong call.
 """
-import collections, json, pathlib, re, sys, unicodedata
+import collections, fnmatch, hashlib, json, pathlib, re, sys, unicodedata
+from html.parser import HTMLParser
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import qa_check as qa
 
-CODE = {".js", ".jsx", ".ts", ".tsx", ".vue", ".svelte", ".html", ".htm", ".swift", ".kt", ".java", ".dart", ".py", ".qml"}
+CODE = {".js", ".jsx", ".ts", ".tsx", ".vue", ".svelte", ".html", ".htm", ".swift", ".kt", ".java", ".dart", ".py", ".qml", ".xml", ".css", ".scss", ".less",
+        ".cpp", ".cc", ".cxx", ".h", ".hpp", ".m", ".mm"}
+AWAY = {"node_modules", "dist", "build", ".git", "Pods", ".dart_tool", ".next", "DerivedData"}
 TOKEN = re.compile(r"\{\{[^{}]*\}\}|\$\{[^{}]*\}|\{[^{}\s][^{}]*\}|%(?:\d+\$)?[-+ 0#]*\d*(?:\.\d+)?(?:l?l)?[a-zA-Z@%]|</?[A-Za-z][^<>]*>|&\w+;")
 ATTR = re.compile(r"""\b(?:placeholder|title|alt|aria-label|label)\s*=\s*(["'])((?:(?!\1).)*[^\W\d_]{2}(?:(?!\1).)*)\1""")
 MARKS = {"\u200e", "\u200f", "\u061c", "\u202a", "\u202b", "\u202c", "\u202d", "\u202e", "\u2066", "\u2067", "\u2068", "\u2069"}
 
 
-def lines_of(path):
+JS, WEB, STYLE, CPP = {".js", ".jsx", ".ts", ".tsx", ".vue", ".svelte"}, {".html", ".htm", ".vue", ".svelte", ".jsx", ".tsx"}, {".css", ".scss", ".less"}, {".cpp", ".cc", ".cxx", ".h", ".hpp"}
+WORD = r"(?:(?!\1).)*[^\W\d_]{2}(?:(?!\1).)*"                  # a text with two letters in a row, up to the quote that opened it
+Q = r"""(["'])(""" + WORD + r")\1"
+UI = r"(?:text|title|label|hint|message|placeholder|caption|description|name)"
+# (code, kinds of files, sign, what is said). The calls of one platform only: the general signs stand in code().
+PLATFORM = [
+    ("I18-01", {".xml"}, re.compile(r"""android:(?:text|hint|title|summary|label|contentDescription|dialogTitle|dialogMessage)=(["'])(?![@?])(""" + WORD + r")\1"), "a text in the layout: %s"),
+    ("I18-01", {".kt"}, re.compile(r"\b(?:Text|setText|setTitle|setMessage|makeText)\((?:\s*(?:text\s*=|\w+\s*,))?\s*" + Q), "a text in the code: %s"),
+    ("I18-01", {".java"}, re.compile(r"\b(?:setText|setTitle|setMessage|setHint|makeText)\((?:\s*\w+\s*,)?\s*" + Q), "a text in the code: %s"),
+    ("I18-01", {".swift"}, re.compile(r"(?:\.(?:text|title|placeholder|message|accessibilityLabel)\s*=|setTitle\(|UIAlertController\(title:|Text\(verbatim:)\s*" + Q), "a text that is not looked up: %s"),
+    ("I18-01", {".m", ".mm"}, re.compile(r"(?:\.(?:text|title|placeholder)\s*=|setTitle:)\s*@" + Q), "a text that is not looked up: %s"),
+    ("I18-01", {".dart"}, re.compile(r"(?:\bText\(|\b(?:labelText|hintText|helperText|errorText|tooltip|semanticLabel|semanticsLabel|label|title):)\s*(?:const\s+Text\(\s*)?" + Q), "a text in the code: %s"),
+    ("I18-01", {".qml"}, re.compile(r"\b(?:text|title|placeholderText|label|informativeText|Accessible\.name)\s*:\s*" + Q), "a text without qsTr: %s"),
+    ("I18-01", CPP, re.compile(r"\b(?:setText|setWindowTitle|setToolTip|setTitle|setPlaceholderText|setStatusTip|QLabel|QPushButton|QCheckBox|QAction)\(\s*" + Q), "a text without tr(): %s"),
+    ("I18-01", JS, re.compile(r"(?:\b(?:alert|confirm)\(|\.(?:textContent|innerText)\s*=|document\.title\s*=)\s*" + Q), "a text in the code: %s"),
+    ("I18-03", {".kt", ".dart", ".swift"}, re.compile(r"""==\s*1\)?\s*\??\s*(["'])[^"']*\1\s*(?:else|:)\s*["']()"""), "plural by hand. Languages have one to six forms: use the plural of the platform%s"),
+    ("I18-04", {".kt", ".java", ".swift", ".dart", ".qml"} | CPP, re.compile(r"""(?:SimpleDateFormat|ofPattern|DateFormat|dateFormat\s*=|formatDate(?:Time)?|toString|toLocale(?:Date|Time)?String)\s*\(?[^"'()]*(["'])((?=[^"']*[dMyHh])(?!yyyy-MM-dd)[dMyHhmsaEL .,:/\-]{3,})\1"""), "a fixed pattern for date or time: %s"),
+    ("I18-04", {".swift", ".kt", ".java"}, re.compile(r"""String(?:\.format)?\((?:format:\s*)?(["'])([^"']*%[\d.,]*[df][^"']*)\1"""), "a number by a pattern, without saying for which language: %s"),
+    ("I18-05", {".kt", ".swift", ".dart"} | CPP, re.compile(r"(\.(?:uppercase|uppercased|lowercased|lowercase|toUpper|toLower)\(())\)"), "capitals by code%s: wrong for Turkish i when the language is not the right one, without meaning for many scripts"),
+    ("I18-05", {".xml", ".qml"}, re.compile(r"""(textAllCaps=["']true|Font\.AllUppercase)()"""), "capitals by the style%s: without meaning for many scripts; longer text gets longer still"),
+    ("I18-06", {".xml"}, re.compile(r"""(android:(?:layout_)?(?:margin|padding|alignParent|to|align|constraint)\w*(?:Left|Right)(?:Of|_to\w+)?=|(?:gravity|textAlignment)=["'][^"']*\b(?:left|right)\b|app:layout_constraint(?:Left|Right)_)()"""), "left or right is fixed%s: use Start and End"),
+    ("I18-06", {".xml"}, re.compile(r"""(android:supportsRtl=["']false)()"""), "the whole app is kept from left to right%s"),
+    ("I18-06", {".dart"}, re.compile(r"\b(EdgeInsets\.(?:only|fromLTRB)\([^)]*(?:left|right)|Alignment\.(?:top|center|bottom)(?:Left|Right)|TextAlign\.(?:left|right)|Positioned\([^)]*(?:left|right)|BorderRadius\.only\([^)]*(?:Left|Right))()"), "left or right is fixed%s: use the Directional class, start and end"),
+    ("I18-06", {".swift", ".m", ".mm"}, re.compile(r"(\b(?:leftAnchor|rightAnchor)\b|\.textAlignment\s*=\s*(?:\.|NSTextAlignment)(?:left|right|Left|Right))()"), "left or right is fixed%s: leading, trailing, natural"),
+    ("I18-06", {".html", ".htm", ".vue", ".svelte", ".jsx", ".tsx"}, re.compile(r"""\bclass(?:Name)?=(["'])(?:(?!\1).)*?((?<![\w-])-?(?:[mp][lr]-[\w.\[]+|(?:left|right)-[\d\[]\S*|text-(?:left|right)|(?:float|rounded|border)-(?:l|r|left|right))(?![\w]))"""), "a class with left or right: %s. Use its start and end form"),
+    ("I18-06", STYLE | {".vue", ".svelte", ".html", ".htm"}, re.compile(r"(\bfloat:\s*(?:left|right)|\bborder-(?:top|bottom)-(?:left|right)-radius)()"), "left or right is fixed%s: inline-start and inline-end"),
+    ("I18-11", JS, re.compile(r"(\.(?:sort|toSorted)\(\s*())\)"), "sorted by code%s: Z before a, ä after z. Texts for people: a collator of the language"),
+    ("I18-11", JS | {".swift", ".dart", ".kt", ".java"}, re.compile(r"(\.%s\s*[<>]\s*[\w$.]+\.%s\b|sorted(?:By|With)?\s*\{\s*it\.%s\s*\}|\.%s\.compareTo\()()" % (UI, UI, UI, UI)), "texts compared by code%s: use the order of the language"),
+    ("I18-12", JS | {".java", ".kt", ".dart"}, re.compile(r"""(\.(?:slice|substr|substring|take)\((?:0,\s*)?[\w.]+\)\s*\}?\s*(?:\+\s*["'`]\s*)?(?:\.\.\.|\u2026))()"""), "a text is cut by code units%s: this splits emoji and letters with marks. Let the layout cut, or count graphemes"),
+    ("I18-13", JS, re.compile(r"""(new Date\(\s*["'`]\d{4}-\d\d-\d\d["'`]\s*\))()"""), "a date without a time is read as midnight UTC%s: west of Greenwich it shows the day before"),
+    ("I18-13", CODE - STYLE - {".xml"}, re.compile(r"([+-]\s*(?:\w+\s*\*\s*)?(?:24\s*\*\s*(?:60\s*\*\s*60|3600)|86_?400(?:_?000)?)\b)()"), "a day counted as 24 hours%s: wrong when the clock changes. Add days in the calendar of the zone"),
+    ("I18-14", {".html", ".htm"}, re.compile(r"(<html(?![^>]*\blang=)[^>]*>)()", re.I), "the page does not say its language%s"),
+    ("I18-14", {".jsx", ".tsx"}, re.compile(r"""<html[^>]*\blang=(["'])([\w-]+)\1"""), "the language of the page is fixed: %s"),
+    ("I18-15", CODE - STYLE - {".xml"}, re.compile(r"(\^\[(?:a-zA-Z|A-Za-z)(?![^\]]*(?:0-9|\\d|_))[^\]]*\][+*{])()"), "only the letters of English pass%s: names and words of other languages are refused"),
+]
+
+
+def lines_of(path, style=False):
     text = path.read_text(encoding="utf-8", errors="replace")
-    text = re.sub(r"(?s)<style\b.*?</style>|/\*.*?\*/|<!--.*?-->", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
+    away = r"(?s)/\*(?:(?!\*/|i18n-ok).)*\*/|<!--(?:(?!-->|i18n-ok).)*-->" + ("" if style else r"|<style\b.*?</style>")
+    text = re.sub(away, lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
     return text.split("\n")
 
 
-def code(paths):
+def code(paths, skip=(), passed=None):
+    """(signs, number of files). A line that somebody marked with i18n-ok goes to the list `passed` instead."""
     out = []
-    files = [f for p in paths for f in ([pathlib.Path(p)] if pathlib.Path(p).is_file() else sorted(pathlib.Path(p).rglob("*")))
-             if f.suffix.lower() in CODE and not {"node_modules", "dist", "build", ".git"} & set(f.parts)]
+    files = [f for p in paths for f in ([pathlib.Path(p)] if pathlib.Path(p).is_file() else sorted(x for x in pathlib.Path(p).rglob("*") if not AWAY & set(x.relative_to(p).parts)))
+             if f.suffix.lower() in CODE and not any(fnmatch.fnmatch(f.as_posix(), s) for s in skip)]
     for f in files:
-        script = False
-        for n, line in enumerate(lines_of(f), 1):
-            say = lambda c, t: out.append({"code": c, "where": "%s:%d" % (f, n), "text": t})
+        script, kind = False, f.suffix.lower()
+        if kind == ".xml" and not re.search(r"xmlns:android|<manifest", f.read_text(encoding="utf-8", errors="replace")):
+            continue                                          # not a layout or manifest: files with texts are read by `texts` or l10n_files.py
+        rows = lines_of(f, kind in STYLE)
+        for n, line in enumerate(rows, 1):
+            start = len(out)
+            if "i18n-ok" in line:
+                if passed is not None:
+                    passed.append("%s:%d" % (f, n))
+                continue
+            say = lambda c, t: out.append({"code": c, "where": "%s:%d" % (f, n), "text": t, "file": f.as_posix(), "line": n, "source": line.strip()})
             if "<script" in line:
                 script = True
-            bare = re.sub(r"^\s*(//|#).*", "", line)
+            bare = re.sub(r"^\s*(//|#).*" if kind == ".py" else r"^\s*//.*", "", line)
             markup = f.suffix.lower() in (".html", ".htm", ".vue", ".svelte", ".jsx", ".tsx")
             if markup and not (script and f.suffix.lower() in (".html", ".htm", ".vue", ".svelte")):
                 for t in re.findall(r">([^<>{}]*[^\W\d_]{2}[^<>{}]*)<", bare):
                     if not re.search(r"=>|&&|\|\|", t):
                         say("I18-01", "a text stands in the code: %s" % t.strip()[:60])
+                alone, before, after = bare.strip(), next((x.strip() for x in reversed(rows[:n - 1]) if x.strip()), ""), next((x.strip() for x in rows[n:] if x.strip()), "")
+                if re.match(r"[^\W\d_]", alone) and re.search(r"[^\W\d_]{2}", alone) and not re.search(r"[<>{}=;]", alone) and re.search(r"(?<![=\-])>$", before) and after.startswith("<"):
+                    say("I18-01", "a text stands in the code: %s" % alone[:60])                       # a text on a line of its own, between two tags
                 for _, t in ATTR.findall(bare):
                     say("I18-01", "a text in an attribute: %s" % t[:60])
             for m in re.finditer(r"""(?:["'`][^"'`]*[^\W\d_]{2}[^"'`]*\s["'`]\s*\+\s*[\w(])|(?:[\w)]\s*\+\s*["'`]\s[^"'`]*[^\W\d_]{2})""", bare):
                 say("I18-02", "a sentence is put together: %s. Other languages have another order" % m.group(0)[:60])
             if re.search(r"""\bt\([^)]*\)\s*\+\s*(?:["'`]|\bt\()""", bare):
                 say("I18-02", "translated pieces are put together")
-            if re.search(r"""[=!]==?\s*1\s*\?\s*["'`][^"'`]*["'`]\s*:\s*["'`]""", bare) or re.search(r"\(s\)", bare) and re.search(r"[\"'`>]", bare):
+            if re.search(r"""[=!]==?\s*1\s*\?\s*["'`][^"'`]*["'`]\s*:\s*["'`]""", bare) or re.search(r"\(s\)", bare) and "%n" not in bare and re.search(r"[\"'`>]", bare):
                 say("I18-03", "plural by hand. Languages have one to six forms: ICU plural")
             if re.search(r"""\.toFixed\(\d\)|format\(\s*["'](?:MM|DD|dd|yyyy|YYYY)[^"']*["']|strftime\(|["'][dDMmyY]{1,4}[/.][dDMmyY]{1,4}[/.][dDMmyY]{2,4}["']""", bare):
                 say("I18-04", "a fixed form for number or date: use the format of the language")
-            if re.search(r"""(?:["'`>]\s*[$€£]\s*["'`]?\s*\+?\s*[\w{$])""", bare) and "$ {" not in bare and not re.search(r"`[^`]*\$\{", bare):
+            if re.search(r"""(?:["'`>]\s*[%s]\s*["'`]?\s*\+?\s*[\w{$])""" % ("€£" if kind in (".dart", ".kt") else "$€£"), bare) and "$ {" not in bare and not re.search(r"`[^`]*\$\{", bare):
                 say("I18-04", "a currency sign beside a value: place and sign differ")
             if re.search(r"\.to(?:Upper|Lower)Case\(\)|text-transform:\s*uppercase", bare):
                 say("I18-05", "capitals by code: wrong for Turkish i, German ß, without meaning for many scripts")
@@ -1535,7 +1597,17 @@ def code(paths):
                 say("I18-06", "left or right is fixed: start and end follow the direction")
             if re.search(r"\bdirection:\s*(?:rtl|ltr)", bare):
                 say("I18-06", "the direction is fixed in the style: it belongs to the language (dir)")
-    return out, len(files)
+            told = {x["code"] for x in out[start:]} - {"I18-01"}                               # said once for a line, except texts
+            for c, kinds, sign, words in PLATFORM:
+                if kind in kinds and c not in told:
+                    for t in dict.fromkeys(m.group(2).strip() for m in sign.finditer(bare)):
+                        say(c, words % t[:60])
+    seen, one = set(), []
+    for x in out:                                             # two rules may see the same thing
+        if (x["code"], x["where"], x["text"]) not in seen:
+            seen.add((x["code"], x["where"], x["text"]))
+            one.append(x)
+    return one, len(files)
 
 
 def flat(data, at=""):
@@ -1575,7 +1647,39 @@ def branches(text):
     return names | set(re.findall(r"</?[A-Za-z][^<>]*>", text))
 
 
-def texts(source, target):
+FORM = re.compile(r"_(zero|one|two|few|many|other)$")
+TAG = re.compile(r"[a-z]{2,3}(?:[-_][A-Z][a-z]{3})?(?:[-_](?:[A-Z]{2}|\d{3}))?")
+
+
+def locale_of(path, data):
+    """The language of a file: what it says itself (@@locale), else its name (de.json, app_de.arb, de/common.json). None if neither does."""
+    path = pathlib.Path(path)
+    for name in [data.get("@@locale", ""), path.stem] + [m.group(0) for m in [re.search(r"(?<=[_.-])%s$" % TAG.pattern, path.stem)] if m] + [path.parent.name]:
+        if TAG.fullmatch(name) and re.split("[-_]", name)[0] in qa.CARDINAL:
+            return name.replace("_", "-")
+    return None
+
+
+def forms_of(locale):
+    """The plural forms that texts of this language need, and those that may be there. None: not known."""
+    lang = locale.split("-")[0].lower() if locale else None
+    if lang not in qa.CARDINAL:
+        return None
+    need = qa.CARDINAL[lang] | {"other"}
+    return need, need | {"zero"} | ({"many"} if lang in qa.MANY_OPTIONAL else set())
+
+
+def families(texts_):
+    """{key without its ending: {form: text}} for keys such as cart_one, cart_other. A family has the form other."""
+    out = collections.defaultdict(dict)
+    for k, v in texts_.items():
+        m = FORM.search(k)
+        if m:
+            out[k[:m.start()]][m.group(1)] = v
+    return {k: v for k, v in out.items() if "other" in v and len(v) > 1 or "other" in v and re.search(r"\{\{\s*count", v["other"])}
+
+
+def texts(source, target, locale=None):
     raw = pathlib.Path(target).read_bytes()
     out = []
     say = lambda c, w, t: out.append({"code": c, "where": w, "text": t})
@@ -1586,6 +1690,28 @@ def texts(source, target):
     except UnicodeDecodeError:
         return [{"code": "I18-07", "where": target, "text": "is not UTF-8"}]
     a = flat(json.loads(pathlib.Path(source).read_text(encoding="utf-8-sig"), object_pairs_hook=once))
+    locale = locale or locale_of(target, b)
+    a, b = ({k: v for k, v in x.items() if not k.startswith("@")} for x in (a, b))         # ARB: what stands under @ is about a text
+    forms, plural = forms_of(locale), families(a)
+    for k, given in plural.items():                                                        # i18next and others: one key for each form
+        mine = {f: b.pop(k + "_" + f) for f in ("zero", "one", "two", "few", "many", "other") if k + "_" + f in b}
+        for f in given:
+            a.pop(k + "_" + f)
+        if not mine:
+            say("I18-08", k, "is missing in all its plural forms: the product will fall back or show the key")
+            continue
+        if forms and not re.search(r"_ordinal$", k):
+            if forms[0] - set(mine):
+                say("I18-16", k, "plural forms missing for %s: %s" % (locale, ", ".join(sorted(forms[0] - set(mine)))))
+            if set(mine) - forms[1]:
+                say("I18-16", k, "plural forms that %s never uses: %s" % (locale, ", ".join(sorted(set(mine) - forms[1]))))
+        want = set(TOKEN.findall(given["other"]))
+        for f, y in mine.items():
+            lost, more = want - set(TOKEN.findall(y)), set(TOKEN.findall(y)) - want
+            if more or {x for x in lost if not (f in ("zero", "one", "two") and re.search(r"count", x))}:
+                say("I18-10", k + "_" + f, "variables or tags differ from the source: %s" % sorted(more | lost))
+            if not unicodedata.is_normalized("NFC", y):
+                say("I18-07", k + "_" + f, "letters are taken apart (not NFC): search and comparison fail")
     for k in a:
         if k not in b:
             say("I18-08", k, "is missing: the product will fall back or show the key")
@@ -1612,6 +1738,9 @@ def texts(source, target):
                 say("I18-10", k, "variables differ in a message with plural or choice: %s / %s" % (sorted(branches(x)), sorted(branches(y))))
             elif len(re.findall(r"(?<![\w=#])other\s*\{", y)) < len(qa.ICU.findall(y)):
                 say("I18-10", k, "the branch other is missing")
+            elif forms:
+                for words in qa._check_plurals(y, locale):
+                    say("I18-16", k, words[0].lower() + words[1:])
             continue
         p, q = TOKEN.findall(x), TOKEN.findall(y)
         if collections.Counter(p) != collections.Counter(q):
@@ -1622,43 +1751,232 @@ def texts(source, target):
 
 
 ACCENT = str.maketrans("aAcCdDeEiInNoOsSuUyYzZ", "åÅçÇđĐéÉîÎñÑöÖšŠûÛýÝžŽ")
+LONGER = "one two three four five six " * 9
+
+
+def close_of(text, i):
+    """The place of the brace that closes the one at i, or -1."""
+    depth = 0
+    for j in range(i, len(text)):
+        depth += (text[j] == "{") - (text[j] == "}")
+        if not depth:
+            return j
+    return -1
+
+
+def accents(text):
+    """Letters of the texts changed; variables, tags and the words that steer a message with plural or choice kept."""
+    out, i = "", 0
+    while i < len(text):
+        m = qa.ICU.match(text, i)
+        end = close_of(text, i) if m else -1
+        if end > 0:
+            out += m.group(0)
+            i = m.end()
+            while i < end:                                                                 # name of a branch, then its text
+                if text[i] == "{":
+                    stop = close_of(text, i)
+                    out += "{" + accents(text[i + 1:stop]) + "}"
+                    i = stop + 1
+                else:
+                    out += text[i]
+                    i += 1
+            continue
+        m = TOKEN.match(text, i)
+        out += m.group(0) if m else text[i].translate(ACCENT)
+        i = m.end() if m else i + 1
+    return out
 
 
 def pseudo(text, rtl=False):
-    parts, last, out = [], 0, ""
-    for m in TOKEN.finditer(text):
-        parts += [(text[last:m.start()], False), (m.group(0), True)]
-        last = m.end()
-    parts.append((text[last:], False))
-    out = "".join(t if keep else t.translate(ACCENT) for t, keep in parts)
-    more = max(1, round(len(re.sub(TOKEN, "", text)) * (0.8 if len(text) < 12 else 0.4)))
-    out = "[" + out + " " + ("ẞ̂one two three four five six "[1:] * 9)[:more].strip().replace("\u0302", "") + "]"
+    seen = re.sub(TOKEN, "", text)
+    more = max(1, round(len(seen) * (0.8 if len(seen) < 12 else 0.4)))
+    out = "[" + accents(text) + " " + LONGER[:more].strip() + "]"
     return "\u2067" + out + "\u2069" if rtl else out
+
+
+REGION = re.compile(r"[a-z]{2}(?:-[A-Z][a-z]{3})?(?:-[A-Z]{2})?", re.I)
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.lang, self.links, self.canonical, self.html = None, [], None, False
+
+    def handle_starttag(self, tag, attrs):
+        a = {k: v or "" for k, v in attrs}
+        if tag == "html":
+            self.html, self.lang = True, a.get("lang", "").strip() or None
+        if tag == "link" and "hreflang" in a and "alternate" in a.get("rel", "").lower().split():
+            self.links.append((a["hreflang"].strip(), a.get("href", "").strip()))
+        if tag == "link" and "canonical" in a.get("rel", "").lower().split():
+            self.canonical = a.get("href", "").strip()
+
+
+FULL = re.compile(r"https?://", re.I)
+
+
+def full(base, u):
+    """The whole address of a link that stands on the first page of base. Text only, nothing is opened."""
+    if FULL.match(u):
+        return u
+    if u.startswith("//"):
+        return base.split(":")[0] + ":" + u
+    return "/".join(base.split("/")[:3]) + u if u.startswith("/") else base + (u[2:] if u.startswith("./") else u)
+
+
+def pages(folder, base):
+    """Signs in built pages. The rules for hreflang are those of Google Search Central, "Localized versions of your page"."""
+    root, out, seen = pathlib.Path(folder), [], {}
+    if not FULL.match(base) or not root.is_dir():
+        raise ValueError("a folder with built pages and --base https://... are needed")
+    base = base.rstrip("/") + "/"
+    same = lambda u: re.sub(r"(?:/index\.html?|/|\.html?)$", "", full(base, u).split("#")[0])
+    for f in sorted(root.rglob("*.htm*")):
+        p = Page()
+        p.feed(f.read_text(encoding="utf-8", errors="replace"))
+        if p.html:
+            seen[same(f.relative_to(root).as_posix() if f.stem != "index" or f.parent != root else "")] = (f, p)
+    for url, (f, p) in seen.items():
+        say = lambda t: out.append({"code": "I18-14", "where": f.as_posix(), "text": t, "file": f.as_posix(), "line": 1, "source": t})
+        if not p.lang:
+            say("the page does not say its language (html lang)")
+        codes = [c.lower() for c, _ in p.links]
+        for c in sorted({c for c in codes if codes.count(c) > 1}):
+            say("two links for the language %s" % c)
+        for c, href in p.links:
+            if c.lower() != "x-default" and (not REGION.fullmatch(c) or c.lower().split("-")[-1] in ("uk", "eu", "un") and "-" in c):
+                say("hreflang %s is not read by search engines: language of two letters, then script or country (en-GB, zh-Hant)" % c)
+            if not FULL.match(href):
+                say("the link for %s has no full address: %s" % (c, href[:80]))
+            other = seen.get(same(href))
+            if other and other[1] is not p and url not in {same(h) for _, h in other[1].links}:
+                say("%s does not link back: search engines ignore both links" % href[:80])
+        if p.links and url not in {same(h) for _, h in p.links}:
+            say("the page is not among its own language links")
+        if p.links and p.canonical and same(p.canonical) != url and same(p.canonical) in {same(h) for _, h in p.links}:
+            say("canonical points to another language: this version may not be shown in search")
+        own = [c for c, h in p.links if same(h) == url and c.lower() != "x-default"]
+        if p.lang and own and not any(c.split("-")[0].lower() == p.lang.split("-")[0].lower() for c in own):
+            say("the page says it is %s, its link says %s" % (p.lang, own[0]))
+    return out, len(seen)
+
+
+def mark(f):
+    """What a sign is known by: code, file and the line itself, not its number, so that lines added above change nothing."""
+    return "%s|%s|%s" % (f["code"], f["file"], hashlib.sha256(re.sub(r"\s+", " ", f["source"]).encode()).hexdigest()[:16])
+
+
+def known(path):
+    data = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or not isinstance(data.get("signs"), dict):
+        raise ValueError("%s is no file of known signs: make one with --write" % path)
+    return collections.Counter(data["signs"])
+
+
+def report(found, style):
+    if style == "json":
+        print(json.dumps([{k: v for k, v in f.items() if k != "source"} for f in found], ensure_ascii=False, indent=1))
+        return
+    esc = lambda s, more="": "".join("%%%02X" % ord(c) if c in "%\r\n" + more else c for c in str(s))
+    for f in found:
+        if style == "github":
+            place = "file=%s,line=%d," % (esc(f["file"], ":,"), f["line"]) if "file" in f else ""
+            print("::%s %stitle=%s::%s" % ("error" if f.get("blocks") else "warning", place, f["code"], esc(f["text"] if place else f["where"] + ": " + f["text"])))
+        else:
+            print("%s  %s: %s" % (f["code"], f["where"], f["text"]))
+
+
+def options(argv):
+    """(what stands alone, {option: value})"""
+    one, many, flags, alone = {}, [], set(), []
+    todo = list(argv)
+    while todo:
+        x = todo.pop(0)
+        if x in ("--rtl", "--write"):
+            flags.add(x[2:])
+        elif x in ("--baseline", "--block", "--report", "--locale", "--base", "--out", "--skip"):
+            if not todo:
+                raise ValueError("%s needs a value" % x)
+            many.append(todo.pop(0)) if x == "--skip" else one.__setitem__(x[2:], todo.pop(0))
+        elif x.startswith("--"):
+            raise ValueError("%s is not known" % x)
+        else:
+            alone.append(x)
+    if one.get("report", "text") not in ("text", "github", "json"):
+        raise ValueError("--report takes text, github or json")
+    if "write" in flags and "baseline" not in one:
+        raise ValueError("--write needs --baseline <file>")
+    return alone, one, many, flags
 
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     try:
-        if argv[:1] == ["code"] and len(argv) > 1:
-            found, n = code(argv[1:])
+        alone, opt, skip, flags = options(argv)
+        style, notes, passed = opt.get("report", "text"), [], []
+        if alone[:1] == ["code"] and len(alone) > 1:
+            for p in alone[1:]:
+                if not pathlib.Path(p).exists():
+                    raise ValueError("%s is not there" % p)
+            found, n = code(alone[1:], skip, passed)
             if not n:
                 raise ValueError("no source file found")
             not_ = "in %d files. NOT CHECKED, because it needs the running product: text that is cut, fallback, real formats, right to left" % n
-        elif argv[:1] == ["texts"] and len(argv) == 3:
-            found, not_ = texts(argv[1], argv[2]), "in the text file. NOT CHECKED: glyphs of the font, length on the screen, what the product does with a missing key"
-        elif argv[:1] == ["pseudo"] and "--out" in argv:
-            data = json.loads(pathlib.Path(argv[1]).read_text(encoding="utf-8-sig"))
-            walk = lambda d: {k: walk(v) for k, v in d.items()} if isinstance(d, dict) else pseudo(d, "--rtl" in argv) if isinstance(d, str) else d
-            pathlib.Path(argv[argv.index("--out") + 1]).write_text(json.dumps(walk(data), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            if passed:
+                notes.append("%d lines are marked i18n-ok and left out" % len(passed))
+        elif alone[:1] == ["texts"] and len(alone) == 3:
+            found, not_ = texts(alone[1], alone[2], opt.get("locale")), "in the text file. NOT CHECKED: glyphs of the font, length on the screen, what the product does with a missing key"
+            lang = opt.get("locale") or locale_of(alone[2], flat(json.loads(pathlib.Path(alone[2]).read_text(encoding="utf-8-sig"))))
+            if not forms_of(lang):
+                notes.append("plural forms NOT CHECKED: the language of the file is not known here. Name it with --locale")
+        elif alone[:1] == ["pages"] and len(alone) == 2:
+            found, n = pages(alone[1], opt.get("base", ""))
+            if not n:
+                raise ValueError("no page found")
+            not_ = "in %d pages. NOT CHECKED: language links in a sitemap or in HTTP headers, pages outside this folder, what the server sends to whom" % n
+        elif alone[:1] == ["pseudo"] and len(alone) == 2 and "out" in opt:
+            data = json.loads(pathlib.Path(alone[1]).read_text(encoding="utf-8-sig"))
+            walk = lambda d: {k: v if k.startswith("@") else walk(v) for k, v in d.items()} if isinstance(d, dict) else [walk(x) for x in d] if isinstance(d, list) else pseudo(d, "rtl" in flags) if isinstance(d, str) else d
+            data = walk(data)
+            if "@@locale" in data:
+                data["@@locale"] = "ar_XB" if "rtl" in flags else "en_XA"
+            pathlib.Path(opt["out"]).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             print("written. Load it in the product: text without brackets is fixed in the code, a missing bracket at the end is cut text")
             return 0
         else:
             print(__doc__)
             return 2
+        if "baseline" in opt:
+            if alone[0] != "code":
+                raise ValueError("--baseline goes with code")
+            now = collections.Counter(mark(f) for f in found)
+            if "write" in flags:
+                pathlib.Path(opt["baseline"]).write_text(json.dumps({"about": "Known signs of i18n_check.py, by code, file and line of text. Read before committing. New signs fail the check; repair old ones and write again.",
+                                                                     "signs": dict(sorted(now.items()))}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                print("%d signs kept as known in %s. Read them: a real fault among them stays hidden from now on" % (len(found), opt["baseline"]))
+                return 0
+            old = known(opt["baseline"])
+            left, new = collections.Counter(old), []
+            for f in found:
+                if left[mark(f)] > 0:
+                    left[mark(f)] -= 1
+                else:
+                    new.append(f)
+            notes.append("%d known signs not shown" % (len(found) - len(new)))
+            if sum(left.values()):
+                notes.append("%d known signs are gone: write the file again, so that they cannot come back" % sum(left.values()))
+            found = new
+        block = {c.strip() for c in opt["block"].split(",")} if "block" in opt else None
+        if block and [c for c in block if not re.fullmatch(r"I18-\d\d", c)]:
+            raise ValueError("--block takes codes such as I18-01,I18-10")
         for f in found:
-            print("%s  %s: %s" % (f["code"], f["where"], f["text"]))
-        print("%d signs %s" % (len(found), not_))
-        return 1 if found else 0
+            f["blocks"] = block is None or f["code"] in block
+        report(found, style)
+        stops = sum(f["blocks"] for f in found)
+        end = "%d signs%s %s" % (len(found), ", %d of them block," % stops if block is not None else "", not_)
+        print("\n".join([end] + notes), file=sys.stderr if style == "json" else sys.stdout)
+        return 1 if stops else 0
     except (OSError, ValueError) as err:
         print("stopped: %s" % err)
         return 2

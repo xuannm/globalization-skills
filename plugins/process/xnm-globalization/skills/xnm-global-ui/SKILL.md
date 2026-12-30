@@ -1,6 +1,6 @@
 ---
 name: xnm-global-ui
-description: "Design or review screens so that they work in many languages and markets before anything is translated: room for longer text, right to left, scripts and fonts, digits, dates, units, names, addresses, language choice, pictures and symbols. For any display, app or web page. Use for make this screen ready for Arabic and German, how much room does this button need, mirror this layout, review our components for other languages, a brief for designers. Not for measuring finished translations in the design (use xnm-visual-qa), faults in source code (use xnm-i18n-readiness), or choosing markets (use xnm-market-profile)."
+description: "Design or review screens so that they work in many languages and markets before anything is translated: room for longer text, right to left, scripts and fonts, digits, dates, units, names, addresses, language choice, pictures and symbols. For any display, app or web page. Use for make this screen ready for Arabic and German, how much room does this button need, mirror this layout, review our components for other languages, a brief for designers. Not for measuring finished translations in the design (use xnm-visual-qa), faults in source code (use xnm-i18n-readiness), repairing the code (use xnm-i18n-engineering), or choosing markets (use xnm-market-profile)."
 ---
 
 # Globalization · xnm-global-ui
