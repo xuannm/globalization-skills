@@ -1,6 +1,6 @@
 ---
 name: xnm-competitor-benchmark
-description: "Research which words brands use for a concept in their official texts, per market. Use before choosing terminology or when asked what competitors call something. Not for benchmarking features, flows or screens, and not for setting the terms of a project (use xnm-terminology-manager)."
+description: "Research which words brands use for a concept in their official texts, per market. Use before choosing terminology or when asked what competitors call something. Not for benchmarking features, flows or screens, and not for setting the terms of a project (xnm-terminology-manager)."
 user-invocable: false
 ---
 

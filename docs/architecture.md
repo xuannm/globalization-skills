@@ -28,6 +28,13 @@ flowchart TD
 
 Shared rules stand once in `sources/` and are copied into every skill that needs them, so that a skill works as a folder of its own.
 
+## What is read, and when
+Everything an assistant reads for a job takes room from the job itself. So it reads in layers, each only when the one before calls for it: the descriptions in every conversation, a `SKILL.md` when the skill runs, a document in `references/` when a line of the skill asks for it. Scripts are run, not read.
+
+- A question gets an answer without a skill. A request that one skill clearly fits goes to that skill and past `xnm-glob`. A specialist does not route again.
+- The depth follows the user's word, otherwise the size and the risk of the texts. Room is never a reason for less depth.
+- Moved into a reference is only what some jobs need. An expert rule, a limit with its source, an exception and a rule for safety, law, money or privacy are never cut to save room; the line that says when a document is needed stands in the skill.
+
 ## The life of project data
 ```mermaid
 flowchart TD

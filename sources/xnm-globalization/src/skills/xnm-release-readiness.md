@@ -1,6 +1,6 @@
 ---
 name: xnm-release-readiness
-description: "Report where a translation project stands before release. Use for 'are we ready', 'what is blocking', 'show the history of this ID', or 'run demo'. It reports and never authorizes a release; it does not translate or fix anything (use xnm-translation). Whether the product itself can take another language: xnm-i18n-readiness. What is left before a market opens: xnm-market-launch."
+description: "Report where a translation project stands before release. Use for 'are we ready', 'what is blocking', 'show the history of this ID', or 'run demo'. It reports and never authorizes a release; it does not translate or fix anything (xnm-translation). Whether the product itself can take another language: xnm-i18n-readiness. What is left before a market opens: xnm-market-launch."
 user-invocable: false
 ---
 

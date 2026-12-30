@@ -1,6 +1,6 @@
 ---
 name: xnm-consistency-checker
-description: "Find where the same concept, action or state is worded or behaves differently across screens, channels and markets. Use for are we consistent, before a release, or after copy from several teams is merged. Not for one translation against its source (use xnm-translation-qa) building the glossary (use xnm-terminology-manager) or deciding the name of a feature (use xnm-feature-naming)."
+description: "Find where the same concept, action or state is worded or behaves differently across screens, channels and markets. Use for are we consistent, before a release, or after copy from several teams is merged. Not for one translation against its source (xnm-translation-qa), building the glossary (xnm-terminology-manager) or deciding the name of a feature (xnm-feature-naming)."
 user-invocable: false
 ---
 

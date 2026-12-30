@@ -1,6 +1,6 @@
 ---
 name: xnm-context-builder
-description: "Join the strings of a project with their spreadsheet rows, flows, UI positions and specs into one Context table, and audit it. Use at the start of a project, when strings lack context or IDs, or before translation. Also checks the wording of the source before translation: texts with two readings, unclear variables, pieces of sentences. Not for translating (use xnm-translation) or checking a finished translation (use xnm-translation-qa)."
+description: "Join the strings of a project with their spreadsheet rows, flows, UI positions and specs into one Context table, and audit it; also checks the source wording before translation: two readings, unclear variables, pieces of sentences. Use at the start of a project, when strings lack context or IDs, or before translation. Not for translating (xnm-translation) or checking a finished translation (xnm-translation-qa)."
 user-invocable: false
 ---
 

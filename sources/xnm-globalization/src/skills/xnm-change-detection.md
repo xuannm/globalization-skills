@@ -1,6 +1,6 @@
 ---
 name: xnm-change-detection
-description: "Compare two versions of Figma files, functional specs, glossaries, copy or translation files and work out what must be retranslated and retested. Use after a new design or spec drop, or for 'what changed' and 'what do we need to redo'. Not for judging the quality of the new text (use xnm-translation-qa)."
+description: "Compare two versions of Figma files, functional specs, glossaries, copy or translation files and work out what must be retranslated and retested. Use after a new design or spec drop, or for 'what changed' and 'what do we need to redo'. Not for judging the quality of the new text (xnm-translation-qa)."
 user-invocable: false
 ---
 

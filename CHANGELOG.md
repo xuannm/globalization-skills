@@ -2,6 +2,16 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
+## 1.5.0 (2026-12-30)
+
+The library reads less for the same work, and chooses how carefully by the size and the risk of the texts.
+
+- **Care that fits:** without a word about it, ordinary texts now get what their risk asks for (`--mode standard`: a label is translated and reviewed, a message with consequences is also translated back without the source). `--mode high`, with every check for every text, is still taken for warnings, safety, health, law, money, consent, personal data, a first release in a language, pages for customers, a store listing and a release. Until now everything unsaid was `high`. What a project or a user asks for is never lowered, nor is a text of the highest risk for a wish to be quick. Without the option the script still starts with `high`.
+- **The shortest way first:** a question gets an answer without a skill, a request that one skill clearly fits goes straight to it, and a few harmless texts take the short route and stay a draft.
+- **Less to read, the same rules:** `xnm-glob`, the ground rules and the descriptions are shorter. Each skill lists only the documents that its text does not name already; `references/files.md` says what each document and script holds.
+- **Measured:** the instructions for one check or a few labels are down by a quarter to 60 %, for a whole file by 17 %. These are counts of the texts that are read; whether translations changed was not measured with a model for this release.
+- **Names** of skills, commands, files and columns stay.
+
 ## 1.4.0 (2026-12-30)
 
 A thin larger job now gets research and a proposal first, and only then the few questions that are left.

@@ -1,6 +1,6 @@
 ---
 name: xnm-visual-qa
-description: "Check in Figma whether real text fits its container for each locale, state and size; it changes no wording. Also makes a page, one HTML file, on which a designer sees every screen beside the original in each language, with doubtful and overflowing texts marked and versions to choose from. Use for does the text fit and layout audits of localised screens. Not for whether a translation is correct (use xnm-translation-qa), design rules before anything is translated (use xnm-global-ui), texts fixed in the code (use xnm-i18n-readiness) or a spreadsheet-wide audit of missing strings (use xnm-translation-check)."
+description: "Check in Figma whether real text fits its container for each locale, state and size; it changes no wording. Also makes one HTML page on which a designer sees every screen beside the original in each language, with doubtful and overflowing texts marked and versions to choose from. Use for does the text fit and layout audits of localised screens. Not for whether a translation is correct (xnm-translation-qa), design rules before anything is translated (xnm-global-ui), texts fixed in the code (xnm-i18n-readiness) or a spreadsheet-wide audit of missing strings (xnm-translation-check)."
 user-invocable: false
 ---
 

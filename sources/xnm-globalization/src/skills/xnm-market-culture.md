@@ -1,6 +1,6 @@
 ---
 name: xnm-market-culture
-description: "Judge how well a product fits the culture of a market: formality, trust, density, symbols, people in pictures, paying, directness. Tells facts, conventions, assumptions and stereotypes apart and turns what holds into decisions on UX, UI, content and behaviour. Use for does our app fit Indonesia, how do people in Japan judge a shop, is this picture right for the Gulf, is this claim a cliché. Not for official facts such as currency (use xnm-market-profile), what of a given screen changes by market or a brief (use xnm-global-ui), or testing translated texts with readers (use xnm-reader-test)."
+description: "Judge how well a product fits the culture of a market: formality, trust, density, symbols, people in pictures, paying, directness. Tells facts, conventions, assumptions and stereotypes apart and turns what holds into decisions on UX, UI, content and behaviour. Use for does our app fit Indonesia, how do people in Japan judge a shop, is this picture right for the Gulf, is this claim a cliché. Not for official facts such as currency (xnm-market-profile), what of a given screen changes by market or a brief (xnm-global-ui), or testing translated texts with readers (xnm-reader-test)."
 user-invocable: false
 ---
 

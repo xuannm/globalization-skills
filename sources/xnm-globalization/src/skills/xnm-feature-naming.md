@@ -1,6 +1,6 @@
 ---
 name: xnm-feature-naming
-description: "Give one feature one name everywhere: on the product, in the app, the website, the manual, the store, support and voice, for each language and market. Decides with the team whether a name is kept, translated or made anew, looks for risks of a name, and keeps a register of names. Use for what do we call this feature in Germany and Thailand, may we keep the English name, our app and our manual use different names, list all our feature names. Not for finding differences in finished texts (use xnm-consistency-checker), ordinary terms (use xnm-terminology-manager) or what other brands say (use xnm-competitor-benchmark)."
+description: "Give one feature one name everywhere: product, app, website, manual, store, support and voice, for each language and market. Decides with the team whether a name is kept, translated or made anew, looks for its risks, and keeps a register. Use for what do we call this feature in Germany and Thailand, may we keep the English name, our app and manual use different names, list all our feature names. Not for finding differences in finished texts (xnm-consistency-checker), ordinary terms (xnm-terminology-manager) or what other brands say (xnm-competitor-benchmark)."
 user-invocable: false
 ---
 

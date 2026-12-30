@@ -29,7 +29,7 @@ NEEDS = {
     "xnm-global-ui": ["globalization-ui.md", "market-design.md", "market-culture.md", "culture-decisions.md", "globalization.md", "markets.json", "scripts:l10n_market,project_book,l10n_culture"],
     "xnm-feature-naming": ["scripts:l10n_impact,qa_check,project_book,l10n_signs"],
     "xnm-market-launch": ["market-launch.md", "globalization-readiness.md", "markets.json", "store-limits.json", "scripts:l10n_market,store_check,project_book"],
-    "xnm-glob": ["discovery.md", "guiding.md", "handoff.md", "parameters.md", "together.md", "scripts:together,test_together"],
+    "xnm-glob": ["cases.md", "discovery.md", "guiding.md", "guiding-example.md", "where-a-project-stands.md", "handoff.md", "parameters.md", "together.md", "scripts:together,test_together"],
     "xnm-context-builder": ["channels.md", "rounds.md", "source-check.md", "scripts:context_check,source_check,l10n_evidence,figma_context,figma_context.js"],
     "xnm-competitor-benchmark": ["sources.md"],
     "xnm-terminology-manager": ["channels.md", "globalization.md", "lessons.md", "locales", "scripts:l10n_memory,l10n_project,qa_check,project_book,l10n_impact,l10n_signs"],
@@ -64,6 +64,9 @@ ABOUT = {
     "figma-fit.md": "which languages to look at, and how to measure fit in Figma.",
     "together.md": "working with other installed libraries: seeing what is there, dividing, handing over, one answer. Read when a part belongs to another entry skill or comes from one.",
     "guiding.md": "leading somebody who brings only an intention: easy questions, the way, each step, one table at the end. Read before the first questions of a larger job.",
+    "guiding-example.md": "one whole round, from a wish to a way.",
+    "cases.md": "several goals, a request with two readings, something missing, the usual next step.",
+    "where-a-project-stands.md": "from the files that are there to exactly one next step.",
     "discovery.md": "how a list, a search, examples, setup and status are answered.",
     "parameters.md": "what a request can carry (languages in any form, project, check, output) and what is known about a language. Read at the start of a job.",
     "delivery.md": "what stays untranslated, texts that belong together, files for developers, what a change reaches, large jobs.",
@@ -155,7 +158,7 @@ def build():
         body = src[len(fm):].strip()
         out = DIST / "skills" / name
         (out / "references").mkdir(parents=True)
-        listing = []
+        listing, scripts = [], []
         for it in BASE + extra:
             if it.startswith("scripts:"):
                 (out / "scripts").mkdir()
@@ -163,7 +166,7 @@ def build():
                     file_ = name_ if name_.endswith(".js") else name_ + ".py"
                     shutil.copy(SRC / "scripts" / file_, out / "scripts" / file_)
                     if not name_.startswith("test_"):              # tests are for whoever changes a script, not for a job
-                        listing.append("- " + SCRIPTS[name_])
+                        scripts.append("- " + SCRIPTS[name_])
                 continue
             p = ROOT.parent.parent / "contracts" if it == "contracts" else SRC / "refs" / it
             if p.is_dir():
@@ -172,9 +175,15 @@ def build():
             else:
                 shutil.copy(p, out / "references" / it)
                 listing.append("- `references/%s`: %s" % (it, ABOUT[it]))
-        text = ("%s\n# Globalization · %s\n\n%s\n\n%s\n\n## Documents bundled with this skill\n"
-                "Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass.\n%s\n\n---\n\n%s\n"
-                % (fm, name, body, contract, "\n".join(listing), CREDIT))
+        title = "" if re.search(r"(?m)^# Globalization", body) else "# Globalization · %s\n\n" % name
+        text = "%s\n%s%s\n\n%s\n\n## Documents bundled with this skill\n" % (fm, title, body, contract)
+        # Read with every job: only the documents that the text above does not name. What all of them and the scripts hold stands in files.md.
+        rest = [x for x in listing if not re.search(r"references/%s" % re.escape(re.match(r"- `references/([^`]+)`", x).group(1).rstrip("/")), text)]
+        text += "Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass. What each document%s holds: `references/files.md`.%s\n%s\n---\n\n%s\n" % (
+            " and script" if scripts else "", " The team's own Excel, CSV or JSON is read with `scripts/project_book.py`, not by hand." if
+            (out / "scripts" / "project_book.py").exists() and "project_book.py" not in text else "", "".join(x + "\n" for x in rest), CREDIT)
+        (out / "references" / "files.md").write_text("# What the files of this skill hold\n\nLook up the line you need.\n\n## Documents\n%s\n%s\n---\n\n%s\n" % (
+            "\n".join(listing), "\n## Scripts\n%s\n" % "\n".join(scripts) if scripts else "", CREDIT), encoding="utf-8")
         (out / "SKILL.md").write_text(text, encoding="utf-8")
         if (SRC / "openai" / name).is_dir():                       # look of the skill in OpenAI's apps
             shutil.copytree(SRC / "openai" / name, out, dirs_exist_ok=True)

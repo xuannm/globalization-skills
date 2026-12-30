@@ -1,6 +1,6 @@
 ---
 name: xnm-translation-check
-description: "Check an existing translation spreadsheet against the Figma design in bulk: missing strings, overflow, placeholders, units. Use when the question is whether translated strings are complete and fit. Not for whether a translation means the same as the source (use xnm-translation-qa), measuring the text in its frame (use xnm-visual-qa) or producing translations (use xnm-translation)."
+description: "Check an existing translation spreadsheet against the Figma design in bulk: missing strings, overflow, placeholders, units. Use when the question is whether translated strings are complete and fit. Not for whether a translation means the same as the source (xnm-translation-qa), measuring the text in its frame (xnm-visual-qa) or producing translations (xnm-translation)."
 user-invocable: false
 ---
 
@@ -9,15 +9,14 @@ user-invocable: false
 Use when the user wants to check translations / multiple languages / text overflow for an app, web or embedded UI design. It can run on its own, or as the language part of an audit of an app or a website.
 
 ## Industry
-No industry knowledge stands here. If the request names or shows an industry or topic (`--fintech`, `Industry: health`, the product itself), apply on top each pack that is there, `xnm-<industry>-pack` or a file the user attached: its `references/xnm-translation-check.md`, or else its `references/domain-brief.md`. The stricter rule wins, each problem is reported once, the packs are named. No pack: go on, say so, and list what a specialist should still check. Ask once, and only if the industry is unclear and would change the result.
+Written for any industry. One is named or shown (`--fintech`, `Industry: health`, the product itself): apply on top each pack that is there, `xnm-<industry>-pack` or a file the user attached: its `references/xnm-translation-check.md`, else its `references/domain-brief.md`. The stricter rule wins, a problem is reported once, packs are named. No pack: say so, go on, list what a specialist should check. Ask only if the industry is unclear and changes the result, once.
 
 ## The answer
-- **Conclusion first**, then the evidence that carries it, what has to be decided and by whom, and what to do next. In the user's language and the form asked for.
-- **For its reader.** Who decides gets the verdict, the risk and the choice; who designs gets what to change, where and why; who builds gets values, states and criteria. The reader changes order, length and words, never a finding or its level.
-- **Deep by default.** Unless the user wants it quick or normal, cover every case, state, source and check that what was asked for touches. Depth adds no result nobody asked for.
-- **As long as the job needs.** A question gets an answer, a quick look a short list. The template is for a report that is asked for or that several people work from; leave out its empty parts, the request repeated and the work done.
-- **Always in:** the evidence, a risk to safety, privacy or money, a contradiction, what could not be judged. Nothing wrong: say so plainly; an optional check does not hold up a yes.
-- Close with one next step in one line, as a sentence the user can send back; none for a bare result, never a list or a skill name.
+- **Conclusion first**, then evidence, what is to be decided and by whom, next step; in the user's language and form. Who decides gets verdict, risk and choice; who designs what, where and why; who builds values, states and criteria. The reader changes order, length and words, never a finding or its level.
+- **Depth fits the job** unless the user names one: quick for a few strings: L10N-01, 02, 04 and 09, naming what was not run; standard for a sheet, every check below; deep, every row in every language, before a release or handover, for a first release in a language, pages for customers or a store listing, or where a text carries safety, health, rights, privacy, consent, law or money. A risk found on the way raises its part.
+- **No longer than needed,** and nothing nobody asked for. The template is for a report that is asked for or shared, without empty parts or the work done.
+- **Always in:** evidence, a risk to safety, privacy or money, a contradiction, what could not be judged or was not checked. Nothing wrong: say so plainly; an optional check holds up no yes.
+- Close with one next step, one line the user can send back, without a skill name; none for a bare result.
 
 ## Inputs
 - The translation Excel. Detect the header; common columns: `StringID`, `ScreenID`, `Context/Description`, one column per language (EN, DE, FR, JA, ZH, AR…), `MaxChars` or `MaxWidth(px)`. If the columns are not recognised, ask the user for the mapping once.

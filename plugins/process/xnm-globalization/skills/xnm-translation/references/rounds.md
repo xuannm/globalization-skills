@@ -25,7 +25,7 @@ python scripts/l10n_rounds.py recheck translations.csv run-de      after anybody
 | repair | the present text, the fault, the record | |
 
 ## How carefully, by what is at stake
-`--mode high` is the usual one: every text gets two translators, review, blind back translation, the comparison of meaning and a reader without the source. `--mode adaptive`, when the user asks for the normal extent, puts each text into a class and says why, in `Class_Reason`:
+Which one to take: the line "How carefully" of the skill `xnm-translation` (nothing said: `standard`, for risky texts `high`). `--mode high`: every text gets two translators, review, blind back translation, the comparison of meaning and a reader without the source; it is what the script does without the option, so name the mode in every call. `--mode adaptive` puts each text into a class and says why, in `Class_Reason`:
 
 | Class | When, for instance | Who reads it |
 |---|---|---|
@@ -48,7 +48,7 @@ A correction has to earn its place. The earlier and the new version go, in an or
 
 A remark is a DEFECT, a VARIANT or TASTE. Only a defect is corrected; what a reader could misunderstand or stumble over is a defect, also a small one.
 
-Where small faults matter as well (pages for customers, a first release in a language), take `standard` or `high`, and give the reading in the target language to a second session, best to a person who speaks it. In the one comparison made so far, by AI only, `adaptive` never made a text worse but left more small faults than checking everything.
+Where small faults matter as well (pages for customers, a first release in a language), take `high`, and give the reading in the target language to a second session, best to a person who speaks it. In the one comparison made so far, by AI only, `adaptive` never made a text worse but left more small faults than checking everything.
 
 The analyst says for each text what it means here, who acts and what is negated, before anybody translates, once for all languages: copy `r0/context/context.csv` and its `who.json` into the runs of the other languages. A text with two readings that could do harm gets `HOLD` and a question; the others go on.
 

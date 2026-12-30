@@ -1,6 +1,6 @@
 ---
 name: xnm-project-knowledge
-description: "Work with the language knowledge a team keeps in its own Excel, CSV or JSON files: read an existing dictionary with any column names, make a workbook for terms, brand voice, languages, markets or translation memory, find entries that contradict each other, switch to another project, write approved or draft changes back safely, and see what a change touches. Use for read my glossary first, make me an Excel file for our brand voice, put these terms into my file, which texts does this change affect. Not for deciding which term is right (use xnm-terminology-manager), the list of languages and their open work (use xnm-localization-project) or translating (use xnm-translation)."
+description: "Work with the language knowledge a team keeps in its own Excel, CSV or JSON files: read a dictionary with any column names, make a workbook for terms, brand voice, languages, markets or translation memory, find contradictions, switch project, write approved or draft changes back safely, and see what a change touches. Use for read my glossary first, make me an Excel file for our brand voice, put these terms into my file, which texts does this change affect. Not for deciding which term is right (xnm-terminology-manager), the list of languages and their open work (xnm-localization-project) or translating (xnm-translation)."
 user-invocable: false
 ---
 

@@ -16,23 +16,17 @@ _market = _json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(e
 LIBRARY = " ".join(w.upper() if len(w) <= 3 else w.capitalize() for w in _market.split("-"))
 
 INDUSTRY = (
-    "No industry knowledge stands here. If the request names or shows an industry or topic (`--fintech`, `Industry: health`, the product "
-    "itself), apply on top each pack that is there, `xnm-<industry>-pack` or a file the user attached: its `references/{skill}.md`, or "
-    "else its `references/domain-brief.md`. The stricter rule wins, each problem is reported once, the packs are named. No pack: go on, "
-    "say so, and list what a specialist should still check. Ask once, and only if the industry is unclear and would change the result.")
+    "Written for any industry. One is named or shown (`--fintech`, `Industry: health`, the product itself): apply on top each pack that is "
+    "there, `xnm-<industry>-pack` or a file the user attached: its `references/{skill}.md`, else its `references/domain-brief.md`. The "
+    "stricter rule wins, a problem is reported once, packs are named. No pack: say so, go on, list what a specialist should check. Ask "
+    "only if the industry is unclear and changes the result, once.")
 # How a result is told: for its reader, as long as the job needs.
 ANSWER = (
-    "- **Conclusion first**, then the evidence that carries it, what has to be decided and by whom, and what to do next. In the user's "
-    "language and the form asked for.\n"
-    "- **For its reader.** Who decides gets the verdict, the risk and the choice; who designs gets what to change, where and why; who "
-    "builds gets values, states and criteria. The reader changes order, length and words, never a finding or its level.\n"
-    "- **Deep by default.** Unless the user wants it quick or normal, cover every case, state, source and check that what was asked for "
-    "touches. Depth adds no result nobody asked for.\n"
-    "- **As long as the job needs.** A question gets an answer, a quick look a short list. The template is for a report that is asked for "
-    "or that several people work from; leave out its empty parts, the request repeated and the work done.\n"
-    "- **Always in:** the evidence, a risk to safety, privacy or money, a contradiction, what could not be judged. Nothing wrong: say so "
-    "plainly; an optional check does not hold up a yes.\n"
-    "- Close with one next step in one line, as a sentence the user can send back; none for a bare result, never a list or a skill name.")
+    "- **Conclusion first**, then evidence, what is to be decided and by whom, next step; in the user's language and form. Who decides gets verdict, risk and choice; who designs what, where and why; who builds values, states and criteria. The reader changes order, length and words, never a finding or its level.\n"
+    "- **Depth fits the job** unless the user names one: quick for a few strings: L10N-01, 02, 04 and 09, naming what was not run; standard for a sheet, every check below; deep, every row in every language, before a release or handover, for a first release in a language, pages for customers or a store listing, or where a text carries safety, health, rights, privacy, consent, law or money. A risk found on the way raises its part.\n"
+    "- **No longer than needed,** and nothing nobody asked for. The template is for a report that is asked for or shared, without empty parts or the work done.\n"
+    "- **Always in:** evidence, a risk to safety, privacy or money, a contradiction, what could not be judged or was not checked. Nothing wrong: say so plainly; an optional check holds up no yes.\n"
+    "- Close with one next step, one line the user can send back, without a skill name; none for a bare result.")
 # One conversion between the three ways a level is written, so that findings from different skills can be merged.
 LEVELS = (
     "Skills write levels in three ways. They are one scale:\n\n"

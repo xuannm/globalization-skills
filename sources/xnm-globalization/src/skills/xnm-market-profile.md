@@ -1,6 +1,6 @@
 ---
 name: xnm-market-profile
-description: "Choose the markets of a product and see what holds in each: any country of the world, a ready group such as the European Union or Southeast Asia, or markets and groups of your own; languages, currency, units, week, clock, digits, and rules the team adds. Compares markets side by side. Use for we sell in these countries, add India, set up our own region, what is different in Saudi Arabia, change a rule for one market. Not for what people there expect (use xnm-market-culture), what is still to do before a market opens (use xnm-market-launch), languages and their open translations (use xnm-localization-project), or the design of screens (use xnm-global-ui)."
+description: "Choose the markets of a product and see what holds in each: any country, a ready group such as the European Union, or groups of your own; languages, currency, units, week, clock, digits, and rules the team adds. Compares markets side by side. Use for we sell in these countries, add India, set up our own region, what is different in Saudi Arabia, change a rule for one market. Not for what people there expect (xnm-market-culture), what is still to do before a market opens (xnm-market-launch), languages and their open translations (xnm-localization-project), or the design of screens (xnm-global-ui)."
 user-invocable: false
 ---
 
