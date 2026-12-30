@@ -2,7 +2,9 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
-## Not released yet
+## 1.1.0 (2026-12-30)
+
+Three new skills, packs for 18 languages, a quality model of your own, and answers written for the person who reads them. All skills of 1.0.1 keep their names.
 
 - **Results for their reader:** every skill gives the conclusion first, then the evidence, what has to be decided and by whom, and what to do next. Who decides, who translates and who builds get another order and length, never another finding.
 - **Less to read for the same work:** a skill looks up the table it needs in the list of columns instead of reading all of them, long reference files begin with their contents, and tests of the scripts no longer stand in the list of files. No rule, check or language was taken out.
@@ -34,6 +36,8 @@ Versions have three numbers: the last for corrections, the middle for new skills
 - **`xnm-translation-qa`** finds the one cause when a text goes wrong in several languages.
 - `l10n_language.py look` finds more faults in English, German, Spanish, Indonesian, Italian, Japanese, Korean, Vietnamese and Chinese.
 - Not confirmed by native speakers, and not measured with a model.
+
+**What to do:** update the plugin and start a new chat; the README says how. In Claude Code, typing a slash and the name of a skill starts only `xnm-glob` and the commands: name any other skill in your sentence instead.
 
 ## 1.0.1 (2026-12-29)
 
