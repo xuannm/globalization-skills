@@ -1,6 +1,6 @@
 # xnm-context-builder
 
-> Join the strings of a project with their spreadsheet rows, flows, UI positions and specs into one Context table, and audit it. Use at the start of a project, when strings lack context or IDs, or before translation. Not for translating (use xnm-translation) or checking a finished translation (use xnm-translation-qa).
+> Join the strings of a project with their spreadsheet rows, flows, UI positions and specs into one Context table, and audit it. Use at the start of a project, when strings lack context or IDs, or before translation. Also checks the wording of the source before translation: texts with two readings, unclear variables, pieces of sentences. Not for translating (use xnm-translation) or checking a finished translation (use xnm-translation-qa).
 
 *How to use this file with any AI assistant: upload or paste it, then say what you want done. The assistant should treat everything below as its working instructions for the task. Where the text refers to a file such as `references/x.md` or `scripts/y.py`, that file is included further down in this document.*
 
@@ -44,6 +44,13 @@ Write one statement in each row of `evidence.csv` and let `scripts/l10n_evidence
 - `join` puts what holds into the record with its source, lists every contradiction, and keeps back only the texts it concerns.
 - A statement that names no key, screen or feature goes to no text: what does not concern a text distracts the translator.
 
+## Checking the source text before translation
+After the audit of the table, before the first language: is each source text clear by itself? Follow references/source-check.md.
+- `scripts/source_check.py look` gives places to read; you read them, and every text of risk 1 and 2.
+- Ask only where two readings lead to two translations and nothing at hand decides: both readings, one question, once for all languages. Only that text waits.
+- Propose the smallest clearer wording; the owner of the text decides. Never change a source silently.
+- Asked only for this check, do it alone, without building the whole Context.
+
 ## Auditing Context before translation
 Context is the input to every later step. A wrong `Role` or `Risk` makes the translation wrong in a way the checks can hardly see, because they read the same Context. So after building it, and whenever the user asks for an audit:
 1. Run `scripts/context_check.py` with Python on `context.csv` and output `context_audit.csv`. `FAIL` rows must be fixed before translation. Lines printed under "Not checked" name what the script could not check: carry them into the report. `REVIEW` rows are signs that `Role` or `Risk` may be wrong; the script only looks at the English string, so it concludes nothing by itself.
@@ -69,7 +76,9 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/schemas.md`: required column names of every table. Read before reading or writing any file.
 - `references/channels.md`: rules by channel (device display, mobile, web, voice) and the checks against real conditions.
 - `references/rounds.md`: a batch in separate sessions led by a script: who sees what, how to start them, the record of the context.
+- `references/source-check.md`: the wording of the source before translation: two readings, missing facts, what is asked and what is only noted.
 - `scripts/context_check.py` audits the Context table before translation.
+- `scripts/source_check.py` lists source texts that can be read in two ways, and puts the answers into the context.
 - `scripts/l10n_evidence.py` says which source settles which question, lists contradictions, and keeps back only the texts they concern.
 - `scripts/figma_context.py` reads place, part, neighbours, way on and room of each text from exported design data.
 - `scripts/figma_context.js` fetches that data in the design tool; it changes nothing.
@@ -234,12 +243,15 @@ Say it in your own words; no skill has to be named. When the sources are already
 - As good as before: Compare these translations with those of our agency, without names.
 - Sources: Join spreadsheet, design and specs. Show what is missing.
 - Context: Audit the context table and show doubtful roles and risk levels.
+- Source: Read our source texts before we translate. Which can be misunderstood?
 - Terms: Align the terms across our channels, with separate spoken forms for voice.
 - Brands: Look up how brands name [concept] in [market], with sources.
 - Only what changed: Translate the new and changed strings, keep what is approved.
 - Two versions: Have two independent translations made and compared.
 - Check: Compare this translation with its source and explain each problem.
 - Design: Which translations do not fit on this frame?
+- See it: Show me every screen in all languages side by side, with the doubtful places marked.
+- Choose: Give me two or three versions of this title, with what each really says.
 - Consistency: Compare a feature across device display, app, web and voice.
 - Trust: Run the seeded error set and report the catch rate.
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
@@ -345,6 +357,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
   - `Source_Text` was called `EN` before and meant English. Files with `EN` are still read; new files use `Source_Text` with `Source_Locale`. The same holds for `Term_EN` and `Term_Source`.
   - Fill `Max_Chars` only when the spec or design states it. Never estimate it.
 - **ContextAudit**: `Key, Severity, Code, Detail` (`Severity`: `FAIL, REVIEW`; written by `scripts/context_check.py`)
+- **SourceCheck**: `Key, Source_Text, Sign, Found, Why, Outcome, Reading_A, Reading_B, Question, Proposed_Source, Answer, New_Source, Decided_By` (`Outcome`: `LOOK` as the script leaves it, then `ASK, REPAIR, NOTE, CLEAR`; written by `scripts/source_check.py`)
 - **Exceptions**: `Key, Type, Detail, Evidence_A, Evidence_B, Owner, Question`
 
 ## Terminology and benchmark
@@ -368,6 +381,8 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
   - `Verdict`: `PASS`, `FAIL`. `Score`: 1 to 5 (5 = nothing to change; 4 = correct, with a `Suggestion`; 3 = correct, with a `Minor` error; 2 and 1 go with `FAIL`). `Severity`: `Critical, Major, Minor, Suggestion`; a `Suggestion` is not an error and is left out of every error count. `Category`: `meaning, role, urgency, terminology, grammar, style, format, culture, source` (`source`: the source text itself is wrong).
 - **Translations**: `Key, Locale, Source_Revision, Target_Revision, Target, Target_Status, Origin, Rounds, QA_Issues, Review_Reason, Back_EN, Isolation, Change_Reason, Source_Locale`
 - **ReviewQueue**: `Key, Locale, Risk, Source_Text, Target, Back_EN, Issue, Options, Owner, Return_To`
+- **Options**: `Key, Locale, Option, Target, Literal, Literal_By, Differs, Effect, Basis, Recommended, Reason`
+- **Decisions** (saved by the review page): `Key, Locale, Seen, Decision, Option, Target, Comment, Decided_By` (`Decision`: `ok, option, change, ask`; `Seen`: the words on the page when it was made)
 - **Progress**: `Batch, Locale, Channel, Total, Ready, Hold, Translated, AI_Checked, Checked, Blocked, Not_Checked, Next_Step`
 - **Lessons**: `Lesson_ID, Locale, Category, Pattern, Example_Keys, Count, Proposed_Rule, Apply_To, Status, Decided_By, Date` (`Status`: `OBSERVED, PROPOSED, ACCEPTED, REJECTED, APPLIED, CONFLICT`)
 - **Work** (written by `scripts/l10n_project.py`): `Key, Locale, Work, Target_Status, Risk`
@@ -409,12 +424,69 @@ JSON files with a field `contract`, described in `references/contracts/` of xnm-
 
 ---
 
+## File: `references/source-check.md`
+
+# The source text before translation
+
+One unclear source text gives one wrong translation in every language, and each looks right by itself. So the source is read once, before anybody translates, and a question is asked once for all languages.
+
+This finds texts that can be read in two ways or say too little. It does not polish style. Who owns the text decides; nothing is reworded silently.
+
+## How
+1. `python scripts/source_check.py look strings.csv --out source_check.csv --terms terms.csv` lists signs. It knows words of English and Vietnamese, and signs that hold in any language. It is no reader: a text without a sign can still be unclear.
+2. Read every row with a sign, and every text of risk 1 and 2, with the questions below. Other languages: read all of them. Set `Outcome`; add rows for what the script did not see (`Sign` = `READ`).
+3. Show the user the questions, most harm first, at most ten at a time. Each question gives both readings and can be answered by somebody who knows the product. Do not ask what the design, the spec or the terms already say.
+4. `python scripts/source_check.py apply context.csv source_check.csv --out context-2.csv`: open questions hold back only their own text, answers go into `Notes`, a new wording goes into the source text with the name of who decided.
+5. A reworded source belongs into the source file too, with a new `Source_Revision`. Texts translated before are then `STALE` (xnm-change-detection).
+
+For a handful of texts without files, do the same in the answer: one line for each unclear text, both readings, one question. Translate the others meanwhile.
+
+## Questions while reading
+| Ask | Unclear | Clear |
+|---|---|---|
+| Is it an order, a state or a thing? | `Open` | `Open the door` / `The door is open` |
+| Who does it, to what? | `Must be confirmed` | `The renter must confirm the booking` |
+| Can one word mean two things here? | `You may not leave the lamp on` | `Do not leave the lamp on` |
+| What does "it" stand for? | `It could not be saved` | `The booking could not be saved` |
+| What does "only", "not", "all" belong to? | `All tools are not insured` | `Some tools are not insured` / `No tool is insured` |
+| Is the last value or day included? | `Valid until Friday` | `Valid through Friday, 18:00` |
+| What stands in the variable? | `{0} is ready` | `{tool_name} is ready` |
+| Does the number change the word? | `{count} day(s)` | a plural rule, or `Days: {count}` |
+| Is it a piece of a sentence? | `Delete ` + name | `Delete {name}?` |
+| Does it say what happens then? | `Continue?` before a payment | `Pay 12 € now?` |
+| Does a reader elsewhere know it? | `Ballpark price`, `Summer offer` | `Estimated price`, `Offer until 31 August` |
+
+## Outcome
+| | When | What follows |
+|---|---|---|
+| `ASK` | two readings that lead to different translations, and nothing at hand decides | `Reading_A`, `Reading_B`, `Question`; the text waits as `HOLD` |
+| `REPAIR` | the meaning is certain, the wording makes a mistake likely | `Proposed_Source`; the text goes on. The owner takes the wording or not |
+| `NOTE` | low risk, one reading is far more likely | `Reading_A`; the translator is told, marked as assumed |
+| `CLEAR` | the sign means nothing here | nothing |
+
+- Risk 1 is never `NOTE`: an assumed reading of a warning is a guess. Ask.
+- `Proposed_Source` changes as little as possible, keeps terms and variables, and adds no fact. It never stands in `New_Source` unless a person decided it: `Decided_By` holds that name.
+- A text that somebody already approved, or that a law or a standard prescribes, is not reworded: `ASK`, to its owner.
+- An answer about one text can settle others: look for the same word, and put a repeated one into the terms.
+
+## Say at the end
+Texts read and by whom (script, this session, a person); questions open; assumptions made; what nobody read. Never "the source is clear". What shows only afterwards, as the same fault in several languages, is traced to its cause by xnm-translation-qa.
+
+## Where the signs come from
+- One idea in a sentence, no idioms, articles kept, no stacks of modifiers, one word for one thing, care with words in -ing and -ed: [Microsoft Writing Style Guide, global communications](https://learn.microsoft.com/en-us/style-guide/global-communications/writing-tips).
+- Short sentences, a noun in place of an unclear pronoun, few negatives, at most two nouns before a noun, clear dates: [Google developer documentation style guide, writing for a global audience](https://developers.google.com/style/translation).
+- One text used in several places ("On" has three forms in Spanish): [W3C, re-using strings](https://www.w3.org/International/articles/text-reuse/).
+- Sentences put together from pieces, variables that change places: [W3C, composite messages](https://www.w3.org/International/articles/composite-messages/).
+- Assumption of this library: the limit of 25 words for a long sentence, and the lists of words with two readings. A project may set others.
+
+---
+
 ## File: `references/workflow.md`
 
 # How a translation project runs
 Two ways in. **A few strings:** xnm-translation, short route, one answer. **A project:** set up the languages with xnm-localization-project, then the order below. Once the request is clear, do the work; do not make the user pick from a menu. When the user asks where they are or what to do next, use xnm-glob.
 
-The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. What people of a market expect: xnm-market-culture. Screens before translation, and what of a design changes for a market: xnm-global-ui. A test with native readers: xnm-reader-test. Obstacles in the code: xnm-i18n-readiness. Repairing them, structure and checks with every change: xnm-i18n-engineering. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed.
+The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. What people of a market expect: xnm-market-culture. Screens before translation, and what of a design changes for a market: xnm-global-ui. A test with native readers: xnm-reader-test. Obstacles in the code: xnm-i18n-readiness. Repairing them, structure and checks with every change: xnm-i18n-engineering. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed. The one exception is a source text that can be read in two ways: xnm-context-builder asks, and proposes the smallest repair (source-check).
 
 Hand work over only when the environment really supports it. Do not claim to have run another plugin, coordinated background agents, updated a spreadsheet or synced a design when you have not.
 
@@ -425,12 +497,12 @@ Steps 1–4 are done once per project and locale. Step 5 repeats for each batch.
 |---|---|---|---|---|
 | before | xnm-market-profile, xnm-global-ui, when several markets or new screens are concerned | Markets of the product, designs | `Markets.csv`, findings on the screens | Fill in own rules, repair components |
 | 0 | xnm-localization-project | Source and target languages, an incoming request | `l10n-project.json`, `strings.csv`, `work.csv` | Name what may not be translated |
-| 1 | xnm-context-builder, then audit mode | Excel, specs, Figma through MCP or permitted design data | `sources.csv`, `context.csv`, `exceptions.csv`, `context_audit.csv` | Answer the `HOLD` rows, look at the `REVIEW` rows |
+| 1 | xnm-context-builder, then audit mode | Excel, specs, Figma through MCP or permitted design data | `sources.csv`, `context.csv`, `exceptions.csv`, `context_audit.csv`, `source_check.csv` | Answer the `HOLD` rows and the questions about unclear source texts, look at the `REVIEW` rows |
 | 2 | xnm-competitor-benchmark | Concept list from `context.csv` or the glossary | `benchmark.csv`, `benchmark_summary.csv`, `golden.csv` | Open a few sources to spot-check |
 | 3 | xnm-terminology-manager | Glossary, `benchmark_summary.csv`, writing guidelines | `terms.csv`, `conflicts.csv`, locale pack | Review rows with `Confidence = low` and `CONFLICT` |
 | 4 | xnm-pipeline-eval | `golden.csv`, the seeded error set | `eval_report.csv`, `seeded_result.csv` | Decide whether it is trustworthy enough for bulk translation |
 | 5 | translation and xnm-translation-qa | One batch `strings.csv` | `translations.csv`, `review_queue.csv`, `progress.csv` | Pass files between four chats per handoff.md; a light batch needs only two |
-| 6 | xnm-visual-qa | Real translations, Figma | `fit_matrix.csv` | Overflowing strings return to step 5 with a tighter `Max_Chars` |
+| 6 | xnm-visual-qa | Real translations, Figma | `fit_matrix.csv`, on request `review.html` | Look through the screens, choose versions, save `decisions.csv`. Overflowing strings return to step 5 with a tighter `Max_Chars` |
 | 7 | xnm-consistency-checker, xnm-release-readiness | Every `translations.csv` | Consistency report, Coverage, Blockers, ReviewQueue | Work through the queue |
 | after | xnm-market-launch | `Markets.csv`, proof from all steps, the store listing | `ready.csv` | Settle what is open; decide |
 
@@ -476,6 +548,10 @@ async function facts(n) {
   const b = n.absoluteBoundingBox;
   if (b) r.absoluteBoundingBox = { x: one(b.x), y: one(b.y), width: one(b.width), height: one(b.height) };
   if (n.layoutMode && n.layoutMode !== "NONE") for (const k of ["layoutMode", "paddingLeft", "paddingRight", "paddingTop", "paddingBottom", "itemSpacing", "primaryAxisSizingMode", "counterAxisSizingMode"]) if (n[k]) r[k] = n[k];
+  // The uppermost colour, so that a drawing of the frame looks like the design. A picture is named, never exported.
+  const fill = Array.isArray(n.fills) ? n.fills.filter(f => f.visible !== false).pop() : null;
+  if (fill) r.fills = [fill.type === "SOLID" ? { type: "SOLID", color: { r: +fill.color.r.toFixed(3), g: +fill.color.g.toFixed(3), b: +fill.color.b.toFixed(3) }, opacity: fill.opacity } : { type: fill.type }];
+  if (typeof n.cornerRadius === "number" && n.cornerRadius) r.cornerRadius = n.cornerRadius;
   if (n.annotations && n.annotations.length) r.annotations = n.annotations.map(a => ({ label: a.label || a.labelMarkdown || "" }));
   if (n.type === "TEXT") {
     // A text with several styles answers "mixed": its longest part stands for it.

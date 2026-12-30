@@ -1,0 +1,767 @@
+#!/usr/bin/env python3
+"""Technical checks for translated UI strings (device display, mobile, web, voice). Standard library only.
+
+In Python:
+    import qa_check as qa
+    target = qa.fix_typo(target, locale="fr-FR")            # fix spacing for the locale
+    issues = qa.check_row(row, target, glossary, locale="fr-FR")
+    qa.has_fail(issues); qa.fmt(issues)
+row is a dict with the source text and (optionally) Source_Locale, Max_Chars, Role and Channel. The source text stands in Source_Text, or in the
+older column EN, which means English. glossary is a list of dicts with Term_Source (or the older Term_EN), Term_Target (several forms separated
+by |) and Forbidden_Target. For French, common plural and feminine forms
+are accepted automatically, so they need not be listed. The legacy column names Term_FR and
+Forbidden_FR are also accepted.
+
+Command line:  python qa_check.py context.csv candidates.csv [terms.csv] [locale] [--source en-US] [--project l10n-project.json]
+--terms <file> and --locale <tag> may be given by name instead, in any place.
+No locale is assumed. The order is: Locale column of the row, locale argument, nothing. Without a locale only the checks that hold for every
+language run, and the end of the output says so. (A file with the older column FR and no Target is French by its form: fr-FR.)
+--project reads the rules that a project declares for a locale, see set_rules(): a new language needs a line there and no change of this script.
+The second file is either Candidates (Cand_ID, Source_Key, Target, ...) or Translations (Key, Target, ...); its
+Locale column, when filled, wins over the locale argument. Writes qa_report.csv in the FormatChecks layout:
+Key, Locale, Check, Result, Detail, one row per issue, or one PASS row for a clean string.
+A glossary row applies to a string only when its Role, Channel and Locale columns are empty or match the string.
+FAIL blocks the string; WARN is for information. The spacing rules are for fr-FR and fr-CA, and for vi-VN
+in part (no space before ? ! : ; and no title case); other locales get the other checks and the rules a project declares.
+
+At the end it prints "Not checked": the checks that could not run, on how many strings, and why. A PASS row does not cover
+them.
+
+What the script does not know:
+- Numbers are read by the separator convention of the target locale (decimal comma or decimal point).
+  For a locale outside its tables, a number such as "1.000" that fits either reading gives a WARN, not a FAIL.
+- Units are compared as written. Locales that usually localise unit symbols (Cyrillic, Arabic, CJK and
+  other non-Latin scripts) get a WARN on a difference, not a FAIL. Change the list with set_units().
+- Max_Chars is a count of characters. Full-width characters take about two columns each, so a string that
+  passes the count can still overflow: the script warns, and real fit is checked in the design.
+- An ICU message is checked for its structure and for the plural branches of the locale (CLDR 48). Its rendered length is not
+  measured. In fr, es, it, pt and ca the branch "many" (round millions) is allowed and not asked for.
+- "Target equals source" is a WARN. Wi-Fi, Bluetooth, USB, NFC, GPS, email, PIN and QR may stay as they are, unless the terms
+  file has an entry for the name: then that entry decides. Other names and terms that stay as they are belong in the terms file, with the same text in
+  both columns of the terms file; abbreviations of up to five capitals, units, variables and addresses are left out.
+- The warning for Vietnamese text without diacritics needs at least two words. A short correct phrase ("Tham gia") gives none;
+  a phrase with a loanword ("Chat nhanh") can give one.
+- Title case in Vietnamese is a WARN when every word of a sentence of three or more words has a capital. A name of people, places
+  or products in the terms file is left out; one that is not there can give a warning when it stands alone ("Hồ Chí Minh").
+- A decimal number after a word such as "version", "USB" or "Android" keeps its point.
+"""
+import csv
+import re
+import sys
+import unicodedata
+from collections import Counter
+
+NBSP_SET = "\u00a0\u202f"
+UNITS = ["km/h", "kWh", "kW", "km", "kg", "mg", "ml", "cm", "mm", "Hz", "°C", "%", "bar"]
+# languages that write a decimal comma; every other known language writes a decimal point
+DECIMAL_COMMA = {"fr", "de", "es", "it", "nl", "pt", "tr", "id", "da", "pl", "ru", "sv", "nb", "no", "nn", "fi",
+                 "cs", "sk", "hu", "ro", "bg", "uk", "el", "hr", "sl", "sr", "lt", "lv", "et", "vi", "ca", "gl",
+                 "eu", "is", "mk", "sq", "az", "kk", "be", "ka", "hy", "uz", "ky", "af", "lb", "br", "bs", "lo"}
+DECIMAL_POINT = {"en", "ja", "zh", "ko", "th", "he", "hi", "bn", "ta", "te", "mr", "ms", "fil", "tl", "sw", "ur",
+                 "ar", "fa", "gu", "kn", "ml", "pa", "ne", "si", "am", "my", "km", "mn", "ga", "cy", "mt", "gd"}
+# exceptions, from CLDR 48
+POINT_LOCALES = {"es-419", "es-mx", "es-us", "es-pr", "es-gt", "es-hn", "es-ni", "es-pa", "es-pe", "es-sv", "es-do", "es-cu",
+                 "de-ch", "de-li", "it-ch"}
+COMMA_LOCALES = {"ar-ma", "ar-dz", "en-za", "ms-bn"}
+# Plural categories by language, from CLDR 48. "other" is in every language and is checked apart.
+_LANGS = lambda table: {lang: set(cats.split()) for cats, langs in table for lang in langs.split()}
+CARDINAL = _LANGS([
+    ("one", "en de nl sv da nb nn no fi et gl eu el hu tr bg fa hi bn ta te mr gu ur kn ml ne pa si am sw fil is sq mk az kk ka "
+            "hy uz ky af lb fr es it pt ca"),
+    ("one few many", "pl cs sk ru uk be lt"), ("zero one", "lv"), ("one few", "hr sr bs ro"), ("one two few", "sl gd"),
+    ("zero one two few many", "ar cy"), ("one two", "he"), ("one two few many", "ga mt br"),
+    ("", "vi th id ms ja ko zh km lo my")])
+ORDINAL = _LANGS([
+    ("one two few", "en ca mr gd"), ("one", "sv fr hu ne fil hy ro ga vi ms lo"), ("many", "it kk"),
+    ("one two few many", "hi bn gu"), ("one many", "sq ka"), ("one two many", "mk"), ("one few many", "az"), ("few", "uk be"),
+    ("zero one two few many", "cy"),
+    ("", "de nl da nb nn no fi et es pt gl eu el tr bg fa ta te ur kn ml pa si am sw is uz ky af lb pl cs sk ru lt lv hr sr bs sl "
+         "ar he mt br th id ja ko zh km my")])
+# "many" of these languages stands for round millions ("1 000 000 de fichiers"): allowed, not required.
+MANY_OPTIONAL = {"fr", "es", "it", "pt", "ca"}
+# Categories that stand for one or two whole numbers only: explicit branches (=1) cover them.
+ONLY = {"one": {lang: {"0", "1"} for lang in "fr pt fa hi bn gu kn pa si am hy".split()}, "zero": {}, "two": {}}
+ONLY["one"].update({lang: {"1"} for lang in "en de nl sv da nb nn no fi et it es ca gl eu el hu tr bg ta te mr ur ml ne sw sq az "
+                                            "kk ka uz ky af lb pl cs sk ro ar cy he ga mt".split()})
+ONLY["zero"].update({"ar": {"0"}, "cy": {"0"}})
+ONLY["two"].update({lang: {"2"} for lang in "ar cy he ga mt".split()})
+try:
+    import l10n_signs as signs                                              # beside this file where the skill has it; without it signs are not compared
+except ImportError:
+    signs = None
+MONTHS = "January February March April May June July August September October November December".split()
+MONTH_AS_NUMBER = {"vi", "ja", "zh", "ko"}
+# Names that stay as they are in most locales. An entry of the terms file for the same name wins over this list.
+KEEP_NAMES = re.compile(r"(?<!\w)(?:(?i:Wi-Fi|Bluetooth|email)|USB|NFC|GPS|PIN|QR)(?!\w)")
+VERSION = re.compile(r"(?:\b(?:version|ver\.?|release|firmware|build|android|ios|ipados|macos|windows|bluetooth|usb|hdmi|wcag)\s*|\bv)"
+                     r"(\d+(?:\.\d+)+)", re.I)
+VI_STOP = re.compile(r"(?:c|ch|p|t)$", re.I)      # a Vietnamese syllable with one of these endings always carries a tone mark
+SPACE_GROUP = {"fr", "pl", "cs", "sk", "sv", "nb", "no", "fi", "ru", "uk", "bg", "hu", "lt", "lv", "et"}
+LOCALISED_UNITS = {"ru", "uk", "bg", "sr", "mk", "be", "kk", "el", "ar", "he", "fa", "ur", "hi", "bn", "ta", "te",
+                   "mr", "th", "zh", "ja", "ko", "ka", "hy", "am", "km", "my"}
+IMPERIAL = ["mph", "°F", "psi"]
+CANADIAN = ["courriel", "clavardage", "magasiner", "fin de semaine", "cellulaire"]
+
+PLACEHOLDER = re.compile(
+    r"\{\{[^{}]+\}\}|\$\{[^{}]+\}|\{[^{}]*\}"
+    # printf: position, flags (no space flag: "20% discount" is not "% d"), width, precision, length, conversion.
+    # A percent sign straight after a digit is a percentage ("50%s" is ambiguous), unless it carries a position (%1$s).
+    r"|(?<!\d)%(?:\d+\$)?[-+0#]*\d*(?:\.\d+)?(?:hh|h|ll|l|L|z|j|t)?[sdiufFeEgGxXc@]|(?<=\d)%\d+\$[sdiufc@]"
+    r"|\[[A-Z][A-Z0-9_]+\]")
+TAG = re.compile(r"</?[A-Za-z][^<>]*>")
+ICU = re.compile(r"\{\s*(\w+)\s*,\s*(plural|select|selectordinal)\s*,")
+NUMBER = re.compile(r"\d(?:[\d.,'\u2019\u066b\u066c]*\d)?")
+SIGN = re.compile(r"(?:^|[^\w.,)\]}%\u00b0])[-\u2212]$")      # "-" or U+2212 that is not joining two values
+UNIT_ALT = UNIT_AFTER_NUM = UNIT_AFTER_VAR = None
+
+
+def set_units(units):
+    """Replace the list of unit symbols that must be the same in source and target."""
+    global UNITS, UNIT_ALT, UNIT_AFTER_NUM, UNIT_AFTER_VAR
+    UNITS = sorted(set(units), key=len, reverse=True)
+    UNIT_ALT = "|".join(re.escape(u) for u in UNITS)
+    UNIT_AFTER_NUM = re.compile(r"(\d)([ \u00a0\u202f]?)(" + UNIT_ALT + r")(?![A-Za-z/])")
+    # a unit that follows a variable: "{speed} km/h", "%1$d km", "[COUNT] kg"
+    UNIT_AFTER_VAR = re.compile(r"(?:" + PLACEHOLDER.pattern + r")[ \u00a0\u202f]?(" + UNIT_ALT + r")(?![A-Za-z/])")
+
+
+set_units(UNITS)
+
+# ---------------------------------------------------------------- rules that a project declares for a locale
+RULES = {}
+RULE_KEYS = {"decimal": "comma or point", "plural": "list of plural categories besides other", "ordinal": "the same for ordinals",
+             "no_space_before": "marks that take no space before them", "nbsp_before": "marks that take a no-break space before them",
+             "script": "name of the writing system as Unicode names it, for example THAI", "avoid": "words not used in this market",
+             "forbidden_characters": "characters that must not occur"}
+
+
+def rule_faults(rules):
+    """What is wrong with declared rules. Data only: nothing in them is ever run, and marks are taken literally."""
+    out = ["%s is no rule; there are: %s" % (k, ", ".join(sorted(RULE_KEYS))) for k in rules if k not in RULE_KEYS]
+    if rules.get("decimal", "comma") not in ("comma", "point"):
+        out.append("decimal is 'comma' or 'point'")
+    for k in ("plural", "ordinal"):
+        bad = [c for c in rules.get(k, []) if c not in ("zero", "one", "two", "few", "many")] if isinstance(rules.get(k, []), list) else [rules[k]]
+        out += ["%s: %r is no plural category" % (k, c) for c in bad]
+    out += ["%s is a list of words" % k for k in ("avoid",) if not (isinstance(rules.get(k, []), list) and all(isinstance(x, str) for x in rules.get(k, [])))]
+    out += ["%s is a text" % k for k in ("no_space_before", "nbsp_before", "script", "forbidden_characters") if not isinstance(rules.get(k, ""), str)]
+    return out
+
+
+def set_rules(table):
+    """{locale: {rule: value}}. A rule of "pl" holds for pl-PL as well, a rule of "pl-PL" only there. Replaces what was set before."""
+    global RULES
+    for loc, rules in table.items():
+        bad = rule_faults(rules)
+        if bad:
+            raise ValueError("%s: %s" % (loc, "; ".join(bad)))
+    RULES = {loc.lower().replace("_", "-"): dict(rules) for loc, rules in table.items()}
+
+
+def rules_for(locale):
+    parts, out = (locale or "").lower().replace("_", "-").split("-"), {}
+    for n in range(1, len(parts) + 1):
+        out.update(RULES.get("-".join(parts[:n]), {}))
+    return out
+
+
+def project_rules(project, locale):
+    """[(rule, value, entry it comes from)] that a project file declares for a locale: its language, then its region; a declared parent comes first."""
+    table = {x["locale"].lower(): x for x in project.get("locales", [])}
+    way, at = [], locale
+    while at:
+        if at.lower() in [w.lower() for w in way]:
+            raise ValueError("the parents go round in a circle: %s" % " -> ".join(way + [at]))
+        way.insert(0, at)
+        at = table.get(at.lower(), {}).get("parent")
+    out, seen = {}, set()
+    for tag in way:
+        parts = tag.split("-")
+        for part in ["-".join(parts[:n]) for n in range(1, len(parts) + 1)]:
+            if part.lower() not in seen:
+                seen.add(part.lower())
+                for rule, value in (table.get(part.lower(), {}).get("rules") or {}).items():
+                    out[rule] = (value, part)
+    return [(rule, value, part) for rule, (value, part) in out.items()]
+
+
+def source_of(row):
+    """(source text, source locale) of a row. The older column EN is English; Source_Text without Source_Locale has no known language."""
+    if (row.get("Source_Text") or "") or "EN" not in row:
+        return row.get("Source_Text") or "", (row.get("Source_Locale") or "").strip()
+    return row.get("EN") or "", (row.get("Source_Locale") or "en").strip()
+
+
+def _source_term(g):
+    return (g.get("Term_Source") or g.get("Term_EN") or "").strip()
+
+
+def convention(locale):
+    """'comma', 'point', or None when the locale's number format is not in the tables."""
+    loc = (locale or "").lower().replace("_", "-")
+    lang = loc.split("-")[0]
+    declared = rules_for(loc).get("decimal")
+    if declared:
+        return declared
+    if loc in COMMA_LOCALES:
+        return "comma"
+    if loc in POINT_LOCALES or lang in DECIMAL_POINT:
+        return "point"
+    if lang in DECIMAL_COMMA:
+        return "comma"
+    return None
+
+
+def display_width(text):
+    """Columns the text takes when full-width characters count as two and combining marks as none."""
+    return sum(0 if unicodedata.combining(c) else 2 if unicodedata.east_asian_width(c) in "WF" else 1
+               for c in unicodedata.normalize("NFC", text))
+
+
+def _strip_tokens(text):
+    return TAG.sub(" ", PLACEHOLDER.sub(" ", text))
+
+
+def _canon(tok, conv):
+    """One number token -> list of canonical numbers ('1000', '2.5'). A token that is not one number
+    (a date, a version) is returned as its separate parts."""
+    tok = "".join(str(unicodedata.digit(c)) if c.isdigit() else c for c in tok)
+    tok = tok.replace("\u066c", "").replace("\u066b", "D")            # Arabic thousands / decimal marks
+    tok = re.sub(r"(?<=\d)['\u2019](?=\d{3}(?!\d))", "", tok)        # 5'000 (Swiss)
+    def dec(whole, frac):
+        frac = frac.rstrip("0")
+        return whole + ("." + frac if frac else "")
+    if "D" in tok:
+        whole, frac = tok.split("D", 1)
+        return [dec(re.sub(r"\D", "", whole), re.sub(r"\D", "", frac))]
+    kinds = {c for c in tok if c in ".,"}
+    if not kinds:
+        return [tok]
+    def grouped(parts):                      # 1,000,000 or the Indian 1,00,000
+        return (1 <= len(parts[0]) <= 3 and len(parts[-1]) == 3
+                and all(len(p) in (2, 3) for p in parts[1:-1]) and parts[0] != "0")
+    if len(kinds) == 2:
+        d = "." if tok.rfind(".") > tok.rfind(",") else ","
+        whole, frac = tok.rsplit(d, 1)
+        parts = re.split(r"[.,]", whole)
+        return [dec("".join(parts), frac)] if (len(parts) == 1 or grouped(parts)) and d not in whole else re.split(r"[.,]", tok)
+    sep = kinds.pop()
+    parts = tok.split(sep)
+    if len(parts) > 2:
+        return ["".join(parts)] if grouped(parts) else parts
+    whole, frac = parts
+    if len(frac) == 3 and 1 <= len(whole) <= 3 and whole != "0":
+        group_sep = "." if conv == "comma" else ","                    # the ambiguous case: 1.000 / 1,000
+        return [whole + frac] if sep == group_sep else [dec(whole, frac)]
+    return [dec(whole, frac)]
+
+
+def _numbers(text, locale="en", conv=None):
+    """Counter of the numbers in a string, read by the locale's separator convention."""
+    conv = conv or convention(locale) or "point"
+    t = _strip_tokens(text)
+    t = re.sub(r"(?<=\d)[\u00a0\u202f](?=\d{3}(?!\d))", "", t)        # 1 000 with a no-break space
+    if (locale or "").lower().split("-")[0] in SPACE_GROUP:
+        t = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "", t)                   # 1 000 with a plain space
+    out = Counter()
+    for m in NUMBER.finditer(t):
+        nums = _canon(m.group(0), conv)
+        # a minus sign directly before the number, not part of a range (5-10) or a date (2026-05-11)
+        if len(nums) == 1 and SIGN.search(t[:m.start()]) and not re.match(r"[-\u2212\u2013]\d", t[m.end():]):
+            nums = ["-" + nums[0]]
+        out.update(nums)
+    return out
+
+
+def _units(text):
+    found = Counter(m.group(3) for m in UNIT_AFTER_NUM.finditer(text))
+    found.update(m.group(1) for m in UNIT_AFTER_VAR.finditer(text))
+    return found
+
+
+def fix_typo(fr, nbsp="\u202f", locale=""):
+    """Fix spacing automatically for the locale. Never changes wording. Every locale but French is returned unchanged."""
+    if not fr or not locale.lower().startswith("fr") or ICU.search(fr):
+        return fr
+    high = locale.lower() != "fr-ca"          # fr-CA: no space before ; ! ?
+    parts, out, pos = [], [], 0
+    for m in re.finditer(PLACEHOLDER.pattern + "|" + TAG.pattern + r"|https?://\S+", fr):
+        parts.append((fr[pos:m.start()], False))
+        parts.append((m.group(0), True))
+        pos = m.end()
+    parts.append((fr[pos:], False))
+    for text, keep in parts:
+        if not keep:
+            if high:
+                text = re.sub(r"(?<=[^\s\u00a0\u202f])[ \u00a0\u202f]*([;!?])", nbsp + r"\1", text)
+            else:
+                text = re.sub(r"(?<=[^\s\u00a0\u202f])[ \u00a0\u202f]+([;!?])", r"\1", text)
+            text = re.sub(r"(?<=[^\s\u00a0\u202f\d])[ \u00a0\u202f]*:(?!\S*//)", nbsp + ":", text)
+            text = re.sub(r"(?<=\d)[ \u00a0\u202f]*:(?!\d)", nbsp + ":", text)
+            text = re.sub(r"«[ \u00a0\u202f]*", "«" + nbsp, text)
+            text = re.sub(r"[ \u00a0\u202f]*»", nbsp + "»", text)
+            text = UNIT_AFTER_NUM.sub(lambda m: m.group(1) + nbsp + m.group(3), text)
+        out.append(text)
+    return "".join(out)
+
+
+NO_SPACES = "\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff"          # Thai, Lao, Burmese, Khmer, kana, Chinese characters
+KATAKANA = "\u30a1-\u30fa\u30fc"
+DATE = re.compile(r"(?<!\d)\d{1,2}[/.-]\d{1,2}(?:[/.-]\d{2,4})?(?![\d/])|(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)")
+NUMBER_WORDS = re.compile(r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|once|twice|single|half|quarter|dozen|double|each|every|per|first|second|third)\b", re.I)
+
+
+def _other_form(term, text):
+    """The beginning of the term stands at the start of a word: perhaps an inflected form. A person or reviewer decides."""
+    w = term.strip()
+    return len(w) >= 5 and not re.search("[%s]" % NO_SPACES, w) and re.search(r"(?<!\w)" + re.escape(w[:max(4, len(w) - 2)]), text, re.I) is not None
+
+
+def _term_in(term, text, locale="", alone=False):
+    """Find a term in a sentence. For French, accept common plural and feminine forms
+    (portes verrouillees, sieges chauffants, regeneratif/regenerative, frontal/frontaux)."""
+    words = term.strip().split()
+    if not words:
+        return False
+    if not locale.lower().startswith("fr"):
+        pat = re.escape(term.strip())
+    else:
+        parts = []
+        for i, w in enumerate(words):
+            low = w.lower()
+            if len(w) <= 3 or not w[-1].isalpha():
+                parts.append(re.escape(w))                       # function words, abbreviations: keep as is
+            elif low.endswith("al"):
+                parts.append(re.escape(w[:-2]) + r"(?:al|ale|ales|aux)")
+            elif low.endswith("if"):
+                parts.append(re.escape(w[:-2]) + r"(?:if|ifs|ive|ives)")
+            elif low.endswith("eux"):
+                parts.append(re.escape(w[:-1]) + r"(?:x|se|ses)")
+            elif low.endswith(("s", "x", "z")):
+                parts.append(re.escape(w))
+            elif i == 0:
+                parts.append(re.escape(w) + r"(?:s|x)?")         # head noun: plural only
+            else:
+                parts.append(re.escape(w) + r"(?:e|s|es|x)?")    # adjectives, participles: gender and number
+        pat = r"[\s\u00a0\u202f]+".join(parts)
+    first, last = term.strip()[0], term.strip()[-1]
+    def edge(ch, behind):
+        """What may not stand next to the term. Languages that write without spaces have no word edge; a forbidden katakana word inside of a longer one is another word."""
+        if re.match("[%s]" % NO_SPACES, ch):
+            return "(?%s![%s])" % ("<" if behind else "", KATAKANA) if alone and re.match("[%s]" % KATAKANA, ch) else ""
+        return "(?%s!(?![%s])\\w)" % ("", NO_SPACES) if not behind else "(?<![^\\W%s])" % NO_SPACES
+    return re.search(edge(first, True) + pat + edge(last, False), text, re.I) is not None
+
+
+def _applies(entry, row, loc):
+    """Does a glossary entry apply to this row? An empty Role, Channel or Locale on the entry means "any".
+    Several values may be given separated by |. A row without that column matches every entry."""
+    for col in ("Role", "Channel"):
+        want, have = (entry.get(col) or "").strip().casefold(), (row.get(col) or "").strip().casefold()
+        if want and have and have not in [w.strip() for w in want.split("|")]:
+            return False
+    want = (entry.get("Locale") or "").strip().lower().replace("_", "-")
+    if want and loc and not any(loc == w.strip() or loc.startswith(w.strip() + "-") for w in want.split("|")):
+        return False
+    return True
+
+
+def _plurals(text):
+    """[(type, set of branch names)] for every plural and selectordinal argument of an ICU message, nested ones included."""
+    out = []
+    for m in ICU.finditer(text):
+        if m.group(2) == "select":
+            continue
+        depth, start, names, i = 0, m.end(), set(), m.end()
+        while i < len(text):
+            c = text[i]
+            if c == "'" and text[i + 1:i + 2] in ("{", "}", "#"):       # quoted syntax characters
+                end = text.find("'", i + 1)
+                i = end if end > 0 else len(text)
+            elif c == "{":
+                if depth == 0:
+                    names.add(text[start:i].split()[-1] if text[start:i].split() else "")
+                depth += 1
+            elif c == "}":
+                depth -= 1
+                if depth < 0:
+                    break
+                start = i + 1
+            i += 1
+        out.append((m.group(2), names))
+    return out
+
+
+def _check_plurals(text, loc):
+    """Messages about plural branches that the locale needs and the text lacks, or that it never selects."""
+    lang, msgs = loc.split("-")[0], []
+    declared = rules_for(loc)
+    for kind, names in _plurals(text):
+        table = ORDINAL if kind == "selectordinal" else CARDINAL
+        given = declared.get("ordinal" if kind == "selectordinal" else "plural")
+        if given is not None:
+            table = {lang: set(given)}
+        if lang not in table:
+            msgs.append("The plural categories of locale '%s' are not known to the script: check with a parser and CLDR" % (loc or "unknown"))
+            continue
+        exact = {n[1:] for n in names if n.startswith("=")}
+        covered = {c for c in ONLY if kind == "plural" and ONLY[c].get(lang) and ONLY[c][lang] <= exact}
+        missing = table[lang] - names - covered
+        unused = {n for n in names if not n.startswith("=")} - table[lang] - {"other"}
+        if lang in MANY_OPTIONAL and kind == "plural":
+            unused.discard("many")
+        if missing:
+            msgs.append("Plural branch missing for %s: %s" % (loc, ", ".join(sorted(missing))))
+        if unused:
+            msgs.append("Plural branch never used in %s: %s" % (loc, ", ".join(sorted(unused))))
+    return msgs
+
+
+def _wording(text, glossary, row, loc):
+    """The words of a string without variables, tags, addresses, units, abbreviations and terms that stay as they are."""
+    t = _strip_tokens(re.sub(r"https?://\S+|\S+@\S+", " ", unicodedata.normalize("NFC", text)))
+    for g in sorted(glossary, key=lambda g: -len(_source_term(g))):
+        term = _source_term(g)
+        same = [v.strip().casefold() for v in (g.get("Term_Target") or g.get("Term_FR") or "").split("|")]
+        if term and term.casefold() in same and _applies(g, row, loc):
+            t = re.sub(r"(?<!\w)" + re.escape(term) + r"(?!\w)", " ", t, flags=re.I)
+    listed = {_source_term(g).casefold() for g in glossary if _applies(g, row, loc)}
+    t = KEEP_NAMES.sub(lambda m: m.group(0) if m.group(0).casefold() in listed else " ", t)
+    t = re.sub(r"(?<![A-Za-z])(?:" + UNIT_ALT + r")(?![A-Za-z/])", " ", t)
+    return [w for w in re.findall(r"[^\W\d_]+", t) if not (len(w) < 2 or (w.isupper() and w.isascii() and len(w) <= 5))]
+
+
+def _check_language(en, target, glossary, row, loc, src="en"):
+    """Warnings for a target that was not translated, or that lost its diacritics."""
+    msgs = []
+    if src and loc.split("-")[0] == src.split("-")[0]:                  # an adaptation for another market may stay as it is
+        return msgs
+    if ICU.search(en) or ICU.search(target):                           # compare the text of the branches only
+        drop = lambda s: re.sub(r"\{\s*\w+\s*,\s*\w+\s*,|(?:=\d+|\w+)\s*\{|[{}#]", " ", s)
+        en, target = drop(en), drop(target)
+    words = _wording(target, glossary, row, loc)
+    if words and [w.casefold() for w in words] == [w.casefold() for w in _wording(en, glossary, row, loc)]:
+        msgs.append(("untranslated", "The target equals the source: translate it, or add the name or term to the terms file"))
+    elif loc.split("-")[0] == "vi" and len(words) > 1:
+        plain = all(ord(c) < 128 for w in words for c in w)
+        if plain and (len(words) > 2 or any(VI_STOP.search(w) for w in words)):
+            msgs.append(("diacritics", "Vietnamese text without any diacritic: check whether the marks were lost"))
+    return msgs
+
+
+def _check_vietnamese(target, glossary, row, loc):
+    """Warnings for the spacing of punctuation and for English-style title case."""
+    msgs = []
+    text = re.sub(r"https?://\S+", " ", target)
+    if ICU.search(text):
+        text = re.sub(r"\{\s*\w+\s*,\s*\w+\s*,|(?:=\d+|\w+)\s*\{|[{}]", " \n ", text)
+    plain = re.sub(TAG.pattern + "|" + PLACEHOLDER.pattern, "x", text)
+    # a space between a word, number or closing mark and the punctuation; not in an emoticon such as ":)" or a ratio such as "16 : 9"
+    if re.search(r"[\w%°)\]”\"'][ \u00a0\u202f]+(?:[?!;](?![\w(])|:(?=\s*$|\s+[^\W\d_]|\n))", plain):
+        msgs.append(("spacing", "Vietnamese takes no space before ? ! : ;"))
+    # names of the terms file, abbreviations and the first word of each sentence say nothing about title case
+    for g in sorted(glossary, key=lambda g: -len(g.get("Term_Target") or g.get("Term_FR") or "")):
+        for form in (g.get("Term_Target") or g.get("Term_FR") or "").split("|"):
+            if form.strip() and form.strip()[:1].isupper() and _applies(g, row, loc):
+                text = re.sub(r"(?<!\w)" + re.escape(form.strip()) + r"(?!\w)", " ", text)
+    text = KEEP_NAMES.sub(" ", TAG.sub(" ", PLACEHOLDER.sub(" ", text)))
+    for sentence in re.split(r"[.!?…:\n]+", text):
+        words = [w for w in re.findall(r"[^\W\d_]+", sentence) if not (len(w) > 1 and w.isupper())]
+        if len(words) >= 3 and all(w[:1].isupper() for w in words):
+            msgs.append(("titlecase", "English-style title case: '%s'. Vietnamese capitalises the first word and names" % sentence.strip()))
+            break
+    return msgs
+
+
+def _check_decimal(en, target, loc):
+    """Decimal numbers of the target that use the other separator than the locale."""
+    conv = convention(loc)
+    if not conv:
+        return []
+    wrong = "." if conv == "comma" else ","
+    keep = {m.group(1) for m in VERSION.finditer(en)}
+    out = []
+    for m in NUMBER.finditer(_strip_tokens(target)):
+        tok = m.group(0)
+        if wrong in tok and tok.rfind(wrong) > tok.rfind("," if wrong == "." else ".") > 0:      # 1,250.50 in a comma locale
+            out.append(tok)
+            continue
+        parts = tok.split(wrong)
+        if tok in keep or len(parts) != 2 or not all(p.isdigit() for p in parts):
+            continue
+        if len(parts[1]) != 3 or parts[0] == "0":
+            out.append(tok)
+    return out
+
+
+def _check_rules(text, loc):
+    """Warnings from the rules a project declared for the locale."""
+    rules, msgs = rules_for(loc), []
+    plain = _strip_tokens(re.sub(r"https?://\S+", " ", text))
+    for c in rules.get("no_space_before", ""):
+        if re.search(r"\S[ \u00a0\u202f]+" + re.escape(c), plain):
+            msgs.append(("spacing", "No space before %s in %s" % (c, loc)))
+    for c in rules.get("nbsp_before", ""):
+        if re.search(r"[^\u00a0\u202f]" + re.escape(c), plain):
+            msgs.append(("spacing", "A no-break space stands before %s in %s" % (c, loc)))
+    for c in rules.get("forbidden_characters", ""):
+        if c in plain:
+            msgs.append(("character", "The character %s is not used in %s" % (c, loc)))
+    for w in rules.get("avoid", []):
+        if _term_in(w, plain):
+            msgs.append(("locale", "'%s' is not used in this market" % w))
+    script = rules.get("script", "").upper()
+    letters = [c for c in plain if c.isalpha()]
+    if script and len(letters) > 3 and not any(script in unicodedata.name(c, "") for c in letters):
+        msgs.append(("script", "No letter of the writing system %s" % script))
+    return msgs
+
+
+def check_row(row, fr, glossary=(), locale="", source_locale=""):
+    """Return a list of (severity, code, description). row is one Context row. Without a locale only the checks for every language run."""
+    loc = (locale or "").lower().replace("_", "-")
+    french, high = loc.startswith("fr"), loc.startswith("fr") and loc != "fr-ca"
+    en, src = source_of(row)
+    src = (source_locale or src).lower().replace("_", "-")
+    issues = []
+    add = lambda sev, code, msg: issues.append((sev, code, msg))
+    if not fr.strip():
+        return [("FAIL", "empty", "Translation is empty")]
+
+    for code, msg in _check_language(en, fr, glossary, row, loc, src):
+        add("WARN", code, msg)
+    if loc.split("-")[0] == "vi":
+        for code, msg in _check_vietnamese(fr, glossary, row, loc):
+            add("WARN", code, msg)
+    for code, msg in _check_rules(fr, loc):
+        add("WARN", code, msg)
+    for tok in _check_decimal(en, fr, loc):
+        add("WARN", "decimal", "'%s': the decimal separator of %s is a %s" % (tok, locale, convention(loc)))
+    if ICU.search(en) or ICU.search(fr):
+        if en.count("{") != en.count("}") or fr.count("{") != fr.count("}") or fr.count("{") == 0:
+            add("FAIL", "icu", "ICU: unbalanced braces")
+        if Counter(a for a, _ in ICU.findall(en)) != Counter(a for a, _ in ICU.findall(fr)):
+            add("FAIL", "icu", "ICU: variable name or type (plural/select) differs from the source")
+        if len(re.findall(r"(?<![\w=#])other\s*\{", fr)) < len(ICU.findall(fr)):
+            add("FAIL", "icu", "ICU: missing the other branch")
+        for msg in _check_plurals(fr, loc):
+            add("WARN", "plural", msg)
+        if (row.get("Max_Chars") or "").strip().isdigit():
+            add("WARN", "length", "Max_Chars is set but an ICU message has several rendered forms: "
+                "measure each branch with real values")
+        return issues
+    if Counter(PLACEHOLDER.findall(en)) != Counter(PLACEHOLDER.findall(fr)):
+        add("FAIL", "placeholder", "Variables do not match: source %s / target %s"
+            % (PLACEHOLDER.findall(en), PLACEHOLDER.findall(fr)))
+    if Counter(TAG.findall(en)) != Counter(TAG.findall(fr)):
+        add("FAIL", "tag", "Tags do not match")
+    if signs and not ICU.search(en):
+        for level, what in signs.compare(en, fr, src, loc):
+            add(level, "relation", what)
+    if en.count("\n") != fr.count("\n"):
+        add("FAIL", "linebreak", "Line break count differs from the source")
+    n_en, n_tg = _numbers(en, src), _numbers(fr, loc)
+    if signs and n_en != n_tg:                                              # digits of another script, minus in words, a clock time in the other form
+        one = lambda text, where: Counter(v for v, _, _ in signs.relations(text, where) if v[0] in "-0123456789")
+        a, b, times = one(en, src), one(fr, loc), signs.clock(en)
+        if a == b and (any(c.isdigit() and not c.isascii() for c in fr) or any(v[0] == "-" for v in a)):
+            n_en = n_tg
+        elif times and {x for x in times} <= {v if ":" in v else v + ":00" for v in b} and sum((b - a).values()) <= len(times):
+            n_en = n_tg
+            add("WARN", "number", "The clock time is written in another way: confirm %s" % ", ".join(sorted(times)))
+    if n_en != n_tg and re.search(r"(?<!\d)\d{1,2}:\d{2}(?!\d)", en):               # 18:00 is 18.00 in Finnish, 18 h in French
+        same = fr
+        for h, m in re.findall(r"(?<!\d)(\d{1,2}):(\d{2})(?!\d)", en):
+            forms = r"(?<!\d)0?%d(?:\s?[.:]|[\s\u00a0\u202f]?[hH][\s\u00a0\u202f]?)%s(?!\d)" % (int(h), m) + (r"|(?<!\d)0?%d(?![\d.,:]*\d)" % int(h) if m == "00" else "")
+            same = re.sub(forms, "%s:%s" % (h, m), same, count=1)
+        if _numbers(same, loc) == n_en:
+            n_tg = n_en
+            add("WARN", "number", "The clock time is written in another way: confirm it")
+    if src.split("-")[0] == "en" and loc.split("-")[0] in MONTH_AS_NUMBER:                            # "31 March" -> "31 tháng 3"
+        extra = n_tg - n_en
+        for i, name in enumerate(MONTHS, 1):
+            if extra[str(i)] and re.search(r"\b(?:%s|%s)\b" % (name, name[:3]), en):
+                n_en[str(i)] += 1
+    if n_en != n_tg:
+        both = lambda text, where: [_numbers(text, where, c) for c in ([convention(where)] if convention(where) else ["comma", "point"])]
+        if None in (convention(loc), convention(src)) and any(a == b for a in both(en, src) for b in both(fr, loc)):
+            add("WARN", "number", "Numbers match only under one reading of the separators; the number format "
+                "of %s is not known to the script: confirm it" % ("locale '%s'" % locale if convention(src) and locale else "the source or target"))
+        elif not n_en - n_tg and NUMBER_WORDS.search(en) and all(re.fullmatch(r"\d{1,2}|0[.,]5", x) for x in n_tg - n_en):
+            add("WARN", "number", "The source says a number in words, the target in digits: confirm source %s / target %s" % (sorted(n_en), sorted(n_tg)))
+        elif not n_en - n_tg and n_tg - n_en and all(x == "1" and re.search(r"(?i)\b(?:an?|another)\s+\w+", en) or x in ("0", "00", "12", "24") and re.search(r"(?i)\b(?:midnight|noon|midday)\b", en) for x in n_tg - n_en):
+            add("WARN", "number", "\"a year\" or \"midnight\" of the source stands as a digit: confirm target %s" % sorted(n_tg))
+        elif DATE.search(en) and not {x.lstrip("0") for x in n_en - n_tg} - {x.lstrip("0") for m in DATE.findall(en) for x in re.split(r"\D", m)} and not {x.lstrip("0") for x in n_tg} - {x.lstrip("0") for x in n_en}:
+            add("WARN", "number", "The date is written in another way: confirm day and month. Source %s" % ", ".join(DATE.findall(en)))
+        else:
+            add("FAIL", "number", "Numbers do not match: source %s / target %s" % (sorted(n_en), sorted(n_tg)))
+    if _units(en) != _units(fr):
+        localised = loc.split("-")[0] in LOCALISED_UNITS
+        add("WARN" if localised else "FAIL", "unit", "Units do not match: source %s / target %s%s"
+            % (dict(_units(en)), dict(_units(fr)),
+               " (this locale often localises unit symbols: confirm)" if localised else ""))
+
+    mx = (row.get("Max_Chars") or "").strip()
+    n_chars = len(unicodedata.normalize("NFC", fr))
+    if mx.isdigit() and n_chars > int(mx):
+        add("FAIL", "length", "Length %d characters, limit %s" % (n_chars, mx))
+    elif mx.isdigit() and display_width(fr) > int(mx):
+        add("WARN", "width", "Fits the count (%d characters, limit %s) but full-width characters make it about "
+            "%d columns wide: check the fit in the design" % (n_chars, mx, display_width(fr)))
+
+    # One English term can have several entries (by role, channel or locale): "Open" is "Ouvrir" on a button
+    # and "Ouvert" as a state. Entries that do not apply to this row are left out; among those that apply,
+    # any accepted form passes, and a form accepted by one entry is not forbidden by another.
+    groups = {}
+    for g in glossary:
+        t_en = _source_term(g)
+        if t_en and _applies(g, row, loc) and _term_in(t_en, en, src):
+            groups.setdefault(t_en.casefold(), []).append(g)
+    for entries in groups.values():
+        t_en = _source_term(entries[0])
+        variants = [v.strip() for g in entries for v in (g.get("Term_Target") or g.get("Term_FR") or "").split("|") if v.strip()]
+        if variants and not any(_term_in(v, fr, loc) for v in variants):
+            other = [v for v in variants if _other_form(v, fr)]
+            add("WARN" if other else "FAIL", "glossary", "Perhaps another form of the term '%s' for '%s': confirm" % (other[0], t_en) if other else "Missing term '%s' for '%s'" % (" / ".join(dict.fromkeys(variants)), t_en))
+        accepted = {v.casefold() for v in variants}
+        for g in entries:
+            for bad in (g.get("Forbidden_Target") or g.get("Forbidden_FR") or "").split("|"):
+                if bad.strip() and bad.strip().casefold() not in accepted and _term_in(bad, fr, loc, alone=True):
+                    add("FAIL", "forbidden", "Uses forbidden term '%s'" % bad.strip())
+
+    plain = _strip_tokens(re.sub(r"https?://\S+", " ", fr))
+    if high and (re.search(r"[^\s\u00a0\u202f][;!?]", plain) or re.search(r" [;!?]", plain)):
+        add("FAIL", "typo", "Missing non-breaking space before ; ! ?")
+    if loc == "fr-ca" and re.search(r"[ \u00a0\u202f][;!?]", plain):
+        add("FAIL", "typo", "fr-CA takes no space before ; ! ?")
+    if french and re.search(r"[^\u00a0\u202f\d]:", plain.replace("://", "")):
+        add("FAIL", "typo", "Missing non-breaking space before :")
+    if french and re.search(r"«[^\u00a0\u202f]|[^\u00a0\u202f]»", plain):
+        add("FAIL", "typo", "Missing non-breaking space inside « »")
+    if french and re.search(r"\d( ?)(" + UNIT_ALT + r")(?![A-Za-z/])", plain):
+        add("FAIL", "typo", "Number and unit must be separated by a non-breaking space")
+    if "  " in fr:
+        add("WARN", "space", "Two consecutive spaces")
+    if fr != fr.strip() and en == en.strip():
+        add("WARN", "space", "Extra leading or trailing space")
+    if french and '"' in plain:
+        add("WARN", "quote", "Use « » instead of straight quotes")
+    if en[:1].isupper() and fr[:1].islower():
+        add("WARN", "case", "The source starts with a capital, the target does not")
+    if en.rstrip()[-1:] in ".!?" and fr.rstrip()[-1:] not in ".!?…。！？؟।។።":
+        add("WARN", "punct", "The source ends with punctuation, the target does not")
+    for u in IMPERIAL:
+        if _term_in(u, fr) and not _term_in(u, en):
+            add("WARN", "imperial", "Unit '%s' is not in the source" % u)
+    if loc == "fr-fr":
+        for w in CANADIAN:
+            if _term_in(w, fr):
+                add("WARN", "locale", "Canadian wording: '%s'" % w)
+    return issues
+
+
+def has_fail(issues):
+    return any(s == "FAIL" for s, _, _ in issues)
+
+
+def fmt(issues):
+    return " | ".join("%s:%s %s" % i for i in issues)
+
+
+def check_consistency(pairs):
+    """pairs: list of (Key, source text, Role, Target) for ONE locale. Same source + role but different translations."""
+    seen, out = {}, []
+    for key, en, typ, fr in pairs:
+        k = (en.strip().casefold(), (typ or "").strip().casefold())
+        if k in seen and seen[k][1] != fr:
+            out.append((key, "Differs from the translation of %s: '%s'" % seen[k]))
+        seen.setdefault(k, (key, fr))
+    return out
+
+
+def _read(path):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def main(argv):
+    options = {}
+    for name in ("--source", "--project", "--locale", "--terms"):
+        if name in argv:
+            i = argv.index(name)
+            if i + 1 >= len(argv):
+                print("%s needs a value" % name)
+                return 2
+            options[name] = argv[i + 1]
+            argv = argv[:i] + argv[i + 2:]
+    if "--project" in options:
+        import json
+        with open(options["--project"], encoding="utf-8-sig") as f:
+            project = json.load(f)
+        try:
+            set_rules({x["locale"]: {rule: value for rule, value, _ in project_rules(project, x["locale"])} for x in project.get("locales", [])})
+        except ValueError as why:
+            print("The rules in %s cannot be used: %s" % (options["--project"], why))
+            return 2
+        options.setdefault("--source", project.get("source_locale", ""))
+    if len(argv) < 3:
+        print(__doc__)
+        return 2
+    master = {r["Key"]: r for r in _read(argv[1])}
+    terms = options.get("--terms") or (argv[3] if len(argv) > 3 else "")
+    glossary = _read(terms) if terms else []
+    default_locale = options.get("--locale") or (argv[4] if len(argv) > 4 else "")
+    rows, checked, fails, skipped = [], 0, 0, Counter()
+    for n, t in enumerate(_read(argv[2]), 2):
+        # Candidates: Cand_ID + Source_Key.  Translations and audits: Key.
+        ident = (t.get("Cand_ID") or t.get("Key") or "").strip()
+        source_key = (t.get("Source_Key") or t.get("Key") or "").strip()
+        locale = (t.get("Locale") or default_locale).strip() or ("fr-FR" if "FR" in t and "Target" not in t else "")
+        checked += 1
+        if not ident or not source_key:
+            rows.append((ident or "row %d" % n, locale, "schema", "FAIL", "Row has neither Cand_ID + Source_Key nor Key"))
+            fails += 1
+            skipped["every check of the translation: the row has no key"] += 1
+            continue
+        src = master.get(source_key)
+        if not src:
+            rows.append((ident, locale, "key", "FAIL", "Source key '%s' not found in Context" % source_key))
+            fails += 1
+            skipped["every check of the translation: its source is not in Context"] += 1
+            continue
+        if "Target" not in t and "FR" not in t:
+            rows.append((ident, locale, "schema", "FAIL", "No Target column"))
+            fails += 1
+            skipped["every check of the translation: there is no Target column"] += 1
+            continue
+        # the candidate's own Role and Max_Chars win over the Context row when present
+        merged = dict(src, **{k: v for k, v in t.items() if k in ("Role", "Channel", "Max_Chars") and (v or "").strip()})
+        iss = check_row(merged, t.get("Target") or t.get("FR") or "", glossary, locale, options.get("--source") or "")
+        if not locale:
+            skipped["every rule of a language: neither the file nor the call names a locale"] += 1
+        fails += has_fail(iss)
+        if ICU.search(source_of(merged)[0]) or ICU.search(t.get("Target") or t.get("FR") or ""):
+            skipped["rendered length, terms and spacing: ICU message, its rendered forms are not known"] += 1
+            rows += [(ident, locale, code, sev, msg) for sev, code, msg in iss]
+            continue
+        if not (merged.get("Max_Chars") or "").strip().isdigit():
+            skipped["length: no Max_Chars"] += 1
+        if not glossary:
+            skipped["terminology: no terms file, or an empty one"] += 1
+        if locale and locale.lower().split("-")[0] not in ("fr", "vi") and not rules_for(locale):
+            skipped["spacing and punctuation rules of %s: the script has them for fr-FR, fr-CA and, in part, vi-VN, and the project declares none" % locale] += 1
+        rows += [(ident, locale, code, sev, msg) for sev, code, msg in iss] or [(ident, locale, "all", "PASS", "")]
+    with open("qa_report.csv", "w", encoding="utf-8-sig", newline="") as f:
+        csv.writer(f).writerows([("Key", "Locale", "Check", "Result", "Detail")] + rows)
+    print("Checked %d rows, %d with a FAIL. See qa_report.csv" % (checked, fails))
+    if not checked:
+        skipped["every check: the translation file has no rows"] = 0
+    if skipped:
+        print("\nNot checked:")
+        for what, n in skipped.items():
+            print("- not checked: %s%s" % (what, " (%d of %d rows)" % (n, checked) if checked else ""))
+    return 1 if fails or not checked else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

@@ -1,6 +1,6 @@
 ---
 name: xnm-visual-qa
-description: "Check in Figma whether real text fits its container for each locale, state and size; it changes no wording. Use for does the text fit and layout audits of localised screens. Not for whether a translation is correct (use xnm-translation-qa), design rules before anything is translated (use xnm-global-ui), texts fixed in the code (use xnm-i18n-readiness) or a spreadsheet-wide audit of missing strings (use xnm-translation-check)."
+description: "Check in Figma whether real text fits its container for each locale, state and size; it changes no wording. Also makes a page, one HTML file, on which a designer sees every screen beside the original in each language, with doubtful and overflowing texts marked and versions to choose from. Use for does the text fit and layout audits of localised screens. Not for whether a translation is correct (use xnm-translation-qa), design rules before anything is translated (use xnm-global-ui), texts fixed in the code (use xnm-i18n-readiness) or a spreadsheet-wide audit of missing strings (use xnm-translation-check)."
 ---
 
 # Globalization · xnm-visual-qa
@@ -26,6 +26,9 @@ Only when the user supplies them. They show the real font, the real text and the
 3. Look for what can be seen without measuring: text cut off or ending in "…", text over another element, a line broken inside a word or a number, missing glyphs, lost diacritics, text left in the source language, a variable shown raw, the wrong locale format, mirrored layout missing for RTL, a wording that differs from the approved one.
 4. Report in a table of its own, **Seen in the running product**: `Image, Screen, Locale, Key, Observation, Same as Figma result?, Follow-up`. Values of an observation: `Seen`, `Not seen`, `Cannot tell from this image`. "Not seen" holds for this image only; it is no `PASS`.
 5. Never merge the two results. FitMatrix rows come from the design file only. When the running product fails where Figma passes, report both and name the likely causes to check: another font, another text size, an older build, a text that differs from the file.
+
+## A page to look through all languages
+Asked to see the translations side by side, to review them without knowing the language, or for something to show in a design review: `scripts/review_page.py`, references/visual-review.md. It draws from the structure of the design, not from exported images. Bring together what is known first (fit, findings, literal meanings, versions), put the words of the page into the user's language, and hand over the one file. Read `decisions.csv` back afterwards.
 
 ## Output
 
@@ -58,9 +61,17 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/figma-fit.md`: which languages to look at, and how to measure fit in Figma.
 - `references/quality.md`: kinds of faults, severity, gates, the meaning element by element, quick, standard and high, what a picture shows.
+- `references/visual-review.md`: the page on which a designer looks through all screens and languages and decides.
+- `references/options.md`: two or three right versions of an important text, each with its literal meaning, for a user who does not know the language.
+- `references/handoff.md`: the four steps of a batch, separate sessions, how much is done, blind mode, the row-count gate.
 - `scripts/screen_fit.py` draws exported frames with translations on this computer and measures the room.
 - `scripts/figma_context.py` reads place, part, neighbours, way on and room of each text from exported design data.
+- `scripts/figma_context.js` fetches that data in the design tool; it changes nothing.
 - `scripts/figma_variant.js` puts translations into copies of frames in the design tool; it writes, so only with a yes.
+- `scripts/review_page.py` writes one HTML file with every screen beside the original in each language, marks and versions in their place.
+- `scripts/l10n_options.py` checks a table of versions to choose from, and puts decisions into the translations.
+- `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.
+- `scripts/l10n_signs.py` reads what a text says about its numbers (below, at most, from ... to, minus) in eighteen languages; `qa_check.py` uses it.
 
 ---
 

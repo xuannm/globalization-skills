@@ -30,6 +30,7 @@ A valid translation is not rewritten without a named fault. Asked to improve one
 2. Check the inputs against references/schemas.md: `strings.csv` (one batch cut from Context, `READY` rows only; or, for a xnm-pipeline-eval run, the reduced file that skill describes), `terms.csv`, the locale pack `references/locales/<locale>.md`. Without Context, go to xnm-context-builder. Without Terms, translate with general rules, keep a list of the terms chosen, and offer xnm-terminology-manager. When the team keeps its own files (Excel, any column names), read them with `scripts/project_book.py`, see xnm-project-knowledge. Locale packs ship for de-DE, en-GB, en-US, es-ES, fr-CA, fr-FR, id-ID, it-IT, ja-JP, ko-KR, th-TH, vi-VN, zh-CN and zh-TW. A pack is never used for another region. What holds for a language in general comes from `scripts/l10n_language.py show <language>`. For any other locale, first build a provisional pack from `references/locales/_template.md`: fill it from the project's writing guidelines, the brand's published texts in that market and the locale's CLDR conventions, give every line its mark ([C], [S], [G], [L] or [J], see the template), and show it to the user. Translate with a pack of your own only after the user accepts it, and record `drafted locale pack` in `progress.csv`. What status is possible without a native speaker: references/evidence.md; Risk 1 stays at `CHECKED`. With no pack at all nothing goes above `CHECKED`. Never translate by the habits of another language.
 3. A batch is one feature or one flow, 80–150 strings, one locale. Given a whole project, split it into batches by flow, list the batches, then do the first. Collect Risk 3 strings into separate light batches per references/handoff.md; say clearly which batches are light.
 4. If `context.csv` has not been audited (no `context_audit.csv`, or `FAIL` rows remain), say so and suggest running xnm-context-builder in audit mode first. If the user still wants to translate, do it and record this limitation in `progress.csv`.
+   Has nobody read the source for texts with two readings? Do it now, once for all languages (references/source-check.md): questions for the few that need one, the others go on.
 5. Look into the project's memory with `scripts/l10n_memory.py find`. `use` may be taken over as it is; `check again`, `candidate` and `similar` go through the steps; `conflict` goes to a person. Reuse a TM entry only when concept, role, channel, locale, source revision and condition all match. A reused `AI_CHECKED` entry must still go through the script. Keep an old unapproved version as candidate `C`.
 
 ## Short route: up to 20 low-risk strings
@@ -72,6 +73,9 @@ Stop and name the file if a code that is required is missing or duplicated.
 6. Output `translations.csv`, `review_queue.csv` (every `BLOCKED` row and every question, with `Back_EN` so a person who does not know the target language can still decide), `progress.csv`, `lessons.csv`, and the new TM rows with `Approval_Level = AI_CHECKED`. Keep every candidate and the reason for each change. Never overwrite an approved version.
 7. When the user wants one file to look at or send on, merge the tables into one workbook with `scripts/export_xlsx.py`, one sheet per table. The CSV files remain the versions used by later steps.
 
+## Versions to choose from
+For the few texts where the choice is one of tone or emphasis, or when the user asks for alternatives: two or three right versions, each with its literal meaning in the user's language, what differs, and one recommendation with its reason (references/options.md). Not for every string. A choice of the user is no approval of the language; changed words are `DRAFT` again.
+
 ## Updating only new and changed strings
 - Take Impact from xnm-change-detection.
 - Retranslate only the `Key` × `Locale` pairs in Impact.
@@ -108,6 +112,10 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
 - `references/parameters.md`: what a request can carry (languages in any form, project, check, output) and what is known about a language. Read at the start of a job.
 - `references/delivery.md`: what stays untranslated, texts that belong together, files for developers, what a change reaches, large jobs.
+- `references/source-check.md`: the wording of the source before translation: two readings, missing facts, what is asked and what is only noted.
+- `references/options.md`: two or three right versions of an important text, each with its literal meaning, for a user who does not know the language.
+- `scripts/source_check.py` lists source texts that can be read in two ways, and puts the answers into the context.
+- `scripts/l10n_options.py` checks a table of versions to choose from, and puts decisions into the translations.
 - `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.
 - `scripts/l10n_memory.py` finds earlier translations and says what each still needs.
 - `scripts/l10n_project.py` keeps the languages of a project and lists what is left to do for each.

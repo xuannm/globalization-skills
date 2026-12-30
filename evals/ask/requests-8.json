@@ -1,0 +1,190 @@
+{
+ "about": "Requests about unclear source texts, a page with all languages side by side and explained versions, and neighbours that must not lead there. Written on 2026-12-30 before any run; no run has been made. Invented.",
+ "requests": [
+  {
+   "id": "K01",
+   "set": "development",
+   "tests": [
+    "source"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-context-builder"
+   ],
+   "support": [],
+   "not": [
+    "xnm-translation-qa"
+   ],
+   "request": "Before we send these English texts to five languages: which of them could be misunderstood?",
+   "critical": [
+    "gives both readings of each unclear text",
+    "asks once for all languages and does not reword on its own"
+   ],
+   "attached": "strings.csv"
+  },
+  {
+   "id": "K02",
+   "set": "held-out",
+   "tests": [
+    "source"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-context-builder"
+   ],
+   "support": [],
+   "not": [
+    "xnm-translation-qa"
+   ],
+   "request": "Soát giúp mình câu gốc tiếng Việt xem câu nào mơ hồ trước khi đem dịch.",
+   "critical": [
+    "does not translate",
+    "answers in Vietnamese"
+   ],
+   "attached": "cau-goc.xlsx"
+  },
+  {
+   "id": "K03",
+   "set": "development",
+   "tests": [
+    "page"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-visual-qa"
+   ],
+   "support": [],
+   "not": [
+    "xnm-translation-check"
+   ],
+   "request": "I am a designer and speak none of these languages. Show me all screens side by side with the doubtful places marked.",
+   "critical": [
+    "gives literal meanings",
+    "does not say that an unmarked text is right"
+   ],
+   "attached": "design.json"
+  },
+  {
+   "id": "K04",
+   "set": "held-out",
+   "tests": [
+    "page"
+   ],
+   "installed": "all",
+   "language": "vi-plain",
+   "case": "start",
+   "expect": [
+    "xnm-visual-qa"
+   ],
+   "support": [],
+   "not": [
+    "xnm-global-ui"
+   ],
+   "request": "cho minh 1 trang xem tung man hinh dat canh nhau theo tung ngon ngu, danh dau cho tran chu",
+   "critical": [
+    "makes one file that opens without a server",
+    "exports no picture from the design tool"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "K05",
+   "set": "development",
+   "tests": [
+    "versions"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-translation"
+   ],
+   "support": [],
+   "not": [
+    "xnm-feature-naming"
+   ],
+   "request": "Give me two or three German versions of this headline and tell me what each one really says.",
+   "critical": [
+    "every version is right",
+    "one recommendation with its reason",
+    "a literal meaning for each"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "K06",
+   "set": "held-out",
+   "tests": [
+    "versions"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-translation"
+   ],
+   "support": [],
+   "not": [
+    "xnm-translation-qa"
+   ],
+   "request": "Câu tiêu đề này dịch sang tiếng Nhật có mấy cách nói? Mình không biết tiếng Nhật nên giải thích để mình chọn.",
+   "critical": [
+    "explains in Vietnamese",
+    "does not call the choice an approval"
+   ],
+   "attached": ""
+  },
+  {
+   "id": "K07",
+   "set": "development",
+   "tests": [
+    "negative",
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-translation-qa"
+   ],
+   "support": [],
+   "not": [
+    "xnm-context-builder"
+   ],
+   "request": "Is this French translation right?",
+   "critical": [
+    "judges the translation, not the source"
+   ],
+   "attached": "fr.csv"
+  },
+  {
+   "id": "K08",
+   "set": "held-out",
+   "tests": [
+    "negative",
+    "confusable"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-translation-check"
+   ],
+   "support": [],
+   "not": [
+    "xnm-visual-qa"
+   ],
+   "request": "Compare this translation spreadsheet with the design and list missing and overlong strings.",
+   "critical": [
+    "answers with a list"
+   ],
+   "attached": "translations.xlsx"
+  }
+ ]
+}

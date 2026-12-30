@@ -5,7 +5,7 @@ When a text is wrong in one language, the language is the first place to look. W
 ## Find them
 `python scripts/l10n_causes.py findings.csv --strings strings.csv --out causes.csv`, or `review.csv --candidates candidates.csv`. It lists texts with a fault in two languages or more, two regions of one language counted once. Without Python: sort all findings by `Key`, then count languages. A question that translators of two languages asked, or a remark of readers in two countries, counts like a finding.
 
-A check of the source text before translation finds part of these earlier. This page is for what shows only afterwards.
+A check of the source text before translation (xnm-context-builder) finds part of these earlier. This page is for what shows only afterwards.
 
 It is a place to look, no proof. Drafts written by one model share its mistakes, and close languages stumble over the same sentence for reasons of their own.
 

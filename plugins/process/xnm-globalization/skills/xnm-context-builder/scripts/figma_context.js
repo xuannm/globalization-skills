@@ -20,6 +20,10 @@ async function facts(n) {
   const b = n.absoluteBoundingBox;
   if (b) r.absoluteBoundingBox = { x: one(b.x), y: one(b.y), width: one(b.width), height: one(b.height) };
   if (n.layoutMode && n.layoutMode !== "NONE") for (const k of ["layoutMode", "paddingLeft", "paddingRight", "paddingTop", "paddingBottom", "itemSpacing", "primaryAxisSizingMode", "counterAxisSizingMode"]) if (n[k]) r[k] = n[k];
+  // The uppermost colour, so that a drawing of the frame looks like the design. A picture is named, never exported.
+  const fill = Array.isArray(n.fills) ? n.fills.filter(f => f.visible !== false).pop() : null;
+  if (fill) r.fills = [fill.type === "SOLID" ? { type: "SOLID", color: { r: +fill.color.r.toFixed(3), g: +fill.color.g.toFixed(3), b: +fill.color.b.toFixed(3) }, opacity: fill.opacity } : { type: fill.type }];
+  if (typeof n.cornerRadius === "number" && n.cornerRadius) r.cornerRadius = n.cornerRadius;
   if (n.annotations && n.annotations.length) r.annotations = n.annotations.map(a => ({ label: a.label || a.labelMarkdown || "" }));
   if (n.type === "TEXT") {
     // A text with several styles answers "mixed": its longest part stands for it.

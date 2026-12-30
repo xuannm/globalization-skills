@@ -1,6 +1,6 @@
 # xnm-visual-qa
 
-> Check in Figma whether real text fits its container for each locale, state and size; it changes no wording. Use for does the text fit and layout audits of localised screens. Not for whether a translation is correct (use xnm-translation-qa), design rules before anything is translated (use xnm-global-ui), texts fixed in the code (use xnm-i18n-readiness) or a spreadsheet-wide audit of missing strings (use xnm-translation-check).
+> Check in Figma whether real text fits its container for each locale, state and size; it changes no wording. Also makes a page, one HTML file, on which a designer sees every screen beside the original in each language, with doubtful and overflowing texts marked and versions to choose from. Use for does the text fit and layout audits of localised screens. Not for whether a translation is correct (use xnm-translation-qa), design rules before anything is translated (use xnm-global-ui), texts fixed in the code (use xnm-i18n-readiness) or a spreadsheet-wide audit of missing strings (use xnm-translation-check).
 
 *How to use this file with any AI assistant: upload or paste it, then say what you want done. The assistant should treat everything below as its working instructions for the task. Where the text refers to a file such as `references/x.md` or `scripts/y.py`, that file is included further down in this document.*
 
@@ -29,6 +29,9 @@ Only when the user supplies them. They show the real font, the real text and the
 3. Look for what can be seen without measuring: text cut off or ending in "…", text over another element, a line broken inside a word or a number, missing glyphs, lost diacritics, text left in the source language, a variable shown raw, the wrong locale format, mirrored layout missing for RTL, a wording that differs from the approved one.
 4. Report in a table of its own, **Seen in the running product**: `Image, Screen, Locale, Key, Observation, Same as Figma result?, Follow-up`. Values of an observation: `Seen`, `Not seen`, `Cannot tell from this image`. "Not seen" holds for this image only; it is no `PASS`.
 5. Never merge the two results. FitMatrix rows come from the design file only. When the running product fails where Figma passes, report both and name the likely causes to check: another font, another text size, an older build, a text that differs from the file.
+
+## A page to look through all languages
+Asked to see the translations side by side, to review them without knowing the language, or for something to show in a design review: `scripts/review_page.py`, references/visual-review.md. It draws from the structure of the design, not from exported images. Bring together what is known first (fit, findings, literal meanings, versions), put the words of the page into the user's language, and hand over the one file. Read `decisions.csv` back afterwards.
 
 ## Output
 
@@ -61,9 +64,17 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/figma-fit.md`: which languages to look at, and how to measure fit in Figma.
 - `references/quality.md`: kinds of faults, severity, gates, the meaning element by element, quick, standard and high, what a picture shows.
+- `references/visual-review.md`: the page on which a designer looks through all screens and languages and decides.
+- `references/options.md`: two or three right versions of an important text, each with its literal meaning, for a user who does not know the language.
+- `references/handoff.md`: the four steps of a batch, separate sessions, how much is done, blind mode, the row-count gate.
 - `scripts/screen_fit.py` draws exported frames with translations on this computer and measures the room.
 - `scripts/figma_context.py` reads place, part, neighbours, way on and room of each text from exported design data.
+- `scripts/figma_context.js` fetches that data in the design tool; it changes nothing.
 - `scripts/figma_variant.js` puts translations into copies of frames in the design tool; it writes, so only with a yes.
+- `scripts/review_page.py` writes one HTML file with every screen beside the original in each language, marks and versions in their place.
+- `scripts/l10n_options.py` checks a table of versions to choose from, and puts decisions into the translations.
+- `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.
+- `scripts/l10n_signs.py` reads what a text says about its numbers (below, at most, from ... to, minus) in eighteen languages; `qa_check.py` uses it.
 
 *Lite version: the scripts and test data are left out to keep this file small. Without them, record every script check as NOT_CHECKED; the full version is the file of the same name without `.lite`.*
 
@@ -228,6 +239,92 @@ Apply only the dimensions that are relevant. Do not treat "no data" as "not appl
 
 ---
 
+## File: `references/handoff.md`
+
+# The four steps, and who does them
+
+One chat cannot split itself into several independent sessions. A translator who back-translates and grades their own work sees exactly what they meant to write, so they do not catch their own errors. Each batch therefore goes through four steps in four chats, and files are the only thing that passes between them. The user is the one who passes the files.
+
+## When separate sessions can be started here
+Some assistants can start sessions of their own that see only what they are given. Then the user does not pass files:
+1. Try it once instead of guessing. If it is not possible, use the chats below and say so.
+2. Step 2 gets the text of `blind.csv` and the passage under "When the skill cannot be called", nothing else: no path to the project, no name that hints at the source, no earlier message. Step 3 gets the files of its row in the table, and neither the reasoning of the translator nor `Origin`.
+3. Two candidates for a string come from two sessions, and the second does not see the first.
+4. Join the results by `Cand_ID`, count as below, and write down for each step what really happened.
+
+| `Method` | Means |
+|---|---|
+| `CROSS_MODEL` | another model, in a session of its own |
+| `SAME_MODEL_ISOLATED` | the same model, in a session of its own. It did not see the first answer, and it can still make the same mistake |
+| `SAME_CONTEXT` | the same session. No independent check |
+| `SCRIPT` | a script |
+| `PERSON` | somebody whose name is written down |
+| `NOT_RUN` | nobody |
+
+`Isolation = SEPARATE_SESSION` is only true for the first two and for a person. Never write a method that was not used. Agreement of two sessions is a sign and no proof: when both could be wrong for the same reason (an unknown term, an ambiguous source), say so.
+
+## How much is done
+| Depth | For | Steps |
+|---|---|---|
+| Fast | Up to 20 strings without consequences | Short route of the translation skill; stays `DRAFT` |
+| Standard | Everything else | What the risk level of each string asks for (references/evidence.md) |
+| High assurance | On request, or for Risk 1 | As Standard; two candidates also for Risk 2, back-translation of the version that was chosen, the review by another model where there is one, and a list of what a person has to decide |
+
+A quicker depth never lowers what Risk 1 asks for.
+
+## What "isolated chat" means
+An isolated chat has no access to the source sentences: no Project files, no memory, no earlier history.
+- ChatGPT: a Temporary Chat, outside the Project.
+- Claude: a new chat outside any Project, started as an incognito chat or with memory and past-chat search turned off.
+- Any other assistant: a fresh chat with no shared files or memory.
+
+## Four steps of a batch
+A batch is one feature or one flow, 80–150 strings, one locale.
+
+| Step | Chat | Skill and mode | Takes | Returns |
+|---|---|---|---|---|
+| 1 | New, in the Project | xnm-translation, **translate** mode | `strings.csv`, `terms.csv`, the locale pack, `lessons.csv` if any | `candidates.csv`, `blind.csv` |
+| 2 | **Isolated chat**, outside the Project | xnm-translation-qa, **blind** mode | only `blind.csv` | `back.csv` |
+| 3 | New, not the chat of step 1 | xnm-translation-qa, **review** mode | `candidates.csv`, `back.csv`, `terms.csv` | `review.csv` |
+| 4 | The chat of step 1, or a new one | xnm-translation, **finalize** mode | `candidates.csv`, `back.csv`, `review.csv`, `lessons.csv` if any | `translations.csv`, `review_queue.csv`, `progress.csv`, `lessons.csv`, possibly `blind_round2.csv` |
+
+If step 4 returns `blind_round2.csv` (rewrites of Risk 1 and 2 strings), run steps 2 and 3 again on that file, then call step 4 again with the result. Once only: a rewrite that still fails becomes `BLOCKED` and goes into `review_queue.csv`.
+
+### Light batch: Risk 3 strings only
+Risk 3 strings do not require blind back-translation (references/evidence.md). A batch of Risk 3 strings only skips step 2 and goes through two chats:
+
+| Step | Chat | Skill and mode | Takes | Returns |
+|---|---|---|---|---|
+| 1 | New, in the Project | xnm-translation, **translate** mode | as above | `candidates.csv`, no `blind.csv` |
+| 3 | New | xnm-translation-qa, **review** mode | `candidates.csv`, `terms.csv` | `review.csv` |
+| 4 | The chat of step 1 | xnm-translation, **finalize** mode | `candidates.csv`, `review.csv` | as above, no second round |
+
+When splitting batches, xnm-translation collects the Risk 3 strings of all features into separate light batches of at most 200 strings, so that Risk 1 and 2 strings do not have to wait and the user passes files half as often. Never lower a string's risk level to put it in a light batch.
+
+If your company allows a web AI from another vendor, run step 3 there: two different models rarely make the same mistake.
+
+## What a skill must do at each handoff
+- End its own step with a downloadable file and a short note saying: which chat to open, which skill to call in which mode, and exactly which files to attach. Then stop. Do not do another role's step.
+- Before returning a file, count with Python: rows in, rows out, missing Keys, duplicate Keys. If they differ, finish the missing part first. Never return an incomplete file with a promise to finish later.
+- Do not accept a file whose columns do not match schemas.md. Name the missing column and stop.
+
+## Blind mode
+- Read only `blind.csv` with the two columns `Key, Target`. If the chat holds any source file, Context, Candidates, Project memory or history containing the source sentences, record `Isolation = SAME_SESSION` and say that the result is no longer blind.
+- Do not use search, do not guess the function, do not make a sentence more sensible.
+
+## When the skill cannot be called in an isolated chat
+Paste the passage below into the isolated chat together with `blind.csv`:
+
+> You are given the file `blind.csv` with two columns `Key, Target`. Each row is one UI sentence in the target language, without context. Translate each sentence closely into <source language>: exactly what the sentence says, even when it sounds odd. Do not make it more sensible, do not guess the function, do not add a condition the sentence does not express. Keep variables and tags as they are. If a sentence has several readings (for example it is unclear whether it is a command or a state) or has a grammar or spelling error, record that in `Ambiguity`. Use Python to read the file and write `back.csv` (UTF-8 with BOM) with the columns `Key, Back_EN, Ambiguity`, exactly one row out for each row in. Report the rows in and out, then give the download link.
+
+## When it must be done in one chat
+Only when the user explicitly asks. Still create candidates, run the script and compare directly with the source. Record `Isolation = SAME_SESSION` on every row, record the blind check as `NOT_CHECKED`, and cap `Target_Status` at `CHECKED`. Do not use this route for Risk 1 strings without stating the limitation in the report.
+
+## State lives in files, not in memory
+`progress.csv` and the `translations.csv` files are the source of truth about progress. If unsure which step you are at, call the xnm-glob skill and attach the files you have. When asked about progress or asked to continue, read these files. Never rely on chat history to say which batch is done.
+
+---
+
 ## File: `references/menu.md`
 
 # What you can ask for
@@ -249,17 +346,71 @@ Say it in your own words; no skill has to be named. When the sources are already
 - As good as before: Compare these translations with those of our agency, without names.
 - Sources: Join spreadsheet, design and specs. Show what is missing.
 - Context: Audit the context table and show doubtful roles and risk levels.
+- Source: Read our source texts before we translate. Which can be misunderstood?
 - Terms: Align the terms across our channels, with separate spoken forms for voice.
 - Brands: Look up how brands name [concept] in [market], with sources.
 - Only what changed: Translate the new and changed strings, keep what is approved.
 - Two versions: Have two independent translations made and compared.
 - Check: Compare this translation with its source and explain each problem.
 - Design: Which translations do not fit on this frame?
+- See it: Show me every screen in all languages side by side, with the doubtful places marked.
+- Choose: Give me two or three versions of this title, with what each really says.
 - Consistency: Compare a feature across device display, app, web and voice.
 - Trust: Run the seeded error set and report the catch rate.
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
 Detailed guidance ships for de-DE, en-GB, en-US, es-ES, fr-CA, fr-FR, id-ID, it-IT, ja-JP, ko-KR, th-TH, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
+
+---
+
+## File: `references/options.md`
+
+# Two or three versions to choose from
+
+For an important text there is often more than one right translation, and which one fits is a decision about the product, not about grammar. Somebody who does not know the language can take it, if the versions are explained.
+
+## For which texts
+- What people see first or often: the main title, the main action, the name of a feature (names in several channels: xnm-feature-naming).
+- Risk 1, where two right versions differ in urgency or directness.
+- Where the tone is open: formal or familiar, warm or matter-of-fact.
+- Where the full version does not fit and the short one says less.
+- Where reviewers disagree and both are right.
+
+Not for ordinary labels, not where the glossary has settled the word. As a rule at most ten texts for a language in one go: more questions get worse answers. Say which texts were chosen and why.
+
+## The versions
+1. Two or three that are **all right**: each keeps action, condition, negation, numbers and variables, and passes `scripts/qa_check.py`. Never add a weak one so that another looks better. If only one is right, hand it over and say so.
+2. They differ in something the user can judge: tone, directness, length, what is stressed. A difference that only a speaker can judge (two equal synonyms) is no choice for the user: decide it, with the reason.
+3. For risk 1, candidates A and B of the translation step are the natural versions, after their review.
+
+## What stands with each version (`options.csv`)
+| Column | Holds |
+|---|---|
+| `Literal` | what it says word for word, in the language **of the user**, also when it sounds odd. Not polished, not the source copied |
+| `Literal_By` | who made it: `CROSS_MODEL`, `SAME_MODEL_ISOLATED`, `SAME_CONTEXT`, `PERSON` |
+| `Differs` | what this one says or leaves out that the others do not |
+| `Effect` | how it comes across to a reader there: polite, short, urgent, dated |
+| `Basis` | term, locale pack, published text with its address, or `assumption` |
+| `Recommended`, `Reason` | exactly one `yes`, with the reason in the terms of the product |
+
+`Literal` is best written in a session that sees neither the source nor the other versions (references/handoff.md, blind mode): who knows what was meant reads it into the words. A close back translation shows more than a smooth one; the good practice for translated questionnaires says the same ([ISPOR, translation and cultural adaptation](https://baasis.nursing.unibas.ch/data/ISPOR-translation-guidelines.pdf)). Politeness, gender and region are often lost in it: they go into `Differs`.
+
+`python scripts/l10n_options.py check options.csv --context context.csv --terms terms.csv` finds missing explanations, equal versions and broken variables. Show the table only when it has no fault.
+
+## In an answer
+> **Hold** (button, German). I recommend 1: it fits the button, and people know it from shops.
+> 1. *Vormerken*: "note down for later". Short, matter-of-fact. Does not say that it is free of charge.
+> 2. *Reservieren*: "reserve". Clear, sounds more binding.
+>
+> Is the renter already bound when they press it? If so, take 2.
+
+End with one question about the product or its users, never about the language. On the review page the same versions can be tried in their place (xnm-visual-qa).
+
+## After the choice
+- `python scripts/l10n_options.py take translations.csv decisions.csv --options options.csv --out translations-2.csv` puts the words in. A row whose words change becomes `DRAFT`, and goes through its checks again.
+- A choice is **no approval of the language**. `APPROVED` still needs a person who can judge it.
+- The same reason chosen twice is a rule for the voice of the brand: propose it once, in the project's own file. It holds when the user accepts it.
+- No answer: the recommended version goes on, listed as open.
 
 ---
 
@@ -333,6 +484,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
   - `Source_Text` was called `EN` before and meant English. Files with `EN` are still read; new files use `Source_Text` with `Source_Locale`. The same holds for `Term_EN` and `Term_Source`.
   - Fill `Max_Chars` only when the spec or design states it. Never estimate it.
 - **ContextAudit**: `Key, Severity, Code, Detail` (`Severity`: `FAIL, REVIEW`; written by `scripts/context_check.py`)
+- **SourceCheck**: `Key, Source_Text, Sign, Found, Why, Outcome, Reading_A, Reading_B, Question, Proposed_Source, Answer, New_Source, Decided_By` (`Outcome`: `LOOK` as the script leaves it, then `ASK, REPAIR, NOTE, CLEAR`; written by `scripts/source_check.py`)
 - **Exceptions**: `Key, Type, Detail, Evidence_A, Evidence_B, Owner, Question`
 
 ## Terminology and benchmark
@@ -356,6 +508,8 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
   - `Verdict`: `PASS`, `FAIL`. `Score`: 1 to 5 (5 = nothing to change; 4 = correct, with a `Suggestion`; 3 = correct, with a `Minor` error; 2 and 1 go with `FAIL`). `Severity`: `Critical, Major, Minor, Suggestion`; a `Suggestion` is not an error and is left out of every error count. `Category`: `meaning, role, urgency, terminology, grammar, style, format, culture, source` (`source`: the source text itself is wrong).
 - **Translations**: `Key, Locale, Source_Revision, Target_Revision, Target, Target_Status, Origin, Rounds, QA_Issues, Review_Reason, Back_EN, Isolation, Change_Reason, Source_Locale`
 - **ReviewQueue**: `Key, Locale, Risk, Source_Text, Target, Back_EN, Issue, Options, Owner, Return_To`
+- **Options**: `Key, Locale, Option, Target, Literal, Literal_By, Differs, Effect, Basis, Recommended, Reason`
+- **Decisions** (saved by the review page): `Key, Locale, Seen, Decision, Option, Target, Comment, Decided_By` (`Decision`: `ok, option, change, ask`; `Seen`: the words on the page when it was made)
 - **Progress**: `Batch, Locale, Channel, Total, Ready, Hold, Translated, AI_Checked, Checked, Blocked, Not_Checked, Next_Step`
 - **Lessons**: `Lesson_ID, Locale, Category, Pattern, Example_Keys, Count, Proposed_Rule, Apply_To, Status, Decided_By, Date` (`Status`: `OBSERVED, PROPOSED, ACCEPTED, REJECTED, APPLIED, CONFLICT`)
 - **Work** (written by `scripts/l10n_project.py`): `Key, Locale, Work, Target_Status, Risk`
@@ -397,12 +551,58 @@ JSON files with a field `contract`, described in `references/contracts/` of xnm-
 
 ---
 
+## File: `references/visual-review.md`
+
+# The page for looking through translations
+
+One HTML file for the designer: each screen beside the original, language by language, with numbered marks where a text does not fit, is doubtful, has versions to choose from, or is missing. It opens by double click, needs no server and no account, loads nothing and sends nothing.
+
+```
+python scripts/review_page.py labels --out labels.json
+python scripts/review_page.py make translations.csv --context context.csv --design design.json --findings visual.csv --findings review_queue.csv --options options.csv --labels labels.json --out review.html
+python scripts/l10n_options.py take translations.csv decisions.csv --options options.csv --out translations-2.csv
+```
+
+## Before making it
+1. **What the screens are drawn from.** Best: `design.json`, the structure of the design (`scripts/figma_context.py` says how it is read; no picture is exported). `context.csv` then needs `Node_ID`. Else pictures the user supplies, in a table `Screen, Locale, File`. Else the texts alone, grouped by screen. The page says for each column which of the three it is.
+2. **A literal meaning for each translation** (`Back_EN`), in a language the reader knows. Without it nobody who does not speak the language can judge, and the script counts those rows.
+3. **What was found so far:** any table with `Key`, `Locale` and a finding. For a table without `Locale` write `open.csv@de-DE`.
+4. **The words of the page** in the language of the reader: fill `labels.json` once for the project. Keep the names and each `{}`.
+5. Up to about 30 screens in one file; more in several, by flow (`--screens "Cart|Payment"`).
+
+## What the reader can do
+- Overview first: which screen has marks in which language. Then one screen a page, no long scrolling; Page Up and Page Down turn the pages.
+- Select a mark or any text: original, translation, literal meaning, what was found, versions with their reasons.
+- Try a version: it stands in the drawing at once and is measured again.
+- Decide: leave, take a version, ask for a change, ask somebody who knows the language, with a comment. `Save decisions` writes `decisions.csv`; the browser keeps a copy meanwhile, where it allows that.
+- `Print or PDF`: landscape pages, two languages a page beside the original, with meaning and finding under each screen.
+
+## What it proves
+| Column says | Evidence |
+|---|---|
+| Drawn from design data | `RENDERED_FROM_EXPORT`, measured in the browser of the reader. With the font of the design on that computer it is close; without it widths can differ, and the page says so. Icons, pictures and effects are missing or grey |
+| Picture you supplied | one state on one device; nothing is measured |
+| Text only | nothing about fit |
+
+- Never `PASS` in FitMatrix because of this page. No mark means that nothing was found, not that the text is right.
+- A finding of the design tool or of the running product (references/figma-fit.md) weighs more than the drawing.
+- Where the original does not fit either, it is a question for design.
+- The file holds the texts of the project. It stays with the user, who decides whom to give it to. Do not upload it.
+
+## When it cannot be made
+No Python: give the overview and the marked texts as a table (`Screen, Locale, Text, Literal meaning, Found, Versions`), and say that nobody looked at the screens.
+
+## Afterwards
+Read `decisions.csv` back with `take`. `change` and `ask` become open rows with their comment. Changed words go through their checks again. Then make the page anew: old decisions about words that have changed since are not taken over.
+
+---
+
 ## File: `references/workflow.md`
 
 # How a translation project runs
 Two ways in. **A few strings:** xnm-translation, short route, one answer. **A project:** set up the languages with xnm-localization-project, then the order below. Once the request is clear, do the work; do not make the user pick from a menu. When the user asks where they are or what to do next, use xnm-glob.
 
-The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. What people of a market expect: xnm-market-culture. Screens before translation, and what of a design changes for a market: xnm-global-ui. A test with native readers: xnm-reader-test. Obstacles in the code: xnm-i18n-readiness. Repairing them, structure and checks with every change: xnm-i18n-engineering. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed.
+The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. What people of a market expect: xnm-market-culture. Screens before translation, and what of a design changes for a market: xnm-global-ui. A test with native readers: xnm-reader-test. Obstacles in the code: xnm-i18n-readiness. Repairing them, structure and checks with every change: xnm-i18n-engineering. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed. The one exception is a source text that can be read in two ways: xnm-context-builder asks, and proposes the smallest repair (source-check).
 
 Hand work over only when the environment really supports it. Do not claim to have run another plugin, coordinated background agents, updated a spreadsheet or synced a design when you have not.
 
@@ -413,12 +613,12 @@ Steps 1–4 are done once per project and locale. Step 5 repeats for each batch.
 |---|---|---|---|---|
 | before | xnm-market-profile, xnm-global-ui, when several markets or new screens are concerned | Markets of the product, designs | `Markets.csv`, findings on the screens | Fill in own rules, repair components |
 | 0 | xnm-localization-project | Source and target languages, an incoming request | `l10n-project.json`, `strings.csv`, `work.csv` | Name what may not be translated |
-| 1 | xnm-context-builder, then audit mode | Excel, specs, Figma through MCP or permitted design data | `sources.csv`, `context.csv`, `exceptions.csv`, `context_audit.csv` | Answer the `HOLD` rows, look at the `REVIEW` rows |
+| 1 | xnm-context-builder, then audit mode | Excel, specs, Figma through MCP or permitted design data | `sources.csv`, `context.csv`, `exceptions.csv`, `context_audit.csv`, `source_check.csv` | Answer the `HOLD` rows and the questions about unclear source texts, look at the `REVIEW` rows |
 | 2 | xnm-competitor-benchmark | Concept list from `context.csv` or the glossary | `benchmark.csv`, `benchmark_summary.csv`, `golden.csv` | Open a few sources to spot-check |
 | 3 | xnm-terminology-manager | Glossary, `benchmark_summary.csv`, writing guidelines | `terms.csv`, `conflicts.csv`, locale pack | Review rows with `Confidence = low` and `CONFLICT` |
 | 4 | xnm-pipeline-eval | `golden.csv`, the seeded error set | `eval_report.csv`, `seeded_result.csv` | Decide whether it is trustworthy enough for bulk translation |
 | 5 | translation and xnm-translation-qa | One batch `strings.csv` | `translations.csv`, `review_queue.csv`, `progress.csv` | Pass files between four chats per handoff.md; a light batch needs only two |
-| 6 | xnm-visual-qa | Real translations, Figma | `fit_matrix.csv` | Overflowing strings return to step 5 with a tighter `Max_Chars` |
+| 6 | xnm-visual-qa | Real translations, Figma | `fit_matrix.csv`, on request `review.html` | Look through the screens, choose versions, save `decisions.csv`. Overflowing strings return to step 5 with a tighter `Max_Chars` |
 | 7 | xnm-consistency-checker, xnm-release-readiness | Every `translations.csv` | Consistency report, Coverage, Blockers, ReviewQueue | Work through the queue |
 | after | xnm-market-launch | `Markets.csv`, proof from all steps, the store listing | `ready.csv` | Settle what is open; decide |
 
@@ -437,6 +637,90 @@ After a change in the design, return the Delta in chat or as a new table on requ
 
 ## Response format
 Show first the number of items processed, what is blocked, and what needs a human decision. By default name only the 3 most important errors in chat. The full report keeps every position. When the writer asks to trace an ID, show the source data, the translation, the rules, the evidence, the impact and the redo step. Never invent a pass rate or show "approved" for a sentence the AI assessed itself.
+
+---
+
+## File: `scripts/figma_context.js`
+
+// Reads texts of a Figma file with what stands around them, and changes nothing. Run it with the tool that runs plugin code in a file.
+// Put the IDs of frames, sections or pages into ROOTS. Save what comes back as design.json for figma_context.py.
+// Frames that hold translations already do not belong into ROOTS: a translator must not see them.
+// One answer of such a tool holds about 64 000 bytes. If `next` is not null, run it again with START = next and the same ROOTS, save that answer
+// in a second file and join them: python figma_context.py join design.json part-1.json part-2.json
+const ROOTS = ["0:1"];
+const START = 0;
+const BYTES = 45000;
+let count = 0, used = 0, next = null;
+const components = {}, componentSets = {};
+const keep = v => v === undefined || typeof v === "symbol" ? undefined : v;
+const one = v => Math.round(v * 10) / 10;
+const size = r => { let b = 1; for (const c of JSON.stringify(r)) b += c.charCodeAt(0) < 128 ? 1 : c.length > 1 ? 4 : 3; return b; };
+// Lines, pictures and shapes say nothing about a text, except in automatic layout, where they take room from it.
+const wanted = n => n.type === "TEXT" || "children" in n || (n.reactions || []).length > 0 || n.parent.layoutMode && n.parent.layoutMode !== "NONE";
+async function facts(n) {
+  const r = { id: n.id, name: n.name, type: n.type === "PAGE" ? "CANVAS" : n.type };
+  if (n.visible === false) r.visible = false;
+  if (n.layoutPositioning === "ABSOLUTE") r.layoutPositioning = "ABSOLUTE";
+  const b = n.absoluteBoundingBox;
+  if (b) r.absoluteBoundingBox = { x: one(b.x), y: one(b.y), width: one(b.width), height: one(b.height) };
+  if (n.layoutMode && n.layoutMode !== "NONE") for (const k of ["layoutMode", "paddingLeft", "paddingRight", "paddingTop", "paddingBottom", "itemSpacing", "primaryAxisSizingMode", "counterAxisSizingMode"]) if (n[k]) r[k] = n[k];
+  // The uppermost colour, so that a drawing of the frame looks like the design. A picture is named, never exported.
+  const fill = Array.isArray(n.fills) ? n.fills.filter(f => f.visible !== false).pop() : null;
+  if (fill) r.fills = [fill.type === "SOLID" ? { type: "SOLID", color: { r: +fill.color.r.toFixed(3), g: +fill.color.g.toFixed(3), b: +fill.color.b.toFixed(3) }, opacity: fill.opacity } : { type: fill.type }];
+  if (typeof n.cornerRadius === "number" && n.cornerRadius) r.cornerRadius = n.cornerRadius;
+  if (n.annotations && n.annotations.length) r.annotations = n.annotations.map(a => ({ label: a.label || a.labelMarkdown || "" }));
+  if (n.type === "TEXT") {
+    // A text with several styles answers "mixed": its longest part stands for it.
+    const parts = n.characters ? n.getStyledTextSegments(["fontName", "fontSize"]) : [], main = parts.sort((a, b) => b.characters.length - a.characters.length)[0];
+    r.characters = n.characters;
+    r.style = { fontFamily: main ? main.fontName.family : keep(n.fontName) && n.fontName.family, fontSize: main ? main.fontSize : keep(n.fontSize), textAutoResize: n.textAutoResize, maxLines: n.maxLines || undefined,
+      lineHeightPx: keep(n.lineHeight) && n.lineHeight.unit === "PIXELS" ? n.lineHeight.value : undefined, letterSpacing: keep(n.letterSpacing) && n.letterSpacing.unit === "PIXELS" && n.letterSpacing.value ? n.letterSpacing.value : undefined };
+    if (n.boundVariables && n.boundVariables.characters) r.boundVariables = { characters: { id: n.boundVariables.characters.id } };
+  }
+  if (n.type === "INSTANCE") {
+    const main = await n.getMainComponentAsync();
+    if (main) {
+      const set = main.parent && main.parent.type === "COMPONENT_SET" ? main.parent : null;
+      r.componentId = main.id;
+      components[main.id] = { name: main.name, componentSetId: set ? set.id : undefined };
+      if (set) componentSets[set.id] = { name: set.name };
+    }
+    const p = Object.entries(n.componentProperties).map(([k, v]) => [k, { value: v.value, type: v.type }]);
+    if (p.length) r.componentProperties = Object.fromEntries(p);
+  }
+  const to = (n.reactions || []).map(x => ({ actions: (x.actions || [x.action]).filter(a => a && a.type === "NODE").map(a => ({ destinationId: a.destinationId })) })).filter(x => x.actions.length);
+  if (to.length) r.interactions = to;
+  return r;
+}
+// Layers are counted in the order of the file. What was given before START comes again only where it holds something new.
+async function visit(n) {
+  const i = count++;
+  let r = null;
+  if (i >= START && next === null) {
+    r = await facts(n);
+    used += size(r);
+    if (used > BYTES && i > START) { next = i; r = null; }
+  }
+  if (n.visible === false && r) return r;                    // a hidden part is named, not read
+  const kids = [];
+  if (n.children && n.visible !== false && next === null) for (const c of n.children) if (wanted(c)) { const x = await visit(c); if (x) kids.push(x); if (next !== null) break; }
+  if (!r && kids.length) r = await facts(n);
+  if (r && kids.length) r.children = kids;
+  return r;
+}
+const pages = {};
+for (const id of ROOTS) {
+  const root = await figma.getNodeByIdAsync(id);
+  if (!root) return { error: "no node " + id };
+  let page = root;
+  while (page.type !== "PAGE") page = page.parent;
+  if (figma.currentPage.id !== page.id) await figma.setCurrentPageAsync(page);
+  if (next !== null) break;
+  const seen = await visit(root);
+  pages[page.id] = pages[page.id] || { id: page.id, name: page.name, type: "CANVAS", children: [] };
+  if (seen) pages[page.id].children.push(...(root.type === "PAGE" ? seen.children || [] : [seen]));
+}
+return { document: { id: "0:0", name: "Document", type: "DOCUMENT", children: Object.values(pages) }, components, componentSets, start: START, next };
 
 ---
 

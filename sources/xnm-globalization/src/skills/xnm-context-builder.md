@@ -1,6 +1,6 @@
 ---
 name: xnm-context-builder
-description: "Join the strings of a project with their spreadsheet rows, flows, UI positions and specs into one Context table, and audit it. Use at the start of a project, when strings lack context or IDs, or before translation. Not for translating (use xnm-translation) or checking a finished translation (use xnm-translation-qa)."
+description: "Join the strings of a project with their spreadsheet rows, flows, UI positions and specs into one Context table, and audit it. Use at the start of a project, when strings lack context or IDs, or before translation. Also checks the wording of the source before translation: texts with two readings, unclear variables, pieces of sentences. Not for translating (use xnm-translation) or checking a finished translation (use xnm-translation-qa)."
 ---
 
 ## What to do
@@ -38,6 +38,13 @@ Write one statement in each row of `evidence.csv` and let `scripts/l10n_evidence
 - `CONFIRMED`: approved or required. `SUPPORTED`: seen in the design or in use. `PROVISIONAL`: a guess or a proposal, to be named as such. `UNRESOLVED`: ask the one named under `Ask`.
 - `join` puts what holds into the record with its source, lists every contradiction, and keeps back only the texts it concerns.
 - A statement that names no key, screen or feature goes to no text: what does not concern a text distracts the translator.
+
+## Checking the source text before translation
+After the audit of the table, before the first language: is each source text clear by itself? Follow references/source-check.md.
+- `scripts/source_check.py look` gives places to read; you read them, and every text of risk 1 and 2.
+- Ask only where two readings lead to two translations and nothing at hand decides: both readings, one question, once for all languages. Only that text waits.
+- Propose the smallest clearer wording; the owner of the text decides. Never change a source silently.
+- Asked only for this check, do it alone, without building the whole Context.
 
 ## Auditing Context before translation
 Context is the input to every later step. A wrong `Role` or `Risk` makes the translation wrong in a way the checks can hardly see, because they read the same Context. So after building it, and whenever the user asks for an audit:
