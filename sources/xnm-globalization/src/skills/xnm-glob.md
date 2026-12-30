@@ -45,6 +45,7 @@ Any language, mixed languages, missing accents and typing mistakes are fine. `Di
 | Which markets, what differs there, own markets and groups | `xnm-market-profile` |
 | Screens that hold in many languages, before translation | `xnm-global-ui` |
 | Whether code and text files can take another language | `xnm-i18n-readiness` |
+| The code built or repaired for many languages, checks with every change | `xnm-i18n-engineering` |
 | One name for a feature everywhere, in each market | `xnm-feature-naming` |
 | What is left before a market opens, the store listing | `xnm-market-launch` |
 | What brands write | `xnm-competitor-benchmark` |
