@@ -82,7 +82,8 @@ Count six or more earlier deliveries with the model, let the people who took the
 2. Findings in the columns of `Findings` (schemas.md), category as group and kind: `terminology/inconsistent`. Words of the Review table are understood too. A category that is unknown or could be two things counts like the heaviest group and is named.
 3. `score quality-model.json findings.csv --read sample.csv --context context.csv --out quality.csv`, or `--run <folder>` for closed runs of `l10n_rounds.py`, which counts what was said about the final words.
 4. Report for each line: gate first, then result, the heaviest kinds, and what was not read. `PASS`, `FAIL`, `UNDECIDED` (it passes only if open findings are not confirmed), `TOO_SMALL`, `INCOMPLETE` (a scope to be read whole was not). An undecided line has no score; `Score_If_All_Confirmed` shows how much hangs on the open ones.
-5. Let people decide in `<name>-findings.csv` and count again with `--decisions <that file>`. The findings of a run come from sessions of an assistant: all are `SUSPECTED` until then.
+5. Beside the result stand `<name>-findings.csv` and `<name>-read.csv` (the texts that were read; a column `Checks` in the read list says who looked, for a run it is filled in). **Keep the three files of every version**: nothing else shows later what changed. To explain the result to somebody: `quality-report.md`.
+6. Let people decide in `<name>-findings.csv` and count again with `--decisions <that file>`. The findings of a run come from sessions of an assistant: all are `SUSPECTED` until then.
 
 "Sounds translated" (`fluency/unnatural`): the lists in the locale packs are a reason to look. A hit is at most a `Suggestion`, unless the reader is misled or a rule of the model makes it more.
 

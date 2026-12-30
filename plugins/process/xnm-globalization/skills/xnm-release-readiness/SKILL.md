@@ -23,6 +23,7 @@ description: "Report where a translation project stands before release. Use for 
 - **Reader tests.** If the project has a `reader_test.csv`, run `python scripts/l10n_readers.py gate reader_test.csv translations.csv --context context.csv --out gate` before counting, and count from the tables it writes. One `WRONG` on a text of Risk 1 is `BLOCKED`, over an earlier `APPROVED`, until new words have passed a later round; new words not yet read are `PENDING_REVIEW` (references/reader-test.md, "From the result to the status"). Run it again before each release: a check that passes later does not lift what a reader stopped. With `l10n_state.py`, hand in `gate/checks.csv` with `checked`, last.
 - A text of Risk 1 that no reader has read blocks nothing. State the number.
 - **Quality score.** If the project has a `quality-model.json`, `scripts/l10n_quality.py score` gives one line for each language and scope (references/quality-model.md). Show gate and result side by side. A score opens no gate; a `FAIL` is a finding about the delivery for the person who decides, `UNDECIDED` waits for findings to be confirmed or withdrawn. An unconfirmed Critical or Major blocks like a confirmed one.
+- **Why it is so.** For people who decide, `python scripts/l10n_quality_report.py make quality.csv --before <last version>/quality.csv --out report.html` explains the score: where to repair first, languages, kinds, change since the last version, source, faults that came back (references/quality-report.md). A repaired fault that came back is named in the report on readiness, with its version. The report changes no status and opens no gate.
 - Distinguish a writer approving intent from a language expert approving wording, the feature owner and the release authority.
 
 ## Output
@@ -69,6 +70,7 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/demo.md`: a rehearsal with known answers, used only when the user says run demo.
 - `references/reader-test.md`: testing texts with native readers: choice, script, questions, judging, what a result does to the status and what lifts a block, gap test.
 - `references/quality-model.md`: the quality model of a project: weights, points, limits, scopes by kind of text and language, sample, score, contested findings. Read before setting one up or scoring.
+- `references/quality-report.md`: the report that explains a score: its pages, the places of repair, when languages and versions may be compared. Read before making it or answering from it.
 - `references/quality-models.json`: seven models to start from, read by `l10n_quality.py`. A project copies one and changes the copy.
 - `references/globalization-readiness.md`: languages and markets: the basis of a statement, adding a language, states of a profile, questions for a market, readiness.
 - `references/contracts/`: the eight formats for files between teams, as JSON Schema.
@@ -77,6 +79,7 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
 - `scripts/l10n_readers.py` turns the results of a reader test into statuses, blockers and what lifts them.
 - `scripts/l10n_quality.py` keeps the quality model of a project, draws the sample, and scores a delivery by language and scope.
+- `scripts/l10n_quality_report.py` writes a short HTML report: where to repair first, languages, kinds, change since the last version, source, faults that came back.
 - `scripts/export_xlsx.py` merges the CSV tables into one Excel file.
 - `scripts/l10n_contract.py` checks files between teams and turns them into tables and back.
 - `scripts/l10n_project.py` keeps the languages of a project and lists what is left to do for each.

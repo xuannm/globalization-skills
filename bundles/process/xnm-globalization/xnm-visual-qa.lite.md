@@ -342,6 +342,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Design by market: What should change on this checkout for Germany and Japan, and what stays? A one-page brief for the Japanese market.
 - Readers: A script for five Korean readers. Here are the notes, what do they show, and which texts may not go out?
 - Quality model: Set up how we count faults: strict for warnings, voice of the brand first for marketing. Did this delivery pass?
+- Quality report: What do we repair first, which language has the most faults, what changed since version 1.5, and which repaired faults came back?
 - Wrong everywhere: This string is wrong in five languages. Where is the cause?
 - Launch: What is left before we open in India? Are the texts of our store listing short enough?
 - Product and language: Is our app ready for German? What stands in the way in the code?
@@ -502,7 +503,8 @@ Count six or more earlier deliveries with the model, let the people who took the
 2. Findings in the columns of `Findings` (schemas.md), category as group and kind: `terminology/inconsistent`. Words of the Review table are understood too. A category that is unknown or could be two things counts like the heaviest group and is named.
 3. `score quality-model.json findings.csv --read sample.csv --context context.csv --out quality.csv`, or `--run <folder>` for closed runs of `l10n_rounds.py`, which counts what was said about the final words.
 4. Report for each line: gate first, then result, the heaviest kinds, and what was not read. `PASS`, `FAIL`, `UNDECIDED` (it passes only if open findings are not confirmed), `TOO_SMALL`, `INCOMPLETE` (a scope to be read whole was not). An undecided line has no score; `Score_If_All_Confirmed` shows how much hangs on the open ones.
-5. Let people decide in `<name>-findings.csv` and count again with `--decisions <that file>`. The findings of a run come from sessions of an assistant: all are `SUSPECTED` until then.
+5. Beside the result stand `<name>-findings.csv` and `<name>-read.csv` (the texts that were read; a column `Checks` in the read list says who looked, for a run it is filled in). **Keep the three files of every version**: nothing else shows later what changed. To explain the result to somebody: `quality-report.md`.
+6. Let people decide in `<name>-findings.csv` and count again with `--decisions <that file>`. The findings of a run come from sessions of an assistant: all are `SUSPECTED` until then.
 
 "Sounds translated" (`fluency/unnatural`): the lists in the locale packs are a reason to look. A hit is at most a `Suggestion`, unless the reader is misled or a rule of the model makes it more.
 
@@ -619,10 +621,12 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 ## Auditing an existing translation
 - **SemanticDiff**: `Key, Locale, Element, Source_Value, Target_Value, Match, Evidence_Target, Reason` (`Element`: actor, action, object, condition, polarity, urgency, deadline, result)
 - **FormatChecks**: `Key, Locale, Check, Result, Detail` (the `qa_report.csv` written by `scripts/qa_check.py` on the command line: one row per issue, or one `PASS` row; `Key` is the `Cand_ID` for a Candidates file)
-- **Findings**: `Key, Locale, Channel, Revision, Severity, Category, Evidence_Target, Consequence, Fix, Owner, Retest, State, Answer, Answer_Reason, Decision, Decided_By, Decision_Reason, Finding_ID, Defect_ID`
-  - `State`: `open, corrected, resolved`; empty is open, `corrected` is not checked again and still open. `Answer`: `accepted, contested`. `Decision`: `confirmed, withdrawn`, by a named person. `Finding_ID`: stays over later checks. `Defect_ID`: the same for all findings with one cause, also over languages, as in Causes. A finding is a defect once it is accepted or confirmed (references/quality-model.md of xnm-translation-qa). In `translation-qa-report/1`: `finding_id`, `defect_id`, `confirmation` (`suspected, confirmed, rejected`), `decided_by`, `decision_reason`.
+- **Findings**: `Key, Locale, Channel, Revision, Severity, Category, Evidence_Target, Consequence, Fix, Owner, Retest, State, Answer, Answer_Reason, Decision, Decided_By, Decision_Reason, Repaired_In, Finding_ID, Defect_ID`
+  - `State`: `open, corrected, resolved`; empty is open, `corrected` is not checked again and still open. `Answer`: `accepted, contested`. `Decision`: `confirmed, withdrawn`, by a named person. `Finding_ID`: stays over later checks. `Defect_ID`: the same for all findings with one cause, also over languages, as in Causes. `Repaired_In`, here and in Causes, by a person: `glossary, locale-pack, design-system, source, code, translation`. A finding is a defect once it is accepted or confirmed (references/quality-model.md of xnm-translation-qa). In `translation-qa-report/1`: `finding_id`, `defect_id`, `confirmation` (`suspected, confirmed, rejected`), `decided_by`, `decision_reason`.
 - **Sample** (written by `scripts/l10n_quality.py`): `Key, Locale, Scope, Risk, Drawn, Read, Reviewer` (`Read`: `yes` by whoever read it)
 - **Quality** (the same script): one row for each language and scope with `Result` (`PASS, FAIL, UNDECIDED, TOO_SMALL, INCOMPLETE`), `Score`, `Points_Per`, `Limit`, `Gate` (`OPEN, CLEAR`), counts, `Defects`, `Suspected`, `Contested`, `Score_If_All_Confirmed`, `Result_If_All_Confirmed`, `Model`, `Model_Sha`, `Decided_By`
+- **Read** (`<name>-read.csv`, the same script): `Key, Locale, Scope, Source_Text, Checks`
+- **Faults** (`<report>-faults.csv`, written by `scripts/l10n_quality_report.py`): the findings that stand, with `Place`, `Place_By` (`decided, proposed`), `Came_Back_From`, `Recognised_By`
 - **Retest**: `Key, Locale, What, Why, Status`
 - **Coverage**: `Scope, Locale, Channel, Total, Checked, Not_Checked, Out_Of_Scope`
 

@@ -23,6 +23,7 @@
 | Can the process be trusted? | `xnm-pipeline-eval` | catch rate |
 | Translate, back-translate, review, finish | `xnm-translation`, `xnm-translation-qa` | `translations.csv`, `review_queue.csv` |
 | Is the delivery good enough for this project? | `xnm-translation-qa` | `quality-model.json`, `quality.csv` |
+| Where do the faults come from, what changed since the last version? | `xnm-translation-qa` | `report.html`, `report-faults.csv` |
 | Do readers understand it? | `xnm-reader-test` | `reader_test.csv`, `blockers.csv` |
 | Does it fit? | `xnm-visual-qa` | `fit_matrix.csv` |
 | Look through all screens and languages, choose versions | `xnm-visual-qa` | `review.html`, `decisions.csv` |

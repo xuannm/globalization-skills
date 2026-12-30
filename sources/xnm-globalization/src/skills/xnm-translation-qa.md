@@ -60,6 +60,7 @@ Triggered by "how do we count faults", "be stricter with ...", "did this deliver
 - **Set up or change:** `python scripts/l10n_quality.py start --like <model> --name "<project>" --out quality-model.json`, write in what the project wants (groups, kinds of its own, points, caps, rules, scopes by language, channel, role or risk), then `check` with the context and `show`. Say which numbers come from the user and which are a start. `decided_by` is filled by a person.
 - **Score:** `sample`, then the findings, then `score`. Report the gate and the result apart, each language by itself, with what was not read.
 - **Finding or defect:** a finding takes points only once the translator accepted it or a named person confirmed it. Give findings with one cause the same `Defect_ID`. Never confirm or withdraw one yourself.
+- **Report:** for "which language has the most faults", "what got worse since the last version", "what do we fix first", "how many faults come from the source", "which faults came back": `python scripts/l10n_quality_report.py make quality.csv --before <old>/quality.csv --out report.html`, and read references/quality-report.md before saying more than its pages. Lead with the places to repair first. Say which places a person decided and which the script proposes; fill in `Repaired_In` only with what the user decided.
 - An open Critical or Major stops a text whatever the score, confirmed or not. Never change the model to make a delivery pass: a new version, decided by a name, and everything counted again.
 
 ## The language itself

@@ -151,6 +151,11 @@
   ],
   [
    "skills",
+   "Quality report: places of repair, comparing languages and versions, faults that came back",
+   "sources/xnm-globalization/src/scripts/test_l10n_quality_report.py"
+  ],
+  [
+   "skills",
    "From a misreading in a reader test to a blocked text, and what lifts it",
    "sources/xnm-globalization/src/scripts/test_l10n_readers.py"
   ],

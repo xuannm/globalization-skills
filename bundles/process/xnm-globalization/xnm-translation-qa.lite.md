@@ -65,6 +65,7 @@ Triggered by "how do we count faults", "be stricter with ...", "did this deliver
 - **Set up or change:** `python scripts/l10n_quality.py start --like <model> --name "<project>" --out quality-model.json`, write in what the project wants (groups, kinds of its own, points, caps, rules, scopes by language, channel, role or risk), then `check` with the context and `show`. Say which numbers come from the user and which are a start. `decided_by` is filled by a person.
 - **Score:** `sample`, then the findings, then `score`. Report the gate and the result apart, each language by itself, with what was not read.
 - **Finding or defect:** a finding takes points only once the translator accepted it or a named person confirmed it. Give findings with one cause the same `Defect_ID`. Never confirm or withdraw one yourself.
+- **Report:** for "which language has the most faults", "what got worse since the last version", "what do we fix first", "how many faults come from the source", "which faults came back": `python scripts/l10n_quality_report.py make quality.csv --before <old>/quality.csv --out report.html`, and read references/quality-report.md before saying more than its pages. Lead with the places to repair first. Say which places a person decided and which the script proposes; fill in `Repaired_In` only with what the user decided.
 - An open Critical or Major stops a text whatever the score, confirmed or not. Never change the model to make a delivery pass: a new version, decided by a name, and everything counted again.
 
 ## The language itself
@@ -101,6 +102,7 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/handoff.md`: the four steps of a batch, separate sessions, how much is done, blind mode, the row-count gate.
 - `references/quality.md`: kinds of faults, severity, gates, the meaning element by element, quick, standard and high, what a picture shows.
 - `references/quality-model.md`: the quality model of a project: weights, points, limits, scopes by kind of text and language, sample, score, contested findings. Read before setting one up or scoring.
+- `references/quality-report.md`: the report that explains a score: its pages, the places of repair, when languages and versions may be compared. Read before making it or answering from it.
 - `references/quality-models.json`: seven models to start from, read by `l10n_quality.py`. A project copies one and changes the copy.
 - `references/lessons.md`: the learning loop from errors: collect recurring error patterns in `lessons.csv`, propose rules, wait for the user to accept.
 - `references/shared-causes.md`: one text wrong in several languages: deciding the cause and repairing it once.
@@ -108,6 +110,7 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/parameters.md`: what a request can carry (languages in any form, project, check, output) and what is known about a language. Read at the start of a job.
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
 - `scripts/l10n_quality.py` keeps the quality model of a project, draws the sample, and scores a delivery by language and scope.
+- `scripts/l10n_quality_report.py` writes a short HTML report: where to repair first, languages, kinds, change since the last version, source, faults that came back.
 - `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.
 - `scripts/l10n_signs.py` reads what a text says about its numbers (below, at most, from ... to, minus) in eighteen languages; `qa_check.py` uses it.
 - `scripts/l10n_language.py` shows what holds for a language and lists places that break a rule or sound translated.
@@ -3154,6 +3157,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Design by market: What should change on this checkout for Germany and Japan, and what stays? A one-page brief for the Japanese market.
 - Readers: A script for five Korean readers. Here are the notes, what do they show, and which texts may not go out?
 - Quality model: Set up how we count faults: strict for warnings, voice of the brand first for marketing. Did this delivery pass?
+- Quality report: What do we repair first, which language has the most faults, what changed since version 1.5, and which repaired faults came back?
 - Wrong everywhere: This string is wrong in five languages. Where is the cause?
 - Launch: What is left before we open in India? Are the texts of our store listing short enough?
 - Product and language: Is our app ready for German? What stands in the way in the code?
@@ -3299,7 +3303,8 @@ Count six or more earlier deliveries with the model, let the people who took the
 2. Findings in the columns of `Findings` (schemas.md), category as group and kind: `terminology/inconsistent`. Words of the Review table are understood too. A category that is unknown or could be two things counts like the heaviest group and is named.
 3. `score quality-model.json findings.csv --read sample.csv --context context.csv --out quality.csv`, or `--run <folder>` for closed runs of `l10n_rounds.py`, which counts what was said about the final words.
 4. Report for each line: gate first, then result, the heaviest kinds, and what was not read. `PASS`, `FAIL`, `UNDECIDED` (it passes only if open findings are not confirmed), `TOO_SMALL`, `INCOMPLETE` (a scope to be read whole was not). An undecided line has no score; `Score_If_All_Confirmed` shows how much hangs on the open ones.
-5. Let people decide in `<name>-findings.csv` and count again with `--decisions <that file>`. The findings of a run come from sessions of an assistant: all are `SUSPECTED` until then.
+5. Beside the result stand `<name>-findings.csv` and `<name>-read.csv` (the texts that were read; a column `Checks` in the read list says who looked, for a run it is filled in). **Keep the three files of every version**: nothing else shows later what changed. To explain the result to somebody: `quality-report.md`.
+6. Let people decide in `<name>-findings.csv` and count again with `--decisions <that file>`. The findings of a run come from sessions of an assistant: all are `SUSPECTED` until then.
 
 "Sounds translated" (`fluency/unnatural`): the lists in the locale packs are a reason to look. A hit is at most a `Suggestion`, unless the reader is misled or a rule of the model makes it more.
 
@@ -3381,6 +3386,61 @@ The translator writes `Answer`: `accepted`, or `contested` with `Answer_Reason`.
   }
  }
 }
+
+---
+
+## File: `references/quality-report.md`
+
+# The report that explains the quality
+
+A score says whether a delivery is good enough. This report says why, for people who decide what to do next. It is made from what `scripts/l10n_quality.py score` wrote; the rules of counting stand in `quality-model.md`. Lines without a source are practice [assumption].
+
+`python scripts/l10n_quality_report.py make 1.6/quality.csv --before 1.4/quality.csv --before 1.5/quality.csv --causes causes.csv --out report.html`
+
+Earlier versions stand oldest first; the last one is compared, all are searched for faults that came back. Beside `quality.csv` its two companions have to lie (`-findings.csv`, `-read.csv`). For a reader of another language: `labels --out labels.json`, translate the values, `--labels labels.json`. The file opens without a network and prints one page a sheet.
+
+## The pages
+| Page | Question | Counted |
+|---|---|---|
+| 1 | Where to repair first? | faults by place of repair; at most three places, by Critical and Major first, then by number |
+| 2 | Which language has the most faults? | share of texts with a fault, on the same texts; without faults of the source |
+| 3 | Which kind causes the most serious faults? | kind by severity |
+| 4 | What changed since the last version? | share of texts with a fault, only on texts read in both |
+| 5 | How many faults come from the source? | known ones and possible ones apart |
+| 6 | Which repaired faults came back? | see below |
+| last | What does the report not say? | what is suspected only, proposed, not read, still open |
+
+Pages 4 and 6 need an earlier version. Withdrawn findings and preferences are in no figure. A suspected fault is shown, and marked as such.
+
+## Places of repair
+`Repaired_In` of a finding or of `causes.csv` says it, filled in by a person. Where it is empty the script proposes, and says so:
+
+| Fault | Place |
+|---|---|
+| category `source` | `source` |
+| meaning or field, same text in two languages or more | `source`, or its context |
+| terms, in two texts of a language or in two languages | `glossary` |
+| overflow, component, differences between screens, repeated in the same way | `design-system` |
+| other faults of the interface, same text in two languages | `source`, or its context |
+| variables, markup, numbers, dates, plurals: same text in two languages | `code` |
+| formats of the country, language or style: two texts or more of one language | `locale-pack` |
+| anything that stands alone | `translation`: that text by itself |
+
+A proposal proves no cause. Look at the examples the page names, decide with `shared-causes.md`, write the place in, and make the report again. A repair of the pack or the glossary does not correct the texts that exist: both have to be done.
+
+## When something is compared
+- **Languages:** only those that read the same texts (95 % of them or more) with the same `Checks`, and enough of them. The others are shown without a rank, with the reason. A language that was looked at harder shows more faults.
+- **"Has the most" or "better"** is said only if the difference is larger than chance: an exact sign test at 5 % on the texts where just one of the two sides has a fault (McNemar's test for pairs). Otherwise the page says that they lie close together, or that there is no clear change. With few texts that is the usual answer, and no proof that nothing changed.
+- **Versions:** same `Model_Sha`, or no comparison; count the old version again with the present model. Texts that only one version read are left out and their number is given, as is the number of changed source texts.
+- **Scores** of two versions stand beside each other only as they were counted, each on all its own texts.
+
+## Came back
+A fault counts as repaired when an earlier version says `corrected` or `resolved`, or when its text was read again later without it. It came back if it is found now by the same `Finding_ID` and open, by the same words, by the same text and kind (look at these: it can be another fault), or by the same `Defect_ID`. A fault that was open all the time never went away and is not counted here. Ask of each: was only the text corrected, and the cause left where it was?
+
+## In chat
+Give the first page in words: the places, how many faults each would remove, whether decided or proposed, and what is to be decided. Then only what was asked. Never turn the pages into one figure over all languages, and never call a delivery ready because the trend is good.
+
+**Vietnamese:** "Làm báo cáo chất lượng cho bản 1.6 so với 1.5: nên sửa chỗ nào trước, ngôn ngữ nào nhiều lỗi nhất, lỗi nào đã sửa mà quay lại?"
 
 ---
 
@@ -3489,10 +3549,12 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 ## Auditing an existing translation
 - **SemanticDiff**: `Key, Locale, Element, Source_Value, Target_Value, Match, Evidence_Target, Reason` (`Element`: actor, action, object, condition, polarity, urgency, deadline, result)
 - **FormatChecks**: `Key, Locale, Check, Result, Detail` (the `qa_report.csv` written by `scripts/qa_check.py` on the command line: one row per issue, or one `PASS` row; `Key` is the `Cand_ID` for a Candidates file)
-- **Findings**: `Key, Locale, Channel, Revision, Severity, Category, Evidence_Target, Consequence, Fix, Owner, Retest, State, Answer, Answer_Reason, Decision, Decided_By, Decision_Reason, Finding_ID, Defect_ID`
-  - `State`: `open, corrected, resolved`; empty is open, `corrected` is not checked again and still open. `Answer`: `accepted, contested`. `Decision`: `confirmed, withdrawn`, by a named person. `Finding_ID`: stays over later checks. `Defect_ID`: the same for all findings with one cause, also over languages, as in Causes. A finding is a defect once it is accepted or confirmed (references/quality-model.md of xnm-translation-qa). In `translation-qa-report/1`: `finding_id`, `defect_id`, `confirmation` (`suspected, confirmed, rejected`), `decided_by`, `decision_reason`.
+- **Findings**: `Key, Locale, Channel, Revision, Severity, Category, Evidence_Target, Consequence, Fix, Owner, Retest, State, Answer, Answer_Reason, Decision, Decided_By, Decision_Reason, Repaired_In, Finding_ID, Defect_ID`
+  - `State`: `open, corrected, resolved`; empty is open, `corrected` is not checked again and still open. `Answer`: `accepted, contested`. `Decision`: `confirmed, withdrawn`, by a named person. `Finding_ID`: stays over later checks. `Defect_ID`: the same for all findings with one cause, also over languages, as in Causes. `Repaired_In`, here and in Causes, by a person: `glossary, locale-pack, design-system, source, code, translation`. A finding is a defect once it is accepted or confirmed (references/quality-model.md of xnm-translation-qa). In `translation-qa-report/1`: `finding_id`, `defect_id`, `confirmation` (`suspected, confirmed, rejected`), `decided_by`, `decision_reason`.
 - **Sample** (written by `scripts/l10n_quality.py`): `Key, Locale, Scope, Risk, Drawn, Read, Reviewer` (`Read`: `yes` by whoever read it)
 - **Quality** (the same script): one row for each language and scope with `Result` (`PASS, FAIL, UNDECIDED, TOO_SMALL, INCOMPLETE`), `Score`, `Points_Per`, `Limit`, `Gate` (`OPEN, CLEAR`), counts, `Defects`, `Suspected`, `Contested`, `Score_If_All_Confirmed`, `Result_If_All_Confirmed`, `Model`, `Model_Sha`, `Decided_By`
+- **Read** (`<name>-read.csv`, the same script): `Key, Locale, Scope, Source_Text, Checks`
+- **Faults** (`<report>-faults.csv`, written by `scripts/l10n_quality_report.py`): the findings that stand, with `Place`, `Place_By` (`decided, proposed`), `Came_Back_From`, `Recognised_By`
 - **Retest**: `Key, Locale, What, Why, Status`
 - **Coverage**: `Scope, Locale, Channel, Total, Checked, Not_Checked, Out_Of_Scope`
 
@@ -3553,7 +3615,7 @@ Read the source without the translations, as somebody who does not know the prod
 | None of these | the faults differ, or are all grammar | each language; if one instruction led all astray, the instruction | |
 
 ## Repair
-1. Write the cause and the place of the repair into `Cause` and `Repaired_In`. One sentence, with the words that show it. Give the cause a `Defect_ID` and write the same code into its findings: many findings, one defect.
+1. Write the cause and the place of the repair into `Cause` and `Repaired_In`. `Cause` is one sentence, with the words that show it. `Repaired_In` is one word: `glossary, locale-pack, design-system, source` (also its context and pieces), `code, translation` (each text by itself); a finding in one language only can carry it too. Give the cause a `Defect_ID` and write the same code into its findings: many findings, one defect.
 2. The owner of the source, term or design decides. An unclear source is a question, not something to be guessed in ten languages. Until then the text is `HOLD` in all of them, also where the translation happens to be right.
 3. After the repair every language is checked again, also those without a finding: they may have guessed right by luck, or wrong without anybody seeing it. The change goes through xnm-change-detection.
 4. A cause that comes back (three buttons without a role) is a lesson with `Locale = *` in `lessons.csv`: it concerns the context or the source, not a language.
