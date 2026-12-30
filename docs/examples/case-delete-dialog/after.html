@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meadow, loan history, after the changes</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; font:16px/1.45 Inter, Arial, sans-serif; color:#17302b; background:#fff }
+.screen { position:relative; width:360px; height:640px; overflow:hidden; background:#fff }
+h1 { font-size:22px; line-height:28px; margin:0; padding:28px 20px 12px }
+ul { list-style:none; margin:0; padding:0 20px }
+li { padding:12px 0; border-bottom:1px solid #d5deda }
+li span { display:block; font-size:14px; color:#53665f }
+.shade { position:absolute; inset:0; background:rgba(10,25,21,.55) }
+.dialog { position:absolute; left:16px; right:16px; bottom:16px; padding:20px; border-radius:12px; background:#fff; max-height:608px; overflow:auto }
+h2 { font-size:20px; line-height:26px; margin:0 0 4px }
+.dialog p { margin:0 0 20px }
+.actions { display:grid; gap:12px }
+button { width:100%; min-height:48px; padding:10px 16px; border-radius:8px; font:600 16px/1.35 Inter, Arial, sans-serif; overflow-wrap:break-word; border:2px solid #1f6b57; background:#fff; color:#17302b }
+.delete { background:#1f6b57; color:#fff }
+</style>
+</head>
+<body>
+<div class="screen">
+  <h1 data-key="history.title"></h1>
+  <ul>
+    <li><b data-key="tool.drill"></b><span data-returned="2027-04-03"></span></li>
+    <li><b data-key="tool.saw"></b><span data-returned="2027-02-11"></span></li>
+    <li><b data-key="tool.ladder"></b><span data-returned="2027-01-07"></span></li>
+  </ul>
+  <div class="shade"></div>
+  <div class="dialog" role="alertdialog" aria-labelledby="t" aria-describedby="d">
+    <h2 id="t" data-key="loan.delete.title"></h2>
+    <p id="d" data-key="loan.delete.body"></p>
+    <div class="actions">
+      <button data-key="loan.delete.keep"></button>
+      <button class="delete" data-key="loan.delete.confirm"></button>
+    </div>
+  </div>
+</div>
+<script>
+// An invented product. Open with ?lang=de for German.
+const texts = {
+  en: {'history.title': 'Loan history', 'tool.drill': 'Cordless drill', 'tool.saw': 'Jigsaw', 'tool.ladder': 'Ladder', 'returned': 'Returned {date}',
+       'loan.delete.title': 'Permanently delete 24 past loans?', 'loan.delete.body': 'You cannot undo this.', 'loan.delete.keep': 'Keep loan history', 'loan.delete.confirm': 'Delete loan history'},
+  de: {'history.title': 'Ausleihverlauf', 'tool.drill': 'Akkubohrer', 'tool.saw': 'Stichsäge', 'tool.ladder': 'Leiter', 'returned': 'Zurückgegeben am {date}',
+       'loan.delete.title': '24 frühere Ausleihen endgültig löschen?', 'loan.delete.body': 'Das kannst du nicht rückgängig machen.', 'loan.delete.keep': 'Ausleihverlauf behalten', 'loan.delete.confirm': 'Ausleihverlauf löschen'}
+};
+const lang = new URLSearchParams(location.search).get('lang') === 'de' ? 'de' : 'en';
+document.documentElement.lang = lang;
+document.querySelectorAll('[data-key]').forEach(e => e.textContent = texts[lang][e.dataset.key]);
+const date = new Intl.DateTimeFormat(lang === 'de' ? 'de-DE' : 'en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
+document.querySelectorAll('[data-returned]').forEach(e => e.textContent = texts[lang].returned.replace('{date}', date.format(new Date(e.dataset.returned))));
+</script>
+</body>
+</html>
