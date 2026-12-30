@@ -2,6 +2,13 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
+## 1.4.0 (2026-12-30)
+
+A thin larger job now gets research and a proposal first, and only then the few questions that are left.
+
+- **Research, propose, then ask:** for a larger job `xnm-glob` reads the files and looks up the markets first, gives the findings with sources and a proposal with reasons, and asks what only you know. At the start it asks at most what aims the research, such as the languages.
+- **No choices to fill a list:** what research answers is proposed, not asked.
+
 ## 1.3.0 (2026-12-30)
 
 Work at full depth by default, and questions to click in short rounds.
