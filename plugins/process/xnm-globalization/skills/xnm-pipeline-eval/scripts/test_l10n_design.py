@@ -75,6 +75,24 @@ one = fc.groups(fc.read(E2, [{"Key": "hold", "Source_Text": "Hold", "Resource": 
 case("one resource in two roles is named", one and one[0]["verdict"].startswith("ONE KEY"), one)
 case("an empty file stops", fc.main(["read", str(TMP / "none.json"), "--out", str(TMP / "x.csv")]) == 2)
 
+# ---- several answers of the design tool, and the room of a text
+half = lambda kids, start, end: {"document": {"id": "0:0", "name": "D", "type": "DOCUMENT", "children": [{"id": "0:1", "name": "P", "type": "CANVAS", "children": kids}]}, "components": {}, "componentSets": {}, "start": start, "next": end}
+A = half([frame("5:1", "Rent", 0, [text("5:2", "One", 16, 20)])], 0, 4)
+B = half([frame("5:1", "Rent", 0, [text("5:3", "Two", 16, 60)]), frame("6:1", "Paid", 400, [text("6:2", "Three", 416, 20)])], 4, None)
+whole = fc.join([copy.deepcopy(B), copy.deepcopy(A)])
+case("parts are joined in the order of the file, a layer in two parts stands once", [r["Node_ID"] for r in fc.read(whole)] == ["5:2", "5:3", "6:2"] and len(whole["document"]["children"][0]["children"]) == 2, whole)
+case("a missing part is named", "START = 4" in stops(fc.join, [A]) and "START = 0" in stops(fc.join, [B]) and "starts at 4" in stops(fc.join, [A, half([], 9, None)]))
+(TMP / "part.json").write_text(json.dumps(A))
+case("a part alone is not read as the whole design", fc.main(["read", str(TMP / "part.json"), "--out", str(TMP / "x.csv")]) == 2 and not (TMP / "x.csv").exists())
+row = part("7:3", "c:btn", 16, 20, 200, [{"id": "7:4", "name": "Picture", "type": "VECTOR", "absoluteBoundingBox": {"x": 32, "y": 30, "width": 24, "height": 24}}, text("7:5", "Hold", 64, 30, 60)])
+row["itemSpacing"] = 8
+card = {"id": "7:6", "name": "Card", "type": "FRAME", "absoluteBoundingBox": {"x": 16, "y": 100, "width": 200, "height": 60}, "children": [text("7:7", "A long line that leaves its card", 32, 110, 300, textAutoResize="WIDTH_AND_HEIGHT")]}
+size = {r["Node_ID"]: r for r in fc.read(half([frame("7:1", "Rent", 0, [row, card])], 0, None))}
+case("a picture in the same row takes room from the text", size["7:5"]["Width"] == 136, size["7:5"]["Width"])
+case("a text that runs out of its card has the room of the card and a question", size["7:7"]["Width"] == 184 and "wider than its room" in size["7:7"]["Question"] and size["7:7"]["Context_Status"] == "READY", size["7:7"])
+js = (pathlib.Path(__file__).resolve().parent / "figma_variant.js")
+case("fit in the design tool is not measured with bounds that a frame has cut", not js.is_file() or "absoluteRenderBounds" not in "\n".join(x.split("//")[0] for x in js.read_text(encoding="utf-8").splitlines()))
+
 # ---- drawing
 html = sf.page(D, {"1:5": 'Anhalten <script>alert(1)</script> & "mehr"'}, "de-DE")
 case("a translation cannot become code of the page", "<script" not in html and "&lt;script&gt;" in html)

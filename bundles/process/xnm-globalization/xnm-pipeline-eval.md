@@ -2218,6 +2218,7 @@ if __name__ == "__main__":
 from the design before, and changes no design.
 
   python figma_context.py read design.json --out context.csv [--strings strings.csv] [--requirements rules.csv] [--locale-frames de,ja]
+  python figma_context.py join design.json part-1.json part-2.json     several answers of figma_context.js as one
   python figma_context.py groups context.csv          the same words in several places: keep apart, or one resource with two meanings
 
 design.json: the answer of the file endpoint of Figma (document, components, componentSets), or what figma_context.js of this skill returns when it
@@ -2256,6 +2257,25 @@ def walk(node, way=()):
 def box(n):
     b = n.get("absoluteBoundingBox") or {}
     return b.get("x", 0), b.get("y", 0), b.get("width", 0), b.get("height", 0)
+
+
+def room_of(way, screen, n):
+    """(px, already too wide): the room between the paddings of the nearest part with automatic layout, less what stands in the same row; else up to the
+    right edge of the frame around the text. The width of a text that grows is no room: it can run out of its card."""
+    x, y, w, h = box(n)
+    line = list(way) + [n]
+    for i in range(len(line) - 2, -1, -1):
+        p, inner = line[i], line[i + 1]
+        if p is screen or p["type"] in ("CANVAS", "SECTION", "DOCUMENT"):
+            break
+        if p.get("layoutMode"):
+            room = box(p)[2] - p.get("paddingLeft", 0) - p.get("paddingRight", 0)
+            if p["layoutMode"] == "HORIZONTAL":
+                room -= sum(box(c)[2] + p.get("itemSpacing", 0) for c in p.get("children", []) if c is not inner and c.get("visible") is not False and c.get("layoutPositioning") != "ABSOLUTE")
+            return max(0, room), w > room + 1
+    around = next((p for p in reversed(way) if box(p)[2]), None)
+    left = box(around)[0] + box(around)[2] - x if around else w
+    return (max(0, left), True) if w > left + 1 else (w, False)
 
 
 def text_of(n):
@@ -2331,7 +2351,9 @@ def read(data, strings=(), rules=(), skip=()):
             if told and role and told != role and {told, role} & PRESSED:
                 ask.append("the layer is called \"%s\", the part is a %s: the name is not used" % (layer, role))
             x, y, w, h = box(n)
-            room = next((max(0, box(p)[2] - p.get("paddingLeft", 0) - p.get("paddingRight", 0)) for p in reversed(way) if p.get("layoutMode") and p is not screen), 0)
+            room, over = room_of(way, screen, n)
+            if over:
+                ask.append("the text of the design is wider than its room (%d px, room %d): a question for design, before the translation" % (round(w), round(room)))
             note = [a.get("label", "") for p in way[-3:] + (n,) for a in p.get("annotations", []) or []]
             go = [screens[home[t]][0]["name"] for t in links(holder) + links(n) if t in home]
             state = props.get("State") or props.get("Status") or (re.search(r"(?i)state=([^,]+)", about.get("name", "")) or [None, ""])[1] or n.get("stateNote", "")
@@ -2339,7 +2361,7 @@ def read(data, strings=(), rules=(), skip=()):
             out.append({"Key": tie.get("Key") or "node.%s" % n["id"].replace(":", "."), "Source_Text": text_of(n), "Source_Locale": tie.get("Source_Locale", ""), "Resource": resource, "Node_ID": n["id"], "Page": page, "Screen": screen["name"], "Screen_Title": text_of(title) if title is not None and title is not n else "",
                         "Component": name, "Variant": ", ".join("%s=%s" % p for p in props.items() if isinstance(p[1], (str, bool)) and p[0] not in ("Label", "Text")), "Parent": way[-1]["name"] if way and way[-1] is not part else (way[-2]["name"] if len(way) > 1 else ""), "Role": role, "State": state,
                         "Beside": " | ".join(near[:6]), "Before": text_of(order[i - 1][0]) if i else "", "After": text_of(order[i + 1][0]) if i + 1 < len(order) else "", "Leads_To": " | ".join(dict.fromkeys(go)), "Comes_From": " | ".join(dict.fromkeys("%s by \"%s\"" % (screens[a][0]["name"], b) for a, b in coming.get(s, []))),
-                        "Condition": " | ".join(rule), "Consequence": "", "Width": round(room or w), "Height": round(h), "Font": style.get("fontFamily", ""), "Font_Size": style.get("fontSize", ""), "Resizes": style.get("textAutoResize", "NONE"), "Max_Lines": style.get("maxLines", "") or ("1" if role in PRESSED | {"badge"} else ""), "Max_Chars": tie.get("Max_Chars", ""),
+                        "Condition": " | ".join(rule), "Consequence": "", "Width": round(room), "Height": round(h), "Font": style.get("fontFamily", ""), "Font_Size": style.get("fontSize", ""), "Resizes": style.get("textAutoResize", "NONE"), "Max_Lines": style.get("maxLines", "") or ("1" if role in PRESSED | {"badge"} else ""), "Max_Chars": tie.get("Max_Chars", ""),
                         "Notes": " | ".join(filter(None, note)), "Layer_Name": layer, "Evidence": "FIGMA_NODES" + (", REQUIREMENT" if rule else ""), "Risk": tie.get("Risk", ""), "Source_Revision": tie.get("Source_Revision", ""), "Question": "; ".join(ask), "Context_Status": "HOLD" if any("which one" in a or "the table says" in a for a in ask) else "READY"})
     found = {r["Key"] for r in out}
     for r in strings:
@@ -2369,6 +2391,31 @@ def groups(rows):
     return out
 
 
+def join(parts):
+    """One design from several answers of figma_context.js: the same layer in two answers is one layer, its children stand in the order of the answers."""
+    def add(old, new):
+        kids = {c["id"]: c for c in old.get("children", [])}
+        for c in new.get("children", []):
+            if c["id"] in kids:
+                add(kids[c["id"]], c)
+            else:
+                old.setdefault("children", []).append(c)
+    parts = sorted(parts, key=lambda p: p.get("start", 0))
+    for a, b in zip(parts, parts[1:]):
+        if a.get("next") != b.get("start"):
+            raise ValueError("the part that starts at %s is missing" % a.get("next"))
+    if parts[0].get("start", 0):
+        raise ValueError("the first part is missing: START = 0")
+    if parts[-1].get("next") is not None:
+        raise ValueError("not complete: run figma_context.js again with START = %s" % parts[-1]["next"])
+    out = parts[0]
+    for p in parts[1:]:
+        add(out["document"], p["document"])
+        for k in ("components", "componentSets"):
+            out.setdefault(k, {}).update(p.get(k, {}))
+    return dict(out, next=None)
+
+
 def rows_of(path):
     with open(path, encoding="utf-8-sig", newline="") as f:
         return [{k: (v or "") for k, v in r.items() if k} for r in csv.DictReader(f)]
@@ -2381,8 +2428,16 @@ def option(argv, name, default=""):
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     try:
+        if argv[:1] == ["join"] and len(argv) > 2:
+            whole = join([json.loads(pathlib.Path(p).read_text(encoding="utf-8")) for p in argv[2:]])
+            pathlib.Path(argv[1]).write_text(json.dumps(whole, ensure_ascii=False), encoding="utf-8")
+            print("%d parts joined in %s" % (len(argv) - 2, argv[1]))
+            return 0
         if argv[:1] == ["read"] and len(argv) > 1 and option(argv, "--out"):
-            rows = read(json.loads(pathlib.Path(argv[1]).read_text(encoding="utf-8")), rows_of(option(argv, "--strings")) if option(argv, "--strings") else [], rows_of(option(argv, "--requirements")) if option(argv, "--requirements") else [], [x for x in option(argv, "--locale-frames").split(",") if x])
+            design = json.loads(pathlib.Path(argv[1]).read_text(encoding="utf-8"))
+            if design.get("next") is not None or design.get("cut"):
+                raise ValueError("this is a part of the design, texts would be missing without a word. Read the rest and use join")
+            rows = read(design, rows_of(option(argv, "--strings")) if option(argv, "--strings") else [], rows_of(option(argv, "--requirements")) if option(argv, "--requirements") else [], [x for x in option(argv, "--locale-frames").split(",") if x])
             if not rows:
                 raise ValueError("no visible text found in a frame of this file")
             with open(option(argv, "--out"), "w", encoding="utf-8-sig", newline="") as f:
