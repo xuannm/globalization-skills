@@ -101,6 +101,11 @@
  "checks": [
   [
    "repository",
+   "Tests of the look for texts that stay out",
+   "tools/test_check_kept_out.py"
+  ],
+  [
+   "repository",
    "Stands alone, nothing of a project, generated files are what the sources build",
    "tools/check_isolation.py"
   ],
