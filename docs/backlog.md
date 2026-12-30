@@ -5,7 +5,7 @@ Planned development. Nothing on this page is available yet, unless it says so. T
 ## Translation and orchestration
 | Topic | State |
 | --- | --- |
-| Reading and writing XLIFF, Android, Apple and PO files | open |
+| Apple `.stringsdict`, and the parts of the other file formats that `l10n_files.py formats` names as not supported | open; XLIFF, Android, Apple `.strings` and `.xcstrings`, and PO are read and written |
 | Resuming a batch that stopped, with retries for one batch or language only | open; today `work.csv` shows what is missing |
 | A table of what runs in which session and at which depth, planned before a large job | open |
 | Checking the source text before translation, with a report to its owner | partly: category `source` in the review |
