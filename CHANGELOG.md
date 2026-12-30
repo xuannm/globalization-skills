@@ -10,6 +10,7 @@ Versions have three numbers: the last for corrections, the middle for new skills
 - **[Quick guide](docs/quick-guide.md):** what you have, what you want, what to say, on one page.
 - **One next step** closes a result, as a sentence you can send back.
 - **Requests are read more closely:** the result you want goes before the method you name, wishes that pull against each other are said, a question comes at most once, and a missing tool, decision or earlier result no longer stops the rest.
+- **A clearer README:** install, first request, a table from what you have to what you get, tips, and what to do when something goes wrong.
 - **Unclear source texts** are found before translation: `xnm-context-builder` names both readings and asks once for all languages. Only the text concerned waits, and its owner decides on the wording.
 - **A page to look through all languages:** `xnm-visual-qa` writes one HTML file with every screen beside the original, what does not fit or is doubtful marked in its place, literal meanings, and decisions that can be saved. One screen a page, and landscape pages for print or PDF.
 - **Versions to choose from:** for an important text `xnm-translation` explains two or three right versions to somebody who does not know the language, and recommends one. A choice is no approval of the language.

@@ -1,8 +1,10 @@
 # Globalization Skills
 
-AI agent skills to take a product to any market and any language: choose markets, prepare screens, translate, check, and see what is left before a launch.
+Your AI assistant helps you take a product to other languages and markets: it translates files, checks translations, keeps your terms, finds what breaks on the screens and shows what is left before a launch. You say what you need, it chooses how.
 
-**22 skills in 1 plugin** · [Quick guide](docs/quick-guide.md) · [Skill catalogue](SKILLS.md) · [Translating step by step](docs/localization-workflow.md) · [Languages and markets](docs/languages-and-markets.md) · [Your own files](docs/project-knowledge.md) · [Latest release](https://github.com/xuannm/globalization-skills/releases/latest)
+**22 skills in 1 plugin.** For designers, writers, product managers and translators. Any language. You do not have to learn the skills.
+
+[Install](#getting-started) · [Start here](#start-here) · [What you can ask](#what-you-can-ask) · [Problems](#when-something-goes-wrong) · [All skills](SKILLS.md) · [Latest release](https://github.com/xuannm/globalization-skills/releases/latest)
 
 ## Getting started
 
@@ -12,120 +14,164 @@ Install one plugin, `xnm-globalization`. It needs no other library.
 
 1. Open **Customize** → **Plugins**.
 2. Select **Add** → **Add marketplace** → **Add from a repository**.
-3. Enter `https://github.com/xuannm/globalization-skills`.
-4. Install `xnm-globalization` and start a new chat.
+3. Paste `https://github.com/xuannm/globalization-skills`.
+4. Install `xnm-globalization`.
+5. **Start a new chat.** The skills are not in chats that were already open.
 
-**Update:** in **Plugins**, open the menu of the marketplace and select **Check for updates**, or turn on **Sync automatically**. Then start a new chat.
+### Another app
 
-**From an archive:** download `xnm-globalization-claude.zip` from the [latest release](https://github.com/xuannm/globalization-skills/releases/latest), then **Plugins** → **Add** → **Upload plugin**. To update, upload the new archive.
+Open the one you use:
 
-### Claude Code
+<details>
+<summary><b>Claude Code</b></summary>
 
 ```
 /plugin marketplace add xuannm/globalization-skills
 /plugin install xnm-globalization@globalization-skills
 ```
 
-**Update:** `/plugin marketplace update globalization-skills`, then `/reload-plugins`.
+Then `/reload-plugins`, or start Claude Code again.
 
-### ChatGPT
+</details>
 
-Download `xnm-globalization-chatgpt.zip` from the [latest release](https://github.com/xuannm/globalization-skills/releases/latest) and upload it, without unpacking, under **Plugins** → **Add** → **Upload plugin**. In a workspace, an admin does this in the **Admin console**. To update, open the plugin and select **Upload new version**.
+<details>
+<summary><b>ChatGPT</b></summary>
+
+1. Download `xnm-globalization-chatgpt.zip` from the [latest release](https://github.com/xuannm/globalization-skills/releases/latest). Do not unpack it.
+2. Open **Plugins** → **Add** → **Upload plugin** and choose the file.
+
+**For a whole workspace,** an admin does the same in the **Admin console**.
 
 What you see depends on your plan and role.
 
-### Codex
+</details>
+
+<details>
+<summary><b>Codex</b></summary>
 
 ```
 codex plugin marketplace add xuannm/globalization-skills
 codex plugin add xnm-globalization@globalization-skills
 ```
 
-**Update:** `codex plugin marketplace upgrade globalization-skills`.
+</details>
 
-### Other assistants
+<details>
+<summary><b>Any other assistant, or no way to install</b></summary>
 
-Attach a file from [`bundles/`](bundles) to the chat. Each file is one complete skill.
+Attach a file from [`bundles/`](bundles) to your chat. Each file is one complete skill.
+
+</details>
+
+<details>
+<summary><b>Claude app, from a downloaded file</b></summary>
+
+Download `xnm-globalization-claude.zip` from the [latest release](https://github.com/xuannm/globalization-skills/releases/latest), then **Plugins** → **Add** → **Upload plugin**.
+
+</details>
+
+### Get the newest version
+
+| App | Do this |
+| --- | --- |
+| Claude app | **Plugins** → menu of the marketplace → **Check for updates**, or turn on **Sync automatically**. Then start a new chat |
+| Claude Code | `/plugin marketplace update globalization-skills`, then `/reload-plugins` |
+| ChatGPT | Open the plugin → **Upload new version** |
+| Codex | `codex plugin marketplace upgrade globalization-skills` |
+| Installed from a file | Download the new file and upload it again |
 
 ## Start here
 
-Attach your file and say what you need, in any language. To be sure that the library is used, start with `$xnm-glob`:
+You need to remember one name: **`xnm-glob`**. Call it, say what you need, and attach your material.
 
-- `$xnm-glob Translate this Excel file into Japanese.`
-- `$xnm-glob Add Thai to the project.`
-- `$xnm-glob What is left before we open in India?`
+| App | Type this, then your request |
+| --- | --- |
+| Claude app, Claude Code | `/xnm-globalization:xnm-glob` |
+| ChatGPT | `@`, then choose `xnm-glob` |
+| Codex | `$xnm-glob` |
+
+**Try it now.** Copy one line, and put the command of your app in front:
+
+- "Translate this Excel file into Japanese."
+- "Is this translation right?"
+- "What is left before we open in India?"
+
+The same in Vietnamese, or in any other language:
+
 - **Vietnamese:** "Dịch file này sang tiếng Việt, tiếng Đức và tiếng Thái."
 - **Vietnamese:** "Mình bán ở mấy nước này, khác nhau chỗ nào, còn thiếu gì trước khi ra mắt?"
 
-| Where | How to call it |
-| --- | --- |
-| Claude app, Claude Code | `/xnm-globalization:xnm-glob` |
-| ChatGPT | `@`, then choose the plugin or `xnm-glob` |
-| Codex | `$`, then choose `xnm-glob` |
+**What happens then**
 
-`xnm-glob` alone shows a menu. `xnm-glob list` shows all skills, `xnm-glob find <query>` finds the fitting ones.
+1. `xnm-glob` reads your request and your files, and chooses the right skill. You do not have to know which one.
+2. If two readings would lead to different work, it asks you one question. Otherwise it starts.
+3. You get the result, and one suggestion for the next step. Send that sentence back to go on.
+
+Nothing to ask yet? Send `xnm-glob` alone and you get a short menu.
 
 ## What you can ask
 
+Find the line that looks like your situation. Say it in your own words, or use the command.
+
+| You have | You get | Say, for example | Command |
+| --- | --- | --- | --- |
+| Texts or a file | The same in other languages | "Translate this file into Japanese and Polish." | `xnm-translate` |
+| A finished translation | A list of what is wrong | "Is this translation right, and does it fit the design?" | `xnm-check-translations` |
+| A glossary, a style guide, or nothing yet | Terms and voice for every translation | "Put our terms into one Excel file." | `xnm-set-up-terms` |
+| Screens or code before translation | What breaks in other languages | "Does this page hold in Arabic and German?" | `xnm-prepare-screens` |
+| A list of countries | What differs, and what people expect | "What is different in Brazil and Korea?" | `xnm-compare-markets` |
+| A language or country about to go live | What is still open, and who decides | "Can Thai go out?" | `xnm-before-launch` |
+
+In Claude the full command is `/xnm-globalization:` and the name in the last column. In other apps say the sentence.
+
+**To send to your team:** the [quick guide](docs/quick-guide.md) shows the same on one page.
+
+## Get a better answer
+
+- **Attach the file as it is.** Your own Excel headings are understood.
+- **Name the languages,** and the country where it matters: French for Canada, Spanish for Spain.
+- **Add your glossary** if you have one, and say "read it first".
+- **Show where the texts stand:** a screenshot or the design helps with short words such as "Open".
+- **Go on in the same project:** "add Polish", "only what is new", "shorter for the button".
+
+## When something goes wrong
+
+| You see | Do this |
+| --- | --- |
+| `xnm-glob` is not in the list | Start a new chat. In Claude Code type `/reload-plugins` |
+| The answer looks like any other answer | Begin with the command of your app. Without it the assistant decides by itself whether it uses the skills |
+| Fewer skills in the menu than you expected | That is right: Claude Code lists `xnm-glob` and the commands. The others are used when they are needed. To ask for one, write its name in your sentence |
+| It did something else than you meant | Say what you wanted instead. To see why it chose so, ask "How did you choose?" |
+| It cannot open your link | Attach a picture or an export |
+| In a new chat it does not know the project | Attach the files of the project. They hold its state |
+
+Still stuck? [Open an issue](https://github.com/xuannm/globalization-skills/issues) with your sentence and what you expected. Leave out confidential content.
+
+## More you can ask
+
 | You say | You get |
 | --- | --- |
-| "Translate this file into Vietnamese, German and Thai." | The translations, and a file for each step |
-| "Is this translation right?" | Each problem with the words that prove it |
 | "Read my glossary first, then translate." | A translation that uses your terms |
-| "Make me an Excel file for our terms and our voice." | A workbook ready to fill |
 | "Add Polish, leave the others alone." | Only the missing Polish texts |
 | "Which of our source texts can be misunderstood?" | Both readings and one question for each, before translation |
 | "Show me every screen in all languages, side by side." | One page to open in the browser, with doubtful places marked |
 | "Give me two or three versions of this title." | Versions with what each really says, and a recommendation |
 | "This term changed. What does it touch?" | The texts concerned |
-| "Is this screen ready for Arabic and German?" | What to repair before translation |
-| "We sell in Germany and India. What differs?" | A table of your markets |
 | "What should change on this checkout for Germany and Japan?" | What stays, what changes, why, and a one-page brief for each market |
 | "Do people in Thailand understand this warning?" | A script for native readers, and a reading of their answers |
 | "This text is wrong in five languages." | The one cause, and where to repair it |
-| "What is left before we open in India?" | Open topics, and who decides |
 
-### Commands
-
-| Command | Does |
+| Topic | Guide |
 | --- | --- |
-| `/xnm-globalization:xnm-translate` | Translates texts or a file |
-| `/xnm-globalization:xnm-check-translations` | Checks a translation against source and design |
-| `/xnm-globalization:xnm-set-up-terms` | Sets up glossary and voice |
-| `/xnm-globalization:xnm-prepare-screens` | Finds what breaks in other languages |
-| `/xnm-globalization:xnm-compare-markets` | Compares countries |
-| `/xnm-globalization:xnm-before-launch` | Shows what is left before going live |
+| Translating step by step | [Workflow](docs/localization-workflow.md) |
+| Languages and markets | [Overview](docs/languages-and-markets.md) |
+| Your own Excel files, terms and voice | [Your own files](docs/project-knowledge.md) |
 
-In Claude Code the menu shows `xnm-glob` and these commands. Claude uses the other skills by itself; to ask for one, name it in your sentence.
-
-## Skills
-
-| Skill | What it does |
-| --- | --- |
-| `xnm-glob` | Chooses the skill and says where a project stands |
-| `xnm-market-profile` | Shows what holds in each market |
-| `xnm-market-culture` | Judges how well a product fits a market, sorts facts from clichés, and says what to change |
-| `xnm-market-launch` | Lists what is left before a market opens |
-| `xnm-global-ui` | Prepares screens for many languages, and says what changes by market |
-| `xnm-feature-naming` | Finds one name for a feature in each market |
-| `xnm-localization-project` | Sets up source and target languages |
-| `xnm-project-knowledge` | Reads and writes your own Excel files |
-| `xnm-i18n-readiness` | Finds what in code and text files blocks a language |
-| `xnm-i18n-engineering` | Repairs the code and keeps it ready for many languages |
-| `xnm-context-builder` | Adds place, role and risk to each text, finds unclear source texts |
-| `xnm-terminology-manager` | Builds and checks the glossary |
-| `xnm-competitor-benchmark` | Finds the words other brands use |
-| `xnm-translation` | Translates, explains versions to choose from |
-| `xnm-translation-qa` | Checks meaning and language, finds causes across languages, scores a delivery by your own quality model, reports what to repair first and what changed |
-| `xnm-reader-test` | Tests texts with native readers, and stops the ones they misread |
-| `xnm-translation-check` | Compares a spreadsheet with the design |
-| `xnm-visual-qa` | Checks whether texts fit, shows all languages side by side |
-| `xnm-consistency-checker` | Finds one thing worded in several ways |
-| `xnm-change-detection` | Finds what changed and has to be done again |
-| `xnm-pipeline-eval` | Measures how many errors the process finds |
-| `xnm-release-readiness` | Shows where each language stands |
+Looking for one skill? [SKILLS.md](SKILLS.md) lists all of them, and `xnm-glob find <what you need>` finds the fitting ones.
 
 ## What the statuses mean
+
+Every translated text carries one of these words, so that you know how far it can be trusted:
 
 | Status | Means |
 | --- | --- |
@@ -168,11 +214,9 @@ Shorter guidance ships for Croatian, Dutch, Finnish, Hindi, Portuguese, Russian,
 - Files of the project hold its state between chats. Attach them when you go on.
 - Large files are done batch by batch.
 
-## Help and licence
+## Licence
 
-Questions and faults: [open an issue](https://github.com/xuannm/globalization-skills/issues). Pull requests are not accepted.
-
-[CC BY-ND 4.0](LICENSE): use and share it unchanged, with credit to xuannm. [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Changelog](CHANGELOG.md)
+[CC BY-ND 4.0](LICENSE): use and share it unchanged, with credit to xuannm. Pull requests are not accepted. [Privacy](PRIVACY.md) · [Terms](TERMS.md) · [Changelog](CHANGELOG.md)
 
 ---
 
