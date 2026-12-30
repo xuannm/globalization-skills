@@ -1,0 +1,5 @@
+Key,Node_ID,Source_Text,Locale,Target
+loan.delete.title,1:2,Permanently delete 24 past loans?,de-DE,24 frühere Ausleihen endgültig löschen?
+loan.delete.body,1:7,You cannot undo this.,de-DE,Das kannst du nicht rückgängig machen.
+loan.delete.keep,1:4,Keep loan history,de-DE,Ausleihverlauf behalten
+loan.delete.confirm,1:6,Delete loan history,de-DE,Ausleihverlauf löschen
