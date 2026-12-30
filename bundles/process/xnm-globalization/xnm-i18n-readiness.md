@@ -1929,6 +1929,7 @@ except ImportError:
 
 ASK = ("Form of address and pronouns", "Formality in errors and warnings", "Capitals in titles and buttons", "Quotation marks and spaces before marks", "Abbreviations that people know", "Words of the field that stay in English", "Names, order and politeness", "Longest texts against the source", "Font for all signs, line height")
 COLUMNS = ("market", "locale", "linguistic", "terminology", "formatting", "cultural", "visual", "technical", "domain")
+ONE_FORM = {"vi": "newer CLDR data lists `one` as well; Vietnamese words do not change with the number, and `other` covers every number"}
 STATES = ("not started", "in work", "done", "blocked", "not needed")
 
 
@@ -1948,6 +1949,11 @@ def cldr(t):
         return None
 
 
+def plural_form(x, n):
+    """The plural form of a number, as the other scripts here count them: a language in ONE_FORM has `other` alone."""
+    return "other" if x.language in ONE_FORM else x.plural_form(n)
+
+
 def profile(t):
     x, out = cldr(t), []
     add = lambda rule, value, basis, source="": out.append({"Locale": t, "Rule": rule, "Value": value, "Status": "DRAFT", "Evidence": source, "Note": basis})
@@ -1963,7 +1969,11 @@ def profile(t):
         add("Medium date", x.date_formats["medium"].pattern, "STANDARD", src)
         add("Short time", x.time_formats["short"].pattern, "STANDARD", src)
         add("First day of the week", x.days["format"]["wide"][x.first_week_day], "STANDARD", src)
-        add("Plural forms", " ".join(sorted(x.plural_form.tags | {"other"})), "STANDARD", src)
+        more = x.plural_form.tags - {"other"}
+        if x.language in ONE_FORM and more:
+            add("Plural forms", "other", "STANDARD, except: " + ONE_FORM[x.language], src)
+        else:
+            add("Plural forms", " ".join(sorted(more | {"other"})), "STANDARD", src)
         if x.territory:
             c = babel.numbers.get_territory_currencies(x.territory)
             add("Currency of the region", " ".join(c), "STANDARD, says nothing about the price list", src)
@@ -1991,7 +2001,7 @@ def samples(t):
         out.append(("money", "1234.5 " + c, N.format_currency(1234.5, c, locale=x)))
     seen = {}
     for n in list(range(0, 130)) + [200, 1000, 1000000]:
-        seen.setdefault(x.plural_form(n), []).append(n)
+        seen.setdefault(plural_form(x, n), []).append(n)
     out += [("plural " + f, ", ".join(map(str, v[:4])), "the text for the form " + f) for f, v in sorted(seen.items())]
     return [{"Locale": t, "What": a, "Given": b, "Expected": c} for a, b, c in out]
 

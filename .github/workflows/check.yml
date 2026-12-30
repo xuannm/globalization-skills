@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: CLDR data for the language profiles; without it their cases are shown as skipped
-        run: python -m pip install --quiet babel==2.18.0
+        run: python -m pip install --quiet babel==2.19.0
       - name: Every check that needs no network and no model
         run: python tools/run_checks.py --json checks.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

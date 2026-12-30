@@ -26,7 +26,6 @@ Planned development. Nothing on this page is available yet, unless it says so. T
 | --- | --- |
 | Notes with an official source for more markets; today only the European Union, Canada, India and the United Arab Emirates have some | open |
 | Limits of other app stores | open; a file of the project can add them today |
-| With `babel` 2.19 Vietnamese gets the plural form `one` beside `other`; the check on every push uses 2.18. Decide before moving on | open |
 | The four skills for markets tried with real projects | needs the author |
 
 ## Languages

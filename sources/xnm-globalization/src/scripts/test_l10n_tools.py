@@ -168,6 +168,8 @@ case("a language nobody has heard of gets open rows, not an error", all(r["Note"
 if ll.babel:
     s = {r["What"]: r["Expected"] for r in ll.samples("ar-SA")}
     case("samples come from CLDR: Arabic has six plural forms", sum(k.startswith("plural") for k in s) == 6, s)
+    v, s = {r["Rule"]: r for r in ll.profile("vi-VN")}["Plural forms"], {r["What"] for r in ll.samples("vi-VN")}
+    case("Vietnamese has one plural form with every version of CLDR", v["Value"] == "other" and v["Note"].startswith("STANDARD") and {x for x in s if x.startswith("plural")} == {"plural other"}, v)
 else:
     print("SKIPPED samples from CLDR: babel is not installed here")
 m = ll.matrix({"rows": [{"market": "DE", "locale": "de-DE", "linguistic": {"state": "done", "evidence": "run 4"}, "terminology": {"state": "done"}, "cultural": {"state": "done", "evidence": "session 7", "by": "AI"}, "domain": {"state": "blocked"}, "visual": {"state": "not needed"}}]})[0]
