@@ -88,7 +88,20 @@ The limits of app stores work the same way: the known numbers carry source and d
 ## What people there expect
 `xnm-market-culture` asks topic by topic: formality, signs of trust, amount of information, symbols, people in pictures, ways to pay. Models such as those of Hofstede and Hall give questions, never answers. Each statement names its basis, what speaks against it, and a test.
 
+Each statement is sorted, and the kind says how far it may go:
+
+| Kind | Is | May lead to |
+| --- | --- | --- |
+| Fact | law, a service that does not work there, a count | a change |
+| Convention | usual there, nobody has to | a test, or something offered in addition |
+| Assumption | could be true, not shown | a test |
+| Stereotype | says what people are | nothing: written anew, or dropped |
+
+What holds becomes a decision about steps (UX), look (UI), words (content) or what the product does by itself (behaviour), with evidence and an owner. Parts are judged one by one, without a total score. What may insult or shut somebody out waits for a person of the market.
+
 **Vietnamese:** "Người dùng ở Nhật nhìn vào đâu để tin một cửa hàng online?"
+**Vietnamese:** "App này có hợp với người dùng Indonesia không, chỗ nào cần sửa và dựa vào đâu?"
+**Vietnamese:** "Mấy nhận định này về khách Đức, cái nào là dữ kiện, cái nào là định kiến?"
 
 ## What of the design changes
 `xnm-global-ui` goes through layout, flow, pictures, content, payment and sign-in. The design stays the same unless there is a reason: law, something that does not work there, or a measurement. What is only usual there is tested first. The result is a table, and a one-page brief for each market that differs: change, keep, test, ask.

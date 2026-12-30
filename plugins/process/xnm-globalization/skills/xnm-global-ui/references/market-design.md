@@ -45,6 +45,7 @@ Step 5 needs reason 1, 2 or 3. A separate design file or app for one market is n
 | Sign-in | recovery, no password in plain sight, leaving at any time | telephone code, mail, account of another service, identity card; more people on one device | 1, 2, 4 | Does the code arrive? Who shares the device? |
 | Forms | labels stay visible, errors at the field | fields, order, required or not, script for reading a name | 2 | Is each field needed there at all? |
 | Notifications | what deserves one, a way to stop them | channel, hour, holidays | 1, 4 | Which channel is opened there? |
+| Behaviour | consent, way out, what is stated before an action that cannot be undone | defaults, what is remembered or shown to others on the device, calendar, when a person takes over | 1, 3, then 4 | What does the product do by itself that nobody asked for there? |
 
 ## Looking at local products
 Three to five products people of this market use for the same task, at least two made there. For the comparison itself use a skill for design benchmarks if one is installed; here only what is special to a market:
@@ -65,7 +66,7 @@ One system, one file. A market changes values and slots, not copies of component
 How modes, themes and tokens are built is general work on design systems: use a skill for that if one is installed.
 
 ## The table
-`market-design.csv`: `Part, Market, Decision, Step, Reason, Basis, Source, Owner, Test, Status`. `Decision`: `SAME`, `VARY`, `TEST`, `ASK`. `Status`: `PROPOSED` until the owner has decided. `Reason` 4 gives at most `TEST`, or `VARY` as something offered in addition; reason 5 gives `SAME` with a question.
+`market-design.csv`: `ID, Area, Part, Market, Fit, Decision, Step, Reason, Change, Evidence, Basis, Source, Owner, Test, Accept, Status, Decided_By, Review_By`. `Area`: `UX`, `UI`, `CONTENT`, `BEHAVIOUR`. `Evidence`: IDs from `culture.csv`. How far a statement may go, what the areas hold, and how `Change` and `Accept` are written: references/culture-decisions.md. `Decision`: `SAME`, `VARY`, `TEST`, `ASK`. `Status`: `PROPOSED` until the owner has decided. `Reason` 4 gives at most `TEST`, or `VARY` as something offered in addition; reason 5 gives `SAME` with a question.
 
 ## The brief: one page for one market
 ```

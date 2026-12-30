@@ -1,6 +1,6 @@
 # xnm-market-culture
 
-> Find out what people of a market may expect from a product, topic by topic: formality, signs of trust, how much information at once, symbols and colours, people in pictures, ways to pay, directness. Gives questions, evidence and small tests, never a verdict about a people. Use for how do people in Japan judge whether a shop can be trusted, is this picture right for the Gulf, what should we find out about our users in Brazil, check this cultural claim. Not for official facts such as currency or week (use xnm-market-profile), deciding what to change on a screen or a design brief for a market (use xnm-global-ui), or testing translated texts with readers (use xnm-reader-test).
+> Judge how well a product fits the culture of a market: formality, trust, density, symbols, people in pictures, paying, directness. Tells facts, conventions, assumptions and stereotypes apart and turns what holds into decisions on UX, UI, content and behaviour. Use for does our app fit Indonesia, how do people in Japan judge a shop, is this picture right for the Gulf, is this claim a cliché. Not for official facts such as currency (use xnm-market-profile), what of a given screen changes by market or a brief (use xnm-global-ui), or testing translated texts with readers (use xnm-reader-test).
 
 *How to use this file with any AI assistant: upload or paste it, then say what you want done. The assistant should treat everything below as its working instructions for the task. Where the text refers to a file such as `references/x.md` or `scripts/y.py`, that file is included further down in this document.*
 
@@ -11,26 +11,31 @@
 ## What it gives, and what it refuses
 It turns "they are different there" into statements with a basis, each with what speaks against it and what would settle it. It does not rank countries, does not say what a people is like, and does not turn a number of a cultural model into a design.
 
-Read `references/market-culture.md` first: the models and their limits, the five kinds of basis, the questions for each topic.
+Read `references/market-culture.md` first: the models and their limits, the four kinds of statement, the five kinds of basis, the questions for each topic. Before judging fit or proposing a change read `references/culture-decisions.md`.
 
 ## Work
 1. **Narrow it.** Market, group of people, product, field. One question at most, and only if the material does not say it; otherwise name what you assumed.
 2. **Choose topics** that could change something in this product: formality, trust, density, symbols and colours, people in pictures, money and paying, directness, help, life around it. Say which were left out.
 3. **Collect.** What the project already has (research, support, reviews, data) comes first. Then local products with date and screen, then studies with place and year, then a person of the market. With web access open the source before naming it; without it everything new is `HYPOTHESIS`.
-4. **Write the statements** into `culture.csv` (columns in the reference). One statement a row, with `Basis`, `Counter`, `Would_Change` and `Test`.
+4. **Write and sort the statements** into `culture.csv` (columns in the reference), one a row. `Kind` says what sort of claim it is: `FACT`, `CONVENTION`, `ASSUMPTION`, `STEREOTYPE`; `Basis` says how well it is shown. A stereotype is written anew as something that can be wrong, or dropped.
 5. **Look again as somebody from there.** Would a person of this market recognise themselves, or feel described? Is it the country, or age, income, region, field? Is it older than three years?
+6. **Decide.** Each statement that would change something becomes a row of `market-design.csv`: area, part, from what to what, evidence, owner, how one sees that it is right. No statement goes further than its kind and basis allow. A question about the market alone ends at step 5; do not add a table nobody asked for.
+7. **Check:** `python scripts/l10n_culture.py check culture.csv --design market-design.csv`. Repair every `STOP`, read every `LOOK`. Without Python go through the same rules by hand and say so.
+
+## How well does it fit
+Asked whether a product fits a market: go through its parts and give each `FITS`, `RUBS`, `BREAKS`, `HARMS` or `UNKNOWN`, with the statement behind it. No total score and no percentage. What nobody of the market has seen is `UNKNOWN`, also if it looks right to you. Anything that may harm somebody stands first and does not wait for a test: it is taken out, or asked.
 
 ## Checking a claim somebody brought
-"Users in X want ..." : find the source, the people asked, the year. Say what it supports and what not. Keep the question even when the claim falls.
+"Users in X want ..." : find the source, the people asked, the year. Name its kind and why, in one line. Say what it supports and what not. Keep the question even when the claim falls. Several claims: one table with kind, basis, what may be done with it, and the sentence written anew. Say it without blame: the sentence is sorted, not the colleague.
 
 ## A picture or a symbol
 Describe what is seen. Name what could be read in another way, as a question. Two people of the market settle it: "What do you see here?" comes before "Is this all right?". Text in the picture, hands, religious signs, flags, maps and borders always go to a person.
 
 ## Answer
-1. What would change something, strongest basis first, at most five.
+1. What may harm somebody, then the decisions, strongest evidence first, at most five: area, change, why, owner. Asked only what to find out: the statements.
 2. What was only assumed, with the smallest test for each.
 3. What was looked for and not found, and what nobody has looked at.
-4. One next step: design decisions with xnm-global-ui, wording into the project's sheet Languages, facts from xnm-market-profile.
+4. One next step: a brief or a whole screen by market with xnm-global-ui, wording into the project's sheet Languages, official facts from xnm-market-profile.
 
 ## Weak and strong
 | | Weak | Strong |
@@ -38,6 +43,8 @@ Describe what is seen. Name what could be read in another way, as a question. Tw
 | Model | "High context culture, so use fewer words" | "Question from the model: do people miss an explanation here? Test: five people explain the page to us" |
 | Basis | "It is known that ..." | "TOLD, one buyer from Osaka, 45, 3 March 2027. Nobody younger was asked" |
 | Scope | "Arab users" | "Buyers of baby goods in Riyadh, in Arabic, on the telephone" |
+| Kind | "Fact: Germans are careful, 82 % want security" | "STEREOTYPE, a study does not change that. Anew: first buyers look for the company before they pay. ASSUMPTION, test with 5" |
+| Decision | "Build more trust" | "CONTENT, foot: company, address, telephone open instead of folded. Evidence C4. Right when seen on the payment page without a tap" |
 | End | A page about the country | Three rows that change the product, two tests |
 
 ## Ground rules
@@ -57,7 +64,9 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/menu.md`: the list of functions with example prompts. Read when asked how to use this.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: required column names of every table. Read before reading or writing any file.
-- `references/market-culture.md`: what people of a market may expect: questions for each topic, the basis of a statement, how far cultural models carry.
+- `references/market-culture.md`: what people of a market may expect: questions for each topic, kind and basis of a statement, how far cultural models carry.
+- `references/culture-decisions.md`: how well a part fits a market, how far each kind of statement may go, and the way to a decision on UX, UI, content and behaviour. Read before judging fit or proposing a change for a market.
+- `scripts/l10n_culture.py` checks statements about a market and the decisions made from them: kind against basis, evidence, what may harm and is still open.
 
 ---
 
@@ -127,6 +136,108 @@ The rules every skill of this plugin follows when it reads or writes project dat
 
 ---
 
+## File: `references/culture-decisions.md`
+
+# From a statement about a market to a decision
+
+How a finding about a market becomes something somebody can build, and how far each kind of statement may go. The kinds and the basis stand in references/market-culture.md. Sources are named with a link and were read in December 2026; lines without one are practice [assumption].
+
+## 1. How well does it fit?
+Judge the parts of the product, never the product as a whole and never the market.
+
+| `Fit` | Means | Shown by |
+|---|---|---|
+| `FITS` | looked at, nothing in the way | a statement or a try behind it, not silence |
+| `RUBS` | works, but slower, stranger or less trusted than what people there use | OBSERVED or MEASURED |
+| `BREAKS` | somebody of the group cannot finish: no such address, card, telephone, script | a try, or a source about the thing |
+| `HARMS` | may insult, expose, shut out or endanger somebody | one remark of a person of the market is enough to stop and ask |
+| `UNKNOWN` | nobody looked | the honest word for the rest |
+
+- **No total score.** Nine parts that fit do not make up for one that harms. Give the counts, the part that is worst, and how many parts are `UNKNOWN`.
+- An assistant alone never writes `FITS` for pictures, signs, religion, names of places or tone. Without a person of the market these stay `UNKNOWN`.
+- `RUBS` is not always a fault. A product may be different on purpose; then the row says `SAME` and who decided so.
+
+## 2. How far a statement may go
+| Statement | Highest decision | `Reason` |
+|---|---|---|
+| `FACT`, law or rule of the field, official source | `VARY`, after the people responsible said how | 1 |
+| `FACT`, the thing does not work or does not exist there | `VARY` | 2 |
+| measured with this product and these people | `VARY`, as far as measured | 3 |
+| `CONVENTION`, or a published figure about other people | `TEST`; `VARY` only for something offered in addition | 4 |
+| `ASSUMPTION`, or a row nobody has sorted | `TEST`, or `SAME` with a question | 5 |
+| `STEREOTYPE` | nothing. It is written anew as a question, or dropped | none |
+
+Several statements do not add up: three assumptions are three assumptions. The strongest one that really speaks about this part counts.
+
+**Two costs, not one.** Before testing ask what each mistake costs:
+| | Changing it is cheap and can be undone | Dear, or cannot be undone |
+|---|---|---|
+| Ignoring it would harm somebody (`If_Ignored` = `HARM`) | take it out now, ask afterwards | `ASK`; the part does not go out until a person of the market has answered |
+| Ignoring it costs money, data or the task (`LOSS`) | try it with a few people of the market, then decide | `TEST` first |
+| It only rubs (`FRICTION`) | offer it in addition, look at the data | `SAME` until measured |
+
+Taking a doubtful picture out needs no proof, only a named person who decides: `VARY` with reason 5 is right there and nowhere else. Putting a new one in because "they like it" needs evidence.
+
+## 3. Which kind of decision
+Most findings do not ask for another look. Go through the four areas and take the smallest change that answers the finding.
+
+| `Area` | Decides | Levers |
+|---|---|---|
+| `UX` | what people do, in which order | steps, order of choices, where proof stands, ways to sign in and pay, way back, help |
+| `UI` | what they see | number of items, what is open or folded, pictures, signs, colour with a meaning in the field, direction |
+| `CONTENT` | what they read | form of address, examples, amount of explanation, wording of no, price and reminder |
+| `BEHAVIOUR` | what the product does by itself | default, time and channel of a message, calendar, what is remembered, what others on the device can see, when it hands over to a person |
+
+| Topic | UX | UI | CONTENT | BEHAVIOUR |
+|---|---|---|---|---|
+| Formality | ask for name and title only if they are used | room for name with title | form of address, the same in errors and reminders | never switch the form after a sign-in by itself |
+| Trust | proof before the step that asks for money or data | company line open instead of folded | who is behind it, what happens if it goes wrong | receipt at once, on the channel people keep |
+| Density | compare on the page, or step by step | items at once, filters open | more about one thing, or more things | remember the view a person chose |
+| Symbols, colours | second sign beside colour | single sign changed | name beside the sign | sound, animation and stickers of a holiday only where it is kept |
+| People in pictures | none | picture changed, or a picture without people | text that does not presume a family or a role | suggestions not built on sex, name or origin |
+| Paying | usual way first; pay later or at the door as another way | sum with all costs | price with or without tax, said so | what happens when a payment stays open; when it is tried again |
+| Directness | show the way out beside the no | none | reason first or refusal first; the consequence is never softened | number of reminders, and how they end |
+| Help | person or chat within reach at the hard step | usual channel first | opening hours in local time | when it hands over, and what it passes on |
+| Life around it | more than one person on a device | content hidden in previews | no word that presumes a private telephone | leaving signed in or not, notices on the lock screen, work without a network, quiet hours, week and holidays |
+
+- **Defaults weigh more than words.** Over 58 studies a default moved choices considerably (d = 0.68), but how much differs widely, and some had no effect or the opposite (Jachimowicz and others 2019, https://collaborate.princeton.edu/en/publications/when-and-why-defaults-influence-decisions-a-meta-analysis-of-defa/). So a default by market is a decision with a test, never a detail, and it never takes consent for granted.
+- **Shared devices** are an example of behaviour, not of look: women in India, Pakistan and Bangladesh locked apps, deleted single entries and used private modes on telephones that others also use; the authors ask for controls that are easier to find and for hiding of content (Sambasivan and others 2018, https://www.usenix.org/conference/soups2018/presentation/sambasivan). Whether your users share one is a question for your users.
+- A setting that anybody may need, such as hiding content or quiet hours, is built for all markets. Only its default may differ.
+- What a market never changes: that a consequence is stated, that a refusal is possible, contrast and access. "They are used to it" is no reason for a worse product.
+
+## 4. The row
+Write `market-design.csv` (columns in references/schemas.md). One decision a row:
+- `Evidence`: the IDs of the statements it rests on. No ID, no reason 1 to 4.
+- `Change`: from what to what, so that a developer and a writer read the same. "More trust" is a wish; "company name, address and telephone open in the foot instead of folded" is a change.
+- `Accept`: what must be seen to call it done and right: a state on the screen, or a result of the test.
+- `Test`: question, with whom, what is done for each outcome.
+- `Owner`: who decides. `Status` stays `PROPOSED` until a named person stands under `Decided_By`.
+- `Review_By`: when to look again. Conventions and figures age; a law changes on a date.
+
+Then `python scripts/l10n_culture.py check culture.csv --design market-design.csv`. `plan` writes a first table with the highest decision each statement allows; `Part`, `Area`, `Change` and `Owner` are still yours. The script reads form and rules. Whether a statement is true, or unfair, it cannot see.
+
+### One finding, followed through (invented)
+| Step | Text |
+|---|---|
+| Heard | "Customers in Brazil do not trust online shops, we need more seals." |
+| Sorted | `STEREOTYPE`: a trait of a whole country, no people, no year. Written anew |
+| C2 `ASSUMPTION` | "First buyers in Recife, 25 to 45, look for a way to reach a person before they pay." Test: 5 people buy something real and say what they look for |
+| C3 `CONVENTION` | OBSERVED, 4 of 5 shops, 9 March 2027: chat to a person on the payment page. Counter: the largest one hides it in the help page |
+| C4 `FACT` | MEASURED, own support, February 2027: 61 of 200 questions before a purchase ask "is this shop real?" |
+| D1 | `CONTENT`, foot, `VARY`, reason 3, evidence C4. From a folded line "About" to company, address and telephone open. Accept: visible on the payment page without a tap; share of this question in support after four weeks |
+| D2 | `UX`, payment page, `TEST`, reason 4, evidence C2, C3. Chat to a person beside the total. If 3 or more of 5 look for it: build it. If not: same |
+| D3 | `UI`, seals, `SAME`: nobody was seen looking for one |
+
+## 5. Handing it on
+| To | What |
+|---|---|
+| Design, xnm-global-ui | rows of `market-design.csv`; from them the brief for a market |
+| Wording | `CONTENT` rows into the project's sheet Languages, the choice of words to xnm-translation |
+| Launch, xnm-market-launch | an open part with `HARMS`, or `ASK` on a statement with `HARM`, is Topic `content`, value `blocked` |
+| Another skill or tool | a statement goes as a fact with its kind: `MEASURED` and `OBSERVED` rows as observed, `SOURCE` as given, `TOLD` and `HYPOTHESIS` as assumed. A proposed row goes as a finding with the market as its condition, so that nobody applies it everywhere. Only a row with `Decided_By` goes as a decision |
+
+---
+
 ## File: `references/evidence.md`
 
 # Evidence, risk levels and statuses
@@ -190,6 +301,25 @@ What people of a market expect from a product is found out, not known. This page
 
 **Rule:** a model may write a question into the table below. It never writes an answer.
 
+## What kind of statement it is
+Kind and basis are two questions. The kind says **what sort of claim** it is, the basis **how well it is shown**. A stereotype with a study behind it is still one: about 80 % of the variation in cultural values lies inside of countries, not between them (Taras, Steel, Kirkman 2016, 558 studies, https://ideas.repec.org/a/spr/manint/v56y2016i4d10.1007_s11575-016-0283-x.html).
+
+| `Kind` | Is | Sign | Example, invented | Needs |
+|---|---|---|---|---|
+| `FACT` | true or false whatever anybody thinks of it: law, service, calendar, a count of what these people did | could be looked up or counted again | "Our card service declined 3 of 10 local cards in the trial, May 2027" | `MEASURED` or `SOURCE`, with date |
+| `CONVENTION` | usual because people keep to it; nobody has to | "most do", "one does not"; somebody can break it and something happens | "4 of 5 local shops show the bill as the first way to pay" | `OBSERVED`, `SOURCE` or `MEASURED`, with date |
+| `ASSUMPTION` | could be true, not shown; says who, doing what, so that it can be wrong | a test comes to mind at once | "First buyers look for a telephone number before they pay" | a test |
+| `STEREOTYPE` | says what people are, or puts one trait on all of a country, faith, sex or age | no who, when or doing; whoever does not fit is "an exception" | "They are careful people", also when it is a compliment | to be written anew, or dropped |
+
+Sort in this order:
+1. Does it say what people **are**, or that all of them want something? `STEREOTYPE`. A second look: put another country into the sentence. If it sounds just as wise, it says nothing.
+2. Can it be shown, and was it? No: `ASSUMPTION`. That one person of the market said so is still an assumption, a good one.
+3. Would it hold if nobody there kept to it any more? Yes: `FACT`. No: `CONVENTION`.
+
+- **Usual is not the same as expected.** What most do and what most approve of are two norms and can point in different directions (Cialdini, Reno, Kallgren 1990, https://public.websites.umich.edu/~prestos/Consumption/pdfs/Cialdinietal1990.pdf). For each convention ask: what happens to somebody who does it otherwise? Nothing: a habit. People take offence or lose trust: an expectation, and `If_Ignored` says so.
+- **A country holds opposites.** The same people can be formal with a bank and blunt with a seller; the situation decides which value counts (Osland, Bird 2000, https://scilit.com/publications/01944351a4428203ab2b47adfd1e0120). Write the situation into the statement.
+- **Writing a stereotype anew:** ask what somebody may have seen that led to it, and make that the statement: who, in which situation, doing what. The old row stays with `Becomes` = ID of the new one, so that the sentence does not come back in the next meeting. Nothing seen: drop it and say so.
+
 ## Basis of a statement
 | Basis | Is | May decide |
 |---|---|---|
@@ -200,6 +330,8 @@ What people of a market expect from a product is found out, not known. This page
 | `HYPOTHESIS` | a model, an assistant, somebody's experience elsewhere | nothing. It names the test |
 
 An assistant writes `HYPOTHESIS` unless it has the source open. "Known from training" is a hypothesis.
+
+**Scores from different countries** are not compared as they stand. In 26 countries people used the ends, the middle and the yes of a scale differently (Harzing 2006, https://harzing.com/blog/2017/02/what-if-fully-agree-doesnt-mean-the-same-thing-across-cultures). "Satisfaction 4.5 there, 3.9 here" may be a habit of answering. Compare what people did, or let them put things in order.
 
 ## Questions
 | Topic | Ask | Look at | What it could change |
@@ -220,9 +352,9 @@ Take only topics that touch this product. Three answered questions are worth mor
 1. Market, group of people, product and field. "Japan" is too wide: age, region, language and habit with devices often separate people more than the border does.
 2. Pick the topics. Write the questions, not answers.
 3. Look: five products people of this market use in this field, two of them local. Note date and screen. Then sources with a year. Then a person.
-4. Write `culture.csv`: `Market, Group, Topic, Statement, Basis, Source, Date, Counter, Would_Change, Test, Decided_By`. One statement a row. `Counter`: what speaks against it, or where it does not hold. If nothing was found, write "looked for, nothing found" and where.
+4. Write `culture.csv`: `ID, Market, Group, Topic, Statement, Kind, Basis, Source, Date, Counter, If_Ignored, Would_Change, Test, Becomes, Decided_By`. One statement a row. `Counter`: what speaks against it, or where it does not hold. If nothing was found, write "looked for, nothing found" and where. `If_Ignored`: what happens to people if it is true and the product does nothing: `HARM`, `LOSS`, `FRICTION`, `NONE`; empty when nobody knows. A table made before these columns existed goes on working; its rows count as not sorted, that is as assumptions.
 5. For each row that would change something, the smallest test that could prove it wrong.
-6. Hand over: rows with `Would_Change` go to the design of the market (xnm-global-ui) or the wording (project's sheet Languages). A `HYPOTHESIS` goes with its test, not as a requirement.
+6. Turn rows with `Would_Change` into decisions about UX, UI, content and behaviour: references/culture-decisions.md. A `HYPOTHESIS` goes with its test, not as a requirement.
 
 ## Write
 | Weak | Strong | Why |
@@ -251,7 +383,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Markets: We sell in these countries. What differs between them? Make a group of our own.
 - Screens for many languages: Is this screen ready for Arabic and German? How much room does this button need?
 - Names: Give this feature one name on the product, in the app and in the manual, for each market.
-- Culture: What should we find out about our users in Brazil? Is this picture right for the Gulf?
+- Culture: What should we find out about our users in Brazil? Is this picture right for the Gulf? How well does our app fit Indonesia, and what follows from it? Which of these sentences about our customers are facts, which are clichés?
 - Design by market: What should change on this checkout for Germany and Japan, and what stays? A one-page brief for the Japanese market.
 - Readers: A script for five Korean readers. Here are the notes, what do they show, and which texts may not go out?
 - Quality model: Set up how we count faults: strict for warnings, voice of the brand first for marketing. Did this delivery pass?
@@ -341,8 +473,8 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **FitMatrix**: `Key, Channel, Frame_Or_Turn, Locale, Revision, Case, Input_Type, Screen, Font, Scale, Available_px, Measured_px, Line_Count, Clipping, Overlap, Sibling_Shift, Missing_Glyph, Method, Result, Fit_Evidence, Evidence, Fallback`
 
 ## Markets, readers, shared causes
-- **Culture**: `Market, Group, Topic, Statement, Basis, Source, Date, Counter, Would_Change, Test, Decided_By` (`Basis`: `MEASURED, OBSERVED, SOURCE, TOLD, HYPOTHESIS`)
-- **MarketDesign**: `Part, Market, Decision, Step, Reason, Basis, Source, Owner, Test, Status` (`Decision`: `SAME, VARY, TEST, ASK`; `Status`: `PROPOSED, DECIDED`)
+- **Culture**: `ID, Market, Group, Topic, Statement, Kind, Basis, Source, Date, Counter, If_Ignored, Would_Change, Test, Becomes, Decided_By` (`Kind`: `FACT, CONVENTION, ASSUMPTION, STEREOTYPE`; `Basis`: `MEASURED, OBSERVED, SOURCE, TOLD, HYPOTHESIS`; `If_Ignored`: `HARM, LOSS, FRICTION, NONE`; `Becomes`: ID of the row that takes the place of a stereotype). Without `Kind` a row counts as an assumption
+- **MarketDesign**: `ID, Area, Part, Market, Fit, Decision, Step, Reason, Change, Evidence, Basis, Source, Owner, Test, Accept, Status, Decided_By, Review_By` (`Area`: `UX, UI, CONTENT, BEHAVIOUR`; `Fit`: `FITS, RUBS, BREAKS, HARMS, UNKNOWN`; `Decision`: `SAME, VARY, TEST, ASK`; `Evidence`: IDs of Culture, with commas; `Status`: `PROPOSED, DECIDED`). Both tables: `scripts/l10n_culture.py` of xnm-market-culture
 - **ReaderTest**: `Session, Locale, Reader, Key, Version, Task, Said, Did, Probe_Answer, Read_As, Result, Kind, Round, Place_Version, Excluded_By, Why_Excluded` (`Result`: `RIGHT, PARTLY, WRONG, NOT_FOUND, NOT_ASKED`; `Kind`: `translation, source, term, layout, market, reader, none`; `Version`: the `Target_Revision` or `Target_Sha` that was read; `Round`: 1, 2, ..., empty is 1; the last two only for a reader who is left out). What it does to a status: `scripts/l10n_readers.py` of xnm-reader-test
 - **Causes** (written by `scripts/l10n_causes.py`): `Key, Source_Text, Languages_With_Fault, Languages_Looked_At, Locales, Faults, Look_At, Ask, Cause, Repaired_In, Defect_ID`
 
@@ -413,6 +545,274 @@ When a report, comparison or overview is drawn in a design tool or made as slide
 - Picture or chart before table: the screen with the text in place, bars for each language, a map of what is ready. A table holds what has to be looked up, seven rows a page at most; all rows stay in the workbook.
 - Screens with their translations: one part of the screen a page, source first, the languages beside it in the same order on every page, room for the longest.
 - Exported as PDF, one frame is one page. Look at each page once at the size it will be read.
+
+---
+
+## File: `scripts/l10n_culture.py`
+
+```python
+#!/usr/bin/env python3
+"""Statements about the culture of a market, and the decisions made from them: form and rules. Standard library only, no network.
+
+  python l10n_culture.py check culture.csv [--design market-design.csv] [--today 2027-05-01]
+  python l10n_culture.py plan culture.csv --out market-design.csv          a first table: the highest decision each statement allows, the rest left open
+
+Columns: Culture and MarketDesign in references/schemas.md. The rules stand in references/culture-decisions.md.
+STOP: a rule is broken, a statement goes further than it may, or something that may harm is still open. LOOK: read it, it may be right.
+The script sees form, not truth. It cannot tell whether a statement holds or is unfair; the signs of a stereotype are read in English and
+Vietnamese only, and many are missed.
+Exit code: 0 no STOP, 1 at least one STOP, 2 wrong call or unreadable file.
+"""
+import argparse, csv, datetime, pathlib, re, sys
+
+KINDS = ("FACT", "CONVENTION", "ASSUMPTION", "STEREOTYPE")
+BASES = ("MEASURED", "OBSERVED", "SOURCE", "TOLD", "HYPOTHESIS")
+IGNORED = ("HARM", "LOSS", "FRICTION", "NONE")
+AREAS = ("UX", "UI", "CONTENT", "BEHAVIOUR")
+FITS = ("FITS", "RUBS", "BREAKS", "HARMS", "UNKNOWN")
+DECISIONS = ("SAME", "VARY", "TEST", "ASK")
+STATES = ("PROPOSED", "DECIDED")
+MAY_REST_ON = {"FACT": ("MEASURED", "SOURCE"), "CONVENTION": ("OBSERVED", "SOURCE", "MEASURED")}
+DESIGN = ["ID", "Area", "Part", "Market", "Fit", "Decision", "Step", "Reason", "Change", "Evidence", "Basis", "Source", "Owner", "Test", "Accept", "Status", "Decided_By", "Review_By"]
+OLD_YEARS = 3
+WHOLE = {"", "all", "everybody", "everyone", "people", "users", "customers", "*", "tất cả", "mọi người", "người dùng"}
+MODEL = re.compile(r"\b(?:hofstede|power distance|uncertainty avoidance|individualis[mt]\w*|collectivis[mt]\w*|(?:high|low)[- ]context)\b", re.I)
+WHO = r"(?:[Pp]eople|[Uu]sers|[Cc]ustomers|[Bb]uyers|[Mm]en|[Ww]omen|[A-Z][a-z]+(?:ans|ese|ish|is)|Arabs|Turks|Dutch|French)"
+TRAIT = re.compile(r"^(?:[Aa]ll |[Mm]ost |[Tt]he )?(?:[A-Z][a-z]+ )?" + WHO + r"(?: (?:in|from|of) (?:the )?[A-Z][\w ]*?)? (?:are|is|like|love|prefer|hate|dislike|value|distrust|(?:do not|don't) (?:like|trust)|tend to be)\b"
+                   r"|^(?:[Tt]ất cả |[Hh]ầu hết )?(?:[Nn]gười|[Kk]hách|[Dd]ân)(?: dùng| hàng)?(?: ở)? [A-ZĐÀ-Ỹ][\wà-ỹ]*(?: [A-ZĐÀ-Ỹ][\wà-ỹ]*)* (?:rất |luôn |hay |thường |không )?(?:thích|ghét|là|tin|chuộng|coi trọng|cẩn thận|kỹ tính)(?!\w)")             # with capitals: names of peoples and places
+MACHINE = re.compile(r"\b(?:ai|assistant|claude|chatgpt|gpt|codex|gemini|llm)\b", re.I)
+
+
+def read(path):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        table = csv.DictReader(f)
+        if not table.fieldnames:
+            raise ValueError("%s is empty" % path)
+        return [{k.strip(): (v or "").strip() for k, v in r.items() if k and not isinstance(v, list)} for r in table], [h.strip() for h in table.fieldnames if h]
+
+
+def kind(r):
+    """Nobody sorted it: it counts as an assumption."""
+    return r.get("Kind", "").upper() or "ASSUMPTION"
+
+
+def ids(text):
+    return [x for x in re.split(r"[,;|\s]+", text) if x]
+
+
+def day(text):
+    """The last day a date can mean: a year alone is its 31 December. None when it is no date."""
+    m = re.fullmatch(r"(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?", text)
+    try:
+        return datetime.date(int(m[1]), int(m[2] or 12), int(m[3] or (31 if not m[2] else 28))) if m else None
+    except ValueError:
+        return None
+
+
+def statements(rows, today):
+    """[(STOP or LOOK, place, words)] for culture.csv."""
+    out, seen, known = [], set(), {r.get("ID", "") for r in rows} - {""}
+    for n, r in enumerate(rows, 2):
+        at = r.get("ID") or "line %d" % n
+        def stop(words): out.append(("STOP", at, words))
+        def look(words): out.append(("LOOK", at, words))
+        k, basis, text = kind(r), r.get("Basis", "").upper(), r.get("Statement", "")
+        if r.get("ID") and r["ID"] in seen:
+            stop("this ID stands twice")
+        seen.add(r.get("ID", ""))
+        if not text:
+            stop("no statement")
+        if not r.get("Market"):
+            stop("no market")
+        if k not in KINDS:
+            stop("Kind '%s' is not known: %s" % (r["Kind"], ", ".join(KINDS)))
+            continue
+        if basis not in BASES:
+            stop("Basis '%s' is not known: %s" % (r.get("Basis", ""), ", ".join(BASES)))
+            continue
+        if r.get("If_Ignored", "").upper() not in IGNORED + ("",):
+            stop("If_Ignored '%s' is not known: %s" % (r["If_Ignored"], ", ".join(IGNORED)))
+        if not r.get("Kind"):
+            look("not sorted yet, counts as an assumption")
+        if k == "STEREOTYPE":
+            if not r.get("Becomes"):
+                look("a stereotype decides nothing: write it anew as something that can be wrong and name that row in Becomes, or drop it")
+            elif r["Becomes"] not in known or r["Becomes"] == r.get("ID"):
+                stop("Becomes names %s, which is no other row" % r["Becomes"])
+            continue
+        if k in MAY_REST_ON and basis not in MAY_REST_ON[k]:
+            stop("a %s cannot rest on %s: %s, or call it an assumption" % (k, basis, " or ".join(MAY_REST_ON[k])))
+        if basis != "HYPOTHESIS" and not r.get("Source"):
+            stop("%s without a source: who, where, how many" % basis)
+        date = day(r.get("Date", ""))
+        if basis != "HYPOTHESIS" and not date:
+            stop("%s without a date that can be read (2027-03-12, 2027-03 or 2027)" % basis)
+        elif date and basis != "HYPOTHESIS" and (today - date).days > OLD_YEARS * 366:
+            look("from %s, older than %d years: does it still hold?" % (r["Date"], OLD_YEARS))
+        if MODEL.search(text + " " + r.get("Source", "")) and basis != "HYPOTHESIS":
+            stop("rests on a cultural model: that is a HYPOTHESIS with a test, whatever number the model gives")
+        if TRAIT.search(text):
+            look("reads like a trait of a people. Who, in which situation, doing what? Otherwise it is a STEREOTYPE")
+        if r.get("Group", "").lower() in WHOLE | {r.get("Market", "").lower()}:
+            look("the group is a whole country: age, region, field or habit may separate people more")
+        if not r.get("Counter"):
+            look("nothing under Counter: was anything looked for that speaks against it?")
+        if k == "ASSUMPTION" and r.get("Would_Change") and not r.get("Test"):
+            stop("an assumption that would change something needs a test")
+    return out
+
+
+def reach(cited):
+    """(reasons these statements can carry, words about why not more)."""
+    may = {"5"}
+    for r in cited:
+        k, basis = kind(r), r.get("Basis", "").upper()
+        if k in MAY_REST_ON and basis in MAY_REST_ON[k]:
+            may.add("4")
+            if k == "FACT":
+                may.add("2")
+                if basis == "SOURCE":
+                    may.add("1")
+            if basis == "MEASURED":
+                may.add("3")
+    return may
+
+
+def decisions(rows, culture):
+    """The same for market-design.csv, against the statements."""
+    out, by_id, used, seen = [], {r["ID"]: r for r in culture if r.get("ID")}, set(), set()
+    for n, r in enumerate(rows, 2):
+        at = r.get("ID") or "line %d" % n
+        def stop(words): out.append(("STOP", at, words))
+        def look(words): out.append(("LOOK", at, words))
+        what, why = r.get("Decision", "").upper(), r.get("Reason", "")[:1]
+        if r.get("ID") and r["ID"] in seen:
+            stop("this ID stands twice")
+        seen.add(r.get("ID", ""))
+        if what not in DECISIONS:
+            stop("Decision '%s' is not known: %s" % (r.get("Decision", ""), ", ".join(DECISIONS)))
+            continue
+        for column, words in (("Area", AREAS), ("Fit", FITS), ("Status", STATES)):
+            if r.get(column) and r[column].upper() not in words:
+                stop("%s '%s' is not known: %s" % (column, r[column], ", ".join(words)))
+        if not r.get("Part"):
+            stop("no part of the product named")
+        if not r.get("Area"):
+            look("no area: UX, UI, CONTENT or BEHAVIOUR")
+        cited = []
+        for i in ids(r.get("Evidence", "")):
+            used.add(i)
+            if i not in by_id:
+                stop("evidence %s is no row of the statements" % i)
+            elif kind(by_id[i]) == "STEREOTYPE":
+                stop("rests on %s, a stereotype" % i)
+            else:
+                if by_id[i].get("Market") != r.get("Market"):
+                    look("%s was said of %s, this row is for %s" % (i, by_id[i].get("Market") or "no market", r.get("Market") or "no market"))
+                cited.append(by_id[i])
+        harm = r.get("Fit", "").upper() == "HARMS" or any(c.get("If_Ignored", "").upper() == "HARM" for c in cited)
+        if what == "VARY":
+            if harm and why not in ("1", "2", "3", "4"):
+                look("without reason 1 to 4 this may only take something out that could harm, not put anything in")
+            elif why not in ("1", "2", "3", "4"):
+                stop("VARY needs reason 1 to 4; without one it stays the same or is tested")
+            if not r.get("Change"):
+                stop("VARY without Change: from what to what?")
+            if not r.get("Accept"):
+                stop("VARY without Accept: how does one see that it is right?")
+            if why == "4":
+                look("only usual there: offer it in addition, do not take anything away")
+        if why in ("1", "2", "3", "4") and what in ("VARY", "TEST") and why not in reach(cited):
+            stop("reason %s is not carried by its evidence (%s)" % (why, ", ".join("%s %s/%s" % (c["ID"], kind(c), c.get("Basis", "")) for c in cited) or "none named"))
+        if what == "TEST" and not r.get("Test"):
+            stop("TEST without a test: question, with whom, what is done for each outcome")
+        if what in ("VARY", "ASK") and not r.get("Owner"):
+            stop("%s without an owner" % what)
+        if r.get("Fit", "").upper() == "FITS" and not cited:
+            look("FITS without a statement behind it: looked at, or UNKNOWN?")
+        done = r.get("Status", "").upper() == "DECIDED"
+        if done and (not r.get("Decided_By") or MACHINE.search(r["Decided_By"])):
+            stop("DECIDED needs the name of a person")
+        if harm and (what in ("ASK", "TEST") or not done):
+            stop("may harm somebody and is still open: this part does not go out")
+    for r in culture:
+        if r.get("Would_Change") and kind(r) != "STEREOTYPE" and r.get("ID") not in used:
+            out.append(("LOOK", r.get("ID") or "a statement without ID", "would change something, and no decision takes it up"))
+    for m in sorted({r.get("Market", "") for r in rows}):
+        if not any(r.get("Decision", "").upper() == "SAME" for r in rows if r.get("Market", "") == m):
+            out.append(("LOOK", m or "no market", "nothing stays the same: name what is kept"))
+    return out
+
+
+def plan(culture):
+    """One open row for each statement that would change something. It proposes how far, never what."""
+    out = []
+    for r in culture:
+        if not r.get("Would_Change") or kind(r) == "STEREOTYPE":
+            continue
+        may = reach([r])
+        harm = r.get("If_Ignored", "").upper() == "HARM"
+        what, why = ("ASK", "") if harm or "2" in may and "3" not in may else ("VARY", "3") if "3" in may else ("TEST", "4") if "4" in may else ("TEST", "5")
+        out.append(dict(dict.fromkeys(DESIGN, ""), ID="D%d" % (len(out) + 1), Market=r.get("Market", ""), Fit="HARMS" if harm else "", Decision=what, Reason=why, Change=r["Would_Change"], Evidence=r.get("ID", ""),
+                        Basis=r.get("Basis", ""), Source=r.get("Source", ""), Test=r.get("Test", ""), Status="PROPOSED"))
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="do", required=True)
+    c = sub.add_parser("check")
+    c.add_argument("culture")
+    c.add_argument("--design")
+    c.add_argument("--today", default="")
+    p = sub.add_parser("plan")
+    p.add_argument("culture")
+    p.add_argument("--out", required=True)
+    try:
+        a = ap.parse_args(argv)
+    except SystemExit as e:
+        return 2 if e.code else 0
+    try:
+        culture, heads = read(a.culture)
+        if "Statement" not in heads or "Basis" not in heads:
+            raise ValueError("%s has no columns Statement and Basis" % a.culture)
+        if a.do == "plan":
+            missing = [r for r in culture if r.get("Would_Change") and not r.get("ID")]
+            if missing:
+                raise ValueError("%d statements have no ID; give each one, the decisions point to it" % len(missing))
+            if pathlib.Path(a.out).exists():
+                raise ValueError("%s is there already and is not written over" % a.out)
+            rows = plan(culture)
+            with open(a.out, "w", encoding="utf-8-sig", newline="") as f:
+                w = csv.DictWriter(f, DESIGN)
+                w.writeheader()
+                w.writerows(rows)
+            print("%s: %d open rows. Area, Part, Step, Change in full, Owner and Accept are to be written; nothing is decided." % (a.out, len(rows)))
+            return 0
+        today = datetime.date.fromisoformat(a.today) if a.today else datetime.date.today()
+        found, design = statements(culture, today), []
+        if a.design:
+            design, heads = read(a.design)
+            if "Decision" not in heads or "Part" not in heads:
+                raise ValueError("%s has no columns Decision and Part" % a.design)
+            found += decisions(design, culture)
+    except (OSError, ValueError, csv.Error, UnicodeDecodeError) as e:
+        print("Cannot go on: %s" % e, file=sys.stderr)
+        return 2
+    for level in ("STOP", "LOOK"):
+        for l, at, words in found:
+            if l == level:
+                print("%s  %s: %s" % (l, at, words))
+    print("Statements: " + ", ".join("%d %s" % (sum(kind(r) == k for r in culture), k) for k in KINDS))
+    if design:
+        print("Parts: " + ", ".join("%d %s" % (sum((r.get("Fit", "").upper() or "UNKNOWN") == f for r in design), f) for f in FITS) + ". No total score: the worst part counts.")
+    print("%d STOP, %d LOOK. Form and rules only; whether a statement is true or unfair was not checked." % tuple(sum(f[0] == l for f in found) for l in ("STOP", "LOOK")))
+    return 1 if any(f[0] == "STOP" for f in found) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
 
 ---
 
