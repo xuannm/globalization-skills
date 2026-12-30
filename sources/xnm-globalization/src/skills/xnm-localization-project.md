@@ -1,6 +1,7 @@
 ---
 name: xnm-localization-project
 description: "Set up a localization project and keep its languages: choose the source language, add, switch off, remove or change target languages, see what is left to translate for each, reuse earlier translations, and take in or hand out files between teams and resource files for developers (Excel, Android, Qt TS, XLIFF, JSON and others); go on with a large job. Use for add Polish, do not translate product names, only these languages, what is missing in German, or export for the developers. Not for producing translations (use xnm-translation), judging them (use xnm-translation-qa), choosing or comparing markets (use xnm-market-profile), the next step of a running batch (use xnm-glob) or a workbook of terms, voice and languages kept by the team (use xnm-project-knowledge)."
+user-invocable: false
 ---
 
 ## What it keeps

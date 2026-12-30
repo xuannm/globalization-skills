@@ -1,6 +1,7 @@
 ---
 name: xnm-translation-check
 description: "Check an existing translation spreadsheet against the Figma design in bulk: missing strings, overflow, placeholders, units. Use when the question is whether translated strings are complete and fit. Not for whether a translation means the same as the source (use xnm-translation-qa), measuring the text in its frame (use xnm-visual-qa) or producing translations (use xnm-translation)."
+user-invocable: false
 ---
 
 # Translation Check

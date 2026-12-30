@@ -2,7 +2,7 @@
 
 AI agent skills to take a product to any market and any language: choose markets, prepare screens, translate, check, and see what is left before a launch.
 
-**22 skills in 1 plugin** · [Skill catalogue](SKILLS.md) · [Translating step by step](docs/localization-workflow.md) · [Languages and markets](docs/languages-and-markets.md) · [Your own files](docs/project-knowledge.md) · [Latest release](https://github.com/xuannm/globalization-skills/releases/latest)
+**22 skills in 1 plugin** · [Quick guide](docs/quick-guide.md) · [Skill catalogue](SKILLS.md) · [Translating step by step](docs/localization-workflow.md) · [Languages and markets](docs/languages-and-markets.md) · [Your own files](docs/project-knowledge.md) · [Latest release](https://github.com/xuannm/globalization-skills/releases/latest)
 
 ## Getting started
 
@@ -85,7 +85,18 @@ Attach your file and say what you need, in any language. To be sure that the lib
 | "This text is wrong in five languages." | The one cause, and where to repair it |
 | "What is left before we open in India?" | Open topics, and who decides |
 
-In Claude Code there are also `/xnm-globalization:xnm-translate` and `/xnm-globalization:xnm-check-translations`.
+### Commands
+
+| Command | Does |
+| --- | --- |
+| `/xnm-globalization:xnm-translate` | Translates texts or a file |
+| `/xnm-globalization:xnm-check-translations` | Checks a translation against source and design |
+| `/xnm-globalization:xnm-set-up-terms` | Sets up glossary and voice |
+| `/xnm-globalization:xnm-prepare-screens` | Finds what breaks in other languages |
+| `/xnm-globalization:xnm-compare-markets` | Compares countries |
+| `/xnm-globalization:xnm-before-launch` | Shows what is left before going live |
+
+In Claude Code the menu shows `xnm-glob` and these commands. Claude uses the other skills by itself; to ask for one, name it in your sentence.
 
 ## Skills
 

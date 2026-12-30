@@ -1,6 +1,7 @@
 ---
 name: xnm-reader-test
 description: "Prepare and read a comprehension test of translated texts with native readers: which texts, a script in their language to read, retell and act, open questions without yes or no, what counts as understood, where a misreading comes from, and which texts it stops from going out. Use for do people in Thailand understand this warning, questions for five Korean readers, a script for a colleague who tests our German texts, here are the notes of the sessions. Not for judging a translation without readers (use xnm-translation-qa), finding out what people of a market expect (use xnm-market-culture), or planning a whole usability study with recruiting and tasks for the product."
+user-invocable: false
 ---
 
 # Globalization · xnm-reader-test
@@ -49,6 +50,7 @@ Preparing: the script, the sheet for right answers, the table, and what the pers
 - Figma: read structure through MCP only. No screenshots or image exports, unless the user attaches an image and says it may be used.
 - Industry: take it from the request (`--fintech`, `Industry: health`, or the product described). If a pack skill named `xnm-<industry>-pack` is available, read its `xnm-translation-check.md` and `xnm-ux-writing.md` where they exist and apply them on top; if not, say that no industry pack was applied. Topic packs such as `--privacy` or `--legal` work the same way and can be combined with an industry pack.
 - Asked how to use this: read `references/menu.md`. Unsure of the next step: point to xnm-glob.
+- After a result, close with one next step in one line, as a sentence the user can send back. None when they asked for the bare result or nothing sensible is left, never a list, and never a skill name they would have to learn.
 
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass.

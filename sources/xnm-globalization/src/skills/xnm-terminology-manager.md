@@ -1,6 +1,7 @@
 ---
 name: xnm-terminology-manager
 description: "Build, merge and audit the glossary. Use when terms are missing or conflict, before translating a new locale, or when asked for a dictionary. Not for reading or writing the team's own Excel files (use xnm-project-knowledge), names of features across product, app and store (use xnm-feature-naming), finding inconsistent wording on screens (use xnm-consistency-checker) or researching what other brands say (use xnm-competitor-benchmark)."
+user-invocable: false
 ---
 
 ## Concepts and terms

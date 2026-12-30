@@ -1,6 +1,7 @@
 ---
 name: xnm-change-detection
 description: "Compare two versions of Figma files, functional specs, glossaries, copy or translation files and work out what must be retranslated and retested. Use after a new design or spec drop, or for 'what changed' and 'what do we need to redo'. Not for judging the quality of the new text (use xnm-translation-qa)."
+user-invocable: false
 ---
 
 # Globalization · xnm-change-detection
@@ -38,6 +39,7 @@ Columns of Diff and Impact are in references/schemas.md. `ChangeClass` follows r
 - Figma: read structure through MCP only. No screenshots or image exports, unless the user attaches an image and says it may be used.
 - Industry: take it from the request (`--fintech`, `Industry: health`, or the product described). If a pack skill named `xnm-<industry>-pack` is available, read its `xnm-translation-check.md` and `xnm-ux-writing.md` where they exist and apply them on top; if not, say that no industry pack was applied. Topic packs such as `--privacy` or `--legal` work the same way and can be combined with an industry pack.
 - Asked how to use this: read `references/menu.md`. Unsure of the next step: point to xnm-glob.
+- After a result, close with one next step in one line, as a sentence the user can send back. None when they asked for the bare result or nothing sensible is left, never a list, and never a skill name they would have to learn.
 
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass.

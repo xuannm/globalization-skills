@@ -1,6 +1,7 @@
 ---
 name: xnm-market-culture
 description: "Find out what people of a market may expect from a product, topic by topic: formality, signs of trust, how much information at once, symbols and colours, people in pictures, ways to pay, directness. Gives questions, evidence and small tests, never a verdict about a people. Use for how do people in Japan judge whether a shop can be trusted, is this picture right for the Gulf, what should we find out about our users in Brazil, check this cultural claim. Not for official facts such as currency or week (use xnm-market-profile), deciding what to change on a screen or a design brief for a market (use xnm-global-ui), or testing translated texts with readers (use xnm-reader-test)."
+user-invocable: false
 ---
 
 ## What it gives, and what it refuses

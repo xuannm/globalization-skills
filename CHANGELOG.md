@@ -4,6 +4,10 @@ Versions have three numbers: the last for corrections, the middle for new skills
 
 ## Not released yet
 
+- **A short menu in Claude Code:** only `xnm-glob` and the commands are listed. The other skills work as before: Claude loads them when a request needs them, or when you name one in your sentence. Typing a slash and the name of such a skill no longer starts it.
+- **Commands by task:** `xnm-set-up-terms`, `xnm-prepare-screens`, `xnm-compare-markets` and `xnm-before-launch` join `xnm-translate` and `xnm-check-translations`.
+- **[Quick guide](docs/quick-guide.md):** what you have, what you want, what to say, on one page.
+- **One next step** closes a result, as a sentence you can send back.
 - **Unclear source texts** are found before translation: `xnm-context-builder` names both readings and asks once for all languages. Only the text concerned waits, and its owner decides on the wording.
 - **A page to look through all languages:** `xnm-visual-qa` writes one HTML file with every screen beside the original, what does not fit or is doubtful marked in its place, literal meanings, and decisions that can be saved. One screen a page, and landscape pages for print or PDF.
 - **Versions to choose from:** for an important text `xnm-translation` explains two or three right versions to somebody who does not know the language, and recommends one. A choice is no approval of the language.

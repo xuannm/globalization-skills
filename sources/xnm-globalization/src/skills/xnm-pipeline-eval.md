@@ -1,6 +1,7 @@
 ---
 name: xnm-pipeline-eval
 description: "Measure how reliable the translation and QA process is before bulk translation. Use when asked whether the AI translation can be trusted, or to benchmark the pipeline. It measures and reports; to translate use xnm-translation, and to judge one translation use xnm-translation-qa."
+user-invocable: false
 ---
 
 ## Purpose

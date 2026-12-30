@@ -1,6 +1,7 @@
 ---
 name: xnm-translation
 description: "Produce translations. Use when translations do not exist yet or the source changed. Not for judging a translation that already exists (use xnm-translation-qa), checking a translation spreadsheet against Figma (use xnm-translation-check), changing the languages of a project (use xnm-localization-project), or whether text fits its container (use xnm-visual-qa)."
+user-invocable: false
 ---
 
 # Globalization · xnm-translation
@@ -94,6 +95,7 @@ For the few texts where the choice is one of tone or emphasis, or when the user 
 - Figma: read structure through MCP only. No screenshots or image exports, unless the user attaches an image and says it may be used.
 - Industry: take it from the request (`--fintech`, `Industry: health`, or the product described). If a pack skill named `xnm-<industry>-pack` is available, read its `xnm-translation-check.md` and `xnm-ux-writing.md` where they exist and apply them on top; if not, say that no industry pack was applied. Topic packs such as `--privacy` or `--legal` work the same way and can be combined with an industry pack.
 - Asked how to use this: read `references/menu.md`. Unsure of the next step: point to xnm-glob.
+- After a result, close with one next step in one line, as a sentence the user can send back. None when they asked for the bare result or nothing sensible is left, never a list, and never a skill name they would have to learn.
 
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass.

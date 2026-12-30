@@ -1,6 +1,7 @@
 ---
 name: xnm-localization-project
 description: "Set up a localization project and keep its languages: choose the source language, add, switch off, remove or change target languages, see what is left to translate for each, reuse earlier translations, and take in or hand out files between teams and resource files for developers (Excel, Android, Qt TS, XLIFF, JSON and others); go on with a large job. Use for add Polish, do not translate product names, only these languages, what is missing in German, or export for the developers. Not for producing translations (use xnm-translation), judging them (use xnm-translation-qa), choosing or comparing markets (use xnm-market-profile), the next step of a running batch (use xnm-glob) or a workbook of terms, voice and languages kept by the team (use xnm-project-knowledge)."
+user-invocable: false
 ---
 
 # Globalization · xnm-localization-project
@@ -67,6 +68,7 @@ What changed or what is there, one line for each language with numbers that add 
 - Figma: read structure through MCP only. No screenshots or image exports, unless the user attaches an image and says it may be used.
 - Industry: take it from the request (`--fintech`, `Industry: health`, or the product described). If a pack skill named `xnm-<industry>-pack` is available, read its `xnm-translation-check.md` and `xnm-ux-writing.md` where they exist and apply them on top; if not, say that no industry pack was applied. Topic packs such as `--privacy` or `--legal` work the same way and can be combined with an industry pack.
 - Asked how to use this: read `references/menu.md`. Unsure of the next step: point to xnm-glob.
+- After a result, close with one next step in one line, as a sentence the user can send back. None when they asked for the bare result or nothing sensible is left, never a list, and never a skill name they would have to learn.
 
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass.

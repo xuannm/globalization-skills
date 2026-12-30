@@ -1,6 +1,7 @@
 ---
 name: xnm-reader-test
 description: "Prepare and read a comprehension test of translated texts with native readers: which texts, a script in their language to read, retell and act, open questions without yes or no, what counts as understood, where a misreading comes from, and which texts it stops from going out. Use for do people in Thailand understand this warning, questions for five Korean readers, a script for a colleague who tests our German texts, here are the notes of the sessions. Not for judging a translation without readers (use xnm-translation-qa), finding out what people of a market expect (use xnm-market-culture), or planning a whole usability study with recruiting and tasks for the product."
+user-invocable: false
 ---
 
 ## What it is for

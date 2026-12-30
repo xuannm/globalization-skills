@@ -1,6 +1,7 @@
 ---
 name: xnm-i18n-readiness
 description: "Find what stands in the way of other languages and markets, before or beside the translation: texts fixed in the code, sentences put together, plurals by hand, broken letters, right to left, fixed formats, sorting, days, page language; a list of findings; and prepare what is known about a new language. Use for is our app ready for German, check the code for translation, which texts are hard coded, make a test language. Not for repairing the code, architecture or checks in CI (use xnm-i18n-engineering), whether a translation is right (use xnm-translation-qa), whether text fits on a screen (use xnm-visual-qa), rules for designing screens (use xnm-global-ui), what is left before a market opens (use xnm-market-launch) or the release of finished translations (use xnm-release-readiness)."
+user-invocable: false
 ---
 
 # Globalization · xnm-i18n-readiness
@@ -37,6 +38,7 @@ First whether something stops the plan, and what. Then the points in the order o
 - Figma: read structure through MCP only. No screenshots or image exports, unless the user attaches an image and says it may be used.
 - Industry: take it from the request (`--fintech`, `Industry: health`, or the product described). If a pack skill named `xnm-<industry>-pack` is available, read its `xnm-translation-check.md` and `xnm-ux-writing.md` where they exist and apply them on top; if not, say that no industry pack was applied. Topic packs such as `--privacy` or `--legal` work the same way and can be combined with an industry pack.
 - Asked how to use this: read `references/menu.md`. Unsure of the next step: point to xnm-glob.
+- After a result, close with one next step in one line, as a sentence the user can send back. None when they asked for the bare result or nothing sensible is left, never a list, and never a skill name they would have to learn.
 
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass.

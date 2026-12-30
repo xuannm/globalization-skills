@@ -1,6 +1,7 @@
 ---
 name: xnm-market-launch
 description: "Show what is left before a product, app or service opens in each market: language, formats, screens, names, store listing, accounts, payment, privacy, accessibility, services, support, with proof for each and the person who has to decide. Checks the texts of an app store listing for length and missing languages. Use for what is missing before we launch in India, status for all our markets, is the app listing ready in every language, launch checklist for our own region. Not for choosing or comparing markets (use xnm-market-profile), the state of the translations alone (use xnm-release-readiness), or faults in the code (use xnm-i18n-readiness)."
+user-invocable: false
 ---
 
 # Globalization · xnm-market-launch
@@ -35,6 +36,7 @@ First what stops a market now, and which. Then for each market: shown, open, blo
 - Figma: read structure through MCP only. No screenshots or image exports, unless the user attaches an image and says it may be used.
 - Industry: take it from the request (`--fintech`, `Industry: health`, or the product described). If a pack skill named `xnm-<industry>-pack` is available, read its `xnm-translation-check.md` and `xnm-ux-writing.md` where they exist and apply them on top; if not, say that no industry pack was applied. Topic packs such as `--privacy` or `--legal` work the same way and can be combined with an industry pack.
 - Asked how to use this: read `references/menu.md`. Unsure of the next step: point to xnm-glob.
+- After a result, close with one next step in one line, as a sentence the user can send back. None when they asked for the bare result or nothing sensible is left, never a list, and never a skill name they would have to learn.
 
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass.
