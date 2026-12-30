@@ -108,13 +108,21 @@ LOOK = {
     "hr": [("translationese", W(r"\bod strane\b"), "\"od strane\""), ("words", W(r"\b(?:hiljad\w*|opšt\w*|fajl\w*)\b"), "a word of a neighbouring language")],
     "uz": [("letters", W(r"[og]['`\u2018\u2019](?=\w|\b|\s|$)"), "o\u02bb or g\u02bb written with another sign"), ("number", W(r"\b\d+ (?:ta )?[^\W\d_]+lar(?!\w)"), "a plural after a number"), ("case", W(r"\}(?:ni|ga|da|dan|ning)(?!\w)"), "an ending on a variable"), ("translationese", W(r"\btomonidan\b"), "\"tomonidan\"")],
     "pt": [("translationese", W(r"\bcom sucesso\b"), "\"com sucesso\"")],
-    "ar": [("marks", W("[\u0621-\u064a]\\s?[,;?]"), ", ; or ? instead of ، ؛ ؟"), ("translationese", W("(?:^|\\s)(?:قم|قومي) ب"), "قم بـ before a verb"), ("shaping", W("\u0640{2}"), "stretched letters")],
+    "ar": [("marks", W("[\u0621-\u064a]\\s?[,;?]"), ", ; or ? instead of ، ؛ ؟"), ("space", W("[\u0621-\u064a]\\s+[\u060c\u061b\u061f]"), "a space before the mark"), ("letters", W("[\u06cc\u06a9\u06c1\u06be]"), "a Persian or Urdu letter that looks like an Arabic one"),
+           ("translationese", W("(?:^|\\s)(?:قم|قومي) ب"), "قم بـ before a verb"), ("translationese", W("(?:^|\\s)تمت? [^.\u060c\u061b\u061f]{1,40} من قبل(?=\\s)"), "تم ... من قبل"), ("translationese", W("[\u0621-\u0652] بنجاح(?=$|[\\s.!])"), "بنجاح"), ("shaping", W("\u0640{2}"), "stretched letters")],
+    "fa": [("marks", W("[\u0621-\u064a\u0671-\u06d3]\\s?[,;?]"), ", ; or ? instead of ، ؛ ؟"), ("letters", W("[\u064a\u0649\u0643]"), "Arabic ي, ى or ك instead of ی or ک"), ("digits", W("[\u0660-\u0669]"), "Arabic digits instead of ۰ to ۹"),
+           ("halfspace", W("(?:^|\\s)ن?می (?=[\u0621-\u064a\u0671-\u06d3])|[\u0621-\u064a\u0671-\u06d3] (?:ها|های|هایی|ترین)(?=$|[\\s.\u060c\u061b\u061f!])"), "a full space inside of a word: the half space (U+200C) is missing"), ("halfspace", W("(?:^|\\s)ن?می(?:خواه|شو|توان|کن|باش)"), "می joined to its verb: the half space (U+200C) is missing"),
+           ("translationese", W("(?:^|\\s)توسط(?=\\s)"), "توسط"), ("translationese", W("می\u200c?باشد"), "می‌باشد"), ("translationese", W("با موفقیت"), "با موفقیت"), ("shaping", W("\u0640{2}"), "stretched letters")],
+    "ur": [("marks", W("[\u0621-\u064a\u0671-\u06d3]\\s?[,;?]|[\u0621-\u064a\u0671-\u06d3]\\.(?=\\s|$)"), ". , ; or ? instead of ۔ ، ؛ ؟"), ("letters", W("[\u064a\u0649\u0643\u0647]"), "Arabic ي, ى, ك or ه instead of ی, ک or ہ"), ("digits", W("[\u0660-\u0669]"), "digits of the Arabic set"),
+           ("address", W("(?:^|\\s)کرو(?=$|[\\s۔!])"), "کرو, the familiar command"), ("translationese", W("کامیابی سے"), "کامیابی سے"), ("shaping", W("\u0640{2}"), "stretched letters")],
+    "he": [("gender", W("[א-ת]/(?:י|ת|ה|ים|ות|נה)(?![א-ת])"), "two genders with a slash"), ("gender", W("(?<![א-ת])ש?אתה(?![א-ת])"), "אתה: the reader is taken for a man"), ("niqqud", W("(?:[\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c7][^\u05b0-\u05bd]{0,3}){4}"), "vowel signs in running text"),
+           ("prefix", W("(?<![א-ת\"״׳'])[בלמהוכש](?=[a-z])"), "a prefix right before Latin letters"), ("agreement", W("(?<![\\d.,:/-])1 [א-ת]{2,}(?:ים|ות)(?![א-ת])"), "a plural after 1"), ("translationese", W("על[ \u05be-]ידי"), "על ידי"), ("translationese", W("[א-ת] בהצלחה"), "בהצלחה")],
 }
 WORDS = {"zh-Hans": "軟體|資訊|預設|登入|網路|登陆|缺省|信箱", "zh-Hant": "软件|信息|默认|视频|登陸", "zh-TW": "軟件|默認|視頻|屏幕|打印|網絡", "en-GB": r"\b(?:color|favorite|center|canceled|canceling|gray|zip code)s?\b", "en-US": r"\b(?:colour|favourite|centre|behaviour|catalogue|postcode)s?\b", "pt-BR": r"\becrã\b|\bficheiros?\b|\butilizador|\btelemóvel\b|\bpalavra-passe\b", "pt-PT": r"\btela\b|\barquivos?\b|\busuári[oa]s?\b|\bcelular\b", "es-ES": r"\bcomputadora\b|\bcelular\b", "es-MX": r"\bordenador\b|\bmóvil\b|\bvosotros\b"}
 # forms of address and speech levels: more than one of them across the texts is a drift
 ADDRESS = {"de": {"du": r"\b(?:du|dich|dir|dein\w*)\b", "Sie": r"(?<!^)(?<![.!?] )\b(?:Sie|Ihnen|Ihr\w*)\b"}, "fr": {"tu": r"\b(?:tu|toi|ton|ta|tes)\b", "vous": r"\b(?:vous|votre|vos)\b"}, "es": {"tú": r"\b(?:tú|tu|tus|contigo)\b", "usted": r"\b(?:usted|ustedes|su cuenta)\b"}, "vi": {"bạn": r"\bbạn\b", "quý khách": r"\bquý khách\b"}, "id": {"Anda": r"\bAnda\b", "kamu": r"\bkamu\b"}, "zh": {"你": "你", "您": "您"},
            "ja": {"です/ます": "(?:です|ます|ません|ました)(?:。|$)", "だ/である": "(?:である|だ|だった)(?:。|$)"}, "ko": {"합니다": r"(?:니다|십시오)[.!?]?$", "해요": r"(?:해요|세요|어요|아요|예요|이에요)[.!?]?$"}, "nl": {"je": r"\b(?:je|jij|jouw|jou)\b", "u": r"\b(?:u|uw)\b"}, "ru": {"вы": r"(?<!\w)(?:вы|вас|вам|ваш\w*)(?!\w)", "ты": r"(?<!\w)(?:ты|тебя|тебе|тво[йяёеи]\w*)(?!\w)"}, "hi": {"आप": "(?:^|\\s)(?:आप|आपक[ाेी])(?=\\s|$)", "तुम": "(?:^|\\s)(?:तुम|तुम्हार[ाेी])(?=\\s|$)"}, "fi": {"sinä": r"\b(?:sinä|sinun|sinua|sinulle)\b", "te": r"\b(?:te|teidän|teitä|teille)\b"}, "it": {"tu": r"\b(?:tu|tuo|tua|tuoi|tue|ti)\b", "Lei": r"(?<!^)(?<![.!?] )\b(?:Lei|Suo|Sua|Suoi|Sue|Le)\b"}, "sl": {"vi": r"\b(?:vi|vas|vam|vaš\w*)\b", "ti": r"\b(?:tvoj\w*|tebi|tebe)\b"}, "hr": {"vi": r"\b(?:vi|vas|vam|vaš\w*)\b", "ti": r"\b(?:tvoj\w*|tebi|tebe)\b"}, "uz": {"siz": r"\b(?:siz|sizning|sizga)\b", "sen": r"\b(?:sen|sening|senga)\b"}, "pt": {"você": r"\bvocê\b", "tu": r"\b(?:tu|teu|tua|teus|tuas)\b"},
-           "ar": {}, "th": {"โปรด": "โปรด", "กรุณา": "กรุณา"}, "en": {"-ise, -our": r"\b\w+(?:ise|ised|ising|isation)\b|\bcolour|\bcentre\b", "-ize, -or": r"\b\w+(?:ize|ized|izing|ization)\b|\bcolor\b|\bcenter\b"}}
+           "ar": {}, "fa": {"شما": "(?:^|\\s)شما(?=$|[\\s.،؟])", "تو": "(?:^|\\s)تو(?=$|[\\s.،؟])"}, "ur": {"آپ": "(?:^|\\s)آپ(?=$|[\\s۔،؟])", "تم": "(?:^|\\s)(?:تم|تمہیں|تمہار[اےی])(?=$|[\\s۔،؟])"}, "he": {"שלך": "(?<![א-ת])(?:שלך|לך)(?![א-ת])", "שלכם": "(?<![א-ת])(?:שלכם|לכם)(?![א-ת])"}, "th": {"โปรด": "โปรด", "กรุณา": "กรุณา"}, "en": {"-ise, -our": r"\b\w+(?:ise|ised|ising|isation)\b|\bcolour|\bcentre\b", "-ize, -or": r"\b\w+(?:ize|ized|izing|ization)\b|\bcolor\b|\bcenter\b"}}
 SAME = r"\b(?:rise|wise|otherwise|exercise|advise|surprise|promise|size|prize|raise|noise|precise|advertise)\w*\b"
 
 
@@ -140,8 +148,10 @@ def look(text, locale, held=None):
         out.append((level("quotes"), "quotes", "“ ” instead of 「 」"))
     if lang == "uz" and script != "Cyrl" and re.search("[\u0400-\u04ff]", clean) or script == "Cyrl" and lang == "uz" and re.search("[a-z]{3}", clean):
         out.append(("RULE", "script", "letters of the other script"))
-    if lang == "ar" and re.search("[\u0660-\u0669]", clean) and re.search("[0-9]", clean):
-        out.append((level("digits"), "digits", "two sets of digits"))
+    if script == "Arab":
+        own = re.sub(r"[A-Za-z][\w.+-]*(?: \d[\d.]*)?", " ", clean)                    # a name, with its version: Bluetooth 5, H2O
+        if re.search("[\u0660-\u0669\u06f0-\u06f9]", own) and re.search("[0-9]", own):
+            out.append((level("digits"), "digits", "two sets of digits"))
     return out
 
 

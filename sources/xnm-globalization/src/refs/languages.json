@@ -702,22 +702,178 @@
     "text": "، ؛ ؟ instead of , ; ?"
    },
    {
-    "topic": "digits",
-    "level": "RULE",
-    "basis": "STANDARD",
-    "text": "One set of digits: 123 or ١٢٣, by region."
-   },
-   {
     "topic": "mixed",
     "level": "ADVICE",
     "basis": "STANDARD",
     "text": "Latin names, numbers with units and variables may jump: look at the picture, isolate variables."
    },
    {
+    "topic": "digits",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "One set of digits in a text: 123 or ١٢٣, by country (CLDR: Eastern in Saudi Arabia and Egypt, Western in the Emirates and Morocco); a version beside a Latin name keeps 123."
+   },
+   {
+    "topic": "space",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "No space before ، ؛ ؟, one after."
+   },
+   {
+    "topic": "letters",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Arabic ي and ك, not the Persian ی and ک that look alike."
+   },
+   {
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: تم + verbal noun in every sentence, قم بـ before a verb."
+    "text": "Signs of a translation: تم + verbal noun in every sentence, من قبل for \"by\", قم بـ before a verb, بنجاح for \"successfully\"."
+   }
+  ],
+  "fa": [
+   {
+    "topic": "address",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "شما with the plural verb, or no pronoun; one form in the product."
+   },
+   {
+    "topic": "letters",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "ی U+06CC and ک U+06A9, not the Arabic ي ى ك."
+   },
+   {
+    "topic": "digits",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "۰ to ۹ (U+06F0 to U+06F9), not the Arabic ٤٥٦; one set in a text; a version beside a Latin name may keep 123."
+   },
+   {
+    "topic": "halfspace",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "می, نمی and ها stand apart with the half space (U+200C): می‌شود, عکس‌ها; no full space."
+   },
+   {
+    "topic": "marks",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "، ؛ ؟ instead of , ; ? and « » as quotation marks."
+   },
+   {
+    "topic": "number",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "The noun stays singular after a number."
+   },
+   {
+    "topic": "calendar",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Dates in the Persian calendar; name the calendar where another is meant."
+   },
+   {
+    "topic": "mixed",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Latin names, signs and variables may jump: look at the picture, isolate variables."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: توسط for every \"by\", می‌باشد for است, با موفقیت for \"successfully\"."
+   }
+  ],
+  "he": [
+   {
+    "topic": "gender",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Wording without the gender of the reader: verbal noun on buttons (שמירה), infinitive in questions (למחוק?); plural before masculine; no בחר/י."
+   },
+   {
+    "topic": "agreement",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "States and numbers agree with their noun; branches one, two, other; שני and שתי before a noun."
+   },
+   {
+    "topic": "niqqud",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "No vowel signs in running text; full spelling after the rules of the Academy of 2017."
+   },
+   {
+    "topic": "prefix",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "ב ל מ ה ו ש כ take a hyphen before Latin letters, digits and variables."
+   },
+   {
+    "topic": "mixed",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Digits 0 to 9 run left to right; Latin names and variables may jump: look at the picture, isolate variables."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: על ידי for every \"by\", בהצלחה for \"successfully\", זה for \"this\" as subject."
+   }
+  ],
+  "ur": [
+   {
+    "topic": "address",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "آپ with the polite verb: کریں, not کرو."
+   },
+   {
+    "topic": "letters",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "ی ک ہ (U+06CC, U+06A9, U+06C1), not the Arabic ي ى ك ه."
+   },
+   {
+    "topic": "digits",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "0 to 9 in Pakistan; never the Arabic ٤٥٦; one set in a text."
+   },
+   {
+    "topic": "marks",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "۔ ، ؛ ؟ instead of . , ; ?"
+   },
+   {
+    "topic": "font",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Nastaliq needs much more space between lines; Naskh is the same text in another font."
+   },
+   {
+    "topic": "agreement",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Verbs, adjectives and کا کے کی follow gender and number of the noun, not of a variable."
+   },
+   {
+    "topic": "mixed",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Latin names and variables may jump: look at the picture, isolate variables."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: کے ذریعے for every \"by\", کامیابی سے for \"successfully\", یہ for \"this\" as subject."
    }
   ],
   "script:Arab": [

@@ -274,6 +274,7 @@ def _numbers(text, locale="en", conv=None):
 
 
 def _units(text):
+    text = re.sub("(?<=\\d) ?\u066a", "%", text)                                     # the Arabic percent sign is the same unit
     found = Counter(m.group(3) for m in UNIT_AFTER_NUM.finditer(text))
     found.update(m.group(1) for m in UNIT_AFTER_VAR.finditer(text))
     return found
