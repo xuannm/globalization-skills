@@ -11,6 +11,7 @@ Versions have three numbers: the last for corrections, the middle for new skills
 - **Questions first for a larger job:** `xnm-glob` and the skills behind it ask in one message for what is open (product and readers, languages and markets, which texts, what is fixed, what the result is), with choices to pick from, and wait for the answer. There is no limit to the number of questions. Being led is now the normal way for everything new or larger: they advise the way step by step, have it confirmed, and stop again where the next step rests on a choice. "Just translate it" skips the questions; a few texts, one file with its languages, and checks start at once, as before.
 - **Weekends corrected:** Bangladesh, the Maldives, Djibouti and Palestine rest on Friday and Saturday, government offices in Brunei on Friday and Sunday. The data took Saturday and Sunday from the CLDR, which has no entry of its own for them. Each correction names its source and stays when the data is renewed. Iran, Malaysia, Somalia and Uganda now carry a question, because the days differ by state or sources disagree.
 - **README:** how the assistant works, in one picture, and a case of a dialog that breaks in German, with the decisions and what people still have to confirm.
+- **A common name:** the libraries now carry the name XNM Design Intelligence. Repositories, plugins and commands keep their names.
 
 ## 1.1.0 (2026-12-30)
 

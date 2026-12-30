@@ -1,4 +1,8 @@
-# Globalization Skills
+# XNM Design Intelligence
+
+Expert design skills for your AI assistant. [Product Design Skills](https://github.com/xuannm/product-design-skills) · **Globalization Skills**
+
+## Globalization Skills
 
 Your AI assistant helps you take a product to other languages and markets: it translates files, checks translations, keeps your terms, finds what breaks on the screens and shows what is left before a launch. You say what you need, it chooses how.
 
