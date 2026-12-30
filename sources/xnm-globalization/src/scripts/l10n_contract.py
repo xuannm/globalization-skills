@@ -129,6 +129,16 @@ def check(data):
         out += ["%s, %s: the check did not run and is called %s" % (c["name"], c["locale"], c["state"]) for c in data["checks"] if c["method"] == "not run" and c["state"] != "not run"]
         ran = {c["locale"] for c in data["checks"] if c["state"] != "not run"}
         out += ["a finding for %s, but no check ran there" % x for x in sorted({f["locale"] for f in data["findings"]} - ran)]
+        ids = [f["finding_id"] for f in data["findings"] if f.get("finding_id")]
+        out += ["the finding_id %s stands twice" % i for i in sorted({i for i in ids if ids.count(i) > 1})]
+        for f in data["findings"]:
+            if f.get("confirmation") == "rejected" and not ((f.get("decided_by") or "").strip() and (f.get("decision_reason") or "").strip()):
+                out.append("%s, %s: rejected without the name of a person and a reason" % (f["string_id"], f["locale"]))
+        roots = {}
+        for f in data["findings"]:
+            if f.get("defect_id") and f.get("confirmation") != "rejected":
+                roots.setdefault(f["defect_id"], set()).add(f["category"] == "source")
+        out += ["the defect %s is laid on the source in one finding and not in another" % d for d in sorted(roots) if len(roots[d]) > 1]
     if not out and name == "localization-release":
         for x in data["locales"]:
             if x["translated"] + x["missing"] != x["strings"] or x["approved"] + x["ai_checked"] > x["translated"]:

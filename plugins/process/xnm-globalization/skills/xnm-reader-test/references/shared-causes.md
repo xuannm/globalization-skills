@@ -25,7 +25,7 @@ Read the source without the translations, as somebody who does not know the prod
 | None of these | the faults differ, or are all grammar | each language; if one instruction led all astray, the instruction | |
 
 ## Repair
-1. Write the cause and the place of the repair into `Cause` and `Repaired_In`. One sentence, with the words that show it.
+1. Write the cause and the place of the repair into `Cause` and `Repaired_In`. One sentence, with the words that show it. Give the cause a `Defect_ID` and write the same code into its findings: many findings, one defect.
 2. The owner of the source, term or design decides. An unclear source is a question, not something to be guessed in ten languages. Until then the text is `HOLD` in all of them, also where the translation happens to be right.
 3. After the repair every language is checked again, also those without a finding: they may have guessed right by luck, or wrong without anybody seeing it. The change goes through xnm-change-detection.
 4. A cause that comes back (three buttons without a role) is a lesson with `Locale = *` in `lessons.csv`: it concerns the context or the source, not a language.

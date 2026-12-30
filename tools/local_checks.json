@@ -151,6 +151,16 @@
   ],
   [
    "skills",
+   "Quality model of a project: what it can set, what it cannot, points, scopes, contested findings",
+   "sources/xnm-globalization/src/scripts/test_l10n_quality.py"
+  ],
+  [
+   "skills",
+   "From a misreading in a reader test to a blocked text, and what lifts it",
+   "sources/xnm-globalization/src/scripts/test_l10n_readers.py"
+  ],
+  [
+   "skills",
    "What stays untranslated, contradictions of policy and glossary",
    "sources/xnm-globalization/src/scripts/test_l10n_policy.py"
   ],

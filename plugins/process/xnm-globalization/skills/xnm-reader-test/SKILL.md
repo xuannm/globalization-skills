@@ -1,6 +1,6 @@
 ---
 name: xnm-reader-test
-description: "Prepare and read a comprehension test of translated texts with native readers: which texts, a script in their language to read, retell and act, open questions without yes or no, what counts as understood, where a misreading comes from. Use for do people in Thailand understand this warning, questions for five Korean readers, a script for a colleague who tests our German texts, here are the notes of the sessions. Not for judging a translation without readers (use xnm-translation-qa), finding out what people of a market expect (use xnm-market-culture), or planning a whole usability study with recruiting and tasks for the product."
+description: "Prepare and read a comprehension test of translated texts with native readers: which texts, a script in their language to read, retell and act, open questions without yes or no, what counts as understood, where a misreading comes from, and which texts it stops from going out. Use for do people in Thailand understand this warning, questions for five Korean readers, a script for a colleague who tests our German texts, here are the notes of the sessions. Not for judging a translation without readers (use xnm-translation-qa), finding out what people of a market expect (use xnm-market-culture), or planning a whole usability study with recruiting and tasks for the product."
 ---
 
 # Globalization · xnm-reader-test
@@ -25,17 +25,19 @@ Read `references/reader-test.md` first.
 1. Take the notes as they are. Do not fill gaps; what was not asked is `NOT_ASKED`.
 2. Compare each answer with what was fixed before. `RIGHT`, `PARTLY`, `WRONG`, `NOT_FOUND`.
 3. Find the kind: translation, source, term, layout, market, reader. The same stumble in two languages is `source` until shown otherwise.
-4. One `WRONG` on a text of Risk 1 stops this text. For the others two alike are a pattern.
-5. With fewer than ten readers write counts, "4 of 5", never percent.
+4. One `WRONG` on a text of Risk 1 makes it `BLOCKED` for this language and these words. For the others two alike are a pattern.
+5. **Hand the result over.** `python scripts/l10n_readers.py gate reader_test.csv translations.csv --context context.csv --out gate` sets the status and writes Blockers with owner, way back by kind, and what lifts it. The rules stand in references/reader-test.md, "From the result to the status". Fill `Version` with the words that were read; without it the present ones count as tested.
+6. With fewer than ten readers write counts, "4 of 5", never percent.
 
 ## Answer
-Preparing: the script, the sheet for right answers, the table, and what the person has to arrange. Results: texts that change first, each with the words of a reader; then what passed, for which language, version and readers; then what the test cannot say. New wording comes from xnm-translation and is tested again.
+Preparing: the script, the sheet for right answers, the table, and what the person has to arrange. Results: texts that are blocked first, with who has them now; then texts that change, each with the words of a reader; then what passed, for which language, version and readers; then what the test cannot say. New wording comes from xnm-translation and is tested again.
 
 ## Weak and strong
 | | Weak | Strong |
 |---|---|---|
 | Question | "Is the warning understandable?" | "You press the red button. What is there tomorrow, and what is not?" |
 | Result | "Readers liked version B" | "Version B: 4 of 5 said the photos stay on the phone. They do not. WRONG, translation: 'entfernen' read as 'remove from the list'" |
+| A stopped text | "One reader misread the warning, please have a look" | "BLOCKED, de-DE, r12: R3 read 'photos stay on the phone'. Translator, xnm-translation. Lifted by new words and a round of 5 readers, all RIGHT" |
 | Reach | "German is tested" | "Texts 1 to 8, version r12, de-DE, 5 readers of 30 to 60. Austria not tested" |
 | Small group | "80 % understood" | "4 of 5" |
 
@@ -55,9 +57,10 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/menu.md`: the list of functions with example prompts. Read when asked how to use this.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: required column names of every table. Read before reading or writing any file.
-- `references/reader-test.md`: testing texts with native readers: choice, script, questions, judging, gap test.
+- `references/reader-test.md`: testing texts with native readers: choice, script, questions, judging, what a result does to the status and what lifts a block, gap test.
 - `references/shared-causes.md`: one text wrong in several languages: deciding the cause and repairing it once.
 - `references/locales/`: one pack for each locale (ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, id-ID, it-IT, ja-JP, ko-KR, th-TH, ur-PK, vi-VN, zh-CN, zh-TW): address, wording by kind of text with good and weak examples, marks, numbers, signs of a translated text with before and after, what the scripts check. Read the pack of the language in hand and no other. `_template.md` explains the marks of the lines and serves for a new locale.
+- `scripts/l10n_readers.py` turns the results of a reader test into statuses, blockers and what lifts them.
 
 ---
 

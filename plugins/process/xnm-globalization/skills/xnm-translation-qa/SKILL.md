@@ -1,13 +1,13 @@
 ---
 name: xnm-translation-qa
-description: "Judge whether an existing translation means the same as its source and reads correctly, string by string; and find the one cause when a text goes wrong in several languages. Use for is this translation right, why is this string wrong in five languages, or as the checking steps of a batch. Not for testing with native readers (use xnm-reader-test), text that overflows (use xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (use xnm-consistency-checker) or producing translations (use xnm-translation)."
+description: "Judge whether an existing translation means the same as its source and reads correctly, string by string; find the one cause when a text goes wrong in several languages; and set up the quality model of a project (weights, limits by kind of text and language) and score a delivery with it. Use for is this translation right, why is this string wrong in five languages, how strict should we be, did this delivery pass, or as the checking steps of a batch. Not for testing with native readers (use xnm-reader-test), text that overflows (use xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (use xnm-consistency-checker) or producing translations (use xnm-translation)."
 ---
 
 # Globalization · xnm-translation-qa
 
 ## Modes
 
-This skill has four modes. Determine the mode from the attached files and say which mode is running.
+This skill has six modes: blind, review, a folder of a run, auditing, causes, quality model. Determine the mode from the attached files and say which mode is running.
 
 ## Blind mode (step 2 of references/handoff.md)
 - Triggered when only `blind.csv` with the two columns `Key, Target` is present.
@@ -57,6 +57,13 @@ Triggered by findings for two languages or more, or by "this string is wrong eve
 
 The script counts. It proves no cause: drafts of one model share their mistakes.
 
+## Quality model of a project
+Triggered by "how do we count faults", "be stricter with ...", "did this delivery pass", or a `quality-model.json`. Read references/quality-model.md.
+- **Set up or change:** `python scripts/l10n_quality.py start --like <model> --name "<project>" --out quality-model.json`, write in what the project wants (groups, kinds of its own, points, caps, rules, scopes by language, channel, role or risk), then `check` with the context and `show`. Say which numbers come from the user and which are a start. `decided_by` is filled by a person.
+- **Score:** `sample`, then the findings, then `score`. Report the gate and the result apart, each language by itself, with what was not read.
+- **Finding or defect:** a finding takes points only once the translator accepted it or a named person confirmed it. Give findings with one cause the same `Defect_ID`. Never confirm or withdraw one yourself.
+- An open Critical or Major stops a text whatever the score, confirmed or not. Never change the model to make a delivery pass: a new version, decided by a name, and everything counted again.
+
 ## The language itself
 `python scripts/l10n_language.py look translations.csv --project P` lists breaches of a rule (letters of another script, lost marks, two sets of digits) and signs of a translated text for eighteen languages and more, and texts that address people in another way than the rest. A RULE is a fault. ADVICE is only a place to read: say why it is wrong here, or leave it. `show <language>` prints what holds; `references/parameters.md` says how languages may be named.
 
@@ -67,6 +74,7 @@ The script counts. It proves no cause: drafts of one model share their mistakes.
 | Suggestion vs error | A stylistic preference recorded as Minor | "Suggestion: 'Réessayer' is more common than 'Essayer à nouveau'; both are correct. Not counted as an error." |
 | Using the back-translation | FAIL because the back-translation uses a different word | The target is compared with the source first; the back-translation only prompts a closer look |
 | Doubt on a Risk 1 string | PASS with a note "probably fine" | FAIL with the doubt stated, so that a person decides |
+| Score | "Quality 94, ready" | "de-DE, interface: PASS, 94 of 100 (needs 90), 120 of 600 texts read. Gate OPEN: 1 Major in 'btn.pay'. Model Shop 2, decided by the product owner" |
 | Unchecked locale rule | PASS for punctuation in a locale with no pack | "Punctuation: NOT_CHECKED (no locale pack)." |
 
 ## Ground rules
@@ -89,11 +97,14 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/handoff.md`: the four steps of a batch, separate sessions, how much is done, blind mode, the row-count gate.
 - `references/quality.md`: kinds of faults, severity, gates, the meaning element by element, quick, standard and high, what a picture shows.
+- `references/quality-model.md`: the quality model of a project: weights, points, limits, scopes by kind of text and language, sample, score, contested findings. Read before setting one up or scoring.
+- `references/quality-models.json`: seven models to start from, read by `l10n_quality.py`. A project copies one and changes the copy.
 - `references/lessons.md`: the learning loop from errors: collect recurring error patterns in `lessons.csv`, propose rules, wait for the user to accept.
 - `references/shared-causes.md`: one text wrong in several languages: deciding the cause and repairing it once.
 - `references/locales/`: one pack for each locale (ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, id-ID, it-IT, ja-JP, ko-KR, th-TH, ur-PK, vi-VN, zh-CN, zh-TW): address, wording by kind of text with good and weak examples, marks, numbers, signs of a translated text with before and after, what the scripts check. Read the pack of the language in hand and no other. `_template.md` explains the marks of the lines and serves for a new locale.
 - `references/parameters.md`: what a request can carry (languages in any form, project, check, output) and what is known about a language. Read at the start of a job.
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
+- `scripts/l10n_quality.py` keeps the quality model of a project, draws the sample, and scores a delivery by language and scope.
 - `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.
 - `scripts/l10n_signs.py` reads what a text says about its numbers (below, at most, from ... to, minus) in eighteen languages; `qa_check.py` uses it.
 - `scripts/l10n_language.py` shows what holds for a language and lists places that break a rule or sound translated.

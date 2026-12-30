@@ -20,25 +20,28 @@ description: "Report where a translation project stands before release. Use for 
 - A row whose `Target_Status` is `CHECKED` (a check ran in the same session as translation) is counted as `CHECKED`; it is never raised to `AI_CHECKED`.
 - Review old translations, missing locales, functional errors, visual/audio, variables, terminology and rechecks.
 - An unresolved Critical/Major blocks.
+- **Reader tests.** If the project has a `reader_test.csv`, run `python scripts/l10n_readers.py gate reader_test.csv translations.csv --context context.csv --out gate` before counting, and count from the tables it writes. One `WRONG` on a text of Risk 1 is `BLOCKED`, over an earlier `APPROVED`, until new words have passed a later round; new words not yet read are `PENDING_REVIEW` (references/reader-test.md, "From the result to the status"). Run it again before each release: a check that passes later does not lift what a reader stopped. With `l10n_state.py`, hand in `gate/checks.csv` with `checked`, last.
+- A text of Risk 1 that no reader has read blocks nothing. State the number.
+- **Quality score.** If the project has a `quality-model.json`, `scripts/l10n_quality.py score` gives one line for each language and scope (references/quality-model.md). Show gate and result side by side. A score opens no gate; a `FAIL` is a finding about the delivery for the person who decides, `UNDECIDED` waits for findings to be confirmed or withdrawn. An unconfirmed Critical or Major blocks like a confirmed one.
 - Distinguish a writer approving intent from a language expert approving wording, the feature owner and the release authority.
 
 ## Output
 
 Output Coverage, Blockers, ReviewQueue, ChangeLog and Approvals, and summarize the decisions that need a person. Do not conclude that anything is safe or legally compliant.
-When reporting on a whole project, merge Coverage, Blockers, ReviewQueue, Approvals, ChangeLog and the Translations tables of every batch into one workbook with `scripts/export_xlsx.py`, one sheet per table, plus a first sheet `Summary` giving counts by status, locale and risk level. Use Python to merge and count; do not copy by hand.
+When reporting on a whole project, merge Coverage, Blockers, ReviewQueue, Quality, Approvals, ChangeLog and the Translations tables of every batch into one workbook with `scripts/export_xlsx.py`, one sheet per table, plus a first sheet `Summary` giving counts by status, locale and risk level. Use Python to merge and count; do not copy by hand.
 
 ## Files for developers
 `python scripts/l10n_files.py package <their file> translations.csv --locales all --project P --out delivery --statuses APPROVED` writes one file for each language with a report of what is missing, blocked or broken. Never write blocked or unchecked texts in silence. With a record: `scripts/l10n_state.py release state.db --locale de-DE`. Forms and limits: references/delivery.md.
 
 ## For another team
-- A report that goes to another tool or library is a file of the contract `localization-release/1`, checked with `scripts/l10n_contract.py check`. The field `decided_by` stays empty until a person fills it in.
+- A report that goes to another tool or library is a file of the contract `localization-release/1`, checked with `scripts/l10n_contract.py check`. The field `decided_by` stays empty until a person fills it in. A text that readers stopped counts under `open_critical` and stands in `decisions_needed`.
 - Count each language by itself. One figure over all languages hides the one that is not ready.
 - An accepted translation says nothing about the rules of a field, such as safety or law. Strings with `domain_context` go back to whoever owns the field.
 
 ## By market
 A market is ready in parts: language, terms, formats, culture, look, technology, field. Table with evidence for each: `scripts/l10n_locale.py matrix`, references/globalization-readiness.md. What nobody showed is "not shown", never "done".
 
-For people who decide, from closed runs: `scripts/l10n_report.py make` writes results, faults, comparison, readiness and terms as five workbooks. A language is READY only if all gates of the chosen level are passed; a gate nobody went through says `NOT_RUN`.
+For people who decide, from closed runs: `scripts/l10n_report.py make` writes results, faults, comparison, readiness and terms as five workbooks. A language is READY only if all gates of the chosen level are passed; a gate nobody went through says `NOT_RUN`. With `--readers reader_test.csv` a text a reader stopped makes its language NOT READY at every level.
 
 ## What to state separately
 
@@ -64,11 +67,16 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: required column names of every table. Read before reading or writing any file.
 - `references/demo.md`: a rehearsal with known answers, used only when the user says run demo.
+- `references/reader-test.md`: testing texts with native readers: choice, script, questions, judging, what a result does to the status and what lifts a block, gap test.
+- `references/quality-model.md`: the quality model of a project: weights, points, limits, scopes by kind of text and language, sample, score, contested findings. Read before setting one up or scoring.
+- `references/quality-models.json`: seven models to start from, read by `l10n_quality.py`. A project copies one and changes the copy.
 - `references/globalization-readiness.md`: languages and markets: the basis of a statement, adding a language, states of a profile, questions for a market, readiness.
 - `references/contracts/`: the eight formats for files between teams, as JSON Schema.
 - `references/parameters.md`: what a request can carry (languages in any form, project, check, output) and what is known about a language. Read at the start of a job.
 - `references/delivery.md`: what stays untranslated, texts that belong together, files for developers, what a change reaches, large jobs.
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
+- `scripts/l10n_readers.py` turns the results of a reader test into statuses, blockers and what lifts them.
+- `scripts/l10n_quality.py` keeps the quality model of a project, draws the sample, and scores a delivery by language and scope.
 - `scripts/export_xlsx.py` merges the CSV tables into one Excel file.
 - `scripts/l10n_contract.py` checks files between teams and turns them into tables and back.
 - `scripts/l10n_project.py` keeps the languages of a project and lists what is left to do for each.

@@ -208,6 +208,13 @@ case("another project's result", "the project is another one" in lc.compare(REQ,
 REPORT = {"contract": "translation-qa-report/1", "project_id": "garden", "checks": [{"name": "review", "locale": "vi-VN", "method": "not run", "state": "not run", "strings": 0}], "findings": []}
 case("a check that did not run is not passed", any("did not run" in x for x in lc.check(dict(REPORT, checks=[dict(REPORT["checks"][0], state="passed")]))[0]) and lc.check(REPORT)[0] == [])
 case("a finding where nobody looked", any("no check ran" in x for x in lc.check(dict(REPORT, findings=[{"string_id": "a", "locale": "vi-VN", "severity": "Minor", "category": "style", "evidence": "x"}]))[0]))
+ran = dict(REPORT, checks=[dict(REPORT["checks"][0], method="person", state="passed", strings=1)])
+found = lambda **more: dict({"string_id": "a", "locale": "vi-VN", "severity": "Minor", "category": "style", "evidence": "x"}, **more)
+said = lambda *fs: " ".join(lc.check(dict(ran, findings=list(fs)))[0])
+case("a report without the new fields of a finding is still read", said(found()) == "")
+case("a finding can be a confirmed defect", said(found(finding_id="F1", confirmation="confirmed", decided_by="Invented Person", defect_id="D1"), found(finding_id="F2", defect_id="D1")) == "")
+case("rejected needs a name and a reason", "without the name" in said(found(confirmation="rejected")) and "without the name" in said(found(confirmation="rejected", decided_by="Invented Person")))
+case("one code for one finding, one cause for one defect", "stands twice" in said(found(finding_id="F1"), found(finding_id="F1")) and "laid on the source" in said(found(defect_id="D1"), found(defect_id="D1", category="source")))
 case("numbers of a release that do not add up", lc.check({"contract": "localization-release/1", "project_id": "g", "locales": [{"locale": "vi", "strings": 3, "translated": 3, "missing": 1, "ai_checked": 0, "approved": 0, "open_critical": 0, "open_major": 0}]})[0] != [])
 
 NEST = {"settings": {"title": "Settings", "v1.0": {"note": "New"}}, "tabs": ["Home", "More"], "max": 3}

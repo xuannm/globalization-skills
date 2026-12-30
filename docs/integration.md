@@ -11,7 +11,7 @@ A request is a file. Whoever writes it does not need this library, and this libr
 | [locale-profile/1](../contracts/locale-profile.schema.json) | rules for one language in one project |
 | [terminology/1](../contracts/terminology.schema.json) | terms by concept, language and use |
 | [translation-memory/1](../contracts/translation-memory.schema.json) | earlier translations of one project |
-| [translation-qa-report/1](../contracts/translation-qa-report.schema.json) | findings, and which checks really ran |
+| [translation-qa-report/1](../contracts/translation-qa-report.schema.json) | findings, which of them are confirmed defects, and which checks really ran |
 | [localization-release/1](../contracts/localization-release.schema.json) | where each language stands |
 
 - The number changes only when readers would break. A reader refuses a number it does not know.

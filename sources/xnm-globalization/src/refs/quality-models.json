@@ -1,0 +1,68 @@
+{
+ "about": "Models to start from, copied into a project by `l10n_quality.py start`. Only the points, the unit and the limit of \"even\" have a public source: the default severity multipliers 0, 1, 5, 25, equal weights, a reference of 1,000 words and the example of 10 points for it in https://arxiv.org/html/2405.16969v1 (read December 2026). Every other number is an assumption to be calibrated on deliveries the project has already judged. Nothing here claims conformity with a published scheme.",
+ "models": {
+  "even": {
+   "for": "running text, or a first measurement without wishes of its own",
+   "unit": "words", "per": 1000, "limit": 10, "pass_mark": 90, "least": 300,
+   "points": {"Critical": 25, "Major": 5, "Minor": 1},
+   "caps": {}, "categories": {}
+  },
+  "interface": {
+   "for": "short texts on screens: buttons, labels, messages",
+   "unit": "texts", "per": 100, "limit": 15, "pass_mark": 90, "least": 100,
+   "points": {"Critical": 25, "Major": 5, "Minor": 1},
+   "caps": {},
+   "categories": {"interface": {"weight": 1.5}, "terminology": {"weight": 1.5, "kinds": {"inconsistent": {"weight": 1.5}}}, "technical": {"weight": 1.5}, "style": {"weight": 0.5}},
+   "rules": [
+    {"name": "a button that names another action", "category": "interface/action", "at_least": "Major", "why": "people press it for something else"},
+    {"name": "a broken variable", "category": "technical/placeholder", "at_least": "Major", "why": "the text shows a wrong value or none"}
+   ],
+   "scopes": [
+    {"name": "Risk 1", "where": {"Risk": ["1"]}, "limit": 5, "caps": {"Major": 0}, "read": "all"}
+   ]
+  },
+  "help": {
+   "for": "help pages, manuals, articles",
+   "unit": "words", "per": 1000, "limit": 10, "pass_mark": 90, "least": 500,
+   "points": {"Critical": 25, "Major": 5, "Minor": 1},
+   "caps": {},
+   "categories": {"terminology": {"weight": 1.5}, "fluency": {"weight": 1}, "style": {"weight": 0.5, "kinds": {"unclear": {"weight": 2}}}}
+  },
+  "marketing": {
+   "for": "campaigns, landing pages, store listings: how it sounds counts as much as what it says",
+   "unit": "words", "per": 1000, "limit": 15, "pass_mark": 90, "least": 300,
+   "points": {"Critical": 25, "Major": 5, "Minor": 1},
+   "caps": {},
+   "categories": {"style": {"weight": 2}, "fluency": {"weight": 1.5}, "locale": {"weight": 1.5, "kinds": {"culture": {"weight": 1.5}}}}
+  },
+  "legal": {
+   "for": "terms, consent, contracts, prices",
+   "unit": "words", "per": 1000, "limit": 5, "pass_mark": 90, "least": 500,
+   "points": {"Critical": 25, "Major": 10, "Minor": 1},
+   "caps": {"Major": 0},
+   "categories": {"accuracy": {"weight": 2}, "terminology": {"weight": 2}, "domain": {"weight": 2}, "style": {"weight": 0.25}},
+   "rules": [
+    {"name": "a changed condition or duty", "category": "accuracy/condition", "at_least": "Critical", "why": "somebody is bound to something else"},
+    {"name": "a wrong amount or date", "category": "locale/number", "at_least": "Major", "why": "the text promises something else"}
+   ]
+  },
+  "warnings": {
+   "for": "warnings, safety, commands with consequences: every text is read",
+   "unit": "texts", "per": 100, "limit": 5, "pass_mark": 90, "least": 30, "read": "all",
+   "points": {"Critical": 25, "Major": 10, "Minor": 1},
+   "caps": {"Major": 0},
+   "categories": {"accuracy": {"weight": 2}, "domain": {"weight": 2}, "style": {"weight": 0.25}},
+   "rules": [
+    {"name": "a lost or turned negation", "category": "accuracy/negation", "at_least": "Critical", "why": "people do what the text forbids"},
+    {"name": "a lost condition", "category": "accuracy/condition", "at_least": "Critical", "why": "people act at the wrong moment"}
+   ]
+  },
+  "voice": {
+   "for": "spoken prompts and answers: heard once, not read again",
+   "unit": "texts", "per": 100, "limit": 15, "pass_mark": 90, "least": 50,
+   "points": {"Critical": 25, "Major": 5, "Minor": 1},
+   "caps": {},
+   "categories": {"fluency": {"weight": 2, "kinds": {"punctuation": {"weight": 0.25}, "spelling": {"weight": 0.5}, "hard-to-hear": {"weight": 1.5, "means": "sounds like another word, or cannot be followed when it is heard once"}}}, "style": {"weight": 1, "kinds": {"verbose": {"weight": 2}}}}
+  }
+ }
+}

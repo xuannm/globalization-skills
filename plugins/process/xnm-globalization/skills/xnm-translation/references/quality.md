@@ -15,7 +15,7 @@ Used by the sessions that check, and by `scripts/l10n_rounds.py`. The groups fol
 | domain | technical meaning, state, urgency, who is responsible, direction, what the system can do |
 | source | the original itself is wrong: goes to its owner, not into the translation |
 
-A project may add kinds and severity rules, never lower a Critical.
+A project may add kinds, weights and severity rules in its quality model (references/quality-model.md), never lower a Critical.
 
 ## Severity
 | | Is | For example |
@@ -26,7 +26,7 @@ A project may add kinds and severity rules, never lower a Critical.
 | **Preference** | another good wording | counts as nothing |
 
 ## Gates
-A text is not `AI_CHECKED` with: an open Critical or Major, a broken variable, something required that is missing, a locked term that was not kept without a decision, reviewers who disagree on the meaning. An average never outweighs one of these. How many Minor are too many is set by the project (`minor_per_100` in `limits.json`).
+A text is not `AI_CHECKED` with: an open Critical or Major, a broken variable, something required that is missing, a locked term that was not kept without a decision, reviewers who disagree on the meaning. An average never outweighs one of these. How many Minor are too many is set by the project (`minor_per_100` in `limits.json`; points, weights and limits by kind of text and language: references/quality-model.md). A score never opens a gate.
 
 A locked term that contradicts what the text means here: neither is forced. Both go to the owner of the term.
 

@@ -20,6 +20,10 @@ LOOK_AT = (                                                                     
 )
 
 
+GROUP = {"accuracy": "meaning", "fluency": "grammar", "interface": "role", "domain": "urgency", "technical": "variable", "locale": "format"}      # groups of quality.md, written group/kind
+KIND = {"interface/overflow": "fit", "locale/culture": "culture"}
+
+
 def rows(path):
     with open(path, encoding="utf-8-sig", newline="") as f:
         return [{k: (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(f)]
@@ -28,10 +32,11 @@ def rows(path):
 def kinds(r):
     """What went wrong in a row: categories of a reader and checks of the script; empty when nothing did."""
     out = []
-    if r.get("Severity", "").lower() == "suggestion" or r.get("Verdict", "").upper() == "PASS":
+    if r.get("Severity", "").lower() in ("suggestion", "preference") or r.get("Decision", "").lower() == "withdrawn" or r.get("Verdict", "").upper() == "PASS":
         reader = ""
     else:
-        reader = r.get("Category", "").lower()
+        reader = r.get("Category", "").lower().replace(": ", "/")
+        reader = KIND.get(reader) or GROUP.get(reader.split("/")[0], reader.split("/")[0])
     if reader:
         out.append(reader)
     if r.get("Check") and r.get("Result", "").upper().startswith("FAIL"):
@@ -81,11 +86,11 @@ def causes(found, least=2, texts=None, looked=None):
         else:
             place, ask = "unclear", "Different faults in one text: read the source as somebody who does not know the product."
         out.append({"Key": key, "Languages_With_Fault": len(langs), "Languages_Looked_At": len({language(x) for x in looked.get(key, ())}) if looked and looked.get(key) else "", "Locales": ", ".join(sorted(locs)),
-                    "Faults": ", ".join("%s %d" % x for x in sorted(count.items(), key=lambda x: (-x[1], x[0]))), "Look_At": place, "Ask": ask, "Source_Text": (texts or {}).get(key, ""), "Cause": "", "Repaired_In": ""})
+                    "Faults": ", ".join("%s %d" % x for x in sorted(count.items(), key=lambda x: (-x[1], x[0]))), "Look_At": place, "Ask": ask, "Source_Text": (texts or {}).get(key, ""), "Cause": "", "Repaired_In": "", "Defect_ID": ""})
     return sorted(out, key=lambda r: (-r["Languages_With_Fault"], r["Key"]))
 
 
-HEADS = ["Key", "Source_Text", "Languages_With_Fault", "Languages_Looked_At", "Locales", "Faults", "Look_At", "Ask", "Cause", "Repaired_In"]
+HEADS = ["Key", "Source_Text", "Languages_With_Fault", "Languages_Looked_At", "Locales", "Faults", "Look_At", "Ask", "Cause", "Repaired_In", "Defect_ID"]
 
 
 def main(argv=None):
@@ -119,6 +124,8 @@ def main(argv=None):
             if key and r.get("Locale"):
                 looked[key].add(r["Locale"])
         out = causes(found, least, texts, looked)
+        for r in out:                                                    # a code people gave already; none is made up here
+            r["Defect_ID"] = " | ".join(sorted({f["Defect_ID"] for f in findings if f.get("Defect_ID") and f.get("Key") == r["Key"] and f.get("Decision", "").lower() != "withdrawn"}))
         if "out" in take:
             with open(pathlib.Path(take["out"]), "w", encoding="utf-8-sig", newline="") as f:
                 w = csv.DictWriter(f, fieldnames=HEADS)
