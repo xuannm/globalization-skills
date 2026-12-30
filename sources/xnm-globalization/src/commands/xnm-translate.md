@@ -12,4 +12,6 @@ A few harmless strings: use the skill `xnm-translation`, short route. A file, se
 3. Say which checks ran, in which session, and which did not. Never call a check independent that ran in this session.
 4. Show open decisions apart, each with the question and who can answer it.
 
+Close with one next step, as a sentence the user can send back, for example "Check these translations against the design."
+
 Reply in the user's language. Never overwrite the original file.

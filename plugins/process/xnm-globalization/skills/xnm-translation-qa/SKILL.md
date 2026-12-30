@@ -1,6 +1,7 @@
 ---
 name: xnm-translation-qa
 description: "Judge whether an existing translation means the same as its source and reads correctly, string by string; find the one cause when a text goes wrong in several languages; and set up the quality model of a project (weights, limits by kind of text and language) and score a delivery with it. Use for is this translation right, why is this string wrong in five languages, how strict should we be, did this delivery pass, or as the checking steps of a batch. Not for testing with native readers (use xnm-reader-test), text that overflows (use xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (use xnm-consistency-checker) or producing translations (use xnm-translation)."
+user-invocable: false
 ---
 
 # Globalization · xnm-translation-qa
@@ -86,6 +87,7 @@ Triggered by "how do we count faults", "be stricter with ...", "did this deliver
 - Figma: read structure through MCP only. No screenshots or image exports, unless the user attaches an image and says it may be used.
 - Industry: take it from the request (`--fintech`, `Industry: health`, or the product described). If a pack skill named `xnm-<industry>-pack` is available, read its `xnm-translation-check.md` and `xnm-ux-writing.md` where they exist and apply them on top; if not, say that no industry pack was applied. Topic packs such as `--privacy` or `--legal` work the same way and can be combined with an industry pack.
 - Asked how to use this: read `references/menu.md`. Unsure of the next step: point to xnm-glob.
+- After a result, close with one next step in one line, as a sentence the user can send back. None when they asked for the bare result or nothing sensible is left, never a list, and never a skill name they would have to learn.
 
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass.

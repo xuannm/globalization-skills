@@ -1,6 +1,7 @@
 ---
 name: xnm-i18n-engineering
 description: "Build or repair the code of an app, website, server or device so that it carries many languages: how to fix fixed texts, plurals, formats, sorting, time zones and right to left on the web, Android, Apple, Flutter, Qt and the server, with code before and after; keys, fallback, choice of language, loading, addresses and hreflang; checks with every change in CI. Use for 'set up i18n in our React app', 'fix these hard coded strings', 'how do I write plurals in Flutter', 'which language does the user get', 'stop new hard coded text in pull requests', 'names sort wrongly', 'the date is one day off'. Not for only finding what is wrong, without repair (use xnm-i18n-readiness), layout and design of screens (use xnm-global-ui), translating the texts (use xnm-translation) or what is left before a market opens (use xnm-market-launch)."
+user-invocable: false
 ---
 
 # Globalization · xnm-i18n-engineering
@@ -87,6 +88,7 @@ First what works now and what does not. Then the changes: cause, place, before a
 - Figma: read structure through MCP only. No screenshots or image exports, unless the user attaches an image and says it may be used.
 - Industry: take it from the request (`--fintech`, `Industry: health`, or the product described). If a pack skill named `xnm-<industry>-pack` is available, read its `xnm-translation-check.md` and `xnm-ux-writing.md` where they exist and apply them on top; if not, say that no industry pack was applied. Topic packs such as `--privacy` or `--legal` work the same way and can be combined with an industry pack.
 - Asked how to use this: read `references/menu.md`. Unsure of the next step: point to xnm-glob.
+- After a result, close with one next step in one line, as a sentence the user can send back. None when they asked for the bare result or nothing sensible is left, never a list, and never a skill name they would have to learn.
 
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass.

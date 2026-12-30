@@ -1,6 +1,7 @@
 ---
 name: xnm-i18n-readiness
 description: "Find what stands in the way of other languages and markets, before or beside the translation: texts fixed in the code, sentences put together, plurals by hand, broken letters, right to left, fixed formats, sorting, days, page language; a list of findings; and prepare what is known about a new language. Use for is our app ready for German, check the code for translation, which texts are hard coded, make a test language. Not for repairing the code, architecture or checks in CI (use xnm-i18n-engineering), whether a translation is right (use xnm-translation-qa), whether text fits on a screen (use xnm-visual-qa), rules for designing screens (use xnm-global-ui), what is left before a market opens (use xnm-market-launch) or the release of finished translations (use xnm-release-readiness)."
+user-invocable: false
 ---
 
 ## Two questions, kept apart

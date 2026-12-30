@@ -1,6 +1,7 @@
 ---
 name: xnm-market-profile
 description: "Choose the markets of a product and see what holds in each: any country of the world, a ready group such as the European Union or Southeast Asia, or markets and groups of your own; languages, currency, units, week, clock, digits, and rules the team adds. Compares markets side by side. Use for we sell in these countries, add India, set up our own region, what is different in Saudi Arabia, change a rule for one market. Not for what people there expect (use xnm-market-culture), what is still to do before a market opens (use xnm-market-launch), languages and their open translations (use xnm-localization-project), or the design of screens (use xnm-global-ui)."
+user-invocable: false
 ---
 
 # Globalization · xnm-market-profile
@@ -48,6 +49,7 @@ The markets that are in, what differs between them and matters for this request,
 - Figma: read structure through MCP only. No screenshots or image exports, unless the user attaches an image and says it may be used.
 - Industry: take it from the request (`--fintech`, `Industry: health`, or the product described). If a pack skill named `xnm-<industry>-pack` is available, read its `xnm-translation-check.md` and `xnm-ux-writing.md` where they exist and apply them on top; if not, say that no industry pack was applied. Topic packs such as `--privacy` or `--legal` work the same way and can be combined with an industry pack.
 - Asked how to use this: read `references/menu.md`. Unsure of the next step: point to xnm-glob.
+- After a result, close with one next step in one line, as a sentence the user can send back. None when they asked for the bare result or nothing sensible is left, never a list, and never a skill name they would have to learn.
 
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass.

@@ -1,6 +1,7 @@
 ---
 name: xnm-market-launch
 description: "Show what is left before a product, app or service opens in each market: language, formats, screens, names, store listing, accounts, payment, privacy, accessibility, services, support, with proof for each and the person who has to decide. Checks the texts of an app store listing for length and missing languages. Use for what is missing before we launch in India, status for all our markets, is the app listing ready in every language, launch checklist for our own region. Not for choosing or comparing markets (use xnm-market-profile), the state of the translations alone (use xnm-release-readiness), or faults in the code (use xnm-i18n-readiness)."
+user-invocable: false
 ---
 
 ## What it can say

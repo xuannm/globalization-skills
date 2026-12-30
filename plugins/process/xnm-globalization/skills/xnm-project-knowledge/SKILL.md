@@ -1,6 +1,7 @@
 ---
 name: xnm-project-knowledge
 description: "Work with the language knowledge a team keeps in its own Excel, CSV or JSON files: read an existing dictionary with any column names, make a workbook for terms, brand voice, languages, markets or translation memory, find entries that contradict each other, switch to another project, write approved or draft changes back safely, and see what a change touches. Use for read my glossary first, make me an Excel file for our brand voice, put these terms into my file, which texts does this change affect. Not for deciding which term is right (use xnm-terminology-manager), the list of languages and their open work (use xnm-localization-project) or translating (use xnm-translation)."
+user-invocable: false
 ---
 
 # Globalization · xnm-project-knowledge
@@ -57,6 +58,7 @@ What was understood or changed, in one or two lines, then what needs a decision.
 - Figma: read structure through MCP only. No screenshots or image exports, unless the user attaches an image and says it may be used.
 - Industry: take it from the request (`--fintech`, `Industry: health`, or the product described). If a pack skill named `xnm-<industry>-pack` is available, read its `xnm-translation-check.md` and `xnm-ux-writing.md` where they exist and apply them on top; if not, say that no industry pack was applied. Topic packs such as `--privacy` or `--legal` work the same way and can be combined with an industry pack.
 - Asked how to use this: read `references/menu.md`. Unsure of the next step: point to xnm-glob.
+- After a result, close with one next step in one line, as a sentence the user can send back. None when they asked for the bare result or nothing sensible is left, never a list, and never a skill name they would have to learn.
 
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass.

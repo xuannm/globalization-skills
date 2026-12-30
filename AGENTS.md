@@ -24,6 +24,7 @@ This repository is a library of globalization skills: markets, screens for many 
 - **Tests:** a fault gets a case in `src/scripts/test_qa.py` or `test_l10n.py` first. All material is invented.
 - **Results** of a run are stored as they came, also bad ones, and never rewritten.
 - **A skill** says in its description what it does, when to use it, and "Not for … (use …)". Two requests in `evals/ask/`, one of which must not lead to it, with the outcome written before a run.
+- **The menu** of Claude Code lists only `xnm-glob` and the commands: every other skill has `user-invocable: false` in `src/skills/`. A command is a short way in by task, ends with one next step, and stands in `docs/quick-guide.md`.
 - **Versions** only with `tools/set_version.py`, when the author asks for a release. A push publishes nothing.
 - Work goes on branches with small commits; no force-push. All content is in English, apart from guidance and test material for a language and lines that start with `**Vietnamese:**`.
 

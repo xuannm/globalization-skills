@@ -1,6 +1,7 @@
 ---
 name: xnm-translation
 description: "Produce translations. Use when translations do not exist yet or the source changed. Not for judging a translation that already exists (use xnm-translation-qa), checking a translation spreadsheet against Figma (use xnm-translation-check), changing the languages of a project (use xnm-localization-project), or whether text fits its container (use xnm-visual-qa)."
+user-invocable: false
 ---
 
 ## Purpose

@@ -31,6 +31,7 @@ The one name to remember for languages and markets. Somebody types `xnm-glob`, w
 | A clear task | Start with the skill that owns it. No menu, no plan, no question that the material answers |
 | Files without a request, "where am I", "what next" | "Where a project stands" below |
 | Several wishes | In the order in which one feeds the next; one answer; name what was not done |
+| A skill of this library called by name | Load that skill with the material. Its name needs no slash: only this entry and the commands stand in the menu of Claude Code |
 | Something missing | Look first into the files, the project folder and this conversation. Then one question, and only when the answer changes the result: mostly the target language |
 
 Any language, mixed languages, missing accents and typing mistakes are fine. `Dich file nay sang tieng Duc` is a clear task.
@@ -62,7 +63,18 @@ Any language, mixed languages, missing accents and typing mistakes are fine. `Di
 | How far the process can be trusted | `xnm-pipeline-eval` |
 | Where the texts stand and what they mean; whether the source is clear enough to translate | `xnm-context-builder` |
 
-Read the project's glossary, voice and languages before translating when they exist; which files count stands in `xnm-project-knowledge`. Markets, languages, terms and voice belong to the project and are never taken from another one, nor from an example in this library. What a request can carry (to, from, project, check, output): `references/parameters.md`.
+Read the project's glossary, voice and languages before translating when they exist; which files count stands in `xnm-project-knowledge`. Close a result with one next step, as a sentence the user can send back. The usual ones:
+
+| Just done | Next |
+|---|---|
+| Markets compared | What has to change on the screens |
+| Screens or code prepared | Terms, then the translation |
+| Terms settled | The translation |
+| Translated | The check against source and design |
+| Checked | The repair of what was found, then a test with native readers for texts with consequences |
+| Everything checked | What is left before the launch |
+
+None when the user asked for the bare result, or nothing sensible is left. Markets, languages, terms and voice belong to the project and are never taken from another one, nor from an example in this library. What a request can carry (to, from, project, check, output): `references/parameters.md`.
 
 ## The menu
 1. Translate texts or a file
@@ -132,6 +144,7 @@ If the user has stated the task clearly and has all the inputs, stop navigating:
 - Figma: read structure through MCP only. No screenshots or image exports, unless the user attaches an image and says it may be used.
 - Industry: take it from the request (`--fintech`, `Industry: health`, or the product described). If a pack skill named `xnm-<industry>-pack` is available, read its `xnm-translation-check.md` and `xnm-ux-writing.md` where they exist and apply them on top; if not, say that no industry pack was applied. Topic packs such as `--privacy` or `--legal` work the same way and can be combined with an industry pack.
 - Asked how to use this: read `references/menu.md`. Unsure of the next step: point to xnm-glob.
+- After a result, close with one next step in one line, as a sentence the user can send back. None when they asked for the bare result or nothing sensible is left, never a list, and never a skill name they would have to learn.
 
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass.

@@ -39,8 +39,12 @@ Short ways to start a skill by goal. In Claude Code, type the command and add yo
 
 | Command | What it does |
 | --- | --- |
+| `/xnm-globalization:xnm-before-launch` | Show what is left before a language or a market goes live. |
 | `/xnm-globalization:xnm-check-translations` | Check translated interface texts against the source and the design. |
+| `/xnm-globalization:xnm-compare-markets` | Compare countries: what differs for your product, and what people there expect. |
 | `/xnm-globalization:xnm-loc` | Earlier name of xnm-glob, kept so that old habits and notes still work. |
+| `/xnm-globalization:xnm-prepare-screens` | Check screens or code before translation: what breaks in other languages. |
+| `/xnm-globalization:xnm-set-up-terms` | Set up or clean the glossary and brand voice, also from your own Excel file. |
 | `/xnm-globalization:xnm-translate` | Translate texts into one or more languages, with checks. |
 
 ---

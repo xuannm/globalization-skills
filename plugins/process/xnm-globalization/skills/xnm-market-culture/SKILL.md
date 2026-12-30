@@ -1,6 +1,7 @@
 ---
 name: xnm-market-culture
 description: "Find out what people of a market may expect from a product, topic by topic: formality, signs of trust, how much information at once, symbols and colours, people in pictures, ways to pay, directness. Gives questions, evidence and small tests, never a verdict about a people. Use for how do people in Japan judge whether a shop can be trusted, is this picture right for the Gulf, what should we find out about our users in Brazil, check this cultural claim. Not for official facts such as currency or week (use xnm-market-profile), deciding what to change on a screen or a design brief for a market (use xnm-global-ui), or testing translated texts with readers (use xnm-reader-test)."
+user-invocable: false
 ---
 
 # Globalization · xnm-market-culture
@@ -45,6 +46,7 @@ Describe what is seen. Name what could be read in another way, as a question. Tw
 - Figma: read structure through MCP only. No screenshots or image exports, unless the user attaches an image and says it may be used.
 - Industry: take it from the request (`--fintech`, `Industry: health`, or the product described). If a pack skill named `xnm-<industry>-pack` is available, read its `xnm-translation-check.md` and `xnm-ux-writing.md` where they exist and apply them on top; if not, say that no industry pack was applied. Topic packs such as `--privacy` or `--legal` work the same way and can be combined with an industry pack.
 - Asked how to use this: read `references/menu.md`. Unsure of the next step: point to xnm-glob.
+- After a result, close with one next step in one line, as a sentence the user can send back. None when they asked for the bare result or nothing sensible is left, never a list, and never a skill name they would have to learn.
 
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass.

@@ -1,6 +1,7 @@
 ---
 name: xnm-i18n-engineering
 description: "Build or repair the code of an app, website, server or device so that it carries many languages: how to fix fixed texts, plurals, formats, sorting, time zones and right to left on the web, Android, Apple, Flutter, Qt and the server, with code before and after; keys, fallback, choice of language, loading, addresses and hreflang; checks with every change in CI. Use for 'set up i18n in our React app', 'fix these hard coded strings', 'how do I write plurals in Flutter', 'which language does the user get', 'stop new hard coded text in pull requests', 'names sort wrongly', 'the date is one day off'. Not for only finding what is wrong, without repair (use xnm-i18n-readiness), layout and design of screens (use xnm-global-ui), translating the texts (use xnm-translation) or what is left before a market opens (use xnm-market-launch)."
+user-invocable: false
 ---
 
 ## Purpose

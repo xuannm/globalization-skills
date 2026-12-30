@@ -1,6 +1,7 @@
 ---
 name: xnm-feature-naming
 description: "Give one feature one name everywhere: on the product, in the app, the website, the manual, the store, support and voice, for each language and market. Decides with the team whether a name is kept, translated or made anew, looks for risks of a name, and keeps a register of names. Use for what do we call this feature in Germany and Thailand, may we keep the English name, our app and our manual use different names, list all our feature names. Not for finding differences in finished texts (use xnm-consistency-checker), ordinary terms (use xnm-terminology-manager) or what other brands say (use xnm-competitor-benchmark)."
+user-invocable: false
 ---
 
 # Globalization · xnm-feature-naming
@@ -40,6 +41,7 @@ The table of names with the way chosen, then where today's names differ, then wh
 - Figma: read structure through MCP only. No screenshots or image exports, unless the user attaches an image and says it may be used.
 - Industry: take it from the request (`--fintech`, `Industry: health`, or the product described). If a pack skill named `xnm-<industry>-pack` is available, read its `xnm-translation-check.md` and `xnm-ux-writing.md` where they exist and apply them on top; if not, say that no industry pack was applied. Topic packs such as `--privacy` or `--legal` work the same way and can be combined with an industry pack.
 - Asked how to use this: read `references/menu.md`. Unsure of the next step: point to xnm-glob.
+- After a result, close with one next step in one line, as a sentence the user can send back. None when they asked for the bare result or nothing sensible is left, never a list, and never a skill name they would have to learn.
 
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass.
