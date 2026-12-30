@@ -5,8 +5,8 @@
 
 The folder holds, from https://github.com/unicode-org/cldr-json at the tag of that version: measurementData.json, weekData.json, timeData.json,
 territoryInfo.json, currencyData.json, territoryContainment.json (cldr-core/supplemental), territories.json (cldr-localenames-full/main/en), and in
-num/ the file numbers.json of ar-XX for each country XX, named XX.json. Nothing is loaded from the network. Groups and notes that people wrote stay
-as they are; only `cldr` and `countries` and the groups taken from the containment are written anew. Run it for a new version of the CLDR.
+num/ the file numbers.json of ar-XX for each country XX, named XX.json. Nothing is loaded from the network. Groups, notes and corrections that people wrote
+stay as they are, and the corrections go over the new countries; only `cldr` and `countries` and the groups taken from the containment are written anew. Run it for a new version of the CLDR.
 """
 import json, pathlib, re, sys
 
@@ -44,6 +44,11 @@ def main(argv):
             row["arabic digits"] = next(iter(read("num/%s.json" % c)["main"].values()))["numbers"]["defaultNumberingSystem"]
         countries[c] = {k: v for k, v in row.items() if v not in ([], "")}
     old = json.loads(OUT.read_text(encoding="utf-8"))
+    for f in old.get("corrections", []):
+        now = countries[f["market"]].get(f["rule"])
+        if now != f["standard"]:
+            print("look again: %s, %s: the standard said %s and says %s now, the correction says %s" % (f["market"], f["rule"], f["standard"], now, f["value"]))
+        countries[f["market"]][f["rule"]] = f["value"]
     old["cldr"], old["countries"] = argv[argv.index("--version") + 1], countries
     old["groups"].update({n: sorted(leaves(c) & set(countries)) for n, c in REGIONS.items()})
     lines = lambda d: "{\n" + ",\n".join("  %s: %s" % (json.dumps(k), json.dumps(v, ensure_ascii=False)) for k, v in d.items()) + "\n }"

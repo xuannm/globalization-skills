@@ -490,7 +490,7 @@ Ask first what kind of time it is. Most faults come from storing one kind as ano
 - **A date alone read as an instant loses a day.** `new Date("2026-03-01")` is midnight UTC: in New York it shows 28 February. [R] Keep it a date (`Temporal.PlainDate`, `LocalDate`, `DATE`) or format with `timeZone: "UTC"`.
 - An hour that does not exist (2:30 in the night when clocks go forward) and one that exists twice need a decision; libraries take one silently.
 - `Temporal` in browsers: Chrome 144, Edge 144, Firefox 139; not in a released Safari in November 2026. [Temporal] Load a polyfill until then.
-- First day of the week, weekend, 12 or 24 hours and the calendar come from the market. `th-TH` formats with Buddhist years, `fa-IR` with the Persian calendar, unless told otherwise: ask the market, and set `calendar` where a contract needs the Gregorian one. [R]
+- First day of the week, weekend, 12 or 24 hours and the calendar come from the market. Where the CLDR has no weekend of its own for a country, a library answers Saturday and Sunday, which is wrong for Bangladesh, the Maldives and others: `l10n_market.py show BD` names the corrected value and its source. `th-TH` formats with Buddhist years, `fa-IR` with the Persian calendar, unless told otherwise: ask the market, and set `calendar` where a contract needs the Gregorian one. [R]
 
 ## Order and search
 - Sorting by code puts `Z` before `a` and `ä` after `z`. The order belongs to the language: `ä` stands beside `a` in German and after `z` in Swedish; in Vietnamese an a with breve or circumflex and a d with bar are letters of their own. [R] Sort with a collator of the reader's language; `numeric` puts "File 2" before "File 10".

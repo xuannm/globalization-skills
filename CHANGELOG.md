@@ -2,6 +2,10 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
+## Not released yet
+
+- **Weekends corrected:** Bangladesh, the Maldives, Djibouti and Palestine rest on Friday and Saturday, government offices in Brunei on Friday and Sunday. The data took Saturday and Sunday from the CLDR, which has no entry of its own for them. Each correction names its source and stays when the data is renewed. Iran, Malaysia, Somalia and Uganda now carry a question, because the days differ by state or sources disagree.
+
 ## 1.1.0 (2026-12-30)
 
 Three new skills, packs for 18 languages, a quality model of your own, and answers written for the person who reads them. All skills of 1.0.1 keep their names.

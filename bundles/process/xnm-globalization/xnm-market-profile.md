@@ -183,7 +183,7 @@ Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKE
 
 ```json
 {
- "about": "What a standard says about every country, groups of countries as a start, and the topics of a launch. No list of allowed markets: a project adds, changes and leaves out what it wants in its own file, which goes before everything here. Read by l10n_market.py.",
+ "about": "What a standard says about every country, corrected where an official source says otherwise (corrections), groups of countries as a start, and the topics of a launch. No list of allowed markets: a project adds, changes and leaves out what it wants in its own file, which goes before everything here. Read by l10n_market.py.",
  "license": "Countries: data of the Unicode CLDR, Copyright 2004-2025 Unicode, Inc., under the Unicode License v3, https://www.unicode.org/license.txt",
  "cldr": "48",
  "groups": {
@@ -223,7 +223,18 @@ Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKE
   {"market": "European Union", "topic": "access", "text": "European Accessibility Act: applies since 28 June 2025 to products and services of some kinds, websites and mobile apps among them. Ask whether this product or service is one of them", "source": "https://accessible-eu-centre.ec.europa.eu/content-corner/news/eaa-comes-effect-june-2025-are-you-ready-2025-01-31_en", "read": "2026-12-29"},
   {"market": "CA", "topic": "languages", "text": "Quebec: the Charter of the French language, section 52.1, asks that software be available in French unless no French version exists. Ask what follows for app and product", "source": "https://www.legisquebec.gouv.qc.ca/fr/version/lc/C-11?code=se%3A52_1&langCont=en", "read": "2026-12-29"},
   {"market": "IN", "topic": "privacy", "text": "Digital Personal Data Protection Rules: notified on 14 November 2025, with eighteen months to comply in phases. A separate, clear notice for consent. Ask which languages the notice has to be offered in", "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2190655", "read": "2026-12-29"},
-  {"market": "AE", "topic": "privacy", "text": "Federal Decree by Law No. 45 of 2021: a request for consent has to be clear and simple, and as easy to withdraw. Ask also about free zones, which may have rules of their own", "source": "https://uaelegislation.gov.ae/en/legislations/1972/download", "read": "2026-12-29"}
+  {"market": "AE", "topic": "privacy", "text": "Federal Decree by Law No. 45 of 2021: a request for consent has to be clear and simple, and as easy to withdraw. Ask also about free zones, which may have rules of their own", "source": "https://uaelegislation.gov.ae/en/legislations/1972/download", "read": "2026-12-29"},
+  {"market": "IR", "topic": "formats", "text": "The standard says Friday only. Parliament voted for Thursday as a second day off in government offices; whether it is in force was not confirmed. Ask before office hours or delivery days are shown", "source": "https://ifpnews.com/iranian-parliament-reduced-working-hours-thursday-closures-guardian-council-concerns/", "read": "2026-12-30"},
+  {"market": "MY", "topic": "formats", "text": "The weekend differs by state: Friday and Saturday in Kedah, Kelantan and Terengganu, Saturday and Sunday elsewhere, in Johor since 1 January 2025. Ask for the state, not only for the country", "source": "https://thestar.com.my/news/nation/2024/12/31/business-as-usual-on-new-year039s-day-for-residents-in-five-states-across-malaysia", "read": "2026-12-30"},
+  {"market": "SO", "topic": "formats", "text": "The standard has no entry of its own and falls back to Saturday and Sunday. The work week is given as Sunday to Thursday, with many working on Saturday. Ask somebody there", "source": "https://trade.gov/country-commercial-guides/somalia-business-travel", "read": "2026-12-30"},
+  {"market": "UG", "topic": "formats", "text": "The standard says Sunday only. Offices are given as open from Monday to Friday. Ask which one counts for the product", "source": "https://trade.gov/country-commercial-guides/uganda-business-travel", "read": "2026-12-30"}
+ ],
+ "corrections": [
+  {"market": "BD", "rule": "weekend", "value": "fri-sat", "standard": "sat-sun", "text": "Ministry of Public Administration, 4 April 2026: offices work from Sunday to Thursday, Friday and Saturday are the weekly holidays; reported by the state news agency", "source": "https://www.bssnews.net/news/374537", "read": "2026-12-30"},
+  {"market": "BN", "rule": "weekend", "value": "fri, sun", "standard": "sat-sun", "text": "Government offices are open from Monday to Thursday and on Saturday, closed on Friday and Sunday. Private offices mostly rest on Saturday afternoon and Sunday: ask which one counts", "source": "https://trade.gov/country-commercial-guides/brunei-business-travel", "read": "2026-12-30"},
+  {"market": "DJ", "rule": "weekend", "value": "fri-sat", "standard": "sat-sun", "text": "Ministry of Communication, staff procedures: the administration rests on Friday and Saturday. Private firms often on Friday only", "source": "https://communication.gouv.dj/docs/PROCEDURES-DE-GESTION-DU-PERSONNEL.pdf", "read": "2026-12-30"},
+  {"market": "MV", "rule": "weekend", "value": "fri-sat", "standard": "sat-sun", "text": "The work week starts on Sunday and ends on Thursday; the government gazette gives the same days", "source": "https://www.trade.gov/country-commercial-guides/maldives-business-travel", "read": "2026-12-30"},
+  {"market": "PS", "rule": "weekend", "value": "fri-sat", "standard": "sat-sun", "text": "Palestine Monetary Authority, circular 161/2006: banks rest on Friday and Saturday. Some firms rest on Friday, or on Sunday", "source": "https://regalert.today/document/a42634c7-3774-4ffb-a402-b73ced5cefc9/text", "read": "2026-12-30"}
  ],
  "countries": {
   "AC": {"name": "Ascension Island", "currency": ["SHP"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "H"},
@@ -245,7 +256,7 @@ Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKE
   "AZ": {"name": "Azerbaijan", "languages": ["az", "az-Cyrl"], "currency": ["AZN"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "H"},
   "BA": {"name": "Bosnia & Herzegovina", "languages": ["bs", "bs-Cyrl", "hr", "sr", "sr-Latn"], "currency": ["BAM"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "H"},
   "BB": {"name": "Barbados", "languages": ["en"], "currency": ["BBD"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "h"},
-  "BD": {"name": "Bangladesh", "languages": ["bn"], "currency": ["BDT"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "sun", "weekend": "sat-sun", "clock": "h"},
+  "BD": {"name": "Bangladesh", "languages": ["bn"], "currency": ["BDT"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "sun", "weekend": "fri-sat", "clock": "h"},
   "BE": {"name": "Belgium", "languages": ["nl", "fr", "de"], "currency": ["EUR"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "H"},
   "BF": {"name": "Burkina Faso", "languages": ["fr"], "currency": ["XOF"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "H"},
   "BG": {"name": "Bulgaria", "languages": ["bg"], "currency": ["EUR"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "H"},
@@ -254,7 +265,7 @@ Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKE
   "BJ": {"name": "Benin", "languages": ["fr"], "currency": ["XOF"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "H"},
   "BL": {"name": "St. Barthélemy", "languages": ["fr"], "currency": ["EUR"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "H"},
   "BM": {"name": "Bermuda", "languages": ["en"], "currency": ["BMD"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "h"},
-  "BN": {"name": "Brunei", "languages": ["ms", "ms-Arab"], "currency": ["BND"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "h"},
+  "BN": {"name": "Brunei", "languages": ["ms", "ms-Arab"], "currency": ["BND"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "fri, sun", "clock": "h"},
   "BO": {"name": "Bolivia", "languages": ["es", "qu", "ay"], "currency": ["BOB"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "h"},
   "BQ": {"name": "Caribbean Netherlands", "languages": ["nl"], "currency": ["USD"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "H"},
   "BR": {"name": "Brazil", "languages": ["pt"], "regional": ["vec"], "currency": ["BRL"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "sun", "weekend": "sat-sun", "clock": "H"},
@@ -287,7 +298,7 @@ Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKE
   "CZ": {"name": "Czechia", "languages": ["cs"], "currency": ["CZK"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "H"},
   "DE": {"name": "Germany", "languages": ["de"], "regional": ["frr"], "currency": ["EUR"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "H"},
   "DG": {"name": "Diego Garcia", "languages": ["en"], "currency": ["USD"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "H"},
-  "DJ": {"name": "Djibouti", "languages": ["fr", "ar"], "currency": ["DJF"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "sat", "weekend": "sat-sun", "clock": "h", "arabic digits": "arab"},
+  "DJ": {"name": "Djibouti", "languages": ["fr", "ar"], "currency": ["DJF"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "sat", "weekend": "fri-sat", "clock": "h", "arabic digits": "arab"},
   "DK": {"name": "Denmark", "languages": ["da"], "regional": ["de", "kl"], "currency": ["DKK"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "H"},
   "DM": {"name": "Dominica", "languages": ["en"], "currency": ["XCD"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "sun", "weekend": "sat-sun", "clock": "h"},
   "DO": {"name": "Dominican Republic", "languages": ["es"], "currency": ["DOP"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "sun", "weekend": "sat-sun", "clock": "h"},
@@ -386,7 +397,7 @@ Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKE
   "MS": {"name": "Montserrat", "languages": ["en"], "currency": ["XCD"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "H"},
   "MT": {"name": "Malta", "languages": ["mt", "en"], "currency": ["EUR"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "sun", "weekend": "sat-sun", "clock": "H"},
   "MU": {"name": "Mauritius", "languages": ["fr", "en"], "currency": ["MUR"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "H"},
-  "MV": {"name": "Maldives", "languages": ["dv"], "currency": ["MVR"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "fri", "weekend": "sat-sun", "clock": "H"},
+  "MV": {"name": "Maldives", "languages": ["dv"], "currency": ["MVR"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "fri", "weekend": "fri-sat", "clock": "H"},
   "MW": {"name": "Malawi", "languages": ["en", "ny"], "currency": ["MWK"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "h"},
   "MX": {"name": "Mexico", "languages": ["es"], "currency": ["MXN"], "measures": "metric", "temperature": "celsius", "paper": "US-Letter", "week": "sun", "weekend": "sat-sun", "clock": "h"},
   "MY": {"name": "Malaysia", "languages": ["ms"], "currency": ["MYR"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "h"},
@@ -414,7 +425,7 @@ Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKE
   "PM": {"name": "St. Pierre & Miquelon", "languages": ["fr"], "currency": ["EUR"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "H"},
   "PN": {"name": "Pitcairn Islands", "languages": ["en"], "currency": ["NZD"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "H"},
   "PR": {"name": "Puerto Rico", "languages": ["es", "en"], "currency": ["USD"], "measures": "metric", "temperature": "fahrenheit", "paper": "US-Letter", "week": "sun", "weekend": "sat-sun", "clock": "h"},
-  "PS": {"name": "Palestinian Territories", "languages": ["ar"], "currency": ["ILS", "JOD"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "h", "arabic digits": "arab"},
+  "PS": {"name": "Palestinian Territories", "languages": ["ar"], "currency": ["ILS", "JOD"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "mon", "weekend": "fri-sat", "clock": "h", "arabic digits": "arab"},
   "PT": {"name": "Portugal", "languages": ["pt"], "currency": ["EUR"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "sun", "weekend": "sat-sun", "clock": "H"},
   "PW": {"name": "Palau", "languages": ["pau", "en"], "currency": ["USD"], "measures": "metric", "temperature": "fahrenheit", "paper": "A4", "week": "mon", "weekend": "sat-sun", "clock": "h"},
   "PY": {"name": "Paraguay", "languages": ["gn", "es"], "currency": ["PYG"], "measures": "metric", "temperature": "celsius", "paper": "A4", "week": "sun", "weekend": "sat-sun", "clock": "h"},
@@ -864,7 +875,8 @@ class Markets:
         c = self.base.get(market, market)
         x = self.data["countries"][c]
         said = "CLDR " + self.data["cldr"]
-        out = [(k, SAID.get(k, {}).get(v, v) if isinstance(v, str) else ", ".join(v), said) for k, v in x.items() if k != "name"]
+        fixed = {f["rule"]: "%s, read %s, instead of %s in %s" % (f["source"], f["read"], f["standard"], said) for f in self.data.get("corrections", []) if f["market"] == c}
+        out = [(k, SAID.get(k, {}).get(v, v) if isinstance(v, str) else ", ".join(v), fixed.get(k, said)) for k, v in x.items() if k != "name"]
         notes = [n for n in self.data["notes"] if n["market"] == c or c in self.members.get(n["market"], ())]
         return out, notes
 

@@ -154,7 +154,8 @@ class Markets:
         c = self.base.get(market, market)
         x = self.data["countries"][c]
         said = "CLDR " + self.data["cldr"]
-        out = [(k, SAID.get(k, {}).get(v, v) if isinstance(v, str) else ", ".join(v), said) for k, v in x.items() if k != "name"]
+        fixed = {f["rule"]: "%s, read %s, instead of %s in %s" % (f["source"], f["read"], f["standard"], said) for f in self.data.get("corrections", []) if f["market"] == c}
+        out = [(k, SAID.get(k, {}).get(v, v) if isinstance(v, str) else ", ".join(v), fixed.get(k, said)) for k, v in x.items() if k != "name"]
         notes = [n for n in self.data["notes"] if n["market"] == c or c in self.members.get(n["market"], ())]
         return out, notes
 
