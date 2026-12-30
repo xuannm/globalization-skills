@@ -43,7 +43,7 @@ NEEDS = {
 }
 ABOUT = {
     "contract.md": "the shared data contract: sources, records and IDs, batches, files, statuses, images, industry packs. Read before the first project file.",
-    "workflow.md": "choosing a skill, the order of a translation project, the Figma and Excel handover, how to present a reply. Read at the start or when several roles must work together.",
+    "workflow.md": "choosing a skill, the order of a translation project, the Figma and Excel handover, how to present a reply, pages of a drawn report. Read at the start or when several roles must work together.",
     "menu.md": "the list of functions with example prompts. Read when asked how to use this.",
     "evidence.md": "error severity, risk level of a string, the status table, rules when there is no human reviewer.",
     "schemas.md": "required column names of every table. Read before reading or writing any file.",

@@ -41,7 +41,7 @@ First whether something stops the plan, and what. Then the points in the order o
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass.
 - `references/contract.md`: the shared data contract: sources, records and IDs, batches, files, statuses, images, industry packs. Read before the first project file.
-- `references/workflow.md`: choosing a skill, the order of a translation project, the Figma and Excel handover, how to present a reply. Read at the start or when several roles must work together.
+- `references/workflow.md`: choosing a skill, the order of a translation project, the Figma and Excel handover, how to present a reply, pages of a drawn report. Read at the start or when several roles must work together.
 - `references/menu.md`: the list of functions with example prompts. Read when asked how to use this.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: required column names of every table. Read before reading or writing any file.
