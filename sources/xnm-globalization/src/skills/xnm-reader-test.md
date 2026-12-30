@@ -1,6 +1,6 @@
 ---
 name: xnm-reader-test
-description: "Prepare and read a comprehension test of translated texts with native readers: which texts, a script in their language to read, retell and act, open questions without yes or no, what counts as understood, where a misreading comes from. Use for do people in Thailand understand this warning, questions for five Korean readers, a script for a colleague who tests our German texts, here are the notes of the sessions. Not for judging a translation without readers (use xnm-translation-qa), finding out what people of a market expect (use xnm-market-culture), or planning a whole usability study with recruiting and tasks for the product."
+description: "Prepare and read a comprehension test of translated texts with native readers: which texts, a script in their language to read, retell and act, open questions without yes or no, what counts as understood, where a misreading comes from, and which texts it stops from going out. Use for do people in Thailand understand this warning, questions for five Korean readers, a script for a colleague who tests our German texts, here are the notes of the sessions. Not for judging a translation without readers (use xnm-translation-qa), finding out what people of a market expect (use xnm-market-culture), or planning a whole usability study with recruiting and tasks for the product."
 ---
 
 ## What it is for
@@ -23,16 +23,18 @@ Read `references/reader-test.md` first.
 1. Take the notes as they are. Do not fill gaps; what was not asked is `NOT_ASKED`.
 2. Compare each answer with what was fixed before. `RIGHT`, `PARTLY`, `WRONG`, `NOT_FOUND`.
 3. Find the kind: translation, source, term, layout, market, reader. The same stumble in two languages is `source` until shown otherwise.
-4. One `WRONG` on a text of Risk 1 stops this text. For the others two alike are a pattern.
-5. With fewer than ten readers write counts, "4 of 5", never percent.
+4. One `WRONG` on a text of Risk 1 makes it `BLOCKED` for this language and these words. For the others two alike are a pattern.
+5. **Hand the result over.** `python scripts/l10n_readers.py gate reader_test.csv translations.csv --context context.csv --out gate` sets the status and writes Blockers with owner, way back by kind, and what lifts it. The rules stand in references/reader-test.md, "From the result to the status". Fill `Version` with the words that were read; without it the present ones count as tested.
+6. With fewer than ten readers write counts, "4 of 5", never percent.
 
 ## Answer
-Preparing: the script, the sheet for right answers, the table, and what the person has to arrange. Results: texts that change first, each with the words of a reader; then what passed, for which language, version and readers; then what the test cannot say. New wording comes from xnm-translation and is tested again.
+Preparing: the script, the sheet for right answers, the table, and what the person has to arrange. Results: texts that are blocked first, with who has them now; then texts that change, each with the words of a reader; then what passed, for which language, version and readers; then what the test cannot say. New wording comes from xnm-translation and is tested again.
 
 ## Weak and strong
 | | Weak | Strong |
 |---|---|---|
 | Question | "Is the warning understandable?" | "You press the red button. What is there tomorrow, and what is not?" |
 | Result | "Readers liked version B" | "Version B: 4 of 5 said the photos stay on the phone. They do not. WRONG, translation: 'entfernen' read as 'remove from the list'" |
+| A stopped text | "One reader misread the warning, please have a look" | "BLOCKED, de-DE, r12: R3 read 'photos stay on the phone'. Translator, xnm-translation. Lifted by new words and a round of 5 readers, all RIGHT" |
 | Reach | "German is tested" | "Texts 1 to 8, version r12, de-DE, 5 readers of 30 to 60. Austria not tested" |
 | Small group | "80 % understood" | "4 of 5" |

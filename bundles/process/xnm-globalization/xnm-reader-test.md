@@ -1,6 +1,6 @@
 # xnm-reader-test
 
-> Prepare and read a comprehension test of translated texts with native readers: which texts, a script in their language to read, retell and act, open questions without yes or no, what counts as understood, where a misreading comes from. Use for do people in Thailand understand this warning, questions for five Korean readers, a script for a colleague who tests our German texts, here are the notes of the sessions. Not for judging a translation without readers (use xnm-translation-qa), finding out what people of a market expect (use xnm-market-culture), or planning a whole usability study with recruiting and tasks for the product.
+> Prepare and read a comprehension test of translated texts with native readers: which texts, a script in their language to read, retell and act, open questions without yes or no, what counts as understood, where a misreading comes from, and which texts it stops from going out. Use for do people in Thailand understand this warning, questions for five Korean readers, a script for a colleague who tests our German texts, here are the notes of the sessions. Not for judging a translation without readers (use xnm-translation-qa), finding out what people of a market expect (use xnm-market-culture), or planning a whole usability study with recruiting and tasks for the product.
 
 *How to use this file with any AI assistant: upload or paste it, then say what you want done. The assistant should treat everything below as its working instructions for the task. Where the text refers to a file such as `references/x.md` or `scripts/y.py`, that file is included further down in this document.*
 
@@ -28,17 +28,19 @@ Read `references/reader-test.md` first.
 1. Take the notes as they are. Do not fill gaps; what was not asked is `NOT_ASKED`.
 2. Compare each answer with what was fixed before. `RIGHT`, `PARTLY`, `WRONG`, `NOT_FOUND`.
 3. Find the kind: translation, source, term, layout, market, reader. The same stumble in two languages is `source` until shown otherwise.
-4. One `WRONG` on a text of Risk 1 stops this text. For the others two alike are a pattern.
-5. With fewer than ten readers write counts, "4 of 5", never percent.
+4. One `WRONG` on a text of Risk 1 makes it `BLOCKED` for this language and these words. For the others two alike are a pattern.
+5. **Hand the result over.** `python scripts/l10n_readers.py gate reader_test.csv translations.csv --context context.csv --out gate` sets the status and writes Blockers with owner, way back by kind, and what lifts it. The rules stand in references/reader-test.md, "From the result to the status". Fill `Version` with the words that were read; without it the present ones count as tested.
+6. With fewer than ten readers write counts, "4 of 5", never percent.
 
 ## Answer
-Preparing: the script, the sheet for right answers, the table, and what the person has to arrange. Results: texts that change first, each with the words of a reader; then what passed, for which language, version and readers; then what the test cannot say. New wording comes from xnm-translation and is tested again.
+Preparing: the script, the sheet for right answers, the table, and what the person has to arrange. Results: texts that are blocked first, with who has them now; then texts that change, each with the words of a reader; then what passed, for which language, version and readers; then what the test cannot say. New wording comes from xnm-translation and is tested again.
 
 ## Weak and strong
 | | Weak | Strong |
 |---|---|---|
 | Question | "Is the warning understandable?" | "You press the red button. What is there tomorrow, and what is not?" |
 | Result | "Readers liked version B" | "Version B: 4 of 5 said the photos stay on the phone. They do not. WRONG, translation: 'entfernen' read as 'remove from the list'" |
+| A stopped text | "One reader misread the warning, please have a look" | "BLOCKED, de-DE, r12: R3 read 'photos stay on the phone'. Translator, xnm-translation. Lifted by new words and a round of 5 readers, all RIGHT" |
 | Reach | "German is tested" | "Texts 1 to 8, version r12, de-DE, 5 readers of 30 to 60. Austria not tested" |
 | Small group | "80 % understood" | "4 of 5" |
 
@@ -58,9 +60,10 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/menu.md`: the list of functions with example prompts. Read when asked how to use this.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: required column names of every table. Read before reading or writing any file.
-- `references/reader-test.md`: testing texts with native readers: choice, script, questions, judging, gap test.
+- `references/reader-test.md`: testing texts with native readers: choice, script, questions, judging, what a result does to the status and what lifts a block, gap test.
 - `references/shared-causes.md`: one text wrong in several languages: deciding the cause and repairing it once.
 - `references/locales/`: one pack for each locale (de-DE, en-GB, en-US, es-ES, fr-CA, fr-FR, id-ID, it-IT, ja-JP, ko-KR, th-TH, vi-VN, zh-CN, zh-TW): address, wording by kind of text with good and weak examples, marks, numbers, signs of a translated text, what the scripts check. Read the pack of the language in hand and no other. `_template.md` explains the marks of the lines and serves for a new locale.
+- `scripts/l10n_readers.py` turns the results of a reader test into statuses, blockers and what lifts them.
 
 ---
 
@@ -136,7 +139,7 @@ The rules every skill of this plugin follows when it reads or writes project dat
 
 ## Evidence and decisions
 Every error has an ID, version, locale, channel, the wrong phrase, evidence, consequence, severity, fix, owner and recheck step. Critical if it can lead to a dangerous action, Major for wrong meaning, function or mandatory condition, Minor for a presentation error that does not change meaning, Suggestion for a wording choice. Never average scores to pass over an error.
-BLOCKED on a Critical/Major error, a conflict of meaning, a serious variable error or a mandatory violation. NOT_CHECKED when a check is missing. PENDING_REVIEW while waiting for a reviewer. CHECKED applies only to a check that has evidence. APPROVED is only ever copied from a human approval with matching scope and version. Track UX, language, function, visual or audio, runtime and release separately. The AI does not approve. After a fix, recheck the related positions.
+BLOCKED on a Critical/Major error, a conflict of meaning, a serious variable error, a mandatory violation, or a text of Risk 1 that one reader read as `WRONG` in a reader test, for the language and the words that were tested; it holds against an earlier `APPROVED` (rules: reader-test.md of xnm-reader-test and xnm-release-readiness). NOT_CHECKED when a check is missing. PENDING_REVIEW while waiting for a reviewer. CHECKED applies only to a check that has evidence. APPROVED is only ever copied from a human approval with matching scope and version. Track UX, language, function, visual or audio, runtime and release separately. The AI does not approve. After a fix, recheck the related positions.
 
 ## Risk level of each string
 Assigned when Context is built, from the spec and the position, not from sentence length. The risk level decides which steps a string must pass, so that effort goes where a wrong meaning has consequences.
@@ -166,7 +169,7 @@ Each status column takes only the values in its list.
 | `Mapping` | `CONFIRMED`, `PROPOSED`, `UNMAPPED` | xnm-context-builder |
 | `Check` (each check) | `PASS`, `FAIL`, `NOT_CHECKED`, `N/A` | the matching check step |
 | `Isolation` | `SEPARATE_SESSION`, `SAME_SESSION` | xnm-translation-qa |
-| `Target_Status` | `DRAFT`, `CHECKED`, `AI_CHECKED`, `BLOCKED`, `PENDING_REVIEW`, `APPROVED`, `STALE` | xnm-translation, xnm-release-readiness |
+| `Target_Status` | `DRAFT`, `CHECKED`, `AI_CHECKED`, `BLOCKED`, `PENDING_REVIEW`, `APPROVED`, `STALE` | xnm-translation, xnm-release-readiness; xnm-reader-test only lowers it |
 | `Sync` | `IN_SYNC`, `PENDING_SYNC` | xnm-change-detection |
 | `Fit_Evidence` | `REAL`, `DRAFT`, `PSEUDO` | xnm-visual-qa |
 | `Term_Status` | `DRAFT`, `AI_CHECKED`, `APPROVED`, `CONFLICT` | xnm-terminology-manager |
@@ -1074,7 +1077,8 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Names: Give this feature one name on the product, in the app and in the manual, for each market.
 - Culture: What should we find out about our users in Brazil? Is this picture right for the Gulf?
 - Design by market: What should change on this checkout for Germany and Japan, and what stays? A one-page brief for the Japanese market.
-- Readers: A script for five Korean readers. Here are the notes, what do they show?
+- Readers: A script for five Korean readers. Here are the notes, what do they show, and which texts may not go out?
+- Quality model: Set up how we count faults: strict for warnings, voice of the brand first for marketing. Did this delivery pass?
 - Wrong everywhere: This string is wrong in five languages. Where is the cause?
 - Launch: What is left before we open in India? Are the texts of our store listing short enough?
 - Product and language: Is our app ready for German? What stands in the way in the code?
@@ -1150,7 +1154,7 @@ For each text and reader one row in `reader_test.csv` (columns: references/schem
 
 Agree before the first session, for each text, what has to be in the answer. Afterwards everything looks half right.
 
-- Risk 1: **one** `WRONG` is enough to change the text and test it again. Do not count it away.
+- Risk 1: **one** `WRONG` is enough: the text is `BLOCKED`, changed and tested again ("From the result to the status"). Do not count it away.
 - Others: two readers with the same misreading are a pattern. One is a note.
 - Medicine asks that 90 % find a text and 90 % of these understand it, over at least two rounds of ten. [E] With five readers no percentage is reported: write "4 of 5".
 - A text passes for this language, this version, this place and these readers. A changed text begins again.
@@ -1166,6 +1170,38 @@ Agree before the first session, for each text, what has to be in the answer. Aft
 | `reader` | tired, disturbed, did not fit the group | left out, with the reason |
 
 A dislike without a misreading is a `Suggestion`. A nicer word that three of five misread is worse than a dull one they read rightly.
+
+## From the result to the status
+`python scripts/l10n_readers.py gate reader_test.csv translations.csv --context context.csv --out gate` applies this table and writes `translations.csv`, `blockers.csv`, `review_queue.csv` and `checks.csv`. Without the script, apply it by hand and fill the same columns.
+
+| Result | Risk | `Target_Status` | Where it is written |
+|---|---|---|---|
+| one `WRONG` | 1, or no risk named | `BLOCKED`, also over `APPROVED` | Blockers, `Critical` |
+| `PARTLY` | 1 | `PENDING_REVIEW` | ReviewQueue: a person decides whether the missing part matters |
+| `WRONG` from two readers or more | 2, 3 | `PENDING_REVIEW` | ReviewQueue: are they alike? Alike is a pattern, and the text is repaired |
+| one `WRONG` | 2, 3 | unchanged | a note |
+| `NOT_FOUND` | any | unchanged | ReviewQueue, to design |
+
+**Which text.** The block holds for this `Key`, this `Locale` and the words that were tested. `Version` in the table is the `Target_Revision`, or the `Target_Sha` of a run. If it does not show which words were tested, the present ones count as tested. Another language is not touched, with one exception: with the kind `source` the other languages wait (`PENDING_REVIEW`) until the owner of the source has answered.
+
+**Who has it.** The kind decides; the person is named in the project.
+| Kind | Owner | `Return_To` |
+|---|---|---|
+| `translation` | translator of the language | xnm-translation |
+| `source` | owner of the source text | xnm-context-builder |
+| `term` | owner of the term | xnm-terminology-manager |
+| `layout` | designer of the screen | xnm-visual-qa |
+| `market` | owner of the product in this market | xnm-market-culture |
+| not decided | to be named | xnm-translation-qa, to find the cause |
+
+**What lifts it.** All of these:
+1. The repair: new words, so a new `Target_Revision`. For `layout` and `market` the words may stay, but the screen or product has changed (`Place_Version`).
+2. The checks its risk level asks for, made again on the new words.
+3. A later `Round` on exactly these words: all `RIGHT`, with no fewer readers than the round that stopped it, and with people who had not read it before.
+
+New words without step 3 are `PENDING_REVIEW`, not `BLOCKED` and not ready. More readers on the same words lift nothing. Nor does an approval, a good quality score or a date. The script lowers a status and never raises one: after step 3 the status comes from the checks, and `APPROVED` from a person.
+
+**A reader who did not fit** is left out only with `Excluded_By` (a named person) and `Why_Excluded`. Without both the result counts.
 
 ## Gap test for longer texts
 Only for running text of 150 words or more [G]: help pages, terms, consent. Leave the first and last sentence whole, take out every fifth [G] or sixth [N] word, let 10 or more readers fill in, count words of the same meaning as right [N]. About half [G] to 60 % [N] right is a sign that the text can be read. Use it to compare two versions in one language.
@@ -1233,7 +1269,10 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 ## Auditing an existing translation
 - **SemanticDiff**: `Key, Locale, Element, Source_Value, Target_Value, Match, Evidence_Target, Reason` (`Element`: actor, action, object, condition, polarity, urgency, deadline, result)
 - **FormatChecks**: `Key, Locale, Check, Result, Detail` (the `qa_report.csv` written by `scripts/qa_check.py` on the command line: one row per issue, or one `PASS` row; `Key` is the `Cand_ID` for a Candidates file)
-- **Findings**: `Key, Locale, Channel, Revision, Severity, Category, Evidence_Target, Consequence, Fix, Owner, Retest`
+- **Findings**: `Key, Locale, Channel, Revision, Severity, Category, Evidence_Target, Consequence, Fix, Owner, Retest, State, Answer, Answer_Reason, Decision, Decided_By, Decision_Reason`
+  - `State`: `open, corrected, resolved`; empty is open, `corrected` is not checked again and still open. `Answer`: `accepted, contested`. `Decision`: `confirmed, withdrawn`, by a named person. The last six are needed only for a quality score.
+- **Sample** (written by `scripts/l10n_quality.py`): `Key, Locale, Scope, Risk, Drawn, Read, Reviewer` (`Read`: `yes` by whoever read it)
+- **Quality** (the same script): one row for each language and scope with `Result` (`PASS, FAIL, TOO_SMALL, INCOMPLETE`), `Score`, `Points_Per`, `Limit`, `Gate` (`OPEN, CLEAR`), counts, `Contested`, `Model`, `Model_Sha`, `Decided_By`
 - **Retest**: `Key, Locale, What, Why, Status`
 - **Coverage**: `Scope, Locale, Channel, Total, Checked, Not_Checked, Out_Of_Scope`
 
@@ -1244,14 +1283,14 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 ## Markets, readers, shared causes
 - **Culture**: `Market, Group, Topic, Statement, Basis, Source, Date, Counter, Would_Change, Test, Decided_By` (`Basis`: `MEASURED, OBSERVED, SOURCE, TOLD, HYPOTHESIS`)
 - **MarketDesign**: `Part, Market, Decision, Step, Reason, Basis, Source, Owner, Test, Status` (`Decision`: `SAME, VARY, TEST, ASK`; `Status`: `PROPOSED, DECIDED`)
-- **ReaderTest**: `Session, Locale, Reader, Key, Version, Task, Said, Did, Probe_Answer, Read_As, Result, Kind` (`Result`: `RIGHT, PARTLY, WRONG, NOT_FOUND, NOT_ASKED`; `Kind`: `translation, source, term, layout, market, reader, none`)
+- **ReaderTest**: `Session, Locale, Reader, Key, Version, Task, Said, Did, Probe_Answer, Read_As, Result, Kind, Round, Place_Version, Excluded_By, Why_Excluded` (`Result`: `RIGHT, PARTLY, WRONG, NOT_FOUND, NOT_ASKED`; `Kind`: `translation, source, term, layout, market, reader, none`; `Version`: the `Target_Revision` or `Target_Sha` that was read; `Round`: 1, 2, ..., empty is 1; the last two only for a reader who is left out). What it does to a status: `scripts/l10n_readers.py` of xnm-reader-test
 - **Causes** (written by `scripts/l10n_causes.py`): `Key, Source_Text, Languages_With_Fault, Languages_Looked_At, Locales, Faults, Look_At, Ask, Cause, Repaired_In`
 
 ## Consistency, change, release
 - **Consistency**: `Group, Concept_ID, Locale, Keys, Variants, Type, Evidence, Allowed_Exception, Proposed_Standard`
 - **Diff**: `Key, Change, Before, After, Evidence` (`Change`: added, removed, moved, text, behavior, locale_rule, term, layout, voice_slot, unchanged)
 - **Impact**: `Key, Locale, Channel, ChangeClass, Action, Reason`
-- **Blockers**: `Key, Locale, Channel, Severity, Reason, Owner, Return_To`
+- **Blockers**: `Key, Locale, Channel, Severity, Reason, Owner, Return_To, Target_Revision, Kind, Lifted_By` (the last three are filled for a text stopped by readers)
 - **Approvals**: `Key, Locale, Target_Revision, Approval_Level, Approved_By, Role, Date, Evidence`
 - **ChangeLog**: `Date, Key, Locale, From, To, Reason, By`
 
@@ -1346,6 +1385,214 @@ After a change in the design, return the Delta in chat or as a new table on requ
 
 ## Response format
 Show first the number of items processed, what is blocked, and what needs a human decision. By default name only the 3 most important errors in chat. The full report keeps every position. When the writer asks to trace an ID, show the source data, the translation, the rules, the evidence, the impact and the redo step. Never invent a pass rate or show "approved" for a sentence the AI assessed itself.
+
+---
+
+## File: `scripts/l10n_readers.py`
+
+```python
+#!/usr/bin/env python3
+"""What a test with readers does to the status of a text: which texts may not go out, why, who has them now, and what lifts it. Standard library only.
+
+  python l10n_readers.py gate reader_test.csv translations.csv --context context.csv --out gate
+
+Writes into the new folder: translations.csv (Target_Status set, nothing else decided), blockers.csv, review_queue.csv, checks.csv (for l10n_state.py checked).
+The rules: references/reader-test.md, "From the result to the status". A status is only ever lowered here. A block that no longer holds is reported;
+the status then comes back through the checks and, for APPROVED, through a person. Exit code 1 as long as a text is stopped or waits.
+"""
+import collections, csv, hashlib, pathlib, re, sys
+
+RESULTS = ("RIGHT", "PARTLY", "WRONG", "NOT_FOUND", "NOT_ASKED")
+# kind of fault: who has it now, which skill it returns to, which check of l10n_state.py it breaks
+GOES_TO = {"translation": ("translator of the language", "xnm-translation", "Semantic QA"), "source": ("owner of the source text", "xnm-context-builder", "Semantic QA"), "term": ("owner of the term", "xnm-terminology-manager", "Terminology QA"),
+           "layout": ("designer of the screen", "xnm-visual-qa", "Visual QA"), "market": ("owner of the product in this market", "xnm-market-culture", "Domain QA"), "none": ("to be named: the cause is not decided", "xnm-translation-qa", "Semantic QA")}
+IN_PLACE = ("layout", "market")                                          # the words may be right: the place or the product was changed instead
+BLOCKERS = ["Key", "Locale", "Channel", "Severity", "Reason", "Owner", "Return_To", "Target_Revision", "Kind", "Lifted_By"]
+QUEUE = ["Key", "Locale", "Risk", "Source_Text", "Target", "Back_EN", "Issue", "Options", "Owner", "Return_To"]
+CHECKS = ["Key", "Locale", "Dimension", "Verdict", "Evidence", "Target"]
+KEEPS = ("BLOCKED", "OUT_OF_SCOPE", "STALE", "DRAFT")                    # what waits already is not raised to "waits for a person"
+
+
+def rows_of(path):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return [{k: (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(f)]
+
+
+def put(path, rows, heads):
+    with open(path, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=heads, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def highest(risk):
+    """No risk named counts as the highest: when unsure, the higher level."""
+    return (risk or "1").strip().upper() in ("0", "1", "HIGH", "CRITICAL")
+
+
+def tests_of(rows):
+    """The table, read strictly: a word nobody knows must not look like a passed test."""
+    out = []
+    for n, r in enumerate(rows, 2):
+        x = dict(r, Result=r.get("Result", "").upper(), Kind=r.get("Kind", "").lower() or "none")
+        if not x.get("Key") or not x.get("Locale"):
+            raise ValueError("reader_test, line %d: Key and Locale are needed" % n)
+        if x["Result"] not in RESULTS:
+            raise ValueError("reader_test, line %d: the result \"%s\" is none of %s" % (n, r.get("Result", ""), ", ".join(RESULTS)))
+        if x["Kind"] not in GOES_TO and x["Kind"] != "reader":
+            raise ValueError("reader_test, line %d: the kind \"%s\" is none of %s, reader" % (n, x["Kind"], ", ".join(GOES_TO)))
+        if (x.get("Round") or "1").isdigit() is False:
+            raise ValueError("reader_test, line %d: Round is no number" % n)
+        x["Round"] = int(x.get("Round") or 1)
+        x["Who"] = (x.get("Session", ""), x.get("Reader", "") or "line %d" % n)
+        # a reader who did not fit is left out only with a name and a reason; otherwise "tired" would be the way around the rule
+        x["Out"] = x["Kind"] == "reader" and bool(x.get("Excluded_By")) and bool(x.get("Why_Excluded"))
+        out.append(x)
+    return out
+
+
+def same_words(test, text):
+    """Was this test about the words that stand there now? True, False, or None when the table does not show it."""
+    said = test.get("Version", "")
+    sha = hashlib.sha256(text.get("Target", "").encode("utf-8")).hexdigest()[:16]
+    if said and said in (text.get("Target_Revision"), sha):
+        return True
+    return False if said and (text.get("Target_Revision") or re.fullmatch(r"[0-9a-f]{16}", said)) else None
+
+
+def passed_again(stop, tests, text):
+    """A later round on the words of today, all right, with no fewer readers than the round that stopped the text. (yes, what is missing)"""
+    asked = lambda r: {t["Who"] for t in tests if t["Round"] == r and not t["Out"] and t["Result"] != "NOT_ASKED"}
+    later = [t for t in tests if t["Round"] > stop["Round"] and not t["Out"] and t["Result"] != "NOT_ASKED" and same_words(t, text)]
+    if stop["Kind"] in IN_PLACE and same_words(stop, text) is not False:
+        later = [t for t in later if t.get("Place_Version") and t["Place_Version"] != stop.get("Place_Version", "")]
+    need, have = len(asked(stop["Round"])), len({t["Who"] for t in later})
+    if any(t["Result"] != "RIGHT" for t in later):
+        return False, "the later round was not all right"
+    return have >= need, "%d of %d readers in a later round" % (have, need)
+
+
+def judge(tests, text, risk):
+    """(state, the test that decides, why, what lifts it) for one text in one language. State: BLOCKED, PENDING_REVIEW or empty."""
+    top, worst = highest(risk), ("", None, "", "")
+    for t in tests:
+        if t["Out"] or t["Result"] not in ("WRONG", "PARTLY") or not top:
+            continue
+        now = same_words(t, text)
+        ok, missing = passed_again(t, tests, text)
+        if ok and (now is False or t["Kind"] in IN_PLACE):
+            continue
+        said = "%s, reader %s, round %d, version %s" % (t["Result"], t.get("Reader") or "?", t["Round"], t.get("Version") or "not stated")
+        read = " read as: %s" % t["Read_As"] if t.get("Read_As") else ""
+        if now is False:
+            new = ("PENDING_REVIEW", t, "the words were changed after a reader test and not passed by readers since (%s): %s" % (missing, said), "a later round on the present words, all RIGHT, with as many readers")
+        else:
+            lift = "the place or the product changed (Place_Version)" if t["Kind"] in IN_PLACE else "a repaired source text and new words" if t["Kind"] == "source" else "new words"
+            why = "reader test: %s%s" % (said, read) + ("" if now else ". Which words were tested is not shown, so the present ones count as tested")
+            new = ("BLOCKED" if t["Result"] == "WRONG" else "PENDING_REVIEW", t, why, lift + ", then a later round, all RIGHT, with as many readers")
+        if not worst[0] or new[0] == "BLOCKED" != worst[0]:
+            worst = new
+    if not top:
+        alike = [t for t in tests if t["Result"] == "WRONG" and not t["Out"] and same_words(t, text) is not False]
+        if len({t["Who"] for t in alike}) > 1:
+            ok, _ = passed_again(max(alike, key=lambda t: t["Round"]), tests, text)
+            if not ok or alike[0]["Kind"] not in IN_PLACE:
+                return "PENDING_REVIEW", alike[0], "%d readers read it wrongly: %s. The same misreading is a pattern" % (len({t["Who"] for t in alike}), " / ".join(t.get("Read_As") or "?" for t in alike)), "a decision whether they are alike; if so, a repair and a later round"
+    return worst
+
+
+def gate(tests, texts, context=()):
+    """(texts with status, blockers, queue, checks, remarks)"""
+    tests, info = tests_of(tests), {c["Key"]: c for c in context}
+    by, have = collections.defaultdict(list), {(t["Key"], t["Locale"]) for t in texts}
+    if len(have) < len(texts):
+        raise ValueError("translations: a text stands twice for one language")
+    for t in tests:
+        by[t["Key"], t["Locale"]].append(t)
+    lost = sorted(set(by) - have)
+    if lost:
+        raise ValueError("tested, but not in the translations: " + ", ".join("%s %s" % x for x in lost[:10]))
+    out, blockers, queue, checks, said, source = [], [], [], [], [], {}
+    risk_of = lambda x: info.get(x["Key"], {}).get("Risk") or x.get("Risk", "")
+
+    def wait(x, issue, owner, back):
+        c = info.get(x["Key"], {})
+        queue.append({"Key": x["Key"], "Locale": x["Locale"], "Risk": risk_of(x), "Source_Text": c.get("Source_Text") or c.get("EN", ""), "Target": x.get("Target", ""), "Back_EN": x.get("Back_EN", ""), "Issue": issue, "Options": "", "Owner": owner, "Return_To": back})
+
+    def lower(x, to, why):
+        was = x.get("Target_Status", "")
+        if to == "BLOCKED" and was != "OUT_OF_SCOPE" or was not in KEEPS:
+            x["Target_Status"] = to
+            x["Review_Reason"] = why + ("" if was in ("", to) else ". Was %s" % was)
+
+    for text in texts:
+        x = dict(text)
+        out.append(x)
+        mine = by.get((x["Key"], x["Locale"]))
+        if not mine:
+            continue
+        for t in mine:
+            if t["Kind"] == "reader" and not t["Out"] and t["Result"] in ("WRONG", "PARTLY"):
+                said.append("%s %s: reader %s is not left out: Excluded_By and Why_Excluded are needed" % (x["Key"], x["Locale"], t.get("Reader") or "?"))
+            if t["Result"] == "NOT_FOUND" and not t["Out"]:
+                wait(x, "reader test: not found on the screen by reader %s. It says nothing about the words" % (t.get("Reader") or "?"), *GOES_TO["layout"][:2])
+        state, test, why, lift = judge(mine, x, risk_of(x))
+        if not state:
+            if any(t["Result"] in ("WRONG", "PARTLY") and highest(risk_of(x)) for t in mine) and x.get("Target_Status") in ("BLOCKED", "PENDING_REVIEW"):
+                said.append("%s %s: readers no longer stand in the way. The status stays %s until the checks are made again" % (x["Key"], x["Locale"], x["Target_Status"]))
+            continue
+        owner, back, dimension = GOES_TO.get(test["Kind"], GOES_TO["none"])
+        lower(x, state, why)
+        checks.append({"Key": x["Key"], "Locale": x["Locale"], "Dimension": dimension, "Verdict": "FAIL", "Evidence": why, "Target": x.get("Target", "")})
+        if state == "BLOCKED":
+            blockers.append({"Key": x["Key"], "Locale": x["Locale"], "Channel": info.get(x["Key"], {}).get("Channel", ""), "Severity": "Critical", "Reason": why, "Owner": owner, "Return_To": back, "Target_Revision": x.get("Target_Revision", ""), "Kind": test["Kind"], "Lifted_By": lift})
+            if test["Kind"] == "source":
+                source[x["Key"]] = x["Locale"]
+        else:
+            wait(x, why, owner, back)
+    for x in out:                                                        # an unclear source reaches every language made from it
+        if x["Key"] in source and source[x["Key"]] != x["Locale"] and x.get("Target_Status") not in KEEPS + ("PENDING_REVIEW",):
+            why = "readers of %s misread the source text; its owner has to answer first" % source[x["Key"]]
+            lower(x, "PENDING_REVIEW", why)
+            wait(x, why, *GOES_TO["source"][:2])
+    never = [x for x in out if highest(risk_of(x)) and not any(t["Result"] not in ("NOT_ASKED",) and not t["Out"] for t in by.get((x["Key"], x["Locale"]), ()))]
+    if never:
+        said.append("%d texts of Risk 1 were read by no reader. That stops nothing and is stated in the release report" % len(never))
+    return out, blockers, queue, checks, said
+
+
+def option(argv, name, default=""):
+    return argv[argv.index(name) + 1] if name in argv and argv.index(name) + 1 < len(argv) else default
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if len(argv) < 3 or argv[0] != "gate" or not option(argv, "--out"):
+        print(__doc__)
+        return 2
+    try:
+        folder = pathlib.Path(option(argv, "--out"))
+        if folder.exists():
+            raise ValueError("%s exists and is not replaced: name another folder" % folder)
+        texts = rows_of(argv[2])
+        out, blockers, queue, checks, said = gate(rows_of(argv[1]), texts, rows_of(option(argv, "--context")) if option(argv, "--context") else ())
+        folder.mkdir(parents=True)
+        heads = list(dict.fromkeys(list(texts[0] if texts else ["Key", "Locale"]) + ["Target_Status", "Review_Reason"]))
+        for name, rows, columns in (("translations", out, heads), ("blockers", blockers, BLOCKERS), ("review_queue", queue, QUEUE), ("checks", checks, CHECKS)):
+            put(folder / (name + ".csv"), rows, columns)
+        print("%d texts blocked by readers, %d wait for a decision" % (len(blockers), len(queue)))
+        for b in blockers:
+            print("  BLOCKED %s %s: %s\n    has it now: %s, back to %s\n    lifted by: %s" % (b["Key"], b["Locale"], b["Reason"], b["Owner"], b["Return_To"], b["Lifted_By"]))
+        print("\n".join("note " + s for s in said))
+        return 1 if blockers or queue else 0
+    except (OSError, ValueError, KeyError) as err:
+        print("stopped: %s" % err)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
 
 ---
 

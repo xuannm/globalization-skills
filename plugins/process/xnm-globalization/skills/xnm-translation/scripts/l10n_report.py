@@ -2,17 +2,19 @@
 """Workbooks for people who decide: results, faults, comparison, readiness, terms. Standard library only; charts and sums stay editable in Excel.
 
   python l10n_report.py make OUT run-de [run-vi ...] [--visual fit/visual.csv ...] [--bench bench judgements-1.csv ...] [--costs costs.csv]
-                        [--proposals proposals.csv] [--need checked|person]
+                        [--proposals proposals.csv] [--need checked|person] [--readers reader_test.csv]
 
 Writes into OUT: 01 Translation-Results.xlsx, 02 Translation-QA-Report.xlsx, 03 Vendor-Comparison.xlsx, 04 Language-Readiness.xlsx,
 05 Terminology-Proposals.xlsx. The runs are closed runs of l10n_rounds.py; a bench comes from l10n_benchmark.py.
 costs.csv: Way, Item, Value, Unit, Source, with your own figures. Nothing is estimated: without figures the sheet says so.
+A text of Risk 1 that a reader misread (--readers) makes its language NOT READY at every level.
 What was not done stands there as NOT_RUN or NOT YET VERIFIED. Files that exist are not replaced.
 """
 import collections, datetime, pathlib, re, sys, zipfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import l10n_benchmark as lb
+import l10n_readers as rd
 import l10n_rounds as lr
 import project_book as pb
 
@@ -190,10 +192,13 @@ def comparison(r, path, costs=()):
                 table("Cost and time", list(costs), "nobody entered figures. They are not estimated here"), {"name": "How to read this", "rows": how, "head": 0, "widths": [120], "styles": {1: 4}}])
 
 
-GATES = (("Serious faults left", "no text is BLOCKED or waits for a person"), ("Checked by separate sessions", "every text was read by a session that did not write it"), ("Read by another model", "a model of another name read the texts"), ("Looked at in its place", "every text was drawn or seen, and has room"), ("Terms decided", "no term waits for a decision"), ("Read by a person who speaks the language", "a named person"), ("Compared with the agency", "real translations of the agency, judged without names"))
+GATES = (("Serious faults left", "no text is BLOCKED or waits for a person"), ("Checked by separate sessions", "every text was read by a session that did not write it"), ("Read by another model", "a model of another name read the texts"), ("Looked at in its place", "every text was drawn or seen, and has room"), ("Terms decided", "no term waits for a decision"), ("Read by a person who speaks the language", "a named person"), ("Compared with the agency", "real translations of the agency, judged without names"), ("Understood by readers", "no text of Risk 1 that a reader misread goes out"))
 
 
-def readiness(path, data, visual, bench, need):
+def readiness(path, data, visual, bench, need, readers=()):
+    risk = {r["Key"]: r.get("Risk", "") for r in data["Source strings"]}
+    seen_by = {(t["Key"], t["Locale"]) for t in readers if t.get("Result", "").upper() not in ("", "NOT_ASKED")}
+    after = {(x["Key"], x["Locale"]): x["Target_Status"] for x in rd.gate(readers, [dict(r, Target_Status="") for r in data["Final translations"]], [{"Key": k, "Risk": v} for k, v in risk.items()])[0]} if readers else {}
     rows, detail = [["Readiness of the languages, %s" % datetime.date.today().isoformat()], ["A language is READY only if every gate of the chosen level is passed. Level: %s" % ("a person has read it" if need == "person" else "checked by assistants, for a pilot that people watch")], [], ["Language", "State", *[g[0] for g in GATES]]], []
     for l in sorted({r["Locale"] for r in data["Final translations"]}):
         mine = [r for r in data["Final translations"] if r["Locale"] == l]
@@ -208,7 +213,11 @@ def readiness(path, data, visual, bench, need):
         g = [("PASSED" if not waiting else "FAILED", "%d texts: %s" % (len(waiting), ", ".join(waiting[:12]))), ("PASSED" if not weak else "FAILED", "%d texts: %s" % (len(weak), ", ".join(weak[:12]))), ("PASSED" if len(other) == len(mine) else "PARTLY" if other else "NOT_RUN", "%d of %d texts" % (len(other), len(mine))),
              ("NOT_RUN" if not eyes else "FAILED" if tight else "PARTLY" if len(seen) < len(mine) or any(v["Verdict"] == "LOOK" for v in eyes) else "PASSED", "%d of %d texts, %d without room%s; %s" % (len(seen & {r["Key"] for r in mine}), len(mine), len(tight), ": " + ", ".join(tight[:12]) if tight else "", ", ".join(sorted({v["Evidence"] for v in eyes})) or "nobody looked")),
              ("PASSED" if not terms else "FAILED", "waiting: %s" % (", ".join(terms[:12]) or "none")), ("PASSED" if len(people) == len(mine) else "NOT_RUN", "%d of %d texts" % (len(people), len(mine))), ("NOT YET VERIFIED" if not bench else "SEE 03", "see 03 Vendor-Comparison" if bench else "no translations of an agency were given")]
-        must = [0, 1, 4] + ([3, 5] if need == "person" else [])
+        misread = [r["Key"] for r in mine if after.get((r["Key"], l)) in ("BLOCKED", "PENDING_REVIEW")]
+        first = [r["Key"] for r in mine if rd.highest(risk.get(r["Key"]))]
+        read = [k for k in first if (k, l) in seen_by]
+        g.append(("FAILED" if misread else "NOT_RUN" if not any(loc == l for _, loc in seen_by) else "PARTLY" if len(read) < len(first) else "PASSED", "%d stopped%s; %d of %d texts of Risk 1 were read by readers" % (len(misread), ": " + ", ".join(misread[:12]) if misread else "", len(read), len(first))))
+        must = [0, 1, 4] + ([3, 5] if need == "person" else []) + ([7] if misread else [])
         rows.append([l, "READY for this level" if all(g[i][0] == "PASSED" for i in must) else "NOT READY", *[x[0] for x in g]])
         detail += [{"Language": l, "Gate": GATES[i][0], "State": x[0], "What it asks": GATES[i][1], "Counts for this level": "yes" if i in must else "no", "What was found": x[1]} for i, x in enumerate(g)]
     book(path, [{"name": "Readiness", "rows": rows, "head": 4, "styles": {1: 4}}, table("Gates", detail, "")])
@@ -247,7 +256,7 @@ def main(argv=None):
             comparison(bench, out / BOOKS[2], costs)
         else:
             book(out / BOOKS[2], [{"name": "Comparison", "rows": [["NOT YET VERIFIED: whether these translations are as good as those of a professional agency"], ["No translations of an agency were given. The way there: l10n_benchmark.py template, fill in, import, plan, judge without names, score."]], "head": 0, "widths": [120]}, table("Cost and time", costs, "nobody entered figures. They are not estimated here")])
-        readiness(out / BOOKS[3], data, visual, bench, (got["need"] or ["person"])[0])
+        readiness(out / BOOKS[3], data, visual, bench, (got["need"] or ["person"])[0], [r for f in got["readers"] for r in lr.rows_of(f)])
         proposals(out / BOOKS[4], data, [r for f in got["proposals"] for r in lr.rows_of(f)])
         print("written into %s: %s" % (out, ", ".join(BOOKS)))
         return 0

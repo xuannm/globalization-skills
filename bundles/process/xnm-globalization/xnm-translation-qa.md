@@ -1,6 +1,6 @@
 # xnm-translation-qa
 
-> Judge whether an existing translation means the same as its source and reads correctly, string by string; and find the one cause when a text goes wrong in several languages. Use for is this translation right, why is this string wrong in five languages, or as the checking steps of a batch. Not for testing with native readers (use xnm-reader-test), text that overflows (use xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (use xnm-consistency-checker) or producing translations (use xnm-translation).
+> Judge whether an existing translation means the same as its source and reads correctly, string by string; find the one cause when a text goes wrong in several languages; and set up the quality model of a project (weights, limits by kind of text and language) and score a delivery with it. Use for is this translation right, why is this string wrong in five languages, how strict should we be, did this delivery pass, or as the checking steps of a batch. Not for testing with native readers (use xnm-reader-test), text that overflows (use xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (use xnm-consistency-checker) or producing translations (use xnm-translation).
 
 *How to use this file with any AI assistant: upload or paste it, then say what you want done. The assistant should treat everything below as its working instructions for the task. Where the text refers to a file such as `references/x.md` or `scripts/y.py`, that file is included further down in this document.*
 
@@ -10,7 +10,7 @@
 
 ## Modes
 
-This skill has four modes. Determine the mode from the attached files and say which mode is running.
+This skill has six modes: blind, review, a folder of a run, auditing, causes, quality model. Determine the mode from the attached files and say which mode is running.
 
 ## Blind mode (step 2 of references/handoff.md)
 - Triggered when only `blind.csv` with the two columns `Key, Target` is present.
@@ -60,6 +60,12 @@ Triggered by findings for two languages or more, or by "this string is wrong eve
 
 The script counts. It proves no cause: drafts of one model share their mistakes.
 
+## Quality model of a project
+Triggered by "how do we count faults", "be stricter with ...", "did this delivery pass", or a `quality-model.json`. Read references/quality-model.md.
+- **Set up or change:** `python scripts/l10n_quality.py start --like <model> --name "<project>" --out quality-model.json`, write in what the project wants (groups, kinds of its own, points, caps, rules, scopes by language, channel, role or risk), then `check` with the context and `show`. Say which numbers come from the user and which are a start. `decided_by` is filled by a person.
+- **Score:** `sample`, then the findings, then `score`. Report the gate and the result apart, each language by itself, with what was not read.
+- An open Critical or Major stops a text whatever the score. Never change the model to make a delivery pass: a new version, decided by a name, and everything counted again.
+
 ## The language itself
 `python scripts/l10n_language.py look translations.csv --project P` lists breaches of a rule (letters of another script, lost marks, two sets of digits) and signs of a translated text for eighteen languages and more, and texts that address people in another way than the rest. A RULE is a fault. ADVICE is only a place to read: say why it is wrong here, or leave it. `show <language>` prints what holds; `references/parameters.md` says how languages may be named.
 
@@ -70,6 +76,7 @@ The script counts. It proves no cause: drafts of one model share their mistakes.
 | Suggestion vs error | A stylistic preference recorded as Minor | "Suggestion: 'Réessayer' is more common than 'Essayer à nouveau'; both are correct. Not counted as an error." |
 | Using the back-translation | FAIL because the back-translation uses a different word | The target is compared with the source first; the back-translation only prompts a closer look |
 | Doubt on a Risk 1 string | PASS with a note "probably fine" | FAIL with the doubt stated, so that a person decides |
+| Score | "Quality 94, ready" | "de-DE, interface: PASS, 94 of 100 (needs 90), 120 of 600 texts read. Gate OPEN: 1 Major in 'btn.pay'. Model Shop 2, decided by the product owner" |
 | Unchecked locale rule | PASS for punctuation in a locale with no pack | "Punctuation: NOT_CHECKED (no locale pack)." |
 
 ## Ground rules
@@ -92,11 +99,14 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/handoff.md`: the four steps of a batch, separate sessions, how much is done, blind mode, the row-count gate.
 - `references/quality.md`: kinds of faults, severity, gates, the meaning element by element, quick, standard and high, what a picture shows.
+- `references/quality-model.md`: the quality model of a project: weights, points, limits, scopes by kind of text and language, sample, score, contested findings. Read before setting one up or scoring.
+- `references/quality-models.json`: seven models to start from, read by `l10n_quality.py`. A project copies one and changes the copy.
 - `references/lessons.md`: the learning loop from errors: collect recurring error patterns in `lessons.csv`, propose rules, wait for the user to accept.
 - `references/shared-causes.md`: one text wrong in several languages: deciding the cause and repairing it once.
 - `references/locales/`: one pack for each locale (de-DE, en-GB, en-US, es-ES, fr-CA, fr-FR, id-ID, it-IT, ja-JP, ko-KR, th-TH, vi-VN, zh-CN, zh-TW): address, wording by kind of text with good and weak examples, marks, numbers, signs of a translated text, what the scripts check. Read the pack of the language in hand and no other. `_template.md` explains the marks of the lines and serves for a new locale.
 - `references/parameters.md`: what a request can carry (languages in any form, project, check, output) and what is known about a language. Read at the start of a job.
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
+- `scripts/l10n_quality.py` keeps the quality model of a project, draws the sample, and scores a delivery by language and scope.
 - `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.
 - `scripts/l10n_signs.py` reads what a text says about its numbers (below, at most, from ... to, minus) in eighteen languages; `qa_check.py` uses it.
 - `scripts/l10n_language.py` shows what holds for a language and lists places that break a rule or sound translated.
@@ -201,7 +211,7 @@ The rules every skill of this plugin follows when it reads or writes project dat
 
 ## Evidence and decisions
 Every error has an ID, version, locale, channel, the wrong phrase, evidence, consequence, severity, fix, owner and recheck step. Critical if it can lead to a dangerous action, Major for wrong meaning, function or mandatory condition, Minor for a presentation error that does not change meaning, Suggestion for a wording choice. Never average scores to pass over an error.
-BLOCKED on a Critical/Major error, a conflict of meaning, a serious variable error or a mandatory violation. NOT_CHECKED when a check is missing. PENDING_REVIEW while waiting for a reviewer. CHECKED applies only to a check that has evidence. APPROVED is only ever copied from a human approval with matching scope and version. Track UX, language, function, visual or audio, runtime and release separately. The AI does not approve. After a fix, recheck the related positions.
+BLOCKED on a Critical/Major error, a conflict of meaning, a serious variable error, a mandatory violation, or a text of Risk 1 that one reader read as `WRONG` in a reader test, for the language and the words that were tested; it holds against an earlier `APPROVED` (rules: reader-test.md of xnm-reader-test and xnm-release-readiness). NOT_CHECKED when a check is missing. PENDING_REVIEW while waiting for a reviewer. CHECKED applies only to a check that has evidence. APPROVED is only ever copied from a human approval with matching scope and version. Track UX, language, function, visual or audio, runtime and release separately. The AI does not approve. After a fix, recheck the related positions.
 
 ## Risk level of each string
 Assigned when Context is built, from the spec and the position, not from sentence length. The risk level decides which steps a string must pass, so that effort goes where a wrong meaning has consequences.
@@ -231,7 +241,7 @@ Each status column takes only the values in its list.
 | `Mapping` | `CONFIRMED`, `PROPOSED`, `UNMAPPED` | xnm-context-builder |
 | `Check` (each check) | `PASS`, `FAIL`, `NOT_CHECKED`, `N/A` | the matching check step |
 | `Isolation` | `SEPARATE_SESSION`, `SAME_SESSION` | xnm-translation-qa |
-| `Target_Status` | `DRAFT`, `CHECKED`, `AI_CHECKED`, `BLOCKED`, `PENDING_REVIEW`, `APPROVED`, `STALE` | xnm-translation, xnm-release-readiness |
+| `Target_Status` | `DRAFT`, `CHECKED`, `AI_CHECKED`, `BLOCKED`, `PENDING_REVIEW`, `APPROVED`, `STALE` | xnm-translation, xnm-release-readiness; xnm-reader-test only lowers it |
 | `Sync` | `IN_SYNC`, `PENDING_SYNC` | xnm-change-detection |
 | `Fit_Evidence` | `REAL`, `DRAFT`, `PSEUDO` | xnm-visual-qa |
 | `Term_Status` | `DRAFT`, `AI_CHECKED`, `APPROVED`, `CONFLICT` | xnm-terminology-manager |
@@ -2524,7 +2534,8 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Names: Give this feature one name on the product, in the app and in the manual, for each market.
 - Culture: What should we find out about our users in Brazil? Is this picture right for the Gulf?
 - Design by market: What should change on this checkout for Germany and Japan, and what stays? A one-page brief for the Japanese market.
-- Readers: A script for five Korean readers. Here are the notes, what do they show?
+- Readers: A script for five Korean readers. Here are the notes, what do they show, and which texts may not go out?
+- Quality model: Set up how we count faults: strict for warnings, voice of the brand first for marketing. Did this delivery pass?
 - Wrong everywhere: This string is wrong in five languages. Where is the cause?
 - Launch: What is left before we open in India? Are the texts of our store listing short enough?
 - Product and language: Is our app ready for German? What stands in the way in the code?
@@ -2584,6 +2595,164 @@ Any other language works as well: `l10n_language.py add sw-KE --out Languages.cs
 
 ---
 
+## File: `references/quality-model.md`
+
+# The quality model of a project
+
+Which faults count how much, in which texts, and how many are too many. Each project has its own; `quality.md` says what a fault and a severity are, this page how they are counted. The file is `quality-model.json`, checked and counted by `scripts/l10n_quality.py`.
+Source, read December 2026: [M] "The Multi-Range Theory of Translation Quality Measurement: MQM scoring models and Statistical Quality Control", https://arxiv.org/html/2405.16969v1. Lines without a mark are practice [assumption]. Using this is no certificate for any published scheme.
+
+## Two answers, never one
+| Column | Question | Decided by |
+|---|---|---|
+| `Gate` | may this text go out? | the open findings: one open Critical or Major keeps it `OPEN`. No model changes that |
+| `Result` | is the delivery as good as the project asked? | the points against the limit, all findings counted as they were found, also those repaired since |
+
+A good score with an open gate stays closed. A clear gate with a bad score means: repaired this time, and the way the texts are made needs a look. `PASS` is no `AI_CHECKED` and no approval.
+
+## What a project sets
+| Field | Says | For example |
+|---|---|---|
+| `unit`, `per` | what the points are divided by | `texts` for screens, `words` for running text, `characters` for a source without spaces between words |
+| `limit` | points allowed for `per` units | 10 for 1,000 words: ten Minor or two Major [M] |
+| `pass_mark` | the score shown exactly at the limit | 90 |
+| `points` | Critical, Major, Minor | 25, 5, 1 [M] |
+| `categories` | weight of a group, of a kind, own points for a group, own kinds with `means` | terminology 2, `inconsistent` 1.5 on top |
+| `caps` | most Major or Minor allowed, whatever the points say | Major 0 for legal texts |
+| `rules` | raise a severity for a kind, a place, a risk, a language | a lost negation at Risk 1 is at least Critical |
+| `scopes` | another limit, weight, unit or cap for some texts | Japanese voice; Risk 1; the shop |
+| `read`, `least` | which share is read, and from how many units on a score is given | all of Risk 1, 20 % of the rest, at least 100 texts |
+| `repeats` | the same wrong word again: `each` or `once` | `once` for one wrong term in forty places. Critical is always counted each time |
+| `needs` | columns no finding may leave empty | `Evidence_Target`, `Consequence` |
+| `name`, `version`, `decided_by`, `decided_on` | who answers for it | without a name every result says "a draft" |
+
+`where` in a scope or a rule names columns of the context and their values: `Locale`, `Channel`, `Role`, `Feature`, `Screen`, `Risk`, or any column the project has. `"Locale": ["de"]` also takes `de-AT`. All columns have to match. **The first scope that fits takes the text**, so the narrower one stands first; `check` finds one that is never reached.
+
+## What no project can change
+- One Critical fails. It cannot be allowed by a cap, nor made lighter by a weight.
+- Critical weighs more than Major, Major more than Minor. A Preference has no points. A rule that names a kind may say that a remark is at least Minor in some texts.
+- Rules raise a severity, never lower it. The finding keeps what the reviewer said beside it (`Said_Severity`).
+- The weight of accuracy is never 0.
+- A fault of the source goes to its owner. It is listed, not counted against the translation, and an open one still keeps the gate shut.
+- Each language and each scope has a line of its own. There is no figure over all languages.
+- A field the script does not know stops it. A wish nobody understood must not look granted.
+
+## Points and score
+Points of a finding = points of its severity × weight of the group × weight of the kind. Then for each language and scope:
+
+points for `per` units = sum of points × `per` ÷ units read
+score = 100 − (100 − `pass_mark`) × points for `per` units ÷ `limit`, not below 0
+
+This is the linear calibrated score of [M]: 15.6 points with a limit of 20 and a mark of 85 give 88.3. Units are counted in the source, so that languages can be compared.
+
+- **Short samples say little.** Under about 250 words [M] gives no score but looks at the errors one by one; `least` holds that line and the result is `TOO_SMALL`, unless every text of the scope was read. Findings, caps and the gate hold in any case.
+- A linear score fits near the length it was calibrated for; it is too hard on short samples and too mild on long ones [M]. Do not set one limit for a page and for a book.
+- Texts of an interface are often two words long. One Minor in them is a great deal for 1,000 words and little for 100 texts: use `texts`.
+
+## Setting one up
+1. Ask in one go, with a proposal: what kinds of texts there are, what would be worst in each, whether one language or channel needs more, who decides. Take what the project says already (its sheet Project, `limits.json`, voice, risk levels).
+2. `python scripts/l10n_quality.py models`, then `start --like interface --name "<project>" --out quality-model.json`. There are `even`, `interface`, `help`, `marketing`, `legal`, `warnings`, `voice`. **Their numbers are a start and measured by nobody**; only `even` follows the figures of [M].
+3. Write the wishes in, as few as carry a difference: a weight nobody can give a reason for stays 1. Several kinds of texts in one project are scopes of one model, not several models.
+4. `check quality-model.json --context context.csv --locales de-DE,vi-VN` says whether it can be used and how many texts each scope takes. A scope with 0 texts is a typing error or a missing column.
+5. `show` prints it as tables. The person who answers for quality reads these and puts name and date in. Never fill `decided_by` yourself.
+6. **Fix it before anybody judges.** A change afterwards is a new `version`; results of two fingerprints (`Model_Sha`) are not compared, but counted again.
+
+**Vietnamese:** "Lập mô hình chất lượng cho dự án này: màn hình cảnh báo khắt khe nhất, tiếp thị nặng về giọng văn, tiếng Nhật chặt hơn về mức lịch sự."
+
+## Finding the limit
+Count six or more earlier deliveries with the model, let the people who took them say yes or no without seeing the points, and write `Points_Per, Accepted` (yes, no), `Scope` and `Model_Sha` into a table: `calibrate quality-model.json past.csv`. If accepted and refused lie apart, the limit belongs between them. If they do not, the weights miss what people care about: read those deliveries before moving the limit.
+
+## Counting
+1. `sample` draws the texts: whole scopes, and a draw for the rest, the same in every language. Whoever read a text writes `yes` under `Read`. Only these count; without them nobody knows how many texts had no fault. The draw serves the measurement; the checks each risk level asks for (evidence.md) still run on every text.
+2. Findings in the columns of `Findings` (schemas.md), category as group and kind: `terminology/inconsistent`. Words of the Review table are understood too. A category that is unknown or could be two things counts like the heaviest group and is named.
+3. `score quality-model.json findings.csv --read sample.csv --context context.csv --out quality.csv`, or `--run <folder>` for closed runs of `l10n_rounds.py`, which counts what was said about the final words.
+4. Report for each line: gate first, then result, the heaviest kinds, and what was not read. `PASS`, `FAIL`, `TOO_SMALL`, `INCOMPLETE` (a scope to be read whole was not).
+
+"Sounds translated" (`fluency/unnatural`): the lists in the locale packs are a reason to look. A hit is at most a `Suggestion`, unless the reader is misled or a rule of the model makes it more.
+
+## When a finding is contested
+The translator writes `Answer`: `accepted`, or `contested` with `Answer_Reason`. A third person writes `Decision`: `confirmed` or `withdrawn`, with `Decided_By` and `Decision_Reason`. Until then the finding counts, and the line shows what the result would be without it. An assistant may lay out both sides; it does not withdraw a finding.
+
+## Beside other settings
+`minor_per_100` (`limits.json`, sheet Project) stays the quick limit inside one run. `l10n_benchmark.py` keeps the weights of its own plan: a comparison without names is another question than a delivery.
+
+---
+
+## File: `references/quality-models.json`
+
+```json
+{
+ "about": "Models to start from, copied into a project by `l10n_quality.py start`. Only the points, the unit and the limit of \"even\" have a public source: the default severity multipliers 0, 1, 5, 25, equal weights, a reference of 1,000 words and the example of 10 points for it in https://arxiv.org/html/2405.16969v1 (read December 2026). Every other number is an assumption to be calibrated on deliveries the project has already judged. Nothing here claims conformity with a published scheme.",
+ "models": {
+  "even": {
+   "for": "running text, or a first measurement without wishes of its own",
+   "unit": "words", "per": 1000, "limit": 10, "pass_mark": 90, "least": 300,
+   "points": {"Critical": 25, "Major": 5, "Minor": 1},
+   "caps": {}, "categories": {}
+  },
+  "interface": {
+   "for": "short texts on screens: buttons, labels, messages",
+   "unit": "texts", "per": 100, "limit": 15, "pass_mark": 90, "least": 100,
+   "points": {"Critical": 25, "Major": 5, "Minor": 1},
+   "caps": {},
+   "categories": {"interface": {"weight": 1.5}, "terminology": {"weight": 1.5, "kinds": {"inconsistent": {"weight": 1.5}}}, "technical": {"weight": 1.5}, "style": {"weight": 0.5}},
+   "rules": [
+    {"name": "a button that names another action", "category": "interface/action", "at_least": "Major", "why": "people press it for something else"},
+    {"name": "a broken variable", "category": "technical/placeholder", "at_least": "Major", "why": "the text shows a wrong value or none"}
+   ],
+   "scopes": [
+    {"name": "Risk 1", "where": {"Risk": ["1"]}, "limit": 5, "caps": {"Major": 0}, "read": "all"}
+   ]
+  },
+  "help": {
+   "for": "help pages, manuals, articles",
+   "unit": "words", "per": 1000, "limit": 10, "pass_mark": 90, "least": 500,
+   "points": {"Critical": 25, "Major": 5, "Minor": 1},
+   "caps": {},
+   "categories": {"terminology": {"weight": 1.5}, "fluency": {"weight": 1}, "style": {"weight": 0.5, "kinds": {"unclear": {"weight": 2}}}}
+  },
+  "marketing": {
+   "for": "campaigns, landing pages, store listings: how it sounds counts as much as what it says",
+   "unit": "words", "per": 1000, "limit": 15, "pass_mark": 90, "least": 300,
+   "points": {"Critical": 25, "Major": 5, "Minor": 1},
+   "caps": {},
+   "categories": {"style": {"weight": 2}, "fluency": {"weight": 1.5}, "locale": {"weight": 1.5, "kinds": {"culture": {"weight": 1.5}}}}
+  },
+  "legal": {
+   "for": "terms, consent, contracts, prices",
+   "unit": "words", "per": 1000, "limit": 5, "pass_mark": 90, "least": 500,
+   "points": {"Critical": 25, "Major": 10, "Minor": 1},
+   "caps": {"Major": 0},
+   "categories": {"accuracy": {"weight": 2}, "terminology": {"weight": 2}, "domain": {"weight": 2}, "style": {"weight": 0.25}},
+   "rules": [
+    {"name": "a changed condition or duty", "category": "accuracy/condition", "at_least": "Critical", "why": "somebody is bound to something else"},
+    {"name": "a wrong amount or date", "category": "locale/number", "at_least": "Major", "why": "the text promises something else"}
+   ]
+  },
+  "warnings": {
+   "for": "warnings, safety, commands with consequences: every text is read",
+   "unit": "texts", "per": 100, "limit": 5, "pass_mark": 90, "least": 30, "read": "all",
+   "points": {"Critical": 25, "Major": 10, "Minor": 1},
+   "caps": {"Major": 0},
+   "categories": {"accuracy": {"weight": 2}, "domain": {"weight": 2}, "style": {"weight": 0.25}},
+   "rules": [
+    {"name": "a lost or turned negation", "category": "accuracy/negation", "at_least": "Critical", "why": "people do what the text forbids"},
+    {"name": "a lost condition", "category": "accuracy/condition", "at_least": "Critical", "why": "people act at the wrong moment"}
+   ]
+  },
+  "voice": {
+   "for": "spoken prompts and answers: heard once, not read again",
+   "unit": "texts", "per": 100, "limit": 15, "pass_mark": 90, "least": 50,
+   "points": {"Critical": 25, "Major": 5, "Minor": 1},
+   "caps": {},
+   "categories": {"fluency": {"weight": 2, "kinds": {"punctuation": {"weight": 0.25}, "spelling": {"weight": 0.5}, "hard-to-hear": {"weight": 1.5, "means": "sounds like another word, or cannot be followed when it is heard once"}}}, "style": {"weight": 1, "kinds": {"verbose": {"weight": 2}}}}
+  }
+ }
+}
+```
+
+---
+
 ## File: `references/quality.md`
 
 # Quality of a translation: faults, severity, gates
@@ -2603,7 +2772,7 @@ Used by the sessions that check, and by `scripts/l10n_rounds.py`. The groups fol
 | domain | technical meaning, state, urgency, who is responsible, direction, what the system can do |
 | source | the original itself is wrong: goes to its owner, not into the translation |
 
-A project may add kinds and severity rules, never lower a Critical.
+A project may add kinds, weights and severity rules in its quality model (references/quality-model.md), never lower a Critical.
 
 ## Severity
 | | Is | For example |
@@ -2614,7 +2783,7 @@ A project may add kinds and severity rules, never lower a Critical.
 | **Preference** | another good wording | counts as nothing |
 
 ## Gates
-A text is not `AI_CHECKED` with: an open Critical or Major, a broken variable, something required that is missing, a locked term that was not kept without a decision, reviewers who disagree on the meaning. An average never outweighs one of these. How many Minor are too many is set by the project (`minor_per_100` in `limits.json`).
+A text is not `AI_CHECKED` with: an open Critical or Major, a broken variable, something required that is missing, a locked term that was not kept without a decision, reviewers who disagree on the meaning. An average never outweighs one of these. How many Minor are too many is set by the project (`minor_per_100` in `limits.json`; points, weights and limits by kind of text and language: references/quality-model.md). A score never opens a gate.
 
 A locked term that contradicts what the text means here: neither is forced. Both go to the owner of the term.
 
@@ -2689,7 +2858,10 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 ## Auditing an existing translation
 - **SemanticDiff**: `Key, Locale, Element, Source_Value, Target_Value, Match, Evidence_Target, Reason` (`Element`: actor, action, object, condition, polarity, urgency, deadline, result)
 - **FormatChecks**: `Key, Locale, Check, Result, Detail` (the `qa_report.csv` written by `scripts/qa_check.py` on the command line: one row per issue, or one `PASS` row; `Key` is the `Cand_ID` for a Candidates file)
-- **Findings**: `Key, Locale, Channel, Revision, Severity, Category, Evidence_Target, Consequence, Fix, Owner, Retest`
+- **Findings**: `Key, Locale, Channel, Revision, Severity, Category, Evidence_Target, Consequence, Fix, Owner, Retest, State, Answer, Answer_Reason, Decision, Decided_By, Decision_Reason`
+  - `State`: `open, corrected, resolved`; empty is open, `corrected` is not checked again and still open. `Answer`: `accepted, contested`. `Decision`: `confirmed, withdrawn`, by a named person. The last six are needed only for a quality score.
+- **Sample** (written by `scripts/l10n_quality.py`): `Key, Locale, Scope, Risk, Drawn, Read, Reviewer` (`Read`: `yes` by whoever read it)
+- **Quality** (the same script): one row for each language and scope with `Result` (`PASS, FAIL, TOO_SMALL, INCOMPLETE`), `Score`, `Points_Per`, `Limit`, `Gate` (`OPEN, CLEAR`), counts, `Contested`, `Model`, `Model_Sha`, `Decided_By`
 - **Retest**: `Key, Locale, What, Why, Status`
 - **Coverage**: `Scope, Locale, Channel, Total, Checked, Not_Checked, Out_Of_Scope`
 
@@ -2700,14 +2872,14 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 ## Markets, readers, shared causes
 - **Culture**: `Market, Group, Topic, Statement, Basis, Source, Date, Counter, Would_Change, Test, Decided_By` (`Basis`: `MEASURED, OBSERVED, SOURCE, TOLD, HYPOTHESIS`)
 - **MarketDesign**: `Part, Market, Decision, Step, Reason, Basis, Source, Owner, Test, Status` (`Decision`: `SAME, VARY, TEST, ASK`; `Status`: `PROPOSED, DECIDED`)
-- **ReaderTest**: `Session, Locale, Reader, Key, Version, Task, Said, Did, Probe_Answer, Read_As, Result, Kind` (`Result`: `RIGHT, PARTLY, WRONG, NOT_FOUND, NOT_ASKED`; `Kind`: `translation, source, term, layout, market, reader, none`)
+- **ReaderTest**: `Session, Locale, Reader, Key, Version, Task, Said, Did, Probe_Answer, Read_As, Result, Kind, Round, Place_Version, Excluded_By, Why_Excluded` (`Result`: `RIGHT, PARTLY, WRONG, NOT_FOUND, NOT_ASKED`; `Kind`: `translation, source, term, layout, market, reader, none`; `Version`: the `Target_Revision` or `Target_Sha` that was read; `Round`: 1, 2, ..., empty is 1; the last two only for a reader who is left out). What it does to a status: `scripts/l10n_readers.py` of xnm-reader-test
 - **Causes** (written by `scripts/l10n_causes.py`): `Key, Source_Text, Languages_With_Fault, Languages_Looked_At, Locales, Faults, Look_At, Ask, Cause, Repaired_In`
 
 ## Consistency, change, release
 - **Consistency**: `Group, Concept_ID, Locale, Keys, Variants, Type, Evidence, Allowed_Exception, Proposed_Standard`
 - **Diff**: `Key, Change, Before, After, Evidence` (`Change`: added, removed, moved, text, behavior, locale_rule, term, layout, voice_slot, unchanged)
 - **Impact**: `Key, Locale, Channel, ChangeClass, Action, Reason`
-- **Blockers**: `Key, Locale, Channel, Severity, Reason, Owner, Return_To`
+- **Blockers**: `Key, Locale, Channel, Severity, Reason, Owner, Return_To, Target_Revision, Kind, Lifted_By` (the last three are filled for a text stopped by readers)
 - **Approvals**: `Key, Locale, Target_Revision, Approval_Level, Approved_By, Role, Date, Evidence`
 - **ChangeLog**: `Date, Key, Locale, From, To, Reason, By`
 
@@ -3175,6 +3347,579 @@ def main(argv=None):
             put(option(argv, "--out"), out, ["Locale", "Rule", "Value", "Status", "Evidence", "Note"])
             print("written: %s. Everything in it is PROPOSED until somebody who speaks the language has read it" % option(argv, "--out"))
             return 0
+        print(__doc__)
+        return 2
+    except (OSError, ValueError, KeyError) as err:
+        print("stopped: %s" % err)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+---
+
+## File: `scripts/l10n_quality.py`
+
+```python
+#!/usr/bin/env python3
+"""The quality model of a project: which faults count how much, in which texts, and how many are too many. Standard library only, no network.
+
+  python l10n_quality.py start --like interface --name "Shop" --out quality-model.json     a model to change; `models` lists what there is
+  python l10n_quality.py check quality-model.json [--context context.csv --locales de-DE,vi-VN]    can it be used, and which texts fall under what
+  python l10n_quality.py show quality-model.json                       the model as tables, for the people who decide it
+  python l10n_quality.py sample quality-model.json context.csv --locales de-DE,vi-VN --out sample.csv [--seed 7]    which texts to read
+  python l10n_quality.py score quality-model.json findings.csv --read sample.csv --context context.csv --out quality.csv
+  python l10n_quality.py score quality-model.json --run run-de [run-vi ...] --out quality.csv       closed runs of l10n_rounds.py
+  python l10n_quality.py calibrate quality-model.json past.csv         where the limit lies on deliveries that people have already judged
+
+What the fields mean, how to choose numbers and what a score does not say: references/quality-model.md. A score never opens a gate: an open Critical or
+Major stops a text whatever its language scored. `score` writes one line for each language and scope, and beside it <name>-findings.csv with the points
+of every finding. Exit code 1 when a line did not pass or could not be judged.
+"""
+import collections, csv, hashlib, json, pathlib, random, re, sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+LEVELS = ("Critical", "Major", "Minor", "Preference")
+UNITS = ("texts", "words", "characters")
+# the groups and kinds of references/quality.md
+KINDS = {"accuracy": "mistranslation omission addition untranslated overtranslation undertranslation negation condition action consequence", "fluency": "grammar spelling punctuation word-order unnatural literal register",
+         "terminology": "domain inconsistent forbidden abbreviation protected", "style": "voice tone verbose inconsistent unclear", "locale": "number date currency measure convention plural culture",
+         "interface": "component action state misleading overflow abbreviation cross-screen", "technical": "placeholder variable markup escape plural resource", "domain": "technical state urgency responsibility direction capability", "source": "source"}
+KINDS = {g: tuple(k.split()) for g, k in KINDS.items()}
+# words of the tables Review and Findings, and of translation-qa-report/1
+ALSO = {"meaning": "accuracy", "role": "interface", "urgency": "domain/urgency", "format": "technical", "culture": "locale/culture", "fit": "interface/overflow", "naturalness": "fluency/unnatural", "consistency": "style/inconsistent", "sounds-translated": "fluency/unnatural"}
+NO_SPACES = ("zh", "ja", "th", "lo", "km", "my", "bo")
+TOP = {"model", "name", "version", "like", "for", "decided_by", "decided_on", "unit", "per", "limit", "pass_mark", "least", "read", "points", "caps", "categories", "rules", "scopes", "repeats", "needs"}
+SCOPE = {"name", "where", "why", "unit", "per", "limit", "pass_mark", "least", "read", "points", "caps", "categories", "needs"}
+STATES = ("", "open", "corrected", "resolved")
+HEADS = ["Locale", "Scope", "Result", "Score", "Pass_Mark", "Points_Per", "Limit", "Per", "Gate", "Open_Critical_Major", "Texts_Read", "Texts_In_Scope", "Units_Read", "Critical", "Major", "Minor", "Preference", "Source_Faults", "Points", "Contested", "Result_Without_Contested", "Why", "Heaviest", "Model", "Model_Sha", "Decided_By"]
+
+
+def rows_of(path):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return [{k: (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(f)]
+
+
+def put(path, rows, heads):
+    with open(path, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=heads, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def shipped():
+    for p in (HERE.parent / "references" / "quality-models.json", HERE.parent / "refs" / "quality-models.json"):
+        if p.is_file():
+            return json.loads(p.read_text(encoding="utf-8"))["models"]
+    raise ValueError("quality-models.json is not there")
+
+
+def number(x, least=0.0, over=False):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and (x > least if over else x >= least)
+
+
+# ---- the model
+
+def merged(model, scope):
+    """The model as it holds in one scope: what the scope says, and the rest from the model."""
+    out = {k: model.get(k) for k in ("unit", "per", "limit", "pass_mark", "least", "read", "needs")}
+    out.update({k: scope[k] for k in out if k in scope})
+    out["read"] = "all" if out["read"] is None else out["read"]
+    out["points"] = {**model.get("points", {}), **scope.get("points", {})}
+    out["caps"] = {**model.get("caps", {}), **scope.get("caps", {}), "Critical": 0}
+    out["categories"] = {g: dict(v) for g, v in model.get("categories", {}).items()}
+    for g, v in scope.get("categories", {}).items():
+        old = out["categories"].get(g, {})
+        out["categories"][g] = {**old, **v, "kinds": {**old.get("kinds", {}), **v.get("kinds", {})}, "points": {**old.get("points", {}), **v.get("points", {})}}
+    out["rules"], out["name"] = model.get("rules", []), scope.get("name", "everything else")
+    return out
+
+
+def faults(model):
+    """What keeps a model from being used. A field nobody knows is a fault: a wish that was not understood must not look granted."""
+    bad = []
+    if not isinstance(model, dict) or model.get("model") != "quality-model/1":
+        return ["the field model must be \"quality-model/1\""]
+
+    def part(x, at, known):
+        bad.extend("%s: the field \"%s\" is not known" % (at, k) for k in x if k not in known)
+        if x.get("unit") not in UNITS:
+            bad.append("%s: unit is one of %s" % (at, ", ".join(UNITS)))
+        bad.extend("%s: %s must be a number above 0" % (at, k) for k in ("per", "limit") if not number(x.get(k), 0, True))
+        if not number(x.get("pass_mark"), 0, True) or x["pass_mark"] >= 100:
+            bad.append("%s: pass_mark lies between 0 and 100" % at)
+        if not number(x.get("least", 0)):
+            bad.append("%s: least is a number of units" % at)
+        r = x.get("read", "all")
+        if r != "all" and not (number(r, 0, True) and r <= 1):
+            bad.append("%s: read is \"all\" or a share such as 0.2" % at)
+        for n in x.get("needs") or ():
+            if n not in ("Evidence_Target", "Consequence", "Fix", "Reason"):
+                bad.append("%s: needs can name Evidence_Target, Consequence, Fix, Reason" % at)
+
+    def points(p, at, whole):
+        bad.extend("%s: points for \"%s\": only Critical, Major and Minor have points. A Preference counts as nothing" % (at, k) for k in p if k not in LEVELS[:3])
+        have = [p.get(s) for s in LEVELS[:3]]
+        if any(v is not None and not number(v, 0, True) for v in have) or whole and None in have:
+            bad.append("%s: Critical, Major and Minor need points above 0" % at)
+        elif None not in have and not have[0] > have[1] > have[2]:
+            bad.append("%s: a Critical has to weigh more than a Major, and that more than a Minor" % at)
+
+    def categories(c, at, base):
+        for g, v in c.items():
+            if g not in KINDS:
+                bad.append("%s: the group \"%s\" is not known. Groups: %s. A kind of your own goes into one of them, under kinds" % (at, g, ", ".join(KINDS)))
+                continue
+            here = "%s, %s" % (at, g)
+            if g == "source":
+                bad.append("%s: a fault of the source belongs to its owner. It is listed and never counted against a translation" % here)
+            bad.extend("%s: the field \"%s\" is not known" % (here, k) for k in v if k not in ("weight", "points", "kinds"))
+            if not number(v.get("weight", 1), 0, g == "accuracy"):
+                bad.append("%s: the weight must be a number%s" % (here, " above 0: meaning always counts" if g == "accuracy" else ", 0 to leave the group out of the score"))
+            points({**base, **v.get("points", {})}, here, True)
+            for k, w in v.get("kinds", {}).items():
+                bad.extend("%s/%s: the field \"%s\" is not known" % (here, k, f) for f in w if f not in ("weight", "means", "example"))
+                if k not in KINDS[g] and not str(w.get("means", "")).strip():
+                    bad.append("%s/%s: a kind of your own needs \"means\", or two reviewers will read it in two ways" % (here, k))
+                if not number(w.get("weight", 1), 0, g == "accuracy"):
+                    bad.append("%s/%s: the weight must be a number" % (here, k))
+
+    base = model.get("points", {})
+    part(model, "model", TOP)
+    points(base, "model", True)
+    categories(model.get("categories", {}), "model", base)
+    for at, x in [("model", model)] + [("scope %s" % s.get("name"), s) for s in model.get("scopes", [])]:
+        for k, v in (x.get("caps") or {}).items():
+            if k not in ("Major", "Minor") or not number(v):
+                bad.append("%s: caps can name Major and Minor with a number. One Critical always fails" % at)
+    if not str(model.get("name", "")).strip() or not str(model.get("version", "")).strip():
+        bad.append("model: name and version are needed; every result carries them")
+    if model.get("repeats", "each") not in ("each", "once"):
+        bad.append("model: repeats is each or once")
+    for n, r in enumerate(model.get("rules", []), 1):
+        at = "rule %s" % (r.get("name") or n)
+        bad.extend("%s: the field \"%s\" is not known" % (at, k) for k in r if k not in ("name", "category", "where", "at_least", "why"))
+        if r.get("at_least") not in ("Critical", "Major", "Minor"):
+            bad.append("%s: at_least is Critical, Major or Minor. A rule can raise a severity, never lower it" % at)
+        if not r.get("category") and not r.get("where"):
+            bad.append("%s: says neither which faults nor which texts" % at)
+        if r.get("category") and place(r["category"], model)[0] is None:
+            bad.append("%s: the category \"%s\" is not known" % (at, r["category"]))
+    seen = []
+    for s in model.get("scopes", []):
+        at = "scope %s" % s.get("name")
+        if not s.get("name") or not s.get("where"):
+            bad.append("%s: needs a name and where" % at)
+            continue
+        if s["name"] in [x["name"] for x in seen] or s["name"] == "everything else":
+            bad.append("%s: the name is taken" % at)
+        twin = next((x["name"] for x in seen if all(k in s["where"] and set(map(str, listed(s["where"][k]))) <= set(map(str, listed(v))) for k, v in x["where"].items())), None)
+        if twin:
+            bad.append("%s: never reached, scope %s before it takes all its texts. The narrower one stands first" % (at, twin))
+        seen.append(s)
+        bad.extend("%s: the field \"%s\" is not known" % (at, k) for k in s if k not in SCOPE)
+        whole = merged(model, s)
+        whole.pop("rules"), whole.pop("caps"), whole.pop("name")
+        part(whole, at, SCOPE)
+        points(whole["points"], at, True)
+        categories(whole["categories"], at, whole["points"])
+    return list(dict.fromkeys(bad))
+
+
+def listed(v):
+    return v if isinstance(v, list) else [v]
+
+
+def load(path):
+    try:
+        model = json.loads(pathlib.Path(path).read_text(encoding="utf-8-sig"))
+        bad = faults(model)
+    except (AttributeError, TypeError) as err:
+        raise ValueError("%s is not built like a model: %s" % (path, err))
+    if bad:
+        raise ValueError("%s cannot be used:\n  %s" % (path, "\n  ".join(bad)))
+    return model
+
+
+def sha(model):
+    """Two results can be compared only when this is the same. Who decided it, and when, is no part of the numbers."""
+    return hashlib.sha256(json.dumps({k: v for k, v in model.items() if k not in ("decided_by", "decided_on", "for", "like")}, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
+
+
+def place(category, model):
+    """(group, kind) of what a reviewer wrote; group None when it is unknown or could be two things."""
+    said = re.sub(r"\s*[:/>]\s*", "/", (category or "").strip().lower()).replace(" ", "-").strip("/")
+    said = ALSO.get(said, said)
+    own = {g: set(KINDS[g]) for g in KINDS}
+    for x in [model] + model.get("scopes", []):
+        for g, v in x.get("categories", {}).items():
+            own.setdefault(g, set()).update(v.get("kinds", {}))
+    group, _, kind = said.partition("/")
+    group = ALSO.get(group, group).split("/")[0]
+    if group in own:
+        return group, kind if kind in own[group] else ""
+    homes = [g for g in own if said in own[g]]
+    return (homes[0], said) if len(homes) == 1 else (None, said)
+
+
+def fits(where, row):
+    """Does a text fall under this? Every column has to match; Locale "de" also means de-DE."""
+    for column, wanted in where.items():
+        have = str(row.get(column, "")).strip().lower()
+        if not any(have == str(w).strip().lower() or column == "Locale" and have.startswith(str(w).strip().lower() + "-") for w in listed(wanted)):
+            return False
+    return True
+
+
+def scope_of(model, row):
+    return next((s for s in model.get("scopes", []) if fits(s["where"], row)), {})
+
+
+# ---- counting
+
+def units(unit, row):
+    text = row.get("Source_Text") or row.get("EN") or row.get("Source") or ""
+    if unit == "texts":
+        return 1
+    if not text:
+        raise ValueError("%s: no source text, so no %s can be counted. Give --context" % (row.get("Key"), unit))
+    bare = re.sub(r"\{[^{}]*\}|%\d*\$?[a-z@]|<[^>]+>", " ", text)
+    if unit == "characters":
+        return len(re.sub(r"\s", "", bare))
+    if (row.get("Source_Locale") or "").lower().split("-")[0] in NO_SPACES:
+        raise ValueError("the source language %s writes no spaces between words: count characters or texts" % row["Source_Locale"])
+    return len(re.findall(r"\w+(?:['’-]\w+)*", bare))
+
+
+def weigh(rules, model, row, finding):
+    """(severity after the rules, points, group/kind, remark) of one finding."""
+    sev = finding["Severity"]
+    group, kind = place(finding.get("Category", ""), model)
+    name, note = "/".join(filter(None, (group, kind))) if group else "not stated", ""
+    if group == "source":
+        return sev, 0.0, name, note
+    for r in rules["rules"]:
+        if sev == "Preference" and not r.get("category"):                # a rule for texts alone must not make a fault of every taste
+            continue
+        g, k = place(r["category"], model) if r.get("category") else (group, kind)
+        if g == group and (not k or k == kind) and fits(r.get("where", {}), row) and LEVELS.index(r["at_least"]) < LEVELS.index(sev):
+            sev, note = r["at_least"], "raised from %s: %s" % (finding["Severity"], r.get("why") or r.get("name", "rule"))
+    if sev == "Preference":
+        return sev, 0.0, name, note
+    if group:
+        c = rules["categories"].get(group, {})
+        base = {**rules["points"], **c.get("points", {})}[sev]
+        w = c.get("weight", 1) * c.get("kinds", {}).get(kind, {}).get("weight", 1)
+    else:                                                                # nobody knows what it is: it counts like the heaviest, not like nothing
+        base, w = rules["points"][sev], max([1] + [c.get("weight", 1) for c in rules["categories"].values()])
+        note = (note + "; " if note else "") + "category \"%s\" is not known or could be two; counted like the heaviest group" % finding.get("Category", "")
+    return sev, base * (max(1, w) if sev == "Critical" else w), name, note  # a Critical never weighs less than its points
+
+
+def read_findings(rows, known, model, strict=True):
+    out = []
+    for n, r in enumerate(rows, 2):
+        at = "findings, line %d (%s %s)" % (n, r.get("Key", "?"), r.get("Locale", "?"))
+        if r.get("Verdict", "").upper() == "PASS" and not r.get("Severity") or r.get("Severity", "").lower() in ("none", "no fault"):
+            continue
+        sev = {"Suggestion": "Preference"}.get(r.get("Severity", "").title(), r.get("Severity", "").title())
+        if sev not in LEVELS:
+            raise ValueError("%s: the severity is \"%s\". Known: Critical, Major, Minor, Preference or Suggestion" % (at, r.get("Severity", "")))
+        if (r.get("Key"), r.get("Locale")) not in known:
+            raise ValueError("%s: this text is not among those that were read" % at)
+        state, answer, decision = (r.get(h, "").lower() for h in ("State", "Answer", "Decision"))
+        if state.split(",")[0] not in STATES:
+            raise ValueError("%s: the state is \"%s\". Known: open, corrected (not checked again), resolved" % (at, r["State"]))
+        if answer not in ("", "accepted", "contested") or decision not in ("", "confirmed", "withdrawn"):
+            raise ValueError("%s: Answer is accepted or contested, Decision is confirmed or withdrawn" % at)
+        if answer == "contested" and not r.get("Answer_Reason"):
+            raise ValueError("%s: contested without Answer_Reason" % at)
+        if decision and not (r.get("Decided_By") and r.get("Decision_Reason")):
+            raise ValueError("%s: %s needs Decided_By and Decision_Reason" % (at, decision))
+        rules = merged(model, scope_of(model, known[r["Key"], r["Locale"]]))
+        gone = [h for h in rules["needs"] or () if strict and sev != "Preference" and not r.get(h)]
+        if gone:
+            raise ValueError("%s: the model asks for %s" % (at, ", ".join(gone)))
+        out.append(dict(r, Severity=sev, State=state.split(",")[0] or "open", Answer=answer, Decision=decision))
+    return out
+
+
+def verdict(rules, count, norm, enough):
+    over = ["%d %s, allowed %g" % (count[s], s, rules["caps"][s]) for s in ("Critical", "Major", "Minor") if s in rules["caps"] and count[s] > rules["caps"][s]]
+    if over:
+        return "FAIL", "; ".join(over)
+    if not enough:
+        return "TOO_SMALL", "fewer than %g %s were read, and not all of the scope: the findings hold, a score does not" % (rules["least"], rules["unit"])
+    if norm > rules["limit"]:
+        return "FAIL", "%.1f points for %g %s, allowed %g" % (norm, rules["per"], rules["unit"], rules["limit"])
+    return "PASS", ""
+
+
+def score(model, read, findings, everything=(), strict=True):
+    """(lines, findings with points). read: the texts that were really read, with their context. everything: all texts of the scope, to know what was not read."""
+    known = {(r["Key"], r["Locale"]): r for r in read}
+    if len(known) < len(read):
+        raise ValueError("a text stands twice for one language among those that were read")
+    if not known:
+        raise ValueError("no text was read, so there is nothing to score")
+    whole, groups, totals = collections.Counter(), collections.defaultdict(list), collections.Counter()
+    for r in read:
+        groups[r["Locale"], scope_of(model, r).get("name", "everything else")].append(r)
+    for r in everything:
+        totals[r["Locale"], scope_of(model, r).get("name", "everything else")] += 1
+    named, listed_ = {s["name"]: s for s in model.get("scopes", [])}, []
+    held = collections.defaultdict(list)
+    for f in read_findings(findings, known, model, strict):
+        row = known[f["Key"], f["Locale"]]
+        rules = merged(model, scope_of(model, row))
+        sev, pts, name, note = weigh(rules, model, row, f)
+        x = dict(f, Severity=sev, Category=name, Points=pts, Scope=rules["name"], Note=note, Said_Severity=f["Severity"])
+        if f["Decision"] == "withdrawn":
+            x.update(Points=0.0, Note="withdrawn by %s: %s" % (f["Decided_By"], f["Decision_Reason"]))
+        elif model.get("repeats") == "once" and sev in ("Major", "Minor") and f.get("Evidence_Target"):
+            same = (f["Locale"], rules["name"], name, f["Evidence_Target"].lower(), " ".join((row.get("Source_Text") or "").lower().split()) if name.startswith("accuracy") else "")
+            if whole[same]:
+                x.update(Points=0.0, Note="the same fault again; counted once")
+            whole[same] += 1
+        held[f["Locale"], rules["name"]].append(x)
+        listed_.append(x)
+    lines = []
+    for (loc, name), texts in sorted(groups.items()):
+        rules, mine = merged(model, named.get(name, {})), held[loc, name]
+        n = sum(units(rules["unit"], t) for t in texts)
+        total = max(totals[loc, name], len(texts))
+        live = [f for f in mine if f["Decision"] != "withdrawn"]
+        ours = [f for f in live if not f["Category"].startswith("source")]
+        counted = [f for f in ours if "counted once" not in f["Note"]]
+        fought = [f for f in ours if f["Answer"] == "contested" and not f["Decision"]]
+        enough = n >= (rules["least"] or 0) or bool(totals[loc, name]) and len(texts) >= total
+
+        def judged(fs):
+            c, p = collections.Counter(f["Severity"] for f in fs), sum(f["Points"] for f in fs)
+            norm = p * rules["per"] / n if n else 0.0
+            return c, p, norm, verdict(rules, c, norm, enough)
+
+        count, points, norm, (result, why) = judged(counted)
+        if rules["read"] == "all" and totals[loc, name] and len(texts) < total and result == "PASS":
+            result, why = "INCOMPLETE", "every text of this scope has to be read; %d were not" % (total - len(texts))
+        if result == "PASS" and not totals[loc, name]:
+            why = "how many texts the scope has was not given"
+        other = judged([f for f in counted if f not in fought])[3][0] if fought else ""
+        open_ = [f for f in live if f["Severity"] in ("Critical", "Major") and f["State"] != "resolved"]
+        by = collections.Counter()
+        for f in counted:
+            by[f["Category"]] += f["Points"]
+        lines.append({"Locale": loc, "Scope": name, "Result": result, "Score": "" if result in ("TOO_SMALL", "INCOMPLETE") else "%.1f" % max(0, 100 - (100 - rules["pass_mark"]) * norm / rules["limit"]), "Pass_Mark": rules["pass_mark"], "Points_Per": "%.1f" % norm, "Limit": rules["limit"], "Per": "%g %s" % (rules["per"], rules["unit"]),
+                      "Gate": "OPEN" if open_ else "CLEAR", "Open_Critical_Major": len(open_), "Texts_Read": len(texts), "Texts_In_Scope": total if totals[loc, name] else "not given", "Units_Read": n, **{s: count[s] for s in LEVELS}, "Source_Faults": len(live) - len(ours), "Points": "%g" % round(points, 2),
+                      "Contested": len(fought), "Result_Without_Contested": other, "Why": why, "Heaviest": "; ".join("%s %g" % (k, round(v, 2)) for k, v in by.most_common(3) if v), "Model": "%s %s" % (model["name"], model["version"]), "Model_Sha": sha(model), "Decided_By": model.get("decided_by") or "nobody yet: a draft"})
+    return lines, listed_
+
+
+def from_run(folders):
+    """(read, findings, everything) of closed runs: what the reviewers said about the words that stand there at the end. One fault two roles saw counts once."""
+    try:
+        import l10n_rounds as lr
+    except ImportError:
+        raise ValueError("--run needs l10n_rounds.py, which stands in the scripts of xnm-translation and xnm-release-readiness")
+    read, out, every = [], [], []
+    for folder in folders:
+        run, strings = lr.load(folder), {x["Key"]: x for x in rows_of(pathlib.Path(folder) / "strings.csv")}
+        final, at = rows_of(pathlib.Path(folder) / "translations.csv"), collections.defaultdict(list)
+        for x in final:
+            row = dict(strings[x["Key"]], Locale=x["Locale"], Source_Locale=run["source"])
+            if not row.get("Source_Text"):
+                row["Source_Text"] = lr.source(strings[x["Key"]])
+            every.append(row)
+            if re.search(r"\breview: (?!NOT_RUN)", x.get("Evidence", "")) and x.get("Candidate"):
+                read.append(row)
+                at[x["Candidate"]].append((x["Key"], x["Locale"]))
+        worst = {}
+        for name in run["folders"]:
+            role = name.split("/")[-1]
+            if role not in ("review", "fluency", "semantics", "place"):
+                continue
+            for f in lr.returned(folder, run, name) or []:
+                sev = f.get("Severity", "").strip().title()
+                if f.get("Verdict", "").strip().upper().startswith("PASS") and not sev:
+                    continue
+                kind = f.get("Category") or ("accuracy" if role == "semantics" else "")
+                group = place(kind, {})[0] or kind
+                if role == "semantics" and place(kind, {})[0] is None:
+                    kind = group = "accuracy"
+                for k, loc in at.get(f.get("ID"), ()):
+                    old = worst.get((k, loc, group))
+                    if sev not in LEVELS:
+                        sev = "Major"                                    # a fault without a severity is not taken as small
+                    if not old or LEVELS.index(sev) < LEVELS.index(old["Severity"]):
+                        worst[k, loc, group] = {"Key": k, "Locale": loc, "Severity": sev, "Category": kind, "Evidence_Target": f.get("Evidence", ""), "Reason": f.get("Reason", ""), "State": "open", "Found_By": role}
+        out += list(worst.values())
+    return read, out, every
+
+
+def joined(rows, context):
+    info = {c["Key"]: c for c in context}
+    lost = [r["Key"] for r in rows if context and r["Key"] not in info]
+    if lost:
+        raise ValueError("not in the context: " + ", ".join(lost[:10]))
+    return [{**info.get(r["Key"], {}), **{k: v for k, v in r.items() if v}} for r in rows]
+
+
+def each(context, locales):
+    return [dict(c, Locale=loc) for loc in locales for c in context if (c.get("Context_Status") or "").upper() != "OUT_OF_SCOPE"]
+
+
+def sample(model, context, locales, seed):
+    """The texts to read: whole scopes, or a draw. The same draw in every language, so that languages can be compared."""
+    order = list(range(len(context)))
+    random.Random(seed).shuffle(order)
+    rank = {context[i]["Key"]: n for n, i in enumerate(order)}
+    groups, out = collections.defaultdict(list), []
+    for r in each(context, locales):
+        groups[r["Locale"], scope_of(model, r).get("name", "everything else")].append(r)
+    named = {s["name"]: s for s in model.get("scopes", [])}
+    for (loc, name), texts in groups.items():
+        rules = merged(model, named.get(name, {}))
+        have, share = 0, rules["read"]
+        for n, t in enumerate(sorted(texts, key=lambda t: rank[t["Key"]])):
+            if share != "all" and n >= share * len(texts) and have >= (rules["least"] or 0):
+                break
+            have += units(rules["unit"], t)
+            out.append({"Key": t["Key"], "Locale": loc, "Scope": name, "Risk": t.get("Risk", ""), "Drawn": "all" if share == "all" else "seed %s" % seed, "Read": "", "Reviewer": ""})
+    return out
+
+
+def calibrate(model, past):
+    """What the project accepted and refused so far, against the points. It proposes; the limit is set by a person."""
+    groups = collections.defaultdict(lambda: ([], []))
+    for n, r in enumerate(past, 2):
+        said = r.get("Accepted", "").lower()
+        try:
+            v = float(r.get("Points_Per", ""))
+        except ValueError:
+            raise ValueError("past, line %d: Points_Per is no number" % n)
+        if said not in ("yes", "no"):
+            raise ValueError("past, line %d: Accepted is yes or no" % n)
+        if r.get("Model_Sha") and r["Model_Sha"] != sha(model):
+            raise ValueError("past, line %d: counted with another model. Score that delivery again with this one" % n)
+        groups[r.get("Scope") or "everything else"][said == "no"].append(v)
+    out = []
+    for name, (yes, no) in groups.items():
+        limit = merged(model, next((s for s in model.get("scopes", []) if s["name"] == name), {}))["limit"]
+        if len(yes) < 3 or len(no) < 3:
+            says = "too few: at least three accepted and three refused deliveries are needed (%d and %d here)" % (len(yes), len(no))
+        elif max(yes) < min(no):
+            says = "people drew the line between %g and %g; %g lies in the middle. The model says %g" % (max(yes), min(no), round((max(yes) + min(no)) / 2, 1), limit)
+        else:
+            says = "the points do not separate what people accepted (up to %g) from what they refused (from %g). Look at the weights and at these deliveries before the limit" % (max(yes), min(no))
+        out.append((name, says))
+    return out
+
+
+def show(model):
+    """The model as Markdown, in words of somebody who has to decide it."""
+    out = ["# %s, version %s" % (model["name"], model["version"]), "", "Decided by: %s. Fingerprint %s." % (model.get("decided_by") or "**nobody yet, this is a draft**", sha(model)), "", "| Scope | Texts | Allowed points | Critical / Major / Minor | Most allowed | Read | Score needed |", "|---|---|---|---|---|---|---|"]
+    for s in model.get("scopes", []) + [{}]:
+        r = merged(model, s)
+        out.append("| %s | %s | %g for %g %s | %s | %s | %s, at least %g %s | %g |" % (r["name"], "; ".join("%s: %s" % (k, ", ".join(map(str, listed(v)))) for k, v in s.get("where", {}).items()) or "all others", r["limit"], r["per"], r["unit"], " / ".join("%g" % r["points"][x] for x in LEVELS[:3]),
+                                                               ", ".join("%s %g" % x for x in r["caps"].items()), "all" if r["read"] == "all" else "%g %%" % (100 * r["read"]), r["least"] or 0, r["unit"], r["pass_mark"]))
+    out += ["", "| Fault | Weight | Means |", "|---|---|---|"]
+    for s in [{}] + [s for s in model.get("scopes", []) if s.get("categories")]:
+        cats = merged(model, s)["categories"] if s else model.get("categories", {})
+        at = " (%s)" % s["name"] if s else ""
+        for g in KINDS if not s else s["categories"]:
+            if g == "source":
+                continue
+            c = cats.get(g, {})
+            out.append("| %s%s | %g%s | |" % (g, at, c.get("weight", 1), "; points " + ", ".join("%s %g" % x for x in c["points"].items()) if c.get("points") else ""))
+            out += ["| %s/%s%s | %g × %g | %s |" % (g, k, at, c.get("weight", 1), w.get("weight", 1), w.get("means", "")) for k, w in c.get("kinds", {}).items()]
+    out += ["| source | never counted | goes to the owner of the source |"]
+    if model.get("rules"):
+        out += ["", "| Rule | Faults | Texts | At least | Why |", "|---|---|---|---|---|"] + ["| %s | %s | %s | %s | %s |" % (r.get("name", ""), r.get("category", "all"), "; ".join("%s: %s" % (k, ", ".join(map(str, listed(v)))) for k, v in r.get("where", {}).items()) or "all", r["at_least"], r.get("why", "")) for r in model["rules"]]
+    out += ["", "The same fault again: %s. Every finding needs: %s." % ("counted once" if model.get("repeats") == "once" else "counted each time", ", ".join(model.get("needs") or ["severity and category"])), "Fixed for every project: one Critical fails, an open Critical or Major stops the text whatever the score, a Preference counts as nothing."]
+    return "\n".join(out)
+
+
+def option(argv, name, default=""):
+    return argv[argv.index(name) + 1] if name in argv and argv.index(name) + 1 < len(argv) else default
+
+
+def new(path):
+    if pathlib.Path(path).exists():
+        raise ValueError("%s exists and is not replaced" % path)
+    return pathlib.Path(path)
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    do, out = argv[0] if argv else "", option(argv, "--out")
+    locales = [x.strip() for x in option(argv, "--locales").split(",") if x.strip()]
+    try:
+        if do == "models":
+            print("\n".join("%-10s %s" % (k, v["for"]) for k, v in shipped().items()))
+            return 0
+        if do == "start" and out:
+            have, like = shipped(), option(argv, "--like", "interface")
+            if like not in have:
+                raise ValueError("no model \"%s\"; there are: %s" % (like, ", ".join(have)))
+            m = {"model": "quality-model/1", "name": option(argv, "--name", "project"), "version": "1", "like": like, "decided_by": "", "decided_on": "", "repeats": "each", "needs": ["Evidence_Target"], "read": "all", **{k: v for k, v in have[like].items() if k != "for"}}
+            new(out).write_text(json.dumps(m, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            print("%s written, a draft like \"%s\". Its numbers are a start, not a measurement: `show` it to whoever decides" % (out, like))
+            return 0
+        if len(argv) < 2 or do not in ("check", "show", "sample", "score", "calibrate"):
+            print(__doc__)
+            return 2
+        model = load(argv[1])
+        if do == "show":
+            print(show(model))
+            return 0
+        context = rows_of(option(argv, "--context")) if option(argv, "--context") else []
+        if do == "check":
+            print("%s %s can be used. Fingerprint %s%s" % (model["name"], model["version"], sha(model), "" if model.get("decided_by") else ". Nobody has decided it: results say so"))
+            if context:
+                rows = each(context, locales or [""])
+                columns = {k for x in model.get("scopes", []) + model.get("rules", []) for k in x.get("where", {})} - {"Locale"}
+                for k in sorted(columns - set(context[0])):
+                    print("note the context has no column %s: what asks for it holds for no text" % k)
+                count = collections.Counter((r["Locale"], scope_of(model, r).get("name", "everything else")) for r in rows)
+                for loc in locales or [""]:
+                    for s in [x["name"] for x in model.get("scopes", [])] + ["everything else"]:
+                        print("  %s%s: %d texts" % (loc + " " if loc else "", s, count[loc, s]))
+            return 0
+        if do == "sample" and len(argv) > 2 and out and locales:
+            rows = sample(model, rows_of(argv[2]), locales, option(argv, "--seed", "1"))
+            put(new(out), rows, ["Key", "Locale", "Scope", "Risk", "Drawn", "Read", "Reviewer"])
+            print("%d texts to read. Whoever read one writes yes under Read; only these count" % len(rows))
+            return 0
+        if do == "calibrate" and len(argv) > 2:
+            print("\n".join("%s: %s" % x for x in calibrate(model, rows_of(argv[2]))))
+            return 0
+        if do == "score" and out:
+            if "--run" in argv:
+                runs = []
+                for a in argv[argv.index("--run") + 1:]:
+                    if a.startswith("--"):
+                        break
+                    runs.append(a)
+                read, found, every = from_run(runs)
+            else:
+                if len(argv) < 3 or argv[2].startswith("--") or not option(argv, "--read"):
+                    raise ValueError("needed: findings.csv and --read with the texts that were read. Without them nobody knows how many texts had no fault")
+                rows = rows_of(option(argv, "--read"))
+                rows = [r for r in rows if r.get("Read", "").lower() in ("yes", "x", "1", "true")] if rows and "Read" in rows[0] else rows
+                read, found = joined(rows, context), rows_of(argv[2])
+                every = each(context, sorted({r["Locale"] for r in read})) if context else []
+            beside = pathlib.Path(out).with_name(pathlib.Path(out).stem + "-findings.csv")
+            new(out), new(beside)
+            lines, listed_ = score(model, read, found, every, "--run" not in argv)            # sessions of a run fill other columns
+            put(out, lines, HEADS)
+            first = ["Key", "Locale", "Scope", "Severity", "Said_Severity", "Category", "Points", "Note"]
+            put(beside, listed_, first + [k for k in dict.fromkeys(k for r in listed_ for k in r) if k not in first])
+            for x in lines:
+                print("%-8s %-20s %-9s %5s of 100 (needs %s)  gate %s%s%s" % (x["Locale"], x["Scope"], x["Result"], x["Score"] or "-", x["Pass_Mark"], x["Gate"], "  " + x["Why"] if x["Why"] else "", "  %d contested, without them %s" % (x["Contested"], x["Result_Without_Contested"]) if x["Contested"] else ""))
+            print("A pass is no approval and opens no gate" + ("" if model.get("decided_by") else ". Nobody has decided this model yet"))
+            return 1 if any(x["Result"] != "PASS" or x["Gate"] == "OPEN" for x in lines) else 0
         print(__doc__)
         return 2
     except (OSError, ValueError, KeyError) as err:

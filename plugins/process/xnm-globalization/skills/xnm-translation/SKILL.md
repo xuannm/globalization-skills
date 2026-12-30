@@ -114,6 +114,10 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/delivery.md`: what stays untranslated, texts that belong together, files for developers, what a change reaches, large jobs.
 - `references/source-check.md`: the wording of the source before translation: two readings, missing facts, what is asked and what is only noted.
 - `references/options.md`: two or three right versions of an important text, each with its literal meaning, for a user who does not know the language.
+- `references/quality-model.md`: the quality model of a project: weights, points, limits, scopes by kind of text and language, sample, score, contested findings. Read before setting one up or scoring.
+- `references/quality-models.json`: seven models to start from, read by `l10n_quality.py`. A project copies one and changes the copy.
+- `scripts/l10n_readers.py` turns the results of a reader test into statuses, blockers and what lifts them.
+- `scripts/l10n_quality.py` keeps the quality model of a project, draws the sample, and scores a delivery by language and scope.
 - `scripts/source_check.py` lists source texts that can be read in two ways, and puts the answers into the context.
 - `scripts/l10n_options.py` checks a table of versions to choose from, and puts decisions into the translations.
 - `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.

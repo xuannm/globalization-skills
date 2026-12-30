@@ -174,6 +174,16 @@ fill("r1/review", [{"ID": x["ID"], "Verdict": "FAIL" if x["Key" if "Key" in x el
 lr.step(TMP / "run")
 lr.close(TMP / "run")
 case("five workbooks", rep.main(["make", str(TMP / "books"), str(TMP / "run"), "--bench", str(TMP / "bench"), str(TMP / "j.csv")]) == 0 and all((TMP / "books" / b).is_file() for b in rep.BOOKS))
+lr.put(TMP / "readers.csv", [{"Session": "1", "Locale": "de-DE", "Reader": "R1", "Key": "k1", "Version": "", "Result": "WRONG", "Kind": "translation", "Read_As": "sell it"}], ["Session", "Locale", "Reader", "Key", "Version", "Result", "Kind", "Read_As"])
+own = lr.rows_of(TMP / "run/strings.csv")
+lr.put(TMP / "run/strings.csv", [dict(x, Risk="1") if x["Key"] == "k1" else x for x in own], list(own[0]))
+rep.main(["make", str(TMP / "books3"), str(TMP / "run"), "--need", "checked", "--readers", str(TMP / "readers.csv")])
+gates = " ".join(str(v) for s in pb.read_file(TMP / "books3" / rep.BOOKS[3])[0] for v in s.cells.values())
+case("a text of risk 1 that a reader misread makes the language not ready, also at the lower level", "NOT READY" in gates and "1 stopped: k1" in gates and "1 of 1 texts of Risk 1" in gates, gates)
+lr.put(TMP / "run/strings.csv", own, list(own[0]))
+import l10n_quality as lq
+read, found, every = lq.from_run([TMP / "run"])
+case("a closed run gives the quality model its texts and the findings on the final words", len(every) == 2 and len(read) == 2 and [(f["Key"], f["Severity"], f["Category"]) for f in found] == [("k1", "Minor", "style")], (read, found))
 case("they are not replaced", rep.main(["make", str(TMP / "books"), str(TMP / "run")]) == 2)
 with zipfile.ZipFile(TMP / "books" / rep.BOOKS[0]) as z:
     names, first, second = z.namelist(), z.read("xl/worksheets/sheet1.xml").decode(), z.read("xl/worksheets/sheet2.xml").decode()

@@ -24,7 +24,7 @@ Other assistants: [getting started](https://github.com/xuannm/globalization-skil
 | `xnm-terminology-manager` | Glossary, bans, guidance for a new language |
 | `xnm-competitor-benchmark` | Which words brands really use, with sources |
 | `xnm-translation` | Translates, in a short way or in four steps; explains two or three versions of an important text |
-| `xnm-translation-qa` | Blind back-translation, review, audit of what exists |
+| `xnm-translation-qa` | Blind back-translation, review, audit of what exists; the quality model of your project |
 | `xnm-translation-check` | A spreadsheet against the design: missing, too long, variables, units |
 | `xnm-visual-qa` | Whether real text fits its place, for each language; a page with all screens and languages side by side |
 | `xnm-consistency-checker` | The same thing worded in several ways |

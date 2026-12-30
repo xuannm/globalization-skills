@@ -60,8 +60,12 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/demo.md`: a rehearsal with known answers, used only when the user says run demo.
 - `references/benchmark.md`: comparing with an agency or with an earlier way of working, without names, with a margin fixed before; what may be said afterwards.
 - `references/quality.md`: kinds of faults, severity, gates, the meaning element by element, quick, standard and high, what a picture shows.
+- `references/quality-model.md`: the quality model of a project: weights, points, limits, scopes by kind of text and language, sample, score, contested findings. Read before setting one up or scoring.
+- `references/quality-models.json`: seven models to start from, read by `l10n_quality.py`. A project copies one and changes the copy.
 - `references/tests/`: the set of 90 seeded fr-FR cases: `seeded_cases.csv` and the answers `seeded_expected.csv`; 80 vi-VN cases in the files ending in `_vi-VN`.
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
+- `scripts/l10n_readers.py` turns the results of a reader test into statuses, blockers and what lifts them.
+- `scripts/l10n_quality.py` keeps the quality model of a project, draws the sample, and scores a delivery by language and scope.
 - `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.
 - `scripts/context_check.py` audits the Context table before translation.
 - `scripts/test_qa.py` tests the two check scripts with planted errors; it must print ALL PASSED.

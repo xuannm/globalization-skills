@@ -1,6 +1,6 @@
 # xnm-translation-qa
 
-> Judge whether an existing translation means the same as its source and reads correctly, string by string; and find the one cause when a text goes wrong in several languages. Use for is this translation right, why is this string wrong in five languages, or as the checking steps of a batch. Not for testing with native readers (use xnm-reader-test), text that overflows (use xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (use xnm-consistency-checker) or producing translations (use xnm-translation).
+> Judge whether an existing translation means the same as its source and reads correctly, string by string; find the one cause when a text goes wrong in several languages; and set up the quality model of a project (weights, limits by kind of text and language) and score a delivery with it. Use for is this translation right, why is this string wrong in five languages, how strict should we be, did this delivery pass, or as the checking steps of a batch. Not for testing with native readers (use xnm-reader-test), text that overflows (use xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (use xnm-consistency-checker) or producing translations (use xnm-translation).
 
 *How to use this file with any AI assistant: upload or paste it, then say what you want done. The assistant should treat everything below as its working instructions for the task. Where the text refers to a file such as `references/x.md` or `scripts/y.py`, that file is included further down in this document.*
 
@@ -10,7 +10,7 @@
 
 ## Modes
 
-This skill has four modes. Determine the mode from the attached files and say which mode is running.
+This skill has six modes: blind, review, a folder of a run, auditing, causes, quality model. Determine the mode from the attached files and say which mode is running.
 
 ## Blind mode (step 2 of references/handoff.md)
 - Triggered when only `blind.csv` with the two columns `Key, Target` is present.
@@ -60,6 +60,12 @@ Triggered by findings for two languages or more, or by "this string is wrong eve
 
 The script counts. It proves no cause: drafts of one model share their mistakes.
 
+## Quality model of a project
+Triggered by "how do we count faults", "be stricter with ...", "did this delivery pass", or a `quality-model.json`. Read references/quality-model.md.
+- **Set up or change:** `python scripts/l10n_quality.py start --like <model> --name "<project>" --out quality-model.json`, write in what the project wants (groups, kinds of its own, points, caps, rules, scopes by language, channel, role or risk), then `check` with the context and `show`. Say which numbers come from the user and which are a start. `decided_by` is filled by a person.
+- **Score:** `sample`, then the findings, then `score`. Report the gate and the result apart, each language by itself, with what was not read.
+- An open Critical or Major stops a text whatever the score. Never change the model to make a delivery pass: a new version, decided by a name, and everything counted again.
+
 ## The language itself
 `python scripts/l10n_language.py look translations.csv --project P` lists breaches of a rule (letters of another script, lost marks, two sets of digits) and signs of a translated text for eighteen languages and more, and texts that address people in another way than the rest. A RULE is a fault. ADVICE is only a place to read: say why it is wrong here, or leave it. `show <language>` prints what holds; `references/parameters.md` says how languages may be named.
 
@@ -70,6 +76,7 @@ The script counts. It proves no cause: drafts of one model share their mistakes.
 | Suggestion vs error | A stylistic preference recorded as Minor | "Suggestion: 'Réessayer' is more common than 'Essayer à nouveau'; both are correct. Not counted as an error." |
 | Using the back-translation | FAIL because the back-translation uses a different word | The target is compared with the source first; the back-translation only prompts a closer look |
 | Doubt on a Risk 1 string | PASS with a note "probably fine" | FAIL with the doubt stated, so that a person decides |
+| Score | "Quality 94, ready" | "de-DE, interface: PASS, 94 of 100 (needs 90), 120 of 600 texts read. Gate OPEN: 1 Major in 'btn.pay'. Model Shop 2, decided by the product owner" |
 | Unchecked locale rule | PASS for punctuation in a locale with no pack | "Punctuation: NOT_CHECKED (no locale pack)." |
 
 ## Ground rules
@@ -92,11 +99,14 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/handoff.md`: the four steps of a batch, separate sessions, how much is done, blind mode, the row-count gate.
 - `references/quality.md`: kinds of faults, severity, gates, the meaning element by element, quick, standard and high, what a picture shows.
+- `references/quality-model.md`: the quality model of a project: weights, points, limits, scopes by kind of text and language, sample, score, contested findings. Read before setting one up or scoring.
+- `references/quality-models.json`: seven models to start from, read by `l10n_quality.py`. A project copies one and changes the copy.
 - `references/lessons.md`: the learning loop from errors: collect recurring error patterns in `lessons.csv`, propose rules, wait for the user to accept.
 - `references/shared-causes.md`: one text wrong in several languages: deciding the cause and repairing it once.
 - `references/locales/`: one pack for each locale (de-DE, en-GB, en-US, es-ES, fr-CA, fr-FR, id-ID, it-IT, ja-JP, ko-KR, th-TH, vi-VN, zh-CN, zh-TW): address, wording by kind of text with good and weak examples, marks, numbers, signs of a translated text, what the scripts check. Read the pack of the language in hand and no other. `_template.md` explains the marks of the lines and serves for a new locale.
 - `references/parameters.md`: what a request can carry (languages in any form, project, check, output) and what is known about a language. Read at the start of a job.
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
+- `scripts/l10n_quality.py` keeps the quality model of a project, draws the sample, and scores a delivery by language and scope.
 - `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.
 - `scripts/l10n_signs.py` reads what a text says about its numbers (below, at most, from ... to, minus) in eighteen languages; `qa_check.py` uses it.
 - `scripts/l10n_language.py` shows what holds for a language and lists places that break a rule or sound translated.
@@ -203,7 +213,7 @@ The rules every skill of this plugin follows when it reads or writes project dat
 
 ## Evidence and decisions
 Every error has an ID, version, locale, channel, the wrong phrase, evidence, consequence, severity, fix, owner and recheck step. Critical if it can lead to a dangerous action, Major for wrong meaning, function or mandatory condition, Minor for a presentation error that does not change meaning, Suggestion for a wording choice. Never average scores to pass over an error.
-BLOCKED on a Critical/Major error, a conflict of meaning, a serious variable error or a mandatory violation. NOT_CHECKED when a check is missing. PENDING_REVIEW while waiting for a reviewer. CHECKED applies only to a check that has evidence. APPROVED is only ever copied from a human approval with matching scope and version. Track UX, language, function, visual or audio, runtime and release separately. The AI does not approve. After a fix, recheck the related positions.
+BLOCKED on a Critical/Major error, a conflict of meaning, a serious variable error, a mandatory violation, or a text of Risk 1 that one reader read as `WRONG` in a reader test, for the language and the words that were tested; it holds against an earlier `APPROVED` (rules: reader-test.md of xnm-reader-test and xnm-release-readiness). NOT_CHECKED when a check is missing. PENDING_REVIEW while waiting for a reviewer. CHECKED applies only to a check that has evidence. APPROVED is only ever copied from a human approval with matching scope and version. Track UX, language, function, visual or audio, runtime and release separately. The AI does not approve. After a fix, recheck the related positions.
 
 ## Risk level of each string
 Assigned when Context is built, from the spec and the position, not from sentence length. The risk level decides which steps a string must pass, so that effort goes where a wrong meaning has consequences.
@@ -233,7 +243,7 @@ Each status column takes only the values in its list.
 | `Mapping` | `CONFIRMED`, `PROPOSED`, `UNMAPPED` | xnm-context-builder |
 | `Check` (each check) | `PASS`, `FAIL`, `NOT_CHECKED`, `N/A` | the matching check step |
 | `Isolation` | `SEPARATE_SESSION`, `SAME_SESSION` | xnm-translation-qa |
-| `Target_Status` | `DRAFT`, `CHECKED`, `AI_CHECKED`, `BLOCKED`, `PENDING_REVIEW`, `APPROVED`, `STALE` | xnm-translation, xnm-release-readiness |
+| `Target_Status` | `DRAFT`, `CHECKED`, `AI_CHECKED`, `BLOCKED`, `PENDING_REVIEW`, `APPROVED`, `STALE` | xnm-translation, xnm-release-readiness; xnm-reader-test only lowers it |
 | `Sync` | `IN_SYNC`, `PENDING_SYNC` | xnm-change-detection |
 | `Fit_Evidence` | `REAL`, `DRAFT`, `PSEUDO` | xnm-visual-qa |
 | `Term_Status` | `DRAFT`, `AI_CHECKED`, `APPROVED`, `CONFLICT` | xnm-terminology-manager |
@@ -2468,7 +2478,8 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Names: Give this feature one name on the product, in the app and in the manual, for each market.
 - Culture: What should we find out about our users in Brazil? Is this picture right for the Gulf?
 - Design by market: What should change on this checkout for Germany and Japan, and what stays? A one-page brief for the Japanese market.
-- Readers: A script for five Korean readers. Here are the notes, what do they show?
+- Readers: A script for five Korean readers. Here are the notes, what do they show, and which texts may not go out?
+- Quality model: Set up how we count faults: strict for warnings, voice of the brand first for marketing. Did this delivery pass?
 - Wrong everywhere: This string is wrong in five languages. Where is the cause?
 - Launch: What is left before we open in India? Are the texts of our store listing short enough?
 - Product and language: Is our app ready for German? What stands in the way in the code?
@@ -2528,6 +2539,162 @@ Any other language works as well: `l10n_language.py add sw-KE --out Languages.cs
 
 ---
 
+## File: `references/quality-model.md`
+
+# The quality model of a project
+
+Which faults count how much, in which texts, and how many are too many. Each project has its own; `quality.md` says what a fault and a severity are, this page how they are counted. The file is `quality-model.json`, checked and counted by `scripts/l10n_quality.py`.
+Source, read December 2026: [M] "The Multi-Range Theory of Translation Quality Measurement: MQM scoring models and Statistical Quality Control", https://arxiv.org/html/2405.16969v1. Lines without a mark are practice [assumption]. Using this is no certificate for any published scheme.
+
+## Two answers, never one
+| Column | Question | Decided by |
+|---|---|---|
+| `Gate` | may this text go out? | the open findings: one open Critical or Major keeps it `OPEN`. No model changes that |
+| `Result` | is the delivery as good as the project asked? | the points against the limit, all findings counted as they were found, also those repaired since |
+
+A good score with an open gate stays closed. A clear gate with a bad score means: repaired this time, and the way the texts are made needs a look. `PASS` is no `AI_CHECKED` and no approval.
+
+## What a project sets
+| Field | Says | For example |
+|---|---|---|
+| `unit`, `per` | what the points are divided by | `texts` for screens, `words` for running text, `characters` for a source without spaces between words |
+| `limit` | points allowed for `per` units | 10 for 1,000 words: ten Minor or two Major [M] |
+| `pass_mark` | the score shown exactly at the limit | 90 |
+| `points` | Critical, Major, Minor | 25, 5, 1 [M] |
+| `categories` | weight of a group, of a kind, own points for a group, own kinds with `means` | terminology 2, `inconsistent` 1.5 on top |
+| `caps` | most Major or Minor allowed, whatever the points say | Major 0 for legal texts |
+| `rules` | raise a severity for a kind, a place, a risk, a language | a lost negation at Risk 1 is at least Critical |
+| `scopes` | another limit, weight, unit or cap for some texts | Japanese voice; Risk 1; the shop |
+| `read`, `least` | which share is read, and from how many units on a score is given | all of Risk 1, 20 % of the rest, at least 100 texts |
+| `repeats` | the same wrong word again: `each` or `once` | `once` for one wrong term in forty places. Critical is always counted each time |
+| `needs` | columns no finding may leave empty | `Evidence_Target`, `Consequence` |
+| `name`, `version`, `decided_by`, `decided_on` | who answers for it | without a name every result says "a draft" |
+
+`where` in a scope or a rule names columns of the context and their values: `Locale`, `Channel`, `Role`, `Feature`, `Screen`, `Risk`, or any column the project has. `"Locale": ["de"]` also takes `de-AT`. All columns have to match. **The first scope that fits takes the text**, so the narrower one stands first; `check` finds one that is never reached.
+
+## What no project can change
+- One Critical fails. It cannot be allowed by a cap, nor made lighter by a weight.
+- Critical weighs more than Major, Major more than Minor. A Preference has no points. A rule that names a kind may say that a remark is at least Minor in some texts.
+- Rules raise a severity, never lower it. The finding keeps what the reviewer said beside it (`Said_Severity`).
+- The weight of accuracy is never 0.
+- A fault of the source goes to its owner. It is listed, not counted against the translation, and an open one still keeps the gate shut.
+- Each language and each scope has a line of its own. There is no figure over all languages.
+- A field the script does not know stops it. A wish nobody understood must not look granted.
+
+## Points and score
+Points of a finding = points of its severity × weight of the group × weight of the kind. Then for each language and scope:
+
+points for `per` units = sum of points × `per` ÷ units read
+score = 100 − (100 − `pass_mark`) × points for `per` units ÷ `limit`, not below 0
+
+This is the linear calibrated score of [M]: 15.6 points with a limit of 20 and a mark of 85 give 88.3. Units are counted in the source, so that languages can be compared.
+
+- **Short samples say little.** Under about 250 words [M] gives no score but looks at the errors one by one; `least` holds that line and the result is `TOO_SMALL`, unless every text of the scope was read. Findings, caps and the gate hold in any case.
+- A linear score fits near the length it was calibrated for; it is too hard on short samples and too mild on long ones [M]. Do not set one limit for a page and for a book.
+- Texts of an interface are often two words long. One Minor in them is a great deal for 1,000 words and little for 100 texts: use `texts`.
+
+## Setting one up
+1. Ask in one go, with a proposal: what kinds of texts there are, what would be worst in each, whether one language or channel needs more, who decides. Take what the project says already (its sheet Project, `limits.json`, voice, risk levels).
+2. `python scripts/l10n_quality.py models`, then `start --like interface --name "<project>" --out quality-model.json`. There are `even`, `interface`, `help`, `marketing`, `legal`, `warnings`, `voice`. **Their numbers are a start and measured by nobody**; only `even` follows the figures of [M].
+3. Write the wishes in, as few as carry a difference: a weight nobody can give a reason for stays 1. Several kinds of texts in one project are scopes of one model, not several models.
+4. `check quality-model.json --context context.csv --locales de-DE,vi-VN` says whether it can be used and how many texts each scope takes. A scope with 0 texts is a typing error or a missing column.
+5. `show` prints it as tables. The person who answers for quality reads these and puts name and date in. Never fill `decided_by` yourself.
+6. **Fix it before anybody judges.** A change afterwards is a new `version`; results of two fingerprints (`Model_Sha`) are not compared, but counted again.
+
+**Vietnamese:** "Lập mô hình chất lượng cho dự án này: màn hình cảnh báo khắt khe nhất, tiếp thị nặng về giọng văn, tiếng Nhật chặt hơn về mức lịch sự."
+
+## Finding the limit
+Count six or more earlier deliveries with the model, let the people who took them say yes or no without seeing the points, and write `Points_Per, Accepted` (yes, no), `Scope` and `Model_Sha` into a table: `calibrate quality-model.json past.csv`. If accepted and refused lie apart, the limit belongs between them. If they do not, the weights miss what people care about: read those deliveries before moving the limit.
+
+## Counting
+1. `sample` draws the texts: whole scopes, and a draw for the rest, the same in every language. Whoever read a text writes `yes` under `Read`. Only these count; without them nobody knows how many texts had no fault. The draw serves the measurement; the checks each risk level asks for (evidence.md) still run on every text.
+2. Findings in the columns of `Findings` (schemas.md), category as group and kind: `terminology/inconsistent`. Words of the Review table are understood too. A category that is unknown or could be two things counts like the heaviest group and is named.
+3. `score quality-model.json findings.csv --read sample.csv --context context.csv --out quality.csv`, or `--run <folder>` for closed runs of `l10n_rounds.py`, which counts what was said about the final words.
+4. Report for each line: gate first, then result, the heaviest kinds, and what was not read. `PASS`, `FAIL`, `TOO_SMALL`, `INCOMPLETE` (a scope to be read whole was not).
+
+"Sounds translated" (`fluency/unnatural`): the lists in the locale packs are a reason to look. A hit is at most a `Suggestion`, unless the reader is misled or a rule of the model makes it more.
+
+## When a finding is contested
+The translator writes `Answer`: `accepted`, or `contested` with `Answer_Reason`. A third person writes `Decision`: `confirmed` or `withdrawn`, with `Decided_By` and `Decision_Reason`. Until then the finding counts, and the line shows what the result would be without it. An assistant may lay out both sides; it does not withdraw a finding.
+
+## Beside other settings
+`minor_per_100` (`limits.json`, sheet Project) stays the quick limit inside one run. `l10n_benchmark.py` keeps the weights of its own plan: a comparison without names is another question than a delivery.
+
+---
+
+## File: `references/quality-models.json`
+
+{
+ "about": "Models to start from, copied into a project by `l10n_quality.py start`. Only the points, the unit and the limit of \"even\" have a public source: the default severity multipliers 0, 1, 5, 25, equal weights, a reference of 1,000 words and the example of 10 points for it in https://arxiv.org/html/2405.16969v1 (read December 2026). Every other number is an assumption to be calibrated on deliveries the project has already judged. Nothing here claims conformity with a published scheme.",
+ "models": {
+  "even": {
+   "for": "running text, or a first measurement without wishes of its own",
+   "unit": "words", "per": 1000, "limit": 10, "pass_mark": 90, "least": 300,
+   "points": {"Critical": 25, "Major": 5, "Minor": 1},
+   "caps": {}, "categories": {}
+  },
+  "interface": {
+   "for": "short texts on screens: buttons, labels, messages",
+   "unit": "texts", "per": 100, "limit": 15, "pass_mark": 90, "least": 100,
+   "points": {"Critical": 25, "Major": 5, "Minor": 1},
+   "caps": {},
+   "categories": {"interface": {"weight": 1.5}, "terminology": {"weight": 1.5, "kinds": {"inconsistent": {"weight": 1.5}}}, "technical": {"weight": 1.5}, "style": {"weight": 0.5}},
+   "rules": [
+    {"name": "a button that names another action", "category": "interface/action", "at_least": "Major", "why": "people press it for something else"},
+    {"name": "a broken variable", "category": "technical/placeholder", "at_least": "Major", "why": "the text shows a wrong value or none"}
+   ],
+   "scopes": [
+    {"name": "Risk 1", "where": {"Risk": ["1"]}, "limit": 5, "caps": {"Major": 0}, "read": "all"}
+   ]
+  },
+  "help": {
+   "for": "help pages, manuals, articles",
+   "unit": "words", "per": 1000, "limit": 10, "pass_mark": 90, "least": 500,
+   "points": {"Critical": 25, "Major": 5, "Minor": 1},
+   "caps": {},
+   "categories": {"terminology": {"weight": 1.5}, "fluency": {"weight": 1}, "style": {"weight": 0.5, "kinds": {"unclear": {"weight": 2}}}}
+  },
+  "marketing": {
+   "for": "campaigns, landing pages, store listings: how it sounds counts as much as what it says",
+   "unit": "words", "per": 1000, "limit": 15, "pass_mark": 90, "least": 300,
+   "points": {"Critical": 25, "Major": 5, "Minor": 1},
+   "caps": {},
+   "categories": {"style": {"weight": 2}, "fluency": {"weight": 1.5}, "locale": {"weight": 1.5, "kinds": {"culture": {"weight": 1.5}}}}
+  },
+  "legal": {
+   "for": "terms, consent, contracts, prices",
+   "unit": "words", "per": 1000, "limit": 5, "pass_mark": 90, "least": 500,
+   "points": {"Critical": 25, "Major": 10, "Minor": 1},
+   "caps": {"Major": 0},
+   "categories": {"accuracy": {"weight": 2}, "terminology": {"weight": 2}, "domain": {"weight": 2}, "style": {"weight": 0.25}},
+   "rules": [
+    {"name": "a changed condition or duty", "category": "accuracy/condition", "at_least": "Critical", "why": "somebody is bound to something else"},
+    {"name": "a wrong amount or date", "category": "locale/number", "at_least": "Major", "why": "the text promises something else"}
+   ]
+  },
+  "warnings": {
+   "for": "warnings, safety, commands with consequences: every text is read",
+   "unit": "texts", "per": 100, "limit": 5, "pass_mark": 90, "least": 30, "read": "all",
+   "points": {"Critical": 25, "Major": 10, "Minor": 1},
+   "caps": {"Major": 0},
+   "categories": {"accuracy": {"weight": 2}, "domain": {"weight": 2}, "style": {"weight": 0.25}},
+   "rules": [
+    {"name": "a lost or turned negation", "category": "accuracy/negation", "at_least": "Critical", "why": "people do what the text forbids"},
+    {"name": "a lost condition", "category": "accuracy/condition", "at_least": "Critical", "why": "people act at the wrong moment"}
+   ]
+  },
+  "voice": {
+   "for": "spoken prompts and answers: heard once, not read again",
+   "unit": "texts", "per": 100, "limit": 15, "pass_mark": 90, "least": 50,
+   "points": {"Critical": 25, "Major": 5, "Minor": 1},
+   "caps": {},
+   "categories": {"fluency": {"weight": 2, "kinds": {"punctuation": {"weight": 0.25}, "spelling": {"weight": 0.5}, "hard-to-hear": {"weight": 1.5, "means": "sounds like another word, or cannot be followed when it is heard once"}}}, "style": {"weight": 1, "kinds": {"verbose": {"weight": 2}}}}
+  }
+ }
+}
+
+---
+
 ## File: `references/quality.md`
 
 # Quality of a translation: faults, severity, gates
@@ -2547,7 +2714,7 @@ Used by the sessions that check, and by `scripts/l10n_rounds.py`. The groups fol
 | domain | technical meaning, state, urgency, who is responsible, direction, what the system can do |
 | source | the original itself is wrong: goes to its owner, not into the translation |
 
-A project may add kinds and severity rules, never lower a Critical.
+A project may add kinds, weights and severity rules in its quality model (references/quality-model.md), never lower a Critical.
 
 ## Severity
 | | Is | For example |
@@ -2558,7 +2725,7 @@ A project may add kinds and severity rules, never lower a Critical.
 | **Preference** | another good wording | counts as nothing |
 
 ## Gates
-A text is not `AI_CHECKED` with: an open Critical or Major, a broken variable, something required that is missing, a locked term that was not kept without a decision, reviewers who disagree on the meaning. An average never outweighs one of these. How many Minor are too many is set by the project (`minor_per_100` in `limits.json`).
+A text is not `AI_CHECKED` with: an open Critical or Major, a broken variable, something required that is missing, a locked term that was not kept without a decision, reviewers who disagree on the meaning. An average never outweighs one of these. How many Minor are too many is set by the project (`minor_per_100` in `limits.json`; points, weights and limits by kind of text and language: references/quality-model.md). A score never opens a gate.
 
 A locked term that contradicts what the text means here: neither is forced. Both go to the owner of the term.
 
@@ -2633,7 +2800,10 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 ## Auditing an existing translation
 - **SemanticDiff**: `Key, Locale, Element, Source_Value, Target_Value, Match, Evidence_Target, Reason` (`Element`: actor, action, object, condition, polarity, urgency, deadline, result)
 - **FormatChecks**: `Key, Locale, Check, Result, Detail` (the `qa_report.csv` written by `scripts/qa_check.py` on the command line: one row per issue, or one `PASS` row; `Key` is the `Cand_ID` for a Candidates file)
-- **Findings**: `Key, Locale, Channel, Revision, Severity, Category, Evidence_Target, Consequence, Fix, Owner, Retest`
+- **Findings**: `Key, Locale, Channel, Revision, Severity, Category, Evidence_Target, Consequence, Fix, Owner, Retest, State, Answer, Answer_Reason, Decision, Decided_By, Decision_Reason`
+  - `State`: `open, corrected, resolved`; empty is open, `corrected` is not checked again and still open. `Answer`: `accepted, contested`. `Decision`: `confirmed, withdrawn`, by a named person. The last six are needed only for a quality score.
+- **Sample** (written by `scripts/l10n_quality.py`): `Key, Locale, Scope, Risk, Drawn, Read, Reviewer` (`Read`: `yes` by whoever read it)
+- **Quality** (the same script): one row for each language and scope with `Result` (`PASS, FAIL, TOO_SMALL, INCOMPLETE`), `Score`, `Points_Per`, `Limit`, `Gate` (`OPEN, CLEAR`), counts, `Contested`, `Model`, `Model_Sha`, `Decided_By`
 - **Retest**: `Key, Locale, What, Why, Status`
 - **Coverage**: `Scope, Locale, Channel, Total, Checked, Not_Checked, Out_Of_Scope`
 
@@ -2644,14 +2814,14 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 ## Markets, readers, shared causes
 - **Culture**: `Market, Group, Topic, Statement, Basis, Source, Date, Counter, Would_Change, Test, Decided_By` (`Basis`: `MEASURED, OBSERVED, SOURCE, TOLD, HYPOTHESIS`)
 - **MarketDesign**: `Part, Market, Decision, Step, Reason, Basis, Source, Owner, Test, Status` (`Decision`: `SAME, VARY, TEST, ASK`; `Status`: `PROPOSED, DECIDED`)
-- **ReaderTest**: `Session, Locale, Reader, Key, Version, Task, Said, Did, Probe_Answer, Read_As, Result, Kind` (`Result`: `RIGHT, PARTLY, WRONG, NOT_FOUND, NOT_ASKED`; `Kind`: `translation, source, term, layout, market, reader, none`)
+- **ReaderTest**: `Session, Locale, Reader, Key, Version, Task, Said, Did, Probe_Answer, Read_As, Result, Kind, Round, Place_Version, Excluded_By, Why_Excluded` (`Result`: `RIGHT, PARTLY, WRONG, NOT_FOUND, NOT_ASKED`; `Kind`: `translation, source, term, layout, market, reader, none`; `Version`: the `Target_Revision` or `Target_Sha` that was read; `Round`: 1, 2, ..., empty is 1; the last two only for a reader who is left out). What it does to a status: `scripts/l10n_readers.py` of xnm-reader-test
 - **Causes** (written by `scripts/l10n_causes.py`): `Key, Source_Text, Languages_With_Fault, Languages_Looked_At, Locales, Faults, Look_At, Ask, Cause, Repaired_In`
 
 ## Consistency, change, release
 - **Consistency**: `Group, Concept_ID, Locale, Keys, Variants, Type, Evidence, Allowed_Exception, Proposed_Standard`
 - **Diff**: `Key, Change, Before, After, Evidence` (`Change`: added, removed, moved, text, behavior, locale_rule, term, layout, voice_slot, unchanged)
 - **Impact**: `Key, Locale, Channel, ChangeClass, Action, Reason`
-- **Blockers**: `Key, Locale, Channel, Severity, Reason, Owner, Return_To`
+- **Blockers**: `Key, Locale, Channel, Severity, Reason, Owner, Return_To, Target_Revision, Kind, Lifted_By` (the last three are filled for a text stopped by readers)
 - **Approvals**: `Key, Locale, Target_Revision, Approval_Level, Approved_By, Role, Date, Evidence`
 - **ChangeLog**: `Date, Key, Locale, From, To, Reason, By`
 

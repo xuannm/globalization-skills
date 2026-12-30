@@ -61,6 +61,7 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/figma-fit.md`: which languages to look at, and how to measure fit in Figma.
 - `references/quality.md`: kinds of faults, severity, gates, the meaning element by element, quick, standard and high, what a picture shows.
+- `references/quality-model.md`: the quality model of a project: weights, points, limits, scopes by kind of text and language, sample, score, contested findings. Read before setting one up or scoring.
 - `references/visual-review.md`: the page on which a designer looks through all screens and languages and decides.
 - `references/options.md`: two or three right versions of an important text, each with its literal meaning, for a user who does not know the language.
 - `references/handoff.md`: the four steps of a batch, separate sessions, how much is done, blind mode, the row-count gate.

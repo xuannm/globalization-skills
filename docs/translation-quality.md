@@ -25,6 +25,18 @@ The kinds follow common practice in translation quality. No conformity with a pu
 
 The risk of a text and the level of an error are two things: a harmless label can be wrong, and a warning can be right.
 
+## The quality model of a project
+A project decides how faults are counted: points for each severity, weights for groups and for kinds of its own, caps, rules that raise a severity, and a limit for each kind of text, channel, risk or language. `xnm-translation-qa` sets it up from your words, starting from one of seven models, and counts a delivery with it.
+
+| Kept apart | Says |
+| --- | --- |
+| Gate | An open Critical or Major stops the text. No model and no score changes that |
+| Result | The delivery against the limit of the project, for each language and kind of text |
+
+The numbers of the models that ship are a start, not a measurement. A person decides the model before anybody judges, and every result names the version it was counted with. A contested finding counts until a named person has decided.
+
+**Vietnamese:** "Lập mô hình chất lượng cho dự án: cảnh báo khắt khe nhất, tiếp thị nặng về giọng văn, tiếng Nhật chặt hơn. Rồi chấm bản giao tuần này."
+
 ## From translation to a result
 ```mermaid
 flowchart TD

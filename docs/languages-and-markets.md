@@ -38,6 +38,8 @@ You do not have to wait for a native speaker. Ordinary texts can reach `AI_CHECK
 ## Readers
 `xnm-reader-test` writes a script in the language of the readers: read, retell, act. It reads the notes afterwards and says whether the translation, the source, a term or the layout is at fault. Finding and paying people is up to you.
 
+One reader who misreads a warning, a price or another text of Risk 1 blocks it for this language, also if it was approved before. The result says who has it now. It is free again when the words were changed, checked, and read rightly by as many new readers.
+
 **Vietnamese:** "Soạn câu hỏi để 5 người Thái đọc thử mấy cảnh báo này."
 
 ## One text, wrong in many languages

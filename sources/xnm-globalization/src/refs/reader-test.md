@@ -48,7 +48,7 @@ For each text and reader one row in `reader_test.csv` (columns: references/schem
 
 Agree before the first session, for each text, what has to be in the answer. Afterwards everything looks half right.
 
-- Risk 1: **one** `WRONG` is enough to change the text and test it again. Do not count it away.
+- Risk 1: **one** `WRONG` is enough: the text is `BLOCKED`, changed and tested again ("From the result to the status"). Do not count it away.
 - Others: two readers with the same misreading are a pattern. One is a note.
 - Medicine asks that 90 % find a text and 90 % of these understand it, over at least two rounds of ten. [E] With five readers no percentage is reported: write "4 of 5".
 - A text passes for this language, this version, this place and these readers. A changed text begins again.
@@ -64,6 +64,38 @@ Agree before the first session, for each text, what has to be in the answer. Aft
 | `reader` | tired, disturbed, did not fit the group | left out, with the reason |
 
 A dislike without a misreading is a `Suggestion`. A nicer word that three of five misread is worse than a dull one they read rightly.
+
+## From the result to the status
+`python scripts/l10n_readers.py gate reader_test.csv translations.csv --context context.csv --out gate` applies this table and writes `translations.csv`, `blockers.csv`, `review_queue.csv` and `checks.csv`. Without the script, apply it by hand and fill the same columns.
+
+| Result | Risk | `Target_Status` | Where it is written |
+|---|---|---|---|
+| one `WRONG` | 1, or no risk named | `BLOCKED`, also over `APPROVED` | Blockers, `Critical` |
+| `PARTLY` | 1 | `PENDING_REVIEW` | ReviewQueue: a person decides whether the missing part matters |
+| `WRONG` from two readers or more | 2, 3 | `PENDING_REVIEW` | ReviewQueue: are they alike? Alike is a pattern, and the text is repaired |
+| one `WRONG` | 2, 3 | unchanged | a note |
+| `NOT_FOUND` | any | unchanged | ReviewQueue, to design |
+
+**Which text.** The block holds for this `Key`, this `Locale` and the words that were tested. `Version` in the table is the `Target_Revision`, or the `Target_Sha` of a run. If it does not show which words were tested, the present ones count as tested. Another language is not touched, with one exception: with the kind `source` the other languages wait (`PENDING_REVIEW`) until the owner of the source has answered.
+
+**Who has it.** The kind decides; the person is named in the project.
+| Kind | Owner | `Return_To` |
+|---|---|---|
+| `translation` | translator of the language | xnm-translation |
+| `source` | owner of the source text | xnm-context-builder |
+| `term` | owner of the term | xnm-terminology-manager |
+| `layout` | designer of the screen | xnm-visual-qa |
+| `market` | owner of the product in this market | xnm-market-culture |
+| not decided | to be named | xnm-translation-qa, to find the cause |
+
+**What lifts it.** All of these:
+1. The repair: new words, so a new `Target_Revision`. For `layout` and `market` the words may stay, but the screen or product has changed (`Place_Version`).
+2. The checks its risk level asks for, made again on the new words.
+3. A later `Round` on exactly these words: all `RIGHT`, with no fewer readers than the round that stopped it, and with people who had not read it before.
+
+New words without step 3 are `PENDING_REVIEW`, not `BLOCKED` and not ready. More readers on the same words lift nothing. Nor does an approval, a good quality score or a date. The script lowers a status and never raises one: after step 3 the status comes from the checks, and `APPROVED` from a person.
+
+**A reader who did not fit** is left out only with `Excluded_By` (a named person) and `Why_Excluded`. Without both the result counts.
 
 ## Gap test for longer texts
 Only for running text of 150 words or more [G]: help pages, terms, consent. Leave the first and last sentence whole, take out every fifth [G] or sixth [N] word, let 10 or more readers fill in, count words of the same meaning as right [N]. About half [G] to 60 % [N] right is a sign that the text can be read. Use it to compare two versions in one language.

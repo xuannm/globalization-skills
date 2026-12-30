@@ -1,11 +1,11 @@
 ---
 name: xnm-translation-qa
-description: "Judge whether an existing translation means the same as its source and reads correctly, string by string; and find the one cause when a text goes wrong in several languages. Use for is this translation right, why is this string wrong in five languages, or as the checking steps of a batch. Not for testing with native readers (use xnm-reader-test), text that overflows (use xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (use xnm-consistency-checker) or producing translations (use xnm-translation)."
+description: "Judge whether an existing translation means the same as its source and reads correctly, string by string; find the one cause when a text goes wrong in several languages; and set up the quality model of a project (weights, limits by kind of text and language) and score a delivery with it. Use for is this translation right, why is this string wrong in five languages, how strict should we be, did this delivery pass, or as the checking steps of a batch. Not for testing with native readers (use xnm-reader-test), text that overflows (use xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (use xnm-consistency-checker) or producing translations (use xnm-translation)."
 ---
 
 ## Modes
 
-This skill has four modes. Determine the mode from the attached files and say which mode is running.
+This skill has six modes: blind, review, a folder of a run, auditing, causes, quality model. Determine the mode from the attached files and say which mode is running.
 
 ## Blind mode (step 2 of references/handoff.md)
 - Triggered when only `blind.csv` with the two columns `Key, Target` is present.
@@ -55,6 +55,12 @@ Triggered by findings for two languages or more, or by "this string is wrong eve
 
 The script counts. It proves no cause: drafts of one model share their mistakes.
 
+## Quality model of a project
+Triggered by "how do we count faults", "be stricter with ...", "did this delivery pass", or a `quality-model.json`. Read references/quality-model.md.
+- **Set up or change:** `python scripts/l10n_quality.py start --like <model> --name "<project>" --out quality-model.json`, write in what the project wants (groups, kinds of its own, points, caps, rules, scopes by language, channel, role or risk), then `check` with the context and `show`. Say which numbers come from the user and which are a start. `decided_by` is filled by a person.
+- **Score:** `sample`, then the findings, then `score`. Report the gate and the result apart, each language by itself, with what was not read.
+- An open Critical or Major stops a text whatever the score. Never change the model to make a delivery pass: a new version, decided by a name, and everything counted again.
+
 ## The language itself
 `python scripts/l10n_language.py look translations.csv --project P` lists breaches of a rule (letters of another script, lost marks, two sets of digits) and signs of a translated text for eighteen languages and more, and texts that address people in another way than the rest. A RULE is a fault. ADVICE is only a place to read: say why it is wrong here, or leave it. `show <language>` prints what holds; `references/parameters.md` says how languages may be named.
 
@@ -65,4 +71,5 @@ The script counts. It proves no cause: drafts of one model share their mistakes.
 | Suggestion vs error | A stylistic preference recorded as Minor | "Suggestion: 'Réessayer' is more common than 'Essayer à nouveau'; both are correct. Not counted as an error." |
 | Using the back-translation | FAIL because the back-translation uses a different word | The target is compared with the source first; the back-translation only prompts a closer look |
 | Doubt on a Risk 1 string | PASS with a note "probably fine" | FAIL with the doubt stated, so that a person decides |
+| Score | "Quality 94, ready" | "de-DE, interface: PASS, 94 of 100 (needs 90), 120 of 600 texts read. Gate OPEN: 1 Major in 'btn.pay'. Model Shop 2, decided by the product owner" |
 | Unchecked locale rule | PASS for punctuation in a locale with no pack | "Punctuation: NOT_CHECKED (no locale pack)." |
