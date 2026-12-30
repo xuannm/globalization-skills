@@ -74,28 +74,6 @@ Uploaded archives: replace the old one of `xnm-ux-writing` and of `xnm-review`, 
 
 `xnm-ux-writing`, `xnm-writing-review` and `xnm-figma-english-editor` stay in Product Design Skills: they write and polish source texts.
 
-## What behaves differently
-- No language is assumed: neither English as source nor French as target.
-- New files name the source `Source_Text` with `Source_Locale`. Files with `EN` are still read.
-- Everything else is as before; the check script gives the same marks on all 170 stored texts.
-
-## Where it came from
-The texts and scripts were taken from Product Design Skills, as they stood in a private repository before this one.
-
-Only named folders were copied: twelve skills, their references, scripts and invented test sets. The history of the other library was not imported and stays there.
-
-## Evidence
-Older measurements stay in Product Design Skills under `evals/results/`, unchanged: `2026-12-27-seeded-translations`, `2026-12-27-seeded-translations-vi`, `2026-12-27-seeded-consistency`. They were made with the skills as they were at that time.
-
-## What was tested
-This library was installed alone and together with Product Design Skills, and as the update of an older one. Its own test (`tools/install_test.py`) installs it alone.
-
-## Going back
-Nothing here has to be undone for the others to work: each library is taken back by itself.
-1. Uninstall `xnm-globalization`.
-2. In Product Design Skills, revert the merge that removed the skills, or install the archives you had before.
-3. Project files stay readable for the old skills if the tables have a column `EN`: rename `Source_Text`, when the source is English. A file with another source language cannot be used there.
-
 ---
 
 © 2026 xuannm. Globalization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5

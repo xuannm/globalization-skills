@@ -8,7 +8,7 @@
 | With a library for one field | it adds facts of the field and judges the result for it |
 | With both | the same, in this order |
 
-No order of installation matters. Results of real installations: [migration](migration.md#what-was-tested).
+No order of installation matters.
 
 ## Do not install twice
 Product Design Skills from before its release 1.0.0 contains twelve of these skills under the same names. Update it to the version that no longer has them before, or together with, installing this library. Both at once give two skills of one name, and nobody can say which one answers.

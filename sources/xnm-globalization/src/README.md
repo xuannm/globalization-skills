@@ -3,7 +3,8 @@
 A plugin of 19 AI agent skills that take a product to any market and any language: choose markets, prepare screens, name features, translate, check, and see what is left before a launch. It works alone, and presets neither market nor language.
 
 ```
-/plugin install xnm-globalization --marketplace xuannm/globalization-skills
+/plugin marketplace add xuannm/globalization-skills
+/plugin install xnm-globalization@globalization-skills
 ```
 
 Other assistants: [getting started](https://github.com/xuannm/globalization-skills#getting-started). If you do not know what to do next, attach the files you have and ask "Where am I and what do I do next?"

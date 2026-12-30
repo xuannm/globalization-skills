@@ -11,7 +11,7 @@ Five kinds of evidence. One does not stand for another.
 | Judged by native speakers | none yet |
 
 ## Measured before the move
-In the design library, on 27 December 2026, with planted errors. The reports stay there, unchanged ([where](migration.md#evidence)).
+In the design library, on 27 December 2026, with planted errors. The reports stay there, under `evals/results/`.
 
 | Set | Planted errors found | Right texts wrongly marked | Remark |
 | --- | --- | --- | --- |

@@ -16,6 +16,7 @@ This repository is a library of globalization skills: markets, screens for many 
 
 ## If you are asked to change this repository
 - **One direction.** This library needs no other. It must not read, install or name another library in its skills and scripts. `README.md` and the pages under `docs/` may mention that others can use it. `tools/check_isolation.py` checks this, and looks for project data and credentials.
+- **README.** `README.md` is only for people who install and use the library: how to install, how to ask, what there is. No history, no comparison with earlier versions, no reasons for a change, no test results, nothing for maintainers; these belong in `CHANGELOG.md`, `docs/architecture.md`, `docs/ci.md` and `evals/`.
 - **Sources.** The plugin is generated: edit `sources/xnm-globalization/src/` and `contracts/`, then run `python sources/xnm-globalization/build.py`, `python tools/build_universal.py` and `python tools/run_checks.py`. Never edit `plugins/`, `bundles/` or `SKILLS.md`.
 - **Tools** named under "Shared" in [docs/ci.md](docs/ci.md) are the same file in the libraries of this family, byte for byte.
 - **A language** needs no change of code: [docs/adding-a-language.md](docs/adding-a-language.md). Guidance that ships here needs a source for each line or the mark of an assumption.
