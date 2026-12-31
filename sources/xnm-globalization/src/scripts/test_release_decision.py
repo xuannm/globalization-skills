@@ -79,6 +79,15 @@ case("each language by itself", code == 1 and "de-DE: STOPPED" in said and "fr-F
 case("it says what was not shown, and releases nothing", "functional QA" in said and "A person releases" in said and "READY" not in said, said)
 rd.put(TMP / "r2.csv", [dict(both[0], Product_Risk="VERY")], ["Place", "Product_Risk", "Decided_By"])
 case("an unknown level is refused", run("decide", TMP / "f.csv", "--risks", TMP / "r2.csv", "--out", TMP / "d.csv")[0] == 2)
+rd.put(TMP / "mid.csv", [R("*", "MEDIUM")], ["Place", "Product_Risk", "Decided_By"])
+rd.put(TMP / "f1.csv", [F("about.x", Finding="=wrong")], ["Key", "Locale", "Severity", "Finding"])
+run("decide", TMP / "f1.csv", "--risks", TMP / "mid.csv", "--out", TMP / "round1.csv")
+code, said = run("decide", TMP / "f1.csv", "--risks", TMP / "mid.csv", "--accepted", TMP / "round1.csv", "--out", TMP / "round2.csv")
+case("a decision nobody signed is not accepted in the next round", code == 1 and "DECIDE 1" in said and "ACCEPTED" not in said, said)
+case("empty cells are written empty, a formula is not", "Accepted_By" in rd.rows_of(TMP / "round1.csv")[0] and "'," not in (TMP / "round1.csv").read_text(encoding="utf-8-sig") and "'=wrong" in (TMP / "round1.csv").read_text(encoding="utf-8-sig"))
+marked = [dict(r, Accepted_By="'", Until="'", Reason="'") for r in rd.rows_of(TMP / "round1.csv")]
+rd.put(TMP / "marked.csv", marked, rd.HEAD)
+case("nor from a file an earlier version wrote", "DECIDE 1" in run("decide", TMP / "f1.csv", "--risks", TMP / "mid.csv", "--accepted", TMP / "marked.csv", "--out", TMP / "round3.csv")[1])
 import l10n_quality as lq
 model = {"model": "quality-model/1", "name": "x", "version": "1", "unit": "texts", "per": 100, "limit": 10, "pass_mark": 90, "points": {"Critical": 25, "Major": 5, "Minor": 1}, "rules": [{"name": "neg", "category": "accuracy/negation", "at_least": "Critical"}]}
 scored = lq.score(model, [{"Key": "pay.go", "Locale": "de-DE", "Risk": "1"}], [F("pay.go", "Minor", Category="accuracy/negation", Reason="slip")])[1]
