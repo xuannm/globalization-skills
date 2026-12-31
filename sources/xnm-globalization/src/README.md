@@ -13,7 +13,7 @@ For product teams, localization managers, translators, designers and developers.
 
 | In | Type this, then your request |
 | --- | --- |
-| Claude | `/xnm-globalization:xnm-glob` |
+| Claude | `/xnm-glob`, then choose `xnm-glob` (full name: `/xnm-globalization:xnm-glob`) |
 | ChatGPT | `@`, then choose `xnm-glob` |
 | Codex | `$xnm-glob` |
 

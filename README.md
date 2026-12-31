@@ -16,14 +16,10 @@ Your AI assistant helps you take a product to other languages and markets: it tr
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/pictures/call-it-narrow-dark.svg">
   <source media="(max-width: 640px)" srcset="docs/pictures/call-it-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/call-it-dark.svg">
-  <img src="docs/pictures/call-it.svg" alt="The same request in three apps. Claude: /xnm-globalization:xnm-glob, then “Translate this file into German and Thai.” ChatGPT: @xnm-glob, then the same sentence. Codex: $xnm-glob, then the same sentence.">
+  <img src="docs/pictures/call-it.svg" alt="The same request in three apps. Claude: /xnm-glob, then “Translate this file into German and Thai.” ChatGPT: @xnm-glob, then the same sentence. Codex: $xnm-glob, then the same sentence.">
 </picture>
 
-One name, **`xnm-glob`**, then your request in your own words and any language. To copy, for Claude:
-
-```
-/xnm-globalization:xnm-glob Translate this file into German and Thai.
-```
+One name, **`xnm-glob`**, then your request in your own words and any language. In Claude, type **`/xnm-glob`** and choose `xnm-glob` from the list; its full name there is `/xnm-globalization:xnm-glob`. In ChatGPT it is **`@xnm-glob`**, in Codex **`$xnm-glob`**.
 
 Attach the file. Not installed yet? [Getting started](#getting-started). More to try: [Start here](#start-here).
 
@@ -208,7 +204,7 @@ You need to remember one name: **`xnm-glob`**. Call it, say what you need, and a
 
 | App | Type this, then your request |
 | --- | --- |
-| Claude app, Claude Code | `/xnm-globalization:xnm-glob` |
+| Claude app, Claude Code | `/xnm-glob`, then choose `xnm-glob` (full name: `/xnm-globalization:xnm-glob`) |
 | ChatGPT | `@`, then choose `xnm-glob` |
 | Codex | `$xnm-glob` |
 
