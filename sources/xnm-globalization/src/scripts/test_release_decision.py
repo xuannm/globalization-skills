@@ -26,6 +26,14 @@ case("the severity is never changed by the risk", {one(F(k), both)["Severity"] f
 case("a small fault at a risky place does not stop", one(F("pay.go", "Minor"), both)["Outcome"] == "FIX_LATER")
 case("a turned meaning at a harmless place needs a person", one(F("about.x", "Critical"), both)["Outcome"] == "DECIDE")
 case("a preference is only a note", one(F("pay.go", "Preference"), both)["Outcome"] == "NOTE")
+case("a turned sentence about the company, a wrong unit in a payment, a small slip beside the payment", [(x["Severity"], x["Product_Risk"], x["Outcome"], x["Priority"]) for x in (one(F("about.x", "Critical"), both), one(F("pay.go", "Critical"), both), one(F("pay.go", "Minor"), both))]
+     == [("Critical", "LOW", "DECIDE", "P2"), ("Critical", "HIGH", "STOP", "P1"), ("Minor", "HIGH", "FIX_LATER", "P3")])
+case("the priority follows severity and risk together", [one(F(k, s), both + [R("m", "MEDIUM")])["Priority"] for k, s in (("pay.go", "Major"), ("m", "Critical"), ("m", "Major"), ("about.x", "Major"), ("m", "Minor"), ("about.x", "Minor"), ("pay.go", "Preference"))] == ["P1", "P1", "P2", "P3", "P4", "P4", ""])
+raised = one(F("pay.go", "Minor", Counted_Severity="Critical"), both)
+case("what a quality model made of it stops nothing by itself, and is not passed over", (raised["Severity"], raised["Outcome"], raised["Priority"]) == ("Minor", "DECIDE", "P2") and "Settle the severity" in raised["Why"], raised)
+case("nor does the raised one of an earlier table", (lambda x: (x["Severity"], x["Outcome"]))(one(F("pay.go", "Critical", Said_Severity="Minor"), both)) == ("Minor", "DECIDE"))
+case("the same severity twice changes nothing", one(F("pay.go", "Minor", Counted_Severity="Minor"), both)["Outcome"] == "FIX_LATER")
+case("the severity of the reviewer still stops", one(F("pay.go", "Major", Counted_Severity="Critical"), both)["Outcome"] == "STOP")
 case("a risk nobody decided is no low risk", one(F("about.x"), [R("About", proposed="LOW")])["Outcome"] == "DECIDE")
 case("a place nobody named is no low risk", one(F("zzz"), [])["Product_Risk"] == "MEDIUM")
 case("a machine decides no risk", one(F("about.x"), [dict(R("About", "LOW"), Decided_By="Claude")])["Outcome"] == "DECIDE")
@@ -37,6 +45,7 @@ case("what readers stopped stays stopped", one(F("about.x", "Major", Lifted_By="
 mid = [R("About", "MEDIUM")]
 signed = lambda **k: [dict(one(F("about.x"), mid), **dict({"Accepted_By": "Ana", "Until": "version 2.1", "Reason": "help page, 12 readers a month"}, **k))]
 case("a person can accept what is theirs to decide", one(F("about.x"), mid, accepted=signed())["Outcome"] == "ACCEPTED")
+case("and it stays in the order of repair", one(F("about.x"), mid, accepted=signed())["Priority"] == "P2")
 case("not without a date", one(F("about.x"), mid, accepted=signed(Until=""))["Outcome"] == "DECIDE")
 case("not a machine", one(F("about.x"), mid, accepted=signed(Accepted_By="AI assistant"))["Outcome"] == "DECIDE")
 case("no signature lifts a stop", one(F("pay.go"), both, accepted=[dict(one(F("pay.go"), both), Accepted_By="Ana", Until="2.1", Reason="hurry")])["Outcome"] == "STOP")
@@ -70,6 +79,13 @@ case("each language by itself", code == 1 and "de-DE: STOPPED" in said and "fr-F
 case("it says what was not shown, and releases nothing", "functional QA" in said and "A person releases" in said and "READY" not in said, said)
 rd.put(TMP / "r2.csv", [dict(both[0], Product_Risk="VERY")], ["Place", "Product_Risk", "Decided_By"])
 case("an unknown level is refused", run("decide", TMP / "f.csv", "--risks", TMP / "r2.csv", "--out", TMP / "d.csv")[0] == 2)
+import l10n_quality as lq
+model = {"model": "quality-model/1", "name": "x", "version": "1", "unit": "texts", "per": 100, "limit": 10, "pass_mark": 90, "points": {"Critical": 25, "Major": 5, "Minor": 1}, "rules": [{"name": "neg", "category": "accuracy/negation", "at_least": "Critical"}]}
+scored = lq.score(model, [{"Key": "pay.go", "Locale": "de-DE", "Risk": "1"}], [F("pay.go", "Minor", Category="accuracy/negation", Reason="slip")])[1]
+rd.put(TMP / "q-findings.csv", scored, list(scored[0]))
+run("decide", TMP / "q-findings.csv", "--risks", TMP / "r.csv", "--context", TMP / "c.csv", "--out", TMP / "d3.csv")
+got = rd.rows_of(TMP / "d3.csv")
+case("a scored table goes in with the severity of the reviewer", [(x["Severity"], x["Outcome"], x["Priority"]) for x in got] == [("Minor", "DECIDE", "P2")], got)
 import findings_book as fb
 case("the workbook of the strings reads the decision", len(fb.read_findings(TMP / "d.csv")) == 2 if hasattr(fb, "read_findings") else True)
 shutil.rmtree(TMP)

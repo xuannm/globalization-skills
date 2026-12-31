@@ -2,6 +2,15 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
+## Unreleased
+
+How wrong a translation is, what the product risks at that place, and what is repaired first are now three separate columns.
+
+- **The severity of the reviewer stays:** in `<name>-findings.csv`, `Severity` is what the reviewer said. What the quality model makes of it stands beside it as `Counted_Severity` (before: `Severity` held the raised one, `Said_Severity` the original). Points, caps and the gate go by the counted one, as before. Older tables can still be read.
+- **Rules name a kind of fault only.** A rule with `where` (risk, place, channel, language) is refused with the way out: take it out, or be stricter there with a scope. All models that ship start with the same four rules; until now a lost negation was raised in the model for warnings only. A wrong number in the legal model is no longer raised to Major but weighs ten times; a Minor one alone does not close the gate there any more.
+- **No risk counted twice:** `release_decision.py` goes by the severity of the reviewer. A scored table could turn a Minor into a STOP. Where the model counts a fault as more, a person now settles it (DECIDE).
+- **`Priority`** in the release decision, P1 to P4: the order of repair, from severity and product risk together.
+
 ## 1.5.0 (2026-12-30)
 
 The library reads less for the same work, and chooses how carefully by the size and the risk of the texts.
