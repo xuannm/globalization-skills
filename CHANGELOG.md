@@ -2,6 +2,10 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
+## Not released yet
+
+- **Said in the README too:** a check holds for the words it was made on, in the README and on the page of the plugin.
+
 ## 1.7.2 (2026-12-31)
 
 What nobody checked no longer counts as checked, and two corrections about shared misreadings and groups of people. Projects with tables that lack a version, a target text, a build or a tester will see fewer passed gates than before; that is on purpose. The number 1.7.1 was not released.
@@ -13,12 +17,6 @@ A check counts as passed only for the words it was made on. Signs of a fault are
 - **Pictures:** the readiness workbook counts a text as seen in its place only when the picture shows the present words.
 - **Test of the running product:** the release decision counts a `PASS` only with evidence, build and tester, as `xnm-functional-qa` already did.
 - **Nothing to check is no pass:** ten scripts ended without a fault when a table was empty or lacked its column of translations, or passed over a result they did not know. They now stop and say so (`functional_qa.py`, `release_decision.py`, `l10n_culture.py`, `l10n_evidence.py`, `l10n_policy.py`, `l10n_flow.py`, `l10n_language.py`, `l10n_signs.py`, `l10n_guard.py`, `qa_check.py`).
-- **For the Gemini app and other assistants that take one skill:** each release has a third file, `xnm-globalization-gemini.zip`, the library as one skill within the limits of that app. The README also says how to install in GitHub Copilot, VS Code, Cursor and Gemini CLI. Not tried in the Gemini app itself.
-
-## 1.7.1 (2026-12-31)
-
-Two corrections: a misreading in two languages is a sign and no proof, and a change for a group is held against the group its evidence speaks of. A table `market-design.csv` that passed before can now get a STOP, when the group it changes something for is surely another one than the group that was asked.
-
 - **The same misreading in two languages is a sign, no proof:** `xnm-reader-test` called it a fault of the source until shown otherwise, against `shared-causes.md`. Now it is `source` only when the source itself shows the fault, so other languages are no longer held on a suspicion. The same wording corrected in `xnm-translation-qa`, `xnm-functional-qa` and `lessons.md`.
 - **For whom a change is, against whom was asked:** the check of `market-design.csv` compares `Group` with the group of the evidence. It stops when they are surely other people (ages that do not touch, or a group with a statement of its own that is not cited); any other difference in words is shown for a person to decide. "Everyone" or the name of the market under `Group` no longer passes as a group.
 - **For the Gemini app and other assistants that take one skill:** each release has a third file, `xnm-globalization-gemini.zip`, the library as one skill within the limits of that app. The README also says how to install in GitHub Copilot, VS Code, Cursor and Gemini CLI. Not tried in the Gemini app itself.
