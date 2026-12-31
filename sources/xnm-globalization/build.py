@@ -110,7 +110,7 @@ SCRIPTS = {
     "release_decision": "`scripts/release_decision.py` weighs each fault against the product risk of its place: STOP, DECIDE, FIX_LATER, NOTE for each language.",
     "test_release_decision": "`scripts/test_release_decision.py` tests it; it must print ALL PASSED.",
     "report_site": "`scripts/report_site.py` builds a report as one HTML file: overview, charts, problems in short, detail, list with filter; it checks the order and the figures.",
-    "findings_book": "`scripts/findings_book.py` makes the workbook of a check of many texts: a dashboard with charts and problems in short, and one row for each string with everything that is wrong with it.",
+    "findings_book": "`scripts/findings_book.py` makes the workbook of a check of many texts: a dashboard whose figures are formulas, one row for each string, and the list of findings to work through.",
     "book_charts": "`scripts/book_charts.py` writes workbooks with sums and charts for the two scripts above and `l10n_report.py`.",
     "together": "`scripts/together.py` checks a handover between skills and joins several results into one; it counts that nothing was lost.",
     "test_together": "`scripts/test_together.py` tests it; it must print ALL PASSED.",
@@ -169,8 +169,9 @@ PAGE = ("## The result as a page\n**A result that is more than a short answer is
         "\"Answer\" above says what belongs in, not in which order. Read `references/report.md` before the first line; build with `scripts/report_site.py` (`start`, `check` without a fault, `build`), and look at it once. "
         "In the reply only: a question, one text, a quick look, or the user wants it so. A form the user names is kept, in the same order. Tables the project works with (CSV, Excel) stay as they are beside it.")
 BOOK = ("## The result as a workbook\n**Texts checked one by one are handed over as an Excel file, not as a page,** whether two hundred or twenty thousand; a handful stands in the reply. "
-        "It has two sheets: `Dashboard` (the answer, key figures, charts, languages, problems in short) and `Strings` (**one row for each string, the string is the key**: level, languages, everything that is wrong with it, what to do, then text and level in each language; the worst first). Never a sheet for each kind of problem. "
-        "`python scripts/findings_book.py make findings.csv --strings <their file> --source <language> --says \"<the answer>\" --out <name>.xlsx`; their file is never changed. The reply holds the answer and the two or three problems that matter.")
+        "It has three sheets: `Dashboard` (the answer, key figures, two charts, what to repair first, languages, kinds of problem, for all languages or the one that is chosen), `Strings` (**one row for each string, the string is the key**: level, languages, everything that was found, what to do, then text and level in each language; the worst first) and `Findings` (the list to work through, one row for each finding, with Severity, Status, Owner and Comment to fill in). Never a sheet for each kind of problem. "
+        "**Every figure is a formula:** a changed Severity or Status in `Findings` moves the levels and the dashboard. `Corrected` still counts until it was checked again; `Resolved` and `Withdrawn` do not; a `Preference` is shown and never counted as a problem. Never type a figure over a formula or build this file by hand. "
+        "`python scripts/findings_book.py make findings.csv --strings <their file> --source <language> --says \"<the answer>\" --out <name>.xlsx`; their file is never changed. The answer is one or two short sentences: what holds, what stops, what has to be decided. For a reader of another language: `findings_book.py labels --out labels.json`, translate the values, `--labels labels.json`. A workbook that comes back with changes is read again from `Findings` in place of findings.csv. The reply holds the answer and the two or three problems that matter.")
 FORMS = {"xnm-market-profile": "analysis", "xnm-market-culture": "analysis", "xnm-market-launch": "status", "xnm-i18n-readiness": "audit", "xnm-functional-qa": "audit", "xnm-release-readiness": "status", "xnm-reader-test": "study",
          "xnm-competitor-benchmark": "benchmark", "xnm-global-ui": "review", "xnm-pipeline-eval": "analysis", "xnm-translation-qa": "", "xnm-consistency-checker": "", "xnm-visual-qa": "", "xnm-translation-check": ""}
 
@@ -179,7 +180,7 @@ def form(name):
     """Which form the result of a skill has; a state of a release has both."""
     if name not in FORMS:
         return ""
-    return (PAGE % FORMS[name] if FORMS[name] else BOOK) + ("\n\nTexts one by one beside it: `scripts/findings_book.py`, a workbook with a dashboard and one row for each string." if name == "xnm-release-readiness" else "")
+    return (PAGE % FORMS[name] if FORMS[name] else BOOK) + ("\n\nTexts one by one beside it: `scripts/findings_book.py`, a workbook with a dashboard, one row for each string and the list of findings." if name == "xnm-release-readiness" else "")
 
 
 def build():
