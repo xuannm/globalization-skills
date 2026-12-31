@@ -161,10 +161,10 @@ Risk 1 says how carefully a text is checked. It does not say that something is m
 ## Weak and strong
 | | Weak | Strong |
 |---|---|---|
-| Missing design | "No Figma context: HOLD" | "'Save your changes' on a button or in a menu: 'Lưu thay đổi' both times. Goes on; fit not checked" |
+| Missing design | "No Figma context: HOLD" | "'Save your changes' on a button or in a menu: in German 'Änderungen speichern' both times. Goes on; fit not checked" |
 | High risk | "Payment text, no specification: REVIEW" | "'You will be charged {amount} today': who, what and when stand in the sentence, 'charge' is an approved term. No second reading. Goes on with the checks of Risk 1" |
-| A real hold | "Please provide more context" | "'Off': button 'Tắt', state 'Đang tắt'. Which is it at PWR-2? One answer settles nine languages" |
-| Proof | "Probably a state" | "State: the approved vi-VN text of the same key is 'Đang tắt'" |
+| A real hold | "Please provide more context" | "'Off': in German button 'Ausschalten', state 'Aus'. Which is it at PWR-2? One answer settles nine languages" |
+| Proof | "Probably a state" | "State: the approved de-DE text of the same key is 'Aus'" |
 
 ---
 
@@ -529,7 +529,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **Impact**: `Key, Locale, Channel, ChangeClass, Action, Reason`
 - **Blockers**: `Key, Locale, Channel, Severity, Reason, Owner, Return_To, Target_Revision, Kind, Lifted_By` (the last three are filled for a text stopped by readers)
 - **Approvals**: `Key, Locale, Target_Revision, Approval_Level, Approved_By, Role, Date, Evidence`
-- **Functional** (`scripts/functional_qa.py` of xnm-functional-qa): `Case, Locale, Area, Place, Do, Expected, Build, Device, Tester, Date, Result, Severity, Seen, Evidence, Goes_To` (`Result`: `PASS, FAIL, BLOCKED, NOT_RUN, NOT_NEEDED`; `Goes_To`: `code, content, translation, design, service`)
+- **Functional** (`scripts/functional_qa.py` of xnm-functional-qa): `Case, Locale, Area, Place, Do, Expected, Build, Device, Tester, Date, Result, Severity, Seen, Evidence, Goes_To, Cause_Kind, Cause_State, Cause_Shown_By` (`Result`: `PASS, FAIL, BLOCKED, NOT_RUN, NOT_NEEDED`; `Goes_To`: `code, configuration, build, content, translation, design, service, triage`; `Cause_Kind`: `translation, key, hard-coded, build, configuration, service, content, cache, loading, logic, design`; `Cause_State`: `CONFIRMED, SUSPECTED, UNKNOWN`. The three `Cause_` columns may be missing in older files)
 - **ProductRisk**: `Place, Texts, Proposed, Product_Risk, Consequence, Reach, Can_Be_Undone, Decided_By` (`Place`: a key, a screen, a feature, a pattern such as `pay.*`, or `*`; `Product_Risk`: `HIGH, MEDIUM, LOW`, by a person)
 - **ReleaseDecision** (written by `scripts/release_decision.py`): `Key, Locale, Place, Kind, Severity, Product_Risk, Risk_Decided_By, Outcome, Why, Finding, Evidence, Fix, Owner, Accepted_By, Until, Reason` (`Kind`: `language, function, not tested`; `Outcome`: `STOP, DECIDE, ACCEPTED, FIX_LATER, NOTE`)
 - **ChangeLog**: `Date, Key, Locale, From, To, Reason, By`

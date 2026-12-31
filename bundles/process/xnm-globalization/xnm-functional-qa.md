@@ -9,7 +9,7 @@
 # Globalization · xnm-functional-qa
 
 ## What it answers
-Does the product **work** in this language and region. Whether the words are right is the other test, Localization QA; the line between them, and whose fault something is: `references/two-tests.md`. Read it first when both were asked for, or when somebody says only "localization testing". Then give two results, never one.
+Does the product **work** in this language and region. Whether the words are right is the other test, Localization QA; the line between them: `references/two-tests.md`. Read it first when both were asked for, or when somebody says only "localization testing". Then give two results, never one.
 
 It runs nothing by itself. A case counts as tested when a person or a test tool did it in a build and left evidence. A browser, a simulator or a device that can be driven here may be used, and then the build, the device and what was seen are named. Reading code or a design is no functional test.
 
@@ -23,18 +23,20 @@ It runs nothing by itself. A case counts as tested when a person or a test tool 
 1. `python scripts/functional_qa.py read functional.csv --faults faults.csv`. A PASS without evidence, build and tester is NOT_SHOWN.
 2. Severity says how far the **task** is from being done: Critical, it cannot be done or stores something wrong; Major, only with a detour or help; Minor, seen without effect. How much the product risks there is another judgement and is not mixed in (xnm-release-readiness).
 3. Same fault in several languages: one cause, one repair, all languages run again.
-4. Wording goes to Localization QA (`Goes_To` = translation) and is not counted here.
-5. Never fill in a result nobody reported, not even as an example.
+4. **What was seen, why, and who repairs it are three things.** Before a fault goes to a developer or a translator, its cause is shown by evidence: `references/fault-cause.md`. A right text in the file rules out the translation; it does not prove a fault in the code. Not shown: `SUSPECTED` or `UNKNOWN`, `Goes_To` = triage, with the next look and who can do it. Report it at once; never wait for the cause.
+5. Wording goes to Localization QA (`Goes_To` = translation) and is not counted here.
+6. Never fill in a result or a cause nobody has seen, not even as an example.
 
 ## Answer
-For each language: what fails and which task it stops; what was not run; then what passed, in which build. Beside it, one line on Localization QA: done, open, or not asked for. Then the repairs with their owner: code, content, design, service.
+For each language: what fails and which task it stops; what was not run; then what passed, in which build. Beside it, one line on Localization QA: done, open, or not asked for. Then the repairs with their owner, for confirmed causes only; beside them the faults whose cause is open, each with its next look.
 
 ## Weak and strong
 | | Weak | Strong |
 |---|---|---|
 | Result | "German tested, OK" | "de-DE, build 2.0.14, Pixel 8: 11 of 14 passed, 1 failed, 2 not run (mail, refund)" |
 | Fault | "Numbers are wrong" | "FQ-de-DE-04: '1,5' in the amount is stored as 15. Critical. Video 3. Code" |
-| Border | "Bad plural, translator" | "The file holds the form for 2; the product takes the one for 1. Code" |
+| Border | "Bad plural, translator" | "The file of this build holds the form for 2; the log shows that the product takes the one for 1. Code" |
+| Cause | "German is in the file, so code" | "German is in the file. Package not looked at. Cause not known, to triage; next look: whoever builds" |
 | Reach | "Works in all languages" | "Run in de-DE and ar-SA. Six languages not run" |
 
 ## The result as a page
@@ -176,6 +178,91 @@ Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKE
 
 ---
 
+## File: `references/fault-cause.md`
+
+# From what was seen to who repairs it
+
+A tester sees a sign, not a cause. English in a German page can come from the file, the settings, the build, the service or the code, and it looks the same each time. A fault sent to the wrong person comes back after days with "works here". So three things are written down apart:
+
+| | Column | Says | Filled in |
+|---|---|---|---|
+| **Sign** | `Seen` | what stood there, where, in which build, language, region and device | always, at once |
+| **Cause** | `Cause_Kind`, `Cause_State`, `Cause_Shown_By` | which link is broken, how sure that is, what shows it | as far as somebody has looked |
+| **Repair** | `Goes_To` | who changes something | only for a confirmed cause; until then `triage` |
+
+**A fault is never held back for its cause.** It is reported the moment it is seen, with its severity; severity depends on the task and not on the cause. `triage` is the person who divides the faults of this project. Nobody named: ask who it is.
+
+## How sure
+| `Cause_State` | Holds when |
+|---|---|
+| `CONFIRMED` | The broken link itself was seen, for **this** text and **this** build (the line in the file, the content of the package, the answer of the service, a log), and it explains all that was seen. Best proof: only this one thing was changed and the sign was gone |
+| `SUSPECTED` | Signs point there, or the other links are ruled out, but nobody has seen the broken one. Name the next look and who can do it |
+| `UNKNOWN` | Nothing points anywhere yet. A right and complete answer |
+
+What ruled out the others is no proof of the one left. "It is always the cache" is a memory, not a sign. [Zeller] puts it so: a cause is shown only when it was changed and the failure no longer came.
+
+## Narrow it before opening a file
+Costs a minute, needs no code. **First write down and picture the state as it is:** a new installation or an emptied cache can wipe out the only trace.
+
+| What the tester tries | If so, look first at |
+|---|---|
+| Only this text, its neighbours are right | file and key (link 1) |
+| A whole screen or feature | the part of the build with its texts (2), or the service that fills it (4) |
+| Everything, in this language only | build (2), then language in effect (3) |
+| `de-DE` right, `de-AT` wrong | fallback (3) |
+| Right after closing and opening again | the screen is not drawn anew after the change (5) |
+| Right after a new installation or with an emptied store | old texts kept on the device or in between (5) |
+| Right in the test build, wrong from the store | packing (2) |
+| Wrong only with a connection, or first right and then changing | service (4) |
+| Still English in a pseudo language, in which all texts of the files look odd | text in the code, or from a service (1, 4) |
+
+These say where to look first. They prove nothing.
+
+## The links, cheapest first
+Go down until a broken link is **seen**, then stop. A link nobody here can look at is "not looked at", never "good": pass the question on and go no further than `SUSPECTED`.
+
+| Link | Look at | Who can | Broken when | `Cause_Kind` | Usual `Goes_To` |
+|---|---|---|---|---|---|
+| 0 Sign | Do it twice. Build number, device, system, language and region of system **and** app, connection | tester | does not come again: keep it, `UNKNOWN`, with how often | | `triage` |
+| 1 Key and file | Which key does this place ask for (build that shows keys, developer, context table)? What stands under it in the file **as it was for this build**, not today's? | who keeps the files; the key often a developer | no line, empty, or still the source text | `translation` | `translation` |
+| | | | place asks for another or a renamed key | `key` | `code` |
+| | | | there is no key, the words stand in the code | `hard-coded` | `code` |
+| 2 Build | Is the file in the package that was tested, with this line? Compare version or date | who builds; a tester who can open the package | file or language missing, or older than the translation | `build` | `build` |
+| 3 Language in effect | Which language did the app take, from where (choice, account, system), and which chain of fallback follows? | tester by changing one setting; developer by log | language not switched on, wrong tag (`zh-TW`, `zh-Hant`), wrong chain | `configuration` | `configuration` |
+| 4 Service | What came back for this request, and which language was asked for? | backend, or a tester who can read the traffic | right language asked for, wrong words came | `service` | `service` |
+| | | | the entry has no text in this language in the content system | `content` | `content` |
+| | | | the app asked for no language or the wrong one | `loading` | `code` |
+| 5 Load and choose | Which file, which version, which entry did the running app take? | developer | old copy kept, or a language pack not renewed | `cache` | `code`, or `service` if the copy lies there |
+| | | | loaded too late, not drawn anew, wrong form chosen | `loading` | `code` |
+
+A text that is known to come from a service starts at link 4. For faults that are no wrong text (comma refused, wrong order, page not mirrored) the same holds, shorter: is the setting right, is the value from the service right, then `logic`, repaired in `code`. Missing letters: is the font in the build (2)? A layout that was drawn wrong is `design`. A date typed into the source text is `content`.
+
+`Goes_To` is a proposal by the usual division of work. Where a team divides otherwise, its division holds.
+
+## Traps
+- **The file is right today.** The translation came after the build was made. Compare with the state of the build, or the developer hears of a fault that is none.
+- **Android, a language chosen in the app:** a store installs by default only the languages of the device. An app with its own choice of language has to switch this off or load languages on demand. [Android-split] A package installed by hand can therefore be right while the one from the store is wrong: test the one from the store.
+- **iOS** goes through the languages of the person and takes the first one that has a folder in the app; if none has, the development language set in the app. [Apple] English can so be the second wish of the person and no fault: write down the whole list.
+- **Fallback did its work.** English for a text that is missing is what was agreed on. The fault is the missing text, not the fallback.
+- **Two broken links.** After the repair the case is run again; is the sign still there, the first cause stays and the search goes on below it.
+- **One cause, many signs.** Twelve English texts on one screen are one cause if one missing file explains them all. Look at two or three before saying so.
+
+## What the report says
+- Confirmed: "FQ-de-DE-07: 'Pay now' in English in Payment, build 2.0.14 from the store. Cause: build. `pay.now` has its German text in the file of 2.0.14; the package holds no `de` (listing of the package, picture 4). Goes to: build."
+- Suspected: "… Cause: suspected cache, right after a new installation. Next look: version of the language pack on the device, by the app developer. Goes to: triage."
+- Not known: "… Cause: not known. File looked at, the German text is there; package, language in effect and service not looked at. Goes to: triage."
+
+| Weak | Strong |
+|---|---|
+| "German is in the file, so it is a code bug" | "German is in the file. That rules out the translation and nothing else: `UNKNOWN`, next look: the package" |
+| "Probably cache" as `CONFIRMED` | `SUSPECTED`, with the look that would show it |
+| Waits three days for the cause | reported today to `triage`, cause added when somebody has seen it |
+
+## Sources
+Read December 2026. [Zeller] Causes and Effects in Computer Programs, https://arxiv.org/pdf/cs/0309047 · [Android-split] https://developer.android.com/guide/app-bundle/configure-base · [Apple] https://developer.apple.com/library/archive/qa/qa1828/_index.html. The order of the links, the table of first looks and the usual owners are practice of this library, without a source of their own.
+
+---
+
 ## File: `references/files.md`
 
 # What the files of this skill hold
@@ -189,10 +276,11 @@ Look up the line you need.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: column names of every table. Search it for the table in hand; do not read it whole.
 - `references/report.md`: a result as an HTML report: overview, figures as charts, problems in short, detail; kinds, charts, the file, the check. Read before the first line of a report.
-- `references/two-tests.md`: Localization QA and Functional QA: what each asks, who does it, whose fault something is, order and report. Read when both are concerned or only "localization testing" was said.
+- `references/two-tests.md`: Localization QA and Functional QA: what each asks, who does it, which one a fault belongs to, order and report. Read when both are concerned or only "localization testing" was said.
+- `references/fault-cause.md`: from what was seen to who repairs it: sign, cause and repair apart, how sure a cause is, the links from file to screen with who can look at each. Read before a fault gets an owner.
 
 ## Scripts
-- `scripts/functional_qa.py` makes the test cases for a running product in each language and reads the results; a pass without evidence does not count.
+- `scripts/functional_qa.py` makes the test cases for a running product in each language and reads the results; a pass without evidence does not count, nor does a cause.
 - `scripts/report_site.py` builds a report as one HTML file: overview, charts, problems in short, detail, list with filter; it checks the order and the figures.
 
 ---
@@ -252,7 +340,7 @@ python scripts/report_site.py start my-report --kind audit --lang vi,en     the 
 python scripts/report_site.py check my-report/report.json
 python scripts/report_site.py build my-report/report.json --one-file report.html
 ```
-No place to run Python: the same order and frame in one HTML file by hand. No file can be handed over at all: the same order in the reply.
+**No place to run Python** (many assistants in a chat): copy `report-example.html` where it lies beside this page, a finished invented report with style and script in it. Keep the head, the bars, the style and the script; replace the sections inside `<main>`, the links in the menu, the names and the footer; count the figures by hand and say so. Not there: take the text of `CSS` and `JS` out of `scripts/report_site.py`. The result is the same page, whichever assistant made it. No file can be handed over at all: the same order in the reply.
 
 ## The order, always
 A reader who stops after any section has understood as much as the time allowed. **Never a row of findings first.**
@@ -294,7 +382,7 @@ A reader who stops after any section has understood as much as the time allowed.
 | `title`, `purpose`, `status` | Name of the paper; who reads it and what they decide afterwards; draft, invented, confidential |
 | `languages`, `labels` | Codes, the reader's language first: `["vi", "en"]`; words of the frame for each: `{"vi": {"author": "..."}}`. `check` lists what is missing |
 | `company`, `department`, `author`, `version`, `released`, `classification` | Stand in the footer, in one short line: company and department, author, version with the day it was released, and how it may be passed on (`Confidential` unless said otherwise). Ask once for what is missing; never invent a name |
-| `device` | What the screens run on: `phone`, `tablet`, `laptop`, `browser`, `display` (built in, a vehicle or a kiosk). Draws the device around every picture; a single picture can say another one, or `""`. Leave it out when the picture already shows a device or is no screen |
+| `device` | What the screens run on: `phone`, `tablet`, `laptop`, `monitor`, `browser`, `display` (built in, a vehicle or a kiosk). Draws the device around every picture, a bar with the time above a phone's picture in the colour of the picture (none where the picture is a whole screen already), and covers nothing of it; a single picture can say another one, or `""`. Leave it out when the picture already shows a device or is no screen |
 | `findings` | The one list of everything found: `id`, `level` (`critical`, `major`, `minor`, `best`), `title`, `area`, `theme`, `where`, `problem`, `evidence`, `effect`, `fix`, `confidence`, `code`, and `file` with `marks` |
 | `sections` | `id` (address), `title` (a sentence that says the point), `menu` (short), `lead`, `group` (heading in the menu), `appendix`, `blocks` |
 
@@ -422,7 +510,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **Impact**: `Key, Locale, Channel, ChangeClass, Action, Reason`
 - **Blockers**: `Key, Locale, Channel, Severity, Reason, Owner, Return_To, Target_Revision, Kind, Lifted_By` (the last three are filled for a text stopped by readers)
 - **Approvals**: `Key, Locale, Target_Revision, Approval_Level, Approved_By, Role, Date, Evidence`
-- **Functional** (`scripts/functional_qa.py` of xnm-functional-qa): `Case, Locale, Area, Place, Do, Expected, Build, Device, Tester, Date, Result, Severity, Seen, Evidence, Goes_To` (`Result`: `PASS, FAIL, BLOCKED, NOT_RUN, NOT_NEEDED`; `Goes_To`: `code, content, translation, design, service`)
+- **Functional** (`scripts/functional_qa.py` of xnm-functional-qa): `Case, Locale, Area, Place, Do, Expected, Build, Device, Tester, Date, Result, Severity, Seen, Evidence, Goes_To, Cause_Kind, Cause_State, Cause_Shown_By` (`Result`: `PASS, FAIL, BLOCKED, NOT_RUN, NOT_NEEDED`; `Goes_To`: `code, configuration, build, content, translation, design, service, triage`; `Cause_Kind`: `translation, key, hard-coded, build, configuration, service, content, cache, loading, logic, design`; `Cause_State`: `CONFIRMED, SUSPECTED, UNKNOWN`. The three `Cause_` columns may be missing in older files)
 - **ProductRisk**: `Place, Texts, Proposed, Product_Risk, Consequence, Reach, Can_Be_Undone, Decided_By` (`Place`: a key, a screen, a feature, a pattern such as `pay.*`, or `*`; `Product_Risk`: `HIGH, MEDIUM, LOW`, by a person)
 - **ReleaseDecision** (written by `scripts/release_decision.py`): `Key, Locale, Place, Kind, Severity, Product_Risk, Risk_Decided_By, Outcome, Why, Finding, Evidence, Fix, Owner, Accepted_By, Until, Reason` (`Kind`: `language, function, not tested`; `Outcome`: `STOP, DECIDE, ACCEPTED, FIX_LATER, NOTE`)
 - **ChangeLog**: `Date, Key, Locale, From, To, Reason, By`
@@ -456,15 +544,17 @@ JSON files with a field `contract`, described in `references/contracts/` of xnm-
 | Result | one row for each string | one row for each case and language |
 
 ## Where they touch
-| Seen | Whose fault |
+| Seen | Which test, and what is known by then |
 |---|---|
-| "1 Dateien" | The form is missing in the file: translation. The form is there and the product takes another: code |
+| "1 Dateien" | The form is missing in the file: Localization QA, translation. The form is there: Functional QA, cause open; the product may take another form, or an older file |
 | A cut word | Cut in the design with the real text: fit, Localization QA. Fits there and is cut on the device (font, text size): Functional QA |
-| English in the middle of a German page | No translation in the file: translation. It is there: code |
+| English in the middle of a German page | No translation in the file of this build: Localization QA, translation. It is there: Functional QA, cause open: key, settings, build, service, old copy or code |
 | "03/04/2026" | The text holds a fixed date: source. The product formats it: code |
 | A sentence that is right alone and wrong after pressing the button | Localization QA; the tester only passes it on |
 
-**In doubt** look at the file: is what should be shown in it? Yes: function. No: language. The fault has one owner and is counted once, in the result of that owner; the other result only names it.
+**In doubt** look at the file as it was for this build: is what should be shown in it? No: language. Yes: function. This decides **which test** counts the fault, **not who repairs it**: a right file rules out the translation and proves nothing about the code. Nobody can look at the file: the fault stands under Functional QA with the cause not known, and moves if the file shows otherwise. It is counted once; the other result only names it.
+
+**Before a developer or a translator gets it,** the cause is shown, not guessed: `fault-cause.md` of xnm-functional-qa. Until then it goes to whoever divides the faults, at once and with all that was seen.
 
 ## Order
 Look at code and texts before translation (xnm-i18n-readiness, a pseudo language). Then Localization QA on files and design, then a build, then Functional QA, then Localization QA once more on pictures of the build for the texts that matter. A repaired text is read again; repaired code is run again in **all** languages, because one repair for Arabic can break German.
@@ -556,14 +646,17 @@ When a report, comparison or overview is drawn in a design tool or made as slide
   python functional_qa.py read functional.csv [--faults faults.csv]
 
 It tests nothing itself: a person or a test tool runs the cases in the product and fills in Result, Seen, Severity, Evidence, Build, Tester.
-A PASS without evidence, build and tester counts as not shown. Columns: Functional in references/schemas.md, rules in references/two-tests.md.
+A PASS without evidence, build and tester counts as not shown; a CONFIRMED cause without Cause_Shown_By counts as suspected.
+Columns: Functional in references/schemas.md, rules in references/two-tests.md and references/fault-cause.md.
 Exit code of read: 0 all cases passed with evidence, 1 something failed or is open, 2 wrong call or unreadable file.
 """
 import argparse, collections, csv, pathlib, sys
 
-HEAD = ["Case", "Locale", "Area", "Place", "Do", "Expected", "Build", "Device", "Tester", "Date", "Result", "Severity", "Seen", "Evidence", "Goes_To"]
+HEAD = ["Case", "Locale", "Area", "Place", "Do", "Expected", "Build", "Device", "Tester", "Date", "Result", "Severity", "Seen", "Evidence", "Goes_To", "Cause_Kind", "Cause_State", "Cause_Shown_By"]
 RESULTS = ("PASS", "FAIL", "BLOCKED", "NOT_RUN", "NOT_NEEDED")
-GOES_TO = ("code", "content", "translation", "design", "service")
+GOES_TO = ("code", "configuration", "build", "content", "translation", "design", "service", "triage")
+CAUSES = ("translation", "key", "hard-coded", "build", "configuration", "service", "content", "cache", "loading", "logic", "design")
+STATES = ("CONFIRMED", "SUSPECTED", "UNKNOWN")
 LEVELS = ("Critical", "Major", "Minor", "Preference")
 RTL = {"ar", "he", "fa", "ur", "ps", "yi", "ckb", "dv"}
 IME = {"ja", "zh", "ko", "vi", "th", "hi"}
@@ -602,7 +695,7 @@ def put(path, rows, heads):
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=heads, extrasaction="ignore")
         w.writeheader()
-        w.writerows({k: "'" + v if isinstance(v, str) and v[:1] in "=+@" else v for k, v in r.items()} for r in rows)
+        w.writerows({k: "'" + v if isinstance(v, str) and v.startswith(("=", "+", "@")) else v for k, v in r.items()} for r in rows)
 
 
 def start(locales, has=(), places=()):
@@ -638,9 +731,22 @@ def read(rows):
                 wrong.append("line %d: FAIL without what was seen" % i)
             if r.get("Goes_To") and r["Goes_To"] not in GOES_TO:
                 wrong.append('line %d: Goes_To "%s"; it is one of %s' % (i, r["Goes_To"], ", ".join(GOES_TO)))
+            if r.get("Cause_Kind") and r["Cause_Kind"] not in CAUSES:
+                wrong.append('line %d: Cause_Kind "%s"; it is one of %s' % (i, r["Cause_Kind"], ", ".join(CAUSES)))
+            state = r.get("Cause_State", "").upper()
+            if state and state not in STATES:
+                wrong.append('line %d: Cause_State "%s"; it is one of %s' % (i, r["Cause_State"], ", ".join(STATES)))
+            if state in ("CONFIRMED", "SUSPECTED") and not r.get("Cause_Kind"):
+                wrong.append("line %d: %s without a Cause_Kind" % (i, state))
             failed.append(r)
         by.setdefault(r.get("Locale", ""), collections.Counter())[res] += 1
     return wrong, by, failed
+
+
+def cause_state(r):
+    """How sure the cause is. Confirmed needs what shows it; what nobody wrote is not known."""
+    state = r.get("Cause_State", "").upper() or ("SUSPECTED" if r.get("Cause_Kind") else "UNKNOWN")
+    return "SUSPECTED" if state == "CONFIRMED" and not r.get("Cause_Shown_By") else state
 
 
 def main(argv=None):
@@ -674,6 +780,15 @@ def main(argv=None):
         words = [r for r in failed if r.get("Goes_To") == "translation"]
         if words:
             print("%d of the faults are wording: they go to the check of the language and are repaired there, not in the code" % len(words))
+        if failed:
+            sure = collections.Counter(cause_state(r) for r in failed)
+            print("cause of the faults: %s" % ", ".join("%s %d" % (k, sure[k]) for k in STATES if sure[k]))
+            early = [r.get("Case", "") for r in failed if cause_state(r) != "CONFIRMED" and r.get("Goes_To") not in ("triage", "", None)]
+            if early:
+                print("%d have an owner for the repair although the cause is not shown; to triage until it is: %s" % (len(early), ", ".join(early)))
+            nobody = [r.get("Case", "") for r in failed if not r.get("Goes_To")]
+            if nobody:
+                print("%d go to nobody; without a shown cause they go to triage: %s" % (len(nobody), ", ".join(nobody)))
         if a.faults:
             put(a.faults, failed, HEAD)
         if wrong:
@@ -728,7 +843,7 @@ SERIES = ("#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17")
 SERIES_NIGHT = ("#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23")
 CHARTS = ("bars", "stack", "share", "line", "heat", "change")
 KINDS = ("text", "picture", "compare", "flow", "cards", "quote", "table", "decisions", "note", "stats", "charts", "issues", "findings", "facts", "outcomes", "priority") + CHARTS
-DEVICES = ("phone", "tablet", "laptop", "browser", "display")                    # what a screen runs on; display: built in, such as in a vehicle or a kiosk
+DEVICES = ("phone", "tablet", "laptop", "monitor", "browser", "display")                  # what a screen runs on; display: built in, such as in a vehicle or a kiosk
 SEEN = ("picture", "compare", "flow", "stats", "charts", "outcomes", "priority") + CHARTS
 FIGURES = ("charts", "outcomes") + CHARTS
 TYPES = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif", ".woff2": "font/woff2"}
@@ -789,9 +904,14 @@ def initials(name):
 
 
 def mark(name):
-    """No logo given: a mark from the initials of the author. It stands for the paper and is never shown as the logo of a company."""
-    i = initials(name)
-    return '<svg class="logo" viewBox="0 0 36 36" role="img" aria-label="%s"><rect width="36" height="36" rx="8" fill="var(--accent)"/><text x="18" y="23.5" text-anchor="middle" font-size="15" font-weight="700" fill="var(--paper)">%s</text></svg>' % (e(i), e(i))
+    """No logo given: the first letter of the name, folded from three planes. It stands for the paper and is never shown as the logo of a company."""
+    i = initials(name)[0]
+    head = '<svg class="logo" viewBox="0 0 48 48" role="img" aria-label="%s">' % e(i)
+    if i in "Xx":
+        return head + '<path d="M3 5h15l12 19-12 19H3l12-19z" fill="var(--mark-1)"/><path d="M46.200 4.400H32.700l-8 12.600 6.200 9.900z" fill="var(--mark-2)"/><path d="M46.200 43.600H32.700l-8-12.600 6.200-9.900z" fill="var(--mark-3)"/></svg>'
+    wide = ' textLength="46" lengthAdjust="spacingAndGlyphs"' if i in "MW" else ""
+    return head + ('<defs><clipPath id="glyph"><text x="24" y="41" text-anchor="middle" font-size="49" font-weight="900"%s font-family="Inter,-apple-system,Segoe UI,Roboto,Noto Sans,sans-serif">%s</text></clipPath></defs><g clip-path="url(#glyph)">'
+                   '<path d="M0 0h48v48H0z" fill="var(--mark-1)"/><path d="M25 24 34 0H50V24z" fill="var(--mark-2)"/><path d="M25 24H50V50H34z" fill="var(--mark-3)"/></g></svg>') % (wide, e(i))
 
 
 class Report:
@@ -1200,7 +1320,8 @@ def page(r, src):
         on = x.get("device", d.get("device", "")) if x.get("file") else ""
         if on and on not in DEVICES:
             raise Wrong('device "%s": it is one of %s' % (on, ", ".join(DEVICES)))
-        inside = '<button class="shot%s" title="%s"><span><img src="%s" alt="%s">%s</span></button>' % (" on " + on if on else "", UI["larger"], e(src(r.dir / x["file"])), e(words), marks) if x.get("file") else '<div class="shot none">%s</div>' % e(words)
+        case = ('<span class="device %s"><span class="screen"><span class="strip"></span>' % on, '<span class="strip end"></span><span class="edge"><span></span></span></span></span>') if on else ("", "")
+        inside = '<button class="shot%s" title="%s">%s<span class="pic"><img src="%s" alt="%s">%s</span>%s</button>' % (" on" if on else "", UI["larger"], case[0], e(src(r.dir / x["file"])), e(words), marks, case[1]) if x.get("file") else '<div class="shot none">%s</div>' % e(words)
         return '<figure class="%s">%s%s</figure>' % (cls, inside, w)
 
     def data_table(head, rows, w, cls=""):
@@ -1268,7 +1389,9 @@ def page(r, src):
     night = "[data-theme=dark]{" + "".join("--%s:%s;" % x for x in list(NIGHT.items()) + [("s%d" % i, c) for i, c in enumerate(SERIES_NIGHT)]) + "}"
     look = face + ":root{" + "".join("--%s:%s;" % (k.replace("_", "-"), v) for k, v in r.colours.items()) + "--accent0:%s;" % r.colours["accent"] + "".join("--%s:%s;" % x for x in list(LEVELS.items()) + list(RESULTS.items()) + [("s%d" % i, c) for i, c in enumerate(SERIES)]) + '--font:%svar(--sans);--head:%svar(--font)}' % tuple('"%s",' % re.sub(r'["<>;{}]', "", r.b[k]) if r.b.get(k) else "" for k in ("font", "font_head"))
     near = '<div class="near"><button data-near="-1">%s</button><button data-near="1">%s</button></div>' % (u("previous"), u("following"))
-    name, more, notice, close = t(d["title"], "b", "name", "title"), u("menu"), LOCK + (t(d["classification"], "b", where="classification") if d.get("classification") else u("confidential", "b")), u("close")
+    cut = [re.split(r"[,:\uff1a\u3001\u060c]\s*", x, maxsplit=1) for x in r.text(d["title"], "title")]                  # "Name, what it is": the name large, the rest small below
+    title = t(tuple(x[0] for x in cut), "b") + t(tuple(x[1] for x in cut), "small") if all(len(x) == 2 and x[0] and x[1] for x in cut) else t(d["title"], "b", where="title")
+    name, more, notice, close = '<span class="name">%s</span>' % title, u("menu"), LOCK + (t(d["classification"], "b", where="classification") if d.get("classification") else u("confidential", "b")), u("close")
     data = json.dumps({"langs": r.langs, "words": r.words, "title": r.text(d["title"])}, ensure_ascii=False).replace("<", "\\u003c")
     # the list of words is complete only now: nothing that calls t() may stand below
     return ('<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><style>%s\n%s</style></head><body>'
@@ -1405,7 +1528,7 @@ h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}h1{font-family:var(-
 #side{overflow:auto;padding:24px 0;border-inline-end:1px solid var(--line);font-size:14px;line-height:1.4}#side a{display:block;padding:9px 20px;padding-inline-start:28px;color:color-mix(in srgb,var(--ink) 90%,var(--paper));font-weight:500;text-decoration:none;border-inline-start:3px solid transparent}#side a:hover{color:var(--ink);background:var(--wash)}#side [aria-current]{color:var(--accent);font-weight:700;border-inline-start-color:var(--accent);background:var(--tint)}.group{padding:22px 31px 6px;font-size:13px;font-weight:600;color:var(--soft)}.group:first-child{padding-top:0}
 main{overflow:auto;position:relative}section{display:none;padding:44px 56px 40px;max-width:1240px}section.now{display:block}section>header{margin-bottom:32px}.lead{margin-top:10px;font-size:16px;line-height:1.55;color:var(--soft);max-width:44em}.status{font-size:14px;color:var(--soft);margin-bottom:14px}section.first{max-width:none;padding-top:0}.open{margin:0 -56px 36px!important;padding:40px 56px 32px;border-bottom:1px solid var(--line)}.open>*{max-width:30em}.open .lead{max-width:40em}
 section>*+*{margin-top:32px}.text p+p{margin-top:12px}.text,.note{max-width:44em}.points{padding-inline-start:18px;max-width:46em}.points li+li{margin-top:6px}.note{padding:16px 20px;background:var(--wash);border-radius:4px}figcaption,.cap{font-size:14px;line-height:1.5;margin-top:12px}figcaption b{display:block}.before>figcaption .before{color:var(--critical)}.after>figcaption .after{color:var(--done)}
-.shot{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--wash);overflow:hidden;cursor:zoom-in}.shot>span{position:relative;display:table;margin:0 auto}.shot img{display:block;max-width:100%;width:auto;height:auto;max-height:min(560px,62vh)}.one ul{margin-top:12px}.shot i{position:absolute;border:3px solid var(--accent);border-radius:6px}.shot.none{display:grid;place-items:center;min-height:240px;color:var(--soft);border-style:dashed;cursor:default}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.one{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px;align-items:start}
+.shot{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--wash);overflow:hidden;cursor:zoom-in}.pic{position:relative;display:table;margin:0 auto}.shot img{display:block;max-width:100%;width:auto;height:auto;max-height:min(560px,62vh)}.one ul{margin-top:12px}.shot i{position:absolute;border:3px solid var(--accent);border-radius:6px}.shot.none{display:grid;place-items:center;min-height:240px;color:var(--soft);border-style:dashed;cursor:default}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.one{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px;align-items:start}
 .flow{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;counter-reset:s}.flow li{counter-increment:s}.flow figcaption b::before{content:counter(s) ". "}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}.cards h3{margin:14px 0 4px}.cards p{color:var(--soft);font-size:14px}
 .src{font-size:13px;color:var(--soft);margin-top:12px!important}blockquote p{font-size:16px;line-height:1.45;max-width:34em}blockquote footer{margin-top:8px;color:var(--soft);font-size:14px}
 .decide{display:grid;gap:0;border-top:1px solid var(--line)}.decide>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px 40px;padding:20px 0;border-bottom:1px solid var(--line)}.decide dl{display:grid;gap:8px;font-size:14px}.decide dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px}dt{color:var(--soft)}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}th{text-align:start;font-weight:500;font-size:13px;color:var(--soft);padding:0 18px 8px 0}td{padding:12px 18px 12px 0;border-top:1px solid var(--line);vertical-align:top}
@@ -1443,16 +1566,29 @@ input[type=search]{font:inherit;color:var(--ink);min-height:36px;border:1px soli
 .stats .critical{--c:var(--critical)}.stats .major{--c:var(--major)}.stats .minor{--c:var(--minor)}.stats .best{--c:var(--best)}.stats>div.sum.sum{background:var(--fill);color:#fff}.stats>.sum b{color:#fff}.stats>.sum .sub{color:#fff}.stats>div.none.none{background:var(--wash)}.stats>.none b{color:var(--soft)}
 .read{font-size:13px;line-height:1.55;color:var(--soft);max-width:60em;margin-top:6px!important}.read b{color:var(--ink);font-weight:600;margin-inline-end:4px}.chart>.read+*{margin-top:18px}
 .cell{--k:6%;background:color-mix(in srgb,var(--accent) var(--k),var(--paper));min-height:92px;border-radius:8px}.z0{--k:5%}.z1{--k:10%}.z2{--k:18%}.z3{--k:32%}.cell.best{background:var(--fill);box-shadow:none}.hint{color:var(--soft)}.best .hint{color:#fff}.z3 .hint,.z2 .hint{color:var(--ink)}.chip{border-color:transparent;font-weight:500;box-shadow:0 1px 3px rgba(12,22,40,.16)}.up,.right{font-weight:600;color:var(--ink)}
-.shot{width:fit-content;max-width:100%;margin-inline:auto;background:var(--paper)}.shot.none{width:100%}.shot>span{margin:0}.one{grid-template-columns:auto minmax(0,1fr)}.one>figure{max-width:min(560px,58vw)}
+.shot{width:fit-content;max-width:100%;margin-inline:auto;background:var(--paper)}.shot.none{width:100%}.shot>.pic{margin:0}.one{grid-template-columns:auto minmax(0,1fr)}.one>figure{max-width:min(560px,58vw)}
 .versus{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:stretch}.half{--c:var(--critical);border-radius:12px;padding:20px 24px 28px;background:color-mix(in srgb,var(--c) 7%,var(--paper));display:flex;flex-direction:column}.half.after{--c:var(--done)}.half figure{margin-top:20px}.half .shot{border:0;box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 30%,var(--paper)),0 14px 34px -16px rgba(12,22,40,.38)}.half .shot i{border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
 .flag{display:flex;align-items:center;gap:10px;font:700 18px/1.3 var(--head);color:color-mix(in srgb,var(--c) 82%,var(--ink))}.flag i{width:26px;height:26px;border-radius:50%;background:var(--c);position:relative;flex:none}.flag i::before,.flag i::after{content:"";position:absolute;left:12px;top:7px;width:2px;height:12px;background:#fff;transform:rotate(45deg)}.flag i::after{transform:rotate(-45deg)}.after .flag i::before{left:10px;top:6px;width:5px;height:10px;background:none;border:solid #fff;border-width:0 2px 2px 0}.after .flag i::after{display:none}.half .cap{margin-top:8px;font-size:15px}
 .turn{align-self:center;justify-self:center;z-index:1;width:44px;height:44px;margin-inline:-2px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 6px 18px -8px rgba(12,22,40,.4);position:relative}.turn::before{content:"";position:absolute;left:14px;top:16px;width:10px;height:10px;border:solid var(--ink);border-width:2px 2px 0 0;transform:rotate(45deg)}[dir=rtl] .turn{transform:scaleX(-1)}
-.shot.on,.half .shot.on{border:0;overflow:visible;padding:10px;background:#141a24;border-radius:16px;box-shadow:0 0 0 1px #2c3543,0 18px 40px -20px rgba(12,22,40,.55)}.shot.on>span{border-radius:8px;overflow:hidden;background:#fff}.shot.on::before{content:"";position:absolute;left:50%;transform:translateX(-50%)}
-.shot.phone,.half .shot.phone{padding:20px 9px 14px;border-radius:30px}.shot.phone>span{border-radius:20px}.shot.phone::before{top:8px;width:46px;height:5px;border-radius:3px;background:#39434f}.shot.tablet,.half .shot.tablet{padding:18px 16px;border-radius:24px}.shot.tablet::before{top:7px;width:6px;height:6px;border-radius:50%;background:#465160}
-.shot.laptop,.half .shot.laptop{padding:14px 10px 12px;border-radius:14px 14px 4px 4px;margin-bottom:14px}.shot.laptop::before{top:5px;width:5px;height:5px;border-radius:50%;background:#465160}.shot.laptop::after{content:"";position:absolute;left:-5%;right:-5%;bottom:-12px;height:12px;border-radius:2px 2px 10px 10px;background:linear-gradient(#c5ccd5,#9aa4b0)}.shot.laptop>span{border-radius:4px}
-.shot.browser,.half .shot.browser{padding:30px 0 0;background:#e6eaf0;border-radius:10px;overflow:hidden}.shot.browser>span{border-radius:0}.shot.browser::before{left:16px;top:11px;transform:none;width:8px;height:8px;border-radius:50%;background:#aab4c0;box-shadow:14px 0 0 #aab4c0,28px 0 0 #aab4c0}
+.shot.on,.half .shot.on{border:0;overflow:visible;background:none;border-radius:0;box-shadow:none;color:inherit}
+/* devices: the same text as in device-frames.html */
+.device{--rim:#8d96a3;--rim2:#4d5561;--glass:#0b0d11;--bar:#fff;--bar-ink:#1b222b;display:block;position:relative;width:fit-content;max-width:100%;margin-inline:auto;padding:20px}.device .screen{display:block;position:relative;background:var(--bar)}.device .screen img{display:block}.device .edge{position:absolute;inset:0;container-type:inline-size;pointer-events:none;z-index:3}.device .edge>span{position:absolute;box-sizing:border-box}.device .edge>span::before,.device .edge>span::after{content:"";position:absolute}.device .strip{display:none;position:relative;background:var(--bar);color:var(--bar-ink)}.device .strip::before,.device .strip::after{content:"";position:absolute}
+.device:is(.phone,.tablet) .strip{display:block}.device.full .strip{display:none!important}.device.phone .strip{aspect-ratio:390/44}.device.tablet .strip{aspect-ratio:820/26}.device:is(.phone,.tablet) .strip::after{inset:0;background:currentColor;-webkit-mask:var(--status) center/100% 100% no-repeat;mask:var(--status) center/100% 100% no-repeat}
+.device.phone{--status:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 44'%3E%3Ctext x='36' y='28' font-family='system-ui,sans-serif' font-size='15' font-weight='600'%3E10:24%3C/text%3E%3Cpath d='M292 27h3v-4h-3zm5 0h3v-7h-3zm5 0h3V17h-3zm5 0h3V14h-3z'/%3E%3Cpath d='M318 18.500a11 11 0 0 1 15 0M321 22a6.500 6.500 0 0 1 9 0' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='325.500' cy='25.500' r='1.700'/%3E%3Crect x='341' y='14.500' width='23' height='12' rx='3.500' fill='none' stroke='%23000' stroke-width='1.300'/%3E%3Crect x='343.200' y='16.700' width='15' height='7.600' rx='1.700'/%3E%3Cpath d='M366 18.500v4q2-.6 2-2t-2-2z'/%3E%3C/svg%3E")}
+.device.tablet{--status:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 820 26'%3E%3Ctext x='22' y='18' font-family='system-ui,sans-serif' font-size='13' font-weight='600'%3E10:24%3C/text%3E%3Cpath d='M734 17.500a8 8 0 0 1 11.500 0M730.500 13.500a13 13 0 0 1 18.500 0' transform='translate(0 -3)' fill='none' stroke='%23000' stroke-width='1.800' stroke-linecap='round'/%3E%3Ccircle cx='739.800' cy='17.500' r='1.500'/%3E%3Crect x='764' y='7.500' width='22' height='11' rx='3' fill='none' stroke='%23000' stroke-width='1.200'/%3E%3Crect x='766' y='9.500' width='15' height='7' rx='1.500'/%3E%3C/svg%3E")}
+.device.phone .strip:not(.end)::before{z-index:1;left:50%;top:27%;height:46%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle at 42% 40%,#33465f 0 16%,#0a0d12 40%);box-shadow:0 0 0 1px rgba(0,0,0,.35)}.device:is(.phone,.tablet) .strip.end::after{inset:auto;left:33%;width:34%;top:42%;height:22%;border-radius:9px;-webkit-mask:none;mask:none}.device.phone .strip.end{aspect-ratio:390/24}.device.tablet .strip.end{aspect-ratio:820/20}
+.device.phone .edge>span{inset:-3.9cqw;border:3.9cqw solid var(--glass);border-radius:13cqw;box-shadow:inset 0 0 0 .3cqw #23272e,0 0 0 .55cqw var(--rim2),0 0 0 1.05cqw var(--rim),0 0 0 1.25cqw #59616d,0 7cqw 12cqw -5cqw rgba(12,22,40,.5)}.device.phone .edge>span::after{z-index:-1;inset:-3.9cqw -5.9cqw;background:linear-gradient(var(--rim2),var(--rim)) 0 28%/1.1cqw 12cqw no-repeat,linear-gradient(var(--rim2),var(--rim)) 0 38%/1.1cqw 12cqw no-repeat,linear-gradient(var(--rim2),var(--rim)) 100% 33%/1.1cqw 18cqw no-repeat;border-radius:.6cqw}
+.device.tablet .edge>span{inset:-3.4cqw;border:3.4cqw solid var(--glass);border-radius:6cqw;box-shadow:inset 0 0 0 .15cqw #23272e,0 0 0 .3cqw var(--rim2),0 0 0 .65cqw var(--rim),0 0 0 .75cqw #59616d,0 4cqw 8cqw -4cqw rgba(12,22,40,.5)}.device.tablet .edge>span::before{left:50%;top:-2.2cqw;width:1cqw;height:1cqw;margin-left:-.5cqw;border-radius:50%;background:radial-gradient(circle at 42% 40%,#3a4f6c 0 22%,#151a21 55%)}
+.device.laptop{padding:14px 9% 5%}.device.laptop .edge>span{inset:-1.5cqw -1.3cqw -1.7cqw;border:solid var(--glass);border-width:1.5cqw 1.3cqw 1.7cqw;border-radius:2.2cqw 2.2cqw .4cqw .4cqw;box-shadow:0 0 0 .14cqw var(--rim2),0 0 0 .34cqw var(--rim)}.device.laptop .edge>span::before{left:-9cqw;right:-9cqw;bottom:-4.2cqw;height:2.3cqw;border-radius:.3cqw .3cqw 2.2cqw 2.2cqw/.3cqw .3cqw 1.7cqw 1.7cqw;background:radial-gradient(ellipse 7.5cqw .9cqw at 50% 0,#7d8793 96%,transparent),linear-gradient(#eef1f4,#c3cad2 32%,#a3acb7 60%,#6c7683);box-shadow:0 1.6cqw 2.4cqw -.9cqw rgba(12,22,40,.5)}.device.laptop .edge>span::after{left:50%;top:-1.05cqw;width:.6cqw;height:.6cqw;margin-left:-.3cqw;border-radius:50%;background:radial-gradient(circle at 42% 40%,#46607f 0 25%,#171c23 60%)}
+.device.monitor{padding:12px 12px 17%}.device.monitor .edge>span{inset:-1cqw -1cqw -1.8cqw;border:solid var(--glass);border-width:1cqw 1cqw 1.8cqw;border-radius:1cqw;box-shadow:0 0 0 .25cqw var(--rim2)}.device.monitor .edge>span::before{z-index:-1;left:42%;right:42%;bottom:-11.6cqw;height:10cqw;background:linear-gradient(#5c6570,#aab2bc 24%,#d5dae0)}.device.monitor .edge>span::after{left:33%;right:33%;bottom:-12.6cqw;height:1.3cqw;border-radius:.8cqw .8cqw .2cqw .2cqw;background:linear-gradient(#e6eaee,#98a2ad);box-shadow:0 1.4cqw 2.4cqw -.4cqw rgba(12,22,40,.45)}
+.device.browser{padding:4px 4px 22px}.device.browser .screen{padding:0;border-radius:0 0 9px 9px}.device.browser .strip:not(.end){display:block;height:40px;border-radius:10px 10px 0 0;background:#e4e8ed}.device.browser .strip::before{inset:0;background:radial-gradient(circle at 20px 20px,#ec6a5e 5px,transparent 5.6px),radial-gradient(circle at 37px 20px,#f0b23f 5px,transparent 5.6px),radial-gradient(circle at 54px 20px,#5dbb55 5px,transparent 5.6px)}.device.browser .strip::after{inset:7px 14px 7px 78px;border-radius:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='26' fill='none' stroke='%236b7683' stroke-width='1.500'%3E%3Crect x='13' y='11.500' width='9' height='7' rx='1.500'/%3E%3Cpath d='M15 11.500V9.700a2.500 2.500 0 0 1 5 0v1.800'/%3E%3Cpath d='M32 13.500h96' stroke='%23c3cad2' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") left center no-repeat #fff}.device.browser .edge>span{inset:0;border-radius:10px;box-shadow:0 0 0 1px rgba(25,34,44,.2),0 22px 44px -20px rgba(12,22,40,.45)}
+.device:is(.display,.laptop,.monitor) .screen{background:var(--glass)}.device.display .edge>span{inset:-1.5cqw;border:1.5cqw solid var(--glass);border-radius:2.6cqw;box-shadow:inset 0 0 0 .1cqw #2a3038,inset 0 .5cqw .5cqw -.3cqw rgba(255,255,255,.16),0 0 0 .16cqw #343b45,0 0 0 .42cqw var(--rim),0 0 0 .55cqw #59616d,0 3cqw 6cqw -2.4cqw rgba(12,22,40,.6)}.device.display .edge>span::before{inset:-1.5cqw;border-radius:2.6cqw;border:1.5cqw solid transparent;background:linear-gradient(112deg,rgba(255,255,255,.13),transparent 24%) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
+[data-theme=dark] .device{--rim:#77818e;--rim2:#3b434d}@media print{.device *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* end of devices */
 @media(min-width:1001px){.near{display:none}section.now{padding-bottom:64px}}
 @media(max-width:760px){.stats{gap:10px}.stats>div,.stats>div:first-child,.stats>div:nth-child(odd){padding:16px 18px 14px}.stats b{font-size:32px}.stats>.sum{grid-column:1/-1}.versus{grid-template-columns:minmax(0,1fr)}.turn{margin-block:-8px;transform:rotate(90deg)!important}.one{grid-template-columns:minmax(0,1fr)}.one>figure{max-width:none}.half{padding:16px 14px 20px}}
+html{--mark-1:var(--accent0);--mark-2:color-mix(in srgb,var(--accent0) 48%,#7fe0ff);--mark-3:color-mix(in srgb,var(--accent0) 78%,#04122a)}html[data-theme=dark]{--mark-1:color-mix(in srgb,var(--accent0) 62%,#bfe4ff);--mark-2:color-mix(in srgb,var(--accent0) 22%,#c9f0ff);--mark-3:color-mix(in srgb,var(--accent0) 80%,#9fd0ff)}
+.name{padding-block:2px}.name b{display:block;font:800 19px/1.2 var(--head);overflow:hidden;text-overflow:ellipsis}.name small{display:block;font:500 12.500px/1.3 var(--font);opacity:.85;overflow:hidden;text-overflow:ellipsis}.logo:not(img){height:32px}
 @media(max-width:1180px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.line text{font-size:17px}.line .end{font-size:18px}#bar .logo{max-width:112px}.issues li,.finding summary{grid-template-columns:minmax(0,1fr) auto}.issues li>div,.issues .meta,.finding .what,.finding .at{grid-column:1/-1}.finding summary::after{grid-row:1;grid-column:2}.finding .body{padding-inline-start:0}.finding dl div{grid-template-columns:minmax(0,1fr);gap:0}.chart{padding:18px 16px 14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.outcomes li{grid-template-columns:minmax(0,1fr) auto}.outcomes .marks{grid-column:1/-1;grid-row:2}.outcomes .sub{grid-column:1/-1}.axis{font-size:12px;padding-inline-end:2px}.cell{padding:6px}.chip{font-size:12px;padding:3px 6px}#bar{padding:0 14px;gap:10px}.name{visibility:hidden;width:0;flex:1}section{padding:28px 18px 24px}.open{margin:0 -18px 28px!important;padding:32px 18px}.two,.one,.decide>div{grid-template-columns:minmax(0,1fr)}.near{padding:8px 18px 32px}#foot{padding:0 14px;gap:18px}h2{font-size:21px}}
 [data-csv],[data-open],[data-near],#menu{display:inline-flex;align-items:center;justify-content:center;gap:8px}#menu{display:none}[data-csv]::before,[data-open]::before,[data-near="-1"]::before,[data-near="1"]::after,#menu::before{content:"";flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}:root{--i-csv:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3v12M7 10l5 5 5-5M4 20h16%22/%3E%3C/svg%3E")}[data-csv]{--i:var(--i-csv)}[data-open]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7 10l5 5 5-5%22/%3E%3C/svg%3E")}[data-near="-1"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M19 12H5M11 6l-6 6 6 6%22/%3E%3C/svg%3E")}[data-near="1"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 12h14M13 6l6 6-6 6%22/%3E%3C/svg%3E")}#menu{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 7h16M4 12h16M4 17h16%22/%3E%3C/svg%3E")}[dir=rtl] [data-near]::before,[dir=rtl] [data-near]::after{transform:scaleX(-1)}th,td{overflow-wrap:break-word;hyphens:auto}@media(max-width:760px){table.many,table.many tbody,table.many tr{display:block;border:0;min-width:0}table.many thead{display:none}table.many tr{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin-bottom:10px}table.many td{display:grid;grid-template-columns:minmax(90px,34%) minmax(0,1fr);gap:12px;padding:6px 0;border:0;white-space:normal;min-width:0;background:none}table.many td::before{content:attr(data-h);color:var(--soft);font-size:13px}table.many td:empty{display:none}}
@@ -1462,6 +1598,10 @@ input[type=search]{font:inherit;color:var(--ink);min-height:36px;border:1px soli
 @media(max-width:640px){#bar{gap:4px}.stats b{font-size:26px}}
 @media(max-height:500px){body{grid-template-rows:46px minmax(0,1fr) 26px}#side{top:46px!important;bottom:26px!important}.logo{height:24px}section{padding-top:24px}.open{padding-top:24px!important}}
 @media(min-width:1800px){main{padding-inline:max(0px,calc((100% - 1500px)/2))}section,.near{max-width:1500px}.open{border-bottom-color:var(--line)}}
+/* small windows: everything is still there, only arranged another way */
+@media(max-width:1000px){body{grid-template-rows:56px minmax(0,1fr) auto!important}#foot{flex-wrap:wrap;white-space:normal;gap:0 16px;padding:6px 16px;overflow:visible;font-size:12px;line-height:1.55}#side{bottom:0!important;z-index:9}}
+@media(max-width:640px){.name{visibility:visible!important;width:auto!important;flex:1;min-width:0}.name b{font-size:16px}#bar .home{flex:none}.firm{display:none}}
+@media(max-height:500px){body{grid-template-rows:46px minmax(0,1fr) auto!important}#foot{padding-block:2px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}@media print{.filter,.astable{display:none!important}.chart,.issues li,.finding{break-inside:avoid}@page{size:A4 landscape;margin:12mm}body{display:block;height:auto;overflow:visible}#side,.near,#menu,.tongue,.theme,#big{display:none!important}main{overflow:visible}section{display:block;break-before:page;padding:0}section.first{break-before:auto}.open{margin:0!important}figure,.decide>div,tr{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 """
 JS = r"""// One section at a time with its own address, two languages, pictures that open large.
@@ -1478,6 +1618,8 @@ JS = r"""// One section at a time with its own address, two languages, pictures 
   const tint = rows => { let n = 0; rows.forEach(x => { if (!x.hidden) x.classList.toggle('even', n++ % 2 === 1); }); };
   addEventListener('hashchange', show);
   document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) { if (!side.contains(e.target)) shut(); return; } if (b.dataset.themeTo) { paint(b.dataset.themeTo); document.querySelector('[data-theme-to][aria-pressed=false]').focus(); try { localStorage.setItem('report-theme', b.dataset.themeTo); } catch { /* private window */ } } else if (b.dataset.near) location.hash = parts[at() + +b.dataset.near].id; else if (b === menu) menu.setAttribute('aria-expanded', side.classList.toggle('on')); else if (b.matches('.shot')) { big.querySelector('div').replaceChildren(b.querySelector('img').cloneNode()); big.showModal(); } else if (big.contains(b)) big.close(); });
+  // the bar of a phone takes the colour of the picture under it; a picture that is a whole screen already keeps its own bar
+  for (const d of all('.device')) { const im = d.querySelector('.pic img'), go = () => { const w = im.naturalWidth, h = im.naturalHeight; if (d.matches('.phone') && h / w > 1.95) d.classList.add('full'); try { const c = document.createElement('canvas').getContext('2d'); c.canvas.width = c.canvas.height = 40; c.drawImage(im, 0, 0, 40, 40); const [r, g, b, a] = c.getImageData(20, 0, 1, 1).data; if (a > 250) { d.style.setProperty('--bar', `rgb(${r},${g},${b})`); d.style.setProperty('--bar-ink', r * .3 + g * .59 + b * .11 < 130 ? '#fff' : '#1b222b'); } } catch { /* a picture from another place cannot be read */ } }; if (im) im.complete && im.naturalWidth ? go() : im.addEventListener('load', go); }
   big.addEventListener('click', e => { if (e.target.tagName !== 'IMG') big.close(); });
   addEventListener('keydown', e => { if (e.target.closest('input,textarea,select') || big.open || e.ctrlKey || e.metaKey || e.altKey) return; const s = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (s && parts[at() + s]) location.hash = parts[at() + s].id; });
   // a word on every mark that is pointed at or reached with the keyboard
