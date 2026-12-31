@@ -2,7 +2,9 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
-## Not released yet
+## 1.7.3 (2026-12-31)
+
+The skills themselves are unchanged. Lectures explain every one of them, the README starts with how to call the library, and licences of data from others are named.
 
 - **How to call it** stands at the top of the README and on the page of the plugin: what to type in Claude, ChatGPT and Codex, with an example. In Claude the short name is enough to find it in the list.
 - **The lectures:** [four short lectures](docs/skills/README.md) explain why the library is built as it is, and every one of its 23 skills: the thought behind it, the theory it stands on and how firm that is, why the steps have this order, with a figure for each. They are for people; the skills do not read them.
