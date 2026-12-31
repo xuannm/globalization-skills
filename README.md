@@ -280,6 +280,7 @@ One plugin holds everything in the lower part. Dashed means only when your reque
 | Topic | Guide |
 | --- | --- |
 | How it works and why, in pictures | [The method](docs/method.md) |
+| What each skill is at heart, on which theory it stands, and why the library is built like this | [The lectures](docs/skills/README.md) |
 | Translating step by step | [Workflow](docs/localization-workflow.md) |
 | Languages and markets | [Overview](docs/languages-and-markets.md) |
 | Your own Excel files, terms and voice | [Your own files](docs/project-knowledge.md) |

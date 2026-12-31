@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="280" viewBox="0 0 480 240" role="img" aria-label="One thing had three names in one product. Now it has a name, with what it means, what it is not, and which word is banned.">
+<style>svg{--ink:#15202b;--soft:#51606d;--line:#b9c4cd;--hair:#dbe2e7;--paper:#ffffff;--panel:#f3f6f8;--accent:#0b6b55;--fill:#0b6b55;--on:#ffffff;--bad:#b3420f}@media (prefers-color-scheme:dark){svg{--ink:#e9eef3;--soft:#a5b2bd;--line:#4b5965;--hair:#2d3842;--paper:#161d25;--panel:#1a222b;--accent:#63d2b1;--fill:#0d755d;--on:#ffffff;--bad:#ff9d6b}}
+text{font:400 15px Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}.b{font-weight:600}.s{font-size:13px}.h{font-size:21px;font-weight:600}.q{fill:var(--soft)}.a{fill:var(--accent)}.w{fill:var(--bad)}.F{fill:var(--on)}.m{text-anchor:middle}.e{text-anchor:end}.i{fill:none;stroke:var(--soft);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}</style>
+<defs><marker id="n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .8 9 5 0 9.2z" fill="var(--soft)"/></marker><marker id="ac" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .8 9 5 0 9.2z" fill="var(--accent)"/></marker><marker id="wa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .8 9 5 0 9.2z" fill="var(--bad)"/></marker></defs>
+<rect x=".5" y=".5" width="479" height="239" rx="12" fill="var(--paper)" stroke="var(--hair)"/>
+<rect x="20" y="56" width="110" height="32" rx="8" fill="none" stroke="var(--bad)" stroke-width="1.6"/>
+<rect x="20" y="94" width="110" height="32" rx="8" fill="none" stroke="var(--bad)" stroke-width="1.6"/>
+<rect x="20" y="132" width="110" height="32" rx="8" fill="none" stroke="var(--bad)" stroke-width="1.6"/>
+<path class="i" d="M134 110L164 110" style="stroke:var(--accent)" marker-end="url(#ac)"/>
+<rect x="170" y="56" width="290" height="108" rx="8" fill="var(--fill)"/>
+<text x="20" y="30" class="b">One thing, one name</text>
+<text x="75" y="76.5" class="m s w">basket</text>
+<text x="75" y="114.5" class="m s w">cart</text>
+<text x="75" y="152.6" class="m s w">bag</text>
+<text x="315" y="89" class="F m s">basket</text>
+<text x="315" y="106" class="F m s">what somebody has chosen, not yet paid</text>
+<text x="315" y="123" class="F m s">not: the order</text>
+<text x="315" y="140.1" class="F m s">never: “bag”</text>
+<text x="20" y="196" class="s">How firmly does it bind? must, better, only here</text>
+<text x="20" y="222" class="q s">An exception has a reason and a place</text>
+</svg>

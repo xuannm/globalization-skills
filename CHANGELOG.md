@@ -4,6 +4,7 @@ Versions have three numbers: the last for corrections, the middle for new skills
 
 ## Not released yet
 
+- **The lectures:** [four short lectures](docs/skills/README.md) explain why the library is built as it is, and every one of its 23 skills: the thought behind it, the theory it stands on and how firm that is, why the steps have this order, with a figure for each. They are for people; the skills do not read them.
 - **Said in the README too:** a check holds for the words it was made on, in the README and on the page of the plugin.
 
 ## 1.7.2 (2026-12-31)

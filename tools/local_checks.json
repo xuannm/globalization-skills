@@ -118,6 +118,26 @@
   ],
   [
    "repository",
+   "The lectures have a card for every skill, each with its foundation and listed sources",
+   "tools/check_skill_pages.py"
+  ],
+  [
+   "repository",
+   "Tests of the check of the lectures",
+   "tools/test_check_skill_pages.py"
+  ],
+  [
+   "repository",
+   "The figures of the lectures belong to their sources and fit",
+   "tools/draw_figures.py --check"
+  ],
+  [
+   "repository",
+   "Tests of the drawing of these figures",
+   "tools/test_draw_figures.py"
+  ],
+  [
+   "repository",
    "Tests of the look for texts that stay out",
    "tools/test_check_kept_out.py"
   ],

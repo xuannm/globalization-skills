@@ -1,0 +1,62 @@
+== global-ui 236 | A button with the English word fits exactly. The German word is twice as long, Thai higher, Arabic runs the other way. Room is planned before.
+t 20 30 "Drawn around a short word" b
+box 20 56 90 40 "Save" a
+box 20 104 90 40 "" ow
+t 28 129 "Speichern" sw
+box 260 56 200 40 "Speichern" a
+box 260 104 200 40 "บันทึก" a
+box 260 152 200 40 "حفظ" a
+t 20 166 "longer," sq
+t 20 184 "or higher, or from the right" sq
+line 126 100 246 100 a>
+t 186 90 "room first" msa
+t 20 220 "Shorter words repair one language, a layout all" sq
+
+== i18n-readiness 240 | A sentence made from three pieces works in English. In German the order changes, in Polish the word needs one of three forms.
+t 20 30 "Which habits of English are built in?" b
+box 20 54 130 40 "“You have ”" s
+box 156 54 60 40 "n" a
+box 222 54 100 40 "“ files”" s
+t 336 79 "3 pieces" sw
+t 20 128 "Polish:" s
+box 90 108 110 32 "1 plik" os
+box 206 108 110 32 "3 pliki" os
+box 322 108 110 32 "5 plików" os
+t 20 174 "German puts the verb last. Which piece holds it?" s
+t 20 214 "A sign is no fault yet: somebody reads the line" sq
+
+== i18n-engineering 240 | The program holds no words, only keys. Beside it lies one file for each language. A new language is a new file.
+t 20 30 "A new language is a new file" b
+box 20 60 170 100 "program|t(“files”, n)" o
+line 194 84 256 70 a>
+line 194 110 256 110 a>
+line 194 136 256 150 d>
+box 260 52 200 34 "en: one, other" s
+box 260 93 200 34 "pl: one, few, many, other" s
+box 260 134 200 34 "next one" ds
+t 20 194 "No line of the program changes." 
+t 20 220 "A check with each change, so that it stays so" sq
+
+== visual-qa 236 | Three screens with real text. One is cut, one breaks badly, one touches the picture. Seen side by side.
+t 20 30 "The right words, in too little room" b
+box 20 54 136 110 "" o
+box 172 54 136 110 "" o
+box 324 54 136 110 "" o
+box 32 118 112 30 "Jetzt buch…" osw
+box 184 94 112 54 "Buchungs|übersicht" os
+box 336 118 112 30 "Book now" as
+t 32 84 "cut" sw
+t 184 78 "breaks well" sq
+t 336 84 "source" sq
+t 20 194 "Longest text, smallest window, largest letters"
+t 20 220 "Measured in the design. A picture is only a hint." sq
+
+== functional-qa 240 | Right words, wrong behaviour: a name with an accent is refused, a list is sorted wrongly, 3/4 is read as April instead of March.
+t 20 30 "Right words, and it still does not work" b
+box 20 56 210 36 "Name: Müller" s
+t 246 79 "“Only letters allowed”" sw
+box 20 100 210 36 "Sort: A, B, Z, Ä" s
+t 246 123 "Ä belongs beside A" sw
+box 20 144 210 36 "Date: 3/4" s
+t 246 167 "3 April or 4 March?" sw
+t 20 212 "Tried in the running product, with proof, or not tested" sq
