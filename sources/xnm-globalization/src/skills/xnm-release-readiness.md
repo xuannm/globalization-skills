@@ -14,7 +14,7 @@ user-invocable: false
 ## Two judgements, one decision
 **Translation severity** says how wrong a text is; the check of the language gives it. **Product risk** says what happens at that place if something is wrong; the owner of the product gives it. Never work one out from the other: a Critical fault on a harmless page and a Minor one beside the payment button are both real. Read `references/release-decision.md` before saying what blocks, then:
 1. `python scripts/release_decision.py start context.csv --out product_risk.csv`; propose, let the owner decide.
-2. `... decide findings.csv --risks product_risk.csv --context context.csv --functional functional.csv --out decision.csv` gives STOP, DECIDE, FIX_LATER or NOTE for each fault and each language.
+2. `... decide findings.csv --risks product_risk.csv --context context.csv --functional functional.csv --out decision.csv` gives STOP, DECIDE, FIX_LATER or NOTE for each fault and each language, and the order of repair (`Priority`) apart from both judgements.
 3. Show both beside each other: a heat map of severity by product risk, the STOPs, then who has to decide what by when.
 
 No product risk decided: say so first. Every open Critical or Major is then held, and the next step is the table for the owner.

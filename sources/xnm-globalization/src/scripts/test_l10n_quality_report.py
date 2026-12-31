@@ -41,6 +41,10 @@ def V(found, read, name="now", model=MODEL):
 places = lambda found, read, causes=(): (lambda v: (rp.place_all(v["faults"], causes), {(f["Key"], f["Locale"]): (f["Place"], f["Place_By"]) for f in v["faults"]})[1])(V(found, read))
 ONE, TWO = texts(["de-DE"]), texts(["de-DE", "ja-JP"])
 
+v = V([F("t1", cat="accuracy/negation")], ONE, model=dict(MODEL, rules=[{"name": "n", "category": "accuracy/negation", "at_least": "Critical"}]))
+page, table, _ = rp.make(v, [])
+case("the pages go by what was counted, the table shows the word of the reviewer beside it", v["faults"][0]["Severity"] == "Critical" and (table[0]["Severity"], table[0]["Counted_Severity"]) == ("Minor", "Critical"), table)
+
 # ---- places
 p = places([F("t1", cat="terminology/inconsistent"), F("t2", cat="terminology/inconsistent"), F("t3", cat="style/tone")], ONE)
 case("what repeats belongs to a shared place, what stands alone to its text", p["t1", "de-DE"] == ("glossary", "proposed") and p["t3", "de-DE"] == ("translation", "proposed"), p)

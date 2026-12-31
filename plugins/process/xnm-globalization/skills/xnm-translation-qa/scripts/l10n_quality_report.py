@@ -53,6 +53,8 @@ def read_version(path, name=""):
     if not lines or not read:
         raise ValueError("%s: nothing was read" % path)
     texts = {(r["Key"], r["Locale"]): r for r in read}
+    # the report explains the count, so it goes by the severity that was counted; Said keeps the word of the reviewer for the table
+    found = [dict(f, Severity=f.get("Counted_Severity") or f["Severity"], Said=f.get("Said_Severity") or f["Severity"]) for f in found]
     faults = [dict(f, Group=f["Category"].split("/")[0] or "not stated") for f in found if f["Severity"] in LEVELS and f["Confirmation"] != "REJECTED"]
     return {"name": name or path.parent.name or path.stem, "lines": lines, "faults": faults, "texts": texts, "sha": lines[0]["Model_Sha"], "model": lines[0]["Model"], "decided": not lines[0]["Decided_By"].startswith("nobody")}
 
@@ -470,11 +472,11 @@ def make(now, history=(), causes=(), labels=None, title="", rows_in="report-faul
     title = title or "%s, %s" % (L["title"], now["name"])
     sheets = "".join('<section class="page"><p class="q">%s</p><h1>%s</h1>%s%s<footer><span>%s</span><span>%s</span><span>%s</span></footer></section>' % (E(q), E(t), '<p class="sub">%s</p>' % E(sub) if sub else "", b, E(title), E(T("model", model=now["model"])), E(T("page", n=n, m=len(pages)))) for n, (q, t, sub, b) in enumerate(pages, 1))
     came = {f["Finding_ID"]: (name, how) for f, name, how in back}
-    listed_ = [dict(f, Source_Text=f["Source"], Came_Back_From=came.get(f["Finding_ID"], ("", ""))[0], Recognised_By=L[came[f["Finding_ID"]][1]] if f["Finding_ID"] in came else "") for f in sorted(faults, key=lambda f: (f["Place"], f["Key"], f["Locale"]))]
+    listed_ = [dict(f, Severity=f["Said"], Counted_Severity=f["Severity"], Source_Text=f["Source"], Came_Back_From=came.get(f["Finding_ID"], ("", ""))[0], Recognised_By=L[came[f["Finding_ID"]][1]] if f["Finding_ID"] in came else "") for f in sorted(faults, key=lambda f: (f["Place"], f["Key"], f["Locale"]))]
     return '<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>%s</title><style>%s</style></head><body>%s</body></html>\n' % (E(L["lang"]), E(L["dir"]), E(title), CSS, sheets), listed_, remarks + [t for _, t, _, _ in dict.fromkeys(pages)]
 
 
-FAULTS = ["Finding_ID", "Defect_ID", "Key", "Locale", "Scope", "Source_Text", "Severity", "Category", "Confirmation", "State", "Place", "Place_By", "Came_Back_From", "Recognised_By", "Evidence_Target", "Reason"]
+FAULTS = ["Finding_ID", "Defect_ID", "Key", "Locale", "Scope", "Source_Text", "Severity", "Counted_Severity", "Category", "Confirmation", "State", "Place", "Place_By", "Came_Back_From", "Recognised_By", "Evidence_Target", "Reason"]
 
 
 def main(argv=None):

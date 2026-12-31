@@ -15,7 +15,7 @@ Used by the sessions that check, and by `scripts/l10n_rounds.py`. The groups fol
 | domain | technical meaning, state, urgency, who is responsible, direction, what the system can do |
 | source | the original itself is wrong: goes to its owner, not into the translation |
 
-A project may add kinds, weights and severity rules in its quality model (references/quality-model.md), never lower a Critical.
+A project may add kinds, weights and severity rules in its quality model (references/quality-model.md), never lower a Critical. Such a rule holds for a kind of fault in every text, and the severity the reviewer gave stays beside it.
 
 ## Severity
 How far the text is from what it should say, the same on a help page and in a warning. What a fault means for the product at its place is judged apart, by the owner of the product, and only for the release.

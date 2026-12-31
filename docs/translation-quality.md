@@ -18,15 +18,15 @@ The kinds follow common practice in translation quality. No conformity with a pu
 ## Levels
 | Level | Means |
 | --- | --- |
-| Critical | A person could do something dangerous or costly because of it |
-| Major | Wrong meaning, function or binding condition |
-| Minor | A rule is broken, the meaning stays |
+| Critical | The text says something else than the source: the opposite, another action, number or condition |
+| Major | The text misleads or is not understood |
+| Minor | Seen, but nobody is misled |
 | Suggestion | A preference. Not counted as an error |
 
-The risk of a text and the level of an error are two things: a harmless label can be wrong, and a warning can be right.
+The risk of a text and the level of an error are two things: a harmless label can be wrong, and a warning can be right. The level stays the same wherever the text stands. For a release the owner of the product says what a place risks, and `xnm-release-readiness` puts the two together into a decision and an order of repair.
 
 ## The quality model of a project
-A project decides how faults are counted: points for each severity, weights for groups and for kinds of its own, caps, rules that raise a severity, and a limit for each kind of text, channel, risk or language. `xnm-translation-qa` sets it up from your words, starting from one of seven models, and counts a delivery with it.
+A project decides how faults are counted: points for each severity, weights for groups and for kinds of its own, caps, rules that count a kind of fault as more severe in every text, and a limit for each kind of text, channel, risk or language. `xnm-translation-qa` sets it up from your words, starting from one of seven models, and counts a delivery with it.
 
 | Kept apart | Says |
 | --- | --- |
