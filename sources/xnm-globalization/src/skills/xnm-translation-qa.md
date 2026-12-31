@@ -29,6 +29,7 @@ This skill has six modes: blind, review, a folder of a run, auditing, causes, qu
 - Separate actor, action, object, condition, negation, urgency, deadline and outcome.
 - Quote the wrong phrase and explain.
 - The back-translation is a secondary signal.
+- A row marked `TRANSCREATED` is compared with its brief: another picture or idea is no error, a lost or new fact, promise or condition is. No brief there: `NOT_CHECKED`, ask for it.
 - Compare format with a computation tool where available, following the original syntax and references/globalization.md; the format part comes from `scripts/qa_check.py`.
 - Separate real errors from acceptable variants. Two translations that differ in words can both be right.
 - Read `Method` and `Model` as in references/handoff.md: a second session of the same model is separate, and it can still share the same mistake. Agreement is no proof.

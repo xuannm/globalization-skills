@@ -30,6 +30,14 @@ Not for ordinary labels, not where the glossary has settled the word. As a rule 
 
 `python scripts/l10n_options.py check options.csv --context context.csv --terms terms.csv` finds missing explanations, equal versions and broken variables. Show the table only when it has no fault.
 
+## When the words are made anew (transcreation)
+A slogan, a campaign line or the headline of a first screen has to do something to the reader; translated word for word it often does nothing. Then the brief takes the place of the source, and several versions are usual (Morón, Calvo 2018, https://www.jostrans.org/article/download/7826/7505/18983).
+- **Only** where no fact, step or promise hangs on the words. Never warnings, consent, law, prices, conditions, errors, buttons or states. A mixed text is split: the line is made anew, the conditions are translated.
+- **Brief first,** one line each: who reads it, where; what they should think or do; what must be said; what must not be claimed; tone; picture beside it; what is fixed (name, length). What people there expect comes from `culture.csv`, marked as what it is, never from "people there like ...". No brief: write one as a proposal and say so.
+- Two or three versions on different ideas, one of them close to the source. Beside the columns above, `Differs` says which idea was given up and why. No idiom, joke, rhyme or saying of the market without a source or a person who uses it.
+- **Checked against the brief,** not word by word against the source: another picture is no fault. Every fact and promise is still compared; a new claim is `Major`. The script checks names, numbers and variables as always.
+- It takes no blind step and does not run through `l10n_rounds.py`; the brief goes to the reviewer with the table. Status stays `DRAFT` until a native speaker of the market has read it in its place. Ask readers "What are they offering you?" and "Who is speaking?" before "Do you like it?" (xnm-reader-test). `Notes` of the candidate begins with `TRANSCREATED`, and the words do not go into the translation memory.
+
 ## In an answer
 > **Hold** (button, German). I recommend 1: it fits the button, and people know it from shops.
 > 1. *Vormerken*: "note down for later". Short, matter-of-fact. Does not say that it is free of charge.

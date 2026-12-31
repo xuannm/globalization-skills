@@ -99,9 +99,13 @@ Each statement is sorted, and the kind says how far it may go:
 
 What holds becomes a decision about steps (UX), look (UI), words (content) or what the product does by itself (behaviour), with evidence and an owner. Parts are judged one by one, without a total score. What may insult or shut somebody out waits for a person of the market.
 
+A finding holds for the people it was made with. If it would help people elsewhere too, it is repaired for everybody; only what is left becomes a variant for a market. The skill also plans how to find out what is open (visits, diaries, interviews, tests, posts), says when two markets may be compared at all, and how to see whether a change worked. It plans; the talks are held by people.
+
 **Vietnamese:** "Người dùng ở Nhật nhìn vào đâu để tin một cửa hàng online?"
 **Vietnamese:** "App này có hợp với người dùng Indonesia không, chỗ nào cần sửa và dựa vào đâu?"
 **Vietnamese:** "Mấy nhận định này về khách Đức, cái nào là dữ kiện, cái nào là định kiến?"
+**Vietnamese:** "Cần nghiên cứu gì ở Brazil trước khi đổi trang thanh toán, làm theo cách nào?"
+**Vietnamese:** "Viết lại câu slogan này cho thị trường Thái, giữ ý chứ không dịch từng chữ."
 
 ## What of the design changes
 `xnm-global-ui` goes through layout, flow, pictures, content, payment and sign-in. The design stays the same unless there is a reason: law, something that does not work there, or a measurement. What is only usual there is tested first. The result is a table, and a one-page brief for each market that differs: change, keep, test, ask.

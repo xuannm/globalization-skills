@@ -20,10 +20,10 @@ FITS = ("FITS", "RUBS", "BREAKS", "HARMS", "UNKNOWN")
 DECISIONS = ("SAME", "VARY", "TEST", "ASK")
 STATES = ("PROPOSED", "DECIDED")
 MAY_REST_ON = {"FACT": ("MEASURED", "SOURCE"), "CONVENTION": ("OBSERVED", "SOURCE", "MEASURED")}
-DESIGN = ["ID", "Area", "Part", "Market", "Fit", "Decision", "Step", "Reason", "Change", "Evidence", "Basis", "Source", "Owner", "Test", "Accept", "Status", "Decided_By", "Review_By"]
+DESIGN = ["ID", "Area", "Part", "Market", "Fit", "Decision", "Step", "Reason", "Change", "Evidence", "Basis", "Source", "Owner", "Test", "Accept", "Status", "Decided_By", "Review_By", "Group"]
 OLD_YEARS = 3
 WHOLE = {"", "all", "everybody", "everyone", "people", "users", "customers", "*", "tất cả", "mọi người", "người dùng"}
-MODEL = re.compile(r"\b(?:hofstede|power distance|uncertainty avoidance|individualis[mt]\w*|collectivis[mt]\w*|(?:high|low)[- ]context)\b", re.I)
+MODEL = re.compile(r"\b(?:hofstede|globe (?:study|project|scores?|dimensions?|index)|long[- ]term orientation|(?:mono|poly)chronic\w*|khoảng cách quyền lực|né tránh bất định|chủ nghĩa (?:cá nhân|tập thể)|(?:ngữ cảnh|bối cảnh) (?:cao|thấp)|power distance|uncertainty avoidance|individualis[mt]\w*|collectivis[mt]\w*|(?:high|low)[- ]context)\b", re.I)
 WHO = r"(?:[Pp]eople|[Uu]sers|[Cc]ustomers|[Bb]uyers|[Mm]en|[Ww]omen|[A-Z][a-z]+(?:ans|ese|ish|is)|Arabs|Turks|Dutch|French)"
 TRAIT = re.compile(r"^(?:[Aa]ll |[Mm]ost |[Tt]he )?(?:[A-Z][a-z]+ )?" + WHO + r"(?: (?:in|from|of) (?:the )?[A-Z][\w ]*?)? (?:are|is|like|love|prefer|hate|dislike|value|distrust|(?:do not|don't) (?:like|trust)|tend to be)\b"
                    r"|^(?:[Tt]ất cả |[Hh]ầu hết )?(?:[Nn]gười|[Kk]hách|[Dd]ân)(?: dùng| hàng)?(?: ở)? [A-ZĐÀ-Ỹ][\wà-ỹ]*(?: [A-ZĐÀ-Ỹ][\wà-ỹ]*)* (?:rất |luôn |hay |thường |không )?(?:thích|ghét|là|tin|chuộng|coi trọng|cẩn thận|kỹ tính)(?!\w)")             # with capitals: names of peoples and places
@@ -154,9 +154,11 @@ def decisions(rows, culture):
             elif kind(by_id[i]) == "STEREOTYPE":
                 stop("rests on %s, a stereotype" % i)
             else:
-                if by_id[i].get("Market") != r.get("Market"):
+                if by_id[i].get("Market") != r.get("Market") and r.get("Market") != "*":
                     look("%s was said of %s, this row is for %s" % (i, by_id[i].get("Market") or "no market", r.get("Market") or "no market"))
                 cited.append(by_id[i])
+        if len(cited) > 1 and len({c.get("Source", "").lower() for c in cited}) == 1 and cited[0].get("Source"):
+            look("all its evidence comes from one source: it counts once")
         harm = r.get("Fit", "").upper() == "HARMS" or any(c.get("If_Ignored", "").upper() == "HARM" for c in cited)
         if what == "VARY":
             if harm and why not in ("1", "2", "3", "4"):
@@ -167,6 +169,16 @@ def decisions(rows, culture):
                 stop("VARY without Change: from what to what?")
             if not r.get("Accept"):
                 stop("VARY without Accept: how does one see that it is right?")
+            if r.get("Market") == "*":
+                look("goes to everybody: seen in another market that nothing gets worse there?")
+            narrow = sorted({c["Group"] for c in cited if c.get("Group", "").lower() not in WHOLE | {c.get("Market", "").lower()}})
+            if narrow and why in ("3", "4") and r.get("Market") != "*" and not r.get("Group"):
+                look("speaks of %s and changes it for all of %s: name the Group, or say why it holds for all" % ("; ".join(narrow), r.get("Market") or "the market"))
+            step = r.get("Step", "")[:1]
+            if step == "5" and why == "4":
+                stop("another flow (step 5) needs reason 1, 2 or 3")
+            if step in ("4", "5") and why == "3" and not r.get("Test"):
+                look("the measurement shows the need, not that this part answers it: tried with people of the market?")
             if why == "4":
                 look("only usual there: offer it in addition, do not take anything away")
         if why in ("1", "2", "3", "4") and what in ("VARY", "TEST") and why not in reach(cited):
@@ -185,7 +197,7 @@ def decisions(rows, culture):
     for r in culture:
         if r.get("Would_Change") and kind(r) != "STEREOTYPE" and r.get("ID") not in used:
             out.append(("LOOK", r.get("ID") or "a statement without ID", "would change something, and no decision takes it up"))
-    for m in sorted({r.get("Market", "") for r in rows}):
+    for m in sorted({r.get("Market", "") for r in rows} - {"*"}):
         if not any(r.get("Decision", "").upper() == "SAME" for r in rows if r.get("Market", "") == m):
             out.append(("LOOK", m or "no market", "nothing stays the same: name what is kept"))
     return out
@@ -200,7 +212,7 @@ def plan(culture):
         may = reach([r])
         harm = r.get("If_Ignored", "").upper() == "HARM"
         what, why = ("ASK", "") if harm or "2" in may and "3" not in may else ("VARY", "3") if "3" in may else ("TEST", "4") if "4" in may else ("TEST", "5")
-        out.append(dict(dict.fromkeys(DESIGN, ""), ID="D%d" % (len(out) + 1), Market=r.get("Market", ""), Fit="HARMS" if harm else "", Decision=what, Reason=why, Change=r["Would_Change"], Evidence=r.get("ID", ""),
+        out.append(dict(dict.fromkeys(DESIGN, ""), ID="D%d" % (len(out) + 1), Market=r.get("Market", ""), Group=r.get("Group", ""), Fit="HARMS" if harm else "", Decision=what, Reason=why, Change=r["Would_Change"], Evidence=r.get("ID", ""),
                         Basis=r.get("Basis", ""), Source=r.get("Source", ""), Test=r.get("Test", ""), Status="PROPOSED"))
     return out
 

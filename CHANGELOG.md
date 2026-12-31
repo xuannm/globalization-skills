@@ -2,6 +2,18 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
+## Not released yet
+
+Culture of a market: how to find out, for whom a finding holds, and whether a change was right.
+
+- **Research in a market:** `xnm-market-culture` plans which way answers which open question, starts with what people there raise themselves, and says what a plan cannot show. New page `culture-research.md`, read only when this is asked.
+- **For whom:** `market-design.csv` has a new last column `Group`. The check points out a finding about some people that is spread over a whole market. Older tables go on working.
+- **For everybody:** `Market` `*` is a repair for all markets that one of them only showed first. It is asked for before any variant.
+- **The need is not the solution:** a new part or flow that rests on a measured problem is tried with people of the market first; the check points it out. Another flow that rests on a habit alone is now a STOP, as the rules already said.
+- **One source counts once,** also when several statements name it. Figures of GLOBE and other models are stopped like those of Hofstede and Hall.
+- **Slogans made anew (transcreation):** `xnm-translation` writes them from a brief, and the review compares them with the brief. Never for warnings, prices, consent, conditions or buttons.
+- Not tried with a model or with people yet.
+
 ## 1.6.0 (2026-12-31)
 
 You pick how carefully a job is done, with one click, and see what each level checks and leaves out.

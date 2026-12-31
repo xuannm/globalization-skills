@@ -19,7 +19,7 @@ Look up the line you need.
 - `references/parameters.md`: what a request can carry (languages in any form, project, check, output) and what is known about a language. Read at the start of a job.
 - `references/delivery.md`: what stays untranslated, texts that belong together, files for developers, what a change reaches, large jobs.
 - `references/source-check.md`: the wording of the source before translation: two readings, missing facts, what is asked and what is only noted.
-- `references/options.md`: two or three right versions of an important text, each with its literal meaning, for a user who does not know the language.
+- `references/options.md`: two or three right versions of an important text, each with its literal meaning, for a user who does not know the language; slogans made anew from a brief.
 - `references/quality-model.md`: the quality model of a project: weights, points, limits, scopes by kind of text and language, sample, score, contested findings. Read before setting one up or scoring.
 - `references/quality-models.json`: seven models to start from, read by `l10n_quality.py`. A project copies one and changes the copy.
 

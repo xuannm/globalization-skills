@@ -42,7 +42,7 @@ A limit is no reason to shorten a text until it says something else, least of al
 Read `references/market-design.md`. It decides what differs, not how to design.
 1. The screens or the flow, the markets, the people. Facts of a market come from `l10n_market.py show` and are linked, not retold.
 2. Go through the parts: layout, flow, navigation, pictures, icons and colour, content, payment, sign-in, forms, notifications, behaviour. For each: `SAME`, `VARY`, `TEST` or `ASK`, the lowest step that is enough, the reason and its basis.
-3. The default is `SAME`. Law, something that does not work there, or a measurement can change it. What local products do leads to a test or an additional offer; what a cultural model or a feeling says leads to a question.
+3. The default is `SAME`. Law, something that does not work there, or a measurement can change it. What helps people elsewhere too is no variant but a repair for everybody. What local products do leads to a test or an additional offer; what a cultural model or a feeling says leads to a question.
 4. What people there expect is a statement with kind and basis from `culture.csv` (xnm-market-culture), or an assumption marked as one. Never "people in X like ...". How far each kind may go stands in `references/culture-decisions.md`; a stereotype carries nothing.
 5. Write `market-design.csv`: for each row the area (UX, UI, content, behaviour of the product), from what to what, the IDs of its evidence, and how one sees that it is right. All rows are `PROPOSED`; the owner of the design decides. With both tables there, `python scripts/l10n_culture.py check culture.csv --design market-design.csv` finds rows that go further than their evidence.
 

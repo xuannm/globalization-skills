@@ -6,6 +6,7 @@ What people of a market expect from a product is found out, not known. This page
 | Model | Gives | Does not give |
 |---|---|---|
 | Hofstede: dimensions such as power distance, individualism, uncertainty avoidance, a number for each country | questions: do people expect a named authority, rules, a personal tone? | a design. A replication with students in nine countries did not find the dimensions again and asks for caution (Oshlyansky, Cairns, Thimbleby 2006, https://www-users.york.ac.uk/~pc530/pubs/Oshlyansky_HCI06.pdf). The number is an average of a country and says nothing about one person or your users |
+| GLOBE: nine dimensions, each asked twice: how it is, how it should be | a second question: is this what people do, or what they wish for? | one number for a culture. In seven of nine dimensions the two answers ran against each other (Maseland, van Hoorn 2009, https://pure.mpg.de/pubman/item/item_1232656_4/component/file_2047873/JIBS_40_2009_Maseland.pdf) |
 | Hall: high and low context, how much is said and how much is understood | a question: how much has to stand in words? | a ranking of countries. A review found the usual lists of countries to rest on "seemingly less-than-adequate evidence" (Kittler, Rygl, Mackinnon 2011, https://open.fau.de/handle/openfau/2667) |
 | Tables "what a colour means in country X" | a reason to ask | a choice of colour. Among 4,598 people of 30 nations the links between colour and feeling were very similar, mean r = .88 (Jonauskaite and others 2020, https://eprints.whiterose.ac.uk/169496/) |
 
@@ -39,12 +40,12 @@ Sort in this order:
 | `MEASURED` | own users of this market, a test or data, with date and number of people | yes, for this product |
 | `OBSERVED` | seen in products people there use: which, how many, when | what is usual, not that it is liked or needed |
 | `SOURCE` | published study or statistic: who was asked, where, year, link | a reason to try it. Old numbers are questions |
-| `TOLD` | one person who knows the market: role, region, date | a reason to look; two people of different age or region weigh more |
+| `TOLD` | what somebody says about a market, or about what they would do: role, region, date. Posts and reviews too | a reason to look; two people of different age or region weigh more |
 | `HYPOTHESIS` | a model, an assistant, somebody's experience elsewhere | nothing. It names the test |
 
 An assistant writes `HYPOTHESIS` unless it has the source open. "Known from training" is a hypothesis.
 
-**Scores from different countries** are not compared as they stand. In 26 countries people used the ends, the middle and the yes of a scale differently (Harzing 2006, https://harzing.com/blog/2017/02/what-if-fully-agree-doesnt-mean-the-same-thing-across-cultures). "Satisfaction 4.5 there, 3.9 here" may be a habit of answering. Compare what people did, or let them put things in order.
+**Scores from different countries** are not compared as they stand. In 26 countries people used the ends, the middle and the yes of a scale differently (Harzing 2006, https://harzing.com/blog/2017/02/what-if-fully-agree-doesnt-mean-the-same-thing-across-cultures). "Satisfaction 4.5 there, 3.9 here" may be a habit of answering. Compare what people did, or let them put things in order. What else has to be alike before two markets are compared: references/culture-research.md of xnm-market-culture.
 
 ## Questions
 | Topic | Ask | Look at | What it could change |
@@ -61,13 +62,10 @@ An assistant writes `HYPOTHESIS` unless it has the source open. "Known from trai
 
 Take only topics that touch this product. Three answered questions are worth more than nine copied ones.
 
-## Work
-1. Market, group of people, product and field. "Japan" is too wide: age, region, language and habit with devices often separate people more than the border does.
-2. Pick the topics. Write the questions, not answers.
-3. Look: five products people of this market use in this field, two of them local. Note date and screen. Then sources with a year. Then a person.
-4. Write `culture.csv`: `ID, Market, Group, Topic, Statement, Kind, Basis, Source, Date, Counter, If_Ignored, Would_Change, Test, Becomes, Decided_By`. One statement a row. `Counter`: what speaks against it, or where it does not hold. If nothing was found, write "looked for, nothing found" and where. `If_Ignored`: what happens to people if it is true and the product does nothing: `HARM`, `LOSS`, `FRICTION`, `NONE`; empty when nobody knows. A table made before these columns existed goes on working; its rows count as not sorted, that is as assumptions.
-5. For each row that would change something, the smallest test that could prove it wrong.
-6. Turn rows with `Would_Change` into decisions about UX, UI, content and behaviour: references/culture-decisions.md. A `HYPOTHESIS` goes with its test, not as a requirement.
+## Look and write down
+- Look at five products people of this market use in this field, two of them local, with date and screen; then sources with a year; then a person. The questions above come from outside: leave room for what people there raise themselves.
+- `culture.csv`: `ID, Market, Group, Topic, Statement, Kind, Basis, Source, Date, Counter, If_Ignored, Would_Change, Test, Becomes, Decided_By`. One statement a row. `Counter`: what speaks against it, or where it does not hold. If nothing was found, write "looked for, nothing found" and where. `If_Ignored`: what happens to people if it is true and the product does nothing: `HARM`, `LOSS`, `FRICTION`, `NONE`; empty when nobody knows. A table made before these columns existed goes on working; its rows count as not sorted, that is as assumptions.
+- For each row that would change something, the smallest test that could prove it wrong. Then references/culture-decisions.md; a `HYPOTHESIS` goes with its test, not as a requirement.
 
 ## Write
 | Weak | Strong | Why |
