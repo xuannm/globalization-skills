@@ -25,6 +25,7 @@ def run(*args):
 rows = fq.start(["de-DE", "ar-SA", "ja-JP"], ["payment"], ["Sign-up"])
 areas = lambda l: [r["Area"] for r in rows if r["Locale"] == l]
 case("direction only for languages from right to left", "direction" in areas("ar-SA") and "direction" not in areas("de-DE"))
+case("a device in another language and a change on the way are asked for everywhere", all({"device language", "change on the way"} <= set(areas(l)) for l in ("de-DE", "ar-SA", "ja-JP")))
 case("the keyboard only where words are composed", "keyboard" in areas("ja-JP") and "keyboard" not in areas("ar-SA"))
 case("what the product has is asked for", all("payment" in areas(l) and "voice" not in areas(l) for l in ("de-DE", "ar-SA", "ja-JP")))
 case("a main task for each place", sum(r["Place"] == "Sign-up" for r in rows) == 3)

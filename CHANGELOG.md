@@ -2,6 +2,13 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
+## Not released
+
+- **The question about depth is asked by every skill.** Since 1.6.0 only the entry skill asked; the other 22 still chose by themselves when they were called directly. Up to 20 harmless texts and single questions start at once, as before.
+- **Slogans and campaign lines** are held against every place they will stand in, against the line beside them, and against what stays in the other language there.
+- **Functional QA:** two more cases for each language, a device set to a language the product does not have and a change of language in the middle of a task. A plan for a team has minutes beside its cases and says what is asked for the day before.
+- **Research in a market:** each outcome is open, days off on both sides are looked at, and the people behind the figures are asked about first.
+
 ## 1.7.3 (2026-12-31)
 
 The skills themselves are unchanged. Lectures explain every one of them, the README starts with how to call the library, and licences of data from others are named.

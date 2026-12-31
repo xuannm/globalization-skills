@@ -22,6 +22,8 @@ IME = {"ja", "zh", "ko", "vi", "th", "hi"}
 ALWAYS = (
     ("language", "Switch to the language in the settings, close and open again; then set only the device to it", "Every screen changes, also what was open; the choice stays; no mix of languages"),
     ("fallback", "Open a text that has no translation, and a region that is not offered", "The language agreed on, never a key, an empty place or a crash"),
+    ("device language", "Set the device to a language the product does not have, and to one whose region differs; install anew and open", "The language agreed on, the same on every screen and in messages; the choice can be changed from there"),
+    ("change on the way", "Change the language in the middle of a task: with a field half filled, while something loads or counts down", "What was entered and begun is kept, or it is said what is lost; nothing runs twice"),
     ("input", "Type and paste names, addresses and comments with the letters of this language; edit and delete them", "Taken, stored, shown again and found, unchanged; no rule that lets only English letters pass"),
     ("formats", "Look at dates, clock, numbers, money, units and telephone numbers, and type them the local way", "Shown and understood in the format of the region, the same on every screen and in the stored value"),
     ("numbers in sentences", "Bring counters to 0, 1, 2, 5, 11, 21, 100 and 1000000", "The right form for each number; the value itself is right"),

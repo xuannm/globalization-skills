@@ -13,7 +13,8 @@ It runs nothing by itself. A case counts as tested when a person or a test tool 
 1. Build, devices, languages with their region, what the product has (payment, mail, search, voice, offline), which tasks matter. Take it from the material; ask once for what is missing.
 2. `python scripts/functional_qa.py start --locales "de-DE, ar-SA" --has payment,mail --places "Payment, Sign-up" --out functional.csv`. Direction is added for languages from right to left, the keyboard where words are composed.
 3. Adapt the cases to the product: real screens, real data of the market (a name with its own letters, an address without a postcode, an amount with its comma). Leave out what the product does not have, with the reason. Add what the technical side fears.
-4. Order: places with high product risk first, then what all languages share, then the rest. One language from right to left, one with long words and one with composed letters find most faults of a first round; it is a start and proves nothing for the others.
+4. **A plan that people start from in the morning** fits their hours: minutes for each block with setting up, changing the build and writing down, their sum beside the hours there are, and an order in which things are dropped. Accounts, codes, devices and the reader of the language are asked for the day before; look at the days off of everybody who is needed. A case is written so that a tester can do it without asking: what to do, with which data, what is right.
+5. Order: places with high product risk first, then what all languages share, then the rest. One language from right to left, one with long words and one with composed letters find most faults of a first round; it is a start and proves nothing for the others.
 
 ## Read the results
 1. `python scripts/functional_qa.py read functional.csv --faults faults.csv`. A PASS without evidence, build and tester is NOT_SHOWN.
