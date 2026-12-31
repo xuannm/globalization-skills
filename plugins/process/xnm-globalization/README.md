@@ -12,6 +12,7 @@ For product teams, localization managers, translators, designers and developers.
 3. Read the result. Then say "repair these", "explain this text" or "what do I do next?"
 
 Try one of these:
+
 - "We sell in France, Canada and Vietnam. What is different there, and what is left before we open?"
 - "Translate this file into Vietnamese, German and Thai, and check the result."
 - "Check this translated spreadsheet against the source: what is missing, too long or wrong?"
