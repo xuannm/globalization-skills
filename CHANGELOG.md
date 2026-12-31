@@ -11,6 +11,10 @@ You pick how carefully a job is done, with one click, and see what each level ch
 - **Localization QA and functional QA apart:** a fault gets an owner only when its cause is shown; severity and product risk are two judgements.
 - **Missing context:** a text waits only when the context would change its translation.
 - **Results as pages:** an HTML report for people, a workbook with a dashboard for the texts.
+- **One way for a text that does not fit:** `xnm-global-ui`, `xnm-translation-check`, `xnm-visual-qa`, `xnm-translation` and the shared `workflow.md` now ask in the same order: can the layout make room, then is there a shorter wording that says the same, then the designer decides. Before, the check of a spreadsheet, the drawing by `screen_fit.py` and the order of a project began with a shorter translation.
+- **A length is a sign, no proof:** L10N-02 names `Confirmed` (measured in the design or seen in the product), `Risk` (number of characters, estimate) and `Limit` (a maximum that a system enforces). Only the first is called overflow. The code stays; its table has new columns.
+- **Never cut:** warnings, legal texts, prices, consequences and units.
+- **`Max_Chars`** holds only a limit that the design or the specification states, no estimate; `xnm-global-ui` said otherwise.
 
 ## 1.5.0 (2026-12-30)
 

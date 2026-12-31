@@ -18,7 +18,7 @@ import figma_context as fc
 
 RTL = ("ar", "he", "fa", "ur")
 HEADS = ["Key", "Node_ID", "Screen", "Role", "Locale", "Source", "Target", "Verdict", "Finding", "Room_px", "Needs_px", "Lines", "Lines_allowed", "Try_first", "Picture", "Evidence"]
-STEPS = "1 another natural wording that says the same; 2 a short form the project approved; 3 an abbreviation it approved; 4 let the part grow; 5 change the layout; 6 give it to design. Never a smaller font or a lost condition"
+STEPS = "1 let the part grow; 2 change the layout; if the room is fixed: 3 another natural wording that says the same{about}; 4 a short form the project approved; 5 an abbreviation it approved; else 6 give it to design. Never a smaller font or a lost condition"
 MEASURE = r"""(root) => {
   const c = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
   const has = f => ['monospace', 'serif'].some(b => { c.font = '40px ' + b; const w = c.measureText('mmmwwwiiilll').width; c.font = `40px "${f}", ` + b; return Math.abs(c.measureText('mmmwwwiiilll').width - w) > .5; });
@@ -158,7 +158,7 @@ def judge(m, row, target, locale):
     if not m["font"]:
         look.append("the font of the design is not on this computer")
     limit = (m["room"] or 1) * max(1, allowed)
-    tip = "" if not bad else ("a wording of about %d characters. " % max(1, int(len(target) * limit / m["need"])) if m["need"] > limit else "") + STEPS
+    tip = "" if not bad else STEPS.replace("{about}", " in about %d characters" % max(1, int(len(target) * limit / m["need"])) if m["need"] > limit else "")
     return "FAIL" if bad else "LOOK" if look else "PASS", bad + look, tip
 
 
