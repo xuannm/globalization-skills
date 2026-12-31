@@ -41,9 +41,9 @@ def fresh(name, approve=True, texts=TEXTS, dims=ls.DIMS[1:-1]):
     p = book(name)
     st = ls.State(TMP / (name + ".db"), p)
     st.record(texts, DONE, p)
-    st.checked([dict(Key=t["Key"], Locale=t["Locale"], Dimension=d, Verdict="PASS", Evidence="x") for t in DONE for d in dims])
+    st.checked([dict(Key=t["Key"], Locale=t["Locale"], Target=t["Target"], Dimension=d, Verdict="PASS", Evidence="x") for t in DONE for d in dims])
     if approve:
-        st.checked([dict(Key=t["Key"], Locale=t["Locale"], Dimension="Release approval", Verdict="PASS", Approved_By="Invented Person") for t in DONE])
+        st.checked([dict(Key=t["Key"], Locale=t["Locale"], Target=t["Target"], Dimension="Release approval", Verdict="PASS", Approved_By="Invented Person") for t in DONE])
     return st
 
 
@@ -151,10 +151,11 @@ case("worked in: one state changed, words kept, the rest valid", (r["a"]["Visual
 case("a second look finds nothing new", st.impact(text("a", Width="80"), p) == [])
 ready, held = st.release("de-DE")
 case("the one text is held back with its reason, the others may go", len(ready) == 4 and [h["Key"] for h in held] == ["a"] and "Visual QA" in held[0]["Why"], held)
-st.checked([dict(Key="a", Locale="de-DE", Dimension="visual qa", Verdict="PASS", Evidence="picture 7")])
-no = st.checked([dict(Key="a", Locale="de-DE", Dimension="Release approval", Verdict="PASS")])[1]
+case("a pass that names no words is refused, and nothing changes", "without Target" in st.checked([dict(Key="a", Locale="de-DE", Dimension="visual qa", Verdict="PASS")])[1][0][3] and len(st.release("de-DE")[0]) == 4)
+st.checked([dict(Key="a", Locale="de-DE", Target="Pumpe starten", Dimension="visual qa", Verdict="PASS", Evidence="picture 7")])
+no = st.checked([dict(Key="a", Locale="de-DE", Target="Pumpe starten", Dimension="Release approval", Verdict="PASS")])[1]
 case("no approval without a name", no and "name" in no[0][3], no)
-st.checked([dict(Key="a", Locale="de-DE", Dimension="Release approval", Verdict="PASS", Approved_By="Invented Person")])
+st.checked([dict(Key="a", Locale="de-DE", Target="Pumpe starten", Dimension="Release approval", Verdict="PASS", Approved_By="Invented Person")])
 case("checked and approved again: ready", len(st.release("de-DE")[0]) == 5)
 case("a result for other words does not count", st.checked([dict(Key="a", Locale="de-DE", Dimension="Semantic QA", Verdict="PASS", Target="Pumpe an")])[1] != [])
 st.checked([dict(Key="b", Locale="de-DE", Dimension="Technical QA", Verdict="FAIL")])
@@ -189,7 +190,7 @@ except ValueError as err:
 ls.put(TMP / "s.csv", TEXTS, ["Key", "Source_Text", "Screen", "Role", "Width", "Meaning", "Feature"])
 ls.put(TMP / "s2.csv", text("a", Width="80"), ["Key", "Source_Text", "Screen", "Role", "Width", "Meaning", "Feature"])
 ls.put(TMP / "d.csv", DONE, ["Key", "Locale", "Target"])
-ls.put(TMP / "k.csv", [dict(Key=t["Key"], Locale=t["Locale"], Dimension=d, Verdict="PASS") for t in DONE for d in ls.DIMS[1:-1]], ["Key", "Locale", "Dimension", "Verdict"])
+ls.put(TMP / "k.csv", [dict(Key=t["Key"], Locale=t["Locale"], Target=t["Target"], Dimension=d, Verdict="PASS") for t in DONE for d in ls.DIMS[1:-1]], ["Key", "Locale", "Dimension", "Verdict", "Target"])
 with contextlib.redirect_stdout(io.StringIO()) as say:
     codes = [ls.main(["record", str(TMP / "f.db"), str(TMP / "s.csv"), str(TMP / "d.csv"), "--project", book("f")]), ls.main(["checked", str(TMP / "f.db"), str(TMP / "k.csv")]),
              ls.main(["impact", str(TMP / "f.db"), str(TMP / "s2.csv"), "--project", book("f"), "--out", str(TMP / "i.csv"), "--report", str(TMP / "I.xlsx"), "--apply"]), ls.main(["todo", str(TMP / "f.db"), "--dimension", "Visual QA"]), ls.main(["release", str(TMP / "f.db"), "--locale", "de-DE", "--out", str(TMP / "r.csv")]), ls.main(["impact", str(TMP / "none.db"), str(TMP / "s.csv")])]

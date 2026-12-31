@@ -2,7 +2,7 @@
 """What each translation was made from and what has been checked; after a change, exactly what has to be looked at again. Standard library only.
 
   python l10n_state.py record state.db strings.csv translations.csv [--project P]            what was used, first time or after work was done
-  python l10n_state.py checked state.db results.csv [--strings strings.csv --project P]       results of checks: Key, Locale, Dimension, Verdict, Evidence
+  python l10n_state.py checked state.db results.csv [--strings strings.csv --project P]       results of checks: Key, Locale, Dimension, Verdict, Evidence, Target
   python l10n_state.py impact state.db strings.csv [--project P] [--out impact.csv] [--report Impact.xlsx] [--apply]
   python l10n_state.py todo state.db [--dimension "Visual QA"] [--out todo.csv]               what is not valid now
   python l10n_state.py release state.db --locale de-DE [--out ready.csv]                      what may go out, and what stands in the way of the rest
@@ -191,7 +191,7 @@ class State:
         return new
 
     def checked(self, results):
-        """Results of checks. A result for other words than the present ones does not count. Release approval needs the rest valid and a name."""
+        """Results of checks. A result for other words than the present ones does not count, and a PASS has to say in Target which words it is about. Release approval needs the rest valid and a name."""
         taken, refused = 0, []
         with self.db:
             for r in results:
@@ -203,6 +203,9 @@ class State:
                     continue
                 if r.get("Target") and sha(r["Target"].strip()) != row[1]:
                     refused.append((r["Key"], r["Locale"], d, "checked other words than the present ones"))
+                    continue
+                if verdict == "PASS" and not r.get("Target", "").strip():
+                    refused.append((r["Key"], r["Locale"], d, "a PASS without Target does not show which words were checked"))
                     continue
                 states, ev = json.loads(row[2]), json.loads(row[3])
                 if d == "Release approval" and verdict == "PASS":

@@ -29,7 +29,7 @@ Read `references/reader-test.md` first.
 2. Compare each answer with what was fixed before. `RIGHT`, `PARTLY`, `WRONG`, `NOT_FOUND`.
 3. Find the kind: translation, source, term, layout, market, reader. The same stumble in two languages is a sign to read the source first, no proof. It is `source` only when the source, read alone, shows the fault (references/shared-causes.md). Until then: the kind this language shows, or `none`, with the suspicion named.
 4. One `WRONG` on a text of Risk 1 makes it `BLOCKED` for this language and these words. For the others two alike are a pattern.
-5. **Hand the result over.** `python scripts/l10n_readers.py gate reader_test.csv translations.csv --context context.csv --out gate` sets the status and writes Blockers with owner, way back by kind, and what lifts it. The rules stand in references/reader-test.md, "From the result to the status". Fill `Version` with the words that were read; without it the present ones count as tested.
+5. **Hand the result over.** `python scripts/l10n_readers.py gate reader_test.csv translations.csv --context context.csv --out gate` sets the status and writes Blockers with owner, way back by kind, and what lifts it. The rules stand in references/reader-test.md, "From the result to the status". Fill `Version` with the words that were read. Without it a misreading still stops the text, but a `RIGHT` proves nothing for the present words.
 6. With fewer than ten readers write counts, "4 of 5", never percent.
 
 ## Answer
@@ -1735,7 +1735,7 @@ A dislike without a misreading is a `Suggestion`. A nicer word that three of fiv
 | one `WRONG` | 2, 3 | unchanged | a note |
 | `NOT_FOUND` | any | unchanged | ReviewQueue, to design |
 
-**Which text.** The block holds for this `Key`, this `Locale` and the words that were tested. `Version` in the table is the `Target_Revision`, or the `Target_Sha` of a run. If it does not show which words were tested, the present ones count as tested. Another language is not touched, with one exception: with the kind `source` the other languages wait (`PENDING_REVIEW`) until the owner of the source has answered.
+**Which text.** The block holds for this `Key`, this `Locale` and the words that were tested. `Version` in the table is the `Target_Revision`, or the `Target_Sha` of a run. If it does not show which words were tested, a misreading still holds, but a `RIGHT` proves nothing: the text counts as not read in its present words. The same goes for a `RIGHT` on an earlier version. Another language is not touched, with one exception: with the kind `source` the other languages wait (`PENDING_REVIEW`) until the owner of the source has answered.
 
 **Who has it.** The kind decides; the person is named in the project.
 | Kind | Owner | `Return_To` |
@@ -1948,7 +1948,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 ## Markets, readers, shared causes
 - **Culture**: `ID, Market, Group, Topic, Statement, Kind, Basis, Source, Date, Counter, If_Ignored, Would_Change, Test, Becomes, Decided_By` (`Kind`: `FACT, CONVENTION, ASSUMPTION, STEREOTYPE`; `Basis`: `MEASURED, OBSERVED, SOURCE, TOLD, HYPOTHESIS`; `If_Ignored`: `HARM, LOSS, FRICTION, NONE`; `Becomes`: ID of the row that takes the place of a stereotype). Without `Kind` a row counts as an assumption
 - **MarketDesign**: `ID, Area, Part, Market, Fit, Decision, Step, Reason, Change, Evidence, Basis, Source, Owner, Test, Accept, Status, Decided_By, Review_By, Group` (`Market`: `*` for a repair that goes to everybody; `Group`: for whom, empty = the whole market; `Area`: `UX, UI, CONTENT, BEHAVIOUR`; `Fit`: `FITS, RUBS, BREAKS, HARMS, UNKNOWN`; `Decision`: `SAME, VARY, TEST, ASK`; `Evidence`: IDs of Culture, with commas; `Status`: `PROPOSED, DECIDED`). Both tables: `scripts/l10n_culture.py` of xnm-market-culture
-- **ReaderTest**: `Session, Locale, Reader, Key, Version, Task, Said, Did, Probe_Answer, Read_As, Result, Kind, Round, Place_Version, Excluded_By, Why_Excluded` (`Result`: `RIGHT, PARTLY, WRONG, NOT_FOUND, NOT_ASKED`; `Kind`: `translation, source, term, layout, market, reader, none`; `Version`: the `Target_Revision` or `Target_Sha` that was read; `Round`: 1, 2, ..., empty is 1; the last two only for a reader who is left out). What it does to a status: `scripts/l10n_readers.py` of xnm-reader-test
+- **ReaderTest**: `Session, Locale, Reader, Key, Version, Task, Said, Did, Probe_Answer, Read_As, Result, Kind, Round, Place_Version, Excluded_By, Why_Excluded` (`Result`: `RIGHT, PARTLY, WRONG, NOT_FOUND, NOT_ASKED`; `Kind`: `translation, source, term, layout, market, reader, none`; `Version`: the `Target_Revision` or `Target_Sha` that was read, empty proves no `RIGHT`; `Round`: 1, 2, ..., empty is 1; the last two only for a reader who is left out). What it does to a status: `scripts/l10n_readers.py` of xnm-reader-test
 - **Causes** (written by `scripts/l10n_causes.py`): `Key, Source_Text, Languages_With_Fault, Languages_Looked_At, Locales, Faults, Look_At, Ask, Cause, Repaired_In, Defect_ID`
 
 ## Consistency, change, release
@@ -2157,6 +2157,11 @@ def same_words(test, text):
     return False if said and (text.get("Target_Revision") or re.fullmatch(r"[0-9a-f]{16}", said)) else None
 
 
+def read_now(tests, text):
+    """Was this text read by a reader in the words that stand there now? A result that does not show which words were read is no proof for them."""
+    return any(t["Result"] in ("RIGHT", "PARTLY", "WRONG") and not t["Out"] and same_words(t, text) for t in tests)
+
+
 def passed_again(stop, tests, text):
     """A later round on the words of today, all right, with no fewer readers than the round that stopped the text. (yes, what is missing)"""
     asked = lambda r: {t["Who"] for t in tests if t["Round"] == r and not t["Out"] and t["Result"] != "NOT_ASKED"}
@@ -2185,7 +2190,7 @@ def judge(tests, text, risk):
             new = ("PENDING_REVIEW", t, "the words were changed after a reader test and not passed by readers since (%s): %s" % (missing, said), "a later round on the present words, all RIGHT, with as many readers")
         else:
             lift = "the place or the product changed (Place_Version)" if t["Kind"] in IN_PLACE else "a repaired source text and new words" if t["Kind"] == "source" else "new words"
-            why = "reader test: %s%s" % (said, read) + ("" if now else ". Which words were tested is not shown, so the present ones count as tested")
+            why = "reader test: %s%s" % (said, read) + ("" if now else ". Which words were read is not shown: the misreading holds for the present ones until Version says otherwise")
             new = ("BLOCKED" if t["Result"] == "WRONG" else "PENDING_REVIEW", t, why, lift + ", then a later round, all RIGHT, with as many readers")
         if not worst[0] or new[0] == "BLOCKED" != worst[0]:
             worst = new
@@ -2252,9 +2257,13 @@ def gate(tests, texts, context=()):
             why = "readers of %s misread the source text; its owner has to answer first" % source[x["Key"]]
             lower(x, "PENDING_REVIEW", why)
             wait(x, why, *GOES_TO["source"][:2])
-    never = [x for x in out if highest(risk_of(x)) and not any(t["Result"] not in ("NOT_ASKED",) and not t["Out"] for t in by.get((x["Key"], x["Locale"]), ()))]
+    mine = lambda x: by.get((x["Key"], x["Locale"]), ())
+    unproven = [x for x in out if any(t["Result"] in ("RIGHT", "PARTLY", "WRONG") and not t["Out"] for t in mine(x)) and not read_now(mine(x), x)]
+    if unproven:
+        said.append("%d texts were read, but not shown to be read in their present words: Version is empty or names other words. A RIGHT there is no proof: %s" % (len(unproven), ", ".join("%s %s" % (x["Key"], x["Locale"]) for x in unproven[:10])))
+    never = [x for x in out if highest(risk_of(x)) and not read_now(mine(x), x)]
     if never:
-        said.append("%d texts of Risk 1 were read by no reader. That stops nothing and is stated in the release report" % len(never))
+        said.append("%d texts of Risk 1 were read by no reader in their present words. That stops nothing and is stated in the release report" % len(never))
     return out, blockers, queue, checks, said
 
 

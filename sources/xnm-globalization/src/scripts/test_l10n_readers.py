@@ -56,7 +56,14 @@ case("new words with fewer readers than before still wait", go(first + right(2),
 case("new words that as many readers read rightly pass, and the status stays as it was", go(first + right(3), [X("r2", "AI_CHECKED")])["status"] == "AI_CHECKED")
 case("a status is never raised", (lambda r: r["status"] == "BLOCKED" and "no longer stand in the way" in r["said"])(go(first + right(3), [X("r2", "BLOCKED")])))
 case("a new misreading in the later round blocks the new words", go(first + right(3) + [T("WRONG", "R4", "r2", rnd="2")], [X("r2", "AI_CHECKED")])["status"] == "BLOCKED")
-case("a version that is not stated counts as the present one", "not shown" in go([T(version="")])["why"])
+r = go([T(version="")])
+case("a misreading without a version still stops, and says so", r["status"] == "BLOCKED" and "not shown" in r["why"], r)
+nobody = lambda r: "1 texts of Risk 1 were read by no reader in their present words" in r["said"] and "wipe de-DE" in r["said"] and r["status"] == "APPROVED"
+case("a RIGHT without a version is no proof for the present words", nobody(go(right(5, ""))), go(right(5, "")))
+case("nor is a RIGHT on an earlier version", nobody(go(right(5, "r0"))), go(right(5, "r0")))
+case("a RIGHT on the present words is", go(right(1, "r1"))["said"] == "", go(right(1, "r1")))
+case("a later round without a version lifts nothing", go([T()] + right(5, ""), [X("r2", "AI_CHECKED")])["status"] == "PENDING_REVIEW")
+case("a text nobody found was not read", "read by no reader" in go([T("NOT_FOUND")])["said"])
 sha = hashlib.sha256("Alles entfernen".encode()).hexdigest()[:16]
 case("words are also known by their fingerprint", go([T(version=sha)], [X("")])["status"] == "BLOCKED" and "not shown" not in go([T(version=sha)], [X("")])["why"])
 case("the fingerprint of other words is known as another version", go([T(version="0" * 16)], [X("")])["status"] == "PENDING_REVIEW" and go([T(version="0" * 16)] + right(1, sha), [X("", "AI_CHECKED")])["status"] == "AI_CHECKED")

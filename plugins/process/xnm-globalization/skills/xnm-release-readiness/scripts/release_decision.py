@@ -140,7 +140,7 @@ def decide(findings, risks, context=(), functional=(), accepted=()):
     tested = set()
     for t in functional:
         done = t.get("Result", "").upper()
-        if done in ("PASS", "FAIL") and t.get("Evidence"):
+        if t.get("Evidence") and (done == "FAIL" or done == "PASS" and t.get("Build") and t.get("Tester")):       # a pass counts for a build, as in functional_qa.py
             tested.add((t.get("Locale", ""), t.get("Place", "")))
         if done == "FAIL":
             add(dict(t, Key=t.get("Case", ""), Finding=t.get("Seen", "")), [t["Place"]] if t.get("Place") else [], "function", level(t.get("Severity", "")))
@@ -152,7 +152,7 @@ def decide(findings, risks, context=(), functional=(), accepted=()):
             for r in risks:
                 if (r["Product_Risk"] or r["Proposed"]) == "HIGH" and r["Place"] != "*" and (l, r["Place"]) not in tested:
                     out.append({"Key": "", "Locale": l, "Place": r["Place"], "Kind": "not tested", "Severity": "", "Product_Risk": "HIGH", "Risk_Decided_By": r.get("Decided_By", ""), "Outcome": "DECIDE", "Priority": "P2",
-                                "Why": "high product risk, and no test with evidence in this language", "Finding": "", "Evidence": "", "Fix": "test it", "Owner": "", "Accepted_By": "", "Until": "", "Reason": ""})
+                                "Why": "high product risk, and no test in this language with evidence, build and tester", "Finding": "", "Evidence": "", "Fix": "test it", "Owner": "", "Accepted_By": "", "Until": "", "Reason": ""})
     return sorted(out, key=lambda x: (x["Locale"], ORDER.index(x["Outcome"]), RISKS.index(x["Product_Risk"]), LEVELS.index(x["Severity"]) if x["Severity"] else 9, x["Key"]))
 
 

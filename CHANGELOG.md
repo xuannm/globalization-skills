@@ -2,6 +2,15 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
+## Not released yet
+
+A check counts as passed only for the words it was made on. Signs of a fault are kept as before, also when nobody wrote down which words they are about. Projects with incomplete tables will see fewer passed gates.
+
+- **Reader tests:** a result without `Version`, or with an earlier one, no longer counts as a test of the present words, in `l10n_readers.py`, in the readiness workbook and in the rules. Such texts are named. A `WRONG` without `Version` stops the text as before.
+- **Record of checks:** `l10n_state.py checked` refuses a `PASS`, also a release approval, that does not carry the checked words in `Target`. `FAIL` is taken without it.
+- **Pictures:** the readiness workbook counts a text as seen in its place only when the picture shows the present words.
+- **Test of the running product:** the release decision counts a `PASS` only with evidence, build and tester, as `xnm-functional-qa` already did.
+
 ## 1.7.1 (2026-12-31)
 
 Two corrections: a misreading in two languages is a sign and no proof, and a change for a group is held against the group its evidence speaks of. A table `market-design.csv` that passed before can now get a STOP, when the group it changes something for is surely another one than the group that was asked.

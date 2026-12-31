@@ -67,6 +67,11 @@ def same_words(test, text):
     return False if said and (text.get("Target_Revision") or re.fullmatch(r"[0-9a-f]{16}", said)) else None
 
 
+def read_now(tests, text):
+    """Was this text read by a reader in the words that stand there now? A result that does not show which words were read is no proof for them."""
+    return any(t["Result"] in ("RIGHT", "PARTLY", "WRONG") and not t["Out"] and same_words(t, text) for t in tests)
+
+
 def passed_again(stop, tests, text):
     """A later round on the words of today, all right, with no fewer readers than the round that stopped the text. (yes, what is missing)"""
     asked = lambda r: {t["Who"] for t in tests if t["Round"] == r and not t["Out"] and t["Result"] != "NOT_ASKED"}
@@ -95,7 +100,7 @@ def judge(tests, text, risk):
             new = ("PENDING_REVIEW", t, "the words were changed after a reader test and not passed by readers since (%s): %s" % (missing, said), "a later round on the present words, all RIGHT, with as many readers")
         else:
             lift = "the place or the product changed (Place_Version)" if t["Kind"] in IN_PLACE else "a repaired source text and new words" if t["Kind"] == "source" else "new words"
-            why = "reader test: %s%s" % (said, read) + ("" if now else ". Which words were tested is not shown, so the present ones count as tested")
+            why = "reader test: %s%s" % (said, read) + ("" if now else ". Which words were read is not shown: the misreading holds for the present ones until Version says otherwise")
             new = ("BLOCKED" if t["Result"] == "WRONG" else "PENDING_REVIEW", t, why, lift + ", then a later round, all RIGHT, with as many readers")
         if not worst[0] or new[0] == "BLOCKED" != worst[0]:
             worst = new
@@ -162,9 +167,13 @@ def gate(tests, texts, context=()):
             why = "readers of %s misread the source text; its owner has to answer first" % source[x["Key"]]
             lower(x, "PENDING_REVIEW", why)
             wait(x, why, *GOES_TO["source"][:2])
-    never = [x for x in out if highest(risk_of(x)) and not any(t["Result"] not in ("NOT_ASKED",) and not t["Out"] for t in by.get((x["Key"], x["Locale"]), ()))]
+    mine = lambda x: by.get((x["Key"], x["Locale"]), ())
+    unproven = [x for x in out if any(t["Result"] in ("RIGHT", "PARTLY", "WRONG") and not t["Out"] for t in mine(x)) and not read_now(mine(x), x)]
+    if unproven:
+        said.append("%d texts were read, but not shown to be read in their present words: Version is empty or names other words. A RIGHT there is no proof: %s" % (len(unproven), ", ".join("%s %s" % (x["Key"], x["Locale"]) for x in unproven[:10])))
+    never = [x for x in out if highest(risk_of(x)) and not read_now(mine(x), x)]
     if never:
-        said.append("%d texts of Risk 1 were read by no reader. That stops nothing and is stated in the release report" % len(never))
+        said.append("%d texts of Risk 1 were read by no reader in their present words. That stops nothing and is stated in the release report" % len(never))
     return out, blockers, queue, checks, said
 
 

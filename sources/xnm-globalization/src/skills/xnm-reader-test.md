@@ -25,7 +25,7 @@ Read `references/reader-test.md` first.
 2. Compare each answer with what was fixed before. `RIGHT`, `PARTLY`, `WRONG`, `NOT_FOUND`.
 3. Find the kind: translation, source, term, layout, market, reader. The same stumble in two languages is a sign to read the source first, no proof. It is `source` only when the source, read alone, shows the fault (references/shared-causes.md). Until then: the kind this language shows, or `none`, with the suspicion named.
 4. One `WRONG` on a text of Risk 1 makes it `BLOCKED` for this language and these words. For the others two alike are a pattern.
-5. **Hand the result over.** `python scripts/l10n_readers.py gate reader_test.csv translations.csv --context context.csv --out gate` sets the status and writes Blockers with owner, way back by kind, and what lifts it. The rules stand in references/reader-test.md, "From the result to the status". Fill `Version` with the words that were read; without it the present ones count as tested.
+5. **Hand the result over.** `python scripts/l10n_readers.py gate reader_test.csv translations.csv --context context.csv --out gate` sets the status and writes Blockers with owner, way back by kind, and what lifts it. The rules stand in references/reader-test.md, "From the result to the status". Fill `Version` with the words that were read. Without it a misreading still stops the text, but a `RIGHT` proves nothing for the present words.
 6. With fewer than ten readers write counts, "4 of 5", never percent.
 
 ## Answer

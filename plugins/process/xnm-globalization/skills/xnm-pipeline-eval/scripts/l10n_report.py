@@ -112,7 +112,9 @@ GATES = (("Serious faults left", "no text is BLOCKED or waits for a person"), ("
 
 def readiness(path, data, visual, bench, need, readers=(), decision=None):
     risk = {r["Key"]: r.get("Risk", "") for r in data["Source strings"]}
-    seen_by = {(t["Key"], t["Locale"]) for t in readers if t.get("Result", "").upper() not in ("", "NOT_ASKED")}
+    asked = collections.defaultdict(list)
+    for t in rd.tests_of(readers):
+        asked[t["Key"], t["Locale"]].append(t)
     after = {(x["Key"], x["Locale"]): x["Target_Status"] for x in rd.gate(readers, [dict(r, Target_Status="") for r in data["Final translations"]], [{"Key": k, "Risk": v} for k, v in risk.items()])[0]} if readers else {}
     rows, detail = [["Readiness of the languages, %s" % datetime.date.today().isoformat()], ["A language is READY only if every gate of the chosen level is passed. Level: %s" % ("a person has read it" if need == "person" else "checked by assistants, for a pilot that people watch")], [], ["Language", "State", *[g[0] for g in GATES]]], []
     said = collections.defaultdict(set)
@@ -122,7 +124,8 @@ def readiness(path, data, visual, bench, need, readers=(), decision=None):
     for l in sorted({r["Locale"] for r in data["Final translations"]}):
         mine = [r for r in data["Final translations"] if r["Locale"] == l]
         eyes = [v for v in visual if v["Locale"] == l]
-        seen = {v["Key"] for v in eyes}
+        words = {r["Key"]: r.get("Target", "").strip() for r in mine}
+        seen = {v["Key"] for v in eyes if v.get("Target", "").strip() == words.get(v["Key"])}             # a picture of other words shows nothing about these
         waiting = [r["Key"] for r in mine if r["Target_Status"] == "PENDING_REVIEW" or r["Target_Status"] == "BLOCKED" and (r["Key"], l) not in may_go]
         weak = [r["Key"] for r in mine if r["Target_Status"] == "DRAFT" or r.get("Verification", "") not in ("CROSS_MODEL_REVIEW", "INDEPENDENT_SESSION_REVIEW")]
         other = [r["Key"] for r in mine if r.get("Verification") == "CROSS_MODEL_REVIEW"]
@@ -134,8 +137,9 @@ def readiness(path, data, visual, bench, need, readers=(), decision=None):
              ("PASSED" if not terms else "FAILED", "waiting: %s" % (", ".join(terms[:12]) or "none")), ("PASSED" if len(people) == len(mine) else "NOT_RUN", "%d of %d texts" % (len(people), len(mine))), ("NOT YET VERIFIED" if not bench else "SEE 03", "see 03 Vendor-Comparison" if bench else "no translations of an agency were given")]
         misread = [r["Key"] for r in mine if after.get((r["Key"], l)) in ("BLOCKED", "PENDING_REVIEW")]
         first = [r["Key"] for r in mine if rd.highest(risk.get(r["Key"]))]
-        read = [k for k in first if (k, l) in seen_by]
-        g.append(("FAILED" if misread else "NOT_RUN" if not any(loc == l for _, loc in seen_by) else "PARTLY" if len(read) < len(first) else "PASSED", "%d stopped%s; %d of %d texts of Risk 1 were read by readers" % (len(misread), ": " + ", ".join(misread[:12]) if misread else "", len(read), len(first))))
+        now = {r["Key"] for r in mine if rd.read_now(asked[r["Key"], l], r)}
+        read = [k for k in first if k in now]
+        g.append(("FAILED" if misread else "NOT_RUN" if not now else "PARTLY" if len(read) < len(first) else "PASSED", "%d stopped%s; %d of %d texts of Risk 1 were read by readers in their present words" % (len(misread), ": " + ", ".join(misread[:12]) if misread else "", len(read), len(first))))
         held = collections.Counter(x["Outcome"] for x in decision or () if x["Locale"] == l)
         g.append(("NOT_RUN" if decision is None else "FAILED" if held["STOP"] or held["DECIDE"] else "PASSED", "nobody has weighed the faults against the product risk" if decision is None else "%d STOP, %d wait for a decision, %d accepted by a person, %d for the next version" % tuple(held[k] for k in ("STOP", "DECIDE", "ACCEPTED", "FIX_LATER"))))
         must = [0, 1, 4] + ([3, 5] if need == "person" else []) + ([7] if misread else []) + ([8] if decision is not None else [])
