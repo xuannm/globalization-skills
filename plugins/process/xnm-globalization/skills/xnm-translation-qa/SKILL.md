@@ -1,10 +1,13 @@
 ---
 name: xnm-translation-qa
-description: "Judge whether an existing translation means the same as its source and reads correctly, string by string; find the one cause when a text goes wrong in several languages; set up the quality model of a project and score a delivery with it. Use for is this translation right, why is this string wrong in five languages, how strict should we be, did this delivery pass, or as the checking steps of a batch. Not for testing with native readers (xnm-reader-test), text that overflows (xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (xnm-consistency-checker) or producing translations (xnm-translation)."
+description: "Judge whether an existing translation means the same as its source and reads correctly, string by string; find the one cause when a text goes wrong in several languages; set up the quality model of a project and score a delivery with it. Use for is this translation right, why is this string wrong in five languages, how strict should we be, did this delivery pass, or as the checking steps of a batch. Not for the running product (xnm-functional-qa), native readers (xnm-reader-test), text that overflows (xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (xnm-consistency-checker) or producing translations (xnm-translation)."
 user-invocable: false
 ---
 
 # Globalization · xnm-translation-qa
+
+## Which test this is
+The language part of Localization QA: is the text right. Whether the product works in the language is Functional QA (xnm-functional-qa). Asked for "localization testing" without more, do this part and say that the other is open. Severity says how wrong the text is; an important page makes no fault more severe.
 
 ## Modes
 
@@ -79,6 +82,9 @@ Triggered by "how do we count faults", "be stricter with ...", "did this deliver
 | Score | "Quality 94, ready" | "de-DE, interface: PASS, 94 of 100 (needs 90), 120 of 600 texts read. Gate OPEN: 1 Major in 'btn.pay'. Model Shop 2, decided by the product owner" |
 | Unchecked locale rule | PASS for punctuation in a locale with no pack | "Punctuation: NOT_CHECKED (no locale pack)." |
 
+## The result as a workbook
+**Texts checked one by one are handed over as an Excel file, not as a page,** whether two hundred or twenty thousand; a handful stands in the reply. It has two sheets: `Dashboard` (the answer, key figures, charts, languages, problems in short) and `Strings` (**one row for each string, the string is the key**: level, languages, everything that is wrong with it, what to do, then text and level in each language; the worst first). Never a sheet for each kind of problem. `python scripts/findings_book.py make findings.csv --strings <their file> --source <language> --says "<the answer>" --out <name>.xlsx`; their file is never changed. The reply holds the answer and the two or three problems that matter.
+
 ## Ground rules
 - **Conclusion first**, briefly, in the user's language: the result, its evidence, what has to be decided and by whom. Who decides gets state, risk and choice; a translator the text, its fault and the reason; a developer keys, values and files. The reader changes order, length and words, never a finding or its severity. No empty parts, no account of the work; what was not checked stays in.
 - **Depth fits the job** unless the user or the project names one: quick for a few harmless texts or a first look; standard for ordinary texts, one file, one market; deep, with every check it touches, for Risk 1, safety, health, law, money, consent or personal data, a first release in a language, pages for customers, a store listing, several markets, a release or launch. A risk found on the way raises its part. Never lower what the project asks for, nor Risk 1 for a wish to be quick.
@@ -94,6 +100,7 @@ Triggered by "how do we count faults", "be stricter with ...", "did this deliver
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass. What each document and script holds: `references/files.md`. The team's own Excel, CSV or JSON is read with `scripts/project_book.py`, not by hand.
 - `references/workflow.md`: choosing a skill, the order of a translation project, the Figma and Excel handover, how to present a reply, pages of a drawn report. Read when several skills, roles or files work together, or to find the step.
+- `references/two-tests.md`: Localization QA and Functional QA: what each asks, who does it, whose fault something is, order and report. Read when both are concerned or only "localization testing" was said.
 - `references/channels.md`: rules by channel (device display, mobile, web, voice) and the checks against real conditions.
 - `references/quality-models.json`: seven models to start from, read by `l10n_quality.py`. A project copies one and changes the copy.
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.

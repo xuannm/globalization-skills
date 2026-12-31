@@ -1,6 +1,6 @@
 ---
 name: xnm-visual-qa
-description: "Check in Figma whether real text fits its container for each locale, state and size; it changes no wording. Also makes one HTML page on which a designer sees every screen beside the original in each language, with doubtful and overflowing texts marked and versions to choose from. Use for does the text fit and layout audits of localised screens. Not for whether a translation is correct (xnm-translation-qa), design rules before anything is translated (xnm-global-ui), texts fixed in the code (xnm-i18n-readiness) or a spreadsheet-wide audit of missing strings (xnm-translation-check)."
+description: "Check in Figma whether real text fits its container for each locale, state and size; it changes no wording. Also makes one HTML page on which a designer sees every screen beside the original in each language, with doubtful and overflowing texts marked and versions to choose from. Use for does the text fit and layout audits of localised screens. Not for operating the running product (xnm-functional-qa), whether a translation is correct (xnm-translation-qa), design rules before anything is translated (xnm-global-ui), texts fixed in the code (xnm-i18n-readiness) or a spreadsheet-wide audit of missing strings (xnm-translation-check)."
 user-invocable: false
 ---
 
@@ -19,6 +19,7 @@ user-invocable: false
 - Measured sizes come from the design file.
 
 ## Screenshots of the running product
+This reads pictures for the language (Localization QA). Operating the product, switching, typing, paying, is xnm-functional-qa.
 Only when the user supplies them. They show the real font, the real text and the real device, which the design file does not; they show one state on one device and give no sizes.
 1. Record for each image: product and version, platform and device, locale, text size setting, date. What the user did not say stays `Unknown`.
 2. Match the image to a frame and to its keys. No match: say so and do not guess.

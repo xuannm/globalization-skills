@@ -184,6 +184,20 @@ lr.put(TMP / "run/strings.csv", own, list(own[0]))
 import l10n_quality as lq
 read, found, every = lq.from_run([TMP / "run"])
 case("a closed run gives the quality model its texts and the findings on the final words", len(every) == 2 and len(read) == 2 and [(f["Key"], f["Severity"], f["Category"]) for f in found] == [("k1", "Minor", "style")], (read, found))
+locales = sorted({r["Locale"] for r in rep.lr.collect([str(TMP / "run")])[0]["Final translations"]})
+
+
+def weighed(name, outcome):
+    rep.lr.put(TMP / (name + ".csv"), [{"Key": "k1", "Locale": l, "Outcome": outcome} for l in locales], ["Key", "Locale", "Outcome"])
+    rep.main(["make", str(TMP / name), str(TMP / "run"), "--need", "checked", "--decision", str(TMP / (name + ".csv"))])
+    return " ".join(str(v) for s in pb.read_file(TMP / name / rep.BOOKS[3])[0] for v in s.cells.values())
+
+
+seen = weighed("stopped", "STOP")
+case("a stop from the product risk holds a language at the lower level", "1 STOP" in seen and "NOT READY" in seen, seen)
+seen = weighed("later", "FIX_LATER")
+case("a fault that may wait is counted and holds nothing by itself", "0 STOP, 0 wait for a decision, 0 accepted by a person, 1 for the next version" in seen, seen)
+case("faults stand by string, not on a sheet for each kind", [s.name for s in pb.read_file(TMP / "books" / rep.BOOKS[1])[0]] == ["Dashboard", "Strings", "Evidence", "Corrections", "Terms"])
 case("they are not replaced", rep.main(["make", str(TMP / "books"), str(TMP / "run")]) == 2)
 with zipfile.ZipFile(TMP / "books" / rep.BOOKS[0]) as z:
     names, first, second = z.namelist(), z.read("xl/worksheets/sheet1.xml").decode(), z.read("xl/worksheets/sheet2.xml").decode()

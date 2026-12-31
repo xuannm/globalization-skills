@@ -1,6 +1,6 @@
 ---
 name: xnm-visual-qa
-description: "Check in Figma whether real text fits its container for each locale, state and size; it changes no wording. Also makes one HTML page on which a designer sees every screen beside the original in each language, with doubtful and overflowing texts marked and versions to choose from. Use for does the text fit and layout audits of localised screens. Not for whether a translation is correct (xnm-translation-qa), design rules before anything is translated (xnm-global-ui), texts fixed in the code (xnm-i18n-readiness) or a spreadsheet-wide audit of missing strings (xnm-translation-check)."
+description: "Check in Figma whether real text fits its container for each locale, state and size; it changes no wording. Also makes one HTML page on which a designer sees every screen beside the original in each language, with doubtful and overflowing texts marked and versions to choose from. Use for does the text fit and layout audits of localised screens. Not for operating the running product (xnm-functional-qa), whether a translation is correct (xnm-translation-qa), design rules before anything is translated (xnm-global-ui), texts fixed in the code (xnm-i18n-readiness) or a spreadsheet-wide audit of missing strings (xnm-translation-check)."
 user-invocable: false
 ---
 
@@ -21,6 +21,7 @@ user-invocable: false
 - Measured sizes come from the design file.
 
 ## Screenshots of the running product
+This reads pictures for the language (Localization QA). Operating the product, switching, typing, paying, is xnm-functional-qa.
 Only when the user supplies them. They show the real font, the real text and the real device, which the design file does not; they show one state on one device and give no sizes.
 1. Record for each image: product and version, platform and device, locale, text size setting, date. What the user did not say stays `Unknown`.
 2. Match the image to a frame and to its keys. No match: say so and do not guess.
@@ -43,6 +44,9 @@ Columns of FitMatrix are in references/schemas.md.
 ## Meaning in its place
 With a picture of the screen in the target language, or the text put into the design on a working copy, look also at: does the button say what the next screen does; can an action be taken for a state; do title, text and button belong together; is one thing called the same across the screens; does the warning stand where the danger is. Two texts that are each right can be wrong side by side. Such a finding goes to review and repair, it is not corrected here. Name what the picture was (`TEXT_ONLY`, `ESTIMATED`, `SCREENSHOT`, `RENDERED`, references/quality.md). Without a picture: `NOT_RUN`.
 
+## The result as a workbook
+**Texts checked one by one are handed over as an Excel file, not as a page,** whether two hundred or twenty thousand; a handful stands in the reply. It has two sheets: `Dashboard` (the answer, key figures, charts, languages, problems in short) and `Strings` (**one row for each string, the string is the key**: level, languages, everything that is wrong with it, what to do, then text and level in each language; the worst first). Never a sheet for each kind of problem. `python scripts/findings_book.py make findings.csv --strings <their file> --source <language> --says "<the answer>" --out <name>.xlsx`; their file is never changed. The reply holds the answer and the two or three problems that matter.
+
 ## Ground rules
 - **Conclusion first**, briefly, in the user's language: the result, its evidence, what has to be decided and by whom. Who decides gets state, risk and choice; a translator the text, its fault and the reason; a developer keys, values and files. The reader changes order, length and words, never a finding or its severity. No empty parts, no account of the work; what was not checked stays in.
 - **Depth fits the job** unless the user or the project names one: quick for a few harmless texts or a first look; standard for ordinary texts, one file, one market; deep, with every check it touches, for Risk 1, safety, health, law, money, consent or personal data, a first release in a language, pages for customers, a store listing, several markets, a release or launch. A risk found on the way raises its part. Never lower what the project asks for, nor Risk 1 for a wish to be quick.
@@ -56,7 +60,7 @@ With a picture of the screen in the target language, or the text put into the de
 - Close with one next step, one line the user can send back, without a skill name; none for a bare result or when nothing sensible is left.
 
 ## Documents bundled with this skill
-Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass. What each document and script holds: `references/files.md`.
+Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass. What each document and script holds: `references/files.md`. The team's own Excel, CSV or JSON is read with `scripts/project_book.py`, not by hand.
 - `references/workflow.md`: choosing a skill, the order of a translation project, the Figma and Excel handover, how to present a reply, pages of a drawn report. Read when several skills, roles or files work together, or to find the step.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.

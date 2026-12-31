@@ -25,11 +25,13 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Only what changed: Translate the new and changed strings, keep what is approved.
 - Two versions: Have two independent translations made and compared.
 - Check: Compare this translation with its source and explain each problem.
+- Running product: Test cases for our Arabic and German build. Here are the results, what fails and whose fault is it?
 - Design: Which translations do not fit on this frame?
 - See it: Show me every screen in all languages side by side, with the doubtful places marked.
 - Choose: Give me two or three versions of this title, with what each really says.
 - Consistency: Compare a feature across device display, app, web and voice.
 - Trust: Run the seeded error set and report the catch rate.
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
+- Stop or go: Does this error stop the release, or can it wait for the next version?
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
 Detailed guidance ships for ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, id-ID, it-IT, ja-JP, ko-KR, th-TH, ur-PK, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.

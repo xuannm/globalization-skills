@@ -96,6 +96,18 @@
   [
    "xnm-reader-test",
    "xnm-market-culture"
+  ],
+  [
+   "xnm-functional-qa",
+   "xnm-translation-qa"
+  ],
+  [
+   "xnm-functional-qa",
+   "xnm-i18n-readiness"
+  ],
+  [
+   "xnm-functional-qa",
+   "xnm-visual-qa"
   ]
  ],
  "checks": [

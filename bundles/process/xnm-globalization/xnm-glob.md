@@ -62,6 +62,8 @@ Only the part with the risk goes deep: one warning among fifty labels is checked
 | A translation checked by another AI session, or translated back | `xnm-translation-qa` |
 | One text wrong in several languages: the shared cause | `xnm-translation-qa` |
 | Whether native readers understand it: script and results | `xnm-reader-test` |
+| Whether the running product works in a language: cases and results | `xnm-functional-qa` |
+| "Localization testing" without more | two tests: `xnm-translation-qa` for the words, `xnm-functional-qa` for the product; two results |
 | A spreadsheet against the design: missing, too long, variables | `xnm-translation-check` |
 | Whether the texts fit the frame; all screens and languages side by side on one page | `xnm-visual-qa` |
 | Two or three versions of an important text, explained | `xnm-translation` |
@@ -75,7 +77,7 @@ Only the part with the risk goes deep: one warning among fifty labels is checked
 | One name for a feature everywhere, in each market | `xnm-feature-naming` |
 | What is left before a market opens, the store listing | `xnm-market-launch` |
 | What brands write | `xnm-competitor-benchmark` |
-| Which languages can go out, what is open | `xnm-release-readiness` |
+| Which languages can go out, what is open, whether a fault stops the release | `xnm-release-readiness` |
 | How far the process can be trusted | `xnm-pipeline-eval` |
 | Where the texts stand and what they mean; whether the source is clear enough to translate | `xnm-context-builder` |
 
@@ -85,7 +87,7 @@ Read the project's glossary, voice and languages before translating when they ex
 1. Translate texts or a file
 2. Add or change languages
 3. Glossary, brand voice and earlier translations from your Excel files
-4. Cross-check a translation, whether it fits the design, and a test with native readers
+4. Check: the words (cross-check, fit in the design, native readers) and the running product in each language
 5. Markets: what differs, what people there expect, what of the design changes, feature names
 6. What changed, and what has to be done again
 7. Where the project stands, and what is left before a language or market opens
@@ -254,10 +256,12 @@ Handle explicit discovery requests before normal task routing. Accept plain text
 # Evidence, risk levels and statuses
 
 ## Evidence and decisions
-Every error has an ID, version, locale, channel, the wrong phrase, evidence, consequence, severity, fix, owner and recheck step. Critical if it can lead to a dangerous action, Major for wrong meaning, function or mandatory condition, Minor for a presentation error that does not change meaning, Suggestion for a wording choice. Never average scores to pass over an error.
+Every error has an ID, version, locale, channel, the wrong phrase, evidence, consequence, severity, fix, owner and recheck step. **Severity says how wrong the text is, not how bad that is for the product:** Critical if it says something else than the source (turned round, another action, object, number or condition), Major if part of the meaning is lost, or it misleads or is not understood, Minor for a presentation error that does not change meaning, Suggestion for a wording choice. Never average scores to pass over an error.
 BLOCKED on a Critical/Major error, also one that nobody has confirmed yet, a conflict of meaning, a serious variable error, a mandatory violation, or a text of Risk 1 that one reader read as `WRONG` in a reader test, for the language and the words that were tested; it holds against an earlier `APPROVED` (rules: reader-test.md of xnm-reader-test and xnm-release-readiness). NOT_CHECKED when a check is missing. PENDING_REVIEW while waiting for a reviewer. CHECKED applies only to a check that has evidence. APPROVED is only ever copied from a human approval with matching scope and version. Track UX, language, function, visual or audio, runtime and release separately. The AI does not approve. After a fix, recheck the related positions.
 
 ## Risk level of each string
+This is the **care level**: how carefully a text is made and checked. It is neither the severity of a fault nor the product risk on which a release is decided (release-decision.md of xnm-release-readiness).
+
 Assigned when Context is built, from the spec and the position, not from sentence length. The risk level decides which steps a string must pass, so that effort goes where a wrong meaning has consequences.
 
 | Risk | Kind of string | Required |
@@ -546,12 +550,14 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Only what changed: Translate the new and changed strings, keep what is approved.
 - Two versions: Have two independent translations made and compared.
 - Check: Compare this translation with its source and explain each problem.
+- Running product: Test cases for our Arabic and German build. Here are the results, what fails and whose fault is it?
 - Design: Which translations do not fit on this frame?
 - See it: Show me every screen in all languages side by side, with the doubtful places marked.
 - Choose: Give me two or three versions of this title, with what each really says.
 - Consistency: Compare a feature across device display, app, web and voice.
 - Trust: Run the seeded error set and report the catch rate.
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
+- Stop or go: Does this error stop the release, or can it wait for the next version?
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
 Detailed guidance ships for ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, id-ID, it-IT, ja-JP, ko-KR, th-TH, ur-PK, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
 
@@ -611,7 +617,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 | Auditing an existing translation | SemanticDiff, FormatChecks, Findings, Sample, Quality, Read, Faults, Retest, Coverage |
 | Design | Delta, FitMatrix |
 | Markets, readers, shared causes | Culture, MarketDesign, ReaderTest, Causes |
-| Consistency, change, release | Consistency, Diff, Impact, Blockers, Approvals, ChangeLog |
+| Consistency, change, release | Consistency, Diff, Impact, Blockers, Approvals, Functional, ProductRisk, ReleaseDecision, ChangeLog |
 | Measuring the pipeline | Pairs, EvalReport, SeededResult |
 | Between teams | files between teams |
 
@@ -682,6 +688,9 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **Impact**: `Key, Locale, Channel, ChangeClass, Action, Reason`
 - **Blockers**: `Key, Locale, Channel, Severity, Reason, Owner, Return_To, Target_Revision, Kind, Lifted_By` (the last three are filled for a text stopped by readers)
 - **Approvals**: `Key, Locale, Target_Revision, Approval_Level, Approved_By, Role, Date, Evidence`
+- **Functional** (`scripts/functional_qa.py` of xnm-functional-qa): `Case, Locale, Area, Place, Do, Expected, Build, Device, Tester, Date, Result, Severity, Seen, Evidence, Goes_To` (`Result`: `PASS, FAIL, BLOCKED, NOT_RUN, NOT_NEEDED`; `Goes_To`: `code, content, translation, design, service`)
+- **ProductRisk**: `Place, Texts, Proposed, Product_Risk, Consequence, Reach, Can_Be_Undone, Decided_By` (`Place`: a key, a screen, a feature, a pattern such as `pay.*`, or `*`; `Product_Risk`: `HIGH, MEDIUM, LOW`, by a person)
+- **ReleaseDecision** (written by `scripts/release_decision.py`): `Key, Locale, Place, Kind, Severity, Product_Risk, Risk_Decided_By, Outcome, Why, Finding, Evidence, Fix, Owner, Accepted_By, Until, Reason` (`Kind`: `language, function, not tested`; `Outcome`: `STOP, DECIDE, ACCEPTED, FIX_LATER, NOTE`)
 - **ChangeLog**: `Date, Key, Locale, From, To, Reason, By`
 
 ## Measuring the pipeline
@@ -813,6 +822,7 @@ This part translates, checks and fixes nothing. It reads what exists and points 
 | A `READY` batch is still untranslated per `progress.csv` | | xnm-translation in translate mode for the next batch; name the batch and the string count |
 | Every batch has `translations.csv` | `fit_matrix.csv` | xnm-visual-qa, if Figma MCP is available; otherwise state that this part is unchecked |
 | Every batch is translated | consistency report | xnm-consistency-checker, then xnm-release-readiness |
+| There is a build with the languages | `functional.csv` | xnm-functional-qa |
 | `review_queue.csv` still has rows | | The user works through the queue; state the count per Risk |
 
 ## How to answer
@@ -835,7 +845,7 @@ If the user has stated the task clearly and has all the inputs, stop navigating:
 # How a translation project runs
 Two ways in. **A few strings:** xnm-translation; its short route for a few harmless texts. **A project:** set up the languages with xnm-localization-project, then the order below. Once the request is clear, do the work; do not make the user pick from a menu. When the user asks where they are or what to do next, use xnm-glob.
 
-The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. What people of a market expect: xnm-market-culture. Screens before translation, and what of a design changes for a market: xnm-global-ui. A test with native readers: xnm-reader-test. Obstacles in the code: xnm-i18n-readiness. Repairing them, structure and checks with every change: xnm-i18n-engineering. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed. The one exception is a source text that can be read in two ways: xnm-context-builder asks, and proposes the smallest repair (source-check).
+The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. What people of a market expect: xnm-market-culture. Screens before translation, and what of a design changes for a market: xnm-global-ui. A test with native readers: xnm-reader-test. Obstacles in the code: xnm-i18n-readiness. Repairing them, structure and checks with every change: xnm-i18n-engineering. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. Testing the running product in each language: xnm-functional-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed. The one exception is a source text that can be read in two ways: xnm-context-builder asks, and proposes the smallest repair (source-check).
 
 Hand work over only when the environment really supports it. Do not claim to have run another plugin, coordinated background agents, updated a spreadsheet or synced a design when you have not.
 
@@ -852,7 +862,9 @@ Steps 1–4 are done once per project and locale. Step 5 repeats for each batch.
 | 4 | xnm-pipeline-eval | `golden.csv`, the seeded error set | `eval_report.csv`, `seeded_result.csv` | Decide whether it is trustworthy enough for bulk translation |
 | 5 | translation and xnm-translation-qa | One batch `strings.csv` | `translations.csv`, `review_queue.csv`, `progress.csv` | Pass files between four chats per handoff.md; a light batch needs only two |
 | 6 | xnm-visual-qa | Real translations, Figma | `fit_matrix.csv`, on request `review.html` | Look through the screens, choose versions, save `decisions.csv`. Overflowing strings return to step 5 with a tighter `Max_Chars` |
-| 7 | xnm-consistency-checker, xnm-release-readiness | Every `translations.csv` | Consistency report, Coverage, Blockers, ReviewQueue | Work through the queue |
+| 7 | xnm-consistency-checker | Every `translations.csv` | Consistency report | Decide the variants |
+| 8 | xnm-functional-qa | A build with the languages in it | `functional.csv` | Run the cases, repair the code, run again |
+| 9 | xnm-release-readiness | Findings, `functional.csv`, `product_risk.csv` | `decision.csv`, Coverage, Blockers, ReviewQueue | Decide the product risk of each place, then the open points |
 | after | xnm-market-launch | `Markets.csv`, proof from all steps, the store listing | `ready.csv` | Settle what is open; decide |
 
 From the second batch on, step 5 also takes `lessons.csv` and returns the updated version; usage is in lessons.md of the translation skill.

@@ -59,6 +59,8 @@ Only the part with the risk goes deep: one warning among fifty labels is checked
 | A translation checked by another AI session, or translated back | `xnm-translation-qa` |
 | One text wrong in several languages: the shared cause | `xnm-translation-qa` |
 | Whether native readers understand it: script and results | `xnm-reader-test` |
+| Whether the running product works in a language: cases and results | `xnm-functional-qa` |
+| "Localization testing" without more | two tests: `xnm-translation-qa` for the words, `xnm-functional-qa` for the product; two results |
 | A spreadsheet against the design: missing, too long, variables | `xnm-translation-check` |
 | Whether the texts fit the frame; all screens and languages side by side on one page | `xnm-visual-qa` |
 | Two or three versions of an important text, explained | `xnm-translation` |
@@ -72,7 +74,7 @@ Only the part with the risk goes deep: one warning among fifty labels is checked
 | One name for a feature everywhere, in each market | `xnm-feature-naming` |
 | What is left before a market opens, the store listing | `xnm-market-launch` |
 | What brands write | `xnm-competitor-benchmark` |
-| Which languages can go out, what is open | `xnm-release-readiness` |
+| Which languages can go out, what is open, whether a fault stops the release | `xnm-release-readiness` |
 | How far the process can be trusted | `xnm-pipeline-eval` |
 | Where the texts stand and what they mean; whether the source is clear enough to translate | `xnm-context-builder` |
 
@@ -82,7 +84,7 @@ Read the project's glossary, voice and languages before translating when they ex
 1. Translate texts or a file
 2. Add or change languages
 3. Glossary, brand voice and earlier translations from your Excel files
-4. Cross-check a translation, whether it fits the design, and a test with native readers
+4. Check: the words (cross-check, fit in the design, native readers) and the running product in each language
 5. Markets: what differs, what people there expect, what of the design changes, feature names
 6. What changed, and what has to be done again
 7. Where the project stands, and what is left before a language or market opens

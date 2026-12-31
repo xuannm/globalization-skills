@@ -6,6 +6,7 @@ The questions are a start for any product [assumption from practice]. They ask, 
 |---|---|---|---|
 | languages | Which languages are offered; which does the market expect or require; what happens with the others | decision with name and date | product owner; law: people responsible |
 | formats | Number, date, clock, week, units, money, digits in the running product | record of samples | tester |
+| function | Switching, input, formats, search, mail, payment in this language | results of functional QA with build and evidence | tester |
 | interface | Longest texts, direction, fonts, text size | pictures of real screens | tester, designer |
 | wording | Translated, checked, nothing old left | release status for this language; for warnings and consequences a test with readers (xnm-reader-test) | language reviewer |
 | names | One name for each feature in all places; name looked at for this market | register of names | brand owner, person of the market |

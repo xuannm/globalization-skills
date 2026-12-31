@@ -6,7 +6,7 @@ Expert design skills for your AI assistant. [Product Design Skills](https://gith
 
 Your AI assistant helps you take a product to other languages and markets: it translates files, checks translations, keeps your terms, finds what breaks on the screens and shows what is left before a launch. You say what you need, it chooses how.
 
-**22 skills in 1 plugin.** For designers, writers, product managers and translators. Any language. You do not have to learn the skills.
+**23 skills in 1 plugin.** For designers, writers, product managers and translators. Any language. You do not have to learn the skills.
 
 [How it works](#how-it-works) · [Example](#see-it-on-a-real-task) · [Install](#getting-started) · [Start here](#start-here) · [What you can ask](#what-you-can-ask) · [What is inside](#what-is-inside) · [Problems](#when-something-goes-wrong) · [All skills](SKILLS.md) · [Latest release](https://github.com/xuannm/globalization-skills/releases/latest)
 
@@ -18,7 +18,7 @@ flowchart TD
   ask --> plan["It proposes the steps"]
   plan --> ok{"Do you agree?"}
   ok -- "change it" --> plan
-  ok -- "yes" --> work["<b>It works step by step</b><br/>22 skills: terms, translation,<br/>checks, markets, launch"]
+  ok -- "yes" --> work["<b>It works step by step</b><br/>23 skills: terms, translation,<br/>checks, markets, launch"]
   work -- "a choice is yours" --> pick["You choose"]
   pick --> work
   work --> one["One result, with its evidence<br/>and what is still open"]

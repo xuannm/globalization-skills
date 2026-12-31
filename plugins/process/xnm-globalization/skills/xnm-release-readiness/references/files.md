@@ -8,6 +8,9 @@ Look up the line you need.
 - `references/menu.md`: the list of functions with example prompts. Read when asked how to use this.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: column names of every table. Search it for the table in hand; do not read it whole.
+- `references/report.md`: a result as an HTML report: overview, figures as charts, problems in short, detail; kinds, charts, the file, the check. Read before the first line of a report.
+- `references/two-tests.md`: Localization QA and Functional QA: what each asks, who does it, whose fault something is, order and report. Read when both are concerned or only "localization testing" was said.
+- `references/release-decision.md`: translation severity and product risk as two judgements, the table that joins them, who decides what. Read before saying what blocks a release.
 - `references/demo.md`: a rehearsal with known answers, used only when the user says run demo.
 - `references/reader-test.md`: testing texts with native readers: choice, script, questions, judging, what a result does to the status and what lifts a block, gap test.
 - `references/quality-model.md`: the quality model of a project: weights, points, limits, scopes by kind of text and language, sample, score, contested findings. Read before setting one up or scoring.
@@ -20,6 +23,7 @@ Look up the line you need.
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
 
 ## Scripts
+- `scripts/release_decision.py` weighs each fault against the product risk of its place: STOP, DECIDE, FIX_LATER, NOTE for each language.
 - `scripts/l10n_readers.py` turns the results of a reader test into statuses, blockers and what lifts them.
 - `scripts/l10n_quality.py` keeps the quality model of a project, draws the sample, and scores a delivery by language and scope.
 - `scripts/l10n_quality_report.py` writes a short HTML report: where to repair first, languages, kinds, change since the last version, source, faults that came back.
@@ -30,6 +34,7 @@ Look up the line you need.
 - `scripts/l10n_locale.py` prepares a language profile from CLDR data (package babel, if installed), samples to try, and the readiness table.
 - `scripts/project_book.py` reads the project's own Excel, CSV and JSON files with any column names, makes templates, finds contradictions, and writes single cells back safely.
 - `scripts/l10n_report.py` writes five workbooks for people who decide, with sums and charts.
+- `scripts/book_charts.py` writes workbooks with sums and charts for the two scripts above and `l10n_report.py`.
 - `scripts/l10n_rounds.py` leads a batch through separate sessions: folders with only what each role may see, repair, second check, record.
 - `scripts/l10n_benchmark.py` compares translations of different origin without names and counts with intervals.
 - `scripts/l10n_memory.py` finds earlier translations and says what each still needs.
@@ -41,6 +46,8 @@ Look up the line you need.
 - `scripts/l10n_policy.py` says which texts and parts stay as they are, and finds contradictions between policy, glossary and earlier translations.
 - `scripts/l10n_flow.py` compares texts that belong together: command and state, start and stop, short and long, display and voice.
 - `scripts/l10n_language.py` shows what holds for a language and lists places that break a rule or sound translated.
+- `scripts/findings_book.py` makes the workbook of a check of many texts: a dashboard with charts and problems in short, and one row for each string with everything that is wrong with it.
+- `scripts/report_site.py` builds a report as one HTML file: overview, charts, problems in short, detail, list with filter; it checks the order and the figures.
 
 ---
 

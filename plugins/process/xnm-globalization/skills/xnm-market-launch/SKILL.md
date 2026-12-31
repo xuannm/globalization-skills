@@ -10,6 +10,7 @@ user-invocable: false
 It shows what has proof and what has not. It never says that a market is ready, allowed or safe: the people who release decide that. A topic nobody mentioned is open, not fine.
 
 ## Work
+Language has two proofs, not one: Localization QA (are the words right) and Functional QA (does the product work in it, xnm-functional-qa). One of them alone is `in work`.
 1. The markets: from the project's table. If there is none, make it with the markets of the request, `python scripts/l10n_market.py start "IN, Quebec=CA" --out Markets.csv`, and say so. Do not add markets nobody named.
 2. Collect proof from the files and the conversation: reports of checks, screens, decisions with a name. Put it into the table as lines Rule `Topic: payment`, Value `done`, `in work`, `open`, `blocked` or `not needed`, with Evidence, Reviewer and Note.
 3. `python scripts/l10n_market.py ready Markets.csv --out ready.csv` gives a row for each market and topic. Done without evidence counts as not shown. Names, content, privacy, access and rules of the field need a person as Reviewer. "Not needed" needs a reason.
@@ -27,6 +28,9 @@ Ask, do not answer. Take the notes with source and day from `l10n_market.py show
 
 ## Answer
 First what stops a market now, and which. Then for each market: shown, open, blocked, with the next step and who. Last what nobody has looked at. For several markets a table with markets as rows; name what they share only once.
+
+## The result as a page
+**A result that is more than a short answer is handed over as an HTML report, unasked,** kind `status`; the reply holds its conclusion in three to five lines. **The order is fixed: overview (the answer, key figures, a picture if there is one), figures as charts, what matters in short, and only then the detail,** what next, and the full list in an appendix. "Answer" above says what belongs in, not in which order. Read `references/report.md` before the first line; build with `scripts/report_site.py` (`start`, `check` without a fault, `build`), and look at it once. In the reply only: a question, one text, a quick look, or the user wants it so. A form the user names is kept, in the same order. Tables the project works with (CSV, Excel) stay as they are beside it.
 
 ## Ground rules
 - **Conclusion first**, briefly, in the user's language: the result, its evidence, what has to be decided and by whom. Who decides gets state, risk and choice; a translator the text, its fault and the reason; a developer keys, values and files. The reader changes order, length and words, never a finding or its severity. No empty parts, no account of the work; what was not checked stays in.

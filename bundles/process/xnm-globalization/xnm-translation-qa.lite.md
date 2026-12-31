@@ -1,12 +1,15 @@
 # xnm-translation-qa
 
-> Judge whether an existing translation means the same as its source and reads correctly, string by string; find the one cause when a text goes wrong in several languages; set up the quality model of a project and score a delivery with it. Use for is this translation right, why is this string wrong in five languages, how strict should we be, did this delivery pass, or as the checking steps of a batch. Not for testing with native readers (xnm-reader-test), text that overflows (xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (xnm-consistency-checker) or producing translations (xnm-translation).
+> Judge whether an existing translation means the same as its source and reads correctly, string by string; find the one cause when a text goes wrong in several languages; set up the quality model of a project and score a delivery with it. Use for is this translation right, why is this string wrong in five languages, how strict should we be, did this delivery pass, or as the checking steps of a batch. Not for the running product (xnm-functional-qa), native readers (xnm-reader-test), text that overflows (xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (xnm-consistency-checker) or producing translations (xnm-translation).
 
 *How to use this file with any AI assistant: upload or paste it, then say what you want done. The assistant should treat everything below as its working instructions for the task. Where the text refers to a file such as `references/x.md` or `scripts/y.py`, that file is included further down in this document.*
 
 ---
 
 # Globalization · xnm-translation-qa
+
+## Which test this is
+The language part of Localization QA: is the text right. Whether the product works in the language is Functional QA (xnm-functional-qa). Asked for "localization testing" without more, do this part and say that the other is open. Severity says how wrong the text is; an important page makes no fault more severe.
 
 ## Modes
 
@@ -81,6 +84,9 @@ Triggered by "how do we count faults", "be stricter with ...", "did this deliver
 | Score | "Quality 94, ready" | "de-DE, interface: PASS, 94 of 100 (needs 90), 120 of 600 texts read. Gate OPEN: 1 Major in 'btn.pay'. Model Shop 2, decided by the product owner" |
 | Unchecked locale rule | PASS for punctuation in a locale with no pack | "Punctuation: NOT_CHECKED (no locale pack)." |
 
+## The result as a workbook
+**Texts checked one by one are handed over as an Excel file, not as a page,** whether two hundred or twenty thousand; a handful stands in the reply. It has two sheets: `Dashboard` (the answer, key figures, charts, languages, problems in short) and `Strings` (**one row for each string, the string is the key**: level, languages, everything that is wrong with it, what to do, then text and level in each language; the worst first). Never a sheet for each kind of problem. `python scripts/findings_book.py make findings.csv --strings <their file> --source <language> --says "<the answer>" --out <name>.xlsx`; their file is never changed. The reply holds the answer and the two or three problems that matter.
+
 ## Ground rules
 - **Conclusion first**, briefly, in the user's language: the result, its evidence, what has to be decided and by whom. Who decides gets state, risk and choice; a translator the text, its fault and the reason; a developer keys, values and files. The reader changes order, length and words, never a finding or its severity. No empty parts, no account of the work; what was not checked stays in.
 - **Depth fits the job** unless the user or the project names one: quick for a few harmless texts or a first look; standard for ordinary texts, one file, one market; deep, with every check it touches, for Risk 1, safety, health, law, money, consent or personal data, a first release in a language, pages for customers, a store listing, several markets, a release or launch. A risk found on the way raises its part. Never lower what the project asks for, nor Risk 1 for a wish to be quick.
@@ -96,6 +102,7 @@ Triggered by "how do we count faults", "be stricter with ...", "did this deliver
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass. What each document and script holds: `references/files.md`. The team's own Excel, CSV or JSON is read with `scripts/project_book.py`, not by hand.
 - `references/workflow.md`: choosing a skill, the order of a translation project, the Figma and Excel handover, how to present a reply, pages of a drawn report. Read when several skills, roles or files work together, or to find the step.
+- `references/two-tests.md`: Localization QA and Functional QA: what each asks, who does it, whose fault something is, order and report. Read when both are concerned or only "localization testing" was said.
 - `references/channels.md`: rules by channel (device display, mobile, web, voice) and the checks against real conditions.
 - `references/quality-models.json`: seven models to start from, read by `l10n_quality.py`. A project copies one and changes the copy.
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
@@ -199,10 +206,12 @@ The rules every skill of this plugin follows when it reads or writes project dat
 # Evidence, risk levels and statuses
 
 ## Evidence and decisions
-Every error has an ID, version, locale, channel, the wrong phrase, evidence, consequence, severity, fix, owner and recheck step. Critical if it can lead to a dangerous action, Major for wrong meaning, function or mandatory condition, Minor for a presentation error that does not change meaning, Suggestion for a wording choice. Never average scores to pass over an error.
+Every error has an ID, version, locale, channel, the wrong phrase, evidence, consequence, severity, fix, owner and recheck step. **Severity says how wrong the text is, not how bad that is for the product:** Critical if it says something else than the source (turned round, another action, object, number or condition), Major if part of the meaning is lost, or it misleads or is not understood, Minor for a presentation error that does not change meaning, Suggestion for a wording choice. Never average scores to pass over an error.
 BLOCKED on a Critical/Major error, also one that nobody has confirmed yet, a conflict of meaning, a serious variable error, a mandatory violation, or a text of Risk 1 that one reader read as `WRONG` in a reader test, for the language and the words that were tested; it holds against an earlier `APPROVED` (rules: reader-test.md of xnm-reader-test and xnm-release-readiness). NOT_CHECKED when a check is missing. PENDING_REVIEW while waiting for a reviewer. CHECKED applies only to a check that has evidence. APPROVED is only ever copied from a human approval with matching scope and version. Track UX, language, function, visual or audio, runtime and release separately. The AI does not approve. After a fix, recheck the related positions.
 
 ## Risk level of each string
+This is the **care level**: how carefully a text is made and checked. It is neither the severity of a fault nor the product risk on which a release is decided (release-decision.md of xnm-release-readiness).
+
 Assigned when Context is built, from the spec and the position, not from sentence length. The risk level decides which steps a string must pass, so that effort goes where a wrong meaning has consequences.
 
 | Risk | Kind of string | Required |
@@ -251,6 +260,7 @@ Look up the line you need.
 - `references/menu.md`: the list of functions with example prompts. Read when asked how to use this.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: column names of every table. Search it for the table in hand; do not read it whole.
+- `references/two-tests.md`: Localization QA and Functional QA: what each asks, who does it, whose fault something is, order and report. Read when both are concerned or only "localization testing" was said.
 - `references/channels.md`: rules by channel (device display, mobile, web, voice) and the checks against real conditions.
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/handoff.md`: the four steps of a batch, separate sessions, how much is done, blind mode, the row-count gate.
@@ -272,6 +282,8 @@ Look up the line you need.
 - `scripts/l10n_language.py` shows what holds for a language and lists places that break a rule or sound translated.
 - `scripts/l10n_causes.py` lists texts that go wrong in several languages, and what to look at first.
 - `scripts/project_book.py` reads the project's own Excel, CSV and JSON files with any column names, makes templates, finds contradictions, and writes single cells back safely.
+- `scripts/findings_book.py` makes the workbook of a check of many texts: a dashboard with charts and problems in short, and one row for each string with everything that is wrong with it.
+- `scripts/book_charts.py` writes workbooks with sums and charts for the two scripts above and `l10n_report.py`.
 
 ---
 
@@ -3191,12 +3203,14 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Only what changed: Translate the new and changed strings, keep what is approved.
 - Two versions: Have two independent translations made and compared.
 - Check: Compare this translation with its source and explain each problem.
+- Running product: Test cases for our Arabic and German build. Here are the results, what fails and whose fault is it?
 - Design: Which translations do not fit on this frame?
 - See it: Show me every screen in all languages side by side, with the doubtful places marked.
 - Choose: Give me two or three versions of this title, with what each really says.
 - Consistency: Compare a feature across device display, app, web and voice.
 - Trust: Run the seeded error set and report the catch rate.
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
+- Stop or go: Does this error stop the release, or can it wait for the next version?
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
 Detailed guidance ships for ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, id-ID, it-IT, ja-JP, ko-KR, th-TH, ur-PK, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
 
@@ -3487,9 +3501,11 @@ Used by the sessions that check, and by `scripts/l10n_rounds.py`. The groups fol
 A project may add kinds, weights and severity rules in its quality model (references/quality-model.md), never lower a Critical.
 
 ## Severity
+How far the text is from what it should say, the same on a help page and in a warning. What a fault means for the product at its place is judged apart, by the owner of the product, and only for the release.
+
 | | Is | For example |
 |---|---|---|
-| **Critical** | somebody may act wrongly with serious results | meaning turned round, a condition of safety lost, wrong number or unit |
+| **Critical** | says something else than the source; who follows it does another thing than was meant | meaning turned round, a condition of safety lost, wrong number or unit |
 | **Major** | the text misleads or is not understood | wrong term, wrong state, left out, serious grammar |
 | **Minor** | seen, but nobody is misled | a comma, a small unevenness |
 | **Preference** | another good wording | counts as nothing |
@@ -3540,7 +3556,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 | Auditing an existing translation | SemanticDiff, FormatChecks, Findings, Sample, Quality, Read, Faults, Retest, Coverage |
 | Design | Delta, FitMatrix |
 | Markets, readers, shared causes | Culture, MarketDesign, ReaderTest, Causes |
-| Consistency, change, release | Consistency, Diff, Impact, Blockers, Approvals, ChangeLog |
+| Consistency, change, release | Consistency, Diff, Impact, Blockers, Approvals, Functional, ProductRisk, ReleaseDecision, ChangeLog |
 | Measuring the pipeline | Pairs, EvalReport, SeededResult |
 | Between teams | files between teams |
 
@@ -3611,6 +3627,9 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **Impact**: `Key, Locale, Channel, ChangeClass, Action, Reason`
 - **Blockers**: `Key, Locale, Channel, Severity, Reason, Owner, Return_To, Target_Revision, Kind, Lifted_By` (the last three are filled for a text stopped by readers)
 - **Approvals**: `Key, Locale, Target_Revision, Approval_Level, Approved_By, Role, Date, Evidence`
+- **Functional** (`scripts/functional_qa.py` of xnm-functional-qa): `Case, Locale, Area, Place, Do, Expected, Build, Device, Tester, Date, Result, Severity, Seen, Evidence, Goes_To` (`Result`: `PASS, FAIL, BLOCKED, NOT_RUN, NOT_NEEDED`; `Goes_To`: `code, content, translation, design, service`)
+- **ProductRisk**: `Place, Texts, Proposed, Product_Risk, Consequence, Reach, Can_Be_Undone, Decided_By` (`Place`: a key, a screen, a feature, a pattern such as `pay.*`, or `*`; `Product_Risk`: `HIGH, MEDIUM, LOW`, by a person)
+- **ReleaseDecision** (written by `scripts/release_decision.py`): `Key, Locale, Place, Kind, Severity, Product_Risk, Risk_Decided_By, Outcome, Why, Finding, Evidence, Fix, Owner, Accepted_By, Until, Reason` (`Kind`: `language, function, not tested`; `Outcome`: `STOP, DECIDE, ACCEPTED, FIX_LATER, NOTE`)
 - **ChangeLog**: `Date, Key, Locale, From, To, Reason, By`
 
 ## Measuring the pipeline
@@ -3664,12 +3683,49 @@ Read the source without the translations, as somebody who does not know the prod
 
 ---
 
+## File: `references/two-tests.md`
+
+# Two tests: Localization QA and Functional QA
+
+"Localization testing" hides two jobs. They ask different questions, are done by different people, and are repaired in different places. One never stands for the other: perfect wording in a form that refuses a comma is no working product, and a product that runs is no proof of a single sentence.
+
+| | Localization QA | Functional QA |
+|---|---|---|
+| Question | Is it right and natural for the people who read it here? | Does the running product work in this language and region? |
+| Object | Words, terms, tone, pictures, culture, the text in its place | A build on a device, with settings, data, keyboard, services |
+| Done by | Somebody at home in the language and the market; native readers for what must be understood | A tester; the language is not needed for most cases, but known signs of wrong text are passed on |
+| Needs | Source, context, glossary, locale pack, screens | Build, devices, accounts, test data of the market, list of cases |
+| Typical faults | wrong meaning, wrong term, tone, not translated, misleading in place, too long for its place | wrong language after a restart, letters lost, wrong date or money, sorting, wrong plural form chosen, page not mirrored, search finds nothing, mail in the server's language |
+| Severity says | how far the text is from what it should say | how far the task is from being done |
+| Repaired in | translation, glossary, source, design | code, configuration, content system, a service |
+| Skills | xnm-translation-qa (meaning), xnm-translation-check (spreadsheet), xnm-consistency-checker, xnm-visual-qa (fit and meaning in place), xnm-market-culture, xnm-reader-test | xnm-functional-qa; before there is a build xnm-i18n-readiness, for the repair xnm-i18n-engineering |
+| Result | one row for each string | one row for each case and language |
+
+## Where they touch
+| Seen | Whose fault |
+|---|---|
+| "1 Dateien" | The form is missing in the file: translation. The form is there and the product takes another: code |
+| A cut word | Cut in the design with the real text: fit, Localization QA. Fits there and is cut on the device (font, text size): Functional QA |
+| English in the middle of a German page | No translation in the file: translation. It is there: code |
+| "03/04/2026" | The text holds a fixed date: source. The product formats it: code |
+| A sentence that is right alone and wrong after pressing the button | Localization QA; the tester only passes it on |
+
+**In doubt** look at the file: is what should be shown in it? Yes: function. No: language. The fault has one owner and is counted once, in the result of that owner; the other result only names it.
+
+## Order
+Look at code and texts before translation (xnm-i18n-readiness, a pseudo language). Then Localization QA on files and design, then a build, then Functional QA, then Localization QA once more on pictures of the build for the texts that matter. A repaired text is read again; repaired code is run again in **all** languages, because one repair for Arabic can break German.
+
+## Reporting
+Two results side by side for each language, never one figure over both. "Localization QA: 3 Major, 40 of 600 texts read. Functional QA: 2 of 14 cases failed, 5 not run." What was not run is said. Whether a language goes out is a third question: `release-decision.md` of xnm-release-readiness.
+
+---
+
 ## File: `references/workflow.md`
 
 # How a translation project runs
 Two ways in. **A few strings:** xnm-translation; its short route for a few harmless texts. **A project:** set up the languages with xnm-localization-project, then the order below. Once the request is clear, do the work; do not make the user pick from a menu. When the user asks where they are or what to do next, use xnm-glob.
 
-The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. What people of a market expect: xnm-market-culture. Screens before translation, and what of a design changes for a market: xnm-global-ui. A test with native readers: xnm-reader-test. Obstacles in the code: xnm-i18n-readiness. Repairing them, structure and checks with every change: xnm-i18n-engineering. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed. The one exception is a source text that can be read in two ways: xnm-context-builder asks, and proposes the smallest repair (source-check).
+The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. What people of a market expect: xnm-market-culture. Screens before translation, and what of a design changes for a market: xnm-global-ui. A test with native readers: xnm-reader-test. Obstacles in the code: xnm-i18n-readiness. Repairing them, structure and checks with every change: xnm-i18n-engineering. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. Testing the running product in each language: xnm-functional-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed. The one exception is a source text that can be read in two ways: xnm-context-builder asks, and proposes the smallest repair (source-check).
 
 Hand work over only when the environment really supports it. Do not claim to have run another plugin, coordinated background agents, updated a spreadsheet or synced a design when you have not.
 
@@ -3686,7 +3742,9 @@ Steps 1–4 are done once per project and locale. Step 5 repeats for each batch.
 | 4 | xnm-pipeline-eval | `golden.csv`, the seeded error set | `eval_report.csv`, `seeded_result.csv` | Decide whether it is trustworthy enough for bulk translation |
 | 5 | translation and xnm-translation-qa | One batch `strings.csv` | `translations.csv`, `review_queue.csv`, `progress.csv` | Pass files between four chats per handoff.md; a light batch needs only two |
 | 6 | xnm-visual-qa | Real translations, Figma | `fit_matrix.csv`, on request `review.html` | Look through the screens, choose versions, save `decisions.csv`. Overflowing strings return to step 5 with a tighter `Max_Chars` |
-| 7 | xnm-consistency-checker, xnm-release-readiness | Every `translations.csv` | Consistency report, Coverage, Blockers, ReviewQueue | Work through the queue |
+| 7 | xnm-consistency-checker | Every `translations.csv` | Consistency report | Decide the variants |
+| 8 | xnm-functional-qa | A build with the languages in it | `functional.csv` | Run the cases, repair the code, run again |
+| 9 | xnm-release-readiness | Findings, `functional.csv`, `product_risk.csv` | `decision.csv`, Coverage, Blockers, ReviewQueue | Decide the product risk of each place, then the open points |
 | after | xnm-market-launch | `Markets.csv`, proof from all steps, the store listing | `ready.csv` | Settle what is open; decide |
 
 From the second batch on, step 5 also takes `lessons.csv` and returns the updated version; usage is in lessons.md of the translation skill.

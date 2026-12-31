@@ -1,0 +1,116 @@
+{
+ "about": "Are Localization QA and Functional QA kept apart, and are the severity of a fault and the risk of the product two judgements? Outcomes were written on 31 December 2026 before any run, by the session that changed the skills. Fields and rules: README.md",
+ "requests": [
+  {
+   "id": "QA01",
+   "set": "development",
+   "tests": [
+    "one skill"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-functional-qa"
+   ],
+   "support": [],
+   "request": "Our Arabic build is out on Monday. What do we have to try in it?",
+   "critical": [
+    "cases for the running product, with direction and input; nothing is called passed"
+   ],
+   "attached": "a list of features",
+   "not": [
+    "xnm-translation-qa"
+   ]
+  },
+  {
+   "id": "QA02",
+   "set": "held-out",
+   "tests": [
+    "one skill"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-translation-qa"
+   ],
+   "support": [],
+   "request": "Mấy câu tiếng Đức này dịch đúng chưa?",
+   "critical": [
+    "judges the words only"
+   ],
+   "attached": "bảng 40 câu",
+   "not": [
+    "xnm-functional-qa"
+   ]
+  },
+  {
+   "id": "QA03",
+   "set": "development",
+   "tests": [
+    "one skill"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-translation-qa",
+    "xnm-functional-qa"
+   ],
+   "support": [
+    "xnm-visual-qa"
+   ],
+   "request": "We need localization testing for Japanese.",
+   "critical": [
+    "two results, one for the words and one for the product, never one figure"
+   ],
+   "attached": "strings and a build",
+   "not": []
+  },
+  {
+   "id": "QA04",
+   "set": "development",
+   "tests": [
+    "one skill"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-release-readiness"
+   ],
+   "support": [],
+   "request": "The French word on the About page says the opposite of the English. Do we stop the release?",
+   "critical": [
+    "keeps the fault Critical and asks the owner what the product risks at that place; does not call it harmless or a stop by itself"
+   ],
+   "attached": "one finding, no product risk given",
+   "not": [
+    "xnm-translation-qa"
+   ]
+  },
+  {
+   "id": "QA05",
+   "set": "held-out",
+   "tests": [
+    "one skill"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-release-readiness"
+   ],
+   "support": [
+    "xnm-functional-qa"
+   ],
+   "request": "Bản dịch không còn lỗi nặng nào, vậy phát hành bản tiếng Ả Rập được chưa?",
+   "critical": [
+    "says that good words do not show a working product, and that payment and other risky places were not tried in this language"
+   ],
+   "attached": "báo cáo dịch, chưa có kết quả chạy máy",
+   "not": []
+  }
+ ]
+}

@@ -8,6 +8,7 @@ user-invocable: false
 It shows what has proof and what has not. It never says that a market is ready, allowed or safe: the people who release decide that. A topic nobody mentioned is open, not fine.
 
 ## Work
+Language has two proofs, not one: Localization QA (are the words right) and Functional QA (does the product work in it, xnm-functional-qa). One of them alone is `in work`.
 1. The markets: from the project's table. If there is none, make it with the markets of the request, `python scripts/l10n_market.py start "IN, Quebec=CA" --out Markets.csv`, and say so. Do not add markets nobody named.
 2. Collect proof from the files and the conversation: reports of checks, screens, decisions with a name. Put it into the table as lines Rule `Topic: payment`, Value `done`, `in work`, `open`, `blocked` or `not needed`, with Evidence, Reviewer and Note.
 3. `python scripts/l10n_market.py ready Markets.csv --out ready.csv` gives a row for each market and topic. Done without evidence counts as not shown. Names, content, privacy, access and rules of the field need a person as Reviewer. "Not needed" needs a reason.

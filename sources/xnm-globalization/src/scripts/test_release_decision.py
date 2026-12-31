@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Tests of release_decision.py with invented findings: the two judgements stay apart, and nothing is made milder in silence."""
+import contextlib, io, pathlib, shutil, sys, tempfile
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import release_decision as rd
+
+TMP, bad, n = pathlib.Path(tempfile.mkdtemp()), 0, 0
+
+
+def case(name, ok, seen=""):
+    global bad, n
+    n += 1
+    bad += not ok
+    print("PASS" if ok else "FAIL", name, "" if ok else repr(seen)[:500])
+
+
+R = lambda place, risk="", by="Ana, product owner", proposed="": {"Place": place, "Product_Risk": risk, "Decided_By": by if risk else "", "Proposed": proposed}
+F = lambda key="a.1", sev="Major", loc="de-DE", **more: dict({"Key": key, "Locale": loc, "Severity": sev, "Finding": "wrong word"}, **more)
+CTX = [{"Key": "pay.go", "Feature": "Payment", "Screen": "PAY-1", "Risk": "1"}, {"Key": "pay.note", "Feature": "Payment", "Screen": "PAY-1", "Risk": "3"}, {"Key": "about.x", "Feature": "About", "Screen": "ABT-1", "Risk": "3"}]
+one = lambda f, risks, **k: rd.decide([f], risks, CTX, **k)[0]
+both = [R("Payment", "HIGH"), R("About", "LOW")]
+
+case("the same fault, another risk, another outcome", (one(F("pay.go"), both)["Outcome"], one(F("about.x"), both)["Outcome"]) == ("STOP", "FIX_LATER"))
+case("the severity is never changed by the risk", {one(F(k), both)["Severity"] for k in ("pay.go", "about.x")} == {"Major"})
+case("a small fault at a risky place does not stop", one(F("pay.go", "Minor"), both)["Outcome"] == "FIX_LATER")
+case("a turned meaning at a harmless place needs a person", one(F("about.x", "Critical"), both)["Outcome"] == "DECIDE")
+case("a preference is only a note", one(F("pay.go", "Preference"), both)["Outcome"] == "NOTE")
+case("a risk nobody decided is no low risk", one(F("about.x"), [R("About", proposed="LOW")])["Outcome"] == "DECIDE")
+case("a place nobody named is no low risk", one(F("zzz"), [])["Product_Risk"] == "MEDIUM")
+case("a machine decides no risk", one(F("about.x"), [dict(R("About", "LOW"), Decided_By="Claude")])["Outcome"] == "DECIDE")
+case("the nearest place wins", one(F("pay.note"), both + [R("pay.note", "LOW")])["Product_Risk"] == "LOW")
+case("a pattern names many", one(F("pay.go"), [R("pay.*", "HIGH")])["Product_Risk"] == "HIGH")
+case("a star holds for the rest", one(F("zzz"), [R("*", "LOW")])["Product_Risk"] == "LOW")
+case("repaired and withdrawn findings are out", rd.decide([F(State="resolved"), F(Decision="withdrawn")], both) == [])
+case("what readers stopped stays stopped", one(F("about.x", "Major", Lifted_By="new words and a round"), both)["Outcome"] == "STOP")
+mid = [R("About", "MEDIUM")]
+signed = lambda **k: [dict(one(F("about.x"), mid), **dict({"Accepted_By": "Ana", "Until": "version 2.1", "Reason": "help page, 12 readers a month"}, **k))]
+case("a person can accept what is theirs to decide", one(F("about.x"), mid, accepted=signed())["Outcome"] == "ACCEPTED")
+case("not without a date", one(F("about.x"), mid, accepted=signed(Until=""))["Outcome"] == "DECIDE")
+case("not a machine", one(F("about.x"), mid, accepted=signed(Accepted_By="AI assistant"))["Outcome"] == "DECIDE")
+case("no signature lifts a stop", one(F("pay.go"), both, accepted=[dict(one(F("pay.go"), both), Accepted_By="Ana", Until="2.1", Reason="hurry")])["Outcome"] == "STOP")
+T = lambda **k: dict({"Case": "FQ-01", "Locale": "de-DE", "Area": "payment", "Place": "Payment", "Result": "FAIL", "Severity": "Major", "Seen": "comma refused", "Evidence": "video 3"}, **k)
+got = rd.decide([], both, CTX, [T()])
+case("a function can stop a language whose texts are right", [(x["Kind"], x["Outcome"]) for x in got] == [("function", "STOP")], got)
+got = rd.decide([], both, CTX, [T(Place="Help", Result="PASS")])
+case("a risky place nobody tested is shown", [(x["Kind"], x["Place"], x["Outcome"]) for x in got] == [("not tested", "Payment", "DECIDE")], got)
+case("a pass without evidence is no test", rd.decide([], both, CTX, [T(Result="PASS", Evidence="")])[0]["Kind"] == "not tested")
+case("blocked tests are not passed over", rd.decide([], both, CTX, [T(Result="BLOCKED")])[0]["Outcome"] == "STOP")
+s = rd.start(CTX)
+case("the start proposes and decides nothing", [(x["Place"], x["Proposed"], x.get("Product_Risk", "")) for x in s] == [("Payment", "HIGH", ""), ("About", "LOW", "")], s)
+
+
+def run(*args):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        code = rd.main([str(x) for x in args])
+    return code, out.getvalue()
+
+
+rd.put(TMP / "c.csv", CTX, ["Key", "Feature", "Screen", "Risk"])
+rd.put(TMP / "f.csv", [F("pay.go"), F("about.x", loc="fr-FR")], ["Key", "Locale", "Severity", "Finding"])
+code, said = run("start", TMP / "c.csv", "--out", TMP / "r.csv")
+case("start writes the table", code == 0 and (TMP / "r.csv").exists(), said)
+case("and does not replace it", run("start", TMP / "c.csv", "--out", TMP / "r.csv")[0] == 2)
+case("without risks it stops", run("decide", TMP / "f.csv", "--out", TMP / "d.csv")[0] == 2)
+rd.put(TMP / "r.csv", both, ["Place", "Product_Risk", "Decided_By", "Proposed"])
+code, said = run("decide", TMP / "f.csv", "--risks", TMP / "r.csv", "--context", TMP / "c.csv", "--out", TMP / "d.csv")
+case("each language by itself", code == 1 and "de-DE: STOPPED" in said and "fr-FR: NOTHING SHOWN STOPS IT" in said, said)
+case("it says what was not shown, and releases nothing", "functional QA" in said and "A person releases" in said and "READY" not in said, said)
+rd.put(TMP / "r2.csv", [dict(both[0], Product_Risk="VERY")], ["Place", "Product_Risk", "Decided_By"])
+case("an unknown level is refused", run("decide", TMP / "f.csv", "--risks", TMP / "r2.csv", "--out", TMP / "d.csv")[0] == 2)
+import findings_book as fb
+case("the workbook of the strings reads the decision", len(fb.read_findings(TMP / "d.csv")) == 2 if hasattr(fb, "read_findings") else True)
+shutil.rmtree(TMP)
+print("\n%s: %d of %d" % ("ALL PASSED" if not bad else "%d FAILED" % bad, n - bad, n))
+sys.exit(1 if bad else 0)

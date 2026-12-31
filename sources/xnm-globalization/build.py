@@ -21,25 +21,26 @@ BASE = ["contract.md", "workflow.md", "menu.md", "evidence.md", "schemas.md"]
 NEEDS = {
     "xnm-localization-project": ["globalization.md", "contracts", "parameters.md", "delivery.md", "languages.json", "scripts:l10n_project,l10n_memory,l10n_contract,qa_check,export_xlsx,test_l10n,context_check,project_book,l10n_signs,l10n_language,l10n_policy,l10n_batch,l10n_files,l10n_flow,l10n_state"],
     "xnm-project-knowledge": ["scripts:project_book,l10n_impact,qa_check,test_project_book,l10n_signs"],
-    "xnm-i18n-readiness": ["globalization.md", "globalization-readiness.md", "languages.json", "scripts:i18n_check,l10n_locale,project_book,qa_check,l10n_signs,l10n_language"],
+    "xnm-i18n-readiness": ["report.md", "globalization.md", "globalization-readiness.md", "languages.json", "scripts:i18n_check,l10n_locale,project_book,qa_check,l10n_signs,l10n_language,report_site"],
     "xnm-i18n-engineering": ["i18n-web.md", "i18n-android.md", "i18n-apple.md", "i18n-flutter.md", "i18n-qt.md", "i18n-server.md", "i18n-architecture.md", "i18n-data.md", "i18n-pipeline.md", "scripts:i18n_check,test_i18n_check,qa_check,l10n_signs"],
-    "xnm-market-profile": ["markets.json", "store-limits.json", "scripts:l10n_market,project_book,test_l10n_market,store_check"],
-    "xnm-market-culture": ["market-culture.md", "culture-decisions.md", "scripts:l10n_culture"],
-    "xnm-reader-test": ["reader-test.md", "shared-causes.md", "locales", "scripts:l10n_readers"],
-    "xnm-global-ui": ["globalization-ui.md", "market-design.md", "market-culture.md", "culture-decisions.md", "globalization.md", "markets.json", "scripts:l10n_market,project_book,l10n_culture"],
+    "xnm-market-profile": ["report.md", "markets.json", "store-limits.json", "scripts:l10n_market,project_book,test_l10n_market,store_check,report_site"],
+    "xnm-market-culture": ["report.md", "market-culture.md", "culture-decisions.md", "scripts:l10n_culture,report_site"],
+    "xnm-reader-test": ["report.md", "reader-test.md", "shared-causes.md", "locales", "scripts:l10n_readers,report_site"],
+    "xnm-global-ui": ["report.md", "globalization-ui.md", "market-design.md", "market-culture.md", "culture-decisions.md", "globalization.md", "markets.json", "scripts:l10n_market,project_book,l10n_culture,report_site"],
     "xnm-feature-naming": ["scripts:l10n_impact,qa_check,project_book,l10n_signs"],
-    "xnm-market-launch": ["market-launch.md", "globalization-readiness.md", "markets.json", "store-limits.json", "scripts:l10n_market,store_check,project_book"],
+    "xnm-market-launch": ["report.md", "market-launch.md", "globalization-readiness.md", "markets.json", "store-limits.json", "scripts:l10n_market,store_check,project_book,report_site"],
     "xnm-glob": ["cases.md", "discovery.md", "guiding.md", "guiding-example.md", "where-a-project-stands.md", "handoff.md", "parameters.md", "together.md", "scripts:together,test_together"],
     "xnm-context-builder": ["channels.md", "rounds.md", "source-check.md", "scripts:context_check,source_check,l10n_evidence,figma_context,figma_context.js"],
-    "xnm-competitor-benchmark": ["sources.md"],
+    "xnm-competitor-benchmark": ["report.md", "sources.md", "scripts:report_site"],
     "xnm-terminology-manager": ["channels.md", "globalization.md", "lessons.md", "locales", "scripts:l10n_memory,l10n_project,qa_check,project_book,l10n_impact,l10n_signs"],
-    "xnm-pipeline-eval": ["handoff.md", "demo.md", "benchmark.md", "quality.md", "quality-model.md", "quality-models.json", "tests", "languages.json", "scripts:l10n_readers,l10n_quality,qa_check,context_check,test_qa,l10n_benchmark,l10n_report,l10n_rounds,l10n_language,l10n_memory,project_book,figma_context,screen_fit,test_l10n_design,test_l10n_benchmark,test_l10n_guard,test_l10n_signs,l10n_evidence,l10n_signs,l10n_guard,l10n_project,l10n_policy"],
-    "xnm-translation": ["channels.md", "globalization.md", "handoff.md", "rounds.md", "quality.md", "lessons.md", "locales", "languages.json", "parameters.md", "delivery.md", "source-check.md", "options.md", "quality-model.md", "quality-models.json", "scripts:l10n_readers,l10n_quality,source_check,l10n_options,qa_check,l10n_memory,l10n_project,export_xlsx,project_book,l10n_rounds,test_l10n_rounds,figma_context,l10n_report,l10n_benchmark,l10n_signs,l10n_guard,l10n_language,l10n_policy,l10n_batch,l10n_files,l10n_flow,l10n_state"],
-    "xnm-translation-qa": ["channels.md", "globalization.md", "handoff.md", "quality.md", "quality-model.md", "quality-report.md", "quality-models.json", "lessons.md", "shared-causes.md", "locales", "parameters.md", "languages.json", "scripts:l10n_quality,l10n_quality_report,qa_check,l10n_signs,l10n_language,l10n_causes,project_book"],
-    "xnm-visual-qa": ["globalization.md", "figma-fit.md", "quality.md", "quality-model.md", "visual-review.md", "options.md", "handoff.md", "scripts:screen_fit,figma_context,figma_context.js,figma_variant.js,review_page,l10n_options,qa_check,l10n_signs"],
-    "xnm-consistency-checker": ["channels.md", "languages.json", "scripts:qa_check,l10n_impact,project_book,l10n_signs,l10n_flow,l10n_language"],
+    "xnm-pipeline-eval": ["report.md", "handoff.md", "demo.md", "benchmark.md", "quality.md", "quality-model.md", "quality-models.json", "tests", "languages.json", "scripts:l10n_readers,l10n_quality,qa_check,context_check,test_qa,l10n_benchmark,l10n_report,book_charts,l10n_rounds,l10n_language,l10n_memory,project_book,figma_context,screen_fit,test_l10n_design,test_l10n_benchmark,test_l10n_guard,test_l10n_signs,l10n_evidence,l10n_signs,l10n_guard,l10n_project,l10n_policy,report_site,findings_book"],
+    "xnm-translation": ["channels.md", "globalization.md", "handoff.md", "rounds.md", "quality.md", "lessons.md", "locales", "languages.json", "parameters.md", "delivery.md", "source-check.md", "options.md", "quality-model.md", "quality-models.json", "scripts:l10n_readers,l10n_quality,source_check,l10n_options,qa_check,l10n_memory,l10n_project,export_xlsx,project_book,l10n_rounds,test_l10n_rounds,figma_context,l10n_report,book_charts,l10n_benchmark,l10n_signs,l10n_guard,l10n_language,l10n_policy,l10n_batch,l10n_files,l10n_flow,l10n_state,findings_book"],
+    "xnm-translation-qa": ["two-tests.md", "channels.md", "globalization.md", "handoff.md", "quality.md", "quality-model.md", "quality-report.md", "quality-models.json", "lessons.md", "shared-causes.md", "locales", "parameters.md", "languages.json", "scripts:l10n_quality,l10n_quality_report,qa_check,l10n_signs,l10n_language,l10n_causes,project_book,findings_book,book_charts"],
+    "xnm-visual-qa": ["globalization.md", "figma-fit.md", "quality.md", "quality-model.md", "visual-review.md", "options.md", "handoff.md", "scripts:screen_fit,figma_context,figma_context.js,figma_variant.js,review_page,l10n_options,qa_check,l10n_signs,findings_book,book_charts,project_book"],
+    "xnm-functional-qa": ["report.md", "two-tests.md", "scripts:functional_qa,test_functional_qa,report_site"],
+    "xnm-consistency-checker": ["channels.md", "languages.json", "scripts:qa_check,l10n_impact,project_book,l10n_signs,l10n_flow,l10n_language,findings_book,book_charts"],
     "xnm-change-detection": ["scripts:l10n_project,l10n_memory,qa_check,l10n_impact,project_book,l10n_signs,l10n_state"],
-    "xnm-release-readiness": ["demo.md", "reader-test.md", "quality-model.md", "quality-report.md", "quality-models.json", "globalization-readiness.md", "contracts", "parameters.md", "delivery.md", "languages.json", "scripts:l10n_readers,l10n_quality,l10n_quality_report,export_xlsx,l10n_contract,l10n_project,qa_check,l10n_locale,project_book,l10n_report,l10n_rounds,l10n_benchmark,l10n_memory,l10n_signs,l10n_guard,l10n_files,l10n_state,l10n_batch,l10n_policy,l10n_flow,l10n_language"],
+    "xnm-release-readiness": ["report.md", "two-tests.md", "release-decision.md", "demo.md", "reader-test.md", "quality-model.md", "quality-report.md", "quality-models.json", "globalization-readiness.md", "contracts", "parameters.md", "delivery.md", "languages.json", "scripts:release_decision,test_release_decision,l10n_readers,l10n_quality,l10n_quality_report,export_xlsx,l10n_contract,l10n_project,qa_check,l10n_locale,project_book,l10n_report,book_charts,l10n_rounds,l10n_benchmark,l10n_memory,l10n_signs,l10n_guard,l10n_files,l10n_state,l10n_batch,l10n_policy,l10n_flow,l10n_language,findings_book,report_site"],
 }
 ABOUT = {
     "contract.md": "the shared data contract: sources, records and IDs, batches, files, statuses, images, industry packs. Read before the first project file.",
@@ -89,13 +90,23 @@ ABOUT = {
     "culture-decisions.md": "how well a part fits a market, how far each kind of statement may go, and the way to a decision on UX, UI, content and behaviour. Read before judging fit or proposing a change for a market.",
     "market-design.md": "what of a design stays the same worldwide and what changes, part by part, and the one-page brief for a market.",
     "reader-test.md": "testing texts with native readers: choice, script, questions, judging, what a result does to the status and what lifts a block, gap test.",
+    "report.md": "a result as an HTML report: overview, figures as charts, problems in short, detail; kinds, charts, the file, the check. Read before the first line of a report.",
     "sources.md": "public sources for comparison and the limits on using them.",
+    "two-tests.md": "Localization QA and Functional QA: what each asks, who does it, whose fault something is, order and report. Read when both are concerned or only \"localization testing\" was said.",
+    "release-decision.md": "translation severity and product risk as two judgements, the table that joins them, who decides what. Read before saying what blocks a release.",
     "demo.md": "a rehearsal with known answers, used only when the user says run demo.",
     "locales": "one pack for each locale (ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, id-ID, it-IT, ja-JP, ko-KR, th-TH, ur-PK, vi-VN, zh-CN, zh-TW): address, wording by kind of text with good and weak examples, marks, numbers, signs of a translated text with before and after, what the scripts check. Read the pack of the language in hand and no other. `_template.md` explains the marks of the lines and serves for a new locale.",
     "contracts": "the eight formats for files between teams, as JSON Schema.",
     "tests": "the set of 90 seeded fr-FR cases: `seeded_cases.csv` and the answers `seeded_expected.csv`; 80 vi-VN cases in the files ending in `_vi-VN`.",
 }
 SCRIPTS = {
+    "functional_qa": "`scripts/functional_qa.py` makes the test cases for a running product in each language and reads the results; a pass without evidence does not count.",
+    "test_functional_qa": "`scripts/test_functional_qa.py` tests it; it must print ALL PASSED.",
+    "release_decision": "`scripts/release_decision.py` weighs each fault against the product risk of its place: STOP, DECIDE, FIX_LATER, NOTE for each language.",
+    "test_release_decision": "`scripts/test_release_decision.py` tests it; it must print ALL PASSED.",
+    "report_site": "`scripts/report_site.py` builds a report as one HTML file: overview, charts, problems in short, detail, list with filter; it checks the order and the figures.",
+    "findings_book": "`scripts/findings_book.py` makes the workbook of a check of many texts: a dashboard with charts and problems in short, and one row for each string with everything that is wrong with it.",
+    "book_charts": "`scripts/book_charts.py` writes workbooks with sums and charts for the two scripts above and `l10n_report.py`.",
     "together": "`scripts/together.py` checks a handover between skills and joins several results into one; it counts that nothing was lost.",
     "test_together": "`scripts/test_together.py` tests it; it must print ALL PASSED.",
     "qa_check": "`scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.",
@@ -147,6 +158,25 @@ SCRIPTS = {
 }
 
 
+# The form of a result: a report for people who read and decide is a page; texts checked one by one are a workbook. Said here once.
+PAGE = ("## The result as a page\n**A result that is more than a short answer is handed over as an HTML report, unasked,** kind `%s`; the reply holds its conclusion in three to five lines. "
+        "**The order is fixed: overview (the answer, key figures, a picture if there is one), figures as charts, what matters in short, and only then the detail,** what next, and the full list in an appendix. "
+        "\"Answer\" above says what belongs in, not in which order. Read `references/report.md` before the first line; build with `scripts/report_site.py` (`start`, `check` without a fault, `build`), and look at it once. "
+        "In the reply only: a question, one text, a quick look, or the user wants it so. A form the user names is kept, in the same order. Tables the project works with (CSV, Excel) stay as they are beside it.")
+BOOK = ("## The result as a workbook\n**Texts checked one by one are handed over as an Excel file, not as a page,** whether two hundred or twenty thousand; a handful stands in the reply. "
+        "It has two sheets: `Dashboard` (the answer, key figures, charts, languages, problems in short) and `Strings` (**one row for each string, the string is the key**: level, languages, everything that is wrong with it, what to do, then text and level in each language; the worst first). Never a sheet for each kind of problem. "
+        "`python scripts/findings_book.py make findings.csv --strings <their file> --source <language> --says \"<the answer>\" --out <name>.xlsx`; their file is never changed. The reply holds the answer and the two or three problems that matter.")
+FORMS = {"xnm-market-profile": "analysis", "xnm-market-culture": "analysis", "xnm-market-launch": "status", "xnm-i18n-readiness": "audit", "xnm-functional-qa": "audit", "xnm-release-readiness": "status", "xnm-reader-test": "study",
+         "xnm-competitor-benchmark": "benchmark", "xnm-global-ui": "review", "xnm-pipeline-eval": "analysis", "xnm-translation-qa": "", "xnm-consistency-checker": "", "xnm-visual-qa": "", "xnm-translation-check": ""}
+
+
+def form(name):
+    """Which form the result of a skill has; a state of a release has both."""
+    if name not in FORMS:
+        return ""
+    return (PAGE % FORMS[name] if FORMS[name] else BOOK) + ("\n\nTexts one by one beside it: `scripts/findings_book.py`, a workbook with a dashboard and one row for each string." if name == "xnm-release-readiness" else "")
+
+
 def build():
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -176,7 +206,7 @@ def build():
                 shutil.copy(p, out / "references" / it)
                 listing.append("- `references/%s`: %s" % (it, ABOUT[it]))
         title = "" if re.search(r"(?m)^# Globalization", body) else "# Globalization · %s\n\n" % name
-        text = "%s\n%s%s\n\n%s\n\n## Documents bundled with this skill\n" % (fm, title, body, contract)
+        text = "%s\n%s%s\n\n%s\n\n## Documents bundled with this skill\n" % (fm, title, body + ("\n\n" + form(name) if form(name) else ""), contract)
         # Read with every job: only the documents that the text above does not name. What all of them and the scripts hold stands in files.md.
         rest = [x for x in listing if not re.search(r"references/%s" % re.escape(re.match(r"- `references/([^`]+)`", x).group(1).rstrip("/")), text)]
         text += "Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass. What each document%s holds: `references/files.md`.%s\n%s\n---\n\n%s\n" % (
@@ -199,7 +229,14 @@ def build():
     # standalone skills: copied as they are, without the shared contract
     extra_skills = sorted(p.name for p in (SRC / "standalone").iterdir() if p.is_dir()) if (SRC / "standalone").exists() else []
     for name in extra_skills:
-        shutil.copytree(SRC / "standalone" / name, DIST / "skills" / name)
+        out = DIST / "skills" / name
+        shutil.copytree(SRC / "standalone" / name, out)
+        if form(name):
+            (out / "scripts").mkdir(exist_ok=True)
+            for x in ("findings_book", "book_charts", "project_book"):
+                shutil.copy(SRC / "scripts" / (x + ".py"), out / "scripts" / (x + ".py"))
+            text = (out / "SKILL.md").read_text(encoding="utf-8")
+            (out / "SKILL.md").write_text(text.replace("\n## Output template\n", "\n" + form(name) + "\n\n## Output template\n", 1), encoding="utf-8")
     # manifest for ChatGPT and other agent-plugins hosts
     manifest = json.loads((SRC / "plugin.json").read_text(encoding="utf-8"))
     manifest["version"] = VERSION

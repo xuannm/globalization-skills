@@ -1,10 +1,12 @@
 # Evidence, risk levels and statuses
 
 ## Evidence and decisions
-Every error has an ID, version, locale, channel, the wrong phrase, evidence, consequence, severity, fix, owner and recheck step. Critical if it can lead to a dangerous action, Major for wrong meaning, function or mandatory condition, Minor for a presentation error that does not change meaning, Suggestion for a wording choice. Never average scores to pass over an error.
+Every error has an ID, version, locale, channel, the wrong phrase, evidence, consequence, severity, fix, owner and recheck step. **Severity says how wrong the text is, not how bad that is for the product:** Critical if it says something else than the source (turned round, another action, object, number or condition), Major if part of the meaning is lost, or it misleads or is not understood, Minor for a presentation error that does not change meaning, Suggestion for a wording choice. Never average scores to pass over an error.
 BLOCKED on a Critical/Major error, also one that nobody has confirmed yet, a conflict of meaning, a serious variable error, a mandatory violation, or a text of Risk 1 that one reader read as `WRONG` in a reader test, for the language and the words that were tested; it holds against an earlier `APPROVED` (rules: reader-test.md of xnm-reader-test and xnm-release-readiness). NOT_CHECKED when a check is missing. PENDING_REVIEW while waiting for a reviewer. CHECKED applies only to a check that has evidence. APPROVED is only ever copied from a human approval with matching scope and version. Track UX, language, function, visual or audio, runtime and release separately. The AI does not approve. After a fix, recheck the related positions.
 
 ## Risk level of each string
+This is the **care level**: how carefully a text is made and checked. It is neither the severity of a fault nor the product risk on which a release is decided (release-decision.md of xnm-release-readiness).
+
 Assigned when Context is built, from the spec and the position, not from sentence length. The risk level decides which steps a string must pass, so that effort goes where a wrong meaning has consequences.
 
 | Risk | Kind of string | Required |

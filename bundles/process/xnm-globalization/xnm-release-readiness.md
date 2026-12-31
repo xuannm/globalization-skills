@@ -1,6 +1,6 @@
 # xnm-release-readiness
 
-> Report where a translation project stands before release. Use for 'are we ready', 'what is blocking', 'show the history of this ID', or 'run demo'. It reports and never authorizes a release; it does not translate or fix anything (xnm-translation). Whether the product itself can take another language: xnm-i18n-readiness. What is left before a market opens: xnm-market-launch.
+> Report where a translation project stands before release. Use for 'are we ready', 'what is blocking', 'is this error bad enough to stop the release', 'show the history of this ID', or 'run demo'. It reports and never authorizes a release; it does not translate or fix anything (xnm-translation). Whether the product itself can take another language: xnm-i18n-readiness. Testing the running product: xnm-functional-qa. What is left before a market opens: xnm-market-launch.
 
 *How to use this file with any AI assistant: upload or paste it, then say what you want done. The assistant should treat everything below as its working instructions for the task. Where the text refers to a file such as `references/x.md` or `scripts/y.py`, that file is included further down in this document.*
 
@@ -15,6 +15,15 @@
 - When tracing an ID, show the source, node, version, candidates, checks, errors, fixes and approvals.
 - Do not start a retranslation when only a report is asked for.
 
+## Two judgements, one decision
+**Translation severity** says how wrong a text is; the check of the language gives it. **Product risk** says what happens at that place if something is wrong; the owner of the product gives it. Never work one out from the other: a Critical fault on a harmless page and a Minor one beside the payment button are both real. Read `references/release-decision.md` before saying what blocks, then:
+1. `python scripts/release_decision.py start context.csv --out product_risk.csv`; propose, let the owner decide.
+2. `... decide findings.csv --risks product_risk.csv --context context.csv --functional functional.csv --out decision.csv` gives STOP, DECIDE, FIX_LATER or NOTE for each fault and each language.
+3. Show both beside each other: a heat map of severity by product risk, the STOPs, then who has to decide what by when.
+
+No product risk decided: say so first. Every open Critical or Major is then held, and the next step is the table for the owner.
+**Localization QA and Functional QA** are two lines for each language (`references/two-tests.md`). Good words are no working product; a language nobody ran is not shown to work.
+
 ## How to count
 
 - Take the source inventory as the denominator.
@@ -22,7 +31,7 @@
 - Choose exactly one overall status per item in the priority order of references/evidence.md: OUT_OF_SCOPE with a reason, BLOCKED, STALE, NOT_CHECKED, PENDING_REVIEW, CHECKED, AI_CHECKED, APPROVED with evidence.
 - A row whose `Target_Status` is `CHECKED` (a check ran in the same session as translation) is counted as `CHECKED`; it is never raised to `AI_CHECKED`.
 - Review old translations, missing locales, functional errors, visual/audio, variables, terminology and rechecks.
-- An unresolved Critical/Major blocks.
+- An unresolved Critical or Major keeps the **text** `BLOCKED`. Whether it keeps the **language** from going out is the table above; nobody calls the text checked because of it.
 - **Reader tests.** If the project has a `reader_test.csv`, run `python scripts/l10n_readers.py gate reader_test.csv translations.csv --context context.csv --out gate` before counting, and count from the tables it writes. One `WRONG` on a text of Risk 1 is `BLOCKED`, over an earlier `APPROVED`, until new words have passed a later round; new words not yet read are `PENDING_REVIEW` (references/reader-test.md, "From the result to the status"). Run it again before each release: a check that passes later does not lift what a reader stopped. With `l10n_state.py`, hand in `gate/checks.csv` with `checked`, last.
 - A text of Risk 1 that no reader has read blocks nothing. State the number.
 - **Quality score.** If the project has a `quality-model.json`, `scripts/l10n_quality.py score` gives one line for each language and scope (references/quality-model.md). Show gate and result side by side. A score opens no gate; a `FAIL` is a finding about the delivery for the person who decides, `UNDECIDED` waits for findings to be confirmed or withdrawn. An unconfirmed Critical or Major blocks like a confirmed one.
@@ -31,8 +40,8 @@
 
 ## Output
 
-Output Coverage, Blockers, ReviewQueue, ChangeLog and Approvals, and summarize the decisions that need a person. Do not conclude that anything is safe or legally compliant.
-When reporting on a whole project, merge Coverage, Blockers, ReviewQueue, Quality, Approvals, ChangeLog and the Translations tables of every batch into one workbook with `scripts/export_xlsx.py`, one sheet per table, plus a first sheet `Summary` giving counts by status, locale and risk level. Use Python to merge and count; do not copy by hand.
+Output Coverage, the decision table, Blockers, ReviewQueue, ChangeLog and Approvals, and summarize the decisions that need a person. Do not conclude that anything is safe or legally compliant.
+When reporting on a whole project, merge Coverage, Blockers, ReviewQueue, Quality, Approvals, ChangeLog and the Translations tables of every batch into one workbook with `scripts/export_xlsx.py`: first `Summary` with counts by status, locale and risk level, then the tables. What is wrong with single strings is not spread over them: it stands in the workbook of `scripts/findings_book.py`, one row for each string. Use Python to merge and count; do not copy by hand.
 
 ## Files for developers
 `python scripts/l10n_files.py package <their file> translations.csv --locales all --project P --out delivery --statuses APPROVED` writes one file for each language with a report of what is missing, blocked or broken. Never write blocked or unchecked texts in silence. With a record: `scripts/l10n_state.py release state.db --locale de-DE`. Forms and limits: references/delivery.md.
@@ -45,7 +54,7 @@ When reporting on a whole project, merge Coverage, Blockers, ReviewQueue, Qualit
 ## By market
 A market is ready in parts: language, terms, formats, culture, look, technology, field. Table with evidence for each: `scripts/l10n_locale.py matrix`, references/globalization-readiness.md. What nobody showed is "not shown", never "done".
 
-For people who decide, from closed runs: `scripts/l10n_report.py make` writes results, faults, comparison, readiness and terms as five workbooks. A language is READY only if all gates of the chosen level are passed; a gate nobody went through says `NOT_RUN`. With `--readers reader_test.csv` a text a reader stopped makes its language NOT READY at every level.
+For people who decide, from closed runs: `scripts/l10n_report.py make` writes results, faults, comparison, readiness and terms as five workbooks. A language is READY only if all gates of the chosen level are passed; a gate nobody went through says `NOT_RUN`. With `--decision decision.csv` a text that is `BLOCKED` no longer holds its language if the product risk lets it go out or a named person accepted it, and a STOP holds it at every level. With `--readers reader_test.csv` a text a reader stopped makes its language NOT READY at every level.
 
 ## What to state separately
 
@@ -53,6 +62,11 @@ For people who decide, from closed runs: `scripts/l10n_report.py make` writes re
 - State separately the number of Risk 1 strings that are only `AI_CHECKED`, the number of rows with `Isolation = SAME_SESSION`, and whether the project has run xnm-competitor-benchmark and xnm-pipeline-eval, with the latest measurement if any.
 - This is information for the person with authority to decide; the skill does not decide for them.
 - Table columns are in references/schemas.md.
+
+## The result as a page
+**A result that is more than a short answer is handed over as an HTML report, unasked,** kind `status`; the reply holds its conclusion in three to five lines. **The order is fixed: overview (the answer, key figures, a picture if there is one), figures as charts, what matters in short, and only then the detail,** what next, and the full list in an appendix. "Answer" above says what belongs in, not in which order. Read `references/report.md` before the first line; build with `scripts/report_site.py` (`start`, `check` without a fault, `build`), and look at it once. In the reply only: a question, one text, a quick look, or the user wants it so. A form the user names is kept, in the same order. Tables the project works with (CSV, Excel) stay as they are beside it.
+
+Texts one by one beside it: `scripts/findings_book.py`, a workbook with a dashboard and one row for each string.
 
 ## Ground rules
 - **Conclusion first**, briefly, in the user's language: the result, its evidence, what has to be decided and by whom. Who decides gets state, risk and choice; a translator the text, its fault and the reason; a developer keys, values and files. The reader changes order, length and words, never a finding or its severity. No empty parts, no account of the work; what was not checked stays in.
@@ -1156,10 +1170,12 @@ When the user says "run demo", use only these cases; do not read project data an
 # Evidence, risk levels and statuses
 
 ## Evidence and decisions
-Every error has an ID, version, locale, channel, the wrong phrase, evidence, consequence, severity, fix, owner and recheck step. Critical if it can lead to a dangerous action, Major for wrong meaning, function or mandatory condition, Minor for a presentation error that does not change meaning, Suggestion for a wording choice. Never average scores to pass over an error.
+Every error has an ID, version, locale, channel, the wrong phrase, evidence, consequence, severity, fix, owner and recheck step. **Severity says how wrong the text is, not how bad that is for the product:** Critical if it says something else than the source (turned round, another action, object, number or condition), Major if part of the meaning is lost, or it misleads or is not understood, Minor for a presentation error that does not change meaning, Suggestion for a wording choice. Never average scores to pass over an error.
 BLOCKED on a Critical/Major error, also one that nobody has confirmed yet, a conflict of meaning, a serious variable error, a mandatory violation, or a text of Risk 1 that one reader read as `WRONG` in a reader test, for the language and the words that were tested; it holds against an earlier `APPROVED` (rules: reader-test.md of xnm-reader-test and xnm-release-readiness). NOT_CHECKED when a check is missing. PENDING_REVIEW while waiting for a reviewer. CHECKED applies only to a check that has evidence. APPROVED is only ever copied from a human approval with matching scope and version. Track UX, language, function, visual or audio, runtime and release separately. The AI does not approve. After a fix, recheck the related positions.
 
 ## Risk level of each string
+This is the **care level**: how carefully a text is made and checked. It is neither the severity of a fault nor the product risk on which a release is decided (release-decision.md of xnm-release-readiness).
+
 Assigned when Context is built, from the spec and the position, not from sentence length. The risk level decides which steps a string must pass, so that effort goes where a wrong meaning has consequences.
 
 | Risk | Kind of string | Required |
@@ -1208,6 +1224,9 @@ Look up the line you need.
 - `references/menu.md`: the list of functions with example prompts. Read when asked how to use this.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: column names of every table. Search it for the table in hand; do not read it whole.
+- `references/report.md`: a result as an HTML report: overview, figures as charts, problems in short, detail; kinds, charts, the file, the check. Read before the first line of a report.
+- `references/two-tests.md`: Localization QA and Functional QA: what each asks, who does it, whose fault something is, order and report. Read when both are concerned or only "localization testing" was said.
+- `references/release-decision.md`: translation severity and product risk as two judgements, the table that joins them, who decides what. Read before saying what blocks a release.
 - `references/demo.md`: a rehearsal with known answers, used only when the user says run demo.
 - `references/reader-test.md`: testing texts with native readers: choice, script, questions, judging, what a result does to the status and what lifts a block, gap test.
 - `references/quality-model.md`: the quality model of a project: weights, points, limits, scopes by kind of text and language, sample, score, contested findings. Read before setting one up or scoring.
@@ -1220,6 +1239,7 @@ Look up the line you need.
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
 
 ## Scripts
+- `scripts/release_decision.py` weighs each fault against the product risk of its place: STOP, DECIDE, FIX_LATER, NOTE for each language.
 - `scripts/l10n_readers.py` turns the results of a reader test into statuses, blockers and what lifts them.
 - `scripts/l10n_quality.py` keeps the quality model of a project, draws the sample, and scores a delivery by language and scope.
 - `scripts/l10n_quality_report.py` writes a short HTML report: where to repair first, languages, kinds, change since the last version, source, faults that came back.
@@ -1230,6 +1250,7 @@ Look up the line you need.
 - `scripts/l10n_locale.py` prepares a language profile from CLDR data (package babel, if installed), samples to try, and the readiness table.
 - `scripts/project_book.py` reads the project's own Excel, CSV and JSON files with any column names, makes templates, finds contradictions, and writes single cells back safely.
 - `scripts/l10n_report.py` writes five workbooks for people who decide, with sums and charts.
+- `scripts/book_charts.py` writes workbooks with sums and charts for the two scripts above and `l10n_report.py`.
 - `scripts/l10n_rounds.py` leads a batch through separate sessions: folders with only what each role may see, repair, second check, record.
 - `scripts/l10n_benchmark.py` compares translations of different origin without names and counts with intervals.
 - `scripts/l10n_memory.py` finds earlier translations and says what each still needs.
@@ -1241,6 +1262,8 @@ Look up the line you need.
 - `scripts/l10n_policy.py` says which texts and parts stay as they are, and finds contradictions between policy, glossary and earlier translations.
 - `scripts/l10n_flow.py` compares texts that belong together: command and state, start and stop, short and long, display and voice.
 - `scripts/l10n_language.py` shows what holds for a language and lists places that break a rule or sound translated.
+- `scripts/findings_book.py` makes the workbook of a check of many texts: a dashboard with charts and problems in short, and one row for each string with everything that is wrong with it.
+- `scripts/report_site.py` builds a report as one HTML file: overview, charts, problems in short, detail, list with filter; it checks the order and the figures.
 
 ---
 
@@ -2739,12 +2762,14 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Only what changed: Translate the new and changed strings, keep what is approved.
 - Two versions: Have two independent translations made and compared.
 - Check: Compare this translation with its source and explain each problem.
+- Running product: Test cases for our Arabic and German build. Here are the results, what fails and whose fault is it?
 - Design: Which translations do not fit on this frame?
 - See it: Show me every screen in all languages side by side, with the doubtful places marked.
 - Choose: Give me two or three versions of this title, with what each really says.
 - Consistency: Compare a feature across device display, app, web and voice.
 - Trust: Run the seeded error set and report the catch rate.
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
+- Stop or go: Does this error stop the release, or can it wait for the next version?
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
 Detailed guidance ships for ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, id-ID, it-IT, ja-JP, ko-KR, th-TH, ur-PK, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
 
@@ -3136,6 +3161,152 @@ Take the questions from the end of the locale pack ("Ask a native speaker") and 
 
 ---
 
+## File: `references/release-decision.md`
+
+# From faults to a decision: two judgements, kept apart
+
+| | Translation severity | Product risk |
+|---|---|---|
+| Asks | How far is this text from what it should say? | What happens to people and to the business if something is wrong **here**? |
+| Looks at | the words, beside source and context | the place: what is done there, how many, can it be undone |
+| Judged by | who checks the language | the owner of the product, with safety, law or support where it touches them |
+| Values | Critical, Major, Minor, Preference | HIGH, MEDIUM, LOW |
+| Is there without the other | yes: a turned sentence on a page about the company | yes: a payment nobody has tested, with perfect words |
+
+Calling a fault Critical because the page is important, or a page harmless because the mistake is small, loses one of the two. A turned negation is Critical on the help page and in the warning. A missing comma is Minor in both. What differs is what follows from it.
+
+The care level of a string (`Risk` 1, 2, 3 in the context) says how carefully a text is made and checked. It is a good first guess for the product risk and no decision about it.
+
+## Product risk of a place
+A place is a feature, a screen or, where one text stands out, that text.
+| | HIGH | MEDIUM | LOW |
+|---|---|---|---|
+| If it goes wrong | harm to health, money, rights or data; a main task cannot be done | trouble, a call to support, a detour | nobody acts on it |
+| Can it be undone | no, or only with help | yes, with effort | nothing to undo |
+| Who meets it | read together with the two above: many people raise MEDIUM to HIGH, few people never lower a HIGH | | |
+
+One line with the consequence stands behind every value, and a name. What nobody has decided counts as at least MEDIUM: silence is no permission.
+
+## The table
+| Severity | Product risk HIGH | MEDIUM | LOW |
+|---|---|---|---|
+| **Critical** | STOP | STOP | DECIDE |
+| **Major** | STOP | DECIDE | FIX_LATER |
+| **Minor** | FIX_LATER, first | FIX_LATER | FIX_LATER |
+| **Preference** | NOTE | NOTE | NOTE |
+
+- **STOP:** repair and check again, switch the language or the function off for this release, or let the owner decide the risk anew with a reason. A signature under a STOP lifts nothing.
+- **DECIDE:** a named person accepts it with a reason and a date by which it is repaired, or it is repaired. Then it says ACCEPTED.
+- **FIX_LATER:** goes out, stands in the list of the next version.
+- The table is a start. A project may make it stricter; making it milder is a decision with a name.
+
+Functional QA uses the same table; severity is there how far the task is from being done: Critical, it cannot be done or stores something wrong; Major, only with a detour or help; Minor, seen without effect. Three things come from outside the table: what readers misread and stopped is STOP until new words passed a new round; a HIGH place without a test in this language is DECIDE although no fault is known; a rule of a field or a law is decided by its people and not here.
+
+**The status of the text is not touched.** A text with an open Critical or Major stays `BLOCKED` and is never called checked, also when a person lets the version go out with it.
+
+## Work
+1. `python scripts/release_decision.py start context.csv --out product_risk.csv` lists the places with a proposal. The owner fills in `Product_Risk`, `Consequence`, `Decided_By`. Never fill these in yourself; propose, with the reason.
+2. `python scripts/release_decision.py decide findings.csv --risks product_risk.csv --context context.csv --functional functional.csv --out decision.csv`. For the next round `--accepted` takes the last decision along.
+3. Show both judgements side by side: a heat map of severity by product risk with the number of open faults in each cell, then the STOPs, then what somebody has to decide.
+
+| Weak | Strong |
+|---|---|
+| "2 Critical errors, not ready" | "de-DE stopped by one of 14 faults: 'Storno' for refund in Payment. Major, product risk HIGH (money, cannot be undone; decided by the product owner). The Critical one stands on 'About us', risk LOW: Ana decides by Friday" |
+| "Payment is Risk 1, so the comma is Critical" | "Minor at a place of HIGH risk: goes out, first in the next version" |
+| "No Critical, no Major: ready" | "No open fault in the texts. Payment was not run in ar-SA: DECIDE" |
+
+---
+
+## File: `references/report.md`
+
+# A report as a website
+
+For whatever people read by themselves and decide on: a review, an audit, results of a study, a comparison, an analysis, a plan, the state of a project. It looks like a website: logo at the top left, title, **language switch at the top right** (the language of the reader, then English) and light or dark beside it, as icons, **menu on the left**, one section at a time, top bar and footer that stay in place and carry a light tone of their own. The footer names author, version, created and changed. One file, nothing from the network.
+
+```
+python scripts/report_site.py kinds                                         the kinds and their order
+python scripts/report_site.py start my-report --kind audit --lang vi,en     the empty order; what is to be written says TODO
+python scripts/report_site.py check my-report/report.json
+python scripts/report_site.py build my-report/report.json --one-file report.html
+```
+No place to run Python: the same order and frame in one HTML file by hand. No file can be handed over at all: the same order in the reply.
+
+## The order, always
+A reader who stops after any section has understood as much as the time allowed. **Never a row of findings first.**
+
+| | Section | Holds |
+|---|---|---|
+| 1 | **Overview** | The answer as one sentence, three to five key figures, one large picture |
+| 2 | **Figures** | Two to five charts, each with a sentence as its title: where, how serious, what about, against what |
+| 3 | **Problems in short** | Three to seven problems that lie behind the findings, the heaviest first: whom it hits, how many findings, the way to the detail. Then what to do first |
+| 4 | **Detail** | One section for each larger problem: before and after, or the place marked, evidence, change |
+| 5 | **What next** | What has to be decided, our advice, who, by when |
+| 6 | **Appendix** | All findings with level, place and search; how it was done; what could not be judged |
+
+`kinds` prints how a study, a comparison and a plan differ. A small job has fewer sections, in the same order: one problem needs no list of problems.
+
+## Charts
+**Say in the title what the chart shows** ("Half of the problems stand on the pause page"), not its subject ("Problems by page").
+
+| To show | Kind |
+|---|---|
+| Amounts beside each other, with an aim or an interval | `bars`, `goal`, `low` and `high` |
+| Parts of several wholes, such as level by screen | `stack` |
+| Parts of one whole | `share` |
+| A course over time, up to six lines | `line` |
+| Many against many: product by criterion | `heat`; a gap is a word such as "not seen", never 0 |
+| Then and now | `change` |
+| Who managed what, few people | `outcomes`: a mark for each person, no percentages |
+| Effect against effort | `priority` |
+
+- Figures about findings are **counted by the script** (`"from": "findings"`, `by` = `area`, `theme` or `level`); type none of them, also not in a sentence before you have looked at the built page.
+- One axis from zero. No second axis, no pie with many slices, no three dimensions. A colour keeps its meaning through the report. Every chart has a source, and a table behind it.
+- Nothing to count (four talks, one idea): no invented figures; `"no_figures": "why"`, and the problems follow the overview.
+
+## report.json
+| Key | Meaning |
+|---|---|
+| `about` | The kind. `review`: the check asks for a screen before and after |
+| `title`, `purpose`, `status` | Name of the paper; who reads it and what they decide afterwards; draft, invented, confidential |
+| `languages`, `labels` | Codes, the reader's language first: `["vi", "en"]`; words of the frame for each: `{"vi": {"author": "..."}}`. `check` lists what is missing |
+| `author`, `version`, `created`, `changed` | Stand in the footer. Ask for the author once; never invent a name |
+| `findings` | The one list of everything found: `id`, `level` (`critical`, `major`, `minor`, `best`), `title`, `area`, `theme`, `where`, `problem`, `evidence`, `effect`, `fix`, `confidence`, `code`, and `file` with `marks` |
+| `sections` | `id` (address), `title` (a sentence that says the point), `menu` (short), `lead`, `group` (heading in the menu), `appendix`, `blocks` |
+
+A text is a string, or one for each language. Other kinds of `blocks`:
+
+| Kind | Holds |
+|---|---|
+| `stats` | `items`: `value`, `label`, `unit`, `note`; or `"from": "findings"` |
+| `charts` | `items`: charts side by side; `"wide": true` takes the whole width |
+| `issues` | `items`: `title`, `text`, `findings` (ids behind it), `section` (its detail) |
+| `findings` | The full list; `only`: some ids |
+| `picture`, `compare`, `flow` | `file`, `caption`, `marks`, `points`; `before` and `after`; `items` in order |
+| `facts` | `items`: `title`, `text`, `points`; for a plan or a method |
+| `cards`, `quote`, `decisions` | `title`, `text`, `file`; `text`, `who`, `source`; `what`, `advice`, `who`, `by` |
+| `table`, `text`, `note` | `head`, `rows`, for the appendix, with stripes, sorting and a search from nine rows on; paragraphs |
+
+Rows: `bars` `{"label", "value"}`, with `mark` for the one that matters; `stack` and `heat` `{"label", "values"}` with `series`; `line` `{"label", "value"}` or `values`; `change` `{"label", "before", "after"}`; `outcomes` `{"label", "results": ["done", "helped", "failed"]}`; `priority` `{"label", "effect", "effort"}` with low, middle, high. `marks` are places on a picture as shares: `{"x": 0.1, "y": 0.2, "w": 0.3, "h": 0.1}`.
+
+`brand.json` beside it: `name`, `logo` and `logo_on_band` (for dark ground), `colours` (`accent`, `ink`, `paper`), `font`, `font_head` (titles), `copyright`. No logo: a **mark from the initials of the author**. It stands for the paper; no company logo is ever invented or taken from the web.
+
+## What the check says
+| Code | |
+|---|---|
+| RPT-01, 02, 03 | Purpose; author, version, created, logo, colours that can be read; one address for each section |
+| RPT-04, 05, 06 | Something to see in the overview and most sections; tables in the appendix; pictures are there and have words |
+| RPT-07, 08, 09 | Short titles, every text in every language; figures and quotes with a source; no "(findings 6, 10)" to look up |
+| RPT-10 | Nothing says TODO any more |
+| RPT-11 | Overview, figures, problems in short, then the detail |
+| RPT-12 | Every finding has place, evidence and change; every critical or major one stands behind a problem in short |
+
+It does not know whether a statement is true, or a chart title fits its bars. Look at each section in a wide and a small window, and read the titles alone, one after the other: they must tell the story.
+
+## What stays another file
+Texts checked string by string, trackers, forms to fill in, data: a workbook. Designs: the design file. Requirements and test specifications: the document the project uses. Slides, Word, PDF or Figma when somebody asks for them: the same order.
+
+---
+
 ## File: `references/schemas.md`
 
 # Table columns
@@ -3154,7 +3325,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 | Auditing an existing translation | SemanticDiff, FormatChecks, Findings, Sample, Quality, Read, Faults, Retest, Coverage |
 | Design | Delta, FitMatrix |
 | Markets, readers, shared causes | Culture, MarketDesign, ReaderTest, Causes |
-| Consistency, change, release | Consistency, Diff, Impact, Blockers, Approvals, ChangeLog |
+| Consistency, change, release | Consistency, Diff, Impact, Blockers, Approvals, Functional, ProductRisk, ReleaseDecision, ChangeLog |
 | Measuring the pipeline | Pairs, EvalReport, SeededResult |
 | Between teams | files between teams |
 
@@ -3225,6 +3396,9 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **Impact**: `Key, Locale, Channel, ChangeClass, Action, Reason`
 - **Blockers**: `Key, Locale, Channel, Severity, Reason, Owner, Return_To, Target_Revision, Kind, Lifted_By` (the last three are filled for a text stopped by readers)
 - **Approvals**: `Key, Locale, Target_Revision, Approval_Level, Approved_By, Role, Date, Evidence`
+- **Functional** (`scripts/functional_qa.py` of xnm-functional-qa): `Case, Locale, Area, Place, Do, Expected, Build, Device, Tester, Date, Result, Severity, Seen, Evidence, Goes_To` (`Result`: `PASS, FAIL, BLOCKED, NOT_RUN, NOT_NEEDED`; `Goes_To`: `code, content, translation, design, service`)
+- **ProductRisk**: `Place, Texts, Proposed, Product_Risk, Consequence, Reach, Can_Be_Undone, Decided_By` (`Place`: a key, a screen, a feature, a pattern such as `pay.*`, or `*`; `Product_Risk`: `HIGH, MEDIUM, LOW`, by a person)
+- **ReleaseDecision** (written by `scripts/release_decision.py`): `Key, Locale, Place, Kind, Severity, Product_Risk, Risk_Decided_By, Outcome, Why, Finding, Evidence, Fix, Owner, Accepted_By, Until, Reason` (`Kind`: `language, function, not tested`; `Outcome`: `STOP, DECIDE, ACCEPTED, FIX_LATER, NOTE`)
 - **ChangeLog**: `Date, Key, Locale, From, To, Reason, By`
 
 ## Measuring the pipeline
@@ -3237,12 +3411,49 @@ JSON files with a field `contract`, described in `references/contracts/` of xnm-
 
 ---
 
+## File: `references/two-tests.md`
+
+# Two tests: Localization QA and Functional QA
+
+"Localization testing" hides two jobs. They ask different questions, are done by different people, and are repaired in different places. One never stands for the other: perfect wording in a form that refuses a comma is no working product, and a product that runs is no proof of a single sentence.
+
+| | Localization QA | Functional QA |
+|---|---|---|
+| Question | Is it right and natural for the people who read it here? | Does the running product work in this language and region? |
+| Object | Words, terms, tone, pictures, culture, the text in its place | A build on a device, with settings, data, keyboard, services |
+| Done by | Somebody at home in the language and the market; native readers for what must be understood | A tester; the language is not needed for most cases, but known signs of wrong text are passed on |
+| Needs | Source, context, glossary, locale pack, screens | Build, devices, accounts, test data of the market, list of cases |
+| Typical faults | wrong meaning, wrong term, tone, not translated, misleading in place, too long for its place | wrong language after a restart, letters lost, wrong date or money, sorting, wrong plural form chosen, page not mirrored, search finds nothing, mail in the server's language |
+| Severity says | how far the text is from what it should say | how far the task is from being done |
+| Repaired in | translation, glossary, source, design | code, configuration, content system, a service |
+| Skills | xnm-translation-qa (meaning), xnm-translation-check (spreadsheet), xnm-consistency-checker, xnm-visual-qa (fit and meaning in place), xnm-market-culture, xnm-reader-test | xnm-functional-qa; before there is a build xnm-i18n-readiness, for the repair xnm-i18n-engineering |
+| Result | one row for each string | one row for each case and language |
+
+## Where they touch
+| Seen | Whose fault |
+|---|---|
+| "1 Dateien" | The form is missing in the file: translation. The form is there and the product takes another: code |
+| A cut word | Cut in the design with the real text: fit, Localization QA. Fits there and is cut on the device (font, text size): Functional QA |
+| English in the middle of a German page | No translation in the file: translation. It is there: code |
+| "03/04/2026" | The text holds a fixed date: source. The product formats it: code |
+| A sentence that is right alone and wrong after pressing the button | Localization QA; the tester only passes it on |
+
+**In doubt** look at the file: is what should be shown in it? Yes: function. No: language. The fault has one owner and is counted once, in the result of that owner; the other result only names it.
+
+## Order
+Look at code and texts before translation (xnm-i18n-readiness, a pseudo language). Then Localization QA on files and design, then a build, then Functional QA, then Localization QA once more on pictures of the build for the texts that matter. A repaired text is read again; repaired code is run again in **all** languages, because one repair for Arabic can break German.
+
+## Reporting
+Two results side by side for each language, never one figure over both. "Localization QA: 3 Major, 40 of 600 texts read. Functional QA: 2 of 14 cases failed, 5 not run." What was not run is said. Whether a language goes out is a third question: `release-decision.md` of xnm-release-readiness.
+
+---
+
 ## File: `references/workflow.md`
 
 # How a translation project runs
 Two ways in. **A few strings:** xnm-translation; its short route for a few harmless texts. **A project:** set up the languages with xnm-localization-project, then the order below. Once the request is clear, do the work; do not make the user pick from a menu. When the user asks where they are or what to do next, use xnm-glob.
 
-The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. What people of a market expect: xnm-market-culture. Screens before translation, and what of a design changes for a market: xnm-global-ui. A test with native readers: xnm-reader-test. Obstacles in the code: xnm-i18n-readiness. Repairing them, structure and checks with every change: xnm-i18n-engineering. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed. The one exception is a source text that can be read in two ways: xnm-context-builder asks, and proposes the smallest repair (source-check).
+The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. What people of a market expect: xnm-market-culture. Screens before translation, and what of a design changes for a market: xnm-global-ui. A test with native readers: xnm-reader-test. Obstacles in the code: xnm-i18n-readiness. Repairing them, structure and checks with every change: xnm-i18n-engineering. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. Testing the running product in each language: xnm-functional-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed. The one exception is a source text that can be read in two ways: xnm-context-builder asks, and proposes the smallest repair (source-check).
 
 Hand work over only when the environment really supports it. Do not claim to have run another plugin, coordinated background agents, updated a spreadsheet or synced a design when you have not.
 
@@ -3259,7 +3470,9 @@ Steps 1–4 are done once per project and locale. Step 5 repeats for each batch.
 | 4 | xnm-pipeline-eval | `golden.csv`, the seeded error set | `eval_report.csv`, `seeded_result.csv` | Decide whether it is trustworthy enough for bulk translation |
 | 5 | translation and xnm-translation-qa | One batch `strings.csv` | `translations.csv`, `review_queue.csv`, `progress.csv` | Pass files between four chats per handoff.md; a light batch needs only two |
 | 6 | xnm-visual-qa | Real translations, Figma | `fit_matrix.csv`, on request `review.html` | Look through the screens, choose versions, save `decisions.csv`. Overflowing strings return to step 5 with a tighter `Max_Chars` |
-| 7 | xnm-consistency-checker, xnm-release-readiness | Every `translations.csv` | Consistency report, Coverage, Blockers, ReviewQueue | Work through the queue |
+| 7 | xnm-consistency-checker | Every `translations.csv` | Consistency report | Decide the variants |
+| 8 | xnm-functional-qa | A build with the languages in it | `functional.csv` | Run the cases, repair the code, run again |
+| 9 | xnm-release-readiness | Findings, `functional.csv`, `product_risk.csv` | `decision.csv`, Coverage, Blockers, ReviewQueue | Decide the product risk of each place, then the open points |
 | after | xnm-market-launch | `Markets.csv`, proof from all steps, the store listing | `ready.csv` | Settle what is open; decide |
 
 From the second batch on, step 5 also takes `lessons.csv` and returns the updated version; usage is in lessons.md of the translation skill.
@@ -3289,6 +3502,153 @@ When a report, comparison or overview is drawn in a design tool or made as slide
 
 ---
 
+## File: `scripts/book_charts.py`
+
+```python
+"""Workbooks with an overview, sums that stay formulas, and charts that stay editable in Excel. Used by l10n_report.py and findings_book.py. Standard library only."""
+import pathlib, re, sys, zipfile
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import project_book as pb
+
+COLOURS = ("1F4E4A", "D98E04", "7A5195", "B23A48", "5B8DB8")
+LEVEL = {"Critical": "B72B35", "Major": "EC8A35", "Minor": "4F8AD0", "Preference": "B4BDC7", "Best practice": "B4BDC7", "Not clear": "8A8F98"}      # one colour for one level, in every workbook
+
+
+class F(str):
+    """A formula of ours with its value. Text of a project never becomes one."""
+    def __new__(cls, formula, value):
+        self = super().__new__(cls, formula)
+        self.value = value
+        return self
+
+
+def chart(title, sheet, cats, series, axis="", stacked=False):
+    """XML of a bar chart. cats and series: cell ranges; each series (name cell, range, names, values)."""
+    q = "'%s'!" % sheet.replace("'", "''")
+    def ser(i, name, ref, values):
+        pts = "".join('<c:pt idx="%d"><c:v>%s</c:v></c:pt>' % (n, v) for n, v in enumerate(values))
+        cat = "".join('<c:pt idx="%d"><c:v>%s</c:v></c:pt>' % (n, pb.esc(v)) for n, v in enumerate(cats[1]))
+        return '<c:ser><c:idx val="%d"/><c:order val="%d"/><c:tx><c:strRef><c:f>%s</c:f><c:strCache><c:ptCount val="1"/><c:pt idx="0"><c:v>%s</c:v></c:pt></c:strCache></c:strRef></c:tx><c:spPr><a:solidFill><a:srgbClr val="%s"/></a:solidFill></c:spPr><c:invertIfNegative val="0"/><c:cat><c:strRef><c:f>%s</c:f><c:strCache><c:ptCount val="%d"/>%s</c:strCache></c:strRef></c:cat><c:val><c:numRef><c:f>%s</c:f><c:numCache><c:formatCode>General</c:formatCode><c:ptCount val="%d"/>%s</c:numCache></c:numRef></c:val></c:ser>' % (
+            i, i, pb.esc(q + name[0]), pb.esc(name[1]), LEVEL.get(name[1], COLOURS[i % len(COLOURS)]), pb.esc(q + cats[0]), len(cats[1]), cat, pb.esc(q + ref), len(values), pts)
+    text = lambda s, size: '<c:tx><c:rich><a:bodyPr/><a:p><a:pPr><a:defRPr sz="%d" b="0"/></a:pPr><a:r><a:rPr lang="en-GB" sz="%d" b="0"/><a:t>%s</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/>' % (size, size, pb.esc(s))
+    return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:roundedCorners val="0"/><c:chart><c:title>%s</c:title><c:autoTitleDeleted val="0"/><c:plotArea><c:layout/><c:barChart><c:barDir val="col"/><c:grouping val="%s"/><c:varyColors val="0"/>%s<c:gapWidth val="80"/>%s<c:axId val="111"/><c:axId val="112"/></c:barChart>'
+            '<c:catAx><c:axId val="111"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="b"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="low"/><c:crossAx val="112"/><c:crosses val="autoZero"/></c:catAx><c:valAx><c:axId val="112"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="l"/><c:majorGridlines><c:spPr><a:ln w="6350"><a:solidFill><a:srgbClr val="DDDDDD"/></a:solidFill></a:ln></c:spPr></c:majorGridlines>%s<c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:crossAx val="111"/><c:crosses val="autoZero"/></c:valAx></c:plotArea>%s<c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart></c:chartSpace>') % (
+        text(title, 1300), "stacked" if stacked else "clustered", "".join(ser(i, *s) for i, s in enumerate(series)), '<c:overlap val="100"/>' if stacked else "", "<c:title>%s</c:title>" % text(axis, 1000) if axis else "", '<c:legend><c:legendPos val="b"/><c:overlay val="0"/></c:legend>' if len(series) > 1 else "")
+
+
+LEVEL_STYLE = {"Critical": 1, "Major": 2, "Minor": 3, "Preference": 4}                             # number of the look in STYLES of project_book.py
+
+
+def stripes(first, last, wide, start=1):
+    """Every second row a little darker, counted over the rows that are seen, so that it holds while somebody filters; very long tables count the plain rows."""
+    a, b = pb.col_letters(start), pb.col_letters(wide)
+    rule = "MOD(SUBTOTAL(103,$%s$%d:$%s%d),2)=0" % (a, first, a, first) if last - first < 3000 else "MOD(ROW(),2)=0"
+    return "%s%d:%s%d" % (a, first, b, last), '<cfRule type="expression" dxfId="0" priority="%d"><formula>' + rule + "</formula></cfRule>"
+
+
+def looks(s):
+    """Conditional formats of a sheet: colours of the levels, then the stripes. tables: [(head row, last row, first column, last column)]."""
+    out, n = [], 1
+    head = s.get("head", 0)
+    tables = s.get("tables") or ([(head, len(s["rows"]), 1, len(s["rows"][head - 1]))] if head and len(s["rows"]) > head else [])
+    for top, last, a, b in tables:
+        if last <= top:
+            continue
+        area = "%s%d:%s%d" % (pb.col_letters(a), top + 1, pb.col_letters(b), last)
+        rules = ""
+        for word, look in LEVEL_STYLE.items():
+            rules += '<cfRule type="cellIs" dxfId="%d" priority="%d" operator="equal"><formula>"%s"</formula></cfRule>' % (look, n, word)
+            n += 1
+        lines = '<cfRule type="expression" dxfId="5" priority="%d"><formula>TRUE</formula></cfRule>' % (n + 1)                 # thin lines between the columns, also where a cell is empty
+        out.append('<conditionalFormatting sqref="%s">%s%s%s</conditionalFormatting>' % (area, rules, stripes(top + 1, last, b, a)[1] % n, lines))
+        n += 2
+    return "".join(out)
+
+
+def book(path, sheets):
+    """A workbook with numbers, formulas (class F) and charts. sheets as in write_book, and "charts": [(row, title, cats, series, axis, stacked, first column, last column)],
+    "tables": see looks(), "cells": {(row, column): style}, "merge": ["A1:F1"], "heights": {row: points}. Every table has stripes, lines between the columns and coloured levels; its first row stays and filters."""
+    path = pathlib.Path(path)
+    if path.exists():
+        raise ValueError("%s exists and is not replaced" % path)
+    plain = [dict(s, rows=[["" if v is None else str(v.value if isinstance(v, F) else v) for v in r] for r in s["rows"]]) for s in sheets]
+    pb.write_book(path, plain)
+    with zipfile.ZipFile(path) as z:
+        parts = {n: z.read(n) for n in z.namelist()}
+    n = 0
+    for i, s in enumerate(sheets, 1):
+        name = "xl/worksheets/sheet%d.xml" % i
+        x = parts[name].decode("utf-8")
+        fresh, look = {}, s.get("cells") or {}
+        for r, row in enumerate(s["rows"], 1):
+            for c, v in enumerate(row, 1):
+                if isinstance(v, F) or isinstance(v, (int, float)) and not isinstance(v, bool):
+                    num = v.value if isinstance(v, F) else v
+                    fresh[pb.col_letters(c) + str(r)] = '<c r="%s"%s s="%d">%s<v>%s</v></c>' % (pb.col_letters(c) + str(r), "" if isinstance(num, (int, float)) else ' t="str"', look.get((r, c), 8), "<f>%s</f>" % pb.esc(str(v)) if isinstance(v, F) else "", pb.esc(str(num)))
+        styled = {pb.col_letters(c) + str(r): k for (r, c), k in look.items()}
+        def put(m):
+            ref = m.group(1)
+            if ref in fresh:
+                return fresh.pop(ref)
+            return re.sub(r' s="\d+"', "", m.group(0), count=1).replace('<c r="%s"' % ref, '<c r="%s" s="%d"' % (ref, styled[ref]), 1) if ref in styled else m.group(0)
+        x = re.sub(r'<c r="([A-Z]+\d+)"[^>]*?(?:/>|>.*?</c>)', put, x, flags=re.S)
+        if fresh:
+            raise ValueError("cells of %s were not written: %s" % (s["name"], ", ".join(list(fresh)[:5])))
+        merge, heights = list(s.get("merge") or []), dict(s.get("heights") or {})
+        intro = [r for r, row in enumerate(s["rows"][:max(0, s.get("head", 0) - 1)], 1) if len(row) == 1 and row[0]]
+        if intro:                                                        # sentences above a table run over its width
+            wide = pb.col_letters(max(2, min(8, len(s["rows"][s["head"] - 1]))))
+            merge += ["A%d:%s%d" % (r, wide, r) for r in intro]
+            heights.update({r: 24 if r == 1 else 32 for r in intro})
+        for r, h in heights.items():
+            x = re.sub(r'<row r="%d"(?: ht="[^"]*" customHeight="1")?>' % r, '<row r="%d" ht="%d" customHeight="1">' % (r, h), x, count=1)
+        after = ('<mergeCells count="%d">%s</mergeCells>' % (len(merge), "".join('<mergeCell ref="%s"/>' % m for m in merge)) if merge else "") + looks(s)
+        spot = re.search(r"</sheetData>(?:<autoFilter[^>]*/>)?", x).end()
+        x = x[:spot] + after + x[spot:]
+        x = x.replace("<sheetViews>", '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews>', 1).replace("</worksheet>", '<pageSetup orientation="landscape" fitToHeight="0"/></worksheet>')
+        if s.get("plain"):                                                # a page to look at: no lines between the cells
+            x = x.replace('<sheetView workbookViewId="0"', '<sheetView showGridLines="0" workbookViewId="0"', 1)
+        if s.get("charts"):
+            anchors, rels = "", ""
+            for k, (at, title, cats, series, axis, *more) in enumerate(s["charts"], 1):
+                n += 1
+                parts["xl/charts/chart%d.xml" % n] = chart(title, s["name"], cats, series, axis, bool(more and more[0])).encode("utf-8")
+                anchors += '<xdr:twoCellAnchor><xdr:from><xdr:col>%d</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>%d</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:to><xdr:col>%d</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>%d</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to><xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="%d" name="Chart %d" descr="%s"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" r:id="rId%d"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:twoCellAnchor>' % (more[1] if len(more) > 1 else 0, at, more[2] if len(more) > 2 else 5, at + 17, k + 1, k, pb.esc(title), k)
+                rels += '<Relationship Id="rId%d" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart" Target="../charts/chart%d.xml"/>' % (k, n)
+            head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            parts["xl/drawings/drawing%d.xml" % i] = (head + '<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">%s</xdr:wsDr>' % anchors).encode("utf-8")
+            parts["xl/drawings/_rels/drawing%d.xml.rels" % i] = (head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">%s</Relationships>' % rels).encode("utf-8")
+            parts["xl/worksheets/_rels/sheet%d.xml.rels" % i] = (head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing%d.xml"/></Relationships>' % i).encode("utf-8")
+            x = x.replace("</worksheet>", '<drawing r:id="rId1"/></worksheet>')
+            types = parts["[Content_Types].xml"].decode("utf-8")
+            parts["[Content_Types].xml"] = types.replace("</Types>", '<Override PartName="/xl/drawings/drawing%d.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>%s</Types>' % (i, "".join('<Override PartName="/xl/charts/chart%d.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/>' % k for k in range(n - len(s["charts"]) + 1, n + 1)))).encode("utf-8")
+        parts[name] = x.encode("utf-8")
+    parts["xl/workbook.xml"] = parts["xl/workbook.xml"].replace(b"</workbook>", b'<calcPr calcId="0" fullCalcOnLoad="1"/></workbook>')
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for k, v in parts.items():
+            z.writestr(k, v)
+
+
+def table(name, rows, why, heads=None):
+    if not rows:
+        return {"name": name, "rows": [["NOT_RUN: " + why]], "head": 0, "widths": [110]}
+    heads = heads or list(dict.fromkeys(k for r in rows for k in r))
+    return {"name": name, "rows": [heads] + [[r.get(h, "") for h in heads] for r in rows], "head": 1}
+
+
+def bars(sheet_rows, head, title, axis, columns, at):
+    """A chart over the table that starts at row head (1-based), first column = names, columns = indexes of numbers."""
+    rows = sheet_rows[head:]
+    a, b = head + 1, head + len(rows)
+    value = lambda v: v.value if isinstance(v, F) else v
+    span = lambda c: "$%s$%d:$%s$%d" % (pb.col_letters(c + 1), a, pb.col_letters(c + 1), b)
+    series = [(("$%s$%d" % (pb.col_letters(c + 1), head), str(sheet_rows[head - 1][c])), span(c), [value(r[c]) for r in rows]) for c in columns]
+    return at, title, (span(0), [str(r[0]) for r in rows]), series, axis
+```
+
+---
+
 ## File: `scripts/export_xlsx.py`
 
 ```python
@@ -3301,11 +3661,12 @@ In Python:
 Command line:  python export_xlsx.py results.xlsx translations.csv review_queue.csv ...
 
 Every cell is written as text: IDs are kept as they are, no formula is ever run, and non-breaking
-spaces are preserved. The header row is bold and frozen when scrolling.
+spaces are preserved. The header row stays when scrolling and filters; every second row is tinted.
 """
 import csv
 import re
 import sys
+import unicodedata
 import zipfile
 from xml.sax.saxutils import escape
 
@@ -3320,33 +3681,40 @@ def _col(n):
     return s
 
 
+def _size(text):
+    return sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in text)
+
+
 def _sheet_xml(rows):
-    widths = []
-    for r in rows[:500]:
-        for i, v in enumerate(r):
-            w = min(60, max(8, max(len(x) for x in str(v).split("\n")) + 2))
-            if i >= len(widths):
-                widths.append(w)
-            else:
-                widths[i] = max(widths[i], w)
+    """Columns as wide as nearly all lines need, long texts wrapped, rows as high as their longest cell; the first row stays and filters, every second row is tinted."""
+    count, widths = max([len(r) for r in rows] + [0]), []
+    for c in range(count):
+        lines = sorted(_size(x) for r in rows[1:] if c < len(r) and r[c] is not None for x in str(r[c]).split("\n") if x)
+        name = max([_size(w) for w in str(rows[0][c] if c < len(rows[0]) else "").split()] + [0]) + 5
+        widths.append(min(62, max(9, name, (lines[min(len(lines) - 1, int(len(lines) * .97))] if lines else 0) + 2)))
     out = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
            '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
            '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" '
            'activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>']
     if widths:
-        out.append("<cols>" + "".join('<col min="%d" max="%d" width="%d" customWidth="1"/>' % (i + 1, i + 1, w)
+        out.append("<cols>" + "".join('<col min="%d" max="%d" width="%s" customWidth="1"/>' % (i + 1, i + 1, w)
                                       for i, w in enumerate(widths)) + "</cols>")
     out.append("<sheetData>")
     for ri, r in enumerate(rows, 1):
-        cells = []
+        cells, high = [], 1
         for ci, v in enumerate(r, 1):
             v = BAD.sub("", "" if v is None else str(v))
             if v == "":
                 continue
+            high = max(high, sum(max(1, -(-_size(x) // (widths[ci - 1] - 1))) for x in v.split("\n")))
             cells.append('<c r="%s%d" t="inlineStr"%s><is><t xml:space="preserve">%s</t></is></c>'
                          % (_col(ci), ri, ' s="1"' if ri == 1 else ' s="2"', escape(v)))
-        out.append('<row r="%d">%s</row>' % (ri, "".join(cells)))
-    out.append("</sheetData></worksheet>")
+        out.append('<row r="%d"%s>%s</row>' % (ri, ' ht="%d" customHeight="1"' % min(409, 15 * high + 3) if high > 1 or ri == 1 else "", "".join(cells)))
+    out.append("</sheetData>")
+    if len(rows) > 1 and count:
+        rule = "MOD(SUBTOTAL(103,$A$2:$A2),2)=0" if len(rows) < 3000 else "MOD(ROW(),2)=0"
+        out.append('<autoFilter ref="A1:%s%d"/><conditionalFormatting sqref="A2:%s%d"><cfRule type="expression" dxfId="0" priority="1"><formula>%s</formula></cfRule><cfRule type="expression" dxfId="1" priority="2"><formula>TRUE</formula></cfRule></conditionalFormatting>' % (_col(count), len(rows), _col(count), len(rows), rule))
+    out.append("</worksheet>")
     return "".join(out)
 
 
@@ -3399,16 +3767,16 @@ def build(path, sheets):
                    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
                    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
                    '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font>'
-                   '<font><b/><sz val="11"/><name val="Calibri"/></font></fonts>'
-                   '<fills count="2"><fill><patternFill patternType="none"/></fill>'
-                   '<fill><patternFill patternType="gray125"/></fill></fills>'
+                   '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts>'
+                   '<fills count="3"><fill><patternFill patternType="none"/></fill>'
+                   '<fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F4E4A"/></patternFill></fill></fills>'
                    '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'
                    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
                    '<cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
-                   '<xf numFmtId="49" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyNumberFormat="1"/>'
+                   '<xf numFmtId="49" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyNumberFormat="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>'
                    '<xf numFmtId="49" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1">'
                    '<alignment vertical="top" wrapText="1"/></xf></cellXfs>'
-                   '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>')
+                   '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="2"><dxf><fill><patternFill patternType="solid"><bgColor rgb="FFF3F6F7"/></patternFill></fill><border><left style="thin"><color rgb="FFD3DADE"/></left><right style="thin"><color rgb="FFD3DADE"/></right><top/><bottom style="thin"><color rgb="FFE6EAED"/></bottom></border></dxf><dxf><border><left style="thin"><color rgb="FFD3DADE"/></left><right style="thin"><color rgb="FFD3DADE"/></right><top/><bottom style="thin"><color rgb="FFE6EAED"/></bottom></border></dxf></dxfs></styleSheet>')
         for i, rows in enumerate(data):
             z.writestr("xl/worksheets/sheet%d.xml" % (i + 1), _sheet_xml(rows))
     return counts
@@ -3426,6 +3794,254 @@ def main(argv):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv))
+```
+
+---
+
+## File: `scripts/findings_book.py`
+
+```python
+#!/usr/bin/env python3
+"""A workbook for a check of many texts, with two sheets: a dashboard, and one row for each string that says everything that is wrong with it.
+
+  python findings_book.py make findings.csv --out check.xlsx [--strings their.xlsx [--sheet NAME] [--source en-GB]] [--title T] [--says "The answer in one sentence"]
+
+Dashboard: the answer, key figures, charts, languages, problems in short. Strings: the key first, its level, the languages, what is wrong, what to do, then the
+text and the level in each language; the worst first, strings without a problem behind them. There is no sheet for each kind of problem.
+findings.csv (or .xlsx, .json): one row for each finding, with Key, Locale, Severity (Critical, Major, Minor, Preference; C, M, m are understood) and what was
+found; other names of columns are understood where they are usual (StringID, Language, Level, Code, Issue, Suggestion ...).
+--strings: the file that was checked, with all its strings and columns; it is never changed. --source: its language of origin. Standard library only.
+"""
+import argparse, collections, pathlib, re, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import project_book as pb
+from book_charts import F, bars, book
+
+LEVELS = ("Critical", "Major", "Minor", "Preference")
+SAME = {"Key": ("key", "stringid", "string_id", "string id", "id"), "Locale": ("locale", "language", "lang", "target locale"), "Severity": ("severity", "level"), "Kind": ("category", "code", "rule", "kind", "check", "type"), "Screen": ("screen", "screenid", "screen_id", "where"),
+        "Source": ("source", "source_text", "source text"), "Target": ("target", "translation", "evidence_target", "target_text", "string"), "Finding": ("finding", "issue", "problem", "consequence", "reason", "what"), "Evidence": ("evidence", "measured"), "Fix": ("fix", "suggestion", "proposal", "proposed fix", "better")}
+LEVEL = {"c": "Critical", "critical": "Critical", "major": "Major", "minor": "Minor", "preference": "Preference", "suggestion": "Preference", "best practice": "Preference"}
+CELL, ROWS = 32000, 1048000                                              # what a cell and a sheet of Excel hold
+
+
+def level(said):
+    said = said.strip()
+    found = {"M": "Major", "m": "Minor"}.get(said) or LEVEL.get(said.lower())
+    if not found:
+        raise ValueError('severity "%s": it is one of %s' % (said, ", ".join(LEVELS)))
+    return found
+
+
+def one_sheet(path, name=""):
+    sheets, notes = pb.read_file(path)
+    full = [s for s in sheets if s.cells and (not name or s.name == name)]
+    if not full:
+        raise ValueError("%s: %s" % (path, "no sheet called %s" % name if name else "nothing in it"))
+    if len(full) > 1:
+        raise ValueError("%s has several sheets (%s): say which with --sheet" % (path, ", ".join(s.name for s in full)))
+    return full[0]
+
+
+def lines(sheet):
+    heads, rows = sheet.headers(), sheet.rows()
+    return heads, [(r, rows[r]) for r in sorted(rows) if r > sheet.head]
+
+
+def read_findings(path):
+    sheet, known = one_sheet(path), {w for words in SAME.values() for w in words}
+    near = sorted(sheet.rows().items())[:20]
+    sheet.head = max(near, key=lambda x: (sum(v.strip().lower() in known for v in x[1].values()), -x[0]))[0]          # the row with most names of columns
+    heads, rows = lines(sheet)
+    names, taken = {}, set()
+    for field, words in SAME.items():
+        for w in words:
+            hit = next((c for c, h in heads.items() if h.strip().lower() == w and c not in taken), None)
+            if hit:
+                names[hit] = field
+                taken.add(hit)
+                break
+    lacks = [f for f in ("Key", "Locale", "Severity") if f not in names.values()]
+    if lacks:
+        raise ValueError("%s: no column for %s" % (path, ", ".join(lacks)))
+    out = []
+    for r, row in rows:
+        x = {names.get(c, heads[c]): v for c, v in row.items() if c in heads}
+        if not x.get("Key") and not x.get("Severity"):
+            continue
+        try:
+            x["Severity"] = level(x.get("Severity", ""))
+        except ValueError as e:
+            raise ValueError("%s, row %d: %s" % (path, r, e))
+        out.append(x)
+    return sorted(out, key=lambda x: (LEVELS.index(x["Severity"]), x.get("Locale", ""), x.get("Key", "")))
+
+
+def beside(sheet):
+    """The team's rows: headers in order, the column of the key, the columns of the languages, and the rows."""
+    sheet.head = next((r for r, row in sorted(sheet.rows().items())[:20] if any(v.strip().lower() in SAME["Key"] for v in row.values())), 0)
+    heads, rows = lines(sheet)
+    at = next((c for w in SAME["Key"] for c, h in heads.items() if h.strip().lower() == w), None)
+    if at is None:
+        raise ValueError("the strings have no column for the key (%s)" % ", ".join(SAME["Key"][:3]))
+    return heads, at, {c: pb.locale_of(h) for c, h in heads.items() if pb.locale_of(h)}, rows
+
+
+def by_string(found, strings=None, source=""):
+    """One row for each string, its key first: how bad, in which languages, everything that is wrong with it and what to do; then its text in each language."""
+    mine = collections.defaultdict(list)
+    for x in found:
+        mine[x["Key"].strip()].append(x)
+    norm = lambda loc: pb.locale_of(loc) or loc
+    texts, extra, order, src = collections.defaultdict(dict), collections.defaultdict(dict), [], pb.locale_of(source) if source else ""
+    others = []
+    if strings:
+        heads, at, langs, rows = strings
+        kept = [c for c in sorted(heads) if c != at and c not in langs]
+        others = [heads[c] for c in kept]
+        for _, row in rows:
+            k = row.get(at, "").strip()
+            if k:
+                order.append(k)
+                texts[k] = {langs[c]: row.get(c, "") for c in langs}
+                extra[k] = {heads[c]: row.get(c, "") for c in kept}
+        columns = [langs[c] for c in sorted(langs)]
+    else:
+        columns = []
+    for x in found:
+        k, loc = x["Key"].strip(), norm(x.get("Locale", ""))
+        if k not in texts or not texts[k].get(loc):
+            texts[k][loc] = x.get("Target", "")
+        if x.get("Source") and src and not texts[k].get(src):
+            texts[k][src] = x["Source"]
+        if x.get("Screen"):
+            extra[k].setdefault("Screen", x["Screen"])
+    lost = [k for k in mine if k not in set(order)] if strings else []
+    order += [k for k in mine if k not in set(order)]
+    languages = [c for c in dict.fromkeys(columns + sorted({norm(x.get("Locale", "")) for x in found})) if c != src]
+    if "Screen" not in others and any(e.get("Screen") for e in extra.values()):
+        others = ["Screen"] + others
+    has_source = src and any(texts[k].get(src) for k in order) or any(x.get("Source") for x in found)
+    said = lambda x: "%s, %s, %s: %s" % (x.get("Locale", ""), x["Severity"], x.get("Kind") or "not said", " ".join(filter(None, [x.get("Finding", ""), "(%s)" % x["Evidence"] if x.get("Evidence") else ""])) or "see the text")
+    head = ["String"] + (["Source"] if has_source else []) + ["Level", "Problems", "Languages", "What is wrong", "What to do"]
+    for loc in languages:
+        head += [loc, loc + " level"]
+    rows = []
+    for k in order:
+        hits = sorted(mine.get(k, []), key=lambda x: (LEVELS.index(x["Severity"]), x.get("Locale", "")))
+        worst = {loc: next((x["Severity"] for x in hits if norm(x.get("Locale", "")) == loc), "") for loc in languages}
+        row = [k] + ([texts[k].get(src) or next((x["Source"] for x in hits if x.get("Source")), "")] if has_source else [])
+        row += [hits[0]["Severity"] if hits else "", len(hits) or "", ", ".join(dict.fromkeys(x.get("Locale", "") for x in hits)), "\n".join(map(said, hits))[:CELL], "\n".join(dict.fromkeys("%s: %s" % (x.get("Locale", ""), x["Fix"]) for x in hits if x.get("Fix")))[:CELL]]
+        for loc in languages:
+            row += [texts[k].get(loc, ""), worst[loc]]
+        rows.append(row + [extra[k].get(h, "") for h in others])
+    level_at = head.index("Level")
+    rows.sort(key=lambda r: (LEVELS.index(r[level_at]) if r[level_at] else 9, -(r[level_at + 1] or 0)))                 # the worst first; strings without a problem keep their order behind them
+    return {"name": "Strings", "rows": [head + others] + rows, "head": 1}, languages, lost, bool(strings)
+
+
+def dashboard(found, sheet, languages, whole, title, says):
+    """The first page: the answer, key figures, two charts, the languages and the problems in short."""
+    head, last = sheet["rows"][0], len(sheet["rows"])
+    at = lambda h: pb.col_letters(head.index(h) + 1)
+    span = lambda h: "Strings!$%s$2:$%s$%d" % (at(h), at(h), last)
+    data = sheet["rows"][1:]
+    li = head.index("Level")
+    total, bad = len(data), sum(bool(r[li]) for r in data)
+    n = collections.Counter(r[li] for r in data if r[li])
+    cells, merge, heights, styles, tables = {}, [], {}, {}, []
+    rows = [[title], [says or "The answer is still to be written: what holds, what stops, what has to be decided."], []]
+    styles[1], heights[1], heights[2] = 4, 30, 36
+    merge += ["A1:J1", "A2:J2"]
+    figures = [("Strings checked", F("COUNTA(%s)" % span("String"), total) if whole else "not known"), ("With a problem", F('COUNTIF(%s,"?*")' % span("Level"), bad)), ("Share", F('ROUND(100*C5/A5,1)&" %"', "%g %%" % round(100 * bad / max(1, total), 1)) if whole else "not known")] + [(lv, F('COUNTIF(%s,"%s")' % (span("Level"), lv), n[lv])) for lv in LEVELS[:3]]
+    spots = [1, 3, 4, 6, 8, 10]                                           # columns of the six figures
+    top, low = [""] * 10, [""] * 10
+    for c, (name, v) in zip(spots, figures):
+        top[c - 1], low[c - 1] = name, v
+        cells[(4, c)], cells[(5, c)] = 5, 6
+    rows += [top, low, []]
+    heights[5] = 32
+    here = len(rows) + 1
+    rows += [[] for _ in range(19)]
+    # languages
+    rows.append(["By language: strings with a problem, by the heaviest one"])
+    styles[len(rows)], heights[len(rows)] = 7, 26
+    by = {loc: collections.Counter(r[head.index(loc + " level")] for r in data) for loc in languages}
+    order = sorted(languages, key=lambda loc: tuple(-by[loc][lv] for lv in LEVELS))
+    rows.append(["Language", *LEVELS, "With a problem"] + (["Strings", "Share"] if whole else []))
+    a1 = len(rows)
+    styles[a1] = 1
+    for loc in order:
+        i, c, hit = len(rows) + 1, by[loc], sum(by[loc][lv] for lv in LEVELS)
+        have = sum(bool(r[head.index(loc)]) for r in data)
+        rows.append([loc] + [F("COUNTIF(%s,%s$%d)" % (span(loc + " level"), pb.col_letters(k), a1), c[lv]) for k, lv in enumerate(LEVELS, 2)] + [F("SUM(B%d:E%d)" % (i, i), hit)] + ([F('COUNTIF(%s,"?*")' % span(loc), have), F('IF(G%d=0,"",ROUND(100*F%d/G%d,1)&" %%")' % (i, i, i), "%g %%" % round(100 * hit / have, 1) if have else "")] if whole else []))
+    z1 = len(rows)
+    tables.append((a1, z1, 1, len(rows[a1 - 1])))
+    rows.append([])
+    # problems in short
+    rows.append(["Problems in short: what lies behind most of it"])
+    styles[len(rows)], heights[len(rows)] = 7, 26
+    kinds = collections.defaultdict(list)
+    for x in found:
+        kinds[x.get("Kind") or "not said"].append(x)
+    names = sorted(kinds, key=lambda k: tuple(-sum(x["Severity"] == lv for x in kinds[k]) for lv in LEVELS))
+    rows.append(["Problem", *LEVELS, "Strings", "Languages", "What to do", "", "Example"])
+    a2 = len(rows)
+    styles[a2] = 1
+    merge.append("H%d:I%d" % (a2, a2))
+    for k in names:
+        mine = kinds[k]
+        c, fix = collections.Counter(x["Severity"] for x in mine), collections.Counter(x["Fix"] for x in mine if x.get("Fix")).most_common(1)
+        rows.append([k, *[c[lv] for lv in LEVELS], len({x["Key"] for x in mine}), ", ".join(sorted({x.get("Locale", "") for x in mine})), fix[0][0] if fix else "", "", "%s, %s: %s" % (mine[0]["Key"], mine[0].get("Locale", ""), mine[0].get("Finding") or mine[0].get("Evidence", ""))])
+        merge.append("H%d:I%d" % (len(rows), len(rows)))
+        wraps = [-(-pb.size(str(rows[-1][c])) // w) for c, w in ((0, 29), (6, 19), (7, 46), (9, 46))]
+        heights[len(rows)] = 15 * max(1, *wraps) + 5
+    tables.append((a2, len(rows), 1, 10))
+    charts = [bars(rows[:z1], a1, "Strings with a problem, by language", "strings", (1, 2, 3), here - 1) + (True, 0, 5), bars(rows[:a2 + 8], a2, "Findings by kind of problem", "findings", (1, 2, 3), here - 1) + (True, 5, 10)]
+    return {"name": "Dashboard", "rows": rows, "head": 0, "plain": True, "styles": styles, "cells": cells, "merge": merge, "heights": heights, "tables": tables, "widths": [30, 13, 13, 13, 13, 16, 20, 24, 24, 48], "charts": charts}
+
+
+def make(findings, out, strings="", sheet="", title="", says="", source="", found=None):
+    found = read_findings(findings) if found is None else found
+    if len(found) > ROWS:
+        raise ValueError("%d findings do not fit on a sheet: divide them by language" % len(found))
+    notes, title = [], title or "Check of the texts"
+    theirs = beside(one_sheet(strings, sheet)) if strings else None
+    full, languages, lost, whole = by_string(found, theirs, source)
+    if lost:
+        notes.append("%d strings with findings are not in %s, such as %s" % (len(lost), strings, ", ".join(lost[:3])))
+    if not found:
+        book(out, [{"name": "Dashboard", "rows": [[title], [says or "No problem was found."]], "head": 0, "styles": {1: 4}, "widths": [110]}] + ([full] if len(full["rows"]) > 1 else []))
+    else:
+        book(out, [dashboard(found, full, languages, whole, title, says), full])
+    if found and not says:
+        notes.append("the answer on the dashboard is still to be written: --says")
+    return len(found), notes
+
+
+def main(argv=None):
+    for x in (sys.stdout, sys.stderr):
+        x.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("job", choices=("make",))
+    ap.add_argument("findings")
+    ap.add_argument("--out", required=True)
+    for x in ("--strings", "--sheet", "--title", "--says", "--source"):
+        ap.add_argument(x, default="")
+    a = ap.parse_args(argv)
+    try:
+        n, notes = make(a.findings, a.out, a.strings, a.sheet, a.title, a.says, a.source)
+    except (ValueError, OSError) as x:
+        print("Stopped: %s" % x, file=sys.stderr)
+        return 2
+    for x in notes:
+        print("LOOK  " + x)
+    print("Wrote %s: %d findings" % (a.out, n))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
 ```
 
 ---
@@ -9068,12 +9684,13 @@ if __name__ == "__main__":
 """Workbooks for people who decide: results, faults, comparison, readiness, terms. Standard library only; charts and sums stay editable in Excel.
 
   python l10n_report.py make OUT run-de [run-vi ...] [--visual fit/visual.csv ...] [--bench bench judgements-1.csv ...] [--costs costs.csv]
-                        [--proposals proposals.csv] [--need checked|person] [--readers reader_test.csv]
+                        [--proposals proposals.csv] [--need checked|person] [--readers reader_test.csv] [--decision decision.csv]
 
 Writes into OUT: 01 Translation-Results.xlsx, 02 Translation-QA-Report.xlsx, 03 Vendor-Comparison.xlsx, 04 Language-Readiness.xlsx,
 05 Terminology-Proposals.xlsx. The runs are closed runs of l10n_rounds.py; a bench comes from l10n_benchmark.py.
 costs.csv: Way, Item, Value, Unit, Source, with your own figures. Nothing is estimated: without figures the sheet says so.
 A text of Risk 1 that a reader misread (--readers) makes its language NOT READY at every level.
+A decision of release_decision.py (--decision) weighs faults against the product risk: what may go out no longer holds its language, a STOP always does.
 What was not done stands there as NOT_RUN or NOT YET VERIFIED. Files that exist are not replaced.
 """
 import collections, datetime, pathlib, re, sys, zipfile
@@ -9083,101 +9700,11 @@ import l10n_benchmark as lb
 import l10n_readers as rd
 import l10n_rounds as lr
 import project_book as pb
+from book_charts import F, bars, book, table
+import findings_book as fb
 
 BOOKS = ("01 Translation-Results.xlsx", "02 Translation-QA-Report.xlsx", "03 Vendor-Comparison.xlsx", "04 Language-Readiness.xlsx", "05 Terminology-Proposals.xlsx")
 STEP = {"AI_CHECKED": "checked by separate sessions of an assistant, approved by nobody", "CHECKED": "checked by one session"}
-COLOURS = ("1F4E4A", "D98E04", "7A5195", "B23A48", "5B8DB8")
-
-
-class F(str):
-    """A formula of ours with its value. Text of a project never becomes one."""
-    def __new__(cls, formula, value):
-        self = super().__new__(cls, formula)
-        self.value = value
-        return self
-
-
-def chart(title, sheet, cats, series, axis=""):
-    """XML of a bar chart. cats and series: cell ranges; each series (name cell, range, names, values)."""
-    q = "'%s'!" % sheet.replace("'", "''")
-    def ser(i, name, ref, values):
-        pts = "".join('<c:pt idx="%d"><c:v>%s</c:v></c:pt>' % (n, v) for n, v in enumerate(values))
-        cat = "".join('<c:pt idx="%d"><c:v>%s</c:v></c:pt>' % (n, pb.esc(v)) for n, v in enumerate(cats[1]))
-        return '<c:ser><c:idx val="%d"/><c:order val="%d"/><c:tx><c:strRef><c:f>%s</c:f><c:strCache><c:ptCount val="1"/><c:pt idx="0"><c:v>%s</c:v></c:pt></c:strCache></c:strRef></c:tx><c:spPr><a:solidFill><a:srgbClr val="%s"/></a:solidFill></c:spPr><c:invertIfNegative val="0"/><c:cat><c:strRef><c:f>%s</c:f><c:strCache><c:ptCount val="%d"/>%s</c:strCache></c:strRef></c:cat><c:val><c:numRef><c:f>%s</c:f><c:numCache><c:formatCode>General</c:formatCode><c:ptCount val="%d"/>%s</c:numCache></c:numRef></c:val></c:ser>' % (
-            i, i, pb.esc(q + name[0]), pb.esc(name[1]), COLOURS[i % len(COLOURS)], pb.esc(q + cats[0]), len(cats[1]), cat, pb.esc(q + ref), len(values), pts)
-    text = lambda s, size: '<c:tx><c:rich><a:bodyPr/><a:p><a:pPr><a:defRPr sz="%d" b="0"/></a:pPr><a:r><a:rPr lang="en-GB" sz="%d" b="0"/><a:t>%s</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/>' % (size, size, pb.esc(s))
-    return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><c:chartSpace xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><c:roundedCorners val="0"/><c:chart><c:title>%s</c:title><c:autoTitleDeleted val="0"/><c:plotArea><c:layout/><c:barChart><c:barDir val="col"/><c:grouping val="clustered"/><c:varyColors val="0"/>%s<c:gapWidth val="80"/><c:axId val="111"/><c:axId val="112"/></c:barChart>'
-            '<c:catAx><c:axId val="111"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="b"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="low"/><c:crossAx val="112"/><c:crosses val="autoZero"/></c:catAx><c:valAx><c:axId val="112"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="l"/><c:majorGridlines><c:spPr><a:ln w="6350"><a:solidFill><a:srgbClr val="DDDDDD"/></a:solidFill></a:ln></c:spPr></c:majorGridlines>%s<c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="none"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:crossAx val="111"/><c:crosses val="autoZero"/></c:valAx></c:plotArea>%s<c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart></c:chartSpace>') % (
-        text(title, 1300), "".join(ser(i, *s) for i, s in enumerate(series)), "<c:title>%s</c:title>" % text(axis, 1000) if axis else "", '<c:legend><c:legendPos val="b"/><c:overlay val="0"/></c:legend>' if len(series) > 1 else "")
-
-
-def book(path, sheets):
-    """A workbook with numbers, formulas (class F) and charts. sheets as in write_book, and "charts": [(row, title, cats, series, axis)]."""
-    path = pathlib.Path(path)
-    if path.exists():
-        raise ValueError("%s exists and is not replaced" % path)
-    plain = [dict(s, rows=[["" if v is None else str(v.value if isinstance(v, F) else v) for v in r] for r in s["rows"]]) for s in sheets]
-    pb.write_book(path, plain)
-    with zipfile.ZipFile(path) as z:
-        parts = {n: z.read(n) for n in z.namelist()}
-    n = 0
-    for i, s in enumerate(sheets, 1):
-        name = "xl/worksheets/sheet%d.xml" % i
-        x = parts[name].decode("utf-8")
-        for r, row in enumerate(s["rows"], 1):
-            for c, v in enumerate(row, 1):
-                if isinstance(v, F) or isinstance(v, (int, float)) and not isinstance(v, bool):
-                    ref = pb.col_letters(c) + str(r)
-                    num = v.value if isinstance(v, F) else v
-                    new = '<c r="%s"%s>%s<v>%s</v></c>' % (ref, "" if isinstance(num, (int, float)) else ' t="str"', "<f>%s</f>" % pb.esc(str(v)) if isinstance(v, F) else "", pb.esc(str(num)))
-                    x, hits = re.subn(r'<c r="%s"[^>]*?(?:/>|>.*?</c>)' % ref, lambda m: new, x, count=1, flags=re.S)
-                    if not hits:
-                        raise ValueError("cell %s of %s was not written" % (ref, s["name"]))
-        intro = [r for r, row in enumerate(s["rows"][:max(0, s.get("head", 0) - 1)], 1) if len(row) == 1 and row[0]]
-        if intro:                                                        # sentences above a table run over its width
-            wide = pb.col_letters(max(2, min(8, len(s["rows"][s["head"] - 1]))))
-            for r in intro:
-                x = x.replace('<row r="%d">' % r, '<row r="%d" ht="%d" customHeight="1">' % (r, 24 if r == 1 else 32))
-            x = x.replace("</worksheet>", "", 1)
-            cells = '<mergeCells count="%d">%s</mergeCells>' % (len(intro), "".join('<mergeCell ref="A%d:%s%d"/>' % (r, wide, r) for r in intro))
-            x = re.sub(r"(<autoFilter[^>]*/>)", lambda m: m.group(1) + cells, x, count=1) + "</worksheet>"
-        x = x.replace("<sheetViews>", '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews>', 1).replace("</worksheet>", '<pageSetup orientation="landscape" fitToHeight="0"/></worksheet>')
-        if s.get("charts"):
-            anchors, rels = "", ""
-            for k, (at, title, cats, series, axis) in enumerate(s["charts"], 1):
-                n += 1
-                parts["xl/charts/chart%d.xml" % n] = chart(title, s["name"], cats, series, axis).encode("utf-8")
-                anchors += '<xdr:twoCellAnchor><xdr:from><xdr:col>0</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>%d</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:to><xdr:col>5</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>%d</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to><xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="%d" name="Chart %d" descr="%s"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" r:id="rId%d"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:twoCellAnchor>' % (at, at + 17, k + 1, k, pb.esc(title), k)
-                rels += '<Relationship Id="rId%d" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart" Target="../charts/chart%d.xml"/>' % (k, n)
-            head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-            parts["xl/drawings/drawing%d.xml" % i] = (head + '<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">%s</xdr:wsDr>' % anchors).encode("utf-8")
-            parts["xl/drawings/_rels/drawing%d.xml.rels" % i] = (head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">%s</Relationships>' % rels).encode("utf-8")
-            parts["xl/worksheets/_rels/sheet%d.xml.rels" % i] = (head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing" Target="../drawings/drawing%d.xml"/></Relationships>' % i).encode("utf-8")
-            x = x.replace("</worksheet>", '<drawing r:id="rId1"/></worksheet>')
-            types = parts["[Content_Types].xml"].decode("utf-8")
-            parts["[Content_Types].xml"] = types.replace("</Types>", '<Override PartName="/xl/drawings/drawing%d.xml" ContentType="application/vnd.openxmlformats-officedocument.drawing+xml"/>%s</Types>' % (i, "".join('<Override PartName="/xl/charts/chart%d.xml" ContentType="application/vnd.openxmlformats-officedocument.drawingml.chart+xml"/>' % k for k in range(n - len(s["charts"]) + 1, n + 1)))).encode("utf-8")
-        parts[name] = x.encode("utf-8")
-    parts["xl/workbook.xml"] = parts["xl/workbook.xml"].replace(b"</workbook>", b'<calcPr calcId="0" fullCalcOnLoad="1"/></workbook>')
-    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
-        for k, v in parts.items():
-            z.writestr(k, v)
-
-
-def table(name, rows, why, heads=None):
-    if not rows:
-        return {"name": name, "rows": [["NOT_RUN: " + why]], "head": 0, "widths": [110]}
-    heads = heads or list(dict.fromkeys(k for r in rows for k in r))
-    return {"name": name, "rows": [heads] + [[r.get(h, "") for h in heads] for r in rows], "head": 1}
-
-
-def bars(sheet_rows, head, title, axis, columns, at):
-    """A chart over the table that starts at row head (1-based), first column = names, columns = indexes of numbers."""
-    rows = sheet_rows[head:]
-    a, b = head + 1, head + len(rows)
-    value = lambda v: v.value if isinstance(v, F) else v
-    span = lambda c: "$%s$%d:$%s$%d" % (pb.col_letters(c + 1), a, pb.col_letters(c + 1), b)
-    series = [(("$%s$%d" % (pb.col_letters(c + 1), head), str(sheet_rows[head - 1][c])), span(c), [value(r[c]) for r in rows]) for c in columns]
-    return at, title, (span(0), [str(r[0]) for r in rows]), series, axis
 
 
 def faults(data):
@@ -9221,21 +9748,22 @@ def results(path, data, summary):
 
 
 def quality(path, data, visual):
-    f = faults(data)
-    n, locs = max(2, len(f) + 1), sorted({r["Locale"] for r in data["Final translations"]})
-    total = collections.Counter(r["Locale"] for r in data["Final translations"])
-    fixed = {l: len({h["Key"] for h in data["Corrections"] if h["Locale"] == l}) for l in locs}
-    order = ("Critical", "Major", "Minor", "Preference", "Not clear")
-    rows = [["Faults found on the way", ""], ["All findings of all rounds, also those that were repaired and those another reviewer did not share. What is left stands in 01, Open decisions."], [], ["Language", *order, "Texts", "Texts repaired", "Serious findings for 100 texts"]]
-    for i, l in enumerate(locs, 5):
-        c = collections.Counter(x["Severity"] for x in f if x["Locale"] == l)
-        rows.append([l] + [F("COUNTIFS(Findings!$A$2:$A$%d,$A%d,Findings!$C$2:$C$%d,%s$4)" % (n, i, n, pb.col_letters(k)), c[s]) if f else 0 for k, s in enumerate(order, 2)] + [total[l], fixed[l], F("IF(G%d=0,0,ROUND(100*(B%d+C%d)/G%d,1))" % (i, i, i, i), round(100 * (c["Critical"] + c["Major"]) / max(1, total[l]), 1))])
-    near = [x for x in f if x["Found_by"] == "fluency"]
-    place = [{k: x.get(k, "") for k in ("Key", "Screen", "Role", "Locale", "Source", "Target", "Verdict", "Finding", "Room_px", "Needs_px", "Lines", "Lines_allowed", "Try_first", "Evidence")} for x in visual if x.get("Verdict") != "PASS"]
-    looked = collections.Counter((x["Locale"], x["Verdict"], x["Evidence"]) for x in visual)
-    book(path, [{"name": "Overview", "rows": rows, "head": 4, "styles": {1: 4}, "widths": [24, 14, 14, 14, 14, 14, 12, 16, 18], "charts": [bars(rows, 4, "Findings by severity", "findings", (1, 2, 3), len(rows) + 2)]}, table("Findings", sorted(f, key=lambda x: order.index(x["Severity"])), "no reviewer found a fault"),
-                table("Meaning", [dict(x) for x in data["Semantic QA"]], "meaning was not compared in this mode"), table("Naturalness", near, "nobody read the texts alone in the target language, or nothing was found: see Who did what in 01"), table("Back translation", data["Back translation"], "not part of this mode"),
-                table("Fit", place, "nothing was drawn or measured" if not visual else "every measured text had room"), table("Fit, counted", [{"Locale": k[0], "Verdict": k[1], "Evidence": k[2], "Texts": v} for k, v in sorted(looked.items())], "nothing was drawn or measured"), table("Corrections", data["Corrections"], "nothing had to be corrected"), table("Terms", data["Terminology"], "the project keeps no terms")])
+    """Two pages for people, a dashboard and one row for each string, then the evidence behind them."""
+    found = []
+    for x in faults(data):
+        clear = x["Severity"] in fb.LEVELS
+        found.append({"Key": x["Key"], "Locale": x["Locale"], "Severity": x["Severity"] if clear else "Minor", "Kind": x["Category"] or x["Found_by"], "Finding": x["What"] + ("" if clear else " (level not clear)"), "Evidence": "found by %s, round %s" % (x["Found_by"], x["Round"]) if x["Round"] else "found by " + x["Found_by"], "Fix": x["Better"]})
+    found += [{"Key": x.get("Key", ""), "Locale": x.get("Locale", ""), "Severity": "Major", "Kind": "Fit: " + x.get("Verdict", ""), "Finding": x.get("Finding", ""), "Evidence": "room %s px, needs %s px" % (x.get("Room_px", ""), x.get("Needs_px", "")), "Fix": x.get("Try_first", ""), "Screen": x.get("Screen", "")} for x in visual if x.get("Verdict") != "PASS"]
+    locs = sorted({r["Locale"] for r in data["Final translations"]})
+    end, src = {(r["Key"], r["Locale"]): r for r in data["Final translations"]}, {r["Key"]: r["Source_Text"] for r in data["Source strings"]}
+    heads = dict(enumerate(["Key", "Source", *locs], 1))
+    rows = [(i, dict(enumerate([k, src.get(k, "")] + [end.get((k, loc), {}).get("Target", "") for loc in locs], 1))) for i, k in enumerate(dict.fromkeys(r["Key"] for r in data["Final translations"]), 2)]
+    full, languages, _, whole = fb.by_string(found, (heads, 1, dict(enumerate(locs, 3)), rows))
+    says = "Everything found in all rounds, also what was repaired or not shared by another reviewer. What is left stands in 01, Open decisions."
+    first = fb.dashboard(found, full, languages, whole, "Faults found on the way", says) if found else {"name": "Dashboard", "rows": [["Faults found on the way"], ["No reviewer found a fault."]], "head": 0, "styles": {1: 4}, "widths": [110]}
+    proof = [dict({"Check": name}, **x) for name, part in (("Meaning", data["Semantic QA"]), ("Naturalness", [x for x in faults(data) if x["Found_by"] == "fluency"]), ("Back translation", data["Back translation"]), ("Fit", visual)) for x in part]
+    missing = [say for part, say in ((data["Semantic QA"], "meaning was not compared in this mode"), (data["Back translation"], "back translation is not part of this mode"), (visual, "nothing was drawn or measured")) if not part]
+    book(path, [first, full, table("Evidence", proof + [{"Check": "NOT_RUN: " + m} for m in missing], "no check left evidence"), table("Corrections", data["Corrections"], "nothing had to be corrected"), table("Terms", data["Terminology"], "the project keeps no terms")])
 
 
 def comparison(r, path, costs=()):
@@ -9258,19 +9786,23 @@ def comparison(r, path, costs=()):
                 table("Cost and time", list(costs), "nobody entered figures. They are not estimated here"), {"name": "How to read this", "rows": how, "head": 0, "widths": [120], "styles": {1: 4}}])
 
 
-GATES = (("Serious faults left", "no text is BLOCKED or waits for a person"), ("Checked by separate sessions", "every text was read by a session that did not write it"), ("Read by another model", "a model of another name read the texts"), ("Looked at in its place", "every text was drawn or seen, and has room"), ("Terms decided", "no term waits for a decision"), ("Read by a person who speaks the language", "a named person"), ("Compared with the agency", "real translations of the agency, judged without names"), ("Understood by readers", "no text of Risk 1 that a reader misread goes out"))
+GATES = (("Serious faults left", "no text is BLOCKED or waits for a person"), ("Checked by separate sessions", "every text was read by a session that did not write it"), ("Read by another model", "a model of another name read the texts"), ("Looked at in its place", "every text was drawn or seen, and has room"), ("Terms decided", "no term waits for a decision"), ("Read by a person who speaks the language", "a named person"), ("Compared with the agency", "real translations of the agency, judged without names"), ("Understood by readers", "no text of Risk 1 that a reader misread goes out"), ("Faults weighed against the product risk", "no STOP, and nothing that waits for a decision"))
 
 
-def readiness(path, data, visual, bench, need, readers=()):
+def readiness(path, data, visual, bench, need, readers=(), decision=None):
     risk = {r["Key"]: r.get("Risk", "") for r in data["Source strings"]}
     seen_by = {(t["Key"], t["Locale"]) for t in readers if t.get("Result", "").upper() not in ("", "NOT_ASKED")}
     after = {(x["Key"], x["Locale"]): x["Target_Status"] for x in rd.gate(readers, [dict(r, Target_Status="") for r in data["Final translations"]], [{"Key": k, "Risk": v} for k, v in risk.items()])[0]} if readers else {}
     rows, detail = [["Readiness of the languages, %s" % datetime.date.today().isoformat()], ["A language is READY only if every gate of the chosen level is passed. Level: %s" % ("a person has read it" if need == "person" else "checked by assistants, for a pilot that people watch")], [], ["Language", "State", *[g[0] for g in GATES]]], []
+    said = collections.defaultdict(set)
+    for x in decision or ():
+        said[(x.get("Key", ""), x["Locale"])].add(x["Outcome"])
+    may_go = {k for k, v in said.items() if k[0] and not v & {"STOP", "DECIDE"}}                       # weighed, and nothing holds it
     for l in sorted({r["Locale"] for r in data["Final translations"]}):
         mine = [r for r in data["Final translations"] if r["Locale"] == l]
         eyes = [v for v in visual if v["Locale"] == l]
         seen = {v["Key"] for v in eyes}
-        waiting = [r["Key"] for r in mine if r["Target_Status"] in ("BLOCKED", "PENDING_REVIEW")]
+        waiting = [r["Key"] for r in mine if r["Target_Status"] == "PENDING_REVIEW" or r["Target_Status"] == "BLOCKED" and (r["Key"], l) not in may_go]
         weak = [r["Key"] for r in mine if r["Target_Status"] == "DRAFT" or r.get("Verification", "") not in ("CROSS_MODEL_REVIEW", "INDEPENDENT_SESSION_REVIEW")]
         other = [r["Key"] for r in mine if r.get("Verification") == "CROSS_MODEL_REVIEW"]
         tight = [v["Key"] for v in eyes if v["Verdict"] == "FAIL"]
@@ -9283,7 +9815,9 @@ def readiness(path, data, visual, bench, need, readers=()):
         first = [r["Key"] for r in mine if rd.highest(risk.get(r["Key"]))]
         read = [k for k in first if (k, l) in seen_by]
         g.append(("FAILED" if misread else "NOT_RUN" if not any(loc == l for _, loc in seen_by) else "PARTLY" if len(read) < len(first) else "PASSED", "%d stopped%s; %d of %d texts of Risk 1 were read by readers" % (len(misread), ": " + ", ".join(misread[:12]) if misread else "", len(read), len(first))))
-        must = [0, 1, 4] + ([3, 5] if need == "person" else []) + ([7] if misread else [])
+        held = collections.Counter(x["Outcome"] for x in decision or () if x["Locale"] == l)
+        g.append(("NOT_RUN" if decision is None else "FAILED" if held["STOP"] or held["DECIDE"] else "PASSED", "nobody has weighed the faults against the product risk" if decision is None else "%d STOP, %d wait for a decision, %d accepted by a person, %d for the next version" % tuple(held[k] for k in ("STOP", "DECIDE", "ACCEPTED", "FIX_LATER"))))
+        must = [0, 1, 4] + ([3, 5] if need == "person" else []) + ([7] if misread else []) + ([8] if decision is not None else [])
         rows.append([l, "READY for this level" if all(g[i][0] == "PASSED" for i in must) else "NOT READY", *[x[0] for x in g]])
         detail += [{"Language": l, "Gate": GATES[i][0], "State": x[0], "What it asks": GATES[i][1], "Counts for this level": "yes" if i in must else "no", "What was found": x[1]} for i, x in enumerate(g)]
     book(path, [{"name": "Readiness", "rows": rows, "head": 4, "styles": {1: 4}}, table("Gates", detail, "")])
@@ -9322,7 +9856,7 @@ def main(argv=None):
             comparison(bench, out / BOOKS[2], costs)
         else:
             book(out / BOOKS[2], [{"name": "Comparison", "rows": [["NOT YET VERIFIED: whether these translations are as good as those of a professional agency"], ["No translations of an agency were given. The way there: l10n_benchmark.py template, fill in, import, plan, judge without names, score."]], "head": 0, "widths": [120]}, table("Cost and time", costs, "nobody entered figures. They are not estimated here")])
-        readiness(out / BOOKS[3], data, visual, bench, (got["need"] or ["person"])[0], [r for f in got["readers"] for r in lr.rows_of(f)])
+        readiness(out / BOOKS[3], data, visual, bench, (got["need"] or ["person"])[0], [r for f in got["readers"] for r in lr.rows_of(f)], [r for f in got["decision"] for r in lr.rows_of(f)] if got["decision"] else None)
         proposals(out / BOOKS[4], data, [r for f in got["proposals"] for r in lr.rows_of(f)])
         print("written into %s: %s" % (out, ", ".join(BOOKS)))
         return 0
@@ -11654,7 +12188,7 @@ EXAMPLE = {
     "policy": [{"Policy": "DO_NOT_TRANSLATE", "Source": "Tool library", "Reason": "Name of the service", "Reviewer": "Invented Person", "Status": "APPROVED", "Locked": "yes"}, {"Policy": "TRANSCREATE", "String_ID": "home.slogan", "Situation": "slogan", "Allowed": "other picture, same promise", "Status": "DRAFT"}],
     "relations": [{"Relation": "action-result", "Feature": "Borrow", "Step": "1", "From_ID": "loan.start", "To_ID": "loan.done"}],
 }
-STYLES = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="16"/><name val="Calibri"/></font><font><i/><sz val="11"/><color rgb="FF6B6B6B"/><name val="Calibri"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F4E4A"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF6F8F8B"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="6"><xf/><xf fontId="1" fillId="2" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf fontId="1" fillId="3" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="49" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf fontId="2" applyFont="1"/><xf fontId="3" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf></cellXfs></styleSheet>'
+STYLES = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="6"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="16"/><name val="Calibri"/></font><font><i/><sz val="11"/><color rgb="FF6B6B6B"/><name val="Calibri"/></font><font><b/><sz val="20"/><color rgb="FF1F2A30"/><name val="Calibri"/></font><font><b/><sz val="13"/><color rgb="FF1F2A30"/><name val="Calibri"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F4E4A"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF6F8F8B"/></patternFill></fill></fills><borders count="2"><border/><border><left style="thin"><color rgb="FF6F8F8B"/></left><right style="thin"><color rgb="FF6F8F8B"/></right><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="9"><xf/><xf fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf fontId="1" fillId="3" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="49" applyNumberFormat="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf fontId="2" applyFont="1"/><xf fontId="3" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf fontId="4" applyFont="1" applyAlignment="1"><alignment horizontal="left"/></xf><xf fontId="5" applyFont="1" applyAlignment="1"><alignment vertical="center"/></xf><xf numFmtId="0" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf></cellXfs><dxfs count="6"><dxf><fill><patternFill patternType="solid"><bgColor rgb="FFF3F6F7"/></patternFill></fill><border><left style="thin"><color rgb="FFD3DADE"/></left><right style="thin"><color rgb="FFD3DADE"/></right><top/><bottom style="thin"><color rgb="FFE6EAED"/></bottom></border></dxf><dxf><font><b/><color rgb="FF9C1C28"/></font><fill><patternFill patternType="solid"><bgColor rgb="FFFBE3E3"/></patternFill></fill><border><left style="thin"><color rgb="FFD3DADE"/></left><right style="thin"><color rgb="FFD3DADE"/></right><top/><bottom style="thin"><color rgb="FFE6EAED"/></bottom></border></dxf><dxf><font><b/><color rgb="FF8A4300"/></font><fill><patternFill patternType="solid"><bgColor rgb="FFFDEBD8"/></patternFill></fill><border><left style="thin"><color rgb="FFD3DADE"/></left><right style="thin"><color rgb="FFD3DADE"/></right><top/><bottom style="thin"><color rgb="FFE6EAED"/></bottom></border></dxf><dxf><font><color rgb="FF1F4F8A"/></font><fill><patternFill patternType="solid"><bgColor rgb="FFE4EEF9"/></patternFill></fill><border><left style="thin"><color rgb="FFD3DADE"/></left><right style="thin"><color rgb="FFD3DADE"/></right><top/><bottom style="thin"><color rgb="FFE6EAED"/></bottom></border></dxf><dxf><font><color rgb="FF5B6670"/></font><border><left style="thin"><color rgb="FFD3DADE"/></left><right style="thin"><color rgb="FFD3DADE"/></right><top/><bottom style="thin"><color rgb="FFE6EAED"/></bottom></border></dxf><dxf><border><left style="thin"><color rgb="FFD3DADE"/></left><right style="thin"><color rgb="FFD3DADE"/></right><top/><bottom style="thin"><color rgb="FFE6EAED"/></bottom></border></dxf></dxfs></styleSheet>'
 
 
 def esc(text):
@@ -11664,6 +12198,33 @@ def esc(text):
 
 def cell(ref, text, style=3):
     return '<c r="%s" s="%d" t="inlineStr"><is><t xml:space="preserve">%s</t></is></c>' % (ref, style, esc(text)) if text != "" else ""
+
+
+def size(text):
+    """How wide a line of text is, in the unit of a column: signs of East Asia take two places."""
+    return sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in text)
+
+
+def fit(rows, head=0, given=None, least=9, most=62):
+    """(widths, heights): a column is as wide as nearly all of its lines need, long texts wrap, and a row is as high as its longest cell. given: widths that stand, None for the others."""
+    count, widths = max([len(r) for r in rows] + [1]), []
+    given = list(given or []) + [None] * count
+    table = rows[max(0, head - 1):] if head else rows
+    for c in range(count):
+        if given[c]:
+            widths.append(given[c])
+            continue
+        lines = sorted(size(line) for r in table[1:] or table if c < len(r) for line in str(r[c]).split("\n") if line)
+        near = lines[min(len(lines) - 1, int(len(lines) * .97))] if lines else 0
+        name = str(table[0][c]) if head and table and c < len(table[0]) else ""
+        word = max([size(w) for w in name.split()] + [0]) + 5                                     # the longest word of the name, and the arrow of the filter
+        widths.append(round(min(most, max(least, word, near + 2)), 1))
+    high = {}
+    for i, r in enumerate(rows, 1):
+        n = max([sum(max(1, -(-size(line) // max(1, int(widths[c] - 1)))) for line in str(v).split("\n")) for c, v in enumerate(r) if v not in (None, "")] + [1])
+        if n > 1:
+            high[i] = min(409, 15 * n + 3)
+    return widths, high
 
 
 def write_book(path, sheets):
@@ -11680,9 +12241,9 @@ def write_book(path, sheets):
     out.writestr("xl/styles.xml", STYLES)
     for i, s in enumerate(sheets, 1):
         head, body = s.get("head", 0), []
-        width = s.get("widths") or [min(60, max(14, max([len(str(r[c])) for r in s["rows"] if c < len(r)] + [0]) + 3)) for c in range(max([len(r) for r in s["rows"]] + [1]))]
+        width, high = fit(s["rows"], head, s.get("widths"))
         for r, row in enumerate(s["rows"], 1):
-            body.append('<row r="%d"%s>%s</row>' % (r, ' ht="30" customHeight="1"' if r == head else "", "".join(cell(col_letters(c) + str(r), v, (1 if not s.get("need") or v in s["need"] else 2) if r == head else (s.get("styles") or {}).get(r, 3)) for c, v in enumerate(row, 1))))
+            body.append('<row r="%d"%s>%s</row>' % (r, ' ht="%d" customHeight="1"' % max(30, high.get(r, 0)) if r == head else ' ht="%d" customHeight="1"' % high[r] if r in high and (s.get("styles") or {}).get(r) != 4 else "", "".join(cell(col_letters(c) + str(r), v, (1 if not s.get("need") or v in s["need"] else 2) if r == head else (s.get("styles") or {}).get(r, 3)) for c, v in enumerate(row, 1))))
         last = max(len(s["rows"]), head)
         pane = '<pane ySplit="%d" topLeftCell="A%d" activePane="bottomLeft" state="frozen"/>' % (head, head + 1) if head else ""
         checks = "".join('<dataValidation type="list" allowBlank="1" showErrorMessage="1" sqref="%s%d:%s2000"><formula1>"%s"</formula1></dataValidation>' % (col_letters(c), head + 1, col_letters(c), esc(s["lists"][v])) for c, v in enumerate(s["rows"][head - 1] if head else [], 1) if v in (s.get("lists") or {}))
@@ -12831,6 +13392,983 @@ def main(argv):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv))
+```
+
+---
+
+## File: `scripts/release_decision.py`
+
+```python
+#!/usr/bin/env python3
+"""How wrong a text or a function is, and how much the product risks at that place: two judgements, one decision. Standard library only.
+
+  python release_decision.py start context.csv --out product_risk.csv            a table of places for the owner of the product to fill in
+  python release_decision.py decide findings.csv [more.csv ...] --risks product_risk.csv [--context context.csv] [--functional functional.csv]
+                                    [--accepted last/decision.csv] --out decision.csv
+
+The rules stand in references/release-decision.md, the columns (ProductRisk, ReleaseDecision) in references/schemas.md.
+Severity comes from whoever checked the language or the function. Product risk comes from the owner of the product. The script keeps the two
+apart, never works one out from the other, and approves nothing: at most it says that nothing it was shown stops a language.
+A decision file is read by findings_book.py (one row for each string) and by l10n_report.py (--decision).
+Exit code: 0 nothing stops or waits, 1 something does, 2 wrong call or unreadable file.
+"""
+import argparse, collections, csv, fnmatch, pathlib, sys
+
+RISKS = ("HIGH", "MEDIUM", "LOW")
+LEVELS = ("Critical", "Major", "Minor", "Preference")
+MATRIX = {("Critical", "HIGH"): "STOP", ("Critical", "MEDIUM"): "STOP", ("Critical", "LOW"): "DECIDE",
+          ("Major", "HIGH"): "STOP", ("Major", "MEDIUM"): "DECIDE", ("Major", "LOW"): "FIX_LATER",
+          ("Minor", "HIGH"): "FIX_LATER", ("Minor", "MEDIUM"): "FIX_LATER", ("Minor", "LOW"): "FIX_LATER"}
+ORDER = ("STOP", "DECIDE", "ACCEPTED", "FIX_LATER", "NOTE")
+PROPOSE = {"1": "HIGH", "2": "MEDIUM", "3": "LOW"}
+RISK_HEAD = ["Place", "Texts", "Proposed", "Product_Risk", "Consequence", "Reach", "Can_Be_Undone", "Decided_By"]
+HEAD = ["Key", "Locale", "Place", "Kind", "Severity", "Product_Risk", "Risk_Decided_By", "Outcome", "Why", "Finding", "Evidence", "Fix", "Owner", "Accepted_By", "Until", "Reason"]
+MACHINE = {"ai", "assistant", "claude", "chatgpt", "gpt", "codex", "gemini", "llm"}
+
+
+def rows_of(path):
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return [{k: (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(f)]
+
+
+def put(path, rows, heads):
+    pathlib.Path(path).parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=heads, extrasaction="ignore")
+        w.writeheader()
+        w.writerows({k: "'" + v if isinstance(v, str) and v[:1] in "=+@" else v for k, v in r.items()} for r in rows)
+
+
+def person(name):
+    return bool(name) and not set(name.lower().replace("-", " ").split()) & MACHINE
+
+
+def places(row):
+    """From the nearest to the widest: the text, its screen, its feature."""
+    return [row.get(k, "") for k in ("Key", "Screen", "Feature") if row.get(k)]
+
+
+def start(context):
+    seen = collections.OrderedDict()
+    for r in context:
+        name = r.get("Feature") or r.get("Screen") or r.get("Key", "")
+        seen.setdefault(name, []).append(r.get("Risk", ""))
+    out = []
+    for name, risks in seen.items():
+        given = [PROPOSE[x] for x in risks if x in PROPOSE]
+        out.append({"Place": name, "Texts": len(risks), "Proposed": min(given, key=RISKS.index) if given else ""})
+    return sorted(out, key=lambda x: (RISKS.index(x["Proposed"]) if x["Proposed"] else 9, x["Place"]))
+
+
+def read_risks(rows):
+    out, faults = [], []
+    for i, r in enumerate(rows, 2):
+        level = r.get("Product_Risk", "").upper()
+        if level and level not in RISKS:
+            faults.append('line %d: Product_Risk "%s"; it is one of %s' % (i, r["Product_Risk"], ", ".join(RISKS)))
+        if not r.get("Place"):
+            faults.append("line %d: no Place" % i)
+        out.append(dict(r, Product_Risk=level, Proposed=r.get("Proposed", "").upper()))
+    return out, faults
+
+
+def risk_at(names, risks):
+    """(level, who decided, place). The nearest place wins. What no person has decided is never read as harmless: at least MEDIUM."""
+    for name in names + ["*"]:
+        for r in risks:
+            if r["Place"] == name or name != "*" and "*" in r["Place"] and r["Place"] != "*" and fnmatch.fnmatchcase(name, r["Place"]):
+                if r["Product_Risk"] and person(r.get("Decided_By", "")):
+                    return r["Product_Risk"], r["Decided_By"], r["Place"]
+                guess = r["Product_Risk"] or r["Proposed"]
+                return "HIGH" if guess == "HIGH" else "MEDIUM", "", r["Place"]
+    return "MEDIUM", "", ""
+
+
+def level(said):
+    s = {"c": "critical", "suggestion": "preference", "best practice": "preference"}.get(said.strip().lower(), said.strip().lower()).title()
+    if said.strip() in ("M", "m"):
+        s = "Major" if said.strip() == "M" else "Minor"
+    if s not in LEVELS:
+        raise ValueError('severity "%s": it is one of %s' % (said, ", ".join(LEVELS)))
+    return s
+
+
+def decide(findings, risks, context=(), functional=(), accepted=()):
+    where = {r.get("Key"): r for r in context}
+    before = {(x["Key"], x["Locale"], x["Kind"], x["Finding"]): x for x in accepted}
+    out = []
+
+    def add(row, names, kind, severity, stopped=False):
+        risk, by, place = risk_at(names, risks)
+        outcome = "STOP" if stopped else "NOTE" if severity == "Preference" else MATRIX[(severity, risk)]
+        why = "readers misread it, and only new words and a new round lift that" if stopped else "%s fault, product risk %s%s" % (severity, risk, "" if by else " (nobody has decided it; taken as at least MEDIUM)")
+        x = {"Key": row.get("Key", ""), "Locale": row.get("Locale", ""), "Place": place or (names[-1] if names else ""), "Kind": kind, "Severity": severity, "Product_Risk": risk, "Risk_Decided_By": by, "Outcome": outcome, "Why": why,
+             "Finding": row.get("Finding") or row.get("Reason") or row.get("Consequence") or row.get("Seen", ""), "Evidence": row.get("Evidence") or row.get("Evidence_Target", ""), "Fix": row.get("Fix", ""), "Owner": row.get("Owner", ""), "Accepted_By": "", "Until": "", "Reason": ""}
+        old = before.get((x["Key"], x["Locale"], x["Kind"], x["Finding"]))
+        if old and old.get("Accepted_By"):
+            x.update({k: old.get(k, "") for k in ("Accepted_By", "Until", "Reason")})
+            if outcome == "DECIDE" and by and person(old["Accepted_By"]) and old.get("Until") and old.get("Reason"):
+                x["Outcome"] = "ACCEPTED"
+            elif outcome == "STOP":
+                x["Why"] += "; a signature does not lift a STOP"
+            elif outcome == "DECIDE":
+                x["Why"] += "; an acceptance needs a decided risk, a person, a date and a reason"
+        out.append(x)
+
+    for f in findings:
+        if f.get("State", "").lower() == "resolved" or f.get("Decision", "").lower() == "withdrawn":
+            continue
+        names = places(dict(where.get(f.get("Key"), {}), **{k: v for k, v in f.items() if v}))
+        add(f, names, "language", level(f.get("Severity", "")), bool(f.get("Lifted_By")))
+    tested = set()
+    for t in functional:
+        done = t.get("Result", "").upper()
+        if done in ("PASS", "FAIL") and t.get("Evidence"):
+            tested.add((t.get("Locale", ""), t.get("Place", "")))
+        if done == "FAIL":
+            add(dict(t, Key=t.get("Case", ""), Finding=t.get("Seen", "")), [t["Place"]] if t.get("Place") else [], "function", level(t.get("Severity", "")))
+        elif done == "BLOCKED":
+            add(dict(t, Key=t.get("Case", ""), Finding="could not be tested: " + t.get("Seen", "")), [t["Place"]] if t.get("Place") else [], "function", "Major")
+    # A place can be dangerous although no fault is known there: nobody has looked.
+    if functional:
+        for l in sorted({t.get("Locale", "") for t in functional}):
+            for r in risks:
+                if (r["Product_Risk"] or r["Proposed"]) == "HIGH" and r["Place"] != "*" and (l, r["Place"]) not in tested:
+                    out.append({"Key": "", "Locale": l, "Place": r["Place"], "Kind": "not tested", "Severity": "", "Product_Risk": "HIGH", "Risk_Decided_By": r.get("Decided_By", ""), "Outcome": "DECIDE",
+                                "Why": "high product risk, and no test with evidence in this language", "Finding": "", "Evidence": "", "Fix": "test it", "Owner": "", "Accepted_By": "", "Until": "", "Reason": ""})
+    return sorted(out, key=lambda x: (x["Locale"], ORDER.index(x["Outcome"]), RISKS.index(x["Product_Risk"]), LEVELS.index(x["Severity"]) if x["Severity"] else 9, x["Key"]))
+
+
+def state(rows):
+    c = collections.Counter(x["Outcome"] for x in rows)
+    return "STOPPED" if c["STOP"] else "WAITS FOR DECISIONS" if c["DECIDE"] else "NOTHING SHOWN STOPS IT", c
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("what", choices=("start", "decide"))
+    ap.add_argument("files", nargs="+")
+    for x in ("--risks", "--context", "--functional", "--accepted"):
+        ap.add_argument(x)
+    ap.add_argument("--out", required=True)
+    try:
+        a = ap.parse_args(argv)
+    except SystemExit as err:
+        return 2 if err.code else 0
+    try:
+        if a.what == "start":
+            if pathlib.Path(a.out).exists():
+                raise ValueError("%s is there already and is not replaced" % a.out)
+            rows = start(rows_of(a.files[0]))
+            put(a.out, rows, RISK_HEAD)
+            print("%s: %d places. Proposed comes from the care level of the texts and is no decision. The owner of the product fills in Product_Risk, Consequence and Decided_By" % (a.out, len(rows)))
+            return 0
+        if not a.risks:
+            raise ValueError("--risks is missing: without it nobody has said what the product risks. `start` makes the table")
+        risks, faults = read_risks(rows_of(a.risks))
+        if faults:
+            raise ValueError("; ".join(faults[:5]))
+        rows = decide([r for f in a.files for r in rows_of(f)], risks, rows_of(a.context) if a.context else (), rows_of(a.functional) if a.functional else (), rows_of(a.accepted) if a.accepted else ())
+        put(a.out, rows, HEAD)
+        worst = 0
+        for l in sorted({x["Locale"] for x in rows}):
+            said, c = state([x for x in rows if x["Locale"] == l])
+            worst |= said != "NOTHING SHOWN STOPS IT"
+            print("%s: %s. %s" % (l or "(no language)", said, ", ".join("%s %d" % (k, c[k]) for k in ORDER if c[k])))
+        open_ = sum(not x["Risk_Decided_By"] for x in rows)
+        if open_:
+            print("%d of %d rows rest on a product risk that nobody has decided" % (open_, len(rows)))
+        if not a.functional:
+            print("No results of functional QA were given: what the product does in these languages is not shown")
+        print("Written: %s. A person releases, not this table" % a.out)
+        return int(worst)
+    except (OSError, ValueError, KeyError) as err:
+        print("stopped: %s" % err)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+```
+
+---
+
+## File: `scripts/report_site.py`
+
+```python
+#!/usr/bin/env python3
+"""Build a report as a website that opens on one overview, then figures as charts, then the problems in short, and only then the detail. For a design
+review, an audit, a study, a comparison, an analysis, a plan, a state of a project. One file, standard library only, no network.
+
+  python report_site.py kinds                                          the kinds of report and the order of their sections
+  python report_site.py start folder --kind audit --lang en,de         a report.json with that order; what is to be written says TODO
+  python report_site.py check folder/report.json                       gaps and faults (codes RPT-01 to RPT-12)
+  python report_site.py build folder/report.json --one-file page.html  one file to send
+  python report_site.py build folder/report.json --out out-folder      index.html with its pictures beside it
+  python report_site.py example folder                                 an invented report, where one lies beside this script
+
+Every text is a string, or one string for each language: {"en": "...", "de": "..."}; the first of "languages" is that of the reader. The brand is a file of
+its own (--brand FILE, else brand.json beside the content). Figures about problems are counted from the list "findings", never typed. The form of the
+file stands in references/report.md. Exit code: 0 good, 1 findings (built all the same), 2 wrong call or unreadable file.
+"""
+import argparse, base64, collections, html, json, pathlib, re, shutil, sys
+
+sys.dont_write_bytecode = True
+HERE = pathlib.Path(__file__).resolve().parent
+UI = {"author": "Author", "version": "Version", "created": "Created", "changed": "Changed", "before": "Before", "after": "After", "menu": "Contents", "appendix": "Appendix", "previous": "Back", "following": "Next", "source": "Source",
+      "who": "Who", "by": "By when", "advice": "Our advice", "larger": "Show larger", "close": "Close", "language": "Language", "critical": "Critical", "major": "Major", "minor": "Minor", "best": "Best practice", "problem": "Problem",
+      "evidence": "Evidence", "effect": "Effect", "fix": "Proposed change", "where": "Where", "confidence": "How sure", "code": "Rule", "level": "Level", "all": "All", "search": "Search", "table": "As a table", "detail": "See the detail",
+      "findings": "Findings", "none": "Nothing fits this choice.", "download": "Download the list (CSV)", "counted": "counted from the list of findings", "other": "Not named", "done": "Alone", "helped": "With help", "failed": "Not done", "of": "of",
+      "effort": "Effort", "gain": "Effect on people", "low": "low", "middle": "middle", "high": "high", "first": "Do first", "expand": "Open all", "light": "Light", "dark": "Dark", "theme": "Appearance", "rows": "rows"}
+LEVELS = {"critical": "#b72b35", "major": "#ec8a35", "minor": "#4f8ad0", "best": "#b4bdc7"}
+NIGHT = {"critical": "#e0646b", "major": "#ee9a52", "minor": "#6ea4e4", "best": "#7d8894", "done": "#3fae7f", "helped": "#ee9a52", "failed": "#e0646b"}
+RESULTS = {"done": "#1f7a54", "helped": "#ec8a35", "failed": "#b72b35"}
+SERIES = ("#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17")
+SERIES_NIGHT = ("#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23")
+CHARTS = ("bars", "stack", "share", "line", "heat", "change")
+KINDS = ("text", "picture", "compare", "flow", "cards", "quote", "table", "decisions", "note", "stats", "charts", "issues", "findings", "facts", "outcomes", "priority") + CHARTS
+SEEN = ("picture", "compare", "flow", "stats", "charts", "outcomes", "priority") + CHARTS
+FIGURES = ("charts", "outcomes") + CHARTS
+TYPES = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif", ".woff2": "font/woff2"}
+BRAND = {"accent": "#2447d8", "ink": "#12151c", "paper": "#ffffff", "band": "#12151c", "on_band": "#ffffff"}
+LOOK_UP = re.compile(r"[(\[](?:[^()\[\]]*\W)?(?:nos?\.?|nr\.?|#|findings?|issues?|errors?|defects?|lỗi|mục|befunde?|fehler)\s*#?\d+(?:\s*(?:,|–|-|and|và|und)\s*\d+)*[^()\[\]]*[)\]]", re.I)
+TODO = re.compile(r"\b(?:TODO|lorem ipsum|TBD)\b", re.I)
+GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.4 5 12.6 0 18M12 3c-5 5.4-5 12.6 0 18"/></svg>'
+ICON = {"light": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>',
+        "dark": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg>'}
+COMMA = {"vi", "de", "fr", "es", "it", "pt", "nl", "ru", "pl", "cs", "da", "sv", "nb", "fi", "tr", "id", "uk", "el", "hu", "ro"}
+
+# The order of each kind of report: overview, figures, problems in short, then the detail. (id, name in the menu, group, what belongs there, blocks)
+FRONT = [("overview", "Overview", "", "the answer in one sentence", ["stats", "picture"]), ("figures", "Figures", "", "what the figures show, as a sentence", ["charts"]), ("problems", "Problems in short", "", "what lies behind most of it", ["issues", "priority"])]
+BACK = [("next", "What next", "Decide", "what has to be decided, and by whom", ["decisions"]), ("all", "All findings", "Appendix", "every finding", ["findings"]), ("method", "How it was done", "Appendix", "what was looked at, how, and what could not be judged", ["facts"])]
+OUTLINES = {
+    "review": ("a design review", FRONT + [("detail-1", "First problem", "Detail", "the first large problem, as a sentence", ["compare"])] + BACK),
+    "audit": ("a check against rules, item by item", FRONT + [("detail-1", "First problem", "Detail", "the first large problem, as a sentence", ["picture"])] + BACK),
+    "study": ("results of a test, interviews or a survey", FRONT[:1] + [("figures", "Figures", "", "who managed what, as a sentence", ["outcomes", "charts"])] + FRONT[2:] + [("detail-1", "First insight", "Detail", "the first insight, as a sentence", ["quote", "picture"])] + BACK),
+    "benchmark": ("a comparison with other products", [FRONT[0], ("figures", "Figures", "", "who does what, as a sentence", ["heat", "charts"]), ("problems", "What we learn", "", "patterns to take, to leave, and gaps", ["cards"]), ("detail-1", "First moment", "Detail", "the same moment in each product, as a sentence", ["flow"])] + BACK[:1] + [("all", "Matrix", "Appendix", "every product and criterion", ["table"]), BACK[2]]),
+    "analysis": ("an analysis of data, a risk or a process", FRONT + [("detail-1", "First point", "Detail", "the first large point, as a sentence", ["bars"])] + BACK),
+    "plan": ("a plan of a study, a roadmap, a strategy", [("overview", "Overview", "", "what is decided at the end, and why now", ["facts"]), ("figures", "At a glance", "", "what is known today", ["charts"]), ("problems", "Questions", "", "what we do not know yet", ["cards"]), ("detail-1", "How", "Detail", "the way, step by step", ["facts"])] + BACK[:1] + BACK[2:]),
+    "status": ("where a project stands", FRONT + [("detail-1", "First blocker", "Detail", "what holds the most up, as a sentence", ["text"])] + BACK),
+}
+
+
+class Wrong(Exception):
+    pass
+
+
+def many(x):
+    return [] if x in (None, "") else x if isinstance(x, list) else [x]
+
+
+def load(path):
+    try:
+        return json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError) as x:
+        raise Wrong("cannot read %s: %s" % (path, x))
+    except json.JSONDecodeError as x:
+        raise Wrong("%s is no valid JSON: %s" % (path, x))
+
+
+def light(c):
+    return sum(k * (v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4) for k, v in zip((.2126, .7152, .0722), (int(c[i:i + 2], 16) / 255 for i in (1, 3, 5))))
+
+
+def contrast(a, b):
+    x, y = sorted((light(a), light(b)), reverse=True)
+    return (x + .05) / (y + .05)
+
+
+e = lambda x: html.escape(str(x), quote=True)
+
+
+def initials(name):
+    w = re.sub(r"\(.*?\)", "", name).split() or ["?"]
+    return (w[0][0] + (w[-1][0] if len(w) > 1 else "")).upper()
+
+
+def mark(name):
+    """No logo given: a mark from the initials of the author. It stands for the paper and is never shown as the logo of a company."""
+    i = initials(name)
+    return '<svg class="logo" viewBox="0 0 36 36" role="img" aria-label="%s"><path d="M0 0h36v26L26 36H0z" fill="var(--accent)"/><text x="18" y="23.5" text-anchor="middle" font-size="15" font-weight="700" fill="var(--paper)">%s</text></svg>' % (e(i), e(i))
+
+
+class Report:
+    def __init__(self, path, brand=None):
+        self.dir, self.d = pathlib.Path(path).resolve().parent, load(path)
+        if not isinstance(self.d, dict) or not self.d.get("title"):
+            raise Wrong('the report needs "title"')
+        self.langs = self.d.get("languages") or ["en"]
+        if not isinstance(self.langs, list) or not all(isinstance(x, str) and re.fullmatch(r"[a-z]{2,3}(-[A-Za-z0-9]+)*", x) for x in self.langs):
+            raise Wrong('"languages" is a list of codes such as ["vi", "en"]; the first one is that of the reader')
+        b = pathlib.Path(brand).resolve() if brand else self.dir / self.d.get("brand", "brand.json")
+        if brand and not b.exists():
+            raise Wrong("no brand file at %s" % b)
+        self.brand_dir, self.b = b.parent, load(b) if b.exists() else {}
+        self.colours = dict(BRAND, **self.b.get("colours", {}))
+        for k, v in self.colours.items():
+            if not re.fullmatch(r"#[0-9a-fA-F]{6}", str(v)):
+                raise Wrong('brand: colour "%s" must be written like #2447d8' % k)
+        self.words, self.missing = {x: [] for x in self.langs}, []
+        self.found = many(self.d.get("findings"))
+        for i, f in enumerate(self.found, 1):
+            if not isinstance(f, dict) or not f.get("id") or not f.get("title"):
+                raise Wrong('finding number %d needs "id" and "title"' % i)
+            if f.get("level") not in LEVELS:
+                raise Wrong('finding "%s": level is one of %s' % (f["id"], ", ".join(LEVELS)))
+        self.parts = many(self.d.get("sections"))
+        if not self.parts:
+            raise Wrong('the report needs "sections"')
+        for i, s in enumerate(self.parts, 1):
+            if not isinstance(s, dict) or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", str(s.get("id", ""))) or not s.get("title"):
+                raise Wrong('section %d needs "title" and an "id" of small letters, digits and hyphens' % i)
+            for b in blocks(s):
+                if not isinstance(b, dict) or b.get("kind") not in KINDS:
+                    raise Wrong('section "%s": kind must be one of %s' % (s["id"], ", ".join(KINDS)))
+
+    # texts: the page carries the reader's language; the others lie in a list and are put in by script
+    def text(self, x, where=""):
+        if x is None:
+            x = ""
+        if not isinstance(x, dict):
+            return [str(x)] * len(self.langs)
+        for lang in self.langs:
+            if not x.get(lang) and (lang, where) not in self.missing:
+                self.missing.append((lang, where))
+        first = next((x[k] for k in self.langs if x.get(k)), "")
+        return [str(x.get(k) or first) for k in self.langs]
+
+    def keep(self, v):
+        for k, lang in enumerate(self.langs):
+            self.words[lang].append(v[k])
+        return len(self.words[self.langs[0]]) - 1
+
+    def t(self, x, tag="span", cls="", where=""):
+        v = x if isinstance(x, tuple) else self.text(x, where)
+        attr = ' class="%s"' % cls if cls else ""
+        if len(set(v)) > 1:
+            attr += ' data-t="%d"' % self.keep(v)
+        return "<%s%s>%s</%s>" % (tag, attr, e(v[0]), tag)
+
+    def ui(self, key):
+        mine = self.d.get("labels", {})
+        return {x: mine.get(x, {}).get(key) or UI[key] for x in self.langs}
+
+    def u(self, key, tag="span", cls=""):
+        return self.t(self.ui(key), tag, cls)
+
+    def num(self, v, unit=""):
+        """A number as people of each language write it."""
+        out = []
+        for lang in self.langs:
+            s = "{:,.10g}".format(v) if isinstance(v, (int, float)) else str(v)
+            if lang.split("-")[0] in COMMA:
+                s = s.replace(",", "\u2009").replace(".", ",")
+            out.append(s + unit)
+        return tuple(out)
+
+    def join(self, *parts, sep=" "):
+        """Parts in every language, put together; each a text, a number from num(), or a plain string."""
+        rows = [p if isinstance(p, tuple) else self.text(p) for p in parts]
+        return tuple(sep.join(r[i] for r in rows if r[i]) for i in range(len(self.langs)))
+
+
+def blocks(s):
+    return many(s.get("blocks"))
+
+
+def inner(b):
+    """A block and the charts inside it."""
+    return [b] + (many(b.get("items")) if b["kind"] == "charts" else [])
+
+
+def shots(b):
+    k = b["kind"]
+    return [b] if k == "picture" else [b["before"], b["after"]] if k == "compare" else many(b.get("items")) if k in ("flow", "cards") else []
+
+
+def key(x):
+    return json.dumps(x, sort_keys=True, ensure_ascii=False) if isinstance(x, dict) else str(x)
+
+
+def counted(r, by="area", split=True):
+    """Problems counted by one of their fields, most serious first: [(name, {level: number})]."""
+    names, n = {}, collections.defaultdict(collections.Counter)
+    for f in r.found:
+        x = f.get(by) or r.ui("other")
+        names[key(x)] = x
+        n[key(x)][f["level"]] += 1
+    order = sorted(n, key=lambda k: tuple(-n[k][lv] for lv in LEVELS))
+    return [(names[k], n[k]) for k in order]
+
+
+def behind(r, issue):
+    """The findings of an issue."""
+    ids = {str(x) for x in many(issue.get("findings"))}
+    return [f for f in r.found if str(f["id"]) in ids]
+
+
+def findings(r):
+    out, d = [], r.d
+    say = lambda c, l, w, t: out.append({"code": c, "level": l, "where": str(w), "finding": t})
+    if not d.get("purpose"):
+        say("RPT-01", "M", "report", '"purpose" is missing: who reads this, and what do they know or decide afterwards')
+    for k in ("author", "version", "created"):
+        if not d.get(k):
+            say("RPT-02", "M", "footer", '"%s" is missing' % k)
+    if not r.b.get("logo"):
+        say("RPT-02", "m", "brand", "no logo: a mark from the initials of the author stands in its place")
+    ids = [s["id"] for s in r.parts]
+    for x in sorted({i for i in ids if ids.count(i) > 1}):
+        say("RPT-03", "C", x, "this id is there twice")
+    main = [s for s in r.parts if not s.get("appendix")]
+    kinds = lambda s: [b["kind"] for b in blocks(s)]
+    if main and not set(kinds(main[0])) & set(SEEN + ("facts",)):
+        say("RPT-04", "M", main[0]["id"], "the overview shows no figure and no picture")
+    bare = [s["id"] for s in main if not set(kinds(s)) & set(SEEN + ("issues", "decisions", "facts", "findings"))]
+    if len(bare) * 2 > len(main):
+        say("RPT-04", "M", "report", "%d of %d sections show nothing to look at: %s" % (len(bare), len(main), ", ".join(bare)))
+    tables = [s["id"] for s in main if "table" in kinds(s)]
+    if len(tables) > 1 and len(tables) * 5 > len(main):
+        say("RPT-05", "M", ", ".join(tables), "tables in %d of %d sections; full lists belong in the appendix" % (len(tables), len(main)))
+    if d.get("about") == "review" and not any("compare" in kinds(s) for s in main):
+        say("RPT-06", "M", "report", "a review without a screen before and after")
+    for s in r.parts:
+        if len(r.text(s["title"])[0].split()) > 16:
+            say("RPT-07", "m", s["id"], "a title of more than 16 words")
+        for b in blocks(s):
+            for x in shots(b):
+                if b["kind"] != "cards" and not x.get("file"):
+                    say("RPT-06", "M", s["id"], "a picture is missing: %s" % r.text(x.get("caption") or x.get("title"))[0])
+                if x.get("file") and not (r.dir / x["file"]).is_file():
+                    say("RPT-06", "C", s["id"], "%s is not there" % x["file"])
+                if x.get("file") and not (x.get("alt") or x.get("caption") or x.get("title")):
+                    say("RPT-06", "M", s["id"], "%s has no words that say what it shows" % x["file"])
+            for c in inner(b):
+                if (c.get("kind") in CHARTS + ("quote", "outcomes") or c.get("kind") == "stats") and c.get("from") != "findings" and not (c.get("source") or b.get("source")):
+                    say("RPT-08", "M", s["id"], "figures or a quote without a source")
+                if c.get("kind") in CHARTS and not c.get("title") and b["kind"] == "charts":
+                    say("RPT-08", "M", s["id"], "a chart without a title that says what it shows")
+                if c.get("from") == "findings" and not r.found:
+                    say("RPT-12", "M", s["id"], 'counts "findings", and there are none')
+            if b["kind"] not in ("table", "findings") and not s.get("appendix"):
+                hit = LOOK_UP.search(json.dumps({k: v for k, v in b.items() if k != "items" or b["kind"] != "issues"}, ensure_ascii=False))
+                if hit:
+                    say("RPT-09", "M", s["id"], "'%s' has to be looked up; say and show the thing itself" % hit.group(0))
+    left = len(TODO.findall(json.dumps(d, ensure_ascii=False)))
+    if left:
+        say("RPT-10", "C", "report", "%d places are still to be written (TODO)" % left)
+    # overview, figures, problems in short, detail
+    pos = lambda want: next((i for i, s in enumerate(main) if set(kinds(s)) & set(want)), None)
+    figures, short, full = pos(FIGURES), pos(("issues",)), pos(("findings",))
+    if figures is None and not d.get("no_figures"):
+        say("RPT-11", "M", "report", 'no figures as charts; if there is nothing to count, say why in "no_figures"')
+    elif figures is not None and figures > 2:
+        say("RPT-11", "M", main[figures]["id"], "the figures come after the detail; they belong right after the overview")
+    if r.found:
+        if short is None:
+            say("RPT-11", "M", "report", '%d findings and no "issues" block that says in short what lies behind them' % len(r.found))
+        elif short > 3 or full is not None and full < short:
+            say("RPT-11", "M", main[short]["id"], "the problems in short belong before the detail")
+        if not any("findings" in kinds(s) for s in r.parts):
+            say("RPT-12", "M", "report", "the list of findings is shown nowhere")
+        known = {str(f["id"]) for f in r.found}
+        seen = [str(f["id"]) for f in r.found]
+        for x in sorted({i for i in seen if seen.count(i) > 1}):
+            say("RPT-12", "C", x, "this finding is there twice")
+        told = set()
+        for s in r.parts:
+            for b in blocks(s):
+                for i in many(b.get("items")) if b["kind"] == "issues" else []:
+                    mine = {str(x) for x in many(i.get("findings"))}
+                    told |= mine
+                    for x in sorted(mine - known):
+                        say("RPT-12", "C", s["id"], 'names the finding "%s", which is not in the list' % x)
+                    if i.get("section") and i["section"] not in ids:
+                        say("RPT-12", "C", s["id"], 'leads to the section "%s", which is not there' % i["section"])
+        for f in r.found:
+            lacks = [k for k in ("where", "evidence", "fix") if not f.get(k)]
+            if lacks:
+                say("RPT-12", "M", f["id"], "not said: " + ", ".join(lacks))
+            if short is not None and f["level"] in ("critical", "major") and str(f["id"]) not in told:
+                say("RPT-12", "M", f["id"], "a %s finding that no problem in short names" % f["level"])
+    page(r, lambda f: "")
+    for lang, where in r.missing:
+        say("RPT-07", "M", where or "text", "no text in '%s'" % lang)
+    for x in r.langs:
+        gap = [k for k in UI if x != "en" and not d.get("labels", {}).get(x, {}).get(k)]
+        if gap:
+            say("RPT-07", "m", "labels", "%s: still in English: %s" % (x, ", ".join(gap)))
+    for a, b in (("accent", "paper"), ("ink", "paper")):
+        c = contrast(r.colours[a], r.colours[b])
+        if c < 4.5:
+            say("RPT-02", "M", "brand", "%s on %s: contrast %.1f to 1, below 4.5" % (a, b, c))
+    return sorted(out, key=lambda x: "CMm".index(x["level"]))
+
+
+# ---- figures. Bars and tables are HTML, so that they can be read, printed and scaled; only a line is a drawing
+def tip(r, *parts):
+    """Words shown when a mark is pointed at."""
+    return ' data-tip="%d"' % r.keep(r.join(*parts, sep="\n"))
+
+
+def legend(r, names, colours, w):
+    return '<ul class="legend">%s</ul>' % "".join('<li><i style="background:%s"></i>%s</li>' % (c, r.t(n, where=w)) for n, c in zip(names, colours)) if len(names) > 1 else ""
+
+
+def as_table(r, head, rows, w):
+    cell = lambda x, tag: r.t(x, tag, where=w) if not isinstance(x, (int, float)) else r.t(r.num(x), tag)
+    return '<details class="astable"><summary>%s</summary><div class="scroll"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div></details>' % (
+        r.u("table"), "".join(cell(x, "th") for x in head), "".join("<tr>%s</tr>" % "".join(cell(x, "td") for x in row) for row in rows))
+
+
+def data_of(r, c):
+    """Rows and series of a chart: given, or counted from the findings by area, theme or level."""
+    if c.get("from") != "findings":
+        return many(c.get("items")), many(c.get("series")), many(c.get("colours"))
+    if c["kind"] in ("share",) or c.get("by") == "level":
+        n = collections.Counter(f["level"] for f in r.found)
+        return [{"label": r.ui(k), "value": n[k], "colour": "var(--%s)" % k, "plain": LEVELS[k]} for k in LEVELS if n[k]], [], []
+    rows, used = counted(r, c.get("by", "area")), [k for k in LEVELS if any(f["level"] == k for f in r.found)]
+    if c["kind"] == "bars":
+        return sorted(({"label": a, "value": sum(n.values())} for a, n in rows), key=lambda x: -x["value"]), [], []
+    return [{"label": a, "values": [n[k] for k in used]} for a, n in rows], [r.ui(k) for k in used], ["var(--%s)" % k for k in used]
+
+
+def chart(r, c, w):
+    k, unit = c["kind"], str(c.get("unit", ""))
+    items, series, colours = data_of(r, c)
+    colours = colours or ["var(--s%d)" % i for i in range(len(SERIES))]
+    if len(series) > len(colours):
+        raise Wrong('section "%s": a chart takes at most %d series; put the rest together as "other" or make several charts' % (w, len(colours)))
+    val = lambda v: r.num(v, unit)
+    if k == "bars":
+        top = c.get("top") or max([x.get("high", x["value"]) for x in items] + [0]) or 1
+        any_on = any(x.get("mark") for x in items)
+        row = lambda x: '<li%s tabindex="0"%s>%s<span class="track"><i style="width:%.2f%%%s"></i>%s</span>%s</li>' % (
+            ' class="on"' if x.get("mark") or not any_on else "", tip(r, x["label"], val(x["value"]), x.get("note", "")), r.t(x["label"], "span", "lbl", w), 100 * x["value"] / top, ";background:" + x["colour"] if x.get("colour") else "",
+            '<u style="left:%.2f%%;width:%.2f%%"></u>' % (100 * x["low"] / top, 100 * (x["high"] - x["low"]) / top) if "low" in x and "high" in x else "", r.t(val(x["value"]), "b"))
+        goal = '<p class="goal">%s</p>' % r.t(r.join(c["goal"].get("label", ""), val(c["goal"]["value"]))) if c.get("goal") else ""
+        line = ' style="--goal:%.4f"' % (c["goal"]["value"] / top) if c.get("goal") else ""
+        body = '<ul class="bars%s"%s>%s</ul>%s' % (" aim" if c.get("goal") else "", line, "".join(row(x) for x in items), goal)
+        table = as_table(r, [c.get("name", ""), c.get("measure", unit)], [[x["label"], val(x["value"])] for x in items], w)
+    elif k == "stack":
+        full = max([sum(x["values"]) for x in items] + [0]) or 1
+        body = legend(r, series, colours, w) + '<ul class="bars stack">%s</ul>' % "".join('<li>%s<span class="track">%s</span>%s</li>' % (r.t(x["label"], "span", "lbl", w), "".join(
+            '<i tabindex="0" style="width:%.2f%%;background:%s"%s></i>' % (100 * v / full, colours[i], tip(r, x["label"], r.join(series[i], val(v)))) for i, v in enumerate(x["values"]) if v), r.t(val(sum(x["values"])), "b")) for x in items)
+        table = as_table(r, [c.get("name", "")] + series, [[x["label"]] + [val(v) for v in x["values"]] for x in items], w)
+    elif k == "share":
+        total = sum(x["value"] for x in items) or 1
+        tone = lambda i, x: x.get("colour") or colours[i % len(colours)]
+        ground = lambda i, x: x.get("plain") or x.get("colour") or SERIES[i % len(SERIES)]
+        ink = lambda q: "#fff" if q.startswith("#") and contrast(q, "#ffffff") >= 4.2 else "#12151c"
+        body = '<div class="share">%s</div><ul class="legend wide">%s</ul>' % ("".join('<i tabindex="0" style="flex:%s;background:%s;color:%s"%s>%s</i>' % (x["value"], tone(i, x), ink(ground(i, x)), tip(r, x["label"], r.join(val(x["value"]), r.num(round(100 * x["value"] / total), "%"), sep=" · ")),
+            r.t(r.num(round(100 * x["value"] / total), "%")) if x["value"] / total > .08 else "") for i, x in enumerate(items) if x["value"]),
+            "".join('<li><i style="background:%s"></i>%s<b>%s</b></li>' % (tone(i, x), r.t(x["label"], where=w), r.t(val(x["value"]))) for i, x in enumerate(items)))
+        table = ""
+    elif k == "heat":
+        low, high = 0, max([v for x in items for v in x["values"] if isinstance(v, (int, float))] + [0]) or 1
+        high = c.get("top") or high
+        cell = lambda x, i, v: '<td tabindex="0"%s style="%s">%s</td>' % (tip(r, x["label"], r.join(series[i], val(v) if isinstance(v, (int, float)) else v)), "--p:%d%%;color:%s" % (round(8 + 84 * v / high), "#fff" if v / high > .55 else "var(--ink)") if isinstance(v, (int, float)) else "--p:0%", r.t(val(v) if isinstance(v, (int, float)) else v or "–"))
+        body = '<div class="scroll"><table class="heat"><thead><tr><th></th>%s</tr></thead><tbody>%s</tbody></table></div>' % ("".join(r.t(s, "th", where=w) for s in series), "".join("<tr%s>%s%s</tr>" % (' class="on"' if x.get("mark") else "", r.t(x["label"], "th", where=w), "".join(cell(x, i, v) for i, v in enumerate(x["values"]))) for x in items))
+        table = ""
+    elif k == "change":
+        top = c.get("top") or max([max(x["before"], x["after"]) for x in items] + [0]) or 1
+        body = legend(r, [c.get("was") or r.ui("before"), c.get("now") or r.ui("after")], ["var(--was)", "var(--fill)"], w) + '<ul class="bars dumb">%s</ul>' % "".join(
+            '<li tabindex="0"%s>%s<span class="track"><s style="left:%.2f%%;width:%.2f%%"></s><em style="left:%.2f%%"></em><em class="now" style="left:%.2f%%"></em></span>%s</li>' % (tip(r, x["label"], r.join(val(x["before"]), "→", val(x["after"]))), r.t(x["label"], "span", "lbl", w),
+            100 * min(x["before"], x["after"]) / top, 100 * abs(x["after"] - x["before"]) / top, 100 * x["before"] / top, 100 * x["after"] / top, r.t(val(x["after"]), "b")) for x in items)
+        table = as_table(r, [c.get("name", ""), c.get("was") or r.ui("before"), c.get("now") or r.ui("after")], [[x["label"], val(x["before"]), val(x["after"])] for x in items], w)
+    else:                                                                   # line: items are the points in time, series the lines
+        if not series:
+            series, items = [c.get("title", "")], [dict(x, values=[x["value"]]) for x in items]
+        nums = [v for x in items for v in x["values"] if v is not None]
+        top, W, H, L, R, B = nice(max(nums + [0]) or 1), 1000 if c.get("wide") else 480, 260, 40, 48, 28
+        X = lambda i: L + (W - L - R) * (i / max(1, len(items) - 1))
+        Y = lambda v: 12 + (H - 12 - B) * (1 - v / top)
+        tint = ["var(--accent)"] if len(series) == 1 else colours
+        grid = "".join('<path d="M%d %.1fH%d" class="grid"/>%s' % (L, Y(top * q / 4), W - R, svg(r, r.num(round(top * q / 4, 6), unit), L - 8, Y(top * q / 4) + 4, "end")) for q in range(0, 5, 2 if top < 4 else 1))
+        step = max(1, -(-len(items) // 7))
+        names = "".join(svg(r, x["label"], X(i), H - 6, "middle") for i, x in enumerate(items) if i % step == 0 or i == len(items) - 1)
+        lines = ""
+        for s in range(len(series)):
+            at = [(X(i), Y(x["values"][s]), x["values"][s]) for i, x in enumerate(items) if x["values"][s] is not None]
+            if at:
+                lines += '<path d="M%s" fill="none" stroke="%s" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="%.1f" cy="%.1f" r="4.5" fill="%s" stroke="var(--paper)" stroke-width="2"/>' % ("L".join("%.1f %.1f" % p[:2] for p in at), tint[s], at[-1][0], at[-1][1], tint[s])
+                lines += svg(r, val(at[-1][2]), at[-1][0] + 10, at[-1][1] + 4, "start", "end") if len(series) == 1 else ""
+        half = (W - L - R) / max(1, len(items) - 1) / 2
+        hits = "".join('<g class="hit" tabindex="0"%s><rect x="%.1f" y="0" width="%.1f" height="%d"/><path d="M%.1f 12V%d"/></g>' % (tip(r, x["label"], *[r.join(n if len(series) > 1 else "", val(x["values"][s])) for s, n in enumerate(series) if x["values"][s] is not None]), X(i) - half, 2 * half, H - B, X(i), H - B) for i, x in enumerate(items))
+        body = legend(r, series, tint, w) + '<div class="scroll"><svg class="line" viewBox="0 0 %d %d" role="img" aria-label="%s">%s%s%s%s</svg></div>' % (W, H, e(r.text(c.get("title", ""))[0]), grid, names, lines, hits)
+        table = as_table(r, [c.get("name", "")] + series, [[x["label"]] + ["–" if v is None else val(v) for v in x["values"]] for x in items], w)
+    said = r.join(c["source"]) if c.get("source") else r.join(r.ui("counted")) if c.get("from") == "findings" else None
+    return '<figure class="chart%s">%s%s%s%s%s</figure>' % (" full" if c.get("wide") else "", r.t(c["title"], "h3", where=w) if c.get("title") else "", r.t(c["note"], "p", "sub", w) if c.get("note") else "", body, table, '<p class="src">%s: %s</p>' % (r.u("source"), r.t(said)) if said else "")
+
+
+def nice(v):
+    """The next round number above, for an axis."""
+    p = 10 ** (len(str(int(v))) - 1) if v >= 1 else 1
+    return next(q * p for q in (1, 2, 4, 5, 8, 10, 20) if q * p >= v)
+
+
+def svg(r, x, X, Y, anchor, cls=""):
+    v = x if isinstance(x, tuple) else r.text(x)
+    return '<text x="%.1f" y="%.1f" text-anchor="%s"%s%s>%s</text>' % (X, Y, anchor, ' class="%s"' % cls if cls else "", ' data-t="%d"' % r.keep(v) if len(set(v)) > 1 else "", e(v[0]))
+
+
+def tag(r, level):
+    return '<span class="tag %s"><i></i>%s</span>' % (level, r.u(level))
+
+
+def stats(r, b, w):
+    if b.get("from") == "findings":
+        n = collections.Counter(f["level"] for f in r.found)
+        items = [{"value": len(r.found), "label": r.ui("findings")}] + [{"value": n[k], "label": r.ui(k), "level": k} for k in LEVELS if n[k] or k in ("critical", "major")] + many(b.get("items"))
+    else:
+        items = many(b["items"])
+    one = lambda x: '<div>%s%s%s</div>' % (r.t(x["value"] if isinstance(x["value"], (str, dict)) else r.num(x["value"], str(x.get("unit", ""))), "b"), '<p class="label">%s%s</p>' % ('<i class="dot %s"></i>' % x["level"] if x.get("level") in LEVELS else "", r.t(x["label"], where=w)), r.t(x["note"], "p", "sub", w) if x.get("note") else "")
+    src = '<p class="src">%s: %s</p>' % (r.u("source"), r.t(b["source"], where=w)) if b.get("source") else ""
+    return '<div class="stats">%s</div>%s' % ("".join(one(x) for x in items), src)
+
+
+def issues(r, b, w):
+    """The problems in short: what it is, how serious, how many findings stand behind it, and the way to the detail."""
+    out = []
+    for x in many(b["items"]):
+        mine = behind(r, x)
+        level = x.get("level") or next((k for k in LEVELS if any(f["level"] == k for f in mine)), None)
+        size = r.join(r.num(len(mine)), r.ui("findings"), sep=" ") if mine else None
+        out.append('<li>%s<div>%s%s</div><p class="meta">%s%s%s</p></li>' % (tag(r, level) if level else "<span></span>", r.t(x["title"], "h3", where=w), r.t(x.get("text", ""), "p", where=w), r.t(size, "span") if size else "", " · " if size and x.get("section") else "", '<a href="#%s">%s</a>' % (e(x["section"]), r.u("detail")) if x.get("section") else ""))
+    return '<ol class="issues">%s</ol>' % "".join(out)
+
+
+def listed(r, b, w, shot):
+    """Every finding, closed, with a choice of level and place, a search and a table to take away."""
+    want = {str(x) for x in many(b.get("only"))}
+    items = sorted((f for f in r.found if not want or str(f["id"]) in want), key=lambda f: list(LEVELS).index(f["level"]))
+    used = [k for k in LEVELS if any(f["level"] == k for f in items)]
+    places = [a for a, _ in counted(r, "area")] if any(f.get("area") for f in items) else []
+    rows = ""
+    for f in items:
+        facts = "".join('<div>%s%s</div>' % (r.u(k, "dt"), r.t(f[k], "dd", where=f["id"])) for k in ("problem", "evidence", "effect", "fix", "confidence", "code") if f.get(k))
+        rows += '<details class="finding" data-level="%s" data-area="%d"><summary>%s<span class="what">%s</span>%s</summary><div class="body">%s<dl>%s</dl></div></details>' % (f["level"], [key(a) for a in places].index(key(f.get("area") or r.ui("other"))) if places else 0, tag(r, f["level"]), r.t(f["title"], where=f["id"]), r.t(f.get("where", ""), "span", "at", f["id"]), shot(f, "") if f.get("file") else "", facts)
+    chips = '<div class="chips" role="group"><button data-level="" aria-pressed="true">%s <b>%d</b></button>%s</div>' % (r.u("all"), len(items), "".join('<button data-level="%s" aria-pressed="false"><i class="dot %s"></i>%s <b>%d</b></button>' % (k, k, r.u(k), sum(f["level"] == k for f in items)) for k in used))
+    pick = '<label>%s<select><option value="">–</option>%s</select></label>' % (r.u("where"), "".join('<option value="%d"%s>%s</option>' % (i, ' data-t="%d"' % r.keep(r.join(a)) if len(set(r.join(a))) > 1 else "", e(r.join(a)[0])) for i, a in enumerate(places))) if len(places) > 1 else ""
+    sheet = [[r.join(r.ui(k)) for k in ("level", "where", "problem", "evidence", "effect", "fix", "confidence", "code")]] + [[r.join(r.ui(f["level"])), r.join(f.get("where", "")), r.join(f["title"], f.get("problem", ""), sep=". ")] + [r.join(f.get(k, "")) for k in ("evidence", "effect", "fix", "confidence", "code")] for f in items]
+    csv = [[[c[i] for c in row] for row in sheet] for i in range(len(r.langs))]
+    return '<div class="filter">%s%s<label>%s<input type="search"></label><button class="plain" data-open>%s</button><button class="plain" data-csv>%s</button></div><div class="list">%s</div><p class="empty" hidden>%s</p><script type="application/json" class="sheet">%s</script>' % (
+        chips, pick, r.u("search"), r.u("expand"), r.u("download"), rows, r.u("none"), json.dumps(csv, ensure_ascii=False).replace("<", "\\u003c"))
+
+
+def outcomes(r, b, w):
+    """Who managed what: one mark for each person, so that a small number is never shown as a percentage."""
+    rows = ""
+    for x in many(b["items"]):
+        got = [v if isinstance(v, dict) else {"result": v} for v in x["results"]]
+        ok = sum(v["result"] == "done" for v in got)
+        rows += '<li>%s<span class="marks">%s</span><b>%s</b>%s</li>' % (r.t(x["label"], "span", "lbl", w), "".join('<i tabindex="0" class="%s"%s></i>' % (v["result"], tip(r, v.get("who", ""), r.ui(v["result"]), v.get("note", ""))) for v in got), r.t(r.join(r.num(ok), r.ui("of"), r.num(len(got)))), r.t(x["note"], "p", "sub", w) if x.get("note") else "")
+    return '<figure class="chart full">%s%s<ul class="outcomes">%s</ul>%s</figure>' % (r.t(b["title"], "h3", where=w) if b.get("title") else "", legend(r, [r.ui(k) for k in RESULTS], ["var(--%s)" % k for k in RESULTS], w), rows, '<p class="src">%s: %s</p>' % (r.u("source"), r.t(b["source"], where=w)) if b.get("source") else "")
+
+
+def priority(r, b, w):
+    """Effect against effort in nine fields; what to do first stands at the top left."""
+    names, cells = ("low", "middle", "high"), collections.defaultdict(list)
+    for x in many(b["items"]):
+        cells[(x["effect"], x["effort"])].append(x)
+    grid = "".join('<div class="axis">%s</div>%s' % (r.u(a), "".join('<div class="cell%s">%s%s</div>' % (" best" if (a, q) == ("high", "low") else "", r.u("first", "p", "hint") if (a, q) == ("high", "low") else "", "".join(r.t(x["label"], "span", "chip", w) for x in cells[(a, q)])) for q in names)) for a in reversed(names))
+    return '<figure class="chart full">%s<div class="prio"><p class="up">%s</p><div class="nine">%s<div></div>%s</div><p class="right">%s</p></div></figure>' % (r.t(b["title"], "h3", where=w) if b.get("title") else "", r.u("gain"), grid, "".join('<div class="axis x">%s</div>' % r.u(q) for q in names), r.u("effort"))
+
+
+def page(r, src):
+    d, t, u = r.d, r.t, r.u
+    r.words = {x: [] for x in r.langs}
+    pic = lambda f, cls: '<img class="logo%s" src="%s" alt="%s">' % (cls, e(src(r.brand_dir / f)), e(r.b.get("name", "")))
+    day, night_ = r.b.get("logo"), r.b.get("logo_on_band")                  # the second one is for dark ground
+    logo = (pic(day, " day") + pic(night_, " night") if day and night_ else pic(day or night_, " plate" if day else "")) if day or night_ else mark(r.text(d.get("author") or d["title"])[0])
+
+    def shot(x, w, cls=""):
+        words = r.text(x.get("alt") or x.get("caption") or x.get("title"))[0]
+        marks = "".join('<i style="left:%.2f%%;top:%.2f%%;width:%.2f%%;height:%.2f%%"></i>' % tuple(100 * float(m[k]) for k in "xywh") for m in many(x.get("marks")))
+        inside = '<button class="shot" title="%s"><span><img src="%s" alt="%s">%s</span></button>' % (UI["larger"], e(src(r.dir / x["file"])), e(words), marks) if x.get("file") else '<div class="shot none">%s</div>' % e(words)
+        return '<figure class="%s">%s%s</figure>' % (cls, inside, w)
+
+    def data_table(head, rows, w, cls=""):
+        """A table people can read and use: head that stays, stripes, sorted by a press on its head, and a search where it is long."""
+        search = '<div class="find"><label>%s<input type="search"></label><span><b>%d</b> %s</span></div>' % (u("search"), len(rows), u("rows")) if len(rows) > 8 else ""
+        return '<div class="data">%s<div class="scroll"><table class="grid-lines"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div></div>' % (search, "".join('<th aria-sort="none"><button>%s</button></th>' % t(x, where=w) for x in head), "".join("<tr>%s</tr>" % "".join(t(x, "td", where=w) for x in row) for row in rows))
+
+    def source(b, w):
+        return '<p class="src">%s: %s</p>' % (u("source"), t(b["source"], where=w)) if b.get("source") else ""
+
+    def block(b, w):
+        k = b["kind"]
+        points = lambda: '<ul class="points">%s</ul>' % "".join(t(x, "li", where=w) for x in many(b.get("points"))) if b.get("points") else ""
+        if k in CHARTS:
+            return chart(r, b, w)
+        if k == "charts":
+            return '<div class="grid">%s</div>' % "".join(chart(r, c, w) for c in many(b["items"]))
+        if k in ("stats", "issues", "outcomes", "priority"):
+            return {"stats": stats, "issues": issues, "outcomes": outcomes, "priority": priority}[k](r, b, w)
+        if k == "findings":
+            return listed(r, b, w, shot)
+        if k == "facts":
+            return '<div class="facts">%s</div>' % "".join('<div%s>%s%s%s</div>' % (' class="full"' if x.get("wide") else "", t(x["title"], "h3", where=w), "".join(t(y, "p", where=w) for y in many(x.get("text"))), '<ul class="points">%s</ul>' % "".join(t(y, "li", where=w) for y in many(x["points"])) if x.get("points") else "") for x in many(b["items"]))
+        if k == "text":
+            return '<div class="text">%s%s</div>' % ("".join(t(x, "p", where=w) for x in many(b.get("text"))), points())
+        if k == "note":
+            return '<aside class="note">%s</aside>' % t(b["text"], "p", where=w)
+        if k == "picture":
+            return '<div class="one">%s<div>%s%s</div></div>' % (shot(b, ""), t(b.get("caption", ""), "p", "cap", w), points()) if b.get("points") else shot(b, t(b.get("caption", ""), "figcaption", where=w), "full")
+        if k == "compare":
+            return '<div class="two">%s</div>%s' % ("".join(shot(b[x], '<figcaption>%s %s</figcaption>' % (u(x, "b", x), t(b[x].get("caption", ""), where=w)), x) for x in ("before", "after")), points())
+        if k == "flow":
+            return '<ol class="flow">%s</ol>' % "".join("<li>%s</li>" % shot(x, "<figcaption>%s %s</figcaption>" % (t(x.get("title", ""), "b", where=w), t(x.get("text", ""), where=w))) for x in many(b["items"]))
+        if k == "cards":
+            return '<div class="cards">%s</div>' % "".join("<div>%s%s%s</div>" % (shot(x, "") if x.get("file") else "", t(x["title"], "h3", where=w), t(x.get("text", ""), "p", where=w)) for x in many(b["items"]))
+        if k == "quote":
+            return '<blockquote>%s<footer>%s</footer></blockquote>%s' % (t(b["text"], "p", where=w), t(b.get("who", ""), where=w), source(b, w))
+        if k == "decisions":
+            return '<div class="decide">%s</div>' % "".join('<div>%s<dl>%s</dl></div>' % (t(x["what"], "h3", where=w), "".join("<div>%s%s</div>" % (u(a, "dt"), t(x[a], "dd", where=w)) for a in ("advice", "who", "by") if x.get(a))) for x in many(b["items"]))
+        return data_table(b["head"], b["rows"], w) + source(b, w)
+
+    menu, body, late, group = [], [], False, None
+    for i, s in enumerate(r.parts):
+        if s.get("appendix") and not late:
+            late = True
+            menu.append(u("appendix", "p", "group"))
+        elif s.get("group") and key(s["group"]) != group:
+            menu.append(t(s["group"], "p", "group", s["id"]))
+        group = key(s["group"]) if s.get("group") else group
+        menu.append('<a href="#%s">%s</a>' % (s["id"], t(s.get("menu") or s["title"], where=s["id"])))
+        lead = t(s["lead"], "p", "lead", s["id"]) if s.get("lead") else ""
+        if i:
+            head = "<header>%s%s</header>" % (t(s["title"], "h2", where=s["id"]), lead)
+        else:
+            head = '<header class="open">%s%s%s</header>' % (t(d["status"], "p", "status", "status") if d.get("status") else "", t(s["title"], "h1", where=s["id"]), lead or t(d.get("purpose", ""), "p", "lead", "purpose"))
+        body.append('<section id="%s"%s>%s%s</section>' % (s["id"], "" if i else ' class="first"', head, "".join(block(b, s["id"]) for b in blocks(s))))
+    langs = '<label class="tongue">%s<select aria-label="%s">%s</select></label>' % (GLOBE, UI["language"], "".join('<option value="%d" data-lang="%d" lang="%s">%s</option>' % (i, i, x, x.upper()) for i, x in enumerate(r.langs))) if len(r.langs) > 1 else ""  # the script writes the names out
+    pair = '<div class="theme" role="group" aria-label="%s">%s</div>' % (UI["theme"], "".join('<button data-theme-to="%s" aria-label="%s" title="%s" aria-pressed="%s">%s</button>' % (k, UI[k], UI[k], "true" if k == "light" else "false", ICON[k]) for k in ("light", "dark")))
+    facts = "".join("<span>%s <b>%s</b></span>" % (u(k), t(d[k], where=k)) for k in ("author", "version", "created", "changed") if d.get(k))
+    face = "".join('@font-face{font-family:"%s";src:url("%s") format("woff2");font-weight:%s}' % (e(f.get("family", r.b.get("font", "Brand"))), src(r.brand_dir / f["file"]), e(f.get("weight", "100 900"))) for f in many(r.b.get("font_files")))
+    night = "[data-theme=dark]{" + "".join("--%s:%s;" % x for x in list(NIGHT.items()) + [("s%d" % i, c) for i, c in enumerate(SERIES_NIGHT)]) + "}"
+    look = face + ":root{" + "".join("--%s:%s;" % (k.replace("_", "-"), v) for k, v in r.colours.items()) + "--accent0:%s;" % r.colours["accent"] + "".join("--%s:%s;" % x for x in list(LEVELS.items()) + list(RESULTS.items()) + [("s%d" % i, c) for i, c in enumerate(SERIES)]) + '--font:%svar(--sans);--head:%svar(--font)}' % tuple('"%s",' % re.sub(r'["<>;{}]', "", r.b[k]) if r.b.get(k) else "" for k in ("font", "font_head"))
+    near = '<div class="near"><button data-near="-1">%s</button><button data-near="1">%s</button></div>' % (u("previous"), u("following"))
+    name, more, notice, close = t(d["title"], "b", "name", "title"), u("menu"), t(r.b.get("copyright", "")) + " " + t(r.b.get("notice", "")), u("close")
+    data = json.dumps({"langs": r.langs, "words": r.words, "title": r.text(d["title"])}, ensure_ascii=False).replace("<", "\\u003c")
+    # the list of words is complete only now: nothing that calls t() may stand below
+    return ('<!doctype html><html lang="%s" dir="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><style>%s\n%s</style></head><body>'
+            '<header id="bar"><a class="home" href="#%s">%s</a>%s<button id="menu" aria-expanded="false">%s</button>%s%s</header><nav id="side" aria-label="%s">%s</nav><main>%s%s</main>'
+            '<footer id="foot">%s<span class="last">%s</span></footer><dialog id="big"><button>%s</button><div></div></dialog><div id="tip" hidden></div><script type="application/json" id="data">%s</script><script>%s</script></body></html>') % (
+        r.langs[0], "rtl" if re.match(r"(ar|he|fa|ur|yi|ps|ckb|dv)(-|$)", r.langs[0], re.I) else "ltr", e(r.text(d["title"])[0]), look + night, CSS, r.parts[0]["id"], logo, name, more, langs, pair, UI["menu"], "".join(menu), "".join(body), near, facts, notice, close, data, JS)
+
+
+def content(f):
+    """The file. A drawing that names no size of its own gets one from its viewBox; without it a browser shows it with no width."""
+    raw = f.read_bytes()
+    if f.suffix.lower() == ".svg":
+        s = raw.decode("utf-8", errors="replace")
+        head, box = re.search(r"<svg\b[^>]*>", s), re.search(r'viewBox="[\d.+-]+[ ,]+[\d.+-]+[ ,]+([\d.]+)[ ,]+([\d.]+)"', s)
+        if head and box and not re.search(r"\swidth=", head.group(0)):
+            raw = (s[:head.start()] + head.group(0).replace("<svg", '<svg width="%s" height="%s"' % box.groups(), 1) + s[head.end():]).encode("utf-8")
+    return raw
+
+
+def build(r, out, one):
+    if one:
+        one = pathlib.Path(one)
+        one.parent.mkdir(parents=True, exist_ok=True)
+
+        def inside(f):
+            f = pathlib.Path(f)
+            return "data:%s;base64,%s" % (TYPES.get(f.suffix.lower(), "application/octet-stream"), base64.b64encode(content(f)).decode()) if f.is_file() else ""
+        one.write_text(page(r, inside), encoding="utf-8")
+        return one
+    out, taken = pathlib.Path(out), {}
+    (out / "media").mkdir(parents=True, exist_ok=True)
+
+    def put(f):
+        f = pathlib.Path(f).resolve()
+        if f.is_file() and f not in taken:
+            name = f.name
+            while name in taken.values():
+                name = "x-" + name
+            (out / "media" / name).write_bytes(content(f))
+            taken[f] = name
+        return "media/" + taken[f] if f in taken else ""
+    (out / "index.html").write_text(page(r, put), encoding="utf-8")
+    return out / "index.html"
+
+
+def start(kind, langs):
+    """A report.json with the order of its kind. Everything that has to be written says TODO, and the check does not let it pass."""
+    say = lambda x: "TODO " + x if len(langs) == 1 else {k: "TODO " + x for k in langs}
+    name = lambda x: x if langs == ["en"] else {k: x if k == "en" else "TODO " + x for k in langs}
+    body = {"stats": {"from": "findings"}, "picture": {"file": "TODO.png", "caption": say("what it shows")}, "charts": {"items": [{"kind": "stack", "title": say("where the problems are, as a sentence"), "from": "findings", "by": "area", "wide": True}, {"kind": "share", "title": say("how serious they are, as a sentence"), "from": "findings"}, {"kind": "bars", "title": say("what they are about, as a sentence"), "from": "findings", "by": "theme"}]},
+            "issues": {"items": [{"title": say("one problem, as a sentence"), "text": say("whom it hits and why"), "findings": ["1"], "section": "detail-1"}]}, "priority": {"items": [{"label": say("a change"), "effect": "high", "effort": "low"}]},
+            "compare": {"before": {"file": "TODO.png", "caption": say("what is wrong here")}, "after": {"file": "TODO.png", "caption": say("what is better")}}, "decisions": {"items": [{"what": say("what has to be decided"), "advice": say("our advice"), "who": say("who decides"), "by": "TODO"}]},
+            "findings": {}, "facts": {"items": [{"title": say("a question of the plan or the method"), "text": say("the answer; what nobody decided is called open")}]}, "outcomes": {"items": [{"label": say("a task"), "results": ["done", "helped", "failed"]}], "source": say("test, date, number of people")},
+            "quote": {"text": say("what somebody said, word by word"), "who": "P01", "source": say("session, date")}, "heat": {"title": say("who does what, as a sentence"), "series": [say("a criterion")], "items": [{"label": say("a product"), "values": [0]}], "source": say("where it was seen, and when")},
+            "cards": {"items": [{"title": say("one point"), "text": say("in two sentences")}]}, "flow": {"items": [{"file": "TODO.png", "title": say("a product"), "text": say("what it does here")}]}, "table": {"head": [say("a column")], "rows": [[say("a value")]]},
+            "bars": {"title": say("the figure, as a sentence"), "items": [{"label": say("a group"), "value": 0}], "source": say("where the figures come from")}, "text": {"text": [say("what is known, and what it rests on")]}}
+    parts = []
+    for i, menu, group, point, kinds in OUTLINES[kind][1]:
+        s = {"id": i, "menu": name(menu), "title": say(point), "lead": say("one or two sentences")}
+        s.update({"appendix": True} if group == "Appendix" else {"group": name(group)} if group else {})
+        parts.append(dict(s, blocks=[dict({"kind": k}, **json.loads(json.dumps(body[k]))) for k in kinds]))
+    listed_too = any(k in ("issues", "findings") for p in parts for k in (b["kind"] for b in p["blocks"]))
+    d = {"about": kind, "languages": langs, "title": say("name of the report"), "status": say("draft, or for decision"), "purpose": say("who reads this, and what they decide afterwards"), "author": "TODO", "version": "0.1", "created": "TODO", "labels": {k: {x: "TODO " + UI[x] for x in UI} for k in langs if k != "en"}, "sections": parts}
+    if listed_too:
+        d["findings"] = [{"id": "1", "level": "major", "title": say("the problem, as a sentence"), "area": say("screen or part"), "theme": say("what it is about"), "where": say("the exact place"), "evidence": say("what was seen or measured"), "effect": say("whom it hits, and how"), "fix": say("the change"), "confidence": say("measured, or judged")}]
+    elif any(b.get("from") == "findings" or any(c.get("from") == "findings" for c in b.get("items", []) if isinstance(c, dict)) for p in parts for b in p["blocks"]):
+        for p in parts:
+            for b in p["blocks"]:
+                if b["kind"] == "stats":
+                    b.pop("from", None)
+                    b.update(items=[{"value": 0, "label": say("a figure that matters")}], source=say("where the figures come from"))
+                if b["kind"] == "charts":
+                    b["items"] = [dict({"kind": "bars"}, **json.loads(json.dumps(body["bars"])))]
+    return d
+
+
+def main():
+    for x in (sys.stdout, sys.stderr):
+        x.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("job", choices=("kinds", "start", "example", "check", "build"))
+    ap.add_argument("path", nargs="?")
+    for x in ("--brand", "--out", "--one-file", "--kind"):
+        ap.add_argument(x)
+    ap.add_argument("--lang", default="en")
+    a = ap.parse_args()
+    try:
+        if a.job == "kinds":
+            for k, (what, parts) in OUTLINES.items():
+                print("%-10s %s: %s" % (k, what, " > ".join(p[1] for p in parts)))
+            return 0
+        if not a.path:
+            raise Wrong("say which folder or file")
+        if a.job in ("example", "start"):
+            to = pathlib.Path(a.path)
+            if to.exists():
+                raise Wrong("%s is there already; nothing is replaced" % to)
+            if a.job == "example":
+                if not (HERE / "example-report").is_dir():
+                    raise Wrong('no example lies beside this script; use "start"')
+                shutil.copytree(HERE / "example-report", to)
+            else:
+                if a.kind not in OUTLINES:
+                    raise Wrong("--kind is one of %s" % ", ".join(OUTLINES))
+                to.mkdir(parents=True)
+                (to / "report.json").write_text(json.dumps(start(a.kind, a.lang.split(",")), ensure_ascii=False, indent=1), encoding="utf-8")
+            print("Wrote %s" % to)
+            return 0
+        r = Report(a.path, a.brand)
+        found = findings(r)
+        for x in found:
+            print("%s  %s  %s: %s" % (x["level"], x["code"], x["where"], x["finding"]))
+        print("%d sections, %d findings listed, languages %s: %s" % (len(r.parts), len(r.found), ", ".join(r.langs), "%d faults in the report" % len(found) if found else "no fault in the report"))
+        if a.job == "build":
+            if not a.out and not a.one_file:
+                raise Wrong("say where to: --out FOLDER or --one-file FILE")
+            made = build(r, a.out, a.one_file)
+            print("Wrote %s (%.1f MB)" % (made, made.stat().st_size / 1e6))
+        return 1 if found else 0
+    except (Wrong, OSError, KeyError, TypeError, AttributeError, ValueError, IndexError) as x:
+        print("Stopped: %s" % (x if isinstance(x, (Wrong, OSError)) else "the file does not have the expected form (%s: %s); see references/report.md" % (type(x).__name__, x)), file=sys.stderr)
+        return 2
+
+
+# ---- the look and the behaviour of the page. Colours, font and logo come from the brand file; nothing of a brand stands here
+CSS = r"""/* A report as a website. Colours, font and logo come from the brand file; nothing of a brand stands here. */
+/* one typeface for everything: the one of the device, which knows its scripts; the language of the page chooses the forms for its own script */
+:root{--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,system-ui,sans-serif}:root:lang(ja){--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,"Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP","Noto Sans CJK JP",system-ui,sans-serif}:root:lang(ko){--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif}:root:lang(zh){--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",system-ui,sans-serif}:root:lang(zh-TW),:root:lang(zh-Hant),:root:lang(zh-HK){--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,"PingFang TC","Microsoft JhengHei UI","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",system-ui,sans-serif}:root:lang(th){--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,"Leelawadee UI",Thonburi,"Noto Sans Thai",system-ui,sans-serif}:root:lang(ar),:root:lang(fa),:root:lang(ur){--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,"Segoe UI","Geeza Pro","Noto Sans Arabic",Tahoma,system-ui,sans-serif}:root:lang(he){--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,"Segoe UI","Arial Hebrew","Noto Sans Hebrew",system-ui,sans-serif}:root:lang(hi),:root:lang(mr),:root:lang(ne){--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,"Nirmala UI","Kohinoor Devanagari","Noto Sans Devanagari",system-ui,sans-serif}:root:is(:lang(th),:lang(ar),:lang(fa),:lang(ur),:lang(hi),:lang(mr),:lang(ne)) body{line-height:1.8}:root:is(:lang(ja),:lang(zh),:lang(ko)) body{line-height:1.7}:root:lang(ko) body{word-break:keep-all}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{--soft:color-mix(in srgb,var(--ink) 78%,var(--paper));--line:color-mix(in srgb,var(--ink) 13%,var(--paper));--wash:color-mix(in srgb,var(--ink) 4%,var(--paper));--tint:color-mix(in srgb,var(--accent) 8%,var(--paper));--edge:color-mix(in srgb,var(--accent) 14%,#fff);--edge-line:color-mix(in srgb,var(--accent) 34%,#fff);--on:color-mix(in srgb,var(--accent) 50%,#0b1622);--fill:var(--accent);--was:#a9b3be;margin:0;height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template:72px minmax(0,1fr) 40px / 264px minmax(0,1fr);background:var(--paper);color:var(--ink);font:15px/1.6 var(--font)}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}h1{font-family:var(--head);font-size:clamp(24px,2.3vw,32px);line-height:1.25;font-weight:700;text-wrap:balance}h2{font-family:var(--head);font-size:22px;line-height:1.35;font-weight:700;text-wrap:balance}h3{font-size:16px;line-height:1.45;font-weight:600}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#bar{grid-column:1/-1;display:flex;align-items:center;gap:20px;padding:0 28px;border-bottom:1px solid var(--edge-line);background:var(--edge)}.home{flex:none;width:236px;margin-inline-end:36px;min-height:36px;display:flex;align-items:center;color:inherit;text-decoration:none}.logo{height:34px;width:auto;max-width:180px;display:block}.name{font-family:var(--head);font-weight:700;font-size:18px;padding-inline-start:0;margin-inline-end:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tongue,.theme button{height:36px;border:1px solid transparent;border-radius:18px;color:var(--ink);background:none}.tongue:hover,.theme button:hover{background:color-mix(in srgb,var(--paper) 70%,transparent);border-color:var(--edge-line)}.tongue{flex:none;position:relative;display:flex;align-items:center;font-size:14px}.tongue svg,.theme svg{width:18px;height:18px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.tongue svg{position:absolute;inset-inline-start:11px;pointer-events:none}.tongue::after{content:"";position:absolute;inset-inline-end:14px;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);pointer-events:none}.tongue select{appearance:none;-webkit-appearance:none;border:0;background:none;font:inherit;font-weight:500;color:inherit;height:34px;padding:0 30px;padding-inline-start:36px;border-radius:18px;cursor:pointer}.tongue option{background:var(--paper);color:var(--ink)}.theme{flex:none;display:flex}.theme button{width:36px;padding:0;display:grid;place-items:center}.theme [aria-pressed=true]{display:none}
+#menu{display:none;flex:none;border:1px solid var(--line);background:none;border-radius:4px;min-height:40px;padding:0 14px;font-size:14px}
+#side{overflow:auto;padding:24px 0;border-inline-end:1px solid var(--line);font-size:14px;line-height:1.4}#side a{display:block;padding:9px 20px;padding-inline-start:28px;color:color-mix(in srgb,var(--ink) 90%,var(--paper));font-weight:500;text-decoration:none;border-inline-start:3px solid transparent}#side a:hover{color:var(--ink);background:var(--wash)}#side [aria-current]{color:var(--accent);font-weight:700;border-inline-start-color:var(--accent);background:var(--tint)}.group{padding:22px 31px 6px;font-size:13px;font-weight:600;color:var(--soft)}.group:first-child{padding-top:0}
+main{overflow:auto;position:relative}section{display:none;padding:44px 56px 40px;max-width:1240px}section.now{display:block}section>header{margin-bottom:32px}.lead{margin-top:10px;font-size:16px;line-height:1.55;color:var(--soft);max-width:44em}.status{font-size:14px;color:var(--soft);margin-bottom:14px}section.first{max-width:none;padding-top:0}.open{margin:0 -56px 36px!important;padding:40px 56px 32px;border-bottom:1px solid var(--line)}.open>*{max-width:30em}.open .lead{max-width:40em}
+section>*+*{margin-top:32px}.text p+p{margin-top:12px}.text,.note{max-width:44em}.points{padding-inline-start:18px;max-width:46em}.points li+li{margin-top:6px}.note{padding:16px 20px;background:var(--wash);border-radius:4px}figcaption,.cap{font-size:14px;line-height:1.5;margin-top:12px}figcaption b{display:block}.before>figcaption .before{color:var(--critical)}.after>figcaption .after{color:var(--done)}
+.shot{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--wash);overflow:hidden;cursor:zoom-in}.shot>span{position:relative;display:table;margin:0 auto}.shot img{display:block;max-width:100%;width:auto;height:auto;max-height:min(560px,62vh)}.one ul{margin-top:12px}.shot i{position:absolute;border:3px solid var(--accent);border-radius:6px}.shot.none{display:grid;place-items:center;min-height:240px;color:var(--soft);border-style:dashed;cursor:default}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.one{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:36px;align-items:start}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;counter-reset:s}.flow li{counter-increment:s}.flow figcaption b::before{content:counter(s) ". "}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}.cards h3{margin:14px 0 4px}.cards p{color:var(--soft);font-size:14px}
+.src{font-size:13px;color:var(--soft);margin-top:12px!important}blockquote p{font-size:16px;line-height:1.45;max-width:34em}blockquote footer{margin-top:8px;color:var(--soft);font-size:14px}
+.decide{display:grid;gap:0;border-top:1px solid var(--line)}.decide>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px 40px;padding:20px 0;border-bottom:1px solid var(--line)}.decide dl{display:grid;gap:8px;font-size:14px}.decide dl div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px}dt{color:var(--soft)}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}th{text-align:start;font-weight:500;font-size:13px;color:var(--soft);padding:0 18px 8px 0}td{padding:12px 18px 12px 0;border-top:1px solid var(--line);vertical-align:top}
+.near{display:flex;justify-content:space-between;gap:12px;padding:8px 56px 48px;max-width:1240px}.near button{min-height:44px;padding:0 20px;border-radius:4px;border:1px solid var(--line);background:none;font-size:14px}.near button:last-child{background:var(--fill);border-color:var(--fill);color:#fff;font-weight:600;margin-inline-start:auto}.near button[hidden]{display:none}
+#foot{grid-column:1/-1;display:flex;align-items:center;gap:28px;padding:0 28px;border-top:1px solid var(--edge-line);background:var(--edge);font-size:13px;color:var(--soft);white-space:nowrap;overflow-x:auto;scrollbar-width:none}#foot span{flex:none}#foot b{font-weight:500;color:var(--ink)}.last{margin-inline-start:auto}
+#big{border:0;padding:0;width:100vw;height:100vh;max-width:none;max-height:none;background:rgba(12,16,22,.92)}#big>div{width:100%;height:100%;display:grid;place-items:center;padding:56px 24px 24px}#big img{max-width:100%;max-height:calc(100vh - 80px);display:block}#big button{position:absolute;right:20px;top:12px;min-height:40px;padding:0 16px;border-radius:4px;border:1px solid #fff;background:none;color:#fff;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px 0;border:1px solid var(--line);border-radius:8px;padding:22px 0}.stats>div{padding:0 24px;border-inline-start:1px solid var(--line)}.stats>div:first-child{border-inline-start:0}.stats b{display:block;font-family:var(--head);font-size:30px;line-height:1.1;font-weight:700;}.stats .label{margin-top:6px;font-size:14px;line-height:1.4}.sub{font-size:14px;line-height:1.5;color:var(--soft)}
+.dot,.legend i,.tag i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:8px;flex:none}.critical.dot,.critical>i{background:var(--critical)}.major.dot,.major>i{background:var(--major)}.minor.dot,.minor>i{background:var(--minor)}.best.dot,.best>i{background:var(--best)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.chart{border:1px solid var(--line);border-radius:8px;padding:22px 24px 18px}.chart.full{grid-column:1/-1}.chart>.sub{margin-top:4px}.chart>h3+*,.chart>.sub+*{margin-top:18px}.chart>h3+.sub{margin-top:4px}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft)}.legend li{display:flex;align-items:center}.legend+*{margin-top:16px}.legend.wide{margin-top:16px;display:grid;gap:8px;font-size:14px}.legend.wide b{margin-inline-start:auto;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.bars{list-style:none;display:grid;gap:12px;position:relative}.bars li{display:grid;grid-template-columns:minmax(90px,32%) minmax(0,1fr) minmax(36px,auto);align-items:center;gap:14px;font-size:14px;line-height:1.35}.bars b{font-weight:600;font-variant-numeric:tabular-nums}.track{position:relative;display:flex;gap:2px;height:20px}.track i{display:block;height:100%;background:color-mix(in srgb,var(--ink) 22%,var(--paper));border-radius:0 4px 4px 0}.bars .on .track i{background:var(--fill)}.stack .track i{border-radius:0}.stack .track i:last-child{border-radius:0 4px 4px 0}.track u{position:absolute;top:50%;height:2px;background:var(--ink);transform:translateY(-1px)}.track u::before,.track u::after{content:"";position:absolute;top:-4px;height:10px;width:2px;background:var(--ink)}.track u::before{left:0}.track u::after{right:0}
+.aim .track::after{content:"";position:absolute;left:calc(var(--goal)*100%);top:-6px;bottom:-6px;border-inline-start:1.5px dashed var(--soft)}.goal{font-size:13px;color:var(--soft);margin-top:10px!important}.goal::before{content:"";display:inline-block;width:18px;border-top:1.5px dashed var(--soft);margin-inline-end:8px;vertical-align:middle}
+.dumb .track{align-items:center;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}.dumb s{position:absolute;height:4px;background:color-mix(in srgb,var(--accent) 35%,var(--paper))}.dumb em{position:absolute;width:14px;height:14px;margin-inline-start:-7px;border-radius:50%;background:var(--was);border:2px solid var(--paper)}.dumb em.now{background:var(--fill)}
+.share{display:flex;gap:2px;height:36px}.share i{display:flex;align-items:center;padding:0 10px;font:600 14px/1 var(--font);border-radius:4px;min-width:4px;overflow:hidden}
+.heat{font-size:14px;table-layout:fixed}.heat thead th:first-child{width:24%}.heat thead th{text-align:center}.heat th{color:var(--ink);font-size:13px;vertical-align:bottom;padding:0 8px 8px}.heat tbody th{font-size:14px;text-align:start;vertical-align:middle;padding:0 14px 0 0}.heat td{border:2px solid var(--paper);border-radius:6px;padding:10px 8px;text-align:center;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--fill) var(--p),var(--paper))}.heat .on th{font-weight:700}
+.line{display:block;width:100%;height:auto;overflow:visible}.line text{font:12px var(--font);fill:var(--soft)}.line .end{font-weight:600;font-size:13px;fill:var(--ink)}.line .grid{display:inline;stroke:var(--line);fill:none}.hit rect{fill:transparent}.hit path{stroke:var(--soft);opacity:0}.hit:hover path,.hit:focus path{opacity:.6}.hit{outline:0}
+.astable{margin-top:16px;font-size:13px}.astable summary{cursor:pointer;color:var(--soft);width:max-content}.astable .scroll{margin-top:10px}.astable table{font-size:14px}.astable th,.astable td{padding:7px 12px;border-inline-end:1px solid var(--line)}.astable table{border:1px solid var(--line)}.astable tr:nth-child(even) td{background:var(--wash)}.chart .src{margin-top:10px!important}
+.issues{list-style:none;border-top:1px solid var(--line)}.issues li{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}.issues p{color:var(--soft);font-size:14px;max-width:46em;margin-top:3px}.issues .meta{font-size:14px;white-space:nowrap;margin:0}.issues a{color:var(--accent);font-weight:600;text-decoration:none}.issues a:hover{text-decoration:underline}.tag{display:inline-flex;align-items:center;font-size:13px;font-weight:600;white-space:nowrap}
+.filter{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;font-size:14px}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button,.plain{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:5px;background:none;font-size:14px}.chips b{margin-inline-start:6px;font-weight:600}.chips [aria-pressed=true]{border-color:var(--accent);background:var(--tint);font-weight:600}.filter label{display:flex;align-items:center;gap:8px;color:var(--soft)}.filter input,.filter select{font:inherit;color:var(--ink);min-height:36px;border:1px solid var(--line);border-radius:5px;padding:0 10px;background:var(--paper);max-width:220px}.filter .chips{flex-basis:100%}.filter [data-open]{margin-inline-start:auto}.filter{gap:12px 12px}.filter+.list{margin-top:18px}
+.list{border-top:1px solid var(--line)}.finding.even{background:var(--wash)}.finding{border-bottom:1px solid var(--line)}.finding summary{display:grid;grid-template-columns:112px minmax(0,1fr) minmax(0,240px) 16px;gap:4px 24px;align-items:baseline;padding:13px 12px;cursor:pointer;list-style:none;font-size:14px}.finding summary::-webkit-details-marker{display:none}.finding summary::after{content:"+";color:var(--soft);font-size:16px;line-height:1}.finding[open] summary::after{content:"–"}.finding summary:hover{background:var(--wash)}.what{font-weight:600}.at{color:var(--soft);font-size:14px}.finding .body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;padding:4px 12px 24px 148px}.finding dl{display:grid;gap:10px;align-content:start;font-size:14px}.finding dl div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px}.empty{color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 56px}.facts .full{grid-column:1/-1}.facts p,.facts ul{margin-top:4px;color:color-mix(in srgb,var(--ink) 86%,var(--paper));font-size:14px}
+.outcomes{list-style:none;display:grid;gap:0}.outcomes li{display:grid;grid-template-columns:minmax(120px,34%) minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:14px}.outcomes li:first-child{border-top:0}.outcomes .sub{grid-column:2/-1}.marks{display:flex;flex-wrap:wrap;gap:6px}.marks i{width:20px;height:20px;border-radius:50%;background:var(--done)}.marks .helped{background:linear-gradient(90deg,var(--helped) 50%,color-mix(in srgb,var(--helped) 28%,var(--paper)) 50%)}.marks .failed{background:none;border:3px solid var(--failed)}
+.prio{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px 10px}.up{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:13px;color:var(--soft)}.right{grid-column:2;text-align:center;font-size:13px;color:var(--soft)}.nine{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:4px}.axis{font-size:13px;color:var(--soft);align-self:center;padding-inline-end:8px}.axis.x{text-align:center;padding:4px 0 0}.cell{min-height:84px;background:var(--wash);border-radius:5px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}.cell.best{background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--accent)}.hint{width:100%;font-size:13px;font-weight:600;color:var(--accent)}.chip{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:4px 9px;font-size:14px;line-height:1.35}
+#tip{position:fixed;z-index:20;max-width:300px;padding:8px 12px;border-radius:6px;background:var(--ink);color:var(--paper);font-size:13px;line-height:1.5;white-space:pre-line;pointer-events:none}#tip[hidden]{display:none}
+@media(max-width:1000px){body{grid-template-columns:minmax(0,1fr)}#menu{display:block}#side{display:none;position:fixed;z-index:9;inset-inline-start:0;top:72px;bottom:40px;width:min(320px,88vw);background:var(--paper);box-shadow:16px 0 40px rgba(0,0,0,.18)}#side.on{display:block}section{padding:36px 32px 28px}.open{margin:0 -32px 32px!important;padding:40px 32px}.near{padding:8px 32px 40px}}
+.grid-lines{border:1px solid var(--line)}.data .scroll{max-height:70vh;overflow:auto;border-radius:8px}.grid-lines th{position:sticky;top:0;z-index:1;background:var(--tint);text-align:start;padding:0;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line)}.grid-lines th button{width:100%;border:0;background:none;text-align:start;font-size:14px;font-weight:600;padding:11px 26px 11px 14px;position:relative}.grid-lines th button::after{content:"";position:absolute;right:11px;top:50%;width:7px;height:7px;border:solid var(--soft);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);opacity:.4}.grid-lines [aria-sort=ascending] button::after{transform:translateY(-20%) rotate(225deg);opacity:1}.grid-lines [aria-sort=descending] button::after{opacity:1}.grid-lines td{padding:11px 14px;vertical-align:top;border-inline-end:1px solid var(--line)}.grid-lines .even{background:var(--wash)}.find{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;font-size:14px;color:var(--soft)}.find label{display:flex;align-items:center;gap:10px}
+/* dark: the same page on another ground; the brand's accent is lifted so that it can be read */
+html{color-scheme:light}html[data-theme=dark]{color-scheme:dark;--paper:#161b21;--ink:#e7ebef;--accent:color-mix(in srgb,var(--accent0) 50%,#fff)}[data-theme=dark] body{--fill:color-mix(in srgb,var(--accent0) 82%,#fff);--was:#6b7682;--tint:color-mix(in srgb,var(--accent) 13%,var(--paper));--edge:color-mix(in srgb,var(--accent) 9%,#29333d);--edge-line:#4a5866;--on:color-mix(in srgb,var(--accent) 30%,#fff)}.night{display:none}[data-theme=dark] .day{display:none}[data-theme=dark] .night{display:block}[data-theme=dark] .plate{background:#fff;border-radius:4px;padding:3px 7px}
+input[type=search]{font:inherit;color:var(--ink);min-height:36px;border:1px solid var(--line);border-radius:5px;padding:0 10px;background:var(--paper)}
+[dir=rtl] .track{direction:ltr;transform:scaleX(-1)}[dir=rtl] .line{direction:ltr}
+#bar,#foot,#foot b,.tongue,.theme button,#menu{color:var(--on)}#foot b{font-weight:600}#menu{border-color:var(--edge-line)}
+@media(max-width:1180px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.line text{font-size:17px}.line .end{font-size:18px}#bar .logo{max-width:112px}.issues li,.finding summary{grid-template-columns:minmax(0,1fr) auto}.issues li>div,.issues .meta,.finding .what,.finding .at{grid-column:1/-1}.finding summary::after{grid-row:1;grid-column:2}.finding .body{padding-inline-start:0}.finding dl div{grid-template-columns:minmax(0,1fr);gap:0}.chart{padding:18px 16px 14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats>div{padding:0 16px}.stats>div:nth-child(odd){border-inline-start:0}.outcomes li{grid-template-columns:minmax(0,1fr) auto}.outcomes .marks{grid-column:1/-1;grid-row:2}.outcomes .sub{grid-column:1/-1}.axis{font-size:12px;padding-inline-end:2px}.cell{padding:6px}.chip{font-size:12px;padding:3px 6px}#bar{padding:0 14px;gap:10px}.name{display:none}#menu{margin-inline-start:auto}section{padding:28px 18px 24px}.open{margin:0 -18px 28px!important;padding:32px 18px}.two,.one,.decide>div{grid-template-columns:minmax(0,1fr)}.near{padding:8px 18px 32px}#foot{padding:0 14px;gap:18px}h2{font-size:21px}}
+[data-csv],[data-open],[data-near],#menu{display:inline-flex;align-items:center;justify-content:center;gap:8px}#menu{display:none}[data-csv]::before,[data-open]::before,[data-near="-1"]::before,[data-near="1"]::after,#menu::before{content:"";flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}:root{--i-csv:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3v12M7 10l5 5 5-5M4 20h16%22/%3E%3C/svg%3E")}[data-csv]{--i:var(--i-csv)}[data-open]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7 10l5 5 5-5%22/%3E%3C/svg%3E")}[data-near="-1"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M19 12H5M11 6l-6 6 6 6%22/%3E%3C/svg%3E")}[data-near="1"]{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 12h14M13 6l6 6-6 6%22/%3E%3C/svg%3E")}#menu{--i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 7h16M4 12h16M4 17h16%22/%3E%3C/svg%3E")}[dir=rtl] [data-near]::before,[dir=rtl] [data-near]::after{transform:scaleX(-1)}th,td{overflow-wrap:break-word;hyphens:auto}@media(max-width:760px){table.many,table.many tbody,table.many tr{display:block;border:0;min-width:0}table.many thead{display:none}table.many tr{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin-bottom:10px}table.many td{display:grid;grid-template-columns:minmax(90px,34%) minmax(0,1fr);gap:12px;padding:6px 0;border:0;white-space:normal;min-width:0;background:none}table.many td::before{content:attr(data-h);color:var(--soft);font-size:13px}table.many td:empty{display:none}}
+@media(max-width:1000px){#menu{display:inline-flex}}
+@media(max-width:1000px){.home{width:auto;margin-inline-end:0}.tongue{width:44px;height:44px}.tongue select{position:absolute;inset:0;width:100%;height:100%;padding:0;color:transparent}.tongue svg{position:static;margin:auto}.tongue::after{display:none}.theme button{width:44px;height:44px}.name{font-size:16px}#bar{gap:14px}#side a{padding-block:12px}.issues a{display:inline-block;padding:8px 0}.chips button,.plain,.filter select,.filter input{min-height:44px}}
+@media(max-width:350px){#bar .logo{max-width:84px}#bar #menu{padding:0 8px}}
+@media(max-width:640px){#bar{gap:4px}#bar #menu{margin-inline-end:4px}.stats b{font-size:26px}}
+@media(max-height:500px){body{grid-template-rows:52px minmax(0,1fr) 28px}#side{top:52px!important;bottom:28px!important}.logo{height:28px}section{padding-top:24px}.open{padding-top:24px!important}}
+@media(min-width:1800px){main{padding-inline:max(0px,calc((100% - 1500px)/2))}section,.near{max-width:1500px}.open{border-bottom-color:var(--line)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}@media print{.filter,.astable{display:none!important}.chart,.issues li,.finding{break-inside:avoid}@page{size:A4 landscape;margin:12mm}body{display:block;height:auto;overflow:visible}#side,.near,#menu,.tongue,.theme,#big{display:none!important}main{overflow:visible}section{display:block;break-before:page;padding:0}section.first{break-before:auto}.open{margin:0!important}figure,.decide>div,tr{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+"""
+JS = r"""// One section at a time with its own address, two languages, pictures that open large.
+{
+  const D = JSON.parse(document.getElementById('data').textContent), all = s => [...document.querySelectorAll(s)], side = document.getElementById('side'), main = document.querySelector('main'), big = document.getElementById('big'), menu = document.getElementById('menu'), parts = all('section');
+  let lang = 0; const store = {get() { try { return localStorage.getItem('report-lang'); } catch { return null; } }, set(v) { try { localStorage.setItem('report-lang', v); } catch { /* private window */ } }};
+  const at = () => Math.max(0, parts.findIndex(p => p.id === location.hash.slice(1))), shut = () => { side.classList.remove('on'); menu.setAttribute('aria-expanded', 'false'); };
+  function show() { const i = at(); parts.forEach((p, k) => p.classList.toggle('now', k === i)); all('#side a').forEach(a => { if (a.hash.slice(1) === parts[i].id) { a.setAttribute('aria-current', 'page'); a.scrollIntoView({block: 'nearest'}); } else a.removeAttribute('aria-current'); }); all('[data-near]').forEach(b => { b.hidden = !parts[i + +b.dataset.near]; }); main.scrollTo({top: 0, behavior: 'instant'}); shut(); }
+  const tongue = document.querySelector('.tongue select');
+  if (tongue) { all('option', tongue).forEach(o => { try { const x = new Intl.DisplayNames([o.lang], {type: 'language'}).of(o.lang); o.textContent = x[0].toLocaleUpperCase(o.lang) + x.slice(1); } catch { /* the code stays */ } }); tongue.addEventListener('change', () => { speak(+tongue.value); show(); }); }
+  function heads(root) { root.querySelectorAll('table').forEach(t => { const h = [...t.querySelectorAll('thead th')].map(x => x.textContent.trim()); if (h.length < 4 || t.matches('.heat')) return; t.classList.add('many'); t.querySelectorAll('tbody tr').forEach(r => [...r.cells].forEach((c, i) => { c.dataset.h = h[i] || ''; })); }); }
+  function speak(n) { lang = n; store.set(D.langs[n]); document.documentElement.lang = D.langs[n]; document.documentElement.dir = /^(ar|he|fa|ur|yi|ps|ckb|dv)(-|$)/i.test(D.langs[n]) ? 'rtl' : 'ltr'; document.title = D.title[n]; hide(); const w = D.words[D.langs[n]]; all('[data-t]').forEach(x => { x.textContent = w[+x.dataset.t]; }); tongue.value = n; heads(document); }
+  const root = document.documentElement, paint = k => { root.dataset.theme = k; all('[data-theme-to]').forEach(b => b.setAttribute('aria-pressed', b.dataset.themeTo === k)); };
+  const tint = rows => { let n = 0; rows.forEach(x => { if (!x.hidden) x.classList.toggle('even', n++ % 2 === 1); }); };
+  addEventListener('hashchange', show);
+  document.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) { if (!side.contains(e.target)) shut(); return; } if (b.dataset.themeTo) { paint(b.dataset.themeTo); document.querySelector('[data-theme-to][aria-pressed=false]').focus(); try { localStorage.setItem('report-theme', b.dataset.themeTo); } catch { /* private window */ } } else if (b.dataset.near) location.hash = parts[at() + +b.dataset.near].id; else if (b === menu) menu.setAttribute('aria-expanded', side.classList.toggle('on')); else if (b.matches('.shot')) { big.querySelector('div').replaceChildren(b.querySelector('img').cloneNode()); big.showModal(); } else if (big.contains(b)) big.close(); });
+  big.addEventListener('click', e => { if (e.target.tagName !== 'IMG') big.close(); });
+  addEventListener('keydown', e => { if (e.target.closest('input,textarea,select') || big.open || e.ctrlKey || e.metaKey || e.altKey) return; const s = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (s && parts[at() + s]) location.hash = parts[at() + s].id; });
+  // a word on every mark that is pointed at or reached with the keyboard
+  const tip = document.getElementById('tip'); function hide() { tip.hidden = true; }
+  const point = (x, X, Y) => { tip.textContent = D.words[D.langs[lang]][+x.dataset.tip]; tip.hidden = false; const b = tip.getBoundingClientRect(); tip.style.left = Math.max(8, Math.min(innerWidth - b.width - 8, X + 14)) + 'px'; tip.style.top = (Y + 18 + b.height > innerHeight ? Y - b.height - 12 : Y + 18) + 'px'; };
+  addEventListener('pointermove', e => { const x = e.target.closest && e.target.closest('[data-tip]'); if (x) point(x, e.clientX, e.clientY); else hide(); });
+  addEventListener('focusin', e => { const x = e.target.closest('[data-tip]'); if (x && x.matches(':focus-visible')) { const b = x.getBoundingClientRect(); point(x, b.left + b.width / 2, b.bottom - 8); } else hide(); }); main.addEventListener('scroll', hide);
+  // the list of findings: level, place, search, open all, take away
+  all('.filter').forEach(f => { const list = f.nextElementSibling, rows = [...list.children], chips = [...f.querySelectorAll('[data-level]')], area = f.querySelector('select'), find = f.querySelector('input'); let level = '';
+    const sift = () => { const w = find.value.trim().toLowerCase(); let n = 0; rows.forEach(r => { const on = (!level || r.dataset.level === level) && (!area || !area.value || r.dataset.area === area.value) && (!w || r.textContent.toLowerCase().includes(w)); r.hidden = !on; n += on; }); tint(rows); list.nextElementSibling.hidden = n > 0; };
+    f.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if ('level' in b.dataset) { level = b.dataset.level; chips.forEach(c => c.setAttribute('aria-pressed', c === b)); sift(); } else if ('open' in b.dataset) { const some = rows.some(r => !r.hidden && !r.open); rows.forEach(r => { if (!r.hidden) r.open = some; }); } else if ('csv' in b.dataset) { const s = JSON.parse(f.parentNode.querySelector('.sheet').textContent)[lang], a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + s.map(r => r.map(c => '"' + c.replace(/^([=+@-])/, "'$1").replace(/"/g, '""') + '"').join(',')).join('\r\n')], {type: 'text/csv'})); a.download = 'findings.csv'; a.click(); } });
+    tint(rows); find.addEventListener('input', sift); if (area) area.addEventListener('change', sift); });
+  // tables: stripes that hold while somebody searches, order by a press on the head
+  all('.data').forEach(d => { const body = d.querySelector('tbody'), rows = [...body.rows], heads = [...d.querySelectorAll('th')], find = d.querySelector('input'), many = d.querySelector('.find b'); tint(rows); const value = (x, i) => { const s = x.cells[i].textContent.trim(), n = parseFloat(s.replace(/[\s\u2009]/g, '').replace(',', '.')); return /^[-+]?[\d.,\s\u2009]+\D{0,4}$/.test(s) && !isNaN(n) ? n : s; };
+    heads.forEach((h, i) => h.firstChild.addEventListener('click', () => { const up = h.getAttribute('aria-sort') !== 'ascending'; heads.forEach(x => x.setAttribute('aria-sort', 'none')); h.setAttribute('aria-sort', up ? 'ascending' : 'descending'); rows.sort((a, b) => { const x = value(a, i), y = value(b, i); return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), D.langs[lang], {numeric: true})) * (up ? 1 : -1); }); body.append(...rows); tint(rows); }));
+    if (find) find.addEventListener('input', () => { const w = find.value.trim().toLowerCase(); let n = 0; rows.forEach(x => { x.hidden = w && !x.textContent.toLowerCase().includes(w); n += !x.hidden; }); many.textContent = n; tint(rows); }); });
+  let old = null; try { old = localStorage.getItem('report-theme'); } catch { /* private window */ } paint(old === 'dark' ? 'dark' : 'light');
+  addEventListener('beforeprint', () => paint('light')); addEventListener('beforeprint', () => all('.finding').forEach(x => { x.open = true; }));
+  const wish = D.langs.indexOf(store.get()); if (wish > 0) speak(wish); else heads(document); show();
+}
+"""
+
+
+if __name__ == "__main__":
+    sys.exit(main())
 ```
 
 ---

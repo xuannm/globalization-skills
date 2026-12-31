@@ -1,8 +1,11 @@
 ---
 name: xnm-translation-qa
-description: "Judge whether an existing translation means the same as its source and reads correctly, string by string; find the one cause when a text goes wrong in several languages; set up the quality model of a project and score a delivery with it. Use for is this translation right, why is this string wrong in five languages, how strict should we be, did this delivery pass, or as the checking steps of a batch. Not for testing with native readers (xnm-reader-test), text that overflows (xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (xnm-consistency-checker) or producing translations (xnm-translation)."
+description: "Judge whether an existing translation means the same as its source and reads correctly, string by string; find the one cause when a text goes wrong in several languages; set up the quality model of a project and score a delivery with it. Use for is this translation right, why is this string wrong in five languages, how strict should we be, did this delivery pass, or as the checking steps of a batch. Not for the running product (xnm-functional-qa), native readers (xnm-reader-test), text that overflows (xnm-visual-qa, or xnm-translation-check for a spreadsheet against Figma), wording that differs between screens (xnm-consistency-checker) or producing translations (xnm-translation)."
 user-invocable: false
 ---
+
+## Which test this is
+The language part of Localization QA: is the text right. Whether the product works in the language is Functional QA (xnm-functional-qa). Asked for "localization testing" without more, do this part and say that the other is open. Severity says how wrong the text is; an important page makes no fault more severe.
 
 ## Modes
 

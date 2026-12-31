@@ -30,6 +30,9 @@ user-invocable: false
 
 For a single question, answer at once with a compact table in chat, with sources.
 
+## The result as a page
+**A result that is more than a short answer is handed over as an HTML report, unasked,** kind `benchmark`; the reply holds its conclusion in three to five lines. **The order is fixed: overview (the answer, key figures, a picture if there is one), figures as charts, what matters in short, and only then the detail,** what next, and the full list in an appendix. "Answer" above says what belongs in, not in which order. Read `references/report.md` before the first line; build with `scripts/report_site.py` (`start`, `check` without a fault, `build`), and look at it once. In the reply only: a question, one text, a quick look, or the user wants it so. A form the user names is kept, in the same order. Tables the project works with (CSV, Excel) stay as they are beside it.
+
 ## Ground rules
 - **Conclusion first**, briefly, in the user's language: the result, its evidence, what has to be decided and by whom. Who decides gets state, risk and choice; a translator the text, its fault and the reason; a developer keys, values and files. The reader changes order, length and words, never a finding or its severity. No empty parts, no account of the work; what was not checked stays in.
 - **Depth fits the job** unless the user or the project names one: quick for a few harmless texts or a first look; standard for ordinary texts, one file, one market; deep, with every check it touches, for Risk 1, safety, health, law, money, consent or personal data, a first release in a language, pages for customers, a store listing, several markets, a release or launch. A risk found on the way raises its part. Never lower what the project asks for, nor Risk 1 for a wish to be quick.
@@ -43,7 +46,7 @@ For a single question, answer at once with a compact table in chat, with sources
 - Close with one next step, one line the user can send back, without a skill name; none for a bare result or when nothing sensible is left.
 
 ## Documents bundled with this skill
-Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass. What each document holds: `references/files.md`.
+Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass. What each document and script holds: `references/files.md`.
 - `references/workflow.md`: choosing a skill, the order of a translation project, the Figma and Excel handover, how to present a reply, pages of a drawn report. Read when several skills, roles or files work together, or to find the step.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 

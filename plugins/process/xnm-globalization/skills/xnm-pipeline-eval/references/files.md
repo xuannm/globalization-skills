@@ -8,6 +8,7 @@ Look up the line you need.
 - `references/menu.md`: the list of functions with example prompts. Read when asked how to use this.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: column names of every table. Search it for the table in hand; do not read it whole.
+- `references/report.md`: a result as an HTML report: overview, figures as charts, problems in short, detail; kinds, charts, the file, the check. Read before the first line of a report.
 - `references/handoff.md`: the four steps of a batch, separate sessions, how much is done, blind mode, the row-count gate.
 - `references/demo.md`: a rehearsal with known answers, used only when the user says run demo.
 - `references/benchmark.md`: comparing with an agency or with an earlier way of working, without names, with a margin fixed before; what may be said afterwards.
@@ -24,6 +25,7 @@ Look up the line you need.
 - `scripts/context_check.py` audits the Context table before translation.
 - `scripts/l10n_benchmark.py` compares translations of different origin without names and counts with intervals.
 - `scripts/l10n_report.py` writes five workbooks for people who decide, with sums and charts.
+- `scripts/book_charts.py` writes workbooks with sums and charts for the two scripts above and `l10n_report.py`.
 - `scripts/l10n_rounds.py` leads a batch through separate sessions: folders with only what each role may see, repair, second check, record.
 - `scripts/l10n_language.py` shows what holds for a language and lists places that break a rule or sound translated.
 - `scripts/l10n_memory.py` finds earlier translations and says what each still needs.
@@ -35,6 +37,8 @@ Look up the line you need.
 - `scripts/l10n_guard.py` keeps the best checked version of a text: compares before and after, brings back an earlier one that still holds, shows the history.
 - `scripts/l10n_project.py` keeps the languages of a project and lists what is left to do for each.
 - `scripts/l10n_policy.py` says which texts and parts stay as they are, and finds contradictions between policy, glossary and earlier translations.
+- `scripts/report_site.py` builds a report as one HTML file: overview, charts, problems in short, detail, list with filter; it checks the order and the figures.
+- `scripts/findings_book.py` makes the workbook of a check of many texts: a dashboard with charts and problems in short, and one row for each string with everything that is wrong with it.
 
 ---
 

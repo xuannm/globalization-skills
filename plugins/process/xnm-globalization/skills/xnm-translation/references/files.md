@@ -36,6 +36,7 @@ Look up the line you need.
 - `scripts/l10n_rounds.py` leads a batch through separate sessions: folders with only what each role may see, repair, second check, record.
 - `scripts/figma_context.py` reads place, part, neighbours, way on and room of each text from exported design data.
 - `scripts/l10n_report.py` writes five workbooks for people who decide, with sums and charts.
+- `scripts/book_charts.py` writes workbooks with sums and charts for the two scripts above and `l10n_report.py`.
 - `scripts/l10n_benchmark.py` compares translations of different origin without names and counts with intervals.
 - `scripts/l10n_signs.py` reads what a text says about its numbers (below, at most, from ... to, minus) in eighteen languages; `qa_check.py` uses it.
 - `scripts/l10n_guard.py` keeps the best checked version of a text: compares before and after, brings back an earlier one that still holds, shows the history.
@@ -45,6 +46,7 @@ Look up the line you need.
 - `scripts/l10n_files.py` takes texts out of resource files and tables and puts translations back: Excel, CSV, JSON, Android, Qt TS, XLIFF, ARB, .strings, .xcstrings, PO, YAML, .resx.
 - `scripts/l10n_flow.py` compares texts that belong together: command and state, start and stop, short and long, display and voice.
 - `scripts/l10n_state.py` records what each translation was made from and says which checks a change reaches.
+- `scripts/findings_book.py` makes the workbook of a check of many texts: a dashboard with charts and problems in short, and one row for each string with everything that is wrong with it.
 
 ---
 

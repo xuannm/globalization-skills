@@ -1,6 +1,6 @@
 # xnm-globalization · XNM Globalization
 
-A plugin of 22 AI agent skills that take a product to any market and any language: choose markets, prepare screens and code, name features, translate, check, and see what is left before a launch. It works alone, and presets neither market nor language.
+A plugin of 23 AI agent skills that take a product to any market and any language: choose markets, prepare screens and code, name features, translate, check, and see what is left before a launch. It works alone, and presets neither market nor language.
 
 ```
 /plugin marketplace add xuannm/globalization-skills
@@ -27,10 +27,11 @@ Other assistants: [getting started](https://github.com/xuannm/globalization-skil
 | `xnm-translation-qa` | Blind back-translation, review, audit of what exists; the quality model of your project and a report that explains the result |
 | `xnm-translation-check` | A spreadsheet against the design: missing, too long, variables, units |
 | `xnm-visual-qa` | Whether real text fits its place, for each language; a page with all screens and languages side by side |
+| `xnm-functional-qa` | Whether the running product works in each language: cases, results with evidence |
 | `xnm-consistency-checker` | The same thing worded in several ways |
 | `xnm-change-detection` | What changed, and what has to be done again |
 | `xnm-pipeline-eval` | How many planted errors the process finds |
-| `xnm-release-readiness` | Where each language stands, and who has to decide |
+| `xnm-release-readiness` | Where each language stands; weighs how wrong a text is against what the product risks there, and says who has to decide |
 
 - **Markets** are lines in a file of your project. Every country is known from a public standard; groups such as the European Union are only a start, and you can change them or make your own. An update of the plugin never touches your file.
 - **Languages** are settings of your project, not of the plugin. Detailed guidance ships for German, English (US, UK), Spanish (Spain), French (France, Canada), Indonesian, Italian, Japanese, Korean, Thai, Vietnamese and Chinese (Simplified, Traditional); any other language can be added.

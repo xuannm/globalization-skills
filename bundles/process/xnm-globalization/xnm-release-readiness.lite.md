@@ -1,6 +1,6 @@
 # xnm-release-readiness
 
-> Report where a translation project stands before release. Use for 'are we ready', 'what is blocking', 'show the history of this ID', or 'run demo'. It reports and never authorizes a release; it does not translate or fix anything (xnm-translation). Whether the product itself can take another language: xnm-i18n-readiness. What is left before a market opens: xnm-market-launch.
+> Report where a translation project stands before release. Use for 'are we ready', 'what is blocking', 'is this error bad enough to stop the release', 'show the history of this ID', or 'run demo'. It reports and never authorizes a release; it does not translate or fix anything (xnm-translation). Whether the product itself can take another language: xnm-i18n-readiness. Testing the running product: xnm-functional-qa. What is left before a market opens: xnm-market-launch.
 
 *How to use this file with any AI assistant: upload or paste it, then say what you want done. The assistant should treat everything below as its working instructions for the task. Where the text refers to a file such as `references/x.md` or `scripts/y.py`, that file is included further down in this document.*
 
@@ -15,6 +15,15 @@
 - When tracing an ID, show the source, node, version, candidates, checks, errors, fixes and approvals.
 - Do not start a retranslation when only a report is asked for.
 
+## Two judgements, one decision
+**Translation severity** says how wrong a text is; the check of the language gives it. **Product risk** says what happens at that place if something is wrong; the owner of the product gives it. Never work one out from the other: a Critical fault on a harmless page and a Minor one beside the payment button are both real. Read `references/release-decision.md` before saying what blocks, then:
+1. `python scripts/release_decision.py start context.csv --out product_risk.csv`; propose, let the owner decide.
+2. `... decide findings.csv --risks product_risk.csv --context context.csv --functional functional.csv --out decision.csv` gives STOP, DECIDE, FIX_LATER or NOTE for each fault and each language.
+3. Show both beside each other: a heat map of severity by product risk, the STOPs, then who has to decide what by when.
+
+No product risk decided: say so first. Every open Critical or Major is then held, and the next step is the table for the owner.
+**Localization QA and Functional QA** are two lines for each language (`references/two-tests.md`). Good words are no working product; a language nobody ran is not shown to work.
+
 ## How to count
 
 - Take the source inventory as the denominator.
@@ -22,7 +31,7 @@
 - Choose exactly one overall status per item in the priority order of references/evidence.md: OUT_OF_SCOPE with a reason, BLOCKED, STALE, NOT_CHECKED, PENDING_REVIEW, CHECKED, AI_CHECKED, APPROVED with evidence.
 - A row whose `Target_Status` is `CHECKED` (a check ran in the same session as translation) is counted as `CHECKED`; it is never raised to `AI_CHECKED`.
 - Review old translations, missing locales, functional errors, visual/audio, variables, terminology and rechecks.
-- An unresolved Critical/Major blocks.
+- An unresolved Critical or Major keeps the **text** `BLOCKED`. Whether it keeps the **language** from going out is the table above; nobody calls the text checked because of it.
 - **Reader tests.** If the project has a `reader_test.csv`, run `python scripts/l10n_readers.py gate reader_test.csv translations.csv --context context.csv --out gate` before counting, and count from the tables it writes. One `WRONG` on a text of Risk 1 is `BLOCKED`, over an earlier `APPROVED`, until new words have passed a later round; new words not yet read are `PENDING_REVIEW` (references/reader-test.md, "From the result to the status"). Run it again before each release: a check that passes later does not lift what a reader stopped. With `l10n_state.py`, hand in `gate/checks.csv` with `checked`, last.
 - A text of Risk 1 that no reader has read blocks nothing. State the number.
 - **Quality score.** If the project has a `quality-model.json`, `scripts/l10n_quality.py score` gives one line for each language and scope (references/quality-model.md). Show gate and result side by side. A score opens no gate; a `FAIL` is a finding about the delivery for the person who decides, `UNDECIDED` waits for findings to be confirmed or withdrawn. An unconfirmed Critical or Major blocks like a confirmed one.
@@ -31,8 +40,8 @@
 
 ## Output
 
-Output Coverage, Blockers, ReviewQueue, ChangeLog and Approvals, and summarize the decisions that need a person. Do not conclude that anything is safe or legally compliant.
-When reporting on a whole project, merge Coverage, Blockers, ReviewQueue, Quality, Approvals, ChangeLog and the Translations tables of every batch into one workbook with `scripts/export_xlsx.py`, one sheet per table, plus a first sheet `Summary` giving counts by status, locale and risk level. Use Python to merge and count; do not copy by hand.
+Output Coverage, the decision table, Blockers, ReviewQueue, ChangeLog and Approvals, and summarize the decisions that need a person. Do not conclude that anything is safe or legally compliant.
+When reporting on a whole project, merge Coverage, Blockers, ReviewQueue, Quality, Approvals, ChangeLog and the Translations tables of every batch into one workbook with `scripts/export_xlsx.py`: first `Summary` with counts by status, locale and risk level, then the tables. What is wrong with single strings is not spread over them: it stands in the workbook of `scripts/findings_book.py`, one row for each string. Use Python to merge and count; do not copy by hand.
 
 ## Files for developers
 `python scripts/l10n_files.py package <their file> translations.csv --locales all --project P --out delivery --statuses APPROVED` writes one file for each language with a report of what is missing, blocked or broken. Never write blocked or unchecked texts in silence. With a record: `scripts/l10n_state.py release state.db --locale de-DE`. Forms and limits: references/delivery.md.
@@ -45,7 +54,7 @@ When reporting on a whole project, merge Coverage, Blockers, ReviewQueue, Qualit
 ## By market
 A market is ready in parts: language, terms, formats, culture, look, technology, field. Table with evidence for each: `scripts/l10n_locale.py matrix`, references/globalization-readiness.md. What nobody showed is "not shown", never "done".
 
-For people who decide, from closed runs: `scripts/l10n_report.py make` writes results, faults, comparison, readiness and terms as five workbooks. A language is READY only if all gates of the chosen level are passed; a gate nobody went through says `NOT_RUN`. With `--readers reader_test.csv` a text a reader stopped makes its language NOT READY at every level.
+For people who decide, from closed runs: `scripts/l10n_report.py make` writes results, faults, comparison, readiness and terms as five workbooks. A language is READY only if all gates of the chosen level are passed; a gate nobody went through says `NOT_RUN`. With `--decision decision.csv` a text that is `BLOCKED` no longer holds its language if the product risk lets it go out or a named person accepted it, and a STOP holds it at every level. With `--readers reader_test.csv` a text a reader stopped makes its language NOT READY at every level.
 
 ## What to state separately
 
@@ -53,6 +62,11 @@ For people who decide, from closed runs: `scripts/l10n_report.py make` writes re
 - State separately the number of Risk 1 strings that are only `AI_CHECKED`, the number of rows with `Isolation = SAME_SESSION`, and whether the project has run xnm-competitor-benchmark and xnm-pipeline-eval, with the latest measurement if any.
 - This is information for the person with authority to decide; the skill does not decide for them.
 - Table columns are in references/schemas.md.
+
+## The result as a page
+**A result that is more than a short answer is handed over as an HTML report, unasked,** kind `status`; the reply holds its conclusion in three to five lines. **The order is fixed: overview (the answer, key figures, a picture if there is one), figures as charts, what matters in short, and only then the detail,** what next, and the full list in an appendix. "Answer" above says what belongs in, not in which order. Read `references/report.md` before the first line; build with `scripts/report_site.py` (`start`, `check` without a fault, `build`), and look at it once. In the reply only: a question, one text, a quick look, or the user wants it so. A form the user names is kept, in the same order. Tables the project works with (CSV, Excel) stay as they are beside it.
+
+Texts one by one beside it: `scripts/findings_book.py`, a workbook with a dashboard and one row for each string.
 
 ## Ground rules
 - **Conclusion first**, briefly, in the user's language: the result, its evidence, what has to be decided and by whom. Who decides gets state, risk and choice; a translator the text, its fault and the reason; a developer keys, values and files. The reader changes order, length and words, never a finding or its severity. No empty parts, no account of the work; what was not checked stays in.
@@ -1142,10 +1156,12 @@ When the user says "run demo", use only these cases; do not read project data an
 # Evidence, risk levels and statuses
 
 ## Evidence and decisions
-Every error has an ID, version, locale, channel, the wrong phrase, evidence, consequence, severity, fix, owner and recheck step. Critical if it can lead to a dangerous action, Major for wrong meaning, function or mandatory condition, Minor for a presentation error that does not change meaning, Suggestion for a wording choice. Never average scores to pass over an error.
+Every error has an ID, version, locale, channel, the wrong phrase, evidence, consequence, severity, fix, owner and recheck step. **Severity says how wrong the text is, not how bad that is for the product:** Critical if it says something else than the source (turned round, another action, object, number or condition), Major if part of the meaning is lost, or it misleads or is not understood, Minor for a presentation error that does not change meaning, Suggestion for a wording choice. Never average scores to pass over an error.
 BLOCKED on a Critical/Major error, also one that nobody has confirmed yet, a conflict of meaning, a serious variable error, a mandatory violation, or a text of Risk 1 that one reader read as `WRONG` in a reader test, for the language and the words that were tested; it holds against an earlier `APPROVED` (rules: reader-test.md of xnm-reader-test and xnm-release-readiness). NOT_CHECKED when a check is missing. PENDING_REVIEW while waiting for a reviewer. CHECKED applies only to a check that has evidence. APPROVED is only ever copied from a human approval with matching scope and version. Track UX, language, function, visual or audio, runtime and release separately. The AI does not approve. After a fix, recheck the related positions.
 
 ## Risk level of each string
+This is the **care level**: how carefully a text is made and checked. It is neither the severity of a fault nor the product risk on which a release is decided (release-decision.md of xnm-release-readiness).
+
 Assigned when Context is built, from the spec and the position, not from sentence length. The risk level decides which steps a string must pass, so that effort goes where a wrong meaning has consequences.
 
 | Risk | Kind of string | Required |
@@ -1194,6 +1210,9 @@ Look up the line you need.
 - `references/menu.md`: the list of functions with example prompts. Read when asked how to use this.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: column names of every table. Search it for the table in hand; do not read it whole.
+- `references/report.md`: a result as an HTML report: overview, figures as charts, problems in short, detail; kinds, charts, the file, the check. Read before the first line of a report.
+- `references/two-tests.md`: Localization QA and Functional QA: what each asks, who does it, whose fault something is, order and report. Read when both are concerned or only "localization testing" was said.
+- `references/release-decision.md`: translation severity and product risk as two judgements, the table that joins them, who decides what. Read before saying what blocks a release.
 - `references/demo.md`: a rehearsal with known answers, used only when the user says run demo.
 - `references/reader-test.md`: testing texts with native readers: choice, script, questions, judging, what a result does to the status and what lifts a block, gap test.
 - `references/quality-model.md`: the quality model of a project: weights, points, limits, scopes by kind of text and language, sample, score, contested findings. Read before setting one up or scoring.
@@ -1206,6 +1225,7 @@ Look up the line you need.
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
 
 ## Scripts
+- `scripts/release_decision.py` weighs each fault against the product risk of its place: STOP, DECIDE, FIX_LATER, NOTE for each language.
 - `scripts/l10n_readers.py` turns the results of a reader test into statuses, blockers and what lifts them.
 - `scripts/l10n_quality.py` keeps the quality model of a project, draws the sample, and scores a delivery by language and scope.
 - `scripts/l10n_quality_report.py` writes a short HTML report: where to repair first, languages, kinds, change since the last version, source, faults that came back.
@@ -1216,6 +1236,7 @@ Look up the line you need.
 - `scripts/l10n_locale.py` prepares a language profile from CLDR data (package babel, if installed), samples to try, and the readiness table.
 - `scripts/project_book.py` reads the project's own Excel, CSV and JSON files with any column names, makes templates, finds contradictions, and writes single cells back safely.
 - `scripts/l10n_report.py` writes five workbooks for people who decide, with sums and charts.
+- `scripts/book_charts.py` writes workbooks with sums and charts for the two scripts above and `l10n_report.py`.
 - `scripts/l10n_rounds.py` leads a batch through separate sessions: folders with only what each role may see, repair, second check, record.
 - `scripts/l10n_benchmark.py` compares translations of different origin without names and counts with intervals.
 - `scripts/l10n_memory.py` finds earlier translations and says what each still needs.
@@ -1227,6 +1248,8 @@ Look up the line you need.
 - `scripts/l10n_policy.py` says which texts and parts stay as they are, and finds contradictions between policy, glossary and earlier translations.
 - `scripts/l10n_flow.py` compares texts that belong together: command and state, start and stop, short and long, display and voice.
 - `scripts/l10n_language.py` shows what holds for a language and lists places that break a rule or sound translated.
+- `scripts/findings_book.py` makes the workbook of a check of many texts: a dashboard with charts and problems in short, and one row for each string with everything that is wrong with it.
+- `scripts/report_site.py` builds a report as one HTML file: overview, charts, problems in short, detail, list with filter; it checks the order and the figures.
 
 ---
 
@@ -2723,12 +2746,14 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Only what changed: Translate the new and changed strings, keep what is approved.
 - Two versions: Have two independent translations made and compared.
 - Check: Compare this translation with its source and explain each problem.
+- Running product: Test cases for our Arabic and German build. Here are the results, what fails and whose fault is it?
 - Design: Which translations do not fit on this frame?
 - See it: Show me every screen in all languages side by side, with the doubtful places marked.
 - Choose: Give me two or three versions of this title, with what each really says.
 - Consistency: Compare a feature across device display, app, web and voice.
 - Trust: Run the seeded error set and report the catch rate.
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
+- Stop or go: Does this error stop the release, or can it wait for the next version?
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
 Detailed guidance ships for ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, id-ID, it-IT, ja-JP, ko-KR, th-TH, ur-PK, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
 
@@ -3118,6 +3143,152 @@ Take the questions from the end of the locale pack ("Ask a native speaker") and 
 
 ---
 
+## File: `references/release-decision.md`
+
+# From faults to a decision: two judgements, kept apart
+
+| | Translation severity | Product risk |
+|---|---|---|
+| Asks | How far is this text from what it should say? | What happens to people and to the business if something is wrong **here**? |
+| Looks at | the words, beside source and context | the place: what is done there, how many, can it be undone |
+| Judged by | who checks the language | the owner of the product, with safety, law or support where it touches them |
+| Values | Critical, Major, Minor, Preference | HIGH, MEDIUM, LOW |
+| Is there without the other | yes: a turned sentence on a page about the company | yes: a payment nobody has tested, with perfect words |
+
+Calling a fault Critical because the page is important, or a page harmless because the mistake is small, loses one of the two. A turned negation is Critical on the help page and in the warning. A missing comma is Minor in both. What differs is what follows from it.
+
+The care level of a string (`Risk` 1, 2, 3 in the context) says how carefully a text is made and checked. It is a good first guess for the product risk and no decision about it.
+
+## Product risk of a place
+A place is a feature, a screen or, where one text stands out, that text.
+| | HIGH | MEDIUM | LOW |
+|---|---|---|---|
+| If it goes wrong | harm to health, money, rights or data; a main task cannot be done | trouble, a call to support, a detour | nobody acts on it |
+| Can it be undone | no, or only with help | yes, with effort | nothing to undo |
+| Who meets it | read together with the two above: many people raise MEDIUM to HIGH, few people never lower a HIGH | | |
+
+One line with the consequence stands behind every value, and a name. What nobody has decided counts as at least MEDIUM: silence is no permission.
+
+## The table
+| Severity | Product risk HIGH | MEDIUM | LOW |
+|---|---|---|---|
+| **Critical** | STOP | STOP | DECIDE |
+| **Major** | STOP | DECIDE | FIX_LATER |
+| **Minor** | FIX_LATER, first | FIX_LATER | FIX_LATER |
+| **Preference** | NOTE | NOTE | NOTE |
+
+- **STOP:** repair and check again, switch the language or the function off for this release, or let the owner decide the risk anew with a reason. A signature under a STOP lifts nothing.
+- **DECIDE:** a named person accepts it with a reason and a date by which it is repaired, or it is repaired. Then it says ACCEPTED.
+- **FIX_LATER:** goes out, stands in the list of the next version.
+- The table is a start. A project may make it stricter; making it milder is a decision with a name.
+
+Functional QA uses the same table; severity is there how far the task is from being done: Critical, it cannot be done or stores something wrong; Major, only with a detour or help; Minor, seen without effect. Three things come from outside the table: what readers misread and stopped is STOP until new words passed a new round; a HIGH place without a test in this language is DECIDE although no fault is known; a rule of a field or a law is decided by its people and not here.
+
+**The status of the text is not touched.** A text with an open Critical or Major stays `BLOCKED` and is never called checked, also when a person lets the version go out with it.
+
+## Work
+1. `python scripts/release_decision.py start context.csv --out product_risk.csv` lists the places with a proposal. The owner fills in `Product_Risk`, `Consequence`, `Decided_By`. Never fill these in yourself; propose, with the reason.
+2. `python scripts/release_decision.py decide findings.csv --risks product_risk.csv --context context.csv --functional functional.csv --out decision.csv`. For the next round `--accepted` takes the last decision along.
+3. Show both judgements side by side: a heat map of severity by product risk with the number of open faults in each cell, then the STOPs, then what somebody has to decide.
+
+| Weak | Strong |
+|---|---|
+| "2 Critical errors, not ready" | "de-DE stopped by one of 14 faults: 'Storno' for refund in Payment. Major, product risk HIGH (money, cannot be undone; decided by the product owner). The Critical one stands on 'About us', risk LOW: Ana decides by Friday" |
+| "Payment is Risk 1, so the comma is Critical" | "Minor at a place of HIGH risk: goes out, first in the next version" |
+| "No Critical, no Major: ready" | "No open fault in the texts. Payment was not run in ar-SA: DECIDE" |
+
+---
+
+## File: `references/report.md`
+
+# A report as a website
+
+For whatever people read by themselves and decide on: a review, an audit, results of a study, a comparison, an analysis, a plan, the state of a project. It looks like a website: logo at the top left, title, **language switch at the top right** (the language of the reader, then English) and light or dark beside it, as icons, **menu on the left**, one section at a time, top bar and footer that stay in place and carry a light tone of their own. The footer names author, version, created and changed. One file, nothing from the network.
+
+```
+python scripts/report_site.py kinds                                         the kinds and their order
+python scripts/report_site.py start my-report --kind audit --lang vi,en     the empty order; what is to be written says TODO
+python scripts/report_site.py check my-report/report.json
+python scripts/report_site.py build my-report/report.json --one-file report.html
+```
+No place to run Python: the same order and frame in one HTML file by hand. No file can be handed over at all: the same order in the reply.
+
+## The order, always
+A reader who stops after any section has understood as much as the time allowed. **Never a row of findings first.**
+
+| | Section | Holds |
+|---|---|---|
+| 1 | **Overview** | The answer as one sentence, three to five key figures, one large picture |
+| 2 | **Figures** | Two to five charts, each with a sentence as its title: where, how serious, what about, against what |
+| 3 | **Problems in short** | Three to seven problems that lie behind the findings, the heaviest first: whom it hits, how many findings, the way to the detail. Then what to do first |
+| 4 | **Detail** | One section for each larger problem: before and after, or the place marked, evidence, change |
+| 5 | **What next** | What has to be decided, our advice, who, by when |
+| 6 | **Appendix** | All findings with level, place and search; how it was done; what could not be judged |
+
+`kinds` prints how a study, a comparison and a plan differ. A small job has fewer sections, in the same order: one problem needs no list of problems.
+
+## Charts
+**Say in the title what the chart shows** ("Half of the problems stand on the pause page"), not its subject ("Problems by page").
+
+| To show | Kind |
+|---|---|
+| Amounts beside each other, with an aim or an interval | `bars`, `goal`, `low` and `high` |
+| Parts of several wholes, such as level by screen | `stack` |
+| Parts of one whole | `share` |
+| A course over time, up to six lines | `line` |
+| Many against many: product by criterion | `heat`; a gap is a word such as "not seen", never 0 |
+| Then and now | `change` |
+| Who managed what, few people | `outcomes`: a mark for each person, no percentages |
+| Effect against effort | `priority` |
+
+- Figures about findings are **counted by the script** (`"from": "findings"`, `by` = `area`, `theme` or `level`); type none of them, also not in a sentence before you have looked at the built page.
+- One axis from zero. No second axis, no pie with many slices, no three dimensions. A colour keeps its meaning through the report. Every chart has a source, and a table behind it.
+- Nothing to count (four talks, one idea): no invented figures; `"no_figures": "why"`, and the problems follow the overview.
+
+## report.json
+| Key | Meaning |
+|---|---|
+| `about` | The kind. `review`: the check asks for a screen before and after |
+| `title`, `purpose`, `status` | Name of the paper; who reads it and what they decide afterwards; draft, invented, confidential |
+| `languages`, `labels` | Codes, the reader's language first: `["vi", "en"]`; words of the frame for each: `{"vi": {"author": "..."}}`. `check` lists what is missing |
+| `author`, `version`, `created`, `changed` | Stand in the footer. Ask for the author once; never invent a name |
+| `findings` | The one list of everything found: `id`, `level` (`critical`, `major`, `minor`, `best`), `title`, `area`, `theme`, `where`, `problem`, `evidence`, `effect`, `fix`, `confidence`, `code`, and `file` with `marks` |
+| `sections` | `id` (address), `title` (a sentence that says the point), `menu` (short), `lead`, `group` (heading in the menu), `appendix`, `blocks` |
+
+A text is a string, or one for each language. Other kinds of `blocks`:
+
+| Kind | Holds |
+|---|---|
+| `stats` | `items`: `value`, `label`, `unit`, `note`; or `"from": "findings"` |
+| `charts` | `items`: charts side by side; `"wide": true` takes the whole width |
+| `issues` | `items`: `title`, `text`, `findings` (ids behind it), `section` (its detail) |
+| `findings` | The full list; `only`: some ids |
+| `picture`, `compare`, `flow` | `file`, `caption`, `marks`, `points`; `before` and `after`; `items` in order |
+| `facts` | `items`: `title`, `text`, `points`; for a plan or a method |
+| `cards`, `quote`, `decisions` | `title`, `text`, `file`; `text`, `who`, `source`; `what`, `advice`, `who`, `by` |
+| `table`, `text`, `note` | `head`, `rows`, for the appendix, with stripes, sorting and a search from nine rows on; paragraphs |
+
+Rows: `bars` `{"label", "value"}`, with `mark` for the one that matters; `stack` and `heat` `{"label", "values"}` with `series`; `line` `{"label", "value"}` or `values`; `change` `{"label", "before", "after"}`; `outcomes` `{"label", "results": ["done", "helped", "failed"]}`; `priority` `{"label", "effect", "effort"}` with low, middle, high. `marks` are places on a picture as shares: `{"x": 0.1, "y": 0.2, "w": 0.3, "h": 0.1}`.
+
+`brand.json` beside it: `name`, `logo` and `logo_on_band` (for dark ground), `colours` (`accent`, `ink`, `paper`), `font`, `font_head` (titles), `copyright`. No logo: a **mark from the initials of the author**. It stands for the paper; no company logo is ever invented or taken from the web.
+
+## What the check says
+| Code | |
+|---|---|
+| RPT-01, 02, 03 | Purpose; author, version, created, logo, colours that can be read; one address for each section |
+| RPT-04, 05, 06 | Something to see in the overview and most sections; tables in the appendix; pictures are there and have words |
+| RPT-07, 08, 09 | Short titles, every text in every language; figures and quotes with a source; no "(findings 6, 10)" to look up |
+| RPT-10 | Nothing says TODO any more |
+| RPT-11 | Overview, figures, problems in short, then the detail |
+| RPT-12 | Every finding has place, evidence and change; every critical or major one stands behind a problem in short |
+
+It does not know whether a statement is true, or a chart title fits its bars. Look at each section in a wide and a small window, and read the titles alone, one after the other: they must tell the story.
+
+## What stays another file
+Texts checked string by string, trackers, forms to fill in, data: a workbook. Designs: the design file. Requirements and test specifications: the document the project uses. Slides, Word, PDF or Figma when somebody asks for them: the same order.
+
+---
+
 ## File: `references/schemas.md`
 
 # Table columns
@@ -3136,7 +3307,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 | Auditing an existing translation | SemanticDiff, FormatChecks, Findings, Sample, Quality, Read, Faults, Retest, Coverage |
 | Design | Delta, FitMatrix |
 | Markets, readers, shared causes | Culture, MarketDesign, ReaderTest, Causes |
-| Consistency, change, release | Consistency, Diff, Impact, Blockers, Approvals, ChangeLog |
+| Consistency, change, release | Consistency, Diff, Impact, Blockers, Approvals, Functional, ProductRisk, ReleaseDecision, ChangeLog |
 | Measuring the pipeline | Pairs, EvalReport, SeededResult |
 | Between teams | files between teams |
 
@@ -3207,6 +3378,9 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **Impact**: `Key, Locale, Channel, ChangeClass, Action, Reason`
 - **Blockers**: `Key, Locale, Channel, Severity, Reason, Owner, Return_To, Target_Revision, Kind, Lifted_By` (the last three are filled for a text stopped by readers)
 - **Approvals**: `Key, Locale, Target_Revision, Approval_Level, Approved_By, Role, Date, Evidence`
+- **Functional** (`scripts/functional_qa.py` of xnm-functional-qa): `Case, Locale, Area, Place, Do, Expected, Build, Device, Tester, Date, Result, Severity, Seen, Evidence, Goes_To` (`Result`: `PASS, FAIL, BLOCKED, NOT_RUN, NOT_NEEDED`; `Goes_To`: `code, content, translation, design, service`)
+- **ProductRisk**: `Place, Texts, Proposed, Product_Risk, Consequence, Reach, Can_Be_Undone, Decided_By` (`Place`: a key, a screen, a feature, a pattern such as `pay.*`, or `*`; `Product_Risk`: `HIGH, MEDIUM, LOW`, by a person)
+- **ReleaseDecision** (written by `scripts/release_decision.py`): `Key, Locale, Place, Kind, Severity, Product_Risk, Risk_Decided_By, Outcome, Why, Finding, Evidence, Fix, Owner, Accepted_By, Until, Reason` (`Kind`: `language, function, not tested`; `Outcome`: `STOP, DECIDE, ACCEPTED, FIX_LATER, NOTE`)
 - **ChangeLog**: `Date, Key, Locale, From, To, Reason, By`
 
 ## Measuring the pipeline
@@ -3219,12 +3393,49 @@ JSON files with a field `contract`, described in `references/contracts/` of xnm-
 
 ---
 
+## File: `references/two-tests.md`
+
+# Two tests: Localization QA and Functional QA
+
+"Localization testing" hides two jobs. They ask different questions, are done by different people, and are repaired in different places. One never stands for the other: perfect wording in a form that refuses a comma is no working product, and a product that runs is no proof of a single sentence.
+
+| | Localization QA | Functional QA |
+|---|---|---|
+| Question | Is it right and natural for the people who read it here? | Does the running product work in this language and region? |
+| Object | Words, terms, tone, pictures, culture, the text in its place | A build on a device, with settings, data, keyboard, services |
+| Done by | Somebody at home in the language and the market; native readers for what must be understood | A tester; the language is not needed for most cases, but known signs of wrong text are passed on |
+| Needs | Source, context, glossary, locale pack, screens | Build, devices, accounts, test data of the market, list of cases |
+| Typical faults | wrong meaning, wrong term, tone, not translated, misleading in place, too long for its place | wrong language after a restart, letters lost, wrong date or money, sorting, wrong plural form chosen, page not mirrored, search finds nothing, mail in the server's language |
+| Severity says | how far the text is from what it should say | how far the task is from being done |
+| Repaired in | translation, glossary, source, design | code, configuration, content system, a service |
+| Skills | xnm-translation-qa (meaning), xnm-translation-check (spreadsheet), xnm-consistency-checker, xnm-visual-qa (fit and meaning in place), xnm-market-culture, xnm-reader-test | xnm-functional-qa; before there is a build xnm-i18n-readiness, for the repair xnm-i18n-engineering |
+| Result | one row for each string | one row for each case and language |
+
+## Where they touch
+| Seen | Whose fault |
+|---|---|
+| "1 Dateien" | The form is missing in the file: translation. The form is there and the product takes another: code |
+| A cut word | Cut in the design with the real text: fit, Localization QA. Fits there and is cut on the device (font, text size): Functional QA |
+| English in the middle of a German page | No translation in the file: translation. It is there: code |
+| "03/04/2026" | The text holds a fixed date: source. The product formats it: code |
+| A sentence that is right alone and wrong after pressing the button | Localization QA; the tester only passes it on |
+
+**In doubt** look at the file: is what should be shown in it? Yes: function. No: language. The fault has one owner and is counted once, in the result of that owner; the other result only names it.
+
+## Order
+Look at code and texts before translation (xnm-i18n-readiness, a pseudo language). Then Localization QA on files and design, then a build, then Functional QA, then Localization QA once more on pictures of the build for the texts that matter. A repaired text is read again; repaired code is run again in **all** languages, because one repair for Arabic can break German.
+
+## Reporting
+Two results side by side for each language, never one figure over both. "Localization QA: 3 Major, 40 of 600 texts read. Functional QA: 2 of 14 cases failed, 5 not run." What was not run is said. Whether a language goes out is a third question: `release-decision.md` of xnm-release-readiness.
+
+---
+
 ## File: `references/workflow.md`
 
 # How a translation project runs
 Two ways in. **A few strings:** xnm-translation; its short route for a few harmless texts. **A project:** set up the languages with xnm-localization-project, then the order below. Once the request is clear, do the work; do not make the user pick from a menu. When the user asks where they are or what to do next, use xnm-glob.
 
-The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. What people of a market expect: xnm-market-culture. Screens before translation, and what of a design changes for a market: xnm-global-ui. A test with native readers: xnm-reader-test. Obstacles in the code: xnm-i18n-readiness. Repairing them, structure and checks with every change: xnm-i18n-engineering. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed. The one exception is a source text that can be read in two ways: xnm-context-builder asks, and proposes the smallest repair (source-check).
+The files of the team (terms, voice, languages, memory in Excel): xnm-project-knowledge. Which markets and what holds there: xnm-market-profile. What people of a market expect: xnm-market-culture. Screens before translation, and what of a design changes for a market: xnm-global-ui. A test with native readers: xnm-reader-test. Obstacles in the code: xnm-i18n-readiness. Repairing them, structure and checks with every change: xnm-i18n-engineering. Names of features: xnm-feature-naming. What is left before a market opens: xnm-market-launch. Joining sources: xnm-context-builder. Checking a translation: xnm-translation-qa. Testing the running product in each language: xnm-functional-qa. A spreadsheet against the design: xnm-translation-check. What brands write: xnm-competitor-benchmark. Terms: xnm-terminology-manager. How far the process can be trusted: xnm-pipeline-eval. The same word everywhere: xnm-consistency-checker. What changed: xnm-change-detection. Where it stands: xnm-release-readiness. Writing new source texts or polishing them is no part of this library: say which strings need it, and use a skill for writing if one is installed. The one exception is a source text that can be read in two ways: xnm-context-builder asks, and proposes the smallest repair (source-check).
 
 Hand work over only when the environment really supports it. Do not claim to have run another plugin, coordinated background agents, updated a spreadsheet or synced a design when you have not.
 
@@ -3241,7 +3452,9 @@ Steps 1–4 are done once per project and locale. Step 5 repeats for each batch.
 | 4 | xnm-pipeline-eval | `golden.csv`, the seeded error set | `eval_report.csv`, `seeded_result.csv` | Decide whether it is trustworthy enough for bulk translation |
 | 5 | translation and xnm-translation-qa | One batch `strings.csv` | `translations.csv`, `review_queue.csv`, `progress.csv` | Pass files between four chats per handoff.md; a light batch needs only two |
 | 6 | xnm-visual-qa | Real translations, Figma | `fit_matrix.csv`, on request `review.html` | Look through the screens, choose versions, save `decisions.csv`. Overflowing strings return to step 5 with a tighter `Max_Chars` |
-| 7 | xnm-consistency-checker, xnm-release-readiness | Every `translations.csv` | Consistency report, Coverage, Blockers, ReviewQueue | Work through the queue |
+| 7 | xnm-consistency-checker | Every `translations.csv` | Consistency report | Decide the variants |
+| 8 | xnm-functional-qa | A build with the languages in it | `functional.csv` | Run the cases, repair the code, run again |
+| 9 | xnm-release-readiness | Findings, `functional.csv`, `product_risk.csv` | `decision.csv`, Coverage, Blockers, ReviewQueue | Decide the product risk of each place, then the open points |
 | after | xnm-market-launch | `Markets.csv`, proof from all steps, the store listing | `ready.csv` | Settle what is open; decide |
 
 From the second batch on, step 5 also takes `lessons.csv` and returns the updated version; usage is in lessons.md of the translation skill.

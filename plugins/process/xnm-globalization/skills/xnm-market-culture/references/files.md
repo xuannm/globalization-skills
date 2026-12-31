@@ -8,11 +8,13 @@ Look up the line you need.
 - `references/menu.md`: the list of functions with example prompts. Read when asked how to use this.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: column names of every table. Search it for the table in hand; do not read it whole.
+- `references/report.md`: a result as an HTML report: overview, figures as charts, problems in short, detail; kinds, charts, the file, the check. Read before the first line of a report.
 - `references/market-culture.md`: what people of a market may expect: questions for each topic, kind and basis of a statement, how far cultural models carry.
 - `references/culture-decisions.md`: how well a part fits a market, how far each kind of statement may go, and the way to a decision on UX, UI, content and behaviour. Read before judging fit or proposing a change for a market.
 
 ## Scripts
 - `scripts/l10n_culture.py` checks statements about a market and the decisions made from them: kind against basis, evidence, what may harm and is still open.
+- `scripts/report_site.py` builds a report as one HTML file: overview, charts, problems in short, detail, list with filter; it checks the order and the figures.
 
 ---
 

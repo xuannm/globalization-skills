@@ -1,6 +1,6 @@
 ---
 name: xnm-i18n-readiness
-description: "Find what in the code and files stands in the way of other languages, before or beside the translation: fixed texts, sentences put together, plurals by hand, broken letters, right to left, formats, sorting, page language; and prepare what is known about a new language. Use for is our app ready for German, check the code for translation, which texts are hard coded, make a test language. Not for repairing the code, architecture or checks in CI (xnm-i18n-engineering), whether a translation is right (xnm-translation-qa) or fits on a screen (xnm-visual-qa), rules for designing screens (xnm-global-ui), what is left before a market opens (xnm-market-launch) or the release of finished translations (xnm-release-readiness)."
+description: "Find what in the code and files stands in the way of other languages, before or beside the translation: fixed texts, sentences put together, plurals by hand, broken letters, right to left, formats, sorting, page language; and prepare what is known about a new language. Use for is our app ready for German, check the code for translation, which texts are hard coded, make a test language. Not for testing a build (xnm-functional-qa), repairing the code, architecture or checks in CI (xnm-i18n-engineering), whether a translation is right (xnm-translation-qa) or fits on a screen (xnm-visual-qa), rules for designing screens (xnm-global-ui), what is left before a market opens (xnm-market-launch) or the release of finished translations (xnm-release-readiness)."
 user-invocable: false
 ---
 
@@ -17,7 +17,7 @@ user-invocable: false
 2. `python scripts/i18n_check.py texts en.json de.json --locale de`: missing and old keys, variables, plural forms this language needs, broken or split letters, direction marks.
    Built pages: `python scripts/i18n_check.py pages dist/ --base https://example.com` for the language of the page and the links between the languages.
 3. `python scripts/i18n_check.py pseudo en.json --out en-XA.json`: a test language that is longer and stands in brackets. Load it into the product: text without brackets is fixed in the code, a missing last bracket is cut text. With `--rtl` for the other direction.
-4. What needs the running product is listed as not checked: cut text, fallback, real formats, fonts. A look into a spreadsheet or into code is never called a test of the product.
+4. What needs the running product is listed as not checked: cut text, fallback, real formats, fonts; its test is xnm-functional-qa. A look into a spreadsheet or into code is never called a test of the product.
 
 ## Is it right for these people
 `references/globalization-readiness.md` holds the questions: address, tone, names, addresses, telephone, money, units, symbols, pictures, holidays, reading direction. Every statement has its basis: a standard, a rule of the project, a person of this market, a source, or **an assumption to be checked there**. No people is described by habits. No rule of law without an official source and its date; without one it is a question for the people responsible.
@@ -29,6 +29,9 @@ A new language: `python scripts/l10n_locale.py profile th-TH --out profile.csv` 
 
 ## Answer
 First whether something stops the plan, and what. Then the points in the order of repair: cause, place, example, what to do. When the code is to be changed or kept clean with every change: `xnm-i18n-engineering`. Then what was not checked and what it needs.
+
+## The result as a page
+**A result that is more than a short answer is handed over as an HTML report, unasked,** kind `audit`; the reply holds its conclusion in three to five lines. **The order is fixed: overview (the answer, key figures, a picture if there is one), figures as charts, what matters in short, and only then the detail,** what next, and the full list in an appendix. "Answer" above says what belongs in, not in which order. Read `references/report.md` before the first line; build with `scripts/report_site.py` (`start`, `check` without a fault, `build`), and look at it once. In the reply only: a question, one text, a quick look, or the user wants it so. A form the user names is kept, in the same order. Tables the project works with (CSV, Excel) stay as they are beside it.
 
 ## Ground rules
 - **Conclusion first**, briefly, in the user's language: the result, its evidence, what has to be decided and by whom. Who decides gets state, risk and choice; a translator the text, its fault and the reason; a developer keys, values and files. The reader changes order, length and words, never a finding or its severity. No empty parts, no account of the work; what was not checked stays in.

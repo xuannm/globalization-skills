@@ -32,6 +32,7 @@ This part translates, checks and fixes nothing. It reads what exists and points 
 | A `READY` batch is still untranslated per `progress.csv` | | xnm-translation in translate mode for the next batch; name the batch and the string count |
 | Every batch has `translations.csv` | `fit_matrix.csv` | xnm-visual-qa, if Figma MCP is available; otherwise state that this part is unchecked |
 | Every batch is translated | consistency report | xnm-consistency-checker, then xnm-release-readiness |
+| There is a build with the languages | `functional.csv` | xnm-functional-qa |
 | `review_queue.csv` still has rows | | The user works through the queue; state the count per Risk |
 
 ## How to answer

@@ -18,9 +18,11 @@ Used by the sessions that check, and by `scripts/l10n_rounds.py`. The groups fol
 A project may add kinds, weights and severity rules in its quality model (references/quality-model.md), never lower a Critical.
 
 ## Severity
+How far the text is from what it should say, the same on a help page and in a warning. What a fault means for the product at its place is judged apart, by the owner of the product, and only for the release.
+
 | | Is | For example |
 |---|---|---|
-| **Critical** | somebody may act wrongly with serious results | meaning turned round, a condition of safety lost, wrong number or unit |
+| **Critical** | says something else than the source; who follows it does another thing than was meant | meaning turned round, a condition of safety lost, wrong number or unit |
 | **Major** | the text misleads or is not understood | wrong term, wrong state, left out, serious grammar |
 | **Minor** | seen, but nobody is misled | a comma, a small unevenness |
 | **Preference** | another good wording | counts as nothing |

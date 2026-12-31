@@ -97,6 +97,9 @@ Never edit the original Excel or Figma before approval.
 | Missing | "Some strings are untranslated." | "17 StringIDs have no Arabic value; 4 texts in Figma are not in the spreadsheet (hard-coded)." |
 | Meaning | "This translation is wrong." | Out of scope here: pass to `xnm-translation-qa` |
 
+## The result as a workbook
+**Texts checked one by one are handed over as an Excel file, not as a page,** whether two hundred or twenty thousand; a handful stands in the reply. It has two sheets: `Dashboard` (the answer, key figures, charts, languages, problems in short) and `Strings` (**one row for each string, the string is the key**: level, languages, everything that is wrong with it, what to do, then text and level in each language; the worst first). Never a sheet for each kind of problem. `python scripts/findings_book.py make findings.csv --strings <their file> --source <language> --says "<the answer>" --out <name>.xlsx`; their file is never changed. The reply holds the answer and the two or three problems that matter.
+
 ## Output template
 ```
 # Translation Check – <feature> – <date>
