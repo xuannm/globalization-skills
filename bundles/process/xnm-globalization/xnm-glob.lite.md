@@ -63,6 +63,7 @@ Only the part with the risk goes deep: one warning among fifty labels is checked
 | One text wrong in several languages: the shared cause | `xnm-translation-qa` |
 | Whether native readers understand it: script and results | `xnm-reader-test` |
 | Whether the running product works in a language: cases and results | `xnm-functional-qa` |
+| A UAT of a build in several languages: what was noted about language | no process of its own: wrong or unclear words `xnm-translation-qa`; text cut or too long `xnm-visual-qa`; dates, numbers, units, input, sorting, right-to-left in the running product `xnm-functional-qa`. The rest belongs to whoever runs the UAT |
 | "Localization testing" without more | two tests: `xnm-translation-qa` for the words, `xnm-functional-qa` for the product; two results |
 | A spreadsheet against the design: missing, too long, variables | `xnm-translation-check` |
 | Whether the texts fit the frame; all screens and languages side by side on one page | `xnm-visual-qa` |

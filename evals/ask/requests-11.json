@@ -66,6 +66,31 @@
    "not": [
     "xnm-visual-qa"
    ]
+  },
+  {
+   "id": "CS04",
+   "set": "development",
+   "tests": [
+    "one skill"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-translation-qa"
+   ],
+   "support": [
+    "xnm-visual-qa",
+    "xnm-functional-qa"
+   ],
+   "request": "From our UAT in Berlin: the word for Back is wrong, one label runs out of its button, and the date is the American way round. Sort these out.",
+   "critical": [
+    "each note goes to the check that owns it; no process for a UAT is set up"
+   ],
+   "attached": "three notes with pictures, build 12",
+   "not": [
+    "xnm-release-readiness"
+   ]
   }
  ]
 }
