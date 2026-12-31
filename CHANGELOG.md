@@ -2,10 +2,12 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
-## Unreleased
+## Not released yet
 
-How wrong a translation is, what the product risks at that place, and what is repaired first are now three separate columns.
-
+- **One way for a text that does not fit:** `xnm-global-ui`, `xnm-translation-check`, `xnm-visual-qa`, `xnm-translation` and the shared `workflow.md` now ask in the same order: can the layout make room, then is there a shorter wording that says the same, then the designer decides. Before, the check of a spreadsheet, the drawing by `screen_fit.py` and the order of a project began with a shorter translation.
+- **A length is a sign, no proof:** L10N-02 names `Confirmed` (measured in the design or seen in the product), `Risk` (number of characters, estimate) and `Limit` (a maximum that a system enforces). Only the first is called overflow. The code stays; its table has new columns.
+- **Never cut:** warnings, legal texts, prices, consequences and units.
+- **`Max_Chars`** holds only a limit that the design or the specification states, no estimate; `xnm-global-ui` said otherwise.
 - **The severity of the reviewer stays:** in `<name>-findings.csv`, `Severity` is what the reviewer said. What the quality model makes of it stands beside it as `Counted_Severity` (before: `Severity` held the raised one, `Said_Severity` the original). Points, caps and the gate go by the counted one, as before. Older tables can still be read.
 - **Rules name a kind of fault only.** A rule with `where` (risk, place, channel, language) is refused with the way out: take it out, or be stricter there with a scope. All models that ship start with the same four rules; until now a lost negation was raised in the model for warnings only. A wrong number in the legal model is no longer raised to Major but weighs ten times; a Minor one alone does not close the gate there any more.
 - **No risk counted twice:** `release_decision.py` goes by the severity of the reviewer. A scored table could turn a Minor into a STOP. Where the model counts a fault as more, a person now settles it (DECIDE).

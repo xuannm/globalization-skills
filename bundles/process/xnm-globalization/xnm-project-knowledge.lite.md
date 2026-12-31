@@ -381,7 +381,7 @@ Steps 1–4 are done once per project and locale. Step 5 repeats for each batch.
 | 3 | xnm-terminology-manager | Glossary, `benchmark_summary.csv`, writing guidelines | `terms.csv`, `conflicts.csv`, locale pack | Review rows with `Confidence = low` and `CONFLICT` |
 | 4 | xnm-pipeline-eval | `golden.csv`, the seeded error set | `eval_report.csv`, `seeded_result.csv` | Decide whether it is trustworthy enough for bulk translation |
 | 5 | translation and xnm-translation-qa | One batch `strings.csv` | `translations.csv`, `review_queue.csv`, `progress.csv` | Pass files between four chats per handoff.md; a light batch needs only two |
-| 6 | xnm-visual-qa | Real translations, Figma | `fit_matrix.csv`, on request `review.html` | Look through the screens, choose versions, save `decisions.csv`. Overflowing strings return to step 5 with a tighter `Max_Chars` |
+| 6 | xnm-visual-qa | Real translations, Figma | `fit_matrix.csv`, on request `review.html` | Look through the screens, choose versions, save `decisions.csv`. Overflowing strings go the way of "When a text does not fit" below; only those whose room is fixed return to step 5, with that limit and its basis |
 | 7 | xnm-consistency-checker | Every `translations.csv` | Consistency report | Decide the variants |
 | 8 | xnm-functional-qa | A build with the languages in it | `functional.csv` | Run the cases, repair the code, run again |
 | 9 | xnm-release-readiness | Findings, `functional.csv`, `product_risk.csv` | `decision.csv`, Coverage, Blockers, ReviewQueue | Decide the product risk of each place, then the open points |
@@ -390,6 +390,24 @@ Steps 1–4 are done once per project and locale. Step 5 repeats for each batch.
 From the second batch on, step 5 also takes `lessons.csv` and returns the updated version; usage is in lessons.md of the translation skill.
 
 Steps 2 and 4 are not required to run, but without a language reviewer they are the only grounds for industry terminology and for the reliability of the pipeline. If skipped, say so in the release report.
+
+## When a text does not fit
+One order for every skill, whoever finds it.
+
+**First say what is known.** A length is a sign, no proof.
+| Class | Basis | Treated as |
+|---|---|---|
+| `CONFIRMED` | measured in the design tool with the font of the design, or seen in the running product | overflow: go on below |
+| `RISK` | number of characters, share of the source length, a font estimate, a drawing from exported data | a place to measure; never counted or reported as overflow |
+| `LIMIT` | a system takes no more: a field, a store listing, a message | a fault also where the screen has room; the layout cannot help, start at 2 |
+
+A `Max_Chars` whose origin nobody can name is `RISK` until its owner says where it comes from.
+
+1. **Can the layout make room?** Let the part grow, wrap, take a second line, have less beside it. Yes: propose that, and the text stays as it is. Not known: find out what fixes the room (component, neighbours, smallest screen, the owner of the design) and ask this question again; a shorter wording may stand beside it only as "if the room turns out to be fixed". No: go on.
+2. **Is there a shorter wording that says the same?** A natural one first, then a short form the project approved, then an approved abbreviation. It is a new translation: it passes its checks again, and somebody who reads the language approves it.
+3. **None keeps the whole meaning:** the full text stays and the designer decides; for a `LIMIT`, the owner of the system.
+
+A warning, a legal text, a price, a consequence and a unit are never cut and lose nothing on the way. No smaller font, no ellipsis to make a text fit. Nobody changes a design or an original file without a yes.
 
 ## Handover between Figma and Excel
 Keep a separate source Registry, and record changes as a Delta table with the columns Project, ProductVersion, FileKey, NodeID, StringID, Channel, State, Concept, Source_before, Source_after, SpecRef, SourceRevision, Risk, LocalesAffected, ChangeClass, NextStep. Without an ID, follow the one rule in xnm-context-builder: keep the node link, record `Mapping = PROPOSED` with the row on `HOLD` when screen, role, state and neighbouring strings support a match and another place would give other words, `UNMAPPED` when nothing does; never join by text alone. Avoid exposing internal data unnecessarily.

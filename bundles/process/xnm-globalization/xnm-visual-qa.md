@@ -38,7 +38,7 @@ Asked to see the translations side by side, to review them without knowing the l
 
 - Output FitMatrix, Risks and Remediation, and apart from them "Seen in the running product" when screenshots were supplied.
 - Separate existing defects from new ones.
-- If the short version loses meaning, propose a separate layout change; do not adjust it yourself.
+- For each text that does not fit, name the class and the remedy by "When a text does not fit" in references/workflow.md: room in the layout first, then a shorter wording that says the same, then the designer. Propose; do not adjust it yourself.
 - Never use pseudo text as evidence that a real translation fits the UI.
 
 Columns of FitMatrix are in references/schemas.md.
@@ -63,7 +63,6 @@ With a picture of the screen in the target language, or the text put into the de
 
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass. What each document and script holds: `references/files.md`. The team's own Excel, CSV or JSON is read with `scripts/project_book.py`, not by hand.
-- `references/workflow.md`: choosing a skill, the order of a translation project, the Figma and Excel handover, how to present a reply, pages of a drawn report. Read when several skills, roles or files work together, or to find the step.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/quality-model.md`: the quality model of a project: weights, points, limits, scopes by kind of text and language, sample, score, contested findings. Read before setting one up or scoring.
@@ -197,19 +196,19 @@ Carry out at each position and check again after any fix. The status of each ite
 7. Read the list of languages from the project. Prefer a confirmed real translation, then a draft in the exact locale, and only then pseudo text. Keep REAL, DRAFT and PSEUDO results apart, and mark pseudo text as such wherever it is shown: it is no language. Use pseudo text lengthened by about 30% and 60%, and for very short labels try double length, with diacritics and edge characters. Do not simulate by altering variables, codes or tags. Try RTL, strings without spaces, tall glyphs and long dynamic values where they apply.
 8. Use only Figma MCP for designs. Do not call get_screenshot, export images, render images, use an image clipboard, ask for image uploads or pass design files through chat. Read nodes as structure. Measure text with the Figma engine and the real font where permitted. Never PASS on a character count or an estimate. Collect per-range font, lineHeight, letterSpacing, available width after padding, icon, siblings, line limit, textAutoResize, truncate, layoutSizing, clipContent, min/max size, constraints, auto-layout, variant width, absolute position and the affected parent layers. Do not read a clipped bounding box as the required size: `absoluteRenderBounds` ends where a frame above cuts the text, and frames made by a tool cut by default, so a text that is cut looks as if it fits. Take `absoluteBoundingBox` and a copy of the text that grows freely.
 9. With write permission, and where the task allows measuring, prefer a temporary copy that is not attached to the original layout, of a representative container in the same file, keeping constraints and leaving the original component untouched. If it cannot be isolated safely, skip that test. Use try/finally to delete exactly the temporary nodes this turn created. Do not create shared pages, components, variables or styles. For each trial, measure the natural size on the copy and the size at the real width, removing ellipsis and line limits on the secondary measurement only. Check overflow, clipped text, bad wrapping, sibling overlap, pushed buttons, misaligned icons, escaping the parent frame, height violations and bounds when text scale changes. Compare before and after for each breakpoint, state, locale, text size and supported data sample. Check OS text scaling, bidi, shaping and font fallback on the real runtime separately. If measuring is impossible because of a missing font, hidden node, inherited property or tool limit, record NOT_CHECKED. Do not reduce the font, squeeze text, add an ellipsis or change the layout on your own.
-10. Report a matrix of Node/State/Locale/Case/Width/Height/Limit/Result/Evidence. For each failure, name the bottleneck and either fix the sentence or propose a separate layout solution. If only a mock or pseudo text passes, record "not verified with real text". Device display, web and mobile still need confirmation on the real product. For pure voice, replace text measurement with turn length, pronunciation, pauses, numbers, units and audio. Display text that accompanies voice still gets a layout check.
+10. Report a matrix of Node/State/Locale/Case/Width/Height/Limit/Result/Evidence. For each failure, name the bottleneck and propose a remedy in the order of "When a text does not fit" (workflow.md). If only a mock or pseudo text passes, record "not verified with real text". Device display, web and mobile still need confirmation on the real product. For pure voice, replace text measurement with turn length, pronunciation, pauses, numbers, units and audio. Display text that accompanies voice still gets a layout check.
 
 ## A drawing on this computer, from exported data
 When the file may not be changed, or is not at hand, `python scripts/screen_fit.py measure design.json translations.csv --context context.csv --locale de-DE --out fit --pictures` draws the frames from exported data with the translations and measures: too long, too many lines, out of its part, off the screen, on another text, missing letters, marks higher than the line, mixed direction. It needs the package playwright.
 - Evidence is `RENDERED_FROM_EXPORT`. It is not the design tool and not the product, and never becomes `PASS` where the font of the design is not on this computer. Rows of FitMatrix keep their own evidence; do not mix.
 - `scripts/figma_variant.js` puts translations into copies of frames in the design tool and says what does not fit; evidence `RENDERED_IN_DESIGN_TOOL`. It measures the original too: a finding that says "the original does this too" is LOOK and belongs to design. It finds a text that is cut or leaves its part, a word broken in the middle, an ellipsis, a text over another, and what was pushed below the edge; a hidden text and an ID it cannot find are `NOT_CHECKED`. It writes into the file: only after a yes of the owner, and the copies are taken away with the IDs it returned.
 - Where the original does not fit either, it is a question for design, not for the translator.
-- What to do, in this order: another natural wording that says the same; a short form the project approved; an approved abbreviation; let the part grow; change the layout; give it to design. A changed wording goes through its checks again.
+- What to do, in this order: let the part grow; change the layout; where the room is fixed, another natural wording that says the same, a short form the project approved, an approved abbreviation; else give it to design. A changed wording goes through its checks again. The whole rule: "When a text does not fit" in workflow.md.
 
 | Evidence | Says |
 |---|---|
 | TEXT_ONLY, ESTIMATED | nothing about fit |
-| RENDERED_FROM_EXPORT | likely trouble, early |
+| RENDERED_FROM_EXPORT | likely trouble, early: a `RISK`, not a confirmed overflow |
 | RENDERED_IN_DESIGN_TOOL | fits in this file, these states |
 | SCREENSHOT of the running product | this device, this state |
 
@@ -218,7 +217,7 @@ Apply only the dimensions that are relevant. Do not treat "no data" as "not appl
 - The total to check comes from the confirmed list of positions × requested locales × supported variants × relevant states × applicable screen sizes and text sizes. Distinguish the number of positions from the number of measured cases. Without that list, do not publish project-wide coverage. Report rates for REAL, DRAFT and PSEUDO separately.
 - Choose samples that include the current source string, a proposed new one, each exact translation by revision, long strings, text with diacritics, short and long valid number ranges, negative numbers where valid, dates and times, place names, and fictitious product and user names. Try plural cases, RTL mixed with LTR, the largest supported text size, the smallest variant. Never put real personal data into a test.
 - Available width is the content area after subtracting the correct padding, icon, gap and real space taken by siblings. Do not subtract twice if you already used the content box. For a single line, count horizontal slack only when the natural width was measured with the same font and style. For several lines, compare the required height at the exact width and check line count, lost lines, and buttons pushed or resized against constraints. If the font is unavailable, substituted, or the renderer is wrongly simulated, record NOT_CHECKED or ESTIMATE. Do not set an arbitrary PASS threshold.
-- Illustrative example: a button 184 px wide minus 16 px padding each side, a 20 px icon and an 8 px gap leaves 124 px. A sentence measuring 132 px is 8 px over. If typography does not change, try a shorter version, compare the meaning and measure again. Do not shrink the font. Another case: text fits its box but pushes the neighbouring button out of the frame: still FAIL.
+- Illustrative example: a button 184 px wide minus 16 px padding each side, a 20 px icon and an 8 px gap leaves 124 px. A sentence measuring 132 px is 8 px over. First ask whether the button can grow or take a second line. If its width is fixed, try a shorter version, compare the meaning and measure again. Do not shrink the font. Another case: text fits its box but pushes the neighbouring button out of the frame: still FAIL.
 - FitMatrix holds Key, channel, frame/turn, locale, revision, case, input type, screen, font, scale, available px, measured px, line count, clipping, overlap, sibling shift, missing glyph, method, result, evidence, fallback. Use UNKNOWN for values that could not be measured. Do not mix design evidence with runtime evidence.
 - Write permission: when only reviewing and not allowed to create a temporary measuring copy, read only. Do not create pages or lasting copies. For a valid edit, if a measurement causes a defect, clean up the temporary nodes and record what was not checked. Do not use screenshots in any form.
 - Signing off: say "fits in Figma" only for the exact set of cases measured. When a real translation arrives, measure again instead of inheriting a PSEUDO conclusion. After the runtime changes font, numbers, text size or layout, reopen the related checks.
@@ -785,7 +784,7 @@ Steps 1–4 are done once per project and locale. Step 5 repeats for each batch.
 | 3 | xnm-terminology-manager | Glossary, `benchmark_summary.csv`, writing guidelines | `terms.csv`, `conflicts.csv`, locale pack | Review rows with `Confidence = low` and `CONFLICT` |
 | 4 | xnm-pipeline-eval | `golden.csv`, the seeded error set | `eval_report.csv`, `seeded_result.csv` | Decide whether it is trustworthy enough for bulk translation |
 | 5 | translation and xnm-translation-qa | One batch `strings.csv` | `translations.csv`, `review_queue.csv`, `progress.csv` | Pass files between four chats per handoff.md; a light batch needs only two |
-| 6 | xnm-visual-qa | Real translations, Figma | `fit_matrix.csv`, on request `review.html` | Look through the screens, choose versions, save `decisions.csv`. Overflowing strings return to step 5 with a tighter `Max_Chars` |
+| 6 | xnm-visual-qa | Real translations, Figma | `fit_matrix.csv`, on request `review.html` | Look through the screens, choose versions, save `decisions.csv`. Overflowing strings go the way of "When a text does not fit" below; only those whose room is fixed return to step 5, with that limit and its basis |
 | 7 | xnm-consistency-checker | Every `translations.csv` | Consistency report | Decide the variants |
 | 8 | xnm-functional-qa | A build with the languages in it | `functional.csv` | Run the cases, repair the code, run again |
 | 9 | xnm-release-readiness | Findings, `functional.csv`, `product_risk.csv` | `decision.csv`, Coverage, Blockers, ReviewQueue | Decide the product risk of each place, then the open points |
@@ -794,6 +793,24 @@ Steps 1–4 are done once per project and locale. Step 5 repeats for each batch.
 From the second batch on, step 5 also takes `lessons.csv` and returns the updated version; usage is in lessons.md of the translation skill.
 
 Steps 2 and 4 are not required to run, but without a language reviewer they are the only grounds for industry terminology and for the reliability of the pipeline. If skipped, say so in the release report.
+
+## When a text does not fit
+One order for every skill, whoever finds it.
+
+**First say what is known.** A length is a sign, no proof.
+| Class | Basis | Treated as |
+|---|---|---|
+| `CONFIRMED` | measured in the design tool with the font of the design, or seen in the running product | overflow: go on below |
+| `RISK` | number of characters, share of the source length, a font estimate, a drawing from exported data | a place to measure; never counted or reported as overflow |
+| `LIMIT` | a system takes no more: a field, a store listing, a message | a fault also where the screen has room; the layout cannot help, start at 2 |
+
+A `Max_Chars` whose origin nobody can name is `RISK` until its owner says where it comes from.
+
+1. **Can the layout make room?** Let the part grow, wrap, take a second line, have less beside it. Yes: propose that, and the text stays as it is. Not known: find out what fixes the room (component, neighbours, smallest screen, the owner of the design) and ask this question again; a shorter wording may stand beside it only as "if the room turns out to be fixed". No: go on.
+2. **Is there a shorter wording that says the same?** A natural one first, then a short form the project approved, then an approved abbreviation. It is a new translation: it passes its checks again, and somebody who reads the language approves it.
+3. **None keeps the whole meaning:** the full text stays and the designer decides; for a `LIMIT`, the owner of the system.
+
+A warning, a legal text, a price, a consequence and a unit are never cut and lose nothing on the way. No smaller font, no ellipsis to make a text fit. Nobody changes a design or an original file without a yes.
 
 ## Handover between Figma and Excel
 Keep a separate source Registry, and record changes as a Delta table with the columns Project, ProductVersion, FileKey, NodeID, StringID, Channel, State, Concept, Source_before, Source_after, SpecRef, SourceRevision, Risk, LocalesAffected, ChangeClass, NextStep. Without an ID, follow the one rule in xnm-context-builder: keep the node link, record `Mapping = PROPOSED` with the row on `HOLD` when screen, role, state and neighbouring strings support a match and another place would give other words, `UNMAPPED` when nothing does; never join by text alone. Avoid exposing internal data unnecessarily.
@@ -4306,7 +4323,7 @@ import figma_context as fc
 
 RTL = ("ar", "he", "fa", "ur")
 HEADS = ["Key", "Node_ID", "Screen", "Role", "Locale", "Source", "Target", "Verdict", "Finding", "Room_px", "Needs_px", "Lines", "Lines_allowed", "Try_first", "Picture", "Evidence"]
-STEPS = "1 another natural wording that says the same; 2 a short form the project approved; 3 an abbreviation it approved; 4 let the part grow; 5 change the layout; 6 give it to design. Never a smaller font or a lost condition"
+STEPS = "1 let the part grow; 2 change the layout; if the room is fixed: 3 another natural wording that says the same{about}; 4 a short form the project approved; 5 an abbreviation it approved; else 6 give it to design. Never a smaller font or a lost condition"
 MEASURE = r"""(root) => {
   const c = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
   const has = f => ['monospace', 'serif'].some(b => { c.font = '40px ' + b; const w = c.measureText('mmmwwwiiilll').width; c.font = `40px "${f}", ` + b; return Math.abs(c.measureText('mmmwwwiiilll').width - w) > .5; });
@@ -4446,7 +4463,7 @@ def judge(m, row, target, locale):
     if not m["font"]:
         look.append("the font of the design is not on this computer")
     limit = (m["room"] or 1) * max(1, allowed)
-    tip = "" if not bad else ("a wording of about %d characters. " % max(1, int(len(target) * limit / m["need"])) if m["need"] > limit else "") + STEPS
+    tip = "" if not bad else STEPS.replace("{about}", " in about %d characters" % max(1, int(len(target) * limit / m["need"])) if m["need"] > limit else "")
     return "FAIL" if bad else "LOOK" if look else "PASS", bad + look, tip
 
 
