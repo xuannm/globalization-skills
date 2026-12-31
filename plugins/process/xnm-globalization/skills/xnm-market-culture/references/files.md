@@ -11,6 +11,7 @@ Look up the line you need.
 - `references/report.md`: a result as an HTML report: overview, figures as charts, problems in short, detail; kinds, charts, the file, the check. Read before the first line of a report.
 - `references/market-culture.md`: what people of a market may expect: questions for each topic, kind and basis of a statement, how far cultural models carry.
 - `references/culture-decisions.md`: how well a part fits a market, how far each kind of statement may go, and the way to a decision on UX, UI, content and behaviour. Read before judging fit or proposing a change for a market.
+- `references/culture-research.md`: finding out what people of a market expect: inside view before comparison, which way answers which question, groups, is it culture at all, sources that disagree, proof of a change. Read only when one of these is asked.
 
 ## Scripts
 - `scripts/l10n_culture.py` checks statements about a market and the decisions made from them: kind against basis, evidence, what may harm and is still open.

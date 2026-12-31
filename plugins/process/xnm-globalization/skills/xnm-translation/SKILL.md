@@ -1,6 +1,6 @@
 ---
 name: xnm-translation
-description: "Produce translations. Use when translations do not exist yet or the source changed. Not for judging a translation that already exists (xnm-translation-qa), checking a translation spreadsheet against Figma (xnm-translation-check), changing the languages of a project (xnm-localization-project), or whether text fits its container (xnm-visual-qa)."
+description: "Produce translations, and slogans or campaign lines made anew for a market (transcreation). Use when translations do not exist yet or the source changed. Not for judging a translation that already exists (xnm-translation-qa), checking a translation spreadsheet against Figma (xnm-translation-check), changing the languages of a project (xnm-localization-project), or whether text fits its container (xnm-visual-qa)."
 user-invocable: false
 ---
 
@@ -76,6 +76,9 @@ Stop and name the file if a code that is required is missing or duplicated.
 
 ## Versions to choose from
 For the few texts where the choice is one of tone or emphasis, or when the user asks for alternatives: two or three right versions, each with its literal meaning in the user's language, what differs, and one recommendation with its reason (references/options.md). Not for every string. A choice of the user is no approval of the language; changed words are `DRAFT` again.
+
+## Slogans and campaign lines
+Where the effect counts and no fact hangs on the words: "When the words are made anew" in references/options.md. Brief, two or three versions, checked against the brief; everything else is translated.
 
 ## Updating only new and changed strings
 - Take Impact from xnm-change-detection.

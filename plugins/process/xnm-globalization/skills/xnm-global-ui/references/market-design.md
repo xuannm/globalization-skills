@@ -30,7 +30,7 @@ Take the lowest step that meets the reason.
 | 4 Part | another component in the same place | address form of the country, QR code to pay |
 | 5 Flow | another order or number of steps | pay at the door: no payment step, one confirmation by telephone |
 
-Step 5 needs reason 1, 2 or 3. A separate design file or app for one market is not a step: it is a second product.
+Step 5 needs reason 1, 2 or 3. With reason 3, steps 4 and 5 are tried with people of the market before they are built for all of it: the measurement shows the need, not that this part answers it. A separate design file or app for one market is not a step: it is a second product.
 
 ## Part by part
 | Part | Usually stays | May change | Because (typical reason) | Ask first |
@@ -66,7 +66,7 @@ One system, one file. A market changes values and slots, not copies of component
 How modes, themes and tokens are built is general work on design systems: use a skill for that if one is installed.
 
 ## The table
-`market-design.csv`: `ID, Area, Part, Market, Fit, Decision, Step, Reason, Change, Evidence, Basis, Source, Owner, Test, Accept, Status, Decided_By, Review_By`. `Area`: `UX`, `UI`, `CONTENT`, `BEHAVIOUR`. `Evidence`: IDs from `culture.csv`. How far a statement may go, what the areas hold, and how `Change` and `Accept` are written: references/culture-decisions.md. `Decision`: `SAME`, `VARY`, `TEST`, `ASK`. `Status`: `PROPOSED` until the owner has decided. `Reason` 4 gives at most `TEST`, or `VARY` as something offered in addition; reason 5 gives `SAME` with a question.
+`market-design.csv`: `ID, Area, Part, Market, Fit, Decision, Step, Reason, Change, Evidence, Basis, Source, Owner, Test, Accept, Status, Decided_By, Review_By, Group`. `Market` `*`: a repair for everybody that this market only showed first. `Group`: for whom, when it is not the whole market. `Area`: `UX`, `UI`, `CONTENT`, `BEHAVIOUR`. `Evidence`: IDs from `culture.csv`. How far a statement may go, what the areas hold, and how `Change` and `Accept` are written: references/culture-decisions.md. `Decision`: `SAME`, `VARY`, `TEST`, `ASK`. `Status`: `PROPOSED` until the owner has decided. `Reason` 4 gives at most `TEST`, or `VARY` as something offered in addition; reason 5 gives `SAME` with a question.
 
 ## The brief: one page for one market
 ```

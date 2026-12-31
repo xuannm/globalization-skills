@@ -13,7 +13,7 @@ Look up the line you need.
 - `references/quality.md`: kinds of faults, severity, gates, the meaning element by element, quick, standard and high, what a picture shows.
 - `references/quality-model.md`: the quality model of a project: weights, points, limits, scopes by kind of text and language, sample, score, contested findings. Read before setting one up or scoring.
 - `references/visual-review.md`: the page on which a designer looks through all screens and languages and decides.
-- `references/options.md`: two or three right versions of an important text, each with its literal meaning, for a user who does not know the language.
+- `references/options.md`: two or three right versions of an important text, each with its literal meaning, for a user who does not know the language; slogans made anew from a brief.
 - `references/handoff.md`: the four steps of a batch, separate sessions, how much is done, blind mode, the row-count gate.
 
 ## Scripts

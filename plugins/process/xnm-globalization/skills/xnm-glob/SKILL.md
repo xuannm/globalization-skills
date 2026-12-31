@@ -64,11 +64,11 @@ A part with a risk goes deep whatever was picked: one warning among fifty labels
 | "Localization testing" without more | two tests: `xnm-translation-qa` for the words, `xnm-functional-qa` for the product; two results |
 | A spreadsheet against the design: missing, too long, variables | `xnm-translation-check` |
 | Whether the texts fit the frame; all screens and languages side by side on one page | `xnm-visual-qa` |
-| Two or three versions of an important text, explained | `xnm-translation` |
+| Two or three versions of an important text, explained; a slogan made anew for a market | `xnm-translation` |
 | The same word everywhere | `xnm-consistency-checker` |
 | What changed, what to do again | `xnm-change-detection` |
 | Which markets, what differs there, own markets and groups | `xnm-market-profile` |
-| How well a product fits a market culturally, what people there expect, a claim or cliché about a culture, a picture or symbol | `xnm-market-culture` |
+| How well a product fits a market culturally, what people there expect, a claim or cliché about a culture, a picture or symbol, research in a market, whether a change for a market worked | `xnm-market-culture` |
 | Screens that hold in many languages, before translation; what of a design changes for a market; a brief for a market | `xnm-global-ui` |
 | Whether code and text files can take another language | `xnm-i18n-readiness` |
 | The code built or repaired for many languages, checks with every change | `xnm-i18n-engineering` |

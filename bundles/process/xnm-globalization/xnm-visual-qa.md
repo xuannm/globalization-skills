@@ -66,7 +66,7 @@ Read a file when the step in hand needs it. If a file is missing, state the limi
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/quality-model.md`: the quality model of a project: weights, points, limits, scopes by kind of text and language, sample, score, contested findings. Read before setting one up or scoring.
-- `references/options.md`: two or three right versions of an important text, each with its literal meaning, for a user who does not know the language.
+- `references/options.md`: two or three right versions of an important text, each with its literal meaning, for a user who does not know the language; slogans made anew from a brief.
 - `references/handoff.md`: the four steps of a batch, separate sessions, how much is done, blind mode, the row-count gate.
 
 ---
@@ -241,7 +241,7 @@ Look up the line you need.
 - `references/quality.md`: kinds of faults, severity, gates, the meaning element by element, quick, standard and high, what a picture shows.
 - `references/quality-model.md`: the quality model of a project: weights, points, limits, scopes by kind of text and language, sample, score, contested findings. Read before setting one up or scoring.
 - `references/visual-review.md`: the page on which a designer looks through all screens and languages and decides.
-- `references/options.md`: two or three right versions of an important text, each with its literal meaning, for a user who does not know the language.
+- `references/options.md`: two or three right versions of an important text, each with its literal meaning, for a user who does not know the language; slogans made anew from a brief.
 - `references/handoff.md`: the four steps of a batch, separate sessions, how much is done, blind mode, the row-count gate.
 
 ## Scripts
@@ -369,7 +369,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Markets: We sell in these countries. What differs between them? Make a group of our own.
 - Screens for many languages: Is this screen ready for Arabic and German? How much room does this button need?
 - Names: Give this feature one name on the product, in the app and in the manual, for each market.
-- Culture: What should we find out about our users in Brazil? Is this picture right for the Gulf? How well does our app fit Indonesia, and what follows from it? Which of these sentences about our customers are facts, which are clichés?
+- Culture: What should we find out about our users in Brazil? Is this picture right for the Gulf? How well does our app fit Indonesia, and what follows from it? Which of these sentences about our customers are facts, which are clichés? Did our change for Japan work?
 - Design by market: What should change on this checkout for Germany and Japan, and what stays? A one-page brief for the Japanese market.
 - Readers: A script for five Korean readers. Here are the notes, what do they show, and which texts may not go out?
 - Quality model: Set up how we count faults: strict for warnings, voice of the brand first for marketing. Did this delivery pass?
@@ -433,6 +433,14 @@ Not for ordinary labels, not where the glossary has settled the word. As a rule 
 `Literal` is best written in a session that sees neither the source nor the other versions (references/handoff.md, blind mode): who knows what was meant reads it into the words. A close back translation shows more than a smooth one; the good practice for translated questionnaires says the same ([ISPOR, translation and cultural adaptation](https://baasis.nursing.unibas.ch/data/ISPOR-translation-guidelines.pdf)). Politeness, gender and region are often lost in it: they go into `Differs`.
 
 `python scripts/l10n_options.py check options.csv --context context.csv --terms terms.csv` finds missing explanations, equal versions and broken variables. Show the table only when it has no fault.
+
+## When the words are made anew (transcreation)
+A slogan, a campaign line or the headline of a first screen has to do something to the reader; translated word for word it often does nothing. Then the brief takes the place of the source, and several versions are usual (Morón, Calvo 2018, https://www.jostrans.org/article/download/7826/7505/18983).
+- **Only** where no fact, step or promise hangs on the words. Never warnings, consent, law, prices, conditions, errors, buttons or states. A mixed text is split: the line is made anew, the conditions are translated.
+- **Brief first,** one line each: who reads it, where; what they should think or do; what must be said; what must not be claimed; tone; picture beside it; what is fixed (name, length). What people there expect comes from `culture.csv`, marked as what it is, never from "people there like ...". No brief: write one as a proposal and say so.
+- Two or three versions on different ideas, one of them close to the source. Beside the columns above, `Differs` says which idea was given up and why. No idiom, joke, rhyme or saying of the market without a source or a person who uses it.
+- **Checked against the brief,** not word by word against the source: another picture is no fault. Every fact and promise is still compared; a new claim is `Major`. The script checks names, numbers and variables as always.
+- It takes no blind step and does not run through `l10n_rounds.py`; the brief goes to the reviewer with the table. Status stays `DRAFT` until a native speaker of the market has read it in its place. Ask readers "What are they offering you?" and "Who is speaking?" before "Do you like it?" (xnm-reader-test). `Notes` of the candidate begins with `TRANSCREATED`, and the words do not go into the translation memory.
 
 ## In an answer
 > **Hold** (button, German). I recommend 1: it fits the button, and people know it from shops.
@@ -692,7 +700,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 
 ## Markets, readers, shared causes
 - **Culture**: `ID, Market, Group, Topic, Statement, Kind, Basis, Source, Date, Counter, If_Ignored, Would_Change, Test, Becomes, Decided_By` (`Kind`: `FACT, CONVENTION, ASSUMPTION, STEREOTYPE`; `Basis`: `MEASURED, OBSERVED, SOURCE, TOLD, HYPOTHESIS`; `If_Ignored`: `HARM, LOSS, FRICTION, NONE`; `Becomes`: ID of the row that takes the place of a stereotype). Without `Kind` a row counts as an assumption
-- **MarketDesign**: `ID, Area, Part, Market, Fit, Decision, Step, Reason, Change, Evidence, Basis, Source, Owner, Test, Accept, Status, Decided_By, Review_By` (`Area`: `UX, UI, CONTENT, BEHAVIOUR`; `Fit`: `FITS, RUBS, BREAKS, HARMS, UNKNOWN`; `Decision`: `SAME, VARY, TEST, ASK`; `Evidence`: IDs of Culture, with commas; `Status`: `PROPOSED, DECIDED`). Both tables: `scripts/l10n_culture.py` of xnm-market-culture
+- **MarketDesign**: `ID, Area, Part, Market, Fit, Decision, Step, Reason, Change, Evidence, Basis, Source, Owner, Test, Accept, Status, Decided_By, Review_By, Group` (`Market`: `*` for a repair that goes to everybody; `Group`: for whom, empty = the whole market; `Area`: `UX, UI, CONTENT, BEHAVIOUR`; `Fit`: `FITS, RUBS, BREAKS, HARMS, UNKNOWN`; `Decision`: `SAME, VARY, TEST, ASK`; `Evidence`: IDs of Culture, with commas; `Status`: `PROPOSED, DECIDED`). Both tables: `scripts/l10n_culture.py` of xnm-market-culture
 - **ReaderTest**: `Session, Locale, Reader, Key, Version, Task, Said, Did, Probe_Answer, Read_As, Result, Kind, Round, Place_Version, Excluded_By, Why_Excluded` (`Result`: `RIGHT, PARTLY, WRONG, NOT_FOUND, NOT_ASKED`; `Kind`: `translation, source, term, layout, market, reader, none`; `Version`: the `Target_Revision` or `Target_Sha` that was read; `Round`: 1, 2, ..., empty is 1; the last two only for a reader who is left out). What it does to a status: `scripts/l10n_readers.py` of xnm-reader-test
 - **Causes** (written by `scripts/l10n_causes.py`): `Key, Source_Text, Languages_With_Fault, Languages_Looked_At, Locales, Faults, Look_At, Ask, Cause, Repaired_In, Defect_ID`
 

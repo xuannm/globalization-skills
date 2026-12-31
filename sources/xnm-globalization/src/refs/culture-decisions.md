@@ -2,6 +2,8 @@
 
 How a finding about a market becomes something somebody can build, and how far each kind of statement may go. The kinds and the basis stand in references/market-culture.md. Sources are named with a link and were read in December 2026; lines without one are practice [assumption].
 
+**Contents:** How well does it fit · How far a statement may go · Which kind of decision · The row · Handing it on
+
 ## 1. How well does it fit?
 Judge the parts of the product, never the product as a whole and never the market.
 
@@ -29,6 +31,10 @@ Judge the parts of the product, never the product as a whole and never the marke
 
 Several statements do not add up: three assumptions are three assumptions. The strongest one that really speaks about this part counts.
 
+**No further than the people it speaks of.** A finding about first buyers in one region changes the product for them, or for the whole market only with a word why it holds for all. `Group` in the row says for whom.
+
+**The need is not the solution.** Evidence for a problem allows a small change that can be undone (steps 0 to 3). Another part or flow (steps 4 and 5) is tried with these people first: `Test`, and references/culture-research.md of xnm-market-culture, "Was the change right?".
+
 **Two costs, not one.** Before testing ask what each mistake costs:
 | | Changing it is cheap and can be undone | Dear, or cannot be undone |
 |---|---|---|
@@ -39,6 +45,11 @@ Several statements do not add up: three assumptions are three assumptions. The s
 Taking a doubtful picture out needs no proof, only a named person who decides: `VARY` with reason 5 is right there and nowhere else. Putting a new one in because "they like it" needs evidence.
 
 ## 3. Which kind of decision
+Ask in this order, and stop at the first yes:
+1. **Would it help people elsewhere too?** Then it is a repair for everybody: `Market` = `*`. A market often only shows first what others put up with; "solve for one, extend to many" (Microsoft, https://learn.microsoft.com/en-us/training/modules/inclusive-design-principles/3-inclusive-design-principles).
+2. **Do people inside the market differ on it?** Then it is a choice for the person, the same everywhere; at most its default differs.
+3. **Does it hold for this market or group only?** Then a variant.
+
 Most findings do not ask for another look. Go through the four areas and take the smallest change that answers the finding.
 
 | `Area` | Decides | Levers |
@@ -62,13 +73,13 @@ Most findings do not ask for another look. Go through the four areas and take th
 
 - **Defaults weigh more than words.** Over 58 studies a default moved choices considerably (d = 0.68), but how much differs widely, and some had no effect or the opposite (Jachimowicz and others 2019, https://collaborate.princeton.edu/en/publications/when-and-why-defaults-influence-decisions-a-meta-analysis-of-defa/). So a default by market is a decision with a test, never a detail, and it never takes consent for granted.
 - **Shared devices** are an example of behaviour, not of look: women in India, Pakistan and Bangladesh locked apps, deleted single entries and used private modes on telephones that others also use; the authors ask for controls that are easier to find and for hiding of content (Sambasivan and others 2018, https://www.usenix.org/conference/soups2018/presentation/sambasivan). Whether your users share one is a question for your users.
-- A setting that anybody may need, such as hiding content or quiet hours, is built for all markets. Only its default may differ.
 - What a market never changes: that a consequence is stated, that a refusal is possible, contrast and access. "They are used to it" is no reason for a worse product.
 
 ## 4. The row
 Write `market-design.csv` (columns in references/schemas.md). One decision a row:
 - `Evidence`: the IDs of the statements it rests on. No ID, no reason 1 to 4.
 - `Change`: from what to what, so that a developer and a writer read the same. "More trust" is a wish; "company name, address and telephone open in the foot instead of folded" is a change.
+- `Group`: for whom, when it is not the whole market.
 - `Accept`: what must be seen to call it done and right: a state on the screen, or a result of the test.
 - `Test`: question, with whom, what is done for each outcome.
 - `Owner`: who decides. `Status` stays `PROPOSED` until a named person stands under `Decided_By`.
@@ -84,7 +95,7 @@ Then `python scripts/l10n_culture.py check culture.csv --design market-design.cs
 | C2 `ASSUMPTION` | "First buyers in Recife, 25 to 45, look for a way to reach a person before they pay." Test: 5 people buy something real and say what they look for |
 | C3 `CONVENTION` | OBSERVED, 4 of 5 shops, 9 March 2027: chat to a person on the payment page. Counter: the largest one hides it in the help page |
 | C4 `FACT` | MEASURED, own support, February 2027: 61 of 200 questions before a purchase ask "is this shop real?" |
-| D1 | `CONTENT`, foot, `VARY`, reason 3, evidence C4. From a folded line "About" to company, address and telephone open. Accept: visible on the payment page without a tap; share of this question in support after four weeks |
+| D1 | `CONTENT`, foot, `VARY`, reason 3, evidence C4. From a folded line "About" to company, address and telephone open. Accept: visible on the payment page without a tap. C4 shows the need only: half of the buyers there keep the old foot for four weeks, and the share of this question in support is compared |
 | D2 | `UX`, payment page, `TEST`, reason 4, evidence C2, C3. Chat to a person beside the total. If 3 or more of 5 look for it: build it. If not: same |
 | D3 | `UI`, seals, `SAME`: nobody was seen looking for one |
 
