@@ -4,6 +4,10 @@ Versions have three numbers: the last for corrections, the middle for new skills
 
 ## Not released yet
 
+- **The workbook of a check is one to work with:** a third sheet `Findings` lists every finding with Severity, Status, Owner and Comment. Whoever changes a Severity or a Status sees the levels in `Strings` and the whole dashboard follow, because every figure is now a formula; until now the kinds of problem and the levels were typed in. One cell shows the dashboard for one language. New on it: what to repair first, and how much is closed. A line at the end says whether every finding is counted.
+- **A preference is no problem:** the workbook counted `Preference` among the strings with a problem; now it stands in its own column only.
+- **The dashboard in the language of the reader:** `findings_book.py labels`, then `--labels`. A workbook that comes back is read again from its sheet `Findings`.
+- **`02 Translation-QA-Report.xlsx`** has the same three sheets. A finding about words that were replaced since is `Resolved`, one about words that still stand is `Open`.
 - **One way for a text that does not fit:** `xnm-global-ui`, `xnm-translation-check`, `xnm-visual-qa`, `xnm-translation` and the shared `workflow.md` now ask in the same order: can the layout make room, then is there a shorter wording that says the same, then the designer decides. Before, the check of a spreadsheet, the drawing by `screen_fit.py` and the order of a project began with a shorter translation.
 - **A length is a sign, no proof:** L10N-02 names `Confirmed` (measured in the design or seen in the product), `Risk` (number of characters, estimate) and `Limit` (a maximum that a system enforces). Only the first is called overflow. The code stays; its table has new columns.
 - **Never cut:** warnings, legal texts, prices, consequences and units.
