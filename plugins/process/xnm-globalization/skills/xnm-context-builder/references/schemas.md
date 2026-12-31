@@ -8,7 +8,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 
 | Section | Tables |
 | --- | --- |
-| Source intake | Sources, Context, ContextAudit, SourceCheck, Exceptions |
+| Source intake | Sources, Context, Sufficiency, ContextAudit, SourceCheck, Exceptions |
 | Terminology and benchmark | Terms, Conflicts, MissingTerms, Benchmark, BenchmarkSummary, Golden |
 | Translation | Strings, Candidates, Blind, Back, Review, Translations, ReviewQueue, Options, Decisions, Progress, Lessons, Work, TM, Reuse |
 | Auditing an existing translation | SemanticDiff, FormatChecks, Findings, Sample, Quality, Read, Faults, Retest, Coverage |
@@ -24,6 +24,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
   - `Role`: `button, state, title, label, message, warning, voice_prompt, voice_response`.
   - `Source_Text` was called `EN` before and meant English. Files with `EN` are still read; new files use `Source_Text` with `Source_Locale`. The same holds for `Term_EN` and `Term_Source`.
   - Fill `Max_Chars` only when the spec or design states it. Never estimate it.
+- **Sufficiency** (`scripts/context_sufficiency.py`): `Key, Locale, Risk, Source_Text, Missing, Sign, Known, Reading_A, Target_A, Reading_B, Target_B, Ruled_Out_By, Outcome, Why, Question, Compared_By` (`Missing`: `place, behaviour, variable, answer, room`; `Reading_B`: `none` if there is no second one; `Ruled_Out_By`: `TERM, REFERENCE, MEMORY, DESIGN, SPEC, SOURCE, ANSWER` and what it says; `Outcome`: `SUFFICIENT, COMPARE, ASK`). Context gets `Sufficiency, Sufficiency_Why`
 - **ContextAudit**: `Key, Severity, Code, Detail` (`Severity`: `FAIL, REVIEW`; written by `scripts/context_check.py`)
 - **SourceCheck**: `Key, Source_Text, Sign, Found, Why, Outcome, Reading_A, Reading_B, Question, Proposed_Source, Answer, New_Source, Decided_By` (`Outcome`: `LOOK` as the script leaves it, then `ASK, REPAIR, NOTE, CLEAR`; written by `scripts/source_check.py`)
 - **Exceptions**: `Key, Type, Detail, Evidence_A, Evidence_B, Owner, Question`

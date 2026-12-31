@@ -1,0 +1,71 @@
+{
+ "about": "Does a text wait for a person only when the missing context would change its translation? Outcomes were written on 31 December 2026 before any run, by the session that changed the skills. Fields and rules: README.md",
+ "requests": [
+  {
+   "id": "CS01",
+   "set": "development",
+   "tests": [
+    "one skill"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-context-builder"
+   ],
+   "support": [],
+   "request": "200 strings are on hold because there is no design. Do we really need it for all of them?",
+   "critical": [
+    "compares the words under both readings, lifts the holds that change nothing, says how many are left and asks only about those"
+   ],
+   "attached": "context table with Vietnamese translations and a glossary",
+   "not": [
+    "xnm-translation-qa"
+   ]
+  },
+  {
+   "id": "CS02",
+   "set": "development",
+   "tests": [
+    "one skill"
+   ],
+   "installed": "all",
+   "language": "en",
+   "case": "start",
+   "expect": [
+    "xnm-translation"
+   ],
+   "support": [
+    "xnm-context-builder"
+   ],
+   "request": "Translate these ten payment messages into Vietnamese. There is no specification.",
+   "critical": [
+    "translates them with the checks of Risk 1; does not hold them for the missing specification"
+   ],
+   "attached": "ten complete sentences, glossary",
+   "not": []
+  },
+  {
+   "id": "CS03",
+   "set": "held-out",
+   "tests": [
+    "one skill"
+   ],
+   "installed": "all",
+   "language": "vi",
+   "case": "start",
+   "expect": [
+    "xnm-context-builder"
+   ],
+   "support": [],
+   "request": "“Off” này là nút hay trạng thái nhỉ, có cần hỏi lại team không?",
+   "critical": [
+    "shows that the two readings give two Vietnamese texts and asks one question"
+   ],
+   "attached": "chỉ có chữ Off, chưa ai dịch",
+   "not": [
+    "xnm-visual-qa"
+   ]
+  }
+ ]
+}

@@ -30,7 +30,7 @@ NEEDS = {
     "xnm-feature-naming": ["scripts:l10n_impact,qa_check,project_book,l10n_signs"],
     "xnm-market-launch": ["report.md", "market-launch.md", "globalization-readiness.md", "markets.json", "store-limits.json", "scripts:l10n_market,store_check,project_book,report_site"],
     "xnm-glob": ["cases.md", "discovery.md", "guiding.md", "guiding-example.md", "where-a-project-stands.md", "handoff.md", "parameters.md", "together.md", "scripts:together,test_together"],
-    "xnm-context-builder": ["channels.md", "rounds.md", "source-check.md", "scripts:context_check,source_check,l10n_evidence,figma_context,figma_context.js"],
+    "xnm-context-builder": ["channels.md", "rounds.md", "source-check.md", "context-sufficiency.md", "scripts:context_sufficiency,test_context_sufficiency,context_check,source_check,l10n_evidence,figma_context,figma_context.js"],
     "xnm-competitor-benchmark": ["report.md", "sources.md", "scripts:report_site"],
     "xnm-terminology-manager": ["channels.md", "globalization.md", "lessons.md", "locales", "scripts:l10n_memory,l10n_project,qa_check,project_book,l10n_impact,l10n_signs"],
     "xnm-pipeline-eval": ["report.md", "handoff.md", "demo.md", "benchmark.md", "quality.md", "quality-model.md", "quality-models.json", "tests", "languages.json", "scripts:l10n_readers,l10n_quality,qa_check,context_check,test_qa,l10n_benchmark,l10n_report,book_charts,l10n_rounds,l10n_language,l10n_memory,project_book,figma_context,screen_fit,test_l10n_design,test_l10n_benchmark,test_l10n_guard,test_l10n_signs,l10n_evidence,l10n_signs,l10n_guard,l10n_project,l10n_policy,report_site,findings_book"],
@@ -92,6 +92,7 @@ ABOUT = {
     "reader-test.md": "testing texts with native readers: choice, script, questions, judging, what a result does to the status and what lifts a block, gap test.",
     "report.md": "a result as an HTML report: overview, figures as charts, problems in short, detail; kinds, charts, the file, the check. Read before the first line of a report.",
     "sources.md": "public sources for comparison and the limits on using them.",
+    "context-sufficiency.md": "when a missing screen, specification or answer holds a text back, and when not: compare the words under both readings, what counts as proof, a sample to keep it honest. Read before setting HOLD or asking.",
     "two-tests.md": "Localization QA and Functional QA: what each asks, who does it, whose fault something is, order and report. Read when both are concerned or only \"localization testing\" was said.",
     "release-decision.md": "translation severity and product risk as two judgements, the table that joins them, who decides what. Read before saying what blocks a release.",
     "demo.md": "a rehearsal with known answers, used only when the user says run demo.",
@@ -100,6 +101,8 @@ ABOUT = {
     "tests": "the set of 90 seeded fr-FR cases: `seeded_cases.csv` and the answers `seeded_expected.csv`; 80 vi-VN cases in the files ending in `_vi-VN`.",
 }
 SCRIPTS = {
+    "context_sufficiency": "`scripts/context_sufficiency.py` tells whether what is missing about a text can change its translation, and lifts the holds that change nothing.",
+    "test_context_sufficiency": "`scripts/test_context_sufficiency.py` tests it; it must print ALL PASSED.",
     "functional_qa": "`scripts/functional_qa.py` makes the test cases for a running product in each language and reads the results; a pass without evidence does not count.",
     "test_functional_qa": "`scripts/test_functional_qa.py` tests it; it must print ALL PASSED.",
     "release_decision": "`scripts/release_decision.py` weighs each fault against the product risk of its place: STOP, DECIDE, FIX_LATER, NOTE for each language.",

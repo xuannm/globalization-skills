@@ -31,12 +31,12 @@ For a handful of texts without files, do the same in the answer: one line for ea
 ## Outcome
 | | When | What follows |
 |---|---|---|
-| `ASK` | two readings that lead to different translations, and nothing at hand decides | `Reading_A`, `Reading_B`, `Question`; the text waits as `HOLD` |
+| `ASK` | two readings that lead to different translations, written out and compared, and neither terms, an approved text in another language, design nor specification decides | `Reading_A`, `Reading_B`, `Question`; the text waits as `HOLD` |
 | `REPAIR` | the meaning is certain, the wording makes a mistake likely | `Proposed_Source`; the text goes on. The owner takes the wording or not |
 | `NOTE` | low risk, one reading is far more likely | `Reading_A`; the translator is told, marked as assumed |
 | `CLEAR` | the sign means nothing here | nothing |
 
-- Risk 1 is never `NOTE`: an assumed reading of a warning is a guess. Ask.
+- Risk 1 is never `NOTE`: an assumed reading of a warning is a guess. Write the translation under both readings: the same words, or one reading ruled out by a source that is named, is `CLEAR`; otherwise ask.
 - `Proposed_Source` changes as little as possible, keeps terms and variables, and adds no fact. It never stands in `New_Source` unless a person decided it: `Decided_By` holds that name.
 - A text that somebody already approved, or that a law or a standard prescribes, is not reworded: `ASK`, to its owner.
 - An answer about one text can settle others: look for the same word, and put a repeated one into the terms.

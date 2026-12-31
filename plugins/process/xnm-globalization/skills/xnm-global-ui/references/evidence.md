@@ -25,6 +25,9 @@ Risk 1 is the highest and Risk 3 the lowest. When unsure, take the higher level.
 - The translation memory records `Approval_Level` as `HUMAN_APPROVED` or `AI_CHECKED`. An `AI_CHECKED` entry may be reused only with the same concept, role, channel, locale, source revision and condition, and must go through the script again before reuse.
 - The release report states separately the number of Risk 1 strings that are only `AI_CHECKED`, so the person responsible for release knows what they are accepting.
 
+## Missing context is not a status
+A text waits (`HOLD`) only when what is missing would change its words in this language, or when a named rule asks for it. No design, no specification or Risk 1 alone is no reason. How it is found out: context-sufficiency.md of xnm-context-builder. What a missing design leaves open, the fit, is said as `NOT_CHECKED` for the fit and holds back no words. A decision of this kind lifts no other check: a broken variable, a conflict of terms or a Critical or Major fault stops a text as before.
+
 ## Status table
 Each status column takes only the values in its list.
 
@@ -32,6 +35,7 @@ Each status column takes only the values in its list.
 |---|---|---|
 | `Context_Status` | `READY`, `HOLD`, `OUT_OF_SCOPE` | xnm-context-builder |
 | `Mapping` | `CONFIRMED`, `PROPOSED`, `UNMAPPED` | xnm-context-builder |
+| `Sufficiency` | `SUFFICIENT`, `INSUFFICIENT`, `NOT_COMPARED` | xnm-context-builder |
 | `Check` (each check) | `PASS`, `FAIL`, `NOT_CHECKED`, `N/A` | the matching check step |
 | `Isolation` | `SEPARATE_SESSION`, `SAME_SESSION` | xnm-translation-qa |
 | `Target_Status` | `DRAFT`, `CHECKED`, `AI_CHECKED`, `BLOCKED`, `PENDING_REVIEW`, `APPROVED`, `STALE` | xnm-translation, xnm-release-readiness; xnm-reader-test only lowers it |

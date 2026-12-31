@@ -11,8 +11,10 @@ Look up the line you need.
 - `references/channels.md`: rules by channel (device display, mobile, web, voice) and the checks against real conditions.
 - `references/rounds.md`: a batch in separate sessions led by a script: who sees what, how to start them, the record of the context.
 - `references/source-check.md`: the wording of the source before translation: two readings, missing facts, what is asked and what is only noted.
+- `references/context-sufficiency.md`: when a missing screen, specification or answer holds a text back, and when not: compare the words under both readings, what counts as proof, a sample to keep it honest. Read before setting HOLD or asking.
 
 ## Scripts
+- `scripts/context_sufficiency.py` tells whether what is missing about a text can change its translation, and lifts the holds that change nothing.
 - `scripts/context_check.py` audits the Context table before translation.
 - `scripts/source_check.py` lists source texts that can be read in two ways, and puts the answers into the context.
 - `scripts/l10n_evidence.py` says which source settles which question, lists contradictions, and keeps back only the texts they concern.

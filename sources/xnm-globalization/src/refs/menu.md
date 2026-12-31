@@ -18,6 +18,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Product and language: Is our app ready for German? What stands in the way in the code?
 - As good as before: Compare these translations with those of our agency, without names.
 - Sources: Join spreadsheet, design and specs. Show what is missing.
+- Do we have to ask? Which of the texts on hold can go on, because the answer would not change the translation?
 - Context: Audit the context table and show doubtful roles and risk levels.
 - Source: Read our source texts before we translate. Which can be misunderstood?
 - Terms: Align the terms across our channels, with separate spoken forms for voice.

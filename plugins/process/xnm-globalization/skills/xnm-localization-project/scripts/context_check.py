@@ -12,6 +12,7 @@ risk_terms.txt is optional: one extra risk word or regex fragment per line, as a
 FAIL: the table cannot be used for translation yet (missing column, duplicate Key, value outside its list).
 REVIEW: a sign that a role or risk level may be wrong; a person or a separate session should look again.
 At the end it prints "Not checked": the checks that could not run, and why.
+A REVIEW about role or evidence is left out for a row whose Sufficiency is SUFFICIENT (context_sufficiency.py): what is missing was shown not to change the words.
 The script only looks for signs in an English source. It does not replace checking against the spec.
 """
 import csv
@@ -108,9 +109,10 @@ def check(rows, risk_terms=()):
                 add(key, "REVIEW", "risk", "Role is warning but Risk is 3")
             by_en[en.strip().casefold()].append((key, role, (r.get("String_ID") or "").strip()))
             continue
+        enough = (r.get("Sufficiency") or "").strip().upper() == "SUFFICIENT" and (r.get("Sufficiency_Why") or "").strip()
         words = re.findall(r"[A-Za-z']+", PLACEHOLDER.sub(" ", en))
         first = words[0].lower() if words else ""
-        if len(words) == 1 and first in AMBIGUOUS and role in ("button", "state", "label"):
+        if len(words) == 1 and first in AMBIGUOUS and role in ("button", "state", "label") and not enough:
             add(key, "REVIEW", "role", "'%s' can be a command or a state; confirm Role '%s' from its position in the UI" % (en.strip(), role))
         elif role == "state" and first in IMPERATIVE and not STATE_END.search(en.strip()):
             add(key, "REVIEW", "role", "Role is state but the string starts with the command verb '%s'" % first)
@@ -120,7 +122,7 @@ def check(rows, risk_terms=()):
             add(key, "REVIEW", "risk", "Role is warning but Risk is 3")
         elif risk == "3" and SAFETY.search(en):
             add(key, "REVIEW", "risk", "Risk 3 but the string contains a safety or command word: '%s'" % SAFETY.search(en).group(0))
-        if risk == "1" and not ((r.get("Condition") or "").strip() or (r.get("Spec_Ref") or "").strip()
+        if risk == "1" and not enough and not ((r.get("Condition") or "").strip() or (r.get("Spec_Ref") or "").strip()
                                 or (r.get("Evidence") or "").strip()):
             add(key, "REVIEW", "evidence", "Risk 1 without Condition, Spec_Ref or Evidence")
         by_en[en.strip().casefold()].append((key, role, (r.get("String_ID") or "").strip()))

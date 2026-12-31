@@ -14,7 +14,7 @@
 - For Figma use MCP to read structure; the image policy is in the ground rules below.
 - With exported design data, `scripts/figma_context.py` makes the first record: place, part, state, words beside, way on, room (references/rounds.md). Read its questions before anything else.
 - Join confirmed IDs first (`Mapping = CONFIRMED`).
-- Where an ID is missing, keep the node link and propose a match from the screen, role, state and neighbouring strings: record it as `Mapping = PROPOSED` and keep the row on `HOLD` until someone confirms it.
+- Where an ID is missing, keep the node link and propose a match from the screen, role, state and neighbouring strings: record it as `Mapping = PROPOSED`. The match stays to be confirmed; the **translation** waits for it only if another place would give other words ("Is it enough?" below).
 - Where nothing supports a match, record `Mapping = UNMAPPED`.
 - Never join only because the text is the same.
 - List both text that exists only in the design and rows that exist only in Excel.
@@ -38,10 +38,18 @@ The project file says it (`source_locale`), or the user. Put it into `Source_Loc
 - Do not treat unread data as non-existent.
 - Before returning a file, count the source rows, the positions, the unjoined items and the number per `Context_Status`.
 
+## Is it enough? Before anybody is asked
+A missing design, a missing specification, an unconfirmed match and Risk 1 are **no reason to hold a text**. The one question is: **would the missing fact change the words of the translation?** Read references/context-sufficiency.md, then:
+1. `python scripts/context_sufficiency.py look context.csv --locales "vi-VN" --terms terms.csv --approved translations.csv --out sufficiency.csv`. Source, approved terms and an approved text in another language are evidence like a screen is.
+2. For each `COMPARE` do the work yourself: name the two readings, write the translation under each, fill in `Compared_By`. Same words: enough. Other words, and source, term or approved text rules one out: enough, with that proof. Other words and nothing decides: one question, both readings in it.
+3. `... apply context.csv sufficiency.csv --out context-2.csv` lifts the holds that change nothing and keeps the others. Say both numbers: how many waited before, how many now.
+
+Risk 1 keeps all its checks (two versions, blind back-translation, review). It gets more checking, not more waiting.
+
 ## When sources contradict each other
 Write one statement in each row of `evidence.csv` and let `scripts/l10n_evidence.py` say what holds. Who is right depends on the question: a requirement settles what happens, the design what stands where, the terms which word, the voice the tone, market and language profile the formats. A guess never settles anything, a layer name is no evidence, and a voice does not make a warning unclear.
 - `CONFIRMED`: approved or required. `SUPPORTED`: seen in the design or in use. `PROVISIONAL`: a guess or a proposal, to be named as such. `UNRESOLVED`: ask the one named under `Ask`.
-- `join` puts what holds into the record with its source, lists every contradiction, and keeps back only the texts it concerns.
+- `join` puts what holds into the record with its source, lists every contradiction, and keeps back only the texts it concerns. A contradiction that leaves the words the same is written down and holds nothing.
 - A statement that names no key, screen or feature goes to no text: what does not concern a text distracts the translator.
 
 ## Checking the source text before translation
@@ -54,9 +62,9 @@ After the audit of the table, before the first language: is each source text cle
 ## Auditing Context before translation
 Context is the input to every later step. A wrong `Role` or `Risk` makes the translation wrong in a way the checks can hardly see, because they read the same Context. So after building it, and whenever the user asks for an audit:
 1. Run `scripts/context_check.py` with Python on `context.csv` and output `context_audit.csv`. `FAIL` rows must be fixed before translation. Lines printed under "Not checked" name what the script could not check: carry them into the report. `REVIEW` rows are signs that `Role` or `Risk` may be wrong; the script only looks at the English string, so it concludes nothing by itself.
-2. For each `REVIEW` row, go back to the evidence (position in the UI, spec), then keep or correct it, and record the grounds in `Evidence`. Do not change a value just to silence the script. Without enough evidence, move the row to `HOLD` with a question.
+2. For each `REVIEW` row, go back to the evidence (position in the UI, spec), then keep or correct it, and record the grounds in `Evidence`. Do not change a value just to silence the script. Without enough evidence, ask first whether it changes the words ("Is it enough?"); only then move the row to `HOLD` with a question.
 3. Second labelling for Risk 1 strings: ask the user to open a new chat, attach the sources and a file holding only `Key, Source_Text, Screen, Spec_Ref` of the Risk 1 rows, and request that `Role`, `Condition`, `Consequence` be assigned again without seeing the existing Context. When the result comes back, compare the two labellings; every difference goes into Exceptions for the user to decide. If this is done in the same chat, record `SAME_SESSION`.
-4. Report the number of `FAIL` rows, the number of `REVIEW` rows kept, corrected and moved to `HOLD`, and the number of differences in the second labelling.
+4. Report how many texts wait, how many no longer do and why, the number of `FAIL` rows, the number of `REVIEW` rows kept, corrected and moved to `HOLD`, and the number of differences in the second labelling.
 
 ## Ground rules
 - **Conclusion first**, briefly, in the user's language: the result, its evidence, what has to be decided and by whom. Who decides gets state, risk and choice; a translator the text, its fault and the reason; a developer keys, values and files. The reader changes order, length and words, never a finding or its severity. No empty parts, no account of the work; what was not checked stays in.
@@ -100,6 +108,65 @@ Choose by position; do not infer the channel from the project name. For a mixed 
 - Updates and account: distinguish downloading, ready, installing, restarting, success, failure. Keep constraints on use, power, data and duration as they are. Do not add repair or diagnostic instructions on your own.
 - An industry pack adds the sector's own distinctions; apply them when a pack is loaded.
 - No example here is evidence of compliance with any standard, any country's law, brand policy or product characteristics. A legal requirement needs the document that applies to the right market and version, and a responsible person.
+
+---
+
+## File: `references/context-sufficiency.md`
+
+# Is there enough context? Ask only for what changes the words
+
+Holding a text back costs a person's time and stops every language. It is right when the answer decides the translation, and waste when it does not. So the test is not "is the context complete" but:
+
+> **If I had the missing fact, could the translation be another one?**
+
+## How
+1. **Name the missing fact,** one at a time: where it stands and what it is (place), who acts and what follows (behaviour), what stands in a variable, the answer to an open question, the room.
+2. **Think of the two values it could take** that differ most, and write the translation under each, in this language. It is the language that decides: `Off` is one word in English and two in Vietnamese; `Save` is the same in both places.
+3. **Compare.**
+
+| Under both readings | Then |
+|---|---|
+| the same words | **enough.** The text goes on; the open fact is noted |
+| other words, and something at hand rules one out | **enough,** with the proof named |
+| other words, nothing decides | **ask:** one question with both readings, answerable by somebody who knows the product |
+| there is no second reading | **enough;** say that you looked |
+
+## What counts as proof
+| Source | Settles | Not when |
+|---|---|---|
+| Approved term for the whole text, with the same role or without one | the word | two approved terms, or a term for another role |
+| Approved text in another language of the same key | which reading was meant: a Vietnamese text that says the lamp *is* off shows a state | nobody approved it, it contradicts the source, or that language uses one word for both |
+| The source sentence itself | actor, action, condition that stand in it | a single word |
+| Approved translation of the same text in the same role | the words | another condition or screen type |
+| Design, specification | place and behaviour | a layer name, an old version |
+
+Source, one approved translation and the glossary together are often enough without any design. An own draft, a guess or "usually" is no proof. If two sources disagree, that is a contradiction to be reported; it holds the text only if the words differ.
+
+## What each gap usually does
+| Missing | Changes the words when | Else |
+|---|---|---|
+| Design | one word may be a command or a state; a piece of a sentence; the noun it agrees with is unknown | go on. The **fit** stays `NOT_CHECKED` |
+| Specification | the sentence leaves open who acts, on what condition, what follows | go on |
+| Confirmed place | the places that come into question need other words | go on, `Mapping` stays `PROPOSED` |
+| What a variable holds | words around it agree with number, gender or case | go on |
+| Number of characters | never the meaning | go on, look at the fit later |
+
+## High risk
+Risk 1 says how carefully a text is checked. It does not say that something is missing. For Risk 1 a second reading is looked for even when no sign points at one, the comparison is written down, and all steps of its level follow. Then it goes on like any other text. What a law or a standard prescribes word for word is another matter: its wording comes from its owner.
+
+## Keep it honest
+- The comparison is done and written by the assistant or a translator (`Compared_By`), not by the user. The user gets only the questions that are left.
+- From the texts that were let through, draw a sample at each delivery: all of Risk 1, and one in ten of the rest, at least twenty, for the ordinary review. One reading that was missed there: go back to all texts with the same gap and the same sign.
+- Report four numbers: texts that waited before, that wait now, questions asked, and readings missed in the sample. Fewer holds with more missed readings is no improvement.
+- The script finds signs in English and Vietnamese sources. For other sources each gap is compared by reading.
+
+## Weak and strong
+| | Weak | Strong |
+|---|---|---|
+| Missing design | "No Figma context: HOLD" | "'Save your changes' on a button or in a menu: 'Lưu thay đổi' both times. Goes on; fit not checked" |
+| High risk | "Payment text, no specification: REVIEW" | "'You will be charged {amount} today': who, what and when stand in the sentence, 'charge' is an approved term. No second reading. Goes on with the checks of Risk 1" |
+| A real hold | "Please provide more context" | "'Off': button 'Tắt', state 'Đang tắt'. Which is it at PWR-2? One answer settles nine languages" |
+| Proof | "Probably a state" | "State: the approved vi-VN text of the same key is 'Đang tắt'" |
 
 ---
 
@@ -198,6 +265,9 @@ Risk 1 is the highest and Risk 3 the lowest. When unsure, take the higher level.
 - The translation memory records `Approval_Level` as `HUMAN_APPROVED` or `AI_CHECKED`. An `AI_CHECKED` entry may be reused only with the same concept, role, channel, locale, source revision and condition, and must go through the script again before reuse.
 - The release report states separately the number of Risk 1 strings that are only `AI_CHECKED`, so the person responsible for release knows what they are accepting.
 
+## Missing context is not a status
+A text waits (`HOLD`) only when what is missing would change its words in this language, or when a named rule asks for it. No design, no specification or Risk 1 alone is no reason. How it is found out: context-sufficiency.md of xnm-context-builder. What a missing design leaves open, the fit, is said as `NOT_CHECKED` for the fit and holds back no words. A decision of this kind lifts no other check: a broken variable, a conflict of terms or a Critical or Major fault stops a text as before.
+
 ## Status table
 Each status column takes only the values in its list.
 
@@ -205,6 +275,7 @@ Each status column takes only the values in its list.
 |---|---|---|
 | `Context_Status` | `READY`, `HOLD`, `OUT_OF_SCOPE` | xnm-context-builder |
 | `Mapping` | `CONFIRMED`, `PROPOSED`, `UNMAPPED` | xnm-context-builder |
+| `Sufficiency` | `SUFFICIENT`, `INSUFFICIENT`, `NOT_COMPARED` | xnm-context-builder |
 | `Check` (each check) | `PASS`, `FAIL`, `NOT_CHECKED`, `N/A` | the matching check step |
 | `Isolation` | `SEPARATE_SESSION`, `SAME_SESSION` | xnm-translation-qa |
 | `Target_Status` | `DRAFT`, `CHECKED`, `AI_CHECKED`, `BLOCKED`, `PENDING_REVIEW`, `APPROVED`, `STALE` | xnm-translation, xnm-release-readiness; xnm-reader-test only lowers it |
@@ -231,8 +302,10 @@ Look up the line you need.
 - `references/channels.md`: rules by channel (device display, mobile, web, voice) and the checks against real conditions.
 - `references/rounds.md`: a batch in separate sessions led by a script: who sees what, how to start them, the record of the context.
 - `references/source-check.md`: the wording of the source before translation: two readings, missing facts, what is asked and what is only noted.
+- `references/context-sufficiency.md`: when a missing screen, specification or answer holds a text back, and when not: compare the words under both readings, what counts as proof, a sample to keep it honest. Read before setting HOLD or asking.
 
 ## Scripts
+- `scripts/context_sufficiency.py` tells whether what is missing about a text can change its translation, and lifts the holds that change nothing.
 - `scripts/context_check.py` audits the Context table before translation.
 - `scripts/source_check.py` lists source texts that can be read in two ways, and puts the answers into the context.
 - `scripts/l10n_evidence.py` says which source settles which question, lists contradictions, and keeps back only the texts they concern.
@@ -263,6 +336,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Product and language: Is our app ready for German? What stands in the way in the code?
 - As good as before: Compare these translations with those of our agency, without names.
 - Sources: Join spreadsheet, design and specs. Show what is missing.
+- Do we have to ask? Which of the texts on hold can go on, because the answer would not change the translation?
 - Context: Audit the context table and show doubtful roles and risk levels.
 - Source: Read our source texts before we translate. Which can be misunderstood?
 - Terms: Align the terms across our channels, with separate spoken forms for voice.
@@ -379,7 +453,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 
 | Section | Tables |
 | --- | --- |
-| Source intake | Sources, Context, ContextAudit, SourceCheck, Exceptions |
+| Source intake | Sources, Context, Sufficiency, ContextAudit, SourceCheck, Exceptions |
 | Terminology and benchmark | Terms, Conflicts, MissingTerms, Benchmark, BenchmarkSummary, Golden |
 | Translation | Strings, Candidates, Blind, Back, Review, Translations, ReviewQueue, Options, Decisions, Progress, Lessons, Work, TM, Reuse |
 | Auditing an existing translation | SemanticDiff, FormatChecks, Findings, Sample, Quality, Read, Faults, Retest, Coverage |
@@ -395,6 +469,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
   - `Role`: `button, state, title, label, message, warning, voice_prompt, voice_response`.
   - `Source_Text` was called `EN` before and meant English. Files with `EN` are still read; new files use `Source_Text` with `Source_Locale`. The same holds for `Term_EN` and `Term_Source`.
   - Fill `Max_Chars` only when the spec or design states it. Never estimate it.
+- **Sufficiency** (`scripts/context_sufficiency.py`): `Key, Locale, Risk, Source_Text, Missing, Sign, Known, Reading_A, Target_A, Reading_B, Target_B, Ruled_Out_By, Outcome, Why, Question, Compared_By` (`Missing`: `place, behaviour, variable, answer, room`; `Reading_B`: `none` if there is no second one; `Ruled_Out_By`: `TERM, REFERENCE, MEMORY, DESIGN, SPEC, SOURCE, ANSWER` and what it says; `Outcome`: `SUFFICIENT, COMPARE, ASK`). Context gets `Sufficiency, Sufficiency_Why`
 - **ContextAudit**: `Key, Severity, Code, Detail` (`Severity`: `FAIL, REVIEW`; written by `scripts/context_check.py`)
 - **SourceCheck**: `Key, Source_Text, Sign, Found, Why, Outcome, Reading_A, Reading_B, Question, Proposed_Source, Answer, New_Source, Decided_By` (`Outcome`: `LOOK` as the script leaves it, then `ASK, REPAIR, NOTE, CLEAR`; written by `scripts/source_check.py`)
 - **Exceptions**: `Key, Type, Detail, Evidence_A, Evidence_B, Owner, Question`
@@ -506,12 +581,12 @@ For a handful of texts without files, do the same in the answer: one line for ea
 ## Outcome
 | | When | What follows |
 |---|---|---|
-| `ASK` | two readings that lead to different translations, and nothing at hand decides | `Reading_A`, `Reading_B`, `Question`; the text waits as `HOLD` |
+| `ASK` | two readings that lead to different translations, written out and compared, and neither terms, an approved text in another language, design nor specification decides | `Reading_A`, `Reading_B`, `Question`; the text waits as `HOLD` |
 | `REPAIR` | the meaning is certain, the wording makes a mistake likely | `Proposed_Source`; the text goes on. The owner takes the wording or not |
 | `NOTE` | low risk, one reading is far more likely | `Reading_A`; the translator is told, marked as assumed |
 | `CLEAR` | the sign means nothing here | nothing |
 
-- Risk 1 is never `NOTE`: an assumed reading of a warning is a guess. Ask.
+- Risk 1 is never `NOTE`: an assumed reading of a warning is a guess. Write the translation under both readings: the same words, or one reading ruled out by a source that is named, is `CLEAR`; otherwise ask.
 - `Proposed_Source` changes as little as possible, keeps terms and variables, and adds no fact. It never stands in `New_Source` unless a person decided it: `Decided_By` holds that name.
 - A text that somebody already approved, or that a law or a standard prescribes, is not reworded: `ASK`, to its owner.
 - An answer about one text can settle others: look for the same word, and put a repeated one into the terms.
@@ -544,7 +619,7 @@ Steps 1–4 are done once per project and locale. Step 5 repeats for each batch.
 |---|---|---|---|---|
 | before | xnm-market-profile, xnm-global-ui, when several markets or new screens are concerned | Markets of the product, designs | `Markets.csv`, findings on the screens | Fill in own rules, repair components |
 | 0 | xnm-localization-project | Source and target languages, an incoming request | `l10n-project.json`, `strings.csv`, `work.csv` | Name what may not be translated |
-| 1 | xnm-context-builder, then audit mode | Excel, specs, Figma through MCP or permitted design data | `sources.csv`, `context.csv`, `exceptions.csv`, `context_audit.csv`, `source_check.csv` | Answer the `HOLD` rows and the questions about unclear source texts, look at the `REVIEW` rows |
+| 1 | xnm-context-builder, then audit mode | Excel, specs, Figma through MCP or permitted design data | `sources.csv`, `context.csv`, `exceptions.csv`, `context_audit.csv`, `source_check.csv`, `sufficiency.csv` | Answer the `HOLD` rows, only those whose answer changes the words, and the questions about unclear source texts, look at the `REVIEW` rows |
 | 2 | xnm-competitor-benchmark | Concept list from `context.csv` or the glossary | `benchmark.csv`, `benchmark_summary.csv`, `golden.csv` | Open a few sources to spot-check |
 | 3 | xnm-terminology-manager | Glossary, `benchmark_summary.csv`, writing guidelines | `terms.csv`, `conflicts.csv`, locale pack | Review rows with `Confidence = low` and `CONFLICT` |
 | 4 | xnm-pipeline-eval | `golden.csv`, the seeded error set | `eval_report.csv`, `seeded_result.csv` | Decide whether it is trustworthy enough for bulk translation |
@@ -560,7 +635,7 @@ From the second batch on, step 5 also takes `lessons.csv` and returns the update
 Steps 2 and 4 are not required to run, but without a language reviewer they are the only grounds for industry terminology and for the reliability of the pipeline. If skipped, say so in the release report.
 
 ## Handover between Figma and Excel
-Keep a separate source Registry, and record changes as a Delta table with the columns Project, ProductVersion, FileKey, NodeID, StringID, Channel, State, Concept, Source_before, Source_after, SpecRef, SourceRevision, Risk, LocalesAffected, ChangeClass, NextStep. Without an ID, follow the one rule in xnm-context-builder: keep the node link, record `Mapping = PROPOSED` with the row on `HOLD` when screen, role, state and neighbouring strings support a match, `UNMAPPED` when nothing does; never join by text alone. Avoid exposing internal data unnecessarily.
+Keep a separate source Registry, and record changes as a Delta table with the columns Project, ProductVersion, FileKey, NodeID, StringID, Channel, State, Concept, Source_before, Source_after, SpecRef, SourceRevision, Risk, LocalesAffected, ChangeClass, NextStep. Without an ID, follow the one rule in xnm-context-builder: keep the node link, record `Mapping = PROPOSED` with the row on `HOLD` when screen, role, state and neighbouring strings support a match and another place would give other words, `UNMAPPED` when nothing does; never join by text alone. Avoid exposing internal data unnecessarily.
 After a change in the design, return the Delta in chat or as a new table on request. Do not write to Excel directly unless asked. Mark PENDING_SYNC until the text in the source has been compared again. If there is new design data but no new Excel, keep the conflict and do not overwrite the source. With read access to both sources, verify again yourself. When the user asks for a sync, produce a proposal; do not change the original file beyond the scope.
 - TEXT_ONLY: review the meaning and the fit of the source text, and verify that each locale's translation can be kept. Do not retranslate the whole project.
 - SEMANTIC: mark STALE for every affected translation, including voice and shared content. Applies when the condition, consequence, scope, actor, urgency or spec changes even though the words do not.

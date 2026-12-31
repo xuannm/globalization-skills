@@ -146,6 +146,9 @@ Risk 1 is the highest and Risk 3 the lowest. When unsure, take the higher level.
 - The translation memory records `Approval_Level` as `HUMAN_APPROVED` or `AI_CHECKED`. An `AI_CHECKED` entry may be reused only with the same concept, role, channel, locale, source revision and condition, and must go through the script again before reuse.
 - The release report states separately the number of Risk 1 strings that are only `AI_CHECKED`, so the person responsible for release knows what they are accepting.
 
+## Missing context is not a status
+A text waits (`HOLD`) only when what is missing would change its words in this language, or when a named rule asks for it. No design, no specification or Risk 1 alone is no reason. How it is found out: context-sufficiency.md of xnm-context-builder. What a missing design leaves open, the fit, is said as `NOT_CHECKED` for the fit and holds back no words. A decision of this kind lifts no other check: a broken variable, a conflict of terms or a Critical or Major fault stops a text as before.
+
 ## Status table
 Each status column takes only the values in its list.
 
@@ -153,6 +156,7 @@ Each status column takes only the values in its list.
 |---|---|---|
 | `Context_Status` | `READY`, `HOLD`, `OUT_OF_SCOPE` | xnm-context-builder |
 | `Mapping` | `CONFIRMED`, `PROPOSED`, `UNMAPPED` | xnm-context-builder |
+| `Sufficiency` | `SUFFICIENT`, `INSUFFICIENT`, `NOT_COMPARED` | xnm-context-builder |
 | `Check` (each check) | `PASS`, `FAIL`, `NOT_CHECKED`, `N/A` | the matching check step |
 | `Isolation` | `SEPARATE_SESSION`, `SAME_SESSION` | xnm-translation-qa |
 | `Target_Status` | `DRAFT`, `CHECKED`, `AI_CHECKED`, `BLOCKED`, `PENDING_REVIEW`, `APPROVED`, `STALE` | xnm-translation, xnm-release-readiness; xnm-reader-test only lowers it |
@@ -210,6 +214,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Product and language: Is our app ready for German? What stands in the way in the code?
 - As good as before: Compare these translations with those of our agency, without names.
 - Sources: Join spreadsheet, design and specs. Show what is missing.
+- Do we have to ask? Which of the texts on hold can go on, because the answer would not change the translation?
 - Context: Audit the context table and show doubtful roles and risk levels.
 - Source: Read our source texts before we translate. Which can be misunderstood?
 - Terms: Align the terms across our channels, with separate spoken forms for voice.
@@ -242,7 +247,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 
 | Section | Tables |
 | --- | --- |
-| Source intake | Sources, Context, ContextAudit, SourceCheck, Exceptions |
+| Source intake | Sources, Context, Sufficiency, ContextAudit, SourceCheck, Exceptions |
 | Terminology and benchmark | Terms, Conflicts, MissingTerms, Benchmark, BenchmarkSummary, Golden |
 | Translation | Strings, Candidates, Blind, Back, Review, Translations, ReviewQueue, Options, Decisions, Progress, Lessons, Work, TM, Reuse |
 | Auditing an existing translation | SemanticDiff, FormatChecks, Findings, Sample, Quality, Read, Faults, Retest, Coverage |
@@ -258,6 +263,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
   - `Role`: `button, state, title, label, message, warning, voice_prompt, voice_response`.
   - `Source_Text` was called `EN` before and meant English. Files with `EN` are still read; new files use `Source_Text` with `Source_Locale`. The same holds for `Term_EN` and `Term_Source`.
   - Fill `Max_Chars` only when the spec or design states it. Never estimate it.
+- **Sufficiency** (`scripts/context_sufficiency.py`): `Key, Locale, Risk, Source_Text, Missing, Sign, Known, Reading_A, Target_A, Reading_B, Target_B, Ruled_Out_By, Outcome, Why, Question, Compared_By` (`Missing`: `place, behaviour, variable, answer, room`; `Reading_B`: `none` if there is no second one; `Ruled_Out_By`: `TERM, REFERENCE, MEMORY, DESIGN, SPEC, SOURCE, ANSWER` and what it says; `Outcome`: `SUFFICIENT, COMPARE, ASK`). Context gets `Sufficiency, Sufficiency_Why`
 - **ContextAudit**: `Key, Severity, Code, Detail` (`Severity`: `FAIL, REVIEW`; written by `scripts/context_check.py`)
 - **SourceCheck**: `Key, Source_Text, Sign, Found, Why, Outcome, Reading_A, Reading_B, Question, Proposed_Source, Answer, New_Source, Decided_By` (`Outcome`: `LOOK` as the script leaves it, then `ASK, REPAIR, NOTE, CLEAR`; written by `scripts/source_check.py`)
 - **Exceptions**: `Key, Type, Detail, Evidence_A, Evidence_B, Owner, Question`
@@ -350,7 +356,7 @@ Steps 1–4 are done once per project and locale. Step 5 repeats for each batch.
 |---|---|---|---|---|
 | before | xnm-market-profile, xnm-global-ui, when several markets or new screens are concerned | Markets of the product, designs | `Markets.csv`, findings on the screens | Fill in own rules, repair components |
 | 0 | xnm-localization-project | Source and target languages, an incoming request | `l10n-project.json`, `strings.csv`, `work.csv` | Name what may not be translated |
-| 1 | xnm-context-builder, then audit mode | Excel, specs, Figma through MCP or permitted design data | `sources.csv`, `context.csv`, `exceptions.csv`, `context_audit.csv`, `source_check.csv` | Answer the `HOLD` rows and the questions about unclear source texts, look at the `REVIEW` rows |
+| 1 | xnm-context-builder, then audit mode | Excel, specs, Figma through MCP or permitted design data | `sources.csv`, `context.csv`, `exceptions.csv`, `context_audit.csv`, `source_check.csv`, `sufficiency.csv` | Answer the `HOLD` rows, only those whose answer changes the words, and the questions about unclear source texts, look at the `REVIEW` rows |
 | 2 | xnm-competitor-benchmark | Concept list from `context.csv` or the glossary | `benchmark.csv`, `benchmark_summary.csv`, `golden.csv` | Open a few sources to spot-check |
 | 3 | xnm-terminology-manager | Glossary, `benchmark_summary.csv`, writing guidelines | `terms.csv`, `conflicts.csv`, locale pack | Review rows with `Confidence = low` and `CONFLICT` |
 | 4 | xnm-pipeline-eval | `golden.csv`, the seeded error set | `eval_report.csv`, `seeded_result.csv` | Decide whether it is trustworthy enough for bulk translation |
@@ -366,7 +372,7 @@ From the second batch on, step 5 also takes `lessons.csv` and returns the update
 Steps 2 and 4 are not required to run, but without a language reviewer they are the only grounds for industry terminology and for the reliability of the pipeline. If skipped, say so in the release report.
 
 ## Handover between Figma and Excel
-Keep a separate source Registry, and record changes as a Delta table with the columns Project, ProductVersion, FileKey, NodeID, StringID, Channel, State, Concept, Source_before, Source_after, SpecRef, SourceRevision, Risk, LocalesAffected, ChangeClass, NextStep. Without an ID, follow the one rule in xnm-context-builder: keep the node link, record `Mapping = PROPOSED` with the row on `HOLD` when screen, role, state and neighbouring strings support a match, `UNMAPPED` when nothing does; never join by text alone. Avoid exposing internal data unnecessarily.
+Keep a separate source Registry, and record changes as a Delta table with the columns Project, ProductVersion, FileKey, NodeID, StringID, Channel, State, Concept, Source_before, Source_after, SpecRef, SourceRevision, Risk, LocalesAffected, ChangeClass, NextStep. Without an ID, follow the one rule in xnm-context-builder: keep the node link, record `Mapping = PROPOSED` with the row on `HOLD` when screen, role, state and neighbouring strings support a match and another place would give other words, `UNMAPPED` when nothing does; never join by text alone. Avoid exposing internal data unnecessarily.
 After a change in the design, return the Delta in chat or as a new table on request. Do not write to Excel directly unless asked. Mark PENDING_SYNC until the text in the source has been compared again. If there is new design data but no new Excel, keep the conflict and do not overwrite the source. With read access to both sources, verify again yourself. When the user asks for a sync, produce a proposal; do not change the original file beyond the scope.
 - TEXT_ONLY: review the meaning and the fit of the source text, and verify that each locale's translation can be kept. Do not retranslate the whole project.
 - SEMANTIC: mark STALE for every affected translation, including voice and shared content. Applies when the condition, consequence, scope, actor, urgency or spec changes even though the words do not.
