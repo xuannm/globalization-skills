@@ -11,7 +11,7 @@ Earlier versions stand oldest first; the last one is compared, all are searched 
 |---|---|---|
 | 1 | Where to repair first? | faults by place of repair; at most three places, by Critical and Major first, then by number |
 | 2 | Which language has the most faults? | share of texts with a fault, on the same texts; without faults of the source |
-| 3 | Which kind causes the most serious faults? | kind by severity |
+| 3 | Which kind causes the most serious faults? | kind by severity, as it was counted (`Counted_Severity`) |
 | 4 | What changed since the last version? | share of texts with a fault, only on texts read in both |
 | 5 | How many faults come from the source? | known ones and possible ones apart |
 | 6 | Which repaired faults came back? | see below |

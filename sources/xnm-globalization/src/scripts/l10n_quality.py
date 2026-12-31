@@ -10,7 +10,8 @@
   python l10n_quality.py calibrate quality-model.json past.csv         where the limit lies on deliveries that people have already judged
 
 What the fields mean, how to choose numbers and what a score does not say: references/quality-model.md. A score never opens a gate: an open Critical or
-Major stops a text whatever its language scored, also when nobody has confirmed it yet. Only confirmed findings (defects) take points. `score` writes one line for each language and scope, and beside it <name>-findings.csv with the points
+Major stops a text whatever its language scored, also when nobody has confirmed it yet. Only confirmed findings (defects) take points. Severity stays what the reviewer said; what the rules of the model make of
+it stands beside it as Counted_Severity. A rule names a kind of fault, never a place: how much a place risks is for release_decision.py. `score` writes one line for each language and scope, and beside it <name>-findings.csv with the points
 of every finding, its Finding_ID and whether it is SUSPECTED, CONFIRMED or REJECTED; the decided file goes back in with --decisions; and <name>-read.csv
 with the texts that were read. Keep the three of each version: l10n_quality_report.py explains and compares them. Exit code 1 when a line did not pass or could not be judged.
 """
@@ -50,7 +51,8 @@ def put(path, rows, heads):
 def shipped():
     for p in (HERE.parent / "references" / "quality-models.json", HERE.parent / "refs" / "quality-models.json"):
         if p.is_file():
-            return json.loads(p.read_text(encoding="utf-8"))["models"]
+            have = json.loads(p.read_text(encoding="utf-8"))
+            return {k: dict(m, rules=have["rules"] + m.get("rules", [])) for k, m in have["models"].items()}       # the same rules in all, or one fault would weigh differently by kind of text
     raise ValueError("quality-models.json is not there")
 
 
@@ -139,10 +141,12 @@ def faults(model):
     for n, r in enumerate(model.get("rules", []), 1):
         at = "rule %s" % (r.get("name") or n)
         bad.extend("%s: the field \"%s\" is not known" % (at, k) for k in r if k not in ("name", "category", "where", "at_least", "why"))
+        if "where" in r:
+            bad.append("%s: a rule can no longer name texts (where: %s). A fault is as severe in one place as in another. Take where out, and the rule holds for every text; or be stricter there with a scope: the same where, with caps, points, weights or a limit. What the place risks belongs into the release decision" % (at, json.dumps(r["where"], ensure_ascii=False)))
         if r.get("at_least") not in ("Critical", "Major", "Minor"):
             bad.append("%s: at_least is Critical, Major or Minor. A rule can raise a severity, never lower it" % at)
-        if not r.get("category") and not r.get("where"):
-            bad.append("%s: says neither which faults nor which texts" % at)
+        if not r.get("category"):
+            bad.append("%s: category is missing. A rule says for which kind of fault it holds" % at)
         if r.get("category") and place(r["category"], model)[0] is None:
             bad.append("%s: the category \"%s\" is not known" % (at, r["category"]))
     seen = []
@@ -231,19 +235,18 @@ def units(unit, row):
     return len(re.findall(r"\w+(?:['’-]\w+)*", bare))
 
 
-def weigh(rules, model, row, finding):
-    """(severity after the rules, points, group/kind, remark) of one finding."""
+def weigh(rules, model, finding):
+    """(severity it is counted with, points, group/kind, remark) of one finding."""
     sev = finding["Severity"]
     group, kind = place(finding.get("Category", ""), model)
     name, note = "/".join(filter(None, (group, kind))) if group else "not stated", ""
     if group == "source":
         return sev, 0.0, name, note
     for r in rules["rules"]:
-        if sev == "Preference" and not r.get("category"):                # a rule for texts alone must not make a fault of every taste
-            continue
-        g, k = place(r["category"], model) if r.get("category") else (group, kind)
-        if g == group and (not k or k == kind) and fits(r.get("where", {}), row) and LEVELS.index(r["at_least"]) < LEVELS.index(sev):
-            sev, note = r["at_least"], "raised from %s: %s" % (finding["Severity"], r.get("why") or r.get("name", "rule"))
+        g, k = place(r["category"], model)
+        if g == group and (not k or k == kind) and LEVELS.index(r["at_least"]) < LEVELS.index(sev):
+            sev = r["at_least"]
+            note = "counted as %s, the reviewer said %s: %s" % (sev, finding["Severity"], r.get("why") or r.get("name", "rule"))
     if sev == "Preference":
         return sev, 0.0, name, note
     if group:
@@ -298,7 +301,9 @@ def read_findings(rows, known, model, strict=True):
         at = "findings, line %d (%s %s)" % (n, r.get("Key", "?"), r.get("Locale", "?"))
         if r.get("Verdict", "").upper() == "PASS" and not r.get("Severity") or r.get("Severity", "").lower() in ("none", "no fault"):
             continue
-        sev = {"Suggestion": "Preference"}.get(r.get("Severity", "").title(), r.get("Severity", "").title())
+        r = dict(r)
+        sev = (r.pop("Said_Severity", "") or r.get("Severity", "")).title()   # tables counted before had the raised one under Severity
+        sev = {"Suggestion": "Preference"}.get(sev, sev)
         if sev not in LEVELS:
             raise ValueError("%s: the severity is \"%s\". Known: Critical, Major, Minor, Preference or Suggestion" % (at, r.get("Severity", "")))
         if (r.get("Key"), r.get("Locale")) not in known:
@@ -356,8 +361,8 @@ def score(model, read, findings, everything=(), strict=True):
     for f in sorted(found, key=lambda f: standing(f) != "CONFIRMED"):     # confirmed ones first: a suspicion must not take the place of a defect
         row = known[f["Key"], f["Locale"]]
         rules = merged(model, scope_of(model, row))
-        sev, pts, name, note = weigh(rules, model, row, f)
-        x = dict(f, Severity=sev, Category=name, Points=pts, Scope=rules["name"], Note=note, Said_Severity=f["Severity"], Confirmation=standing(f), Points_If_Confirmed=pts)
+        sev, pts, name, note = weigh(rules, model, f)
+        x = dict(f, Counted_Severity=sev, Category=name, Points=pts, Scope=rules["name"], Note=note, Confirmation=standing(f), Points_If_Confirmed=pts)
         if f["Decision"] == "withdrawn":
             x.update(Points=0.0, Points_If_Confirmed=0.0, Note="withdrawn by %s: %s" % (f["Decided_By"], f["Decision_Reason"]))
         elif model.get("repeats") == "once" and sev in ("Major", "Minor") and (f.get("Evidence_Target") or f.get("Defect_ID")):
@@ -383,7 +388,7 @@ def score(model, read, findings, everything=(), strict=True):
         enough = n >= (rules["least"] or 0) or bool(totals[loc, name]) and len(texts) >= total
 
         def judged(fs):
-            c, p = collections.Counter(f["Severity"] for f in fs), sum(f["Points_If_Confirmed"] for f in fs)
+            c, p = collections.Counter(f["Counted_Severity"] for f in fs), sum(f["Points_If_Confirmed"] for f in fs)
             norm = p * rules["per"] / n if n else 0.0
             return c, p, norm, verdict(rules, c, norm, enough)
 
@@ -396,13 +401,13 @@ def score(model, read, findings, everything=(), strict=True):
         mark = lambda v: "%.1f" % max(0, 100 - (100 - rules["pass_mark"]) * v / rules["limit"])
         if result == "PASS" and not totals[loc, name]:
             why = "how many texts the scope has was not given"
-        open_ = [f for f in live if f["Severity"] in ("Critical", "Major") and f["State"] != "resolved"]
+        open_ = [f for f in live if f["Counted_Severity"] in ("Critical", "Major") and f["State"] != "resolved"]
         by = collections.Counter()
         for f in sure:
             by[f["Category"]] += f["Points"]
         lines.append({"Locale": loc, "Scope": name, "Result": result, "Score": "" if result in ("TOO_SMALL", "INCOMPLETE", "UNDECIDED") else mark(norm), "Pass_Mark": rules["pass_mark"], "Points_Per": "%.1f" % norm, "Limit": rules["limit"], "Per": "%g %s" % (rules["per"], rules["unit"]),
                       "Gate": "OPEN" if open_ else "CLEAR", "Open_Critical_Major": len(open_), "Texts_Read": len(texts), "Texts_In_Scope": total if totals[loc, name] else "not given", "Units_Read": n, **{s: count[s] for s in LEVELS}, "Source_Faults": sum(f["Confirmation"] == "CONFIRMED" for f in live if f not in ours), "Points": "%g" % round(points, 2),
-                      "Defects": len({f.get("Defect_ID") or f["Finding_ID"] for f in live if f["Confirmation"] == "CONFIRMED" and f["Severity"] != "Preference"}), "Suspected": len(open_question), "Contested": len(fought),
+                      "Defects": len({f.get("Defect_ID") or f["Finding_ID"] for f in live if f["Confirmation"] == "CONFIRMED" and f["Counted_Severity"] != "Preference"}), "Suspected": len(open_question), "Contested": len(fought),
                       "Score_If_All_Confirmed": "" if result in ("TOO_SMALL", "INCOMPLETE") else mark(all_norm), "Result_If_All_Confirmed": all_result, "Why": why, "Heaviest": "; ".join("%s %g" % (k, round(v, 2)) for k, v in by.most_common(3) if v), "Model": "%s %s" % (model["name"], model["version"]), "Model_Sha": sha(model), "Decided_By": model.get("decided_by") or "nobody yet: a draft"})
     return lines, listed_
 
@@ -528,7 +533,7 @@ def show(model):
             out += ["| %s/%s%s | %g × %g | %s |" % (g, k, at, c.get("weight", 1), w.get("weight", 1), w.get("means", "")) for k, w in c.get("kinds", {}).items()]
     out += ["| source | never counted | goes to the owner of the source |"]
     if model.get("rules"):
-        out += ["", "| Rule | Faults | Texts | At least | Why |", "|---|---|---|---|---|"] + ["| %s | %s | %s | %s | %s |" % (r.get("name", ""), r.get("category", "all"), "; ".join("%s: %s" % (k, ", ".join(map(str, listed(v)))) for k, v in r.get("where", {}).items()) or "all", r["at_least"], r.get("why", "")) for r in model["rules"]]
+        out += ["", "| Rule, in every text | Faults | Counted at least as | Why |", "|---|---|---|---|"] + ["| %s | %s | %s | %s |" % (r.get("name", ""), r["category"], r["at_least"], r.get("why", "")) for r in model["rules"]]
     out += ["", "The same fault again: %s. Every finding needs: %s." % ("counted once" if model.get("repeats") == "once" else "counted each time", ", ".join(model.get("needs") or ["severity and category"])), "Fixed for every project: one Critical fails, an open Critical or Major stops the text whatever the score and before anybody has confirmed it, only confirmed findings take points, a Preference counts as nothing."]
     return "\n".join(out)
 
@@ -571,7 +576,7 @@ def main(argv=None):
             print("%s %s can be used. Fingerprint %s%s" % (model["name"], model["version"], sha(model), "" if model.get("decided_by") else ". Nobody has decided it: results say so"))
             if context:
                 rows = each(context, locales or [""])
-                columns = {k for x in model.get("scopes", []) + model.get("rules", []) for k in x.get("where", {})} - {"Locale"}
+                columns = {k for x in model.get("scopes", []) for k in x.get("where", {})} - {"Locale"}
                 for k in sorted(columns - set(context[0])):
                     print("note the context has no column %s: what asks for it holds for no text" % k)
                 count = collections.Counter((r["Locale"], scope_of(model, r).get("name", "everything else")) for r in rows)
@@ -609,7 +614,7 @@ def main(argv=None):
             new(out), new(beside), new(texts)
             lines, listed_ = score(model, read, found, every, "--run" not in argv)            # sessions of a run fill other columns
             put(out, lines, HEADS)
-            first = ["Finding_ID", "Defect_ID", "Key", "Locale", "Scope", "Confirmation", "Severity", "Said_Severity", "Category", "Points", "Points_If_Confirmed", "Note"] + list(DECIDES[:-1])
+            first = ["Finding_ID", "Defect_ID", "Key", "Locale", "Scope", "Confirmation", "Severity", "Counted_Severity", "Category", "Points", "Points_If_Confirmed", "Note"] + list(DECIDES[:-1])
             put(beside, listed_, first + [k for k in dict.fromkeys(k for r in listed_ for k in r) if k not in first])
             put(texts, [dict(r, Scope=scope_of(model, r).get("name", "everything else"), Source_Text=r.get("Source_Text") or r.get("EN") or r.get("Source") or "") for r in read], READ)
             for x in lines:
