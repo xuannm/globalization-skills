@@ -10,4 +10,8 @@ Summary (not a substitute for the full license text at the link above):
 - You must credit the author (xuannm) and link to the original repository.
 - You may not distribute modified versions.
 
+Third-party parts keep their own licence, not CC BY-ND 4.0:
+- Country data in markets.json: Unicode CLDR, Copyright 2004-2025 Unicode, Inc.,
+  Unicode License v3, full text in that file.
+
 Origin ID: udt-d82cbdd0c0c5
