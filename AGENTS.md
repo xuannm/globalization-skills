@@ -25,7 +25,7 @@ This repository is a library of globalization skills: markets, screens for many 
 - **Results** of a run are stored as they came, also bad ones, and never rewritten.
 - **A skill** says in its description what it does, when to use it, and "Not for … (xnm-…)", in as few words as keep it apart from its neighbours: descriptions are in every conversation. Two requests in `evals/ask/`, one of which must not lead to it, with the outcome written before a run.
 - **The menu** of Claude Code lists only `xnm-glob` and the commands: every other skill has `user-invocable: false` in `src/skills/`. A command is a short way in by task, ends with one next step, and stands in `docs/quick-guide.md`.
-- **Versions** only with `tools/set_version.py`, when the author asks for a release. A push publishes nothing.
+- **Versions** only with `tools/set_version.py`, when the author asks for a release. A push publishes nothing. Claude Code brings installed users a new copy only when the number changes, so what is on `main` after a release waits for the next one.
 - Work goes on branches with small commits; no force-push. All content is in English, apart from guidance and test material for a language and lines that start with `**Vietnamese:**`.
 
 ---

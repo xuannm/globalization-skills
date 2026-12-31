@@ -247,8 +247,9 @@ def build():
     manifest = json.loads((SRC / "plugin.json").read_text(encoding="utf-8"))
     manifest["version"] = VERSION
     (DIST / "plugin.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    # manifest for Claude: no version, so that every commit reaches installed users
+    # manifest for Claude: with the version, which Claude Code shows and by which it finds an update
     claude = json.loads((SRC / "claude-plugin.json").read_text(encoding="utf-8"))
+    claude = {"name": claude.pop("name"), "version": VERSION, **claude}
     (DIST / ".claude-plugin").mkdir()
     (DIST / ".claude-plugin" / "plugin.json").write_text(json.dumps(claude, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     shutil.copy(SRC / "icon.png", DIST / ".claude-plugin" / "icon.png")     # the picture of the listing in Claude's directory

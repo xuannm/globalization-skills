@@ -13,7 +13,7 @@
 
 `python tools/run_checks.py` runs all but the last two. No model is asked and no account is needed; only "Kept out" needs a secret. A check whose script is not here reads "not applicable"; that is no pass.
 
-A push publishes nothing. The archives of a run are kept as its artifact. A release is made by hand: `tools/set_version.py`, then the workflow "Packages" with the box `release`, and only when all checks of that commit passed.
+A push publishes nothing. The archives of a run are kept as its artifact. A release is made by hand: `tools/set_version.py` on a branch, and once its checks passed, `main` (from there the new number reaches people who installed the plugin in Claude Code), then the workflow "Packages" with the box `release`, and only when all checks of that commit passed.
 
 ## Texts that stay out
 The job `kept-out` looks for texts the author does not want here. The list is the repository secret `KEPT_OUT`, one text a line, and is written nowhere else: do not put an entry in a file, a commit message, an issue or a pull request. The log can be read by everybody, so it says only that something was found.

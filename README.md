@@ -117,6 +117,13 @@ Download `xnm-globalization-claude.zip` from the [latest release](https://github
 | Codex | `codex plugin marketplace upgrade globalization-skills` |
 | Installed from a file | Download the new file and upload it again |
 
+**To get new releases by themselves,** turn this on once:
+
+- **Claude app:** **Customize** → **Plugins** → menu of the marketplace → **Sync automatically**.
+- **Claude Code:** type `/plugin`, open **Marketplaces**, choose `globalization-skills` and turn on auto-update. It is off until you do. A new release is then fetched after you start a session; `/reload-plugins` loads it at once.
+
+**Which version do I have?** In Claude Code, run `claude plugin list` in your terminal and compare with the [latest release](https://github.com/xuannm/globalization-skills/releases/latest).
+
 ## Start here
 
 You need to remember one name: **`xnm-glob`**. Call it, say what you need, and attach your material.

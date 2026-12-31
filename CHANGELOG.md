@@ -2,7 +2,7 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
-## Not released yet
+## 1.6.0 (2026-12-31)
 
 You pick how carefully a job is done, with one click, and see what each level checks and leaves out.
 
@@ -27,6 +27,7 @@ You pick how carefully a job is done, with one click, and see what each level ch
 - **No risk counted twice:** `release_decision.py` goes by the severity of the reviewer. A scored table could turn a Minor into a STOP. Where the model counts a fault as more, a person now settles it (DECIDE).
 - **Nobody signs by accident:** a decision file given back with `--accepted` turned open DECIDEs into ACCEPTED, because empty cells were written as an apostrophe. Corrected, also for files that already hold them. Look again at every ACCEPTED of a second round made with 1.5.0 or before.
 - **`Priority`** in the release decision, P1 to P4: the order of repair, from severity and product risk together.
+- **Version in Claude:** the plugin now carries the number of its release, so Claude Code shows which one you have. There, an installed copy changes with the next release and no longer with every change in between. The README says how to get new releases by themselves.
 
 ## 1.5.0 (2026-12-30)
 
