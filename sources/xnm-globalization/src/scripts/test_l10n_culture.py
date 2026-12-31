@@ -94,6 +94,21 @@ case("a person may take out what could harm without waiting for proof, with a no
 case("the same row without harm needs a reason", has(de("STOP", out_, S(**OPEN)), "reason 1 to 4"))
 M = dict(V, Reason="3", Group="first buyers, 25 to 45")
 case("a finding about some people is not spread over the market in silence", has(de("LOOK", D(Reason="3", **V), S(**FACT)), "changes it for all of BR") and not has(de("LOOK", D(**M), S(**FACT)), "changes it for all") and not has(de("LOOK", D(Reason="3", **V), S(Group="BR", **FACT)), "changes it for all"))
+def grp(asked, meant, *more, **k):
+    d, c = dict(D(**M), Group=meant, **k), [S(Group=asked, **FACT)] + list(more)
+    return "STOP" if has(de("STOP", d, *c), "evidence speaks of") else "LOOK" if has(de("LOOK", d, *c), "evidence speaks of") or has(de("LOOK", d, *c), "changes it for all") else ""
+
+
+A = "first buyers, 25 to 45"
+case("the same people in other order or spelling are the same, and so is a part of the ages", [grp(A, x) for x in (A, "25-45, First buyers", "first buyers, 30 to 40")] == [""] * 3)
+case("ages that do not touch are other people", grp(A, "first buyers, 60 to 75") == "STOP")
+case("ages that reach further, and other words, are for a person to look at", [grp(A, x) for x in ("first buyers, 25 to 60", "sellers", "first buyers in Recife, 25 to 45", "first buyers", "sellers, 60 to 75")] == ["LOOK"] * 5)
+case("a group with a statement of its own is another one, until that is cited", grp(A, "sellers", S(ID="C2", Group="sellers", **FACT)) == "STOP" and grp(A, "sellers", S(ID="C2", Group="sellers", **FACT), Evidence="C1, C2") == "")
+case("a statement about the group that cannot carry the reason does not help", grp(A, "sellers", S(ID="C2", Group="sellers"), Evidence="C1, C2") == "STOP")
+case("a part of a group that has a row of its own is looked at only", grp("buyers", "first buyers", S(ID="C2", Group="first buyers", **FACT)) == "LOOK" and grp("first buyers", "buyers", S(ID="C2", Group="buyers", **FACT)) == "STOP")
+case("a group of the same name in another market or a stereotype does not count", grp(A, "sellers", S(ID="C2", Group="sellers", Market="PT", **FACT)) == "LOOK" and grp(A, "sellers", S(ID="C2", Group="sellers", Kind="STEREOTYPE")) == "LOOK")
+case("evidence about the whole market is quiet, and everybody written out is no group", grp("BR", "sellers") == "" and grp(A, "everyone") == "LOOK" and grp(A, "BR") == "LOOK")
+case("a test with other people is allowed", not has(de("STOP", D(Group="sellers")), "evidence speaks of"))
 case("a need is not yet a solution: a new part is tried first", has(de("LOOK", D(**M), S(**FACT)), "shows the need") and not has(de("LOOK", D(**dict(M, Test="5 buyers, old and new")), S(**FACT)), "shows the need") and not has(de("LOOK", D(**dict(M, Step="3")), S(**FACT)), "shows the need"))
 case("another flow needs more than a habit", has(de("STOP", dict(D(Reason="4", **V), Step="5")), "step 5"))
 case("a repair for everybody may rest on one market, with a note", not de("STOP", dict(D(**M), Market="*"), S(**FACT)) and has(de("LOOK", dict(D(**M), Market="*"), S(**FACT)), "goes to everybody") and not has(de("LOOK", dict(D(**M), Market="*"), S(**FACT)), "said of") and not any(at == "*" for _, at, _ in lc.decisions([dict(D(**M), Market="*")], [S(**FACT)])))

@@ -57,7 +57,7 @@ Triggered when the user provides an existing translation with its source and wan
 Triggered by findings for two languages or more, or by "this string is wrong everywhere".
 1. `python scripts/l10n_causes.py findings.csv --strings strings.csv --out causes.csv` (or `review.csv --candidates candidates.csv`) lists the texts, most languages first.
 2. For each: read the source without the translations and decide with references/shared-causes.md: source, pieces, context, one ID for two uses, term, space, format, example of one country, or no shared cause.
-3. Report one cause with the languages it touches, the place where it is repaired once, and its owner. Do not repair ten translations. Until the owner has answered, the text is `HOLD` in every language.
+3. A shared cause that the source, context or design shows: report it once, with the languages it touches, the place where it is repaired once, and its owner. Do not repair ten translations. Not shown: say so, and each finding stays with its language. Until the owner has answered, the text is `HOLD` in every language.
 4. After the repair all languages are checked again, also those without a finding.
 
 The script counts. It proves no cause: drafts of one model share their mistakes.

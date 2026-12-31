@@ -3104,7 +3104,7 @@ Agree before the first session, for each text, what has to be in the answer. Aft
 | Kind | Sign | Goes to |
 |---|---|---|
 | `translation` | the source is clear, this language is not | translator, with the words of the reader |
-| `source` | readers of two languages stumble over the same thing | the source text and its owner, see references/shared-causes.md; surveys found more problems of the source this way than one expects [C] |
+| `source` | the source, read alone, has the fault: two readings, something missing. The same stumble in two languages is a reason to look there, no proof; not shown, the kind is `none` and only the tested language is held | the source text and its owner, see references/shared-causes.md; surveys found more problems of the source this way than one expects [C] |
 | `term` | the word is known with another meaning, or unknown | glossary |
 | `layout` | not seen, cut, wrong order of reading | design |
 | `market` | understood, but the thing does not exist there or is done otherwise | xnm-market-culture, product |

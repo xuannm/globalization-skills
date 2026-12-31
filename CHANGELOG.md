@@ -2,6 +2,11 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
+## Not released yet
+
+- **The same misreading in two languages is a sign, no proof:** `xnm-reader-test` called it a fault of the source until shown otherwise, against `shared-causes.md`. Now it is `source` only when the source itself shows the fault, so other languages are no longer held on a suspicion. The same wording corrected in `xnm-translation-qa`, `xnm-functional-qa` and `lessons.md`.
+- **For whom a change is, against whom was asked:** the check of `market-design.csv` compares `Group` with the group of the evidence. It stops when they are surely other people (ages that do not touch, or a group with a statement of its own that is not cited); any other difference in words is shown for a person to decide. "Everyone" or the name of the market under `Group` no longer passes as a group.
+
 ## 1.7.0 (2026-12-31)
 
 Find out how a market thinks before a design is changed for it, and write slogans anew instead of translating them. The README has pictures of its own, and the plugin a full page inside. Same skills, same names; tables of earlier versions still work.
