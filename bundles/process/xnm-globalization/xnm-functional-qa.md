@@ -172,7 +172,7 @@ Each status column takes only the values in its list.
 | `Target_Status` | `DRAFT`, `CHECKED`, `AI_CHECKED`, `BLOCKED`, `PENDING_REVIEW`, `APPROVED`, `STALE` | xnm-translation, xnm-release-readiness; xnm-reader-test only lowers it |
 | `Sync` | `IN_SYNC`, `PENDING_SYNC` | xnm-change-detection |
 | `Fit_Evidence` | `REAL`, `DRAFT`, `PSEUDO` | xnm-visual-qa |
-| `Term_Status` | `DRAFT`, `AI_CHECKED`, `APPROVED`, `CONFLICT` | xnm-terminology-manager |
+| `Term_Status` | `DRAFT`, `AI_CHECKED`, `APPROVED`, `CONFLICT`, `DEPRECATED` | xnm-terminology-manager |
 
 Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKED`, `STALE`, `NOT_CHECKED` (recorded as `DRAFT`), `PENDING_REVIEW`, `CHECKED`, `AI_CHECKED`, `APPROVED`.
 
@@ -454,8 +454,8 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **Exceptions**: `Key, Type, Detail, Evidence_A, Evidence_B, Owner, Question`
 
 ## Terminology and benchmark
-- **Terms**: `Concept_ID, Locale, Market, Channel, Role, Term_Source, Term_Target, Short, Spoken, Pronunciation, Forbidden_Target, Do_Not_Translate, Case, Source, Confidence, Term_Status, Note`
-  - `Term_Target` holds the accepted translations separated by `|`, the main one first. `scripts/qa_check.py` reads `Term_Source`, `Term_Target`, `Forbidden_Target`, and applies a row only where its `Role`, `Channel` and `Locale` are empty or match the string. Give one concept several rows when its translation depends on the role: "Open" as `button` and "Open" as `state` are two rows. For French, the script accepts the common plural and feminine forms of each word by itself, so only the base form is needed; an irregular form still has to be added after a `|`.
+- **Terms**: `Concept_ID, Locale, Market, Channel, Role, Term_Source, Term_Target, Short, Spoken, Pronunciation, Forbidden_Target, Do_Not_Translate, Case, Source, Confidence, Term_Status, Note, Binding, Context, Definition`
+  - `Term_Target` holds the accepted translations separated by `|`, the main one first. `scripts/qa_check.py` reads `Term_Source`, `Term_Target`, `Forbidden_Target`, and applies a row only where its `Role`, `Channel`, `Market` and `Locale` are empty or match the string. It fails a text only for an `APPROVED` row (or one without status) whose `Context` is empty or shares a word with the screen, feature, object or meaning of the text, and whose `Binding` is not `preferred`; the rest is a WARN. `Binding`: `mandatory, preferred, contextual, exception`; empty is `mandatory`. Give one concept several rows when its translation depends on the role: "Open" as `button` and "Open" as `state` are two rows. Only the base form is needed: common endings in French and the plural in English are accepted, other forms are a WARN; an irregular form is added after a `|`.
 - **Conflicts**: `Concept_ID, Locale, Term_A, Source_A, Term_B, Source_B, Impact_Keys, Question`
 - **MissingTerms**: `Concept_ID, Term_Source, Locale, Keys, Note`
 - **Benchmark**: `Concept_ID, Term_Source, Locale, Brand, Term_Brand, Channel, Source_URL, Accessed`

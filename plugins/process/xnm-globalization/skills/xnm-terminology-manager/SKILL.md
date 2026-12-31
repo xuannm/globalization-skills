@@ -8,8 +8,9 @@ user-invocable: false
 
 ## Concepts and terms
 
-- Say how binding a term is, in the column `Binding`: `mandatory`; `preferred` (a better wording may win, the reviewer says why); `contextual` (binds only where its context fits); `exception` (replaces the rule at its place). Whether it is decided at all is `Status`: PROPOSED, APPROVED, DEPRECATED. A script checks only what is approved, binding and at its place; whether the approved word is the wrong one here is read by a reviewer, who reports it as a fault of the term, not of the translator.
-- Create one ConceptBase with definition, exclusions, owner, source and revision.
+- Start from the thing, not from the word: one ConceptBase with definition, exclusions, owner, source and revision. One word for two things is two concepts; two words for one thing is one concept with one preferred word.
+- **Before deciding** whether it is one concept or two, what to do with another word, how hard a term binds, a conflict, a list taken out of texts or a change: that heading of references/term-decisions.md.
+- Say how binding a term is, in the column `Binding`: `mandatory`; `preferred` (a better wording may win, the reviewer says why); `contextual` (binds only where its `Context` fits); `exception` (replaces the rule at its place). Whether it is decided at all is its status. The script fails a text only for what is approved, binding and at its place, and asks about the rest; whether the approved word is the wrong one here is read by a reviewer, who reports it as a fault of the term, not of the translator.
 - Create Terms by concept × locale × market × channel × role with canonical, short, spoken, pronunciation, allowed inflections, forbidden, do-not-translate, case, evidence and approval.
 - Separate the display name, the spoken form and the variants a user may say.
 - Create an exception only where a real difference exists.
@@ -32,7 +33,7 @@ user-invocable: false
 - How many brands use a word says how common it is, not that it fits here: count a brand only when its source shows the same concept, the same role (button, state, title, message) and a comparable channel, and put the count in `Note`.
 - Record `Confidence` as `high` only when 3 or more brands match on concept, role and channel and nothing in the project's own glossary, spec or released product disagrees; `medium` for 1–2 matching brands, or for more brands whose role or channel could not be confirmed; `low` with no source.
 - A `low` row must have a `Note`, and a term chosen from the benchmark alone stays a proposal until the user confirms it.
-- `Term_Target` holds only terms that truly must be translated one fixed way, because the QA script will require it whenever the source contains `Term_EN`; for French the script accepts common plural and feminine forms by itself, so record the base form only; alternative translations and irregular forms go after a `|`.
+- `Term_Target` holds only terms that truly must be translated one fixed way, because the QA script requires an approved one wherever the source contains `Term_Source` and the row applies; record the base form only: the script accepts common endings in French and the plural in English, and asks about other forms; alternative translations and irregular forms go after a `|`.
 
 ## Lessons and locale packs
 
@@ -45,7 +46,7 @@ When `lessons.csv` exists, move its `ACCEPTED` rows into Terms or the locale pac
 ## The team's own glossary
 - Its file stays where it is and stays theirs. Read it with `scripts/project_book.py look`, whatever its columns are called; xnm-project-knowledge writes into it.
 - New texts, a brief or a specification: `scripts/l10n_impact.py candidates <file> --project <file>` counts words that come back and are not in the glossary. It understands nothing: throw out ordinary words, join variants, add definition, part of speech and context, then propose.
-- States: `PROPOSED`, `DRAFT`, `IN_REVIEW`, `APPROVED`, `REJECTED`, `DEPRECATED`. An assistant sets the first three. A word used often, or accepted without a remark, is not approved.
+- States in the team's file: `PROPOSED`, `DRAFT`, `IN_REVIEW`, `APPROVED`, `REJECTED`, `DEPRECATED`. An assistant sets the first three; in `terms.csv` they are `DRAFT`. A word used often, or accepted without a remark, is not approved.
 - Look for: two words for one thing, one word for two things, a translation missing for an active language, a forbidden word that is still used, a term without definition. `scripts/l10n_impact.py agree` finds texts with two translations.
 - An approved term that changes: first show what it touches (`scripts/l10n_impact.py change`), then ask.
 

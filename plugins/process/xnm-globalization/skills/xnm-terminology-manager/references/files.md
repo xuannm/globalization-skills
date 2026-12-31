@@ -8,6 +8,7 @@ Look up the line you need.
 - `references/menu.md`: the list of functions with example prompts. Read when asked how to use this.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: column names of every table. Search it for the table in hand; do not read it whole.
+- `references/term-decisions.md`: one concept or two, relations, other words, how hard a term binds and what the script makes of it, a term that does not fit, inheritance, conflicts, extraction, what a change reaches. Search it for the case in hand.
 - `references/channels.md`: rules by channel (device display, mobile, web, voice) and the checks against real conditions.
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/lessons.md`: the learning loop from errors: collect recurring error patterns in `lessons.csv`, propose rules, wait for the user to accept.

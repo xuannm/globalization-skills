@@ -51,10 +51,13 @@ These strings stay `DRAFT` and do not enter the translation memory.
    - [C], [S] and [L] lines are applied without asking. Where a [J] line decided between two right wordings, note it in `Notes` as `J: <short>`, so that a native speaker reads these first.
    - Keep action, object, negation, condition, urgency, numbers and units. Never drop content to fit the container.
    - Keep every variable, tag and line break count. Apply references/globalization.md for printf and ICU.
-   - Use `Term_Target` for every `Term_Source` in the sentence. Never use `Forbidden_Target`.
+   - Read the texts of a flow in their order before the first one, and once more in the target language at the end: one thing keeps one word, "it" and left-out words still point to the right thing, the form of address stays, a step does not contradict the one before.
+   - Keep what the text does, not only what it says: it asks, warns, offers, promises or orders, and as firmly as the source. "You may want to save" is advice; as an order it is wrong, with every fact right.
+   - Terms: an approved `Term_Target` is used wherever the source means that concept, in the form the sentence needs; the longest term that fits wins; `Forbidden_Target` never. `preferred`, proposed or for another place: use it if it fits. Where the word means something else here, the term does not belong: write what is right, and `TERM: other meaning, ...` in `Notes`.
+   - A doubt goes into `Notes` as the two readings and what would decide, never as a percentage: about the source (step 4 above), a term (its owner), the wording (`J:`).
    - Where `Max_Chars` exists, do not exceed it. If the full meaning cannot fit, give the shortest version that keeps it, over the limit, and record it in `Notes`: the layout or the owner of the limit decides, not another cut ("When a text does not fit", references/workflow.md).
 5. In Python, for each candidate: `target = qa_check.fix_typo(target, locale=...)`, then `issues = qa_check.check_row(context_row, target, terms, locale=...)`, and write `qa_check.fmt(issues)` into the candidate's `QA_Issues` column (empty when clean), because the review step reads it from there. The file is `scripts/qa_check.py`. Do not edit the script. If Python cannot run, record every format check as `NOT_CHECKED`, never as PASS.
-6. A candidate with a FAIL: rewrite until clean and run again, at most twice, without changing the meaning to get past the script.
+6. A candidate with a FAIL: rewrite until clean and run again, at most twice, without changing the meaning to get past the script. A term that fails is never cleared with a wrong form or a wrong meaning: an irregular form of the approved word goes after `|` in Terms, then run again; another meaning keeps the FAIL and becomes a question to the owner of the term.
 7. Assign a random `Cand_ID`, shuffle the row order, and output `candidates.csv` and `blind.csv` (`Key, Target` only; only candidates of Risk 1 and 2 rows). A light batch has no `blind.csv`: guide the user straight to the review step.
 8. Count and report rows per handoff.md, state what the user must do for steps 2 and 3, then stop.
 

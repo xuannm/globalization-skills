@@ -2,6 +2,15 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
+## Not released
+
+- **Terms bind where they fit.** The rule said that only approved, binding terms at their place are enforced; the check of a `terms.csv` failed a text for every term in the file. `qa_check.py` now fails only for those and warns for the rest: proposed, in conflict, `preferred`, another place. `terms.csv` can carry `Binding`, `Context` and `Definition`. **Projects whose terms are marked `DRAFT` or `AI_CHECKED` see warnings where they saw failures;** without a status nothing changes.
+- **The longest term wins:** `order history` is no longer asked for the word for `order` as well. A text with a `Concept_ID` is held to the term of that concept, and one word for two concepts is asked about.
+- **Forms of a word:** plurals in English sources are found, so a banned word no longer passes beside "loans". Changed vowels, bent adjectives, compounds and Arabic or Hebrew words with something written onto them are a warning to confirm instead of a failure.
+- **What a change of terms reaches:** also a term that becomes binding (texts without it) and a new definition (texts whose word stays).
+- **Deciding about terms:** a page for `xnm-terminology-manager`, opened for the case in hand: one concept or two, other words, conflicts, inheritance, taking terms out of texts, changes.
+- **Translating and checking:** what a text does and how firmly, a flow read in its order, what each kind of check cannot see, and how a disagreement of reviewers is settled.
+
 ## 1.7.3 (2026-12-31)
 
 The skills themselves are unchanged. Lectures explain every one of them, the README starts with how to call the library, and licences of data from others are named.

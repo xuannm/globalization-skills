@@ -55,10 +55,13 @@ These strings stay `DRAFT` and do not enter the translation memory.
    - [C], [S] and [L] lines are applied without asking. Where a [J] line decided between two right wordings, note it in `Notes` as `J: <short>`, so that a native speaker reads these first.
    - Keep action, object, negation, condition, urgency, numbers and units. Never drop content to fit the container.
    - Keep every variable, tag and line break count. Apply references/globalization.md for printf and ICU.
-   - Use `Term_Target` for every `Term_Source` in the sentence. Never use `Forbidden_Target`.
+   - Read the texts of a flow in their order before the first one, and once more in the target language at the end: one thing keeps one word, "it" and left-out words still point to the right thing, the form of address stays, a step does not contradict the one before.
+   - Keep what the text does, not only what it says: it asks, warns, offers, promises or orders, and as firmly as the source. "You may want to save" is advice; as an order it is wrong, with every fact right.
+   - Terms: an approved `Term_Target` is used wherever the source means that concept, in the form the sentence needs; the longest term that fits wins; `Forbidden_Target` never. `preferred`, proposed or for another place: use it if it fits. Where the word means something else here, the term does not belong: write what is right, and `TERM: other meaning, ...` in `Notes`.
+   - A doubt goes into `Notes` as the two readings and what would decide, never as a percentage: about the source (step 4 above), a term (its owner), the wording (`J:`).
    - Where `Max_Chars` exists, do not exceed it. If the full meaning cannot fit, give the shortest version that keeps it, over the limit, and record it in `Notes`: the layout or the owner of the limit decides, not another cut ("When a text does not fit", references/workflow.md).
 5. In Python, for each candidate: `target = qa_check.fix_typo(target, locale=...)`, then `issues = qa_check.check_row(context_row, target, terms, locale=...)`, and write `qa_check.fmt(issues)` into the candidate's `QA_Issues` column (empty when clean), because the review step reads it from there. The file is `scripts/qa_check.py`. Do not edit the script. If Python cannot run, record every format check as `NOT_CHECKED`, never as PASS.
-6. A candidate with a FAIL: rewrite until clean and run again, at most twice, without changing the meaning to get past the script.
+6. A candidate with a FAIL: rewrite until clean and run again, at most twice, without changing the meaning to get past the script. A term that fails is never cleared with a wrong form or a wrong meaning: an irregular form of the approved word goes after `|` in Terms, then run again; another meaning keeps the FAIL and becomes a question to the owner of the term.
 7. Assign a random `Cand_ID`, shuffle the row order, and output `candidates.csv` and `blind.csv` (`Key, Target` only; only candidates of Risk 1 and 2 rows). A light batch has no `blind.csv`: guide the user straight to the review step.
 8. Count and report rows per handoff.md, state what the user must do for steps 2 and 3, then stop.
 
@@ -285,7 +288,7 @@ Each status column takes only the values in its list.
 | `Target_Status` | `DRAFT`, `CHECKED`, `AI_CHECKED`, `BLOCKED`, `PENDING_REVIEW`, `APPROVED`, `STALE` | xnm-translation, xnm-release-readiness; xnm-reader-test only lowers it |
 | `Sync` | `IN_SYNC`, `PENDING_SYNC` | xnm-change-detection |
 | `Fit_Evidence` | `REAL`, `DRAFT`, `PSEUDO` | xnm-visual-qa |
-| `Term_Status` | `DRAFT`, `AI_CHECKED`, `APPROVED`, `CONFLICT` | xnm-terminology-manager |
+| `Term_Status` | `DRAFT`, `AI_CHECKED`, `APPROVED`, `CONFLICT`, `DEPRECATED` | xnm-terminology-manager |
 
 Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKED`, `STALE`, `NOT_CHECKED` (recorded as `DRAFT`), `PENDING_REVIEW`, `CHECKED`, `AI_CHECKED`, `APPROVED`.
 
@@ -3575,9 +3578,32 @@ A text is not `AI_CHECKED` with: an open Critical or Major, a broken variable, s
 A locked term that contradicts what the text means here: neither is forced. Both go to the owner of the term.
 
 ## Element by element
-Who acts · action · object · condition · trigger · time and duration · negation · must, may, must not · amount · unit · direction · state · urgency · consequence · way out.
+Who acts · action · object · condition · trigger · time and duration · negation · must, may, must not · amount · unit · direction · state · urgency · consequence · way out · what the text does (asks, warns, advises, offers, promises, orders) and how firmly.
 
 "Do not switch it off until the light goes out": a ban, on switching off, that ends with the light. A smooth sentence that says "switch it off when the light goes out" has lost the ban. Another order or grammar in the target language is fine when all of them are still there.
+
+## What each check cannot see
+| Check | Blind for |
+|---|---|
+| Script | meaning; a right word in the wrong place |
+| Back translation | tone, politeness, the wrong word of the field; a word-for-word translation comes back perfect. A difference in it is a reason to look, never a fault by itself |
+| The same model again, also in its own session | what it misunderstood the first time; it tends to like its own wording |
+| Another model | what both learned wrong, what the source leaves open |
+| Reader of the target language alone | whether the source says the same |
+
+So a check counts for what it can see. An own score, "sure" or agreement raises no status; a text nobody could check for something is `NOT_CHECKED` for that.
+
+## Reviewers disagree
+Not by vote, average or the longer reason. First ask what they disagree **about**:
+| About | Settled by |
+|---|---|
+| what the source means | its owner; the text waits, in every language |
+| what the target words say | somebody at home in the language, or a reader test |
+| which term | the owner of the term |
+| how bad it is | the definitions above; until settled the more severe one holds |
+| which of two right wordings | nobody: the earlier one stays |
+
+Who decides sees both findings with their words and reasons, without names, and is neither of the two. A finding falls only when its reason is refuted, not because the other side is sure. Not settled: `BLOCKED`, with both readings and what each would do to a user.
 
 ## Modes
 | | quick | standard | high |
@@ -3715,8 +3741,8 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **Exceptions**: `Key, Type, Detail, Evidence_A, Evidence_B, Owner, Question`
 
 ## Terminology and benchmark
-- **Terms**: `Concept_ID, Locale, Market, Channel, Role, Term_Source, Term_Target, Short, Spoken, Pronunciation, Forbidden_Target, Do_Not_Translate, Case, Source, Confidence, Term_Status, Note`
-  - `Term_Target` holds the accepted translations separated by `|`, the main one first. `scripts/qa_check.py` reads `Term_Source`, `Term_Target`, `Forbidden_Target`, and applies a row only where its `Role`, `Channel` and `Locale` are empty or match the string. Give one concept several rows when its translation depends on the role: "Open" as `button` and "Open" as `state` are two rows. For French, the script accepts the common plural and feminine forms of each word by itself, so only the base form is needed; an irregular form still has to be added after a `|`.
+- **Terms**: `Concept_ID, Locale, Market, Channel, Role, Term_Source, Term_Target, Short, Spoken, Pronunciation, Forbidden_Target, Do_Not_Translate, Case, Source, Confidence, Term_Status, Note, Binding, Context, Definition`
+  - `Term_Target` holds the accepted translations separated by `|`, the main one first. `scripts/qa_check.py` reads `Term_Source`, `Term_Target`, `Forbidden_Target`, and applies a row only where its `Role`, `Channel`, `Market` and `Locale` are empty or match the string. It fails a text only for an `APPROVED` row (or one without status) whose `Context` is empty or shares a word with the screen, feature, object or meaning of the text, and whose `Binding` is not `preferred`; the rest is a WARN. `Binding`: `mandatory, preferred, contextual, exception`; empty is `mandatory`. Give one concept several rows when its translation depends on the role: "Open" as `button` and "Open" as `state` are two rows. Only the base form is needed: common endings in French and the plural in English are accepted, other forms are a WARN; an irregular form is added after a `|`.
 - **Conflicts**: `Concept_ID, Locale, Term_A, Source_A, Term_B, Source_B, Impact_Keys, Question`
 - **MissingTerms**: `Concept_ID, Term_Source, Locale, Keys, Note`
 - **Benchmark**: `Concept_ID, Term_Source, Locale, Brand, Term_Brand, Channel, Source_URL, Accessed`

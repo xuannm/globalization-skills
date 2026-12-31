@@ -67,7 +67,7 @@ def knowledge(run, row):
     p, out, unclear = CACHE[run["project"]], [], []
     held, open_, _, _, _ = pb.get(p, "terms", run["locale"], context=where)
     around = set(pb.plain(" ".join([where] + [row.get(k, "") for k in ("Screen_Title", "Beside", "Meaning", "Audience", "Notes")])).split()) - SMALL
-    here = [r for r in held if qa._term_in(r.get("Source", ""), text, "en")]
+    here = [r for r in held if qa._term_in(r.get("Source", ""), text, run["source"])]
     kind = lambda r: pb.plain(r.get("Binding", ""))
     meets = lambda r: bool((set(pb.plain(r.get("Context", "")).split()) - SMALL) & around)
     over = {pb.plain(r["Source"]) for r in here if kind(r) == "exception" and meets(r)}
@@ -77,7 +77,7 @@ def knowledge(run, row):
             fit = {"Holds_here": "no: an approved exception holds at this place"}
         out.append({k: r[k] for k in ("Concept_ID", "Source", "Definition", "Context", "Target", "Alternatives", "Forbidden", "Binding", "Do_Not_Translate", "Locked") if r.get(k)} | fit | {"Status": pb.status(r) or "not stated", "From": "%s, %s" % (r["_file"], r["_at"])})
     for g in open_:
-        if qa._term_in(g[0].get("Source", ""), text, "en"):
+        if qa._term_in(g[0].get("Source", ""), text, run["source"]):
             unclear.append("%s: %s" % (g[0]["Source"], " or ".join(sorted({x.get("Target", "") for x in g}))))
     voice = []
     for kind, a, b in (("voice", "Attribute", "Value"), ("tone", "Situation", "Value"), ("restricted", "Forbidden", "Note"), ("guidelines", "Rule", "Do")):
@@ -150,11 +150,14 @@ def twisted(row):
 
 
 CACHE = {}
-SMALL = set("a an and at by for in is it of on or the this to with app button display label list menu message page part product screen text user view".split())      # say nothing about a field
+SMALL = qa.SMALL
 
 
 def glossary(run, row):
-    return [{"Term_Source": t["Source"], "Term_Target": "|".join(filter(None, [t.get("Target", ""), t.get("Alternatives", "")])), "Forbidden_Target": t.get("Forbidden", "")} for t in knowledge(run, row)["terms"] if (t["Status"] == "APPROVED" or t.get("Locked")) and pb.plain(t.get("Binding", "")) != "preferred" and t.get("Holds_here", "yes") == "yes"]
+    """What the script holds a text to. Of a preferred term only its ban."""
+    soft = lambda t: pb.plain(t.get("Binding", "")) == "preferred"
+    return [{"Term_Source": t["Source"], "Term_Target": "" if soft(t) else "|".join(filter(None, [t.get("Target", ""), t.get("Alternatives", "")])), "Forbidden_Target": t.get("Forbidden", "")} for t in knowledge(run, row)["terms"]
+            if (t["Status"] == "APPROVED" or t.get("Locked")) and not (soft(t) and not t.get("Forbidden")) and t.get("Holds_here", "yes") == "yes"]
 
 
 def script(run, row, target):

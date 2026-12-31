@@ -41,6 +41,6 @@ Each status column takes only the values in its list.
 | `Target_Status` | `DRAFT`, `CHECKED`, `AI_CHECKED`, `BLOCKED`, `PENDING_REVIEW`, `APPROVED`, `STALE` | xnm-translation, xnm-release-readiness; xnm-reader-test only lowers it |
 | `Sync` | `IN_SYNC`, `PENDING_SYNC` | xnm-change-detection |
 | `Fit_Evidence` | `REAL`, `DRAFT`, `PSEUDO` | xnm-visual-qa |
-| `Term_Status` | `DRAFT`, `AI_CHECKED`, `APPROVED`, `CONFLICT` | xnm-terminology-manager |
+| `Term_Status` | `DRAFT`, `AI_CHECKED`, `APPROVED`, `CONFLICT`, `DEPRECATED` | xnm-terminology-manager |
 
 Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKED`, `STALE`, `NOT_CHECKED` (recorded as `DRAFT`), `PENDING_REVIEW`, `CHECKED`, `AI_CHECKED`, `APPROVED`.
