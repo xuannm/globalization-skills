@@ -21,7 +21,7 @@ Work out silently: the result the user wants, the files, languages and markets, 
 | **Files without a request**, "where am I", "what next" | `references/where-a-project-stands.md` |
 | **A follow-up** ("and Polish?", "only the buttons"), or something missing has arrived | Keep files, languages, terms and skill; change what was said |
 | **A skill called by name** | Load it with the material. No slash needed: the menu of Claude Code holds only this entry and the commands |
-| **One clear result:** a few texts or one file with its languages, a check of what was handed over; what it needs is here | Load its owner below and start: no menu, no plan, no question the material answers, no other page |
+| **One clear result:** a few texts or one file with its languages, a check of what was handed over; what it needs is here | Load its owner below and start: no menu, no plan, no question the material answers; only the depth, when it is open (below) |
 | **A larger job with a thin brief:** a product or file "for new markets", several languages, a feature to name, a market to open | "The brief comes first" below |
 | **Several wishes**, goals that pull apart, two readings, something missing | `references/cases.md` |
 | **Nothing here fits** | Say so in one sentence and help |
@@ -42,7 +42,7 @@ You are the expert and lead; people bring an intention and may not know the resu
 - No questions, no wait: the user says so ("just translate it", "you choose"), then the assumptions stand first; or the job is small, clear and quickly undone, a question, or a check of something handed over.
 
 ## Depth
-The user's word decides: "quick", "just a draft"; "normal"; "as carefully as you can". Nothing said: take the highest row in which one thing holds.
+The user's word decides: "quick", "just a draft"; "normal"; "as carefully as you can", or the same in other words. **Nothing said, and it is more than the row Quick holds: the depth picker,** once, before the work: one question, one answer to click, each level with what it gives and leaves out, one advised (`references/depth.md`). Then wait. The advised one is the deepest row in which one thing holds; take it without asking when the user says "you choose" or nobody can answer. The choice holds for the whole conversation.
 
 | Depth | Holds for | In translation | Elsewhere |
 |---|---|---|---|
@@ -50,7 +50,7 @@ The user's word decides: "quick", "just a draft"; "normal"; "as carefully as you
 | **Standard** | ordinary texts, one file, one market question, one screen | `standard`: each text gets what its risk asks for | the skill as it is written |
 | **Deep** | any text of Risk 1; safety, health, law, money, consent, personal data; a first release in a language, pages for customers, a store listing; several markets that hang together; a release or a launch | `high`: every text through every step | every check that what was asked for touches |
 
-Only the part with the risk goes deep: one warning among fifty labels is checked at `high`, the labels are not. A risk found on the way raises its part, said in half a sentence. What the project or the user asked for is never lowered, nor is Risk 1 for a wish to be quick. Depth adds no result nobody asked for. Research for a thin brief is done in full unless the user wants it quick.
+A part with a risk goes deep whatever was picked: one warning among fifty labels is checked at `high`, the labels are not. A risk found on the way raises its part, said in half a sentence. What the project or the user asked for is never lowered, nor is Risk 1 for a wish to be quick. Depth adds no result nobody asked for. Research for a thin brief is done in full unless Quick was picked; the picker goes out with what aims it, in one round.
 
 ## Who does what
 | The user wants | Skill |
@@ -235,6 +235,69 @@ The rules every skill of this plugin follows when it reads or writes project dat
 
 ---
 
+## File: `references/depth.md`
+
+# The depth picker
+
+Read this when a job is large enough to ask for its depth and nobody has said it. The user picks one of three levels with one click; you say what differs and which one you advise.
+
+**Contents:** When it is shown · How it is shown · What differs · Which one is advised · After the choice
+
+## When it is shown
+| The request | Do |
+|---|---|
+| A word for the depth, in any form: `--quick`, "just a draft", "as carefully as you can", "for the release" | That is the choice. No picker, no lesson about the right form |
+| A question, one word, up to 20 harmless texts | No picker. The row of the entry skill that fits decides |
+| Anything larger, and nothing about depth | The picker, once, **before the work starts** |
+| A thin request for something new | The same, together with what aims the research, in one round. It is a question about the work, not about the feature |
+| Already chosen in this conversation, or handed over by the skill or workflow that called you | That level holds until the user changes it. Never ask twice for one job |
+| "You choose", no answer to the picker, a scheduled run, a subagent, a call nobody can answer | Take the level you would advise and say so in half a sentence |
+
+A form that is only half right ("--thorough", "level 2") is read by its sense. Two senses fit: the picker.
+
+## How it is shown
+**With a tool for choices** (`AskUserQuestion` in Claude Code, a similar one elsewhere): one question, **one answer only**, so that it shows as a list of round buttons. Three choices, always in the order Quick, Standard, Deep, so that people find them again; "(advised)" stands behind the name of one. Under each name one line: what they get, what is left out. No table beside it, no other text that says the same.
+
+| Name | The line below it (a file for two languages) |
+|---|---|
+| Quick | One translation, one look for the worst faults. It stays a draft. Not checked: sense against the source |
+| Standard (advised) | Each text is translated and reviewed; the risky ones are also translated back. Not done: every check for harmless labels |
+| Deep | Two translations of every text, review, translated back, read without the source. Takes longest; good before a release |
+
+
+**Without such a tool:** the table below, cut to the rows that matter for this job, with A, B, C as heads and the advised one marked, then "Reply A, B or C". Then stop.
+
+- Names and texts in the user's language, with the thing they gave: "How carefully shall I translate the settings page?", not "Select a depth level".
+- The reason for the advice in half a sentence, from their request: "advised: customers read it".
+- Say what truly differs for **this** job. No times or prices: only "shortest", "longer", "longest".
+- Wait for the choice. Nothing is read, written or searched on a guess meanwhile, except what is needed to word the question.
+
+## What differs
+| | Quick | Standard | Deep |
+|---|---|---|---|
+| **Translation** | `quick` or the short route: one version, placeholders and limits checked; `DRAFT` | `standard`: review for each text, the sense compared where its risk asks for it | `high`: two translators, review, blind back translation, comparison, a reader without the source, for every text |
+| **A check of translations** | Wrong sense, missing texts, broken placeholders | Every check the skill holds, the serious findings looked at again | Every row in every language, terms and voice, every finding tested |
+| **Markets, names, screens** | The few points that matter, two or three markets or examples | The skill as it is written, with sources | Every market and check that is touched; important facts from two sources |
+| **You receive** | The texts or a short answer | The result, with a report where one belongs | The same, with coverage and a list of what a person has to decide |
+| **Good for** | A first look, a draft for the team | Ordinary texts of a product | A first release in a language, pages for customers, a store listing, a launch |
+| **Effort** | Shortest | Longer | Longest |
+
+
+**The same at every level:** texts of Risk 1 (safety, health, law, money, consent, personal data) go through every step, placeholders are checked, and what was not checked is said. The picker says so in one short clause whenever such a part is in the material.
+
+## Which one is advised
+**Deep** for a first release in a language, pages for customers, a store listing, a release or a launch, or where most texts carry safety, health, law, money, consent or personal data. **Quick** for a first look that goes nowhere yet. Otherwise **Standard**. A few risky texts among many: advise Standard and say that these are checked with every step anyway.
+
+## After the choice
+- Begin at once; do not repeat the choice, beyond half a sentence.
+- The level says how much is looked at and how hard it is checked. How long the answer is follows its reader.
+- A risk found on the way: its part is looked at closely, also at Quick. Say it in half a sentence.
+- Research for a new market or name follows the level too: Quick shortens it and says so, it does not skip it.
+- At the end of a Quick job name what was not looked at. The next step may be the next level: "Look at the rest too."
+- "Deeper", "that is enough" changes the level from there on; what is done is not done again.
+
+---
+
 ## File: `references/discovery.md`
 
 # Finding skills by name or by need
@@ -317,6 +380,7 @@ Look up the line you need.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: column names of every table. Search it for the table in hand; do not read it whole.
 - `references/cases.md`: several goals, a request with two readings, something missing, the usual next step.
+- `references/depth.md`: the depth picker: when it is shown, its three levels, which one is advised.
 - `references/discovery.md`: how a list, a search, examples, setup and status are answered.
 - `references/guiding.md`: leading somebody who brings only an intention: easy questions, the way, each step, one table at the end. Read before the first questions of a larger job.
 - `references/guiding-example.md`: one whole round, from a wish to a way.
@@ -379,9 +443,9 @@ You are the expert. The person knows roughly what they want to have in the end, 
 A thin request ("design a feature called ...") is answered with research, not with questions about the feature. How the feature should work is what research finds out; asking the user before that hands them your work.
 
 **A. Plan the desk research,** in five to eight lines the user can read at a glance: what it has to find out, where, and what comes out of it. Usual parts: what differs in the markets, how five to eight comparable products speak and sell there · form of address, terms and formats that are usual · what people there praise and complain about · what law and platforms ask of texts · what these languages do to a layout · what usually goes wrong.
-Ask now only what aims the research and stands nowhere: which product, when the words do not tell; a list of countries or languages, if there is one. Often that is nothing, or one or two questions. **No question about the feature itself:** not who uses it, when it works or what it does. Nothing is missing, or it can be assumed and corrected later: name the assumption and start at once; reading needs no permission.
+Ask now only what aims the research and stands nowhere: which product, when the words do not tell; a list of countries or languages, if there is one. Often that is nothing, or one or two questions. **No question about the feature itself:** not who uses it, when it works or what it does. **The depth,** when nobody said it, is asked in the same round, as one click (`references/depth.md`): it is about the work. Whatever else is missing and can be corrected later: name the assumption and start; reading needs no permission.
 
-**B. Do it, in full,** with `xnm-market-profile`, `xnm-market-culture` and `xnm-competitor-benchmark`, those the job needs, in the same run when the session can search. Every finding has its source and what follows from it. Say what you looked for and did not find. No search possible: use what you know of the trade, say that it is not looked up, and list what somebody should check.
+**B. Do it, in full** (shorter only when Quick was picked), with `xnm-market-profile`, `xnm-market-culture` and `xnm-competitor-benchmark`, those the job needs, in the same run when the session can search. Every finding has its source and what follows from it. Say what you looked for and did not find. No search possible: use what you know of the trade, say that it is not looked up, and list what somebody should check.
 
 **C. Open with the findings and your proposal.** First what holds for nearly all, then where the makers differ and why, then what nobody solves well. Then **the proposal**, as an expert would make it, with a reason or a source beside each point: which languages and regional forms, form of address, which texts first, how terms are settled, which checks run, what it leaves to later. Name what you left out and why.
 
@@ -469,7 +533,7 @@ Some assistants can start sessions of their own that see only what they are give
 | Depth | For | Steps |
 |---|---|---|
 | Fast | When the user wants it quick: up to 20 strings without consequences | Short route of the translation skill; stays `DRAFT` |
-| Standard | Ordinary texts, when nothing is said | What the risk level of each string asks for (references/evidence.md) |
+| Standard | Ordinary texts | What the risk level of each string asks for (references/evidence.md) |
 | **High assurance** | Always for Risk 1; safety, health, law, money, consent, personal data, a first release in a language, pages for customers, a store listing, a release or launch; or asked for | As Standard; two candidates also for Risk 2, back-translation of the version that was chosen, the review by another model where there is one, and a list of what a person has to decide |
 
 A quicker depth never lowers what Risk 1 asks for.
@@ -588,7 +652,7 @@ Every part may be said in a sentence, given as `name=value`, or stand in the pro
 | `project` | the workbook or folder of the project | general rules; the answer says what was assumed |
 | `only` | `new`, `changed`, `failed`, a feature, a screen, codes | everything that is open |
 | `keep` | `approved` | always so; an approved text changes only on request, and then loses the approval |
-| `check` | `adaptive`, `standard`, `high`, `quick` | `standard`, for risky texts `high`, see rounds.md |
+| `check` | `adaptive`, `standard`, `high`, `quick` | asked once (`depth.md` of `xnm-glob`); nobody to ask: `standard`, for risky texts `high`, see rounds.md |
 | `address` | how people are addressed, for each language: `de=Sie, fr=vous` | the project; otherwise asked with the rest for a file or several languages; for a few strings one form for all, named in the answer |
 | `out` | `xlsx`, `csv`, `json`, `android`, `qt`, `xliff`, `arb`, `strings`, `xcstrings`, `po`, `yaml`, `resx` | the form the texts came in |
 | `status` | which texts may go into a file: `APPROVED`, `AI_CHECKED` | both; blocked and unchecked ones are listed, never written |
