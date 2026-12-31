@@ -2,6 +2,16 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
+## Not released yet
+
+You pick how carefully a job is done, with one click, and see what each level checks and leaves out.
+
+- **Depth to click:** a job of a screen, a file or more that says nothing about depth gets one question with three choices, quick, standard and deep. Each says what you get and what is left out, and one is advised. Any wording counts as an answer ("just have a look", `--deep`), also a misspelt one. Up to 20 harmless texts start at once. You are asked once in a conversation; "you choose" leaves it to the assistant. Where the app has no choices to click, a letter is enough.
+- **Texts of high risk get every step at each level:** safety, health, law, money, consent and personal data.
+- **Localization QA and functional QA apart:** a fault gets an owner only when its cause is shown; severity and product risk are two judgements.
+- **Missing context:** a text waits only when the context would change its translation.
+- **Results as pages:** an HTML report for people, a workbook with a dashboard for the texts.
+
 ## 1.5.0 (2026-12-30)
 
 The library reads less for the same work, and chooses how carefully by the size and the risk of the texts.
