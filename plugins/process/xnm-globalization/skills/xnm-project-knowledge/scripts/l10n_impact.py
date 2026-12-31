@@ -16,7 +16,7 @@ import project_book as pb
 import qa_check as qa
 
 OUT = ("Priority", "Kind", "Changed", "Field", "Before", "After", "Key", "Locale", "Screen", "Present_Text", "Present_Status", "Action", "Check_Again", "Approval")
-FIELDS = {"terms": ("Target", "Alternatives", "Forbidden", "Do_Not_Translate", "Definition", "Status", "Locked"), "voice": ("Value",), "tone": ("Value", "Do", "Dont"), "guidelines": ("Do", "Dont"), "restricted": ("Target",), "locales": ("Value", "Formality", "Direction", "Enabled"), "markets": ("Value", "Enabled"), "constraints": ("Value", "Max_Chars"), "domain": ("Definition",), "content": ("Text",)}
+FIELDS = {"terms": ("Target", "Alternatives", "Forbidden", "Do_Not_Translate", "Definition", "Binding", "Status", "Locked"), "voice": ("Value",), "tone": ("Value", "Do", "Dont"), "guidelines": ("Do", "Dont"), "restricted": ("Target",), "locales": ("Value", "Formality", "Direction", "Enabled"), "markets": ("Value", "Enabled"), "constraints": ("Value", "Max_Chars"), "domain": ("Definition",), "content": ("Text",)}
 NAME = {"terms": ("Source", "Context", "Locale", "Domain"), "voice": ("Attribute", "Locale"), "tone": ("Situation", "Locale"), "guidelines": ("Rule", "Locale"), "restricted": ("Forbidden", "Locale"), "locales": ("Locale", "Rule"), "markets": ("Market", "Rule", "Locale"), "constraints": ("Rule", "Screen", "Component", "Locale"), "domain": ("Name", "Context"), "content": ("String_ID", "Locale")}
 
 
@@ -54,6 +54,10 @@ def reach(kind, row, strings):
     return list(strings)
 
 
+def binds(row):
+    return (pb.status(row) == "APPROVED" or pb.yes(row.get("Locked", ""))) and pb.plain(row.get("Binding", "")) != "preferred"
+
+
 DO = {"terms": ("translate the term again, then check", "meaning, terms, length, fit"), "voice": ("read again for the voice", "style"), "tone": ("read again for the tone", "style"), "guidelines": ("read again for the rule", "style"), "restricted": ("replace the word", "terms, style"),
       "locales": ("check form of address, formats and direction", "language, script, fit"), "markets": ("check content for this market", "content"), "constraints": ("check length", "length, fit"), "domain": ("check the meaning", "meaning"), "content": ("check against the approved text", "meaning, style")}
 
@@ -69,8 +73,11 @@ def change(old, new, strings, done):
         diff = [f for f in FIELDS[kind] if (a or {}).get(f, "") != (b or {}).get(f, "")]
         if a and b and not diff:
             continue
-        if kind == "terms" and a and b and set(diff) <= {"Status", "Locked"} and pb.status(b) != "DEPRECATED":
-            continue
+        firmer = False
+        if kind == "terms" and a and b and set(diff) <= {"Status", "Locked", "Binding"} and pb.status(b) != "DEPRECATED":
+            if binds(a) or not binds(b):
+                continue
+            firmer = True                                                  # the word is the same, but from now on it has to stand there
         keys = set(reach(kind, row, strings))
         for t in done:
             if t["Key"] not in keys or not same_place(row.get("Locale", ""), t["Locale"]):
@@ -79,9 +86,15 @@ def change(old, new, strings, done):
             what, again = DO[kind]
             if kind == "terms":
                 old_word, new_word = (a or {}).get("Target", ""), (b or {}).get("Target", "")
+                if firmer:
+                    if not new_word or any(qa._term_in(w, text, t["Locale"]) for w in [new_word] + b.get("Alternatives", "").split("|")):
+                        continue
+                    what = "the term binds from now on: is this another form or another meaning? If not, put it in"
                 if new_word and qa._term_in(new_word, text, t["Locale"]) and not (old_word and old_word != new_word and qa._term_in(old_word, text, t["Locale"])):
                     what = "holds the new term already: check only"
                 bad = [w.strip() for w in (b or {}).get("Forbidden", "").split("|") if w.strip()]
+                if a and b and "Definition" in diff:
+                    what = "the term means something else now: read the meaning, also where the word stays"
                 if any(qa._term_in(w, text, t["Locale"]) for w in bad):
                     what = "holds a word that is not allowed now: replace it"
             if kind == "restricted" and not qa._term_in(row["Forbidden"], text, t["Locale"]):

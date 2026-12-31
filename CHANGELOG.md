@@ -8,6 +8,12 @@ Versions have three numbers: the last for corrections, the middle for new skills
 - **Slogans and campaign lines** are held against every place they will stand in, against the line beside them, and against what stays in the other language there.
 - **Functional QA:** two more cases for each language, a device set to a language the product does not have and a change of language in the middle of a task. A plan for a team has minutes beside its cases and says what is asked for the day before.
 - **Research in a market:** each outcome is open, days off on both sides are looked at, and the people behind the figures are asked about first.
+- **Terms bind where they fit.** The rule said that only approved, binding terms at their place are enforced; the check of a `terms.csv` failed a text for every term in the file. `qa_check.py` now fails only for those and warns for the rest: proposed, in conflict, `preferred`, another place. `terms.csv` can carry `Binding`, `Context` and `Definition`. **Projects whose terms are marked `DRAFT` or `AI_CHECKED` see warnings where they saw failures;** without a status nothing changes.
+- **The longest term wins:** `order history` is no longer asked for the word for `order` as well. A text with a `Concept_ID` is held to the term of that concept, and one word for two concepts is asked about.
+- **Forms of a word:** plurals in English sources are found, so a banned word no longer passes beside "loans". Changed vowels, bent adjectives, compounds and Arabic or Hebrew words with something written onto them are a warning to confirm instead of a failure.
+- **What a change of terms reaches:** also a term that becomes binding (texts without it) and a new definition (texts whose word stays).
+- **Deciding about terms:** a page for `xnm-terminology-manager`, opened for the case in hand: one concept or two, other words, conflicts, inheritance, taking terms out of texts, changes.
+- **Translating and checking:** what a text does and how firmly, a flow read in its order, what each kind of check cannot see, and how a disagreement of reviewers is settled.
 
 ## 1.7.3 (2026-12-31)
 

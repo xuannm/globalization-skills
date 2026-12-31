@@ -10,8 +10,9 @@
 
 ## Concepts and terms
 
-- Say how binding a term is, in the column `Binding`: `mandatory`; `preferred` (a better wording may win, the reviewer says why); `contextual` (binds only where its context fits); `exception` (replaces the rule at its place). Whether it is decided at all is `Status`: PROPOSED, APPROVED, DEPRECATED. A script checks only what is approved, binding and at its place; whether the approved word is the wrong one here is read by a reviewer, who reports it as a fault of the term, not of the translator.
-- Create one ConceptBase with definition, exclusions, owner, source and revision.
+- Start from the thing, not from the word: one ConceptBase with definition, exclusions, owner, source and revision. One word for two things is two concepts; two words for one thing is one concept with one preferred word.
+- **Before deciding** whether it is one concept or two, what to do with another word, how hard a term binds, a conflict, a list taken out of texts or a change: that heading of references/term-decisions.md.
+- Say how binding a term is, in the column `Binding`: `mandatory`; `preferred` (a better wording may win, the reviewer says why); `contextual` (binds only where its `Context` fits); `exception` (replaces the rule at its place). Whether it is decided at all is its status. The script fails a text only for what is approved, binding and at its place, and asks about the rest; whether the approved word is the wrong one here is read by a reviewer, who reports it as a fault of the term, not of the translator.
 - Create Terms by concept × locale × market × channel × role with canonical, short, spoken, pronunciation, allowed inflections, forbidden, do-not-translate, case, evidence and approval.
 - Separate the display name, the spoken form and the variants a user may say.
 - Create an exception only where a real difference exists.
@@ -34,7 +35,7 @@
 - How many brands use a word says how common it is, not that it fits here: count a brand only when its source shows the same concept, the same role (button, state, title, message) and a comparable channel, and put the count in `Note`.
 - Record `Confidence` as `high` only when 3 or more brands match on concept, role and channel and nothing in the project's own glossary, spec or released product disagrees; `medium` for 1–2 matching brands, or for more brands whose role or channel could not be confirmed; `low` with no source.
 - A `low` row must have a `Note`, and a term chosen from the benchmark alone stays a proposal until the user confirms it.
-- `Term_Target` holds only terms that truly must be translated one fixed way, because the QA script will require it whenever the source contains `Term_EN`; for French the script accepts common plural and feminine forms by itself, so record the base form only; alternative translations and irregular forms go after a `|`.
+- `Term_Target` holds only terms that truly must be translated one fixed way, because the QA script requires an approved one wherever the source contains `Term_Source` and the row applies; record the base form only: the script accepts common endings in French and the plural in English, and asks about other forms; alternative translations and irregular forms go after a `|`.
 
 ## Lessons and locale packs
 
@@ -47,7 +48,7 @@ When `lessons.csv` exists, move its `ACCEPTED` rows into Terms or the locale pac
 ## The team's own glossary
 - Its file stays where it is and stays theirs. Read it with `scripts/project_book.py look`, whatever its columns are called; xnm-project-knowledge writes into it.
 - New texts, a brief or a specification: `scripts/l10n_impact.py candidates <file> --project <file>` counts words that come back and are not in the glossary. It understands nothing: throw out ordinary words, join variants, add definition, part of speech and context, then propose.
-- States: `PROPOSED`, `DRAFT`, `IN_REVIEW`, `APPROVED`, `REJECTED`, `DEPRECATED`. An assistant sets the first three. A word used often, or accepted without a remark, is not approved.
+- States in the team's file: `PROPOSED`, `DRAFT`, `IN_REVIEW`, `APPROVED`, `REJECTED`, `DEPRECATED`. An assistant sets the first three; in `terms.csv` they are `DRAFT`. A word used often, or accepted without a remark, is not approved.
 - Look for: two words for one thing, one word for two things, a translation missing for an active language, a forbidden word that is still used, a term without definition. `scripts/l10n_impact.py agree` finds texts with two translations.
 - An approved term that changes: first show what it touches (`scripts/l10n_impact.py change`), then ask.
 
@@ -215,7 +216,7 @@ Each status column takes only the values in its list.
 | `Target_Status` | `DRAFT`, `CHECKED`, `AI_CHECKED`, `BLOCKED`, `PENDING_REVIEW`, `APPROVED`, `STALE` | xnm-translation, xnm-release-readiness; xnm-reader-test only lowers it |
 | `Sync` | `IN_SYNC`, `PENDING_SYNC` | xnm-change-detection |
 | `Fit_Evidence` | `REAL`, `DRAFT`, `PSEUDO` | xnm-visual-qa |
-| `Term_Status` | `DRAFT`, `AI_CHECKED`, `APPROVED`, `CONFLICT` | xnm-terminology-manager |
+| `Term_Status` | `DRAFT`, `AI_CHECKED`, `APPROVED`, `CONFLICT`, `DEPRECATED` | xnm-terminology-manager |
 
 Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKED`, `STALE`, `NOT_CHECKED` (recorded as `DRAFT`), `PENDING_REVIEW`, `CHECKED`, `AI_CHECKED`, `APPROVED`.
 
@@ -233,6 +234,7 @@ Look up the line you need.
 - `references/menu.md`: the list of functions with example prompts. Read when asked how to use this.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: column names of every table. Search it for the table in hand; do not read it whole.
+- `references/term-decisions.md`: one concept or two, relations, other words, how hard a term binds and what the script makes of it, a term that does not fit, inheritance, conflicts, extraction, what a change reaches. Search it for the case in hand.
 - `references/channels.md`: rules by channel (device display, mobile, web, voice) and the checks against real conditions.
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/lessons.md`: the learning loop from errors: collect recurring error patterns in `lessons.csv`, propose rules, wait for the user to accept.
@@ -1768,8 +1770,8 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **Exceptions**: `Key, Type, Detail, Evidence_A, Evidence_B, Owner, Question`
 
 ## Terminology and benchmark
-- **Terms**: `Concept_ID, Locale, Market, Channel, Role, Term_Source, Term_Target, Short, Spoken, Pronunciation, Forbidden_Target, Do_Not_Translate, Case, Source, Confidence, Term_Status, Note`
-  - `Term_Target` holds the accepted translations separated by `|`, the main one first. `scripts/qa_check.py` reads `Term_Source`, `Term_Target`, `Forbidden_Target`, and applies a row only where its `Role`, `Channel` and `Locale` are empty or match the string. Give one concept several rows when its translation depends on the role: "Open" as `button` and "Open" as `state` are two rows. For French, the script accepts the common plural and feminine forms of each word by itself, so only the base form is needed; an irregular form still has to be added after a `|`.
+- **Terms**: `Concept_ID, Locale, Market, Channel, Role, Term_Source, Term_Target, Short, Spoken, Pronunciation, Forbidden_Target, Do_Not_Translate, Case, Source, Confidence, Term_Status, Note, Binding, Context, Definition`
+  - `Term_Target` holds the accepted translations separated by `|`, the main one first. `scripts/qa_check.py` reads `Term_Source`, `Term_Target`, `Forbidden_Target`, and applies a row only where its `Role`, `Channel`, `Market` and `Locale` are empty or match the string. It fails a text only for an `APPROVED` row (or one without status) whose `Context` is empty or shares a word with the screen, feature, object or meaning of the text, and whose `Binding` is not `preferred`; the rest is a WARN. `Binding`: `mandatory, preferred, contextual, exception`; empty is `mandatory`. Give one concept several rows when its translation depends on the role: "Open" as `button` and "Open" as `state` are two rows. Only the base form is needed: common endings in French and the plural in English are accepted, other forms are a WARN; an irregular form is added after a `|`.
 - **Conflicts**: `Concept_ID, Locale, Term_A, Source_A, Term_B, Source_B, Impact_Keys, Question`
 - **MissingTerms**: `Concept_ID, Term_Source, Locale, Keys, Note`
 - **Benchmark**: `Concept_ID, Term_Source, Locale, Brand, Term_Brand, Channel, Source_URL, Accessed`
@@ -1837,6 +1839,96 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 
 ## Between teams
 JSON files with a field `contract`, described in `references/contracts/` of xnm-localization-project and checked by `scripts/l10n_contract.py`.
+
+---
+
+## File: `references/term-decisions.md`
+
+# Deciding about terms
+
+Search for the heading of the case in hand. Examples are invented.
+
+## One concept or two
+Same word, and you are not sure: write one definition for both uses. Two concepts if **one** of these holds:
+- the definition is wrong for one of them;
+- they have different opposites, parts, owners or consequences (`Close` a window: open. `Close` an account: gone);
+- a language of the project needs two words, and not only because of grammar.
+
+Button and state of one thing (`Open`) are one concept with two rows by `Role`. Two concepts get two `Concept_ID`s, each with a definition, a `Context` that can be found in the texts (screen, object, feature) and a line "not to be confused with". The ID belongs in the context of each text too: without it the script can only ask which one is meant.
+
+**A definition** says what kind of thing it is and what sets it apart from its neighbours, in one sentence that could stand in place of the word. Not with the word itself, not by examples alone, not what the thing "can" do.
+
+## Relations
+Note a relation only if it decides something.
+| Relation | What follows |
+|---|---|
+| kind of (`gift card`, `card`) | the narrower word shows the broader one where the language allows it; what differs has to be heard |
+| part of (`order`, `order line`) | never one word for both, also where people talk that way |
+| opposites, steps of one process (`pause`, `resume`, `stop`) | chosen together, in one sitting; a change of one opens all |
+| cause, tool, result (`payment`, `receipt`) | often mixed up by translators: say so under "not to be confused with" |
+
+A longer term covers the shorter one inside it: `order history` has its own word and need not contain the one for `order`.
+
+## Several words for one thing
+| The other word is | Then |
+|---|---|
+| as good, no difference | one is preferred; the other goes after `\|` only if texts may really use both |
+| short, spoken, for one channel | allowed there: own row with `Channel` or `Role` |
+| old or of another team | `Forbidden_Target`, with the reason in `Note` |
+| the name of another concept here | `Forbidden_Target`: this one misleads |
+| what people type or say | kept for search and voice, never shown |
+
+Not every other word is a fault. Ban what misleads or is retired, not what is merely less nice.
+
+## How hard it binds
+Ask what happens if a translator uses another word. Users cannot find the thing, or a contract, a price or a safety step changes: `mandatory`. It only reads less well: `preferred`. The word has other meanings in the same product: `contextual`, with `Context`. No row at all for ordinary words: a glossary that lists everything forces wrong words.
+
+What the script makes of it (`qa_check.py`, `l10n_rounds.py`):
+| Entry | Word missing | Banned word used |
+|---|---|---|
+| approved, `mandatory` or nothing said, at its place | FAIL | FAIL |
+| approved, `preferred` | WARN | FAIL |
+| `contextual`, or any row with `Context`, and the place does not show it | WARN | WARN |
+| approved `exception`, at its place | replaces the rule: FAIL | FAIL |
+| draft, checked by AI only, in conflict | WARN | WARN |
+| deprecated, rejected | not looked at | not looked at |
+
+`l10n_rounds.py` leaves out what is WARN here because of place or state and shows it to the reviewer instead; unless an entry is locked, a missing word with `Context` or without `Binding` is a WARN there.
+
+## The term does not fit the sentence
+Find out which it is before anybody changes a word:
+1. **Only another form** (case, plural, gender, verb for noun, part of a compound). The term is kept. Right grammar goes first; an irregular form is added after `|` in `terms.csv` without a new approval, and proposed for the team's own file.
+2. **Another meaning.** The term does not belong here. Missing row, `Context` or `Concept_ID`: repair the glossary, not the sentence.
+3. **The right concept, and the word is wrong here.** A question to its owner, with the sentence, the wording that would fit and how many texts hold the term. Until then the text waits; neither is forced.
+
+Script and reviewer both see only single words: a term inside a verb that splits, or hidden by a pronoun, is found by reading.
+
+## Who inherits from whom
+Language, then region (`fr` to `fr-CA`); general, then product, then feature. A narrower row replaces only what it fills in; bans and names that stay are inherited until somebody lifts them. The word of another region is a proposal, its approval is not inherited. A row that only repeats the wider one is taken out: it would miss the next change.
+
+## Two entries disagree
+1. Are they two concepts? Most conflicts end here: split.
+2. Same concept, other place? Give both a `Context`, `Role`, `Channel` or `Locale`.
+3. Same place: approved before proposed, then the order under "Choosing a term". Published use shows what a change costs, not which word is right.
+4. Still open: `CONFLICT` to one owner, with both words, what each would be taken for, texts touched, your proposal. Only texts with this word wait.
+
+## Taking terms out of texts
+Counting finds words, not concepts. Keep a candidate if it names a thing, state or action of **this** product or field **and** one of these holds: it can be translated in two ways, it means something special here, it returns on several screens, a mistake costs something. Leave out ordinary words, whole sentences, chance neighbours (`new order` is `order`). A single use counts where law, money or safety hangs on it. Take the base form as people see it, and the sentence where it was found.
+
+## A term changes
+| Change | Look again at |
+|---|---|
+| other word, same meaning | texts with the old word, their length, pictures, voice, the memory |
+| other definition | the meaning of **all** texts with the word, also where the word stays |
+| now binding, or a new ban | texts without the word, or with the banned one |
+| split into two concepts | every text with the word: which one is it? No replacing in bulk |
+| two joined | texts where the difference counted |
+| retired | nothing by itself; say what stands in its place, keep the row |
+
+First the list (`l10n_impact.py change`), then the decision, then the texts. Note version, day, who and why. A new word goes out with a release, not in the middle of one: half the screens with the old name are worse than all of them. Never overwrite the old row; it explains old texts.
+
+## Where this comes from
+Concept before word, definition by what sets apart, kinds of relations: the field of [ISO 704:2022](https://www.iso.org/standard/79077.html) and [ISO 1087:2019](https://www.iso.org/standard/62330.html); only their public pages were read, the words are our own. State of a term apart from its concept: [Crowdin, glossary](https://support.crowdin.com/enterprise/glossary). That a check by exact words flags right translations: [a case there](https://community.crowdin.com/t/japanese-terminology-qa-suggests-context-inappropriate-translations/16493). What binds how hard, and the tables of what follows: practice of this library.
 
 ---
 
@@ -1933,7 +2025,7 @@ import project_book as pb
 import qa_check as qa
 
 OUT = ("Priority", "Kind", "Changed", "Field", "Before", "After", "Key", "Locale", "Screen", "Present_Text", "Present_Status", "Action", "Check_Again", "Approval")
-FIELDS = {"terms": ("Target", "Alternatives", "Forbidden", "Do_Not_Translate", "Definition", "Status", "Locked"), "voice": ("Value",), "tone": ("Value", "Do", "Dont"), "guidelines": ("Do", "Dont"), "restricted": ("Target",), "locales": ("Value", "Formality", "Direction", "Enabled"), "markets": ("Value", "Enabled"), "constraints": ("Value", "Max_Chars"), "domain": ("Definition",), "content": ("Text",)}
+FIELDS = {"terms": ("Target", "Alternatives", "Forbidden", "Do_Not_Translate", "Definition", "Binding", "Status", "Locked"), "voice": ("Value",), "tone": ("Value", "Do", "Dont"), "guidelines": ("Do", "Dont"), "restricted": ("Target",), "locales": ("Value", "Formality", "Direction", "Enabled"), "markets": ("Value", "Enabled"), "constraints": ("Value", "Max_Chars"), "domain": ("Definition",), "content": ("Text",)}
 NAME = {"terms": ("Source", "Context", "Locale", "Domain"), "voice": ("Attribute", "Locale"), "tone": ("Situation", "Locale"), "guidelines": ("Rule", "Locale"), "restricted": ("Forbidden", "Locale"), "locales": ("Locale", "Rule"), "markets": ("Market", "Rule", "Locale"), "constraints": ("Rule", "Screen", "Component", "Locale"), "domain": ("Name", "Context"), "content": ("String_ID", "Locale")}
 
 
@@ -1971,6 +2063,10 @@ def reach(kind, row, strings):
     return list(strings)
 
 
+def binds(row):
+    return (pb.status(row) == "APPROVED" or pb.yes(row.get("Locked", ""))) and pb.plain(row.get("Binding", "")) != "preferred"
+
+
 DO = {"terms": ("translate the term again, then check", "meaning, terms, length, fit"), "voice": ("read again for the voice", "style"), "tone": ("read again for the tone", "style"), "guidelines": ("read again for the rule", "style"), "restricted": ("replace the word", "terms, style"),
       "locales": ("check form of address, formats and direction", "language, script, fit"), "markets": ("check content for this market", "content"), "constraints": ("check length", "length, fit"), "domain": ("check the meaning", "meaning"), "content": ("check against the approved text", "meaning, style")}
 
@@ -1986,8 +2082,11 @@ def change(old, new, strings, done):
         diff = [f for f in FIELDS[kind] if (a or {}).get(f, "") != (b or {}).get(f, "")]
         if a and b and not diff:
             continue
-        if kind == "terms" and a and b and set(diff) <= {"Status", "Locked"} and pb.status(b) != "DEPRECATED":
-            continue
+        firmer = False
+        if kind == "terms" and a and b and set(diff) <= {"Status", "Locked", "Binding"} and pb.status(b) != "DEPRECATED":
+            if binds(a) or not binds(b):
+                continue
+            firmer = True                                                  # the word is the same, but from now on it has to stand there
         keys = set(reach(kind, row, strings))
         for t in done:
             if t["Key"] not in keys or not same_place(row.get("Locale", ""), t["Locale"]):
@@ -1996,9 +2095,15 @@ def change(old, new, strings, done):
             what, again = DO[kind]
             if kind == "terms":
                 old_word, new_word = (a or {}).get("Target", ""), (b or {}).get("Target", "")
+                if firmer:
+                    if not new_word or any(qa._term_in(w, text, t["Locale"]) for w in [new_word] + b.get("Alternatives", "").split("|")):
+                        continue
+                    what = "the term binds from now on: is this another form or another meaning? If not, put it in"
                 if new_word and qa._term_in(new_word, text, t["Locale"]) and not (old_word and old_word != new_word and qa._term_in(old_word, text, t["Locale"])):
                     what = "holds the new term already: check only"
                 bad = [w.strip() for w in (b or {}).get("Forbidden", "").split("|") if w.strip()]
+                if a and b and "Definition" in diff:
+                    what = "the term means something else now: read the meaning, also where the word stays"
                 if any(qa._term_in(w, text, t["Locale"]) for w in bad):
                     what = "holds a word that is not allowed now: replace it"
             if kind == "restricted" and not qa._term_in(row["Forbidden"], text, t["Locale"]):
@@ -2201,7 +2306,7 @@ def look(string, entries, locale, terms=()):
             if share < 0.75 or near != "same":
                 continue
             word, why = "similar", "source then: %s" % old
-        bad = [b.strip() for t in terms if qa._applies(t, string, locale.lower()) and qa._term_in(qa._source_term(t), text, src) for b in (t.get("Forbidden_Target") or "").split("|")
+        bad = [b.strip() for t in terms if qa._applies(t, string, locale.lower()) and qa.decided(t, string) and qa._term_in(qa._source_term(t), text, src) for b in (t.get("Forbidden_Target") or "").split("|")
                if b.strip() and qa._term_in(b, e["Target"], locale)]
         if bad and word in ("use", "check again"):
             word, why = "conflict", "the entry says '%s', which the terms forbid" % bad[0]
@@ -2219,9 +2324,9 @@ def find(tm, strings, project, locale, terms=()):
 
 
 def affected(tm, old, new, locale=""):
-    """Entries whose source holds a term that is new, gone or translated in another way."""
-    pick = lambda t: (qa._source_term(t).casefold(), low(t, "Locale"), low(t, "Role"), low(t, "Channel"))
-    value = lambda t: (t.get("Term_Target") or "", t.get("Forbidden_Target") or "")
+    """Entries whose source holds a term that is new, gone, translated or meant in another way."""
+    pick = lambda t: (qa._source_term(t).casefold(), low(t, "Locale"), low(t, "Role"), low(t, "Channel"), low(t, "Concept_ID"))
+    value = lambda t: (t.get("Term_Target") or "", t.get("Forbidden_Target") or "", low(t, "Definition"), low(t, "Do_Not_Translate"))
     a, b = {pick(t): value(t) for t in old}, {pick(t): value(t) for t in new}
     changed = [t for t in list(old) + list(new) if a.get(pick(t)) != b.get(pick(t))]
     out = []
@@ -4057,7 +4162,9 @@ language run, and the end of the output says so. (A file with the older column F
 The second file is either Candidates (Cand_ID, Source_Key, Target, ...) or Translations (Key, Target, ...); its
 Locale column, when filled, wins over the locale argument. Writes qa_report.csv in the FormatChecks layout:
 Key, Locale, Check, Result, Detail, one row per issue, or one PASS row for a clean string.
-A glossary row applies to a string only when its Role, Channel and Locale columns are empty or match the string.
+A glossary row applies to a string only when its Role, Channel, Market and Locale columns are empty or match the string, and the longest term wins:
+"order history" is not asked for "order" as well. How hard it binds: FAIL only for an approved term (Term_Status APPROVED or empty) at its place
+(Context), a WARN for the rest: proposed, in conflict, Binding "preferred", another place, perhaps an inflected form, one word for two concepts.
 FAIL blocks the string; WARN is for information. The spacing rules are for fr-FR and fr-CA, and for vi-VN
 in part (no space before ? ! : ; and no title case); other locales get the other checks and the rules a project declares.
 
@@ -4349,19 +4456,43 @@ DATE = re.compile(r"(?<!\d)\d{1,2}[/.-]\d{1,2}(?:[/.-]\d{2,4})?(?![\d/])|(?<!\d)
 NUMBER_WORDS = re.compile(r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|once|twice|single|half|quarter|dozen|double|each|every|per|first|second|third)\b", re.I)
 
 
-def _other_form(term, text):
-    """The beginning of the term stands at the start of a word: perhaps an inflected form. A person or reviewer decides."""
-    w = term.strip()
-    return len(w) >= 5 and not re.search("[%s]" % NO_SPACES, w) and re.search(r"(?<!\w)" + re.escape(w[:max(4, len(w) - 2)]), text, re.I) is not None
+NO_ENDINGS = {"vi", "zh", "ja", "ko", "th", "id", "ms", "lo", "km", "my"}
+JOINED = {"de", "nl", "sv", "da", "nb", "nn", "no", "fi", "hu", "is"}                       # a term can be the end of a longer word
+IN_FRONT = {"ar": "[\u0648\u0641\u0628\u0643\u0644]{0,2}(?:\u0627\u0644|\u0644)?", "he": "[\u05d5\u05e9\u05d4\u05d1\u05db\u05dc\u05de]{1,3}"}   # and, in, to, the: written on the word
+SMALL = set("a an and at by for in is it of on or the this to with app button display label list menu message page part product screen text user view".split())      # say nothing about a place
+
+
+def _bare(text):
+    return "".join(c for c in unicodedata.normalize("NFD", text.casefold()) if not unicodedata.combining(c))
+
+
+def _other_form(term, text, loc=""):
+    """Perhaps the term in another form: other ending or vowel sign, part of a compound, a small word written onto it. A person or reviewer decides."""
+    w, lang = term.strip(), loc.split("-")[0]
+    if not w or re.search("[%s]" % NO_SPACES, w):
+        return False
+    if len(w) >= 5 and re.search(r"(?<!\w)" + re.escape(w[:max(4, len(w) - 2)]), text, re.I):
+        return True
+    if not lang or lang == "fr" or lang in NO_ENDINGS:                      # French has its own endings in _term_re
+        return False
+    w, text = _bare(w), _bare(text)
+    each = [re.escape(x) if len(x) < 3 else re.escape(x) + r"\w{0,3}(?!\w)" if len(x) < 5 else re.escape(x[:max(4, len(x) - 2)]) + r"\w*" for x in w.split()]
+    return bool(re.search(r"(?<!\w)" + IN_FRONT.get(lang, "") + r"\s+".join(each), text) or lang in JOINED and len(w) > 3 and re.search(r"\w" + re.escape(w), text))
 
 
 def _term_in(term, text, locale="", alone=False):
-    """Find a term in a sentence. For French, accept common plural and feminine forms
-    (portes verrouillees, sieges chauffants, regeneratif/regenerative, frontal/frontaux)."""
+    """Is the term in the sentence?"""
+    return bool(term.strip()) and re.search(_term_re(term, locale, alone), text, re.I) is not None
+
+
+def _term_re(term, locale="", alone=False):
+    """The pattern of a term. For French, accept common plural and feminine forms
+    (portes verrouillees, sieges chauffants, regeneratif/regenerative, frontal/frontaux); for English the regular plural."""
     words = term.strip().split()
-    if not words:
-        return False
-    if not locale.lower().startswith("fr"):
+    if locale.lower().split("-")[0] == "en" and len(words[-1]) > 2 and words[-1].isascii() and words[-1].isalpha() and not words[-1].isupper():
+        t = term.strip()
+        pat = re.escape(t[:-1]) + "(?:y|ies)" if re.search("[^aeiou]y$", t) else re.escape(t) + ("(?:es)?" if re.search("(?:s|x|z|ch|sh)$", t) else "s?")
+    elif not locale.lower().startswith("fr"):
         pat = re.escape(term.strip())
     else:
         parts = []
@@ -4388,13 +4519,13 @@ def _term_in(term, text, locale="", alone=False):
         if re.match("[%s]" % NO_SPACES, ch):
             return "(?%s![%s])" % ("<" if behind else "", KATAKANA) if alone and re.match("[%s]" % KATAKANA, ch) else ""
         return "(?%s!(?![%s])\\w)" % ("", NO_SPACES) if not behind else "(?<![^\\W%s])" % NO_SPACES
-    return re.search(edge(first, True) + pat + edge(last, False), text, re.I) is not None
+    return edge(first, True) + pat + edge(last, False)
 
 
 def _applies(entry, row, loc):
-    """Does a glossary entry apply to this row? An empty Role, Channel or Locale on the entry means "any".
+    """Does a glossary entry apply to this row? An empty Role, Channel, Market or Locale on the entry means "any".
     Several values may be given separated by |. A row without that column matches every entry."""
-    for col in ("Role", "Channel"):
+    for col in ("Role", "Channel", "Market"):
         want, have = (entry.get(col) or "").strip().casefold(), (row.get(col) or "").strip().casefold()
         if want and have and have not in [w.strip() for w in want.split("|")]:
             return False
@@ -4402,6 +4533,73 @@ def _applies(entry, row, loc):
     if want and loc and not any(loc == w.strip() or loc.startswith(w.strip() + "-") for w in want.split("|")):
         return False
     return True
+
+
+def decided(entry, row):
+    """Is the entry settled, and is this its place? Without a status it is taken as settled, without Context it holds everywhere."""
+    status = (entry.get("Term_Status") or entry.get("Status") or "APPROVED").strip().upper()
+    words = lambda t: set(re.findall(r"\w+", t.casefold())) - SMALL
+    here = words(" ".join(row.get(k) or "" for k in ("Role", "Component", "State", "Condition", "Feature", "Screen", "Object", "Beside", "Meaning", "Notes")))
+    locked = (entry.get("Locked") or "").strip().casefold() in ("yes", "true", "1", "x")
+    return (status == "APPROVED" or locked) and (not (entry.get("Context") or "").strip() or bool(words(entry["Context"]) & here))
+
+
+def _binding(entry):
+    return (entry.get("Binding") or "").strip().casefold()
+
+
+def _check_terms(en, fr, glossary, row, loc, src):
+    """[(level, code, message)]. One word can have several entries (by role, channel, locale, place or concept): "Open" is "Ouvrir" on a button and
+    "Ouvert" as a state. Entries that do not apply are left out; any form of a binding entry passes, and it is not forbidden by another."""
+    out, groups, left, held = [], {}, en, []
+    forms = lambda entries: list(dict.fromkeys(v.strip() for g in entries for v in (g.get("Term_Target") or g.get("Term_FR") or "").split("|") if v.strip()))
+    for g in glossary:
+        gone = (g.get("Term_Status") or g.get("Status") or "").strip().upper() in ("DEPRECATED", "REJECTED", "SUPERSEDED")
+        if _source_term(g) and not gone and _applies(g, row, loc) and (_binding(g) != "exception" or decided(g, row)):
+            groups.setdefault(_source_term(g).casefold(), []).append(g)
+    for name in sorted(groups, key=len, reverse=True):                    # the longest term first: what it covers is not asked for again
+        entries = groups[name]
+        if not _term_in(name, left, src):
+            continue
+        entries = [g for g in entries if _binding(g) == "exception"] or entries
+        mine = (row.get("Concept_ID") or "").strip()
+        entries = [g for g in entries if mine and (g.get("Concept_ID") or "").strip() == mine] or entries
+        if any(decided(g, row) for g in entries):
+            left = re.sub(_term_re(name, src), " \0 ", left, flags=re.I)
+        held.append(entries)
+    for entries in held:
+        t_en = _source_term(entries[0])
+        must = [g for g in entries if decided(g, row) and _binding(g) != "preferred"]
+        firm, every = forms(must), forms(entries)
+        used = [v for v in every if _term_in(v, fr, loc)]
+        concepts = {(g.get("Concept_ID") or "").strip(): forms([g]) for g in entries}
+        if every and not used:
+            other = [v for v in every if _other_form(v, fr, loc)]
+            if other:
+                out.append(("WARN", "glossary", "Perhaps another form of the term '%s' for '%s': confirm" % (other[0], t_en)))
+            elif firm:
+                out.append(("FAIL", "glossary", "Missing term '%s' for '%s'" % (" / ".join(firm), t_en)))
+            else:
+                out.append(("WARN", "glossary", "'%s' for '%s' is not used. It does not bind here (proposed, preferred, or for another place): read the meaning" % (" / ".join(every), t_en)))
+        elif firm and used and not set(used) & set(firm):
+            out.append(("WARN", "glossary", "'%s' for '%s' is not settled for this place, '%s' is: read the meaning" % (used[0], t_en, " / ".join(firm))))
+        elif used and len(concepts) > 1 and "" not in concepts and len({tuple(v) for v in concepts.values()}) > 1:
+            out.append(("WARN", "glossary", "'%s' names several concepts (%s): is it the right one here?" % (t_en, "; ".join("%s: %s" % (c, " / ".join(v)) for c, v in concepts.items()))))
+    everywhere = forms([g for entries in held for g in entries if decided(g, row)])
+    for entries in held:
+        accepted = {v.casefold() for v in forms(entries)}
+        for g in entries:
+            for bad in (g.get("Forbidden_Target") or g.get("Forbidden_FR") or "").split("|"):
+                bad = bad.strip()
+                if not bad or bad.casefold() in accepted:
+                    continue
+                text = fr
+                for v in everywhere:                                       # a word inside of another approved term is that term
+                    if v.casefold() != bad.casefold() and _term_in(bad, v, loc, alone=True):
+                        text = re.sub(_term_re(v, loc), " ", text, flags=re.I)
+                if _term_in(bad, text, loc, alone=True):
+                    out.append(("FAIL" if decided(g, row) else "WARN", "forbidden", "Uses forbidden term '%s'%s" % (bad, "" if decided(g, row) else ", a ban that is not settled for this place")))
+    return out
 
 
 def _plurals(text):
@@ -4647,25 +4845,8 @@ def check_row(row, fr, glossary=(), locale="", source_locale=""):
         add("WARN", "width", "Fits the count (%d characters, limit %s) but full-width characters make it about "
             "%d columns wide: check the fit in the design" % (n_chars, mx, display_width(fr)))
 
-    # One English term can have several entries (by role, channel or locale): "Open" is "Ouvrir" on a button
-    # and "Ouvert" as a state. Entries that do not apply to this row are left out; among those that apply,
-    # any accepted form passes, and a form accepted by one entry is not forbidden by another.
-    groups = {}
-    for g in glossary:
-        t_en = _source_term(g)
-        if t_en and _applies(g, row, loc) and _term_in(t_en, en, src):
-            groups.setdefault(t_en.casefold(), []).append(g)
-    for entries in groups.values():
-        t_en = _source_term(entries[0])
-        variants = [v.strip() for g in entries for v in (g.get("Term_Target") or g.get("Term_FR") or "").split("|") if v.strip()]
-        if variants and not any(_term_in(v, fr, loc) for v in variants):
-            other = [v for v in variants if _other_form(v, fr)]
-            add("WARN" if other else "FAIL", "glossary", "Perhaps another form of the term '%s' for '%s': confirm" % (other[0], t_en) if other else "Missing term '%s' for '%s'" % (" / ".join(dict.fromkeys(variants)), t_en))
-        accepted = {v.casefold() for v in variants}
-        for g in entries:
-            for bad in (g.get("Forbidden_Target") or g.get("Forbidden_FR") or "").split("|"):
-                if bad.strip() and bad.strip().casefold() not in accepted and _term_in(bad, fr, loc, alone=True):
-                    add("FAIL", "forbidden", "Uses forbidden term '%s'" % bad.strip())
+    for level, code, message in _check_terms(en, fr, glossary, row, loc, src):
+        add(level, code, message)
 
     plain = _strip_tokens(re.sub(r"https?://\S+", " ", fr))
     if high and (re.search(r"[^\s\u00a0\u202f][;!?]", plain) or re.search(r" [;!?]", plain)):

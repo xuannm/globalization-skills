@@ -69,7 +69,7 @@ flowchart TD
 | Check | Sees | Does not see |
 | --- | --- | --- |
 | Script | variables, numbers, units, terms, length, plural forms | whether the meaning is right |
-| Back-translation | meaning that drifted | tone; an error that translates back smoothly |
+| Back-translation | meaning that drifted | tone; an error that translates back smoothly, such as word for word |
 | Review | meaning, role, grammar, terms | what the reviewer does not know about the product |
 | Second translation | places where two readings are possible | an error that both make |
 | Measured fit | cut text in one font and size | the real device |
@@ -84,7 +84,7 @@ Agreement is a sign, not a proof. A percentage of confidence is never given, bec
 
 ## When sessions disagree
 1. Look at the source and its context first: is it ambiguous? Then the question goes to its owner.
-2. A term or a fact of the project decides, not the majority.
+2. An approved term, where it means this concept, or a fact of the project decides, not the majority.
 3. If nothing decides, the text stays blocked, with both readings and what each would mean.
 
 ---

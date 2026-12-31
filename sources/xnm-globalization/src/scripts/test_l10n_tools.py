@@ -106,6 +106,10 @@ case("a changed term touches the texts that hold it, in its language only; a ton
 row = {(r["Key"], r["Kind"]): r for r in rows}
 case("a word that is not allowed any more goes first, and an approval has to be asked for again", row["a", "terms"]["Priority"] == "1" and "not allowed" in row["a", "terms"]["Action"] and "ask again" in row["a", "terms"]["Approval"] and "Leihe" in row["a", "terms"]["Before"], row["a", "terms"])
 case("what holds the new term already is only checked", "already" in row["c", "terms"]["Action"], row["c", "terms"])
+soft = cfg("soft", [["Loan", "de-DE", "Leihe", "", "PROPOSED"], ["Shed", "de-DE", "Schuppen", "", "APPROVED"]], "short")
+firm = cfg("firm", [["Loan", "de-DE", "Leihe", "", "APPROVED"], ["Shed", "de-DE", "Schuppen", "", "APPROVED"]], "short")
+r = li.change(soft, firm, li.rows_of(S), li.rows_of(D))[0]
+case("a term that binds from now on touches the texts without it, and no others", [x["Key"] for x in r] == ["c"] and "binds from now on" in r[0]["Action"] and li.change(firm, soft, li.rows_of(S), li.rows_of(D))[0] == [], r)
 case("nothing changed, nothing touched", li.change(new, new, li.rows_of(S), li.rows_of(D))[0] == [])
 A1 = table("a1.csv", [{"Key": "x1", "Source_Text": "Open", "Role": "button"}, {"Key": "x2", "Source_Text": "Open", "Role": "state"}, {"Key": "x3", "Source_Text": "Back", "Role": "button"}, {"Key": "x4", "Source_Text": "Back", "Role": "button"}, {"Key": "x5", "Source_Text": "Return", "Role": "button"}])
 A2 = table("a2.csv", [{"Key": k, "Locale": "de-DE", "Target": t} for k, t in (("x1", "Öffnen"), ("x2", "Offen"), ("x3", "Zurück"), ("x4", "Retour"), ("x5", "Zurück"))])

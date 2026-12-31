@@ -86,7 +86,7 @@ def look(string, entries, locale, terms=()):
             if share < 0.75 or near != "same":
                 continue
             word, why = "similar", "source then: %s" % old
-        bad = [b.strip() for t in terms if qa._applies(t, string, locale.lower()) and qa._term_in(qa._source_term(t), text, src) for b in (t.get("Forbidden_Target") or "").split("|")
+        bad = [b.strip() for t in terms if qa._applies(t, string, locale.lower()) and qa.decided(t, string) and qa._term_in(qa._source_term(t), text, src) for b in (t.get("Forbidden_Target") or "").split("|")
                if b.strip() and qa._term_in(b, e["Target"], locale)]
         if bad and word in ("use", "check again"):
             word, why = "conflict", "the entry says '%s', which the terms forbid" % bad[0]
@@ -104,9 +104,9 @@ def find(tm, strings, project, locale, terms=()):
 
 
 def affected(tm, old, new, locale=""):
-    """Entries whose source holds a term that is new, gone or translated in another way."""
-    pick = lambda t: (qa._source_term(t).casefold(), low(t, "Locale"), low(t, "Role"), low(t, "Channel"))
-    value = lambda t: (t.get("Term_Target") or "", t.get("Forbidden_Target") or "")
+    """Entries whose source holds a term that is new, gone, translated or meant in another way."""
+    pick = lambda t: (qa._source_term(t).casefold(), low(t, "Locale"), low(t, "Role"), low(t, "Channel"), low(t, "Concept_ID"))
+    value = lambda t: (t.get("Term_Target") or "", t.get("Forbidden_Target") or "", low(t, "Definition"), low(t, "Do_Not_Translate"))
     a, b = {pick(t): value(t) for t in old}, {pick(t): value(t) for t in new}
     changed = [t for t in list(old) + list(new) if a.get(pick(t)) != b.get(pick(t))]
     out = []

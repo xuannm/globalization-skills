@@ -169,9 +169,12 @@ case("another source language is not used", see([E(Source_Locale="de-DE")]) == "
 case("a similar text is only a help", see([E(Source_Text="Save as")], s=dict(want, Source_Text="Save as…")) == "similar")
 case("a rejected entry", see([E(Status="REJECTED")]) == "none")
 case("an approved entry against a ban", see([E()], terms=[{"Term_Source": "Save", "Forbidden_Target": "enregistrer", "Term_Target": "sauvegarder"}]) == "conflict")
+case("a ban that nobody approved is no conflict", see([E()], terms=[{"Term_Source": "Save", "Forbidden_Target": "enregistrer", "Term_Target": "sauvegarder", "Term_Status": "DRAFT"}]) == "use")
 case("two approved entries that differ", see([E(), E(Target="Sauvegarder")]) == "conflict")
 hits = lm.affected([E(), E(Source_Text="Cancel", Target="Annuler")], [{"Term_Source": "save", "Term_Target": "enregistrer"}], [{"Term_Source": "save", "Term_Target": "sauvegarder"}])
 case("a changed term names the entries to check again", [e["Source_Text"] for e, _ in hits] == ["Save"])
+hits = lm.affected([E()], [{"Term_Source": "save", "Term_Target": "enregistrer", "Definition": "keep on this device"}], [{"Term_Source": "save", "Term_Target": "enregistrer", "Definition": "keep in the account"}])
+case("a term with another meaning touches texts whose word stays", len(hits) == 1)
 
 # ---- contracts
 REQ = {"contract": "localization-request/1", "project_id": "garden", "source_locale": "en-US", "source_revision": "r1", "target_locales": ["vi-VN", "de-DE"], "domain": "home",

@@ -83,9 +83,9 @@ And one more thing: whoever knows what was meant reads it there, even if it does
 
 **Foundation.** [Furnas and others 1987](sources.md#furnas87): two people seldom choose the same word for one thing by themselves. *Evidence: strong.* **In the skill:** one thing, one definition, one word, and how firmly it binds.
 
-**Why in this order.** First the thing with its definition, then the word in each language. How firmly it binds is said as well, for "must" and "better" are not the same. An exception has a reason and a place. Only what people have approved counts as decided.
+**Why in this order.** First the thing with its definition, then the word in each language. How firmly it binds is said as well, for "must" and "better" are not the same. An exception has a reason and a place. Only what people have approved counts as decided, and only that can stop a text.
 
-- **Easy mistake:** a glossary of four hundred words that nobody has decided on.
+- **Easy mistake:** a glossary of four hundred words that nobody has decided on, or a word forced into a sentence where it means something else.
 - **Not for:** whole sentences.
 - **Example:** Basket, cart and bag were one thing. Now one is right and one is banned.
 

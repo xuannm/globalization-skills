@@ -73,6 +73,17 @@
      "definition": {
       "type": "string"
      },
+     "context": {
+      "type": "string"
+     },
+     "binding": {
+      "enum": [
+       "mandatory",
+       "preferred",
+       "contextual",
+       "exception"
+      ]
+     },
      "status": {
       "enum": [
        "DRAFT",

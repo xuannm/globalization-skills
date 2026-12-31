@@ -10,8 +10,9 @@
 
 ## Concepts and terms
 
-- Say how binding a term is, in the column `Binding`: `mandatory`; `preferred` (a better wording may win, the reviewer says why); `contextual` (binds only where its context fits); `exception` (replaces the rule at its place). Whether it is decided at all is `Status`: PROPOSED, APPROVED, DEPRECATED. A script checks only what is approved, binding and at its place; whether the approved word is the wrong one here is read by a reviewer, who reports it as a fault of the term, not of the translator.
-- Create one ConceptBase with definition, exclusions, owner, source and revision.
+- Start from the thing, not from the word: one ConceptBase with definition, exclusions, owner, source and revision. One word for two things is two concepts; two words for one thing is one concept with one preferred word.
+- **Before deciding** whether it is one concept or two, what to do with another word, how hard a term binds, a conflict, a list taken out of texts or a change: that heading of references/term-decisions.md.
+- Say how binding a term is, in the column `Binding`: `mandatory`; `preferred` (a better wording may win, the reviewer says why); `contextual` (binds only where its `Context` fits); `exception` (replaces the rule at its place). Whether it is decided at all is its status. The script fails a text only for what is approved, binding and at its place, and asks about the rest; whether the approved word is the wrong one here is read by a reviewer, who reports it as a fault of the term, not of the translator.
 - Create Terms by concept × locale × market × channel × role with canonical, short, spoken, pronunciation, allowed inflections, forbidden, do-not-translate, case, evidence and approval.
 - Separate the display name, the spoken form and the variants a user may say.
 - Create an exception only where a real difference exists.
@@ -34,7 +35,7 @@
 - How many brands use a word says how common it is, not that it fits here: count a brand only when its source shows the same concept, the same role (button, state, title, message) and a comparable channel, and put the count in `Note`.
 - Record `Confidence` as `high` only when 3 or more brands match on concept, role and channel and nothing in the project's own glossary, spec or released product disagrees; `medium` for 1–2 matching brands, or for more brands whose role or channel could not be confirmed; `low` with no source.
 - A `low` row must have a `Note`, and a term chosen from the benchmark alone stays a proposal until the user confirms it.
-- `Term_Target` holds only terms that truly must be translated one fixed way, because the QA script will require it whenever the source contains `Term_EN`; for French the script accepts common plural and feminine forms by itself, so record the base form only; alternative translations and irregular forms go after a `|`.
+- `Term_Target` holds only terms that truly must be translated one fixed way, because the QA script requires an approved one wherever the source contains `Term_Source` and the row applies; record the base form only: the script accepts common endings in French and the plural in English, and asks about other forms; alternative translations and irregular forms go after a `|`.
 
 ## Lessons and locale packs
 
@@ -47,7 +48,7 @@ When `lessons.csv` exists, move its `ACCEPTED` rows into Terms or the locale pac
 ## The team's own glossary
 - Its file stays where it is and stays theirs. Read it with `scripts/project_book.py look`, whatever its columns are called; xnm-project-knowledge writes into it.
 - New texts, a brief or a specification: `scripts/l10n_impact.py candidates <file> --project <file>` counts words that come back and are not in the glossary. It understands nothing: throw out ordinary words, join variants, add definition, part of speech and context, then propose.
-- States: `PROPOSED`, `DRAFT`, `IN_REVIEW`, `APPROVED`, `REJECTED`, `DEPRECATED`. An assistant sets the first three. A word used often, or accepted without a remark, is not approved.
+- States in the team's file: `PROPOSED`, `DRAFT`, `IN_REVIEW`, `APPROVED`, `REJECTED`, `DEPRECATED`. An assistant sets the first three; in `terms.csv` they are `DRAFT`. A word used often, or accepted without a remark, is not approved.
 - Look for: two words for one thing, one word for two things, a translation missing for an active language, a forbidden word that is still used, a term without definition. `scripts/l10n_impact.py agree` finds texts with two translations.
 - An approved term that changes: first show what it touches (`scripts/l10n_impact.py change`), then ask.
 
@@ -217,7 +218,7 @@ Each status column takes only the values in its list.
 | `Target_Status` | `DRAFT`, `CHECKED`, `AI_CHECKED`, `BLOCKED`, `PENDING_REVIEW`, `APPROVED`, `STALE` | xnm-translation, xnm-release-readiness; xnm-reader-test only lowers it |
 | `Sync` | `IN_SYNC`, `PENDING_SYNC` | xnm-change-detection |
 | `Fit_Evidence` | `REAL`, `DRAFT`, `PSEUDO` | xnm-visual-qa |
-| `Term_Status` | `DRAFT`, `AI_CHECKED`, `APPROVED`, `CONFLICT` | xnm-terminology-manager |
+| `Term_Status` | `DRAFT`, `AI_CHECKED`, `APPROVED`, `CONFLICT`, `DEPRECATED` | xnm-terminology-manager |
 
 Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKED`, `STALE`, `NOT_CHECKED` (recorded as `DRAFT`), `PENDING_REVIEW`, `CHECKED`, `AI_CHECKED`, `APPROVED`.
 
@@ -235,6 +236,7 @@ Look up the line you need.
 - `references/menu.md`: the list of functions with example prompts. Read when asked how to use this.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: column names of every table. Search it for the table in hand; do not read it whole.
+- `references/term-decisions.md`: one concept or two, relations, other words, how hard a term binds and what the script makes of it, a term that does not fit, inheritance, conflicts, extraction, what a change reaches. Search it for the case in hand.
 - `references/channels.md`: rules by channel (device display, mobile, web, voice) and the checks against real conditions.
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/lessons.md`: the learning loop from errors: collect recurring error patterns in `lessons.csv`, propose rules, wait for the user to accept.
@@ -1709,8 +1711,8 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **Exceptions**: `Key, Type, Detail, Evidence_A, Evidence_B, Owner, Question`
 
 ## Terminology and benchmark
-- **Terms**: `Concept_ID, Locale, Market, Channel, Role, Term_Source, Term_Target, Short, Spoken, Pronunciation, Forbidden_Target, Do_Not_Translate, Case, Source, Confidence, Term_Status, Note`
-  - `Term_Target` holds the accepted translations separated by `|`, the main one first. `scripts/qa_check.py` reads `Term_Source`, `Term_Target`, `Forbidden_Target`, and applies a row only where its `Role`, `Channel` and `Locale` are empty or match the string. Give one concept several rows when its translation depends on the role: "Open" as `button` and "Open" as `state` are two rows. For French, the script accepts the common plural and feminine forms of each word by itself, so only the base form is needed; an irregular form still has to be added after a `|`.
+- **Terms**: `Concept_ID, Locale, Market, Channel, Role, Term_Source, Term_Target, Short, Spoken, Pronunciation, Forbidden_Target, Do_Not_Translate, Case, Source, Confidence, Term_Status, Note, Binding, Context, Definition`
+  - `Term_Target` holds the accepted translations separated by `|`, the main one first. `scripts/qa_check.py` reads `Term_Source`, `Term_Target`, `Forbidden_Target`, and applies a row only where its `Role`, `Channel`, `Market` and `Locale` are empty or match the string. It fails a text only for an `APPROVED` row (or one without status) whose `Context` is empty or shares a word with the screen, feature, object or meaning of the text, and whose `Binding` is not `preferred`; the rest is a WARN. `Binding`: `mandatory, preferred, contextual, exception`; empty is `mandatory`. Give one concept several rows when its translation depends on the role: "Open" as `button` and "Open" as `state` are two rows. Only the base form is needed: common endings in French and the plural in English are accepted, other forms are a WARN; an irregular form is added after a `|`.
 - **Conflicts**: `Concept_ID, Locale, Term_A, Source_A, Term_B, Source_B, Impact_Keys, Question`
 - **MissingTerms**: `Concept_ID, Term_Source, Locale, Keys, Note`
 - **Benchmark**: `Concept_ID, Term_Source, Locale, Brand, Term_Brand, Channel, Source_URL, Accessed`
@@ -1778,6 +1780,96 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 
 ## Between teams
 JSON files with a field `contract`, described in `references/contracts/` of xnm-localization-project and checked by `scripts/l10n_contract.py`.
+
+---
+
+## File: `references/term-decisions.md`
+
+# Deciding about terms
+
+Search for the heading of the case in hand. Examples are invented.
+
+## One concept or two
+Same word, and you are not sure: write one definition for both uses. Two concepts if **one** of these holds:
+- the definition is wrong for one of them;
+- they have different opposites, parts, owners or consequences (`Close` a window: open. `Close` an account: gone);
+- a language of the project needs two words, and not only because of grammar.
+
+Button and state of one thing (`Open`) are one concept with two rows by `Role`. Two concepts get two `Concept_ID`s, each with a definition, a `Context` that can be found in the texts (screen, object, feature) and a line "not to be confused with". The ID belongs in the context of each text too: without it the script can only ask which one is meant.
+
+**A definition** says what kind of thing it is and what sets it apart from its neighbours, in one sentence that could stand in place of the word. Not with the word itself, not by examples alone, not what the thing "can" do.
+
+## Relations
+Note a relation only if it decides something.
+| Relation | What follows |
+|---|---|
+| kind of (`gift card`, `card`) | the narrower word shows the broader one where the language allows it; what differs has to be heard |
+| part of (`order`, `order line`) | never one word for both, also where people talk that way |
+| opposites, steps of one process (`pause`, `resume`, `stop`) | chosen together, in one sitting; a change of one opens all |
+| cause, tool, result (`payment`, `receipt`) | often mixed up by translators: say so under "not to be confused with" |
+
+A longer term covers the shorter one inside it: `order history` has its own word and need not contain the one for `order`.
+
+## Several words for one thing
+| The other word is | Then |
+|---|---|
+| as good, no difference | one is preferred; the other goes after `\|` only if texts may really use both |
+| short, spoken, for one channel | allowed there: own row with `Channel` or `Role` |
+| old or of another team | `Forbidden_Target`, with the reason in `Note` |
+| the name of another concept here | `Forbidden_Target`: this one misleads |
+| what people type or say | kept for search and voice, never shown |
+
+Not every other word is a fault. Ban what misleads or is retired, not what is merely less nice.
+
+## How hard it binds
+Ask what happens if a translator uses another word. Users cannot find the thing, or a contract, a price or a safety step changes: `mandatory`. It only reads less well: `preferred`. The word has other meanings in the same product: `contextual`, with `Context`. No row at all for ordinary words: a glossary that lists everything forces wrong words.
+
+What the script makes of it (`qa_check.py`, `l10n_rounds.py`):
+| Entry | Word missing | Banned word used |
+|---|---|---|
+| approved, `mandatory` or nothing said, at its place | FAIL | FAIL |
+| approved, `preferred` | WARN | FAIL |
+| `contextual`, or any row with `Context`, and the place does not show it | WARN | WARN |
+| approved `exception`, at its place | replaces the rule: FAIL | FAIL |
+| draft, checked by AI only, in conflict | WARN | WARN |
+| deprecated, rejected | not looked at | not looked at |
+
+`l10n_rounds.py` leaves out what is WARN here because of place or state and shows it to the reviewer instead; unless an entry is locked, a missing word with `Context` or without `Binding` is a WARN there.
+
+## The term does not fit the sentence
+Find out which it is before anybody changes a word:
+1. **Only another form** (case, plural, gender, verb for noun, part of a compound). The term is kept. Right grammar goes first; an irregular form is added after `|` in `terms.csv` without a new approval, and proposed for the team's own file.
+2. **Another meaning.** The term does not belong here. Missing row, `Context` or `Concept_ID`: repair the glossary, not the sentence.
+3. **The right concept, and the word is wrong here.** A question to its owner, with the sentence, the wording that would fit and how many texts hold the term. Until then the text waits; neither is forced.
+
+Script and reviewer both see only single words: a term inside a verb that splits, or hidden by a pronoun, is found by reading.
+
+## Who inherits from whom
+Language, then region (`fr` to `fr-CA`); general, then product, then feature. A narrower row replaces only what it fills in; bans and names that stay are inherited until somebody lifts them. The word of another region is a proposal, its approval is not inherited. A row that only repeats the wider one is taken out: it would miss the next change.
+
+## Two entries disagree
+1. Are they two concepts? Most conflicts end here: split.
+2. Same concept, other place? Give both a `Context`, `Role`, `Channel` or `Locale`.
+3. Same place: approved before proposed, then the order under "Choosing a term". Published use shows what a change costs, not which word is right.
+4. Still open: `CONFLICT` to one owner, with both words, what each would be taken for, texts touched, your proposal. Only texts with this word wait.
+
+## Taking terms out of texts
+Counting finds words, not concepts. Keep a candidate if it names a thing, state or action of **this** product or field **and** one of these holds: it can be translated in two ways, it means something special here, it returns on several screens, a mistake costs something. Leave out ordinary words, whole sentences, chance neighbours (`new order` is `order`). A single use counts where law, money or safety hangs on it. Take the base form as people see it, and the sentence where it was found.
+
+## A term changes
+| Change | Look again at |
+|---|---|
+| other word, same meaning | texts with the old word, their length, pictures, voice, the memory |
+| other definition | the meaning of **all** texts with the word, also where the word stays |
+| now binding, or a new ban | texts without the word, or with the banned one |
+| split into two concepts | every text with the word: which one is it? No replacing in bulk |
+| two joined | texts where the difference counted |
+| retired | nothing by itself; say what stands in its place, keep the row |
+
+First the list (`l10n_impact.py change`), then the decision, then the texts. Note version, day, who and why. A new word goes out with a release, not in the middle of one: half the screens with the old name are worse than all of them. Never overwrite the old row; it explains old texts.
+
+## Where this comes from
+Concept before word, definition by what sets apart, kinds of relations: the field of [ISO 704:2022](https://www.iso.org/standard/79077.html) and [ISO 1087:2019](https://www.iso.org/standard/62330.html); only their public pages were read, the words are our own. State of a term apart from its concept: [Crowdin, glossary](https://support.crowdin.com/enterprise/glossary). That a check by exact words flags right translations: [a case there](https://community.crowdin.com/t/japanese-terminology-qa-suggests-context-inappropriate-translations/16493). What binds how hard, and the tables of what follows: practice of this library.
 
 ---
 

@@ -175,6 +175,49 @@ def main():
         ok = (not codes) if expect is None else (expect in codes)
         bad += not ok
         print("%-4s %-24s expected=%-9s got=%s" % ("OK" if ok else "FAIL", name, expect, sorted(codes)))
+    # how hard a term binds, which entry holds, and what is only another form: (name, row, target, terms, locale, result or None)
+    T = lambda source, target, **more: dict(Term_Source=source, Term_Target=target, **more)
+    R = lambda text, **more: dict(Source_Text=text, Source_Locale="en-GB", **more)
+    order = [T("order", "Auftrag", Forbidden_Target="Bestellung"), T("order history", "Bestellverlauf"), T("order confirmation", "Bestellung bestätigt")]
+    case_ = [T("case", "Koffer", Concept_ID="box"), T("case", "Fall", Concept_ID="matter")]
+    loan = [T("loan", "Ausleihe", Binding="mandatory", Forbidden_Target="Kredit|Kredite"), T("loan", "Darlehen", Binding="exception", Context="bank page")]
+    D = "de-DE"
+    binding = [
+        ("approved term is missing", R("Return the drill"), "Bohrer zurück", [T("drill", "Bohrmaschine", Term_Status="APPROVED")], D, "FAIL"),
+        ("no status said: as before", R("Return the drill"), "Bohrer zurück", [T("drill", "Akkuschrauber")], D, "FAIL"),
+        ("proposed term forces nothing", R("Return the drill"), "Akkuschrauber zurück", [T("drill", "Bohrmaschine", Term_Status="DRAFT")], D, "WARN"),
+        ("term in conflict", R("Return the drill"), "Akkuschrauber zurück", [T("drill", "Bohrmaschine", Term_Status="CONFLICT")], D, "WARN"),
+        ("retired term is not asked for", R("Return the drill"), "Akkuschrauber zurück", [T("drill", "Bohrmaschine", Term_Status="DEPRECATED")], D, None),
+        ("preferred term forces nothing", R("Return the drill"), "Bohrmaschine zurückbringen", [T("return", "Rückgabe", Binding="preferred")], D, "WARN"),
+        ("preferred term, its ban holds", R("Return the drill"), "Bohrmaschine retournieren", [T("return", "Rückgabe", Binding="preferred", Forbidden_Target="retournieren")], D, "FAIL"),
+        ("contextual term at its place", R("New order", Screen="Checkout"), "Neue Reihenfolge", [T("order", "Bestellung", Binding="contextual", Context="checkout")], D, "FAIL"),
+        ("contextual term elsewhere", R("New order", Screen="Sort list"), "Neue Reihenfolge", [T("order", "Bestellung", Binding="contextual", Context="checkout")], D, "WARN"),
+        ("term of another market", R("The drill", Market="AT"), "Bohrer", [T("drill", "Bohrmaschine", Market="DE")], D, None),
+        ("the longer term covers the shorter", R("Open the order history"), "Bestellverlauf öffnen", order, D, None),
+        ("the shorter stands there as well", R("Order history of this order"), "Bestellverlauf dieses Kaufs", order, D, "FAIL"),
+        ("banned word inside another term", R("Order confirmation"), "Bestellung bestätigt", order, D, None),
+        ("banned word by itself", R("Order confirmation of the order"), "Bestellung bestätigt für den Auftrag, Bestellung 5", order, D, "FAIL"),
+        ("wrong concept, concept known", R("Case closed", Concept_ID="matter"), "Koffer geschlossen", case_, D, "FAIL"),
+        ("right concept, concept known", R("Case closed", Concept_ID="matter"), "Fall geschlossen", case_, D, None),
+        ("two concepts, nothing decides", R("Case closed"), "Koffer geschlossen", case_, D, "WARN"),
+        ("exception at its place", R("Your loan", Screen="Bank page"), "Ihre Ausleihe", loan, D, "FAIL"),
+        ("exception elsewhere", R("Your loan", Screen="Tools"), "Ihre Ausleihe", loan, D, None),
+        ("plural in the source, banned word", R("Your loans"), "Ihre Kredite", loan, D, "FAIL"),
+        ("plural in an English target", dict(Source_Text="Đơn hàng", Source_Locale="vi-VN"), "Orders", [T("Đơn hàng", "order")], "en-GB", None),
+        ("another word in an English target", dict(Source_Text="Đơn hàng", Source_Locale="vi-VN"), "Purchases", [T("Đơn hàng", "order")], "en-GB", "FAIL"),
+        ("plural with another vowel", R("Return the books"), "Bücher zurückgeben", [T("book", "Buch")], D, "WARN"),
+        ("adjective bends as well", R("With a saved card"), "Mit einer gespeicherten Karte", [T("saved card", "gespeicherte Karte")], D, "WARN"),
+        ("end of a compound", R("Customer order"), "Kundenauftrag", order, D, "WARN"),
+        ("Arabic article on the word", R("Cancel the order"), "إلغاء الطلب", [T("order", "طلب")], "ar-SA", "WARN"),
+        ("short word, other word", R("Return the bike"), "Radio zurückgeben", [T("bike", "Fahrrad")], D, "FAIL"),
+        ("Vietnamese marks are letters", R("Lock the door"), "Khoa cửa", [T("lock", "khóa")], "vi-VN", "FAIL"),
+    ]
+    for name, row, tgt, terms, loc, expect in binding:
+        got = [i for i in qa.check_row(row, tgt, terms, loc) if i[1] in ("glossary", "forbidden")]
+        level = "FAIL" if any(i[0] == "FAIL" for i in got) else "WARN" if got else None
+        ok = level == expect
+        bad += not ok
+        print("%-4s %-36s expected=%-5s got=%s" % ("OK" if ok else "FAIL", name, expect, got))
     dup = qa.check_consistency([("K1", "Off", "state", "Désactivé"), ("K2", "Off", "state", "Arrêt"),
                                 ("K3", "Off", "button", "Désactiver")])
     ok = [k for k, _ in dup] == ["K2"]
