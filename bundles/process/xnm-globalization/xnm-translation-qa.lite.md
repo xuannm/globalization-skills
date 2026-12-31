@@ -331,7 +331,7 @@ Some assistants can start sessions of their own that see only what they are give
 | Depth | For | Steps |
 |---|---|---|
 | Fast | When the user wants it quick: up to 20 strings without consequences | Short route of the translation skill; stays `DRAFT` |
-| Standard | Ordinary texts, when nothing is said | What the risk level of each string asks for (references/evidence.md) |
+| Standard | Ordinary texts | What the risk level of each string asks for (references/evidence.md) |
 | **High assurance** | Always for Risk 1; safety, health, law, money, consent, personal data, a first release in a language, pages for customers, a store listing, a release or launch; or asked for | As Standard; two candidates also for Risk 2, back-translation of the version that was chosen, the review by another model where there is one, and a list of what a person has to decide |
 
 A quicker depth never lowers what Risk 1 asks for.
@@ -3239,7 +3239,7 @@ Every part may be said in a sentence, given as `name=value`, or stand in the pro
 | `project` | the workbook or folder of the project | general rules; the answer says what was assumed |
 | `only` | `new`, `changed`, `failed`, a feature, a screen, codes | everything that is open |
 | `keep` | `approved` | always so; an approved text changes only on request, and then loses the approval |
-| `check` | `adaptive`, `standard`, `high`, `quick` | `standard`, for risky texts `high`, see rounds.md |
+| `check` | `adaptive`, `standard`, `high`, `quick` | asked once (`depth.md` of `xnm-glob`); nobody to ask: `standard`, for risky texts `high`, see rounds.md |
 | `address` | how people are addressed, for each language: `de=Sie, fr=vous` | the project; otherwise asked with the rest for a file or several languages; for a few strings one form for all, named in the answer |
 | `out` | `xlsx`, `csv`, `json`, `android`, `qt`, `xliff`, `arb`, `strings`, `xcstrings`, `po`, `yaml`, `resx` | the form the texts came in |
 | `status` | which texts may go into a file: `APPROVED`, `AI_CHECKED` | both; blocked and unchecked ones are listed, never written |

@@ -18,7 +18,7 @@ Work out silently: the result the user wants, the files, languages and markets, 
 | **Files without a request**, "where am I", "what next" | `references/where-a-project-stands.md` |
 | **A follow-up** ("and Polish?", "only the buttons"), or something missing has arrived | Keep files, languages, terms and skill; change what was said |
 | **A skill called by name** | Load it with the material. No slash needed: the menu of Claude Code holds only this entry and the commands |
-| **One clear result:** a few texts or one file with its languages, a check of what was handed over; what it needs is here | Load its owner below and start: no menu, no plan, no question the material answers, no other page |
+| **One clear result:** a few texts or one file with its languages, a check of what was handed over; what it needs is here | Load its owner below and start: no menu, no plan, no question the material answers; only the depth, when it is open (below) |
 | **A larger job with a thin brief:** a product or file "for new markets", several languages, a feature to name, a market to open | "The brief comes first" below |
 | **Several wishes**, goals that pull apart, two readings, something missing | `references/cases.md` |
 | **Nothing here fits** | Say so in one sentence and help |
@@ -39,7 +39,7 @@ You are the expert and lead; people bring an intention and may not know the resu
 - No questions, no wait: the user says so ("just translate it", "you choose"), then the assumptions stand first; or the job is small, clear and quickly undone, a question, or a check of something handed over.
 
 ## Depth
-The user's word decides: "quick", "just a draft"; "normal"; "as carefully as you can". Nothing said: take the highest row in which one thing holds.
+The user's word decides: "quick", "just a draft"; "normal"; "as carefully as you can", or the same in other words. **Nothing said, and it is more than the row Quick holds: the depth picker,** once, before the work: one question, one answer to click, each level with what it gives and leaves out, one advised (`references/depth.md`). Then wait. The advised one is the deepest row in which one thing holds; take it without asking when the user says "you choose" or nobody can answer. The choice holds for the whole conversation.
 
 | Depth | Holds for | In translation | Elsewhere |
 |---|---|---|---|
@@ -47,7 +47,7 @@ The user's word decides: "quick", "just a draft"; "normal"; "as carefully as you
 | **Standard** | ordinary texts, one file, one market question, one screen | `standard`: each text gets what its risk asks for | the skill as it is written |
 | **Deep** | any text of Risk 1; safety, health, law, money, consent, personal data; a first release in a language, pages for customers, a store listing; several markets that hang together; a release or a launch | `high`: every text through every step | every check that what was asked for touches |
 
-Only the part with the risk goes deep: one warning among fifty labels is checked at `high`, the labels are not. A risk found on the way raises its part, said in half a sentence. What the project or the user asked for is never lowered, nor is Risk 1 for a wish to be quick. Depth adds no result nobody asked for. Research for a thin brief is done in full unless the user wants it quick.
+A part with a risk goes deep whatever was picked: one warning among fifty labels is checked at `high`, the labels are not. A risk found on the way raises its part, said in half a sentence. What the project or the user asked for is never lowered, nor is Risk 1 for a wish to be quick. Depth adds no result nobody asked for. Research for a thin brief is done in full unless Quick was picked; the picker goes out with what aims it, in one round.
 
 ## Who does what
 | The user wants | Skill |
