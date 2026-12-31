@@ -8,7 +8,24 @@ Your AI assistant helps you take a product to other languages and markets: it tr
 
 **23 skills in 1 plugin.** For designers, writers, product managers and translators. Any language. You do not have to learn the skills.
 
-[How it works](#how-it-works) · [Example](#see-it-on-a-real-task) · [Why it works this way](#why-it-works-this-way) · [Install](#getting-started) · [Start here](#start-here) · [What you can ask](#what-you-can-ask) · [What is inside](#what-is-inside) · [Problems](#when-something-goes-wrong) · [All skills](SKILLS.md) · [Latest release](https://github.com/xuannm/globalization-skills/releases/latest)
+[How to call it](#how-to-call-it) · [How it works](#how-it-works) · [Example](#see-it-on-a-real-task) · [Why it works this way](#why-it-works-this-way) · [Install](#getting-started) · [Start here](#start-here) · [What you can ask](#what-you-can-ask) · [What is inside](#what-is-inside) · [Problems](#when-something-goes-wrong) · [All skills](SKILLS.md) · [Latest release](https://github.com/xuannm/globalization-skills/releases/latest)
+
+## How to call it
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/pictures/call-it-narrow-dark.svg">
+  <source media="(max-width: 640px)" srcset="docs/pictures/call-it-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/call-it-dark.svg">
+  <img src="docs/pictures/call-it.svg" alt="The same request in three apps. Claude: /xnm-globalization:xnm-glob, then “Translate this file into German and Thai.” ChatGPT: @xnm-glob, then the same sentence. Codex: $xnm-glob, then the same sentence.">
+</picture>
+
+One name, **`xnm-glob`**, then your request in your own words and any language. To copy, for Claude:
+
+```
+/xnm-globalization:xnm-glob Translate this file into German and Thai.
+```
+
+Attach the file. Not installed yet? [Getting started](#getting-started). More to try: [Start here](#start-here).
 
 ## How it works
 
