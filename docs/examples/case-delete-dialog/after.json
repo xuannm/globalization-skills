@@ -32,9 +32,9 @@
         "paddingBottom": 20,
         "absoluteBoundingBox": {
          "x": 16,
-         "y": 354,
+         "y": 296,
          "width": 328,
-         "height": 270
+         "height": 328
         },
         "children": [
          {
@@ -44,9 +44,9 @@
           "characters": "Permanently delete 24 past loans?",
           "absoluteBoundingBox": {
            "x": 36,
-           "y": 374,
+           "y": 372,
            "width": 288,
-           "height": 52
+           "height": 54
           },
           "style": {
            "fontFamily": "Inter",

@@ -8,40 +8,60 @@ Your AI assistant helps you take a product to other languages and markets: it tr
 
 **23 skills in 1 plugin.** For designers, writers, product managers and translators. Any language. You do not have to learn the skills.
 
-[How it works](#how-it-works) · [Example](#see-it-on-a-real-task) · [Install](#getting-started) · [Start here](#start-here) · [What you can ask](#what-you-can-ask) · [What is inside](#what-is-inside) · [Problems](#when-something-goes-wrong) · [All skills](SKILLS.md) · [Latest release](https://github.com/xuannm/globalization-skills/releases/latest)
+[How it works](#how-it-works) · [Example](#see-it-on-a-real-task) · [Why it works this way](#why-it-works-this-way) · [Install](#getting-started) · [Start here](#start-here) · [What you can ask](#what-you-can-ask) · [What is inside](#what-is-inside) · [Problems](#when-something-goes-wrong) · [All skills](SKILLS.md) · [Latest release](https://github.com/xuannm/globalization-skills/releases/latest)
 
 ## How it works
 
-```mermaid
-flowchart TD
-  you["You say what you want.<br/>A rough idea is enough"] --> ask["xnm-glob asks what is unclear.<br/>You pick an answer, or<br/>say: you choose for me"]
-  ask --> plan["It proposes the steps"]
-  plan --> ok{"Do you agree?"}
-  ok -- "change it" --> plan
-  ok -- "yes" --> work["<b>It works step by step</b><br/>23 skills: terms, translation,<br/>checks, markets, launch"]
-  work -- "a choice is yours" --> pick["You choose"]
-  pick --> work
-  work --> one["One result, with its evidence<br/>and what is still open"]
-  one --> check["<b>You check and decide</b>"]
-```
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/pictures/how-it-works-narrow-dark.svg">
+  <source media="(max-width: 640px)" srcset="docs/pictures/how-it-works-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/how-it-works-dark.svg">
+  <img src="docs/pictures/how-it-works.svg" alt="The sentence “Our 60 shop texts in German and Thai, please. We open in May.” is read in four parts: the texts, the languages, the risk and the material. xnm-glob chooses xnm-localization-project and xnm-project-knowledge, leaves two other skills for later, and gives the file with a status for each text. A person approves.">
+</picture>
 
-You see the result of a step before the next one builds on it. A small, clear request skips the questions and the plan.
+It reads what you mean, not single words, and takes the fewest skills that give the result. For a larger job it proposes the steps first and waits for your yes.
+
+### Skills that work together
+
+A larger job goes through several skills. Here from texts to screens that hold:
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/pictures/together-narrow-dark.svg">
+  <source media="(max-width: 640px)" srcset="docs/pictures/together-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/together-dark.svg">
+  <img src="docs/pictures/together.svg" alt="Five skills in a row, from meaning to terms, translation, check and screens. Each takes what the last one made; faults go back to the translation and are checked again.">
+</picture>
+
+You can stop or turn at any point. A small, clear request goes straight to one skill.
 
 ## See it on a real task
 
 **One question:** "Does this dialog hold in German?" The product is invented.
 
-<a href="docs/examples/case-delete-dialog/README.md"><img src="docs/examples/case-delete-dialog/before-after.svg" width="800" alt="A dialog in English, the same dialog in German where both buttons are cut to the same word, and the German dialog after the changes"></a>
+<a href="docs/examples/case-delete-dialog/README.md"><img src="docs/pictures/case-delete-dialog.svg" width="100%" alt="Before: the dialog works in English; in German both buttons are cut to “Ausleihverlauf…”. After: in German both buttons stand below each other with their whole text, deleting is red, dates are written with the month as a word. The same design mirrored in Arabic."></a>
 
 | | |
 | --- | --- |
 | **First design** | Two buttons side by side, just wide enough for the English words |
 | **What the AI found** | In German both buttons are cut to the same word (1): nobody can tell "keep" from "delete". The date is the 3rd of April or the 4th of March (2). That nothing comes back is easy to miss (3) |
-| **What was decided** | Repair the design, not the words: buttons below each other, dates written by the system, one more sentence. Shorter words would break again in the next language |
-| **After** | Both buttons show their whole text, measured in a browser, also with larger letters |
-| **Still for people** | A native speaker reads the German, legal looks at the rules for deleting, and the team tries it in the real product |
+| **What was decided** | Repair the design, not the words: buttons below each other, dates written by the system, one more sentence, and red for the button that deletes. Shorter words would break again in the next language |
+| **After** | Both buttons show their whole text, measured in a browser, also with larger letters. The same design was then mirrored for Arabic, and it holds there too |
+| **Still for people** | Native speakers read the German and the Arabic, legal looks at the rules for deleting, and the team tries it in the real product |
 
 [Read the whole case](docs/examples/case-delete-dialog/README.md), with the measurements and the screens to try.
+
+## Why it works this way
+
+**One AI session translates, another reads the result without the source.** Whoever translated a text sees what they meant to write. A reader who knows only the translation says what really stands there.
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/pictures/two-readers-narrow-dark.svg">
+  <source media="(max-width: 640px)" srcset="docs/pictures/two-readers-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/two-readers-dark.svg">
+  <img src="docs/pictures/two-readers.svg" alt="One session translates a warning into German. Another, which never sees the source, reads it back: “Turn the device off during the update.” Compared with the source, a “not” is missing. A script, a second translation, a reviewer and a person look at the rest.">
+</picture>
+
+How much is checked follows the risk: a warning goes through every step, a harmless label through fewer. [The method in pictures](docs/method.md) says why, and what none of this can show.
 
 ## Getting started
 
@@ -193,17 +213,12 @@ Still stuck? [Open an issue](https://github.com/xuannm/globalization-skills/issu
 
 ## What is inside
 
-```mermaid
-flowchart TD
-  brand["<b>XNM Design Intelligence</b>"] --> product["<b>Product Design Skills</b><br/>a library of its own:<br/>design of products"]
-  brand --> glob["<b>Globalization Skills</b><br/>this library"]
-  glob --> words["<b>Texts</b><br/>terms, translation,<br/>checks"]
-  glob --> screens["<b>Screens and code</b><br/>what breaks in<br/>other languages"]
-  glob --> markets["<b>Markets</b><br/>culture, rules,<br/>launch"]
-  words -.-> know["<b>Knowledge of languages and countries</b><br/>read for the ones you name"]
-  screens -.-> know
-  markets -.-> know
-```
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="docs/pictures/inside-narrow-dark.svg">
+  <source media="(max-width: 640px)" srcset="docs/pictures/inside-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/inside-dark.svg">
+  <img src="docs/pictures/inside.svg" alt="xnm-glob is the one entry. Behind it stand skills for texts, for screens and code, and for markets. Knowledge of languages and countries is read when needed; your own files come first. Product Design Skills can be added.">
+</picture>
 
 One plugin holds everything in the lower part. Dashed means only when your request needs it. The two libraries work alone; with both installed they share a job and give one answer.
 
@@ -223,6 +238,7 @@ One plugin holds everything in the lower part. Dashed means only when your reque
 
 | Topic | Guide |
 | --- | --- |
+| How it works and why, in pictures | [The method](docs/method.md) |
 | Translating step by step | [Workflow](docs/localization-workflow.md) |
 | Languages and markets | [Overview](docs/languages-and-markets.md) |
 | Your own Excel files, terms and voice | [Your own files](docs/project-knowledge.md) |

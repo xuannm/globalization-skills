@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "xnm-globalization",
   "version": "1.6.0",
-  "description": "XNM Globalization: take a product to any market and any language, with AI: markets as data of the project, screens ready for other languages, names of features, translation in separate steps with context, terms and memory, independent and script checks, visual fit, change detection, what is left before a launch. No market or language is preset. Works alone. Knowledge of an industry plugs in as a separate pack.",
+  "description": "Take a product to any market and any language. Say what you need in your own words: compare markets, prepare screens and code, name features, set up terms, translate, check, and see what is left before a launch. One session translates, another checks without seeing the source; scripts check completeness and fit; people approve. No market or language is preset. Works alone; knowledge of an industry plugs in as a pack.",
   "author": {
     "name": "xuannm",
     "url": "https://github.com/xuannm"
@@ -27,8 +27,8 @@
     "com.openai": {
       "interface": {
         "displayName": "XNM Globalization",
-        "shortDescription": "Markets, languages, checks",
-        "longDescription": "XNM Globalization: take a product to any market and any language, with AI: markets as data of the project, screens ready for other languages, names of features, translation in separate steps with context, terms and memory, independent and script checks, visual fit, change detection, what is left before a launch. No market or language is preset. Works alone. Knowledge of an industry plugs in as a separate pack.",
+        "shortDescription": "Any market, any language",
+        "longDescription": "XNM Globalization takes a product to any market and any language. Say in your own words what you need, add texts, a spreadsheet, screens or code, and it takes the skills that fit.\n\nWHO IT IS FOR\nProduct teams, localization managers, translators, designers and developers.\n\nWHAT IT DOES\n• Markets: what differs in each country, side by side, and what is left before a launch\n• Preparation: screens and code that hold in other languages, also from right to left\n• Terms: a glossary, a brand voice and names of features, also from your own Excel file\n• Translation with context, one status for each text\n• Checks: meaning, completeness, variables, length, fit in the design, consistency\n• Changes: what is new in the source, and what has to be done again\n\nHOW IT WORKS\nMeaning and terms are settled before translation. One session translates; another reads the result without the source, so that a lost \"not\" comes to light. The risk of a text decides how much is checked: a warning goes through every step, a harmless label through fewer.\n\nLIMITS\nThe AI approves nothing: its highest status is AI_CHECKED, and people approve. It does not replace a native speaker or a lawyer. Independent checks need separate sessions; where the app cannot start them, it tells you which chat to open. No market or language is preset. Results vary between runs.\n\nStart with: xnm-glob",
         "developerName": "xuannm",
         "category": "Productivity",
         "brandColor": "#08635F",

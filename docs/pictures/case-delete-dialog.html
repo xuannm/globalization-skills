@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>A dialog in English and German, then after the changes in German and Arabic</title>
+<link rel="stylesheet" href="pictures.css">
+<style>
+body { padding:0; color:#15202b }
+.p { background:#e6ece9; padding:24px 26px; border-radius:16px; display:grid; grid-template-columns:repeat(3,362px); column-gap:32px }
+h2 { font-size:19px; line-height:25px; letter-spacing:-.01em } h2 + p { font-size:15px; line-height:21px; color:#475563; margin-bottom:12px }
+.s { position:relative; width:362px; overflow:hidden; border:1px solid #aebbb5; border-radius:18px } .s iframe { position:absolute; left:0; bottom:0; width:360px; height:640px; border:0 }
+.half { height:217px } .full { height:640px } .cut { height:338px; border-radius:0; border:0 } .cut .s { position:absolute; left:0 } .cut .up { top:0; height:116px; border-radius:18px 18px 0 0 } .cut .up iframe { top:-28px; bottom:auto } .cut .low { bottom:0; height:217px; border-radius:0 0 18px 18px }
+.half + h2 { margin-top:27px }
+.n { font-style:normal; position:absolute; width:27px; height:27px; border-radius:50%; background:#6d28d9; color:#fff; font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2.500px #fff }
+</style>
+<body data-wide="1202" data-views="wide">
+<div class="p">
+  <div><h2>Before, in English</h2><p>It works</p><div class="s half"><iframe name="en" src="../examples/case-delete-dialog/before.html?lang=en"></iframe></div>
+    <h2>Before, in German</h2><p>Keep or delete? Nobody can tell</p><div class="s cut"><div class="s up"><iframe name="de0" src="../examples/case-delete-dialog/before.html?lang=de"></iframe></div><div class="s low"><iframe name="de" src="../examples/case-delete-dialog/before.html?lang=de"></iframe></div>
+    <i class="n" style="left:167px;top:241px">1</i><i class="n" style="left:216px;top:62px">2</i><i class="n" style="left:290px;top:186px">3</i></div></div>
+  <div><h2>After, in German</h2><p>One change in the design, and every word is there</p><div class="s full"><iframe name="de2" src="../examples/case-delete-dialog/after.html?lang=de"></iframe>
+    <i class="n" style="left:320px;top:502px">1</i><i class="n" style="left:298px;top:90px">2</i><i class="n" style="left:288px;top:440px">3</i></div></div>
+  <div><h2>After, in Arabic</h2><p>The same design, mirrored, with its own dates</p><div class="s full"><iframe name="ar" src="../examples/case-delete-dialog/after.html?lang=ar"></iframe></div></div>
+</div>
+</body>
+</html>

@@ -8,8 +8,9 @@
   "plugins": [
     {
       "name": "xnm-globalization",
+      "displayName": "XNM Globalization",
       "source": "./plugins/process/xnm-globalization",
-      "description": "XNM Globalization: take a product to any market and any language, with AI: markets as data of the project, screens ready for other languages, names of features, translation in separate steps with context, terms and memory, independent and script checks, visual fit, change detection, what is left before a launch. No market or language is preset. Works alone. Knowledge of an industry plugs in as a separate pack.",
+      "description": "Take a product to any market and any language. Say what you need in your own words: compare markets, prepare screens and code, name features, set up terms, translate, check, and see what is left before a launch. One session translates, another checks without seeing the source; scripts check completeness and fit; people approve. No market or language is preset. Works alone; knowledge of an industry plugs in as a pack.",
       "author": {
         "name": "xuannm"
       },
