@@ -34,7 +34,7 @@ Asked to see the translations side by side, to review them without knowing the l
 
 - Output FitMatrix, Risks and Remediation, and apart from them "Seen in the running product" when screenshots were supplied.
 - Separate existing defects from new ones.
-- If the short version loses meaning, propose a separate layout change; do not adjust it yourself.
+- For each text that does not fit, name the class and the remedy by "When a text does not fit" in references/workflow.md: room in the layout first, then a shorter wording that says the same, then the designer. Propose; do not adjust it yourself.
 - Never use pseudo text as evidence that a real translation fits the UI.
 
 Columns of FitMatrix are in references/schemas.md.

@@ -17,7 +17,7 @@ Each line has its basis: [W] W3C, Text size in translation, https://www.w3.org/I
 - Let boxes grow and text flow again; no narrow box of fixed width; do not shorten words only to make them fit. [W]
 - Chinese and Korean signs count as two Latin letters in width, Japanese also takes more room for the same number of signs. Fewer signs do not mean less room. [W]
 - Other languages than those of the table: measure with a sample, do not take the figure over. [S]
-- What gives way first is decided once for each component: wrap, second line, smaller part beside it, scroll, or cut with a way to see it all. A warning, a price, a consequence and a unit are never cut. [S]
+- What gives way first is decided once for each component: wrap, second line, smaller part beside it, scroll, or cut with a way to see it all. A warning, a legal text, a price, a consequence and a unit are never cut. [S]
 
 ## Right to left
 | Mirrors | Stays |

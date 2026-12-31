@@ -33,10 +33,10 @@ A screen drawn around short English words has to be drawn again for each languag
 | Choice of language | own name of each language, no flag for a language, easy to find for somebody who cannot read the screen |
 | Pictures and symbols | hands, animals, maps, people, text in pictures: a question for somebody of the market |
 
-4. For a text with little room give a limit: the room in the design first, the figure for expansion as an estimate. Write it as `Max_Chars` with its basis, so that translation and check use the same number.
+4. For a text with little room give a limit: the room in the design first, the figure for expansion as an estimate. A limit the design or the specification states goes into `Max_Chars` with its basis, so that translation and check use the same number. An estimate stays a planning figure, named as one, and never goes there.
 5. Test before any translation: long pseudo text, a pseudo text from right to left, the largest text size of the system, the smallest display. Name the frames to try.
 
-A limit is no reason to shorten a text until it says something else, least of all a warning or a consequence. If the meaning does not fit, the design changes: second line, larger part, less beside it.
+A limit is no reason to shorten a text until it says something else, least of all a warning or a consequence. The layout is asked first, the wording second: second line, larger part, less beside it; only where the room is fixed a shorter wording that says the same; else the designer decides. The order, and what counts as overflow and what only as a risk: "When a text does not fit" in `references/workflow.md`.
 
 ## Same or different
 Read `references/market-design.md`. It decides what differs, not how to design.
@@ -71,7 +71,6 @@ For a screen: the findings in the order of repair: place, what goes wrong and in
 
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass. What each document and script holds: `references/files.md`. The team's own Excel, CSV or JSON is read with `scripts/project_book.py`, not by hand.
-- `references/workflow.md`: choosing a skill, the order of a translation project, the Figma and Excel handover, how to present a reply, pages of a drawn report. Read when several skills, roles or files work together, or to find the step.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/market-culture.md`: what people of a market may expect: questions for each topic, kind and basis of a statement, how far cultural models carry.
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.

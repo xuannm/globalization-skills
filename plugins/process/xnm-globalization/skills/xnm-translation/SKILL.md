@@ -54,7 +54,7 @@ These strings stay `DRAFT` and do not enter the translation memory.
    - Keep action, object, negation, condition, urgency, numbers and units. Never drop content to fit the container.
    - Keep every variable, tag and line break count. Apply references/globalization.md for printf and ICU.
    - Use `Term_Target` for every `Term_Source` in the sentence. Never use `Forbidden_Target`.
-   - Where `Max_Chars` exists, do not exceed it. If the full meaning cannot fit, give the shortest correct version and record it in `Notes`.
+   - Where `Max_Chars` exists, do not exceed it. If the full meaning cannot fit, give the shortest version that keeps it, over the limit, and record it in `Notes`: the layout or the owner of the limit decides, not another cut ("When a text does not fit", references/workflow.md).
 5. In Python, for each candidate: `target = qa_check.fix_typo(target, locale=...)`, then `issues = qa_check.check_row(context_row, target, terms, locale=...)`, and write `qa_check.fmt(issues)` into the candidate's `QA_Issues` column (empty when clean), because the review step reads it from there. The file is `scripts/qa_check.py`. Do not edit the script. If Python cannot run, record every format check as `NOT_CHECKED`, never as PASS.
 6. A candidate with a FAIL: rewrite until clean and run again, at most twice, without changing the meaning to get past the script.
 7. Assign a random `Cand_ID`, shuffle the row order, and output `candidates.csv` and `blind.csv` (`Key, Target` only; only candidates of Risk 1 and 2 rows). A light batch has no `blind.csv`: guide the user straight to the review step.
@@ -101,7 +101,6 @@ For the few texts where the choice is one of tone or emphasis, or when the user 
 
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass. What each document and script holds: `references/files.md`.
-- `references/workflow.md`: choosing a skill, the order of a translation project, the Figma and Excel handover, how to present a reply, pages of a drawn report. Read when several skills, roles or files work together, or to find the step.
 - `references/quality.md`: kinds of faults, severity, gates, the meaning element by element, quick, standard and high, what a picture shows.
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
 - `references/quality-model.md`: the quality model of a project: weights, points, limits, scopes by kind of text and language, sample, score, contested findings. Read before setting one up or scoring.

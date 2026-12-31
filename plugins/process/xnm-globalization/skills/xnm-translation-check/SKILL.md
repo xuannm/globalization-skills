@@ -35,7 +35,7 @@ Written for any industry. One is named or shown (`--fintech`, `Industry: health`
 | Code | Check | Level |
 |---|---|---|
 | L10N-01 | A StringID lacks a translation in a release language (empty cell, "TBD", identical to the source when it is not a proper name) | M |
-| L10N-02 | Overflow: measured width > text layer width (fixed-width text) or > MaxWidth; character count > MaxChars | C if meaning is lost / content covered, M if cut with an ellipsis |
+| L10N-02 | Text too long for its place, always with its class: `Confirmed`, `Risk` or `Limit` (see "Too long: three classes") | Confirmed: C if meaning is lost, content is covered, or a warning, legal text, price, consequence or unit is cut; M if other text is cut with an ellipsis. Limit: C if the system refuses or cuts the text and meaning is lost, else M. Risk: m, or M for a warning, legal text, price, consequence or unit; "to verify" |
 | L10N-03 | Text in Figma that is not in the Excel (hard text) | M |
 | L10N-04 | Placeholders differ between languages: `%s %d %1$s %.2f %ld {0} {name} <b>`. An ICU plural or select message is compared by argument name and type, and each language must have its `other` branch; its branches are expected to differ | M |
 | L10N-05 | Units and formats per market: km/mi, °C/°F, 12h/24h, date order, decimal separator, currency | m |
@@ -45,6 +45,14 @@ Written for any industry. One is named or shown (`--fintech`, `Industry: health`
 | L10N-09 | Script not supported by the font (tofu boxes): check the glyphs exist in the font | C |
 
 Codes missing from this table are reserved for industry packs.
+
+### Too long: three classes
+The number of characters is a sign, no proof. Count and report the classes apart; only `Confirmed` is called overflow.
+| Class | Basis |
+|---|---|
+| `Confirmed` | the translation measured in the design tool with the font of the design, wider or higher than its layer; or seen cut in the running product |
+| `Risk` | character count over a `MaxChars` that comes from the layout or whose origin is unknown; width estimated outside the design tool, also with the real font file, over the layer or `MaxWidth`. Next step: measure it in the design (`xnm-visual-qa`) |
+| `Limit` | over a maximum that a system enforces (field, store listing, message), named with its source. A fault also where the screen has room |
 
 ## Reference script
 ```python
@@ -81,17 +89,20 @@ def missing_glyphs(s, font_path):
 - Width measured with Pillow is an estimate (no advanced kerning / complex shaping for Thai, Arabic, Devanagari); record `Confidence: Measured (font estimate)` and flag complex scripts for a re-check on the device.
 - Without the real font: estimate with `characters × average width (≈0.55 × fontSize for Latin, ≈1.0 × fontSize for CJK)` and record `Inferred`.
 
-## Proposed fixes (required for every overflow)
-Give 1–3 options, in order of preference:
-1. A shorter translation that keeps the meaning (state "needs review by a native translator").
-2. A layout change: let the layer grow to X px, allow 2 lines, reduce padding.
-3. Add a `MaxChars` for the StringID to the Excel to prevent a recurrence.
+## Proposed fixes (required for every L10N-02)
+In this order; go on only when the step before is answered with no:
+1. **Can the layout make room?** Let the layer grow to X px, allow 2 lines, have less beside it. Yes: propose that, the translation stays. Not known (no design at hand, component not seen): name what has to be found out and from whom, then ask again; a shorter translation may stand beside it, marked "only if the room is fixed". For a `Limit` start at 2.
+2. **A shorter translation that says the same** (state "needs review by a native translator").
+3. **None keeps the whole meaning:** the full text stays, and the designer decides; for a `Limit`, the owner of the system.
+
+A warning, a legal text, a price, a consequence and a unit are never cut and lose nothing on the way. No smaller font. Where the room is really fixed, propose a `MaxChars` with its reason for the Excel, so that it does not happen again.
 Never edit the original Excel or Figma before approval.
 
 ## Weak and strong
 | | Weak | Strong |
 |---|---|---|
-| Overflow | "German is too long." | "STR-PAY-014, de: 214 px in a 180 px layer at 15 pt (19% over); shorter option proposed." |
+| Overflow | "German is too long." | "STR-PAY-014, de: Confirmed, 214 px in a 180 px layer at 15 pt (19% over). The button can grow to 220 px: layout change proposed, text stays." |
+| Length only | "DE overflows: 31 characters, MaxChars 12." | "STR-PAY-020, de: Risk, 31 characters over a MaxChars of 12 of unknown origin; measure in the design, ask whether the button can grow." |
 | Placeholder | "Variables differ." | "STR-ORD-002: EN has {count} and {name}; fr has {count} only." |
 | ICU | "Braces differ between languages." | "Same argument and type in all languages; pl is missing the 'few' form its plural rules need." |
 | Missing | "Some strings are untranslated." | "17 StringIDs have no Arabic value; 4 texts in Figma are not in the spreadsheet (hard-coded)." |
@@ -105,8 +116,9 @@ Never edit the original Excel or Figma before approval.
 # Translation Check – <feature> – <date>
 Languages: <…> · StringIDs in the Excel: <n> · Text nodes in Figma: <n> · Matched: <x%>
 Summary: C · M · m  | By language: DE 12 · FR 7 · …
-## Overflowing strings (sorted by % over)
-| StringID | Screen (node-id) | Language | String | Measured width / Layer width | Proposal |
+## Too long (Confirmed first, then Limit, then Risk; each sorted by % over)
+Confirmed: <n> · Limit: <n> · Risk, to be measured: <n>
+| StringID | Screen (node-id) | Language | String | Class | Size / Room, and how it was found | Can the layout make room? | Proposal |
 ## Missing translations
 ## Hard text in Figma
 ## Placeholders, units, terminology
