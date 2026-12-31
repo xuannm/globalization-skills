@@ -8,8 +8,14 @@ For product teams, localization managers, translators, designers and developers.
 
 ## Start in a minute
 1. Open a new chat after installing.
-2. Say what you need, and attach texts, a spreadsheet, screens or code.
+2. Call it, say what you need, and attach texts, a spreadsheet, screens or code.
 3. Read the result. Then say "repair these", "explain this text" or "what do I do next?"
+
+| In | Type this, then your request |
+| --- | --- |
+| Claude | `/xnm-glob`, then choose `xnm-glob` (full name: `/xnm-globalization:xnm-glob`) |
+| ChatGPT | `@`, then choose `xnm-glob` |
+| Codex | `$xnm-glob` |
 
 Try one of these:
 
@@ -19,7 +25,7 @@ Try one of these:
 - "Will these screens still work in Arabic and German?"
 - "Fix the plurals and dates in this Flutter app, and stop new hard-coded text in pull requests."
 
-If no skill starts, name it: `xnm-glob`, in Claude Code `/xnm-globalization:xnm-glob`. Alone it shows a menu and says where your project stands.
+Often it starts without being called. Called alone, it shows a menu and says where your project stands.
 
 ## Jobs it does
 
