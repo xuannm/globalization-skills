@@ -199,7 +199,7 @@ seen = weighed("stopped", "STOP")
 case("a stop from the product risk holds a language at the lower level", "1 STOP" in seen and "NOT READY" in seen, seen)
 seen = weighed("later", "FIX_LATER")
 case("a fault that may wait is counted and holds nothing by itself", "0 STOP, 0 wait for a decision, 0 accepted by a person, 1 for the next version" in seen, seen)
-case("faults stand by string, not on a sheet for each kind", [s.name for s in pb.read_file(TMP / "books" / rep.BOOKS[1])[0]] == ["Dashboard", "Strings", "Evidence", "Corrections", "Terms"])
+case("faults stand by string, not on a sheet for each kind", [s.name for s in pb.read_file(TMP / "books" / rep.BOOKS[1])[0]] == ["Dashboard", "Strings", "Findings", "Evidence", "Corrections", "Terms"])
 case("they are not replaced", rep.main(["make", str(TMP / "books"), str(TMP / "run")]) == 2)
 with zipfile.ZipFile(TMP / "books" / rep.BOOKS[0]) as z:
     names, first, second = z.namelist(), z.read("xl/worksheets/sheet1.xml").decode(), z.read("xl/worksheets/sheet2.xml").decode()

@@ -29,7 +29,7 @@ Written for any industry. One is named or shown (`--fintech`, `Industry: health`
 2. **Get the text from Figma**: `get_metadata` to list text nodes (name, size). For text content, font and size: use `get_design_context` (after loading the Figma design-to-code guidance), or read `characters`, `fontName`, `fontSize`, `width`, `textAutoResize` through the Figma write tool (load its guidance first; read only, never edit).
 3. **Join** text node ↔ StringID: by layer name or a stored key. Where there is none, matching content against the source language column only finds candidates: one text such as "Off" can be a button on one screen and a state on another. Confirm a candidate by screen, role and state; when a text matches several StringIDs, or several nodes, and nothing tells them apart, mark the pair `Unconfirmed`. Report the match rate from confirmed pairs only, with the unconfirmed pairs listed beside it.
 4. **Run the checks** below by script.
-5. **Report** + optionally export a result Excel (columns `Issue`, `Severity`, `Suggestion` added beside each row, the original file untouched, saved as a new file).
+5. **Report** as the workbook described under "The result as a workbook": every hit of the checks is one row of findings.csv (`Key`, `Locale`, `Severity`, `Category` with the name of the check, `Screen`, `Source`, `Target`, `Finding`, `Evidence`, `Fix`). The original file stays untouched.
 
 ## Checks
 | Code | Check | Level |

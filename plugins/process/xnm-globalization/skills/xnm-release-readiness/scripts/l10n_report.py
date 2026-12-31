@@ -34,7 +34,7 @@ def faults(data):
             v = x.get("Verdict", "").strip().upper()
             if v.startswith("PASS") and not sev:
                 continue
-            out.append({"Locale": x["Locale"], "Key": x["Key"], "Severity": sev if sev in ("Critical", "Major", "Minor", "Preference") else "Not clear", "Found_by": x["Role"], "Category": x.get("Category") or x.get("Element", ""), "What": x.get("Reason", ""), "Better": x.get("Better", ""), "Round": x.get("Round", "")})
+            out.append({"Locale": x["Locale"], "Key": x["Key"], "Severity": sev if sev in ("Critical", "Major", "Minor", "Preference") else "Not clear", "Found_by": x["Role"], "Category": x.get("Category") or x.get("Element", ""), "What": x.get("Reason", ""), "Better": x.get("Better", ""), "Round": x.get("Round", ""), "ID": x.get("ID", "")})
     return out
 
 
@@ -60,28 +60,31 @@ def results(path, data, summary):
     rows = [["Translations, %s" % datetime.date.today().isoformat()], ["Checked by an assistant means: separate sessions found nothing serious. It is no approval by a person, and no comparison with an agency."], [], ["Language", *order, "Total", "Ready for a person"]]
     for i, loc in enumerate(sorted({r["Locale"] for r in final}), 5):
         c = collections.Counter(r["Target_Status"] for r in final if r["Locale"] == loc)
-        rows.append([loc] + [F("COUNTIFS(Translations!$B$2:$B$%d,$A%d,Translations!$F$2:$F$%d,%s$4)" % (n + 1, i, n + 1, pb.col_letters(k)), c[s]) for k, s in enumerate(order, 2)] + [F("SUM(B%d:F%d)" % (i, i), sum(c.values())), F('IF(G%d=0,"",ROUND(100*(B%d+C%d)/G%d,0)&" %%")' % (i, i, i, i), "%d %%" % round(100 * (c["AI_CHECKED"] + c["CHECKED"]) / max(1, sum(c.values()))))])
-    book(path, [{"name": "Overview", "rows": rows, "head": 4, "styles": {1: 4}, "widths": [24, 16, 16, 16, 18, 16, 14, 20], "charts": [bars(rows, 4, "State of the translations", "texts", range(1, 6), len(rows) + 2)]}, table("Translations", final, ""),
+        rows.append([loc] + [F("COUNTIFS(Translations!$B$2:$B$%d,$A%d,Translations!$F$2:$F$%d,%s$4)" % (n + 1, i, n + 1, pb.col_letters(k)), c[s]) for k, s in enumerate(order, 2)] + [F("SUM(B%d:F%d)" % (i, i), sum(c.values())), F("IF(G%d=0,0,(B%d+C%d)/G%d)" % (i, i, i, i), (c["AI_CHECKED"] + c["CHECKED"]) / max(1, sum(c.values())))])
+    book(path, [{"name": "Overview", "rows": rows, "head": 4, "styles": {1: 4}, "cells": {(i, 8): "share" for i in range(5, len(rows) + 1)}, "widths": [24, 16, 16, 16, 18, 16, 14, 20], "charts": [bars(rows, 4, "State of the translations", "texts", range(1, 6), len(rows) + 2)]}, table("Translations", final, ""),
                 table("Candidates", data["Candidates"], "one candidate only"), table("Before and after", choices(data), "nothing had to be corrected"), table("Open decisions", data["Open decisions"], "no open decision is recorded"), table("Who did what", data["Change log"], "no record of the sessions")])
 
 
 def quality(path, data, visual):
-    """Two pages for people, a dashboard and one row for each string, then the evidence behind them."""
+    """Three pages for people, a dashboard, one row for each string and the list of findings, then the evidence behind them."""
     found = []
+    words = {(c["Key"], c["Locale"], c["ID"]): c["Target"] for c in data["Candidates"]}
+    stands = {(r["Key"], r["Locale"]): r["Target"] for r in data["Final translations"]}
     for x in faults(data):
         clear = x["Severity"] in fb.LEVELS
-        found.append({"Key": x["Key"], "Locale": x["Locale"], "Severity": x["Severity"] if clear else "Minor", "Kind": x["Category"] or x["Found_by"], "Finding": x["What"] + ("" if clear else " (level not clear)"), "Evidence": "found by %s, round %s" % (x["Found_by"], x["Round"]) if x["Round"] else "found by " + x["Found_by"], "Fix": x["Better"]})
+        found.append({"Key": x["Key"], "Locale": x["Locale"], "Severity": x["Severity"] if clear else "Minor", "Kind": x["Category"] or x["Found_by"], "Finding": x["What"] + ("" if clear else " (level not clear)"), "Evidence": "found by %s, round %s" % (x["Found_by"], x["Round"]) if x["Round"] else "found by " + x["Found_by"], "Fix": x["Better"],
+                      "State": "Resolved" if (x["Key"], x["Locale"], x["ID"]) in words and words[x["Key"], x["Locale"], x["ID"]] != stands.get((x["Key"], x["Locale"])) else "Open"})      # said about words that were replaced since
     found += [{"Key": x.get("Key", ""), "Locale": x.get("Locale", ""), "Severity": "Major", "Kind": "Fit: " + x.get("Verdict", ""), "Finding": x.get("Finding", ""), "Evidence": "room %s px, needs %s px" % (x.get("Room_px", ""), x.get("Needs_px", "")), "Fix": x.get("Try_first", ""), "Screen": x.get("Screen", "")} for x in visual if x.get("Verdict") != "PASS"]
     locs = sorted({r["Locale"] for r in data["Final translations"]})
     end, src = {(r["Key"], r["Locale"]): r for r in data["Final translations"]}, {r["Key"]: r["Source_Text"] for r in data["Source strings"]}
     heads = dict(enumerate(["Key", "Source", *locs], 1))
     rows = [(i, dict(enumerate([k, src.get(k, "")] + [end.get((k, loc), {}).get("Target", "") for loc in locs], 1))) for i, k in enumerate(dict.fromkeys(r["Key"] for r in data["Final translations"]), 2)]
     full, languages, _, whole = fb.by_string(found, (heads, 1, dict(enumerate(locs, 3)), rows))
-    says = "Everything found in all rounds, also what was repaired or not shared by another reviewer. What is left stands in 01, Open decisions."
-    first = fb.dashboard(found, full, languages, whole, "Faults found on the way", says) if found else {"name": "Dashboard", "rows": [["Faults found on the way"], ["No reviewer found a fault."]], "head": 0, "styles": {1: 4}, "widths": [110]}
+    says = "Everything found in all rounds. Resolved: the words it was said about were replaced since. Open: they still stand, also where another reviewer did not share the finding. What waits for a person stands in 01, Open decisions."
+    first = fb.dashboard(found, full, languages, whole, "Faults found on the way", says) if found else [{"name": "Dashboard", "rows": [["Faults found on the way"], ["No reviewer found a fault."]], "head": 0, "styles": {1: 4}, "widths": [110]}, full]
     proof = [dict({"Check": name}, **x) for name, part in (("Meaning", data["Semantic QA"]), ("Naturalness", [x for x in faults(data) if x["Found_by"] == "fluency"]), ("Back translation", data["Back translation"]), ("Fit", visual)) for x in part]
     missing = [say for part, say in ((data["Semantic QA"], "meaning was not compared in this mode"), (data["Back translation"], "back translation is not part of this mode"), (visual, "nothing was drawn or measured")) if not part]
-    book(path, [first, full, table("Evidence", proof + [{"Check": "NOT_RUN: " + m} for m in missing], "no check left evidence"), table("Corrections", data["Corrections"], "nothing had to be corrected"), table("Terms", data["Terminology"], "the project keeps no terms")])
+    book(path, [*first, table("Evidence", proof + [{"Check": "NOT_RUN: " + m} for m in missing], "no check left evidence"), table("Corrections", data["Corrections"], "nothing had to be corrected"), table("Terms", data["Terminology"], "the project keeps no terms")])
 
 
 def comparison(r, path, costs=()):

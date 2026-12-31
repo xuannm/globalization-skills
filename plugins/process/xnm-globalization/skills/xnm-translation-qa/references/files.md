@@ -30,7 +30,7 @@ Look up the line you need.
 - `scripts/l10n_language.py` shows what holds for a language and lists places that break a rule or sound translated.
 - `scripts/l10n_causes.py` lists texts that go wrong in several languages, and what to look at first.
 - `scripts/project_book.py` reads the project's own Excel, CSV and JSON files with any column names, makes templates, finds contradictions, and writes single cells back safely.
-- `scripts/findings_book.py` makes the workbook of a check of many texts: a dashboard with charts and problems in short, and one row for each string with everything that is wrong with it.
+- `scripts/findings_book.py` makes the workbook of a check of many texts: a dashboard whose figures are formulas, one row for each string, and the list of findings to work through.
 - `scripts/book_charts.py` writes workbooks with sums and charts for the two scripts above and `l10n_report.py`.
 
 ---
