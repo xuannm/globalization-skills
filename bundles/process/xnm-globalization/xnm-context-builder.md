@@ -894,7 +894,7 @@ same = lambda s: re.sub(r"\s+", " ", s).strip().casefold()
 
 def rows_of(path):
     with open(path, encoding="utf-8-sig", newline="") as f:
-        return [{k: (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(f)]
+        return [{k: "" if (v or "").strip() == "'" else (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(f)]
 
 
 def put(path, rows, heads):
@@ -902,7 +902,7 @@ def put(path, rows, heads):
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=heads, extrasaction="ignore")
         w.writeheader()
-        w.writerows({k: "'" + v if isinstance(v, str) and v[:1] in "=+@" else v for k, v in r.items()} for r in rows)
+        w.writerows({k: "'" + v if isinstance(v, str) and v.startswith(("=", "+", "@")) else v for k, v in r.items()} for r in rows)
 
 
 def source(r):
