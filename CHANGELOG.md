@@ -2,6 +2,13 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
+## Not released yet
+
+- **One way for a text that does not fit:** `xnm-global-ui`, `xnm-translation-check`, `xnm-visual-qa`, `xnm-translation` and the shared `workflow.md` now ask in the same order: can the layout make room, then is there a shorter wording that says the same, then the designer decides. Before, the check of a spreadsheet, the drawing by `screen_fit.py` and the order of a project began with a shorter translation.
+- **A length is a sign, no proof:** L10N-02 names `Confirmed` (measured in the design or seen in the product), `Risk` (number of characters, estimate) and `Limit` (a maximum that a system enforces). Only the first is called overflow. The code stays; its table has new columns.
+- **Never cut:** warnings, legal texts, prices, consequences and units.
+- **`Max_Chars`** holds only a limit that the design or the specification states, no estimate; `xnm-global-ui` said otherwise.
+
 ## 1.5.0 (2026-12-30)
 
 The library reads less for the same work, and chooses how carefully by the size and the risk of the texts.

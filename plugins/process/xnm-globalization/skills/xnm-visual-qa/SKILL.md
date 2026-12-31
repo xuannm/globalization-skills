@@ -36,7 +36,7 @@ Asked to see the translations side by side, to review them without knowing the l
 
 - Output FitMatrix, Risks and Remediation, and apart from them "Seen in the running product" when screenshots were supplied.
 - Separate existing defects from new ones.
-- If the short version loses meaning, propose a separate layout change; do not adjust it yourself.
+- For each text that does not fit, name the class and the remedy by "When a text does not fit" in references/workflow.md: room in the layout first, then a shorter wording that says the same, then the designer. Propose; do not adjust it yourself.
 - Never use pseudo text as evidence that a real translation fits the UI.
 
 Columns of FitMatrix are in references/schemas.md.
@@ -61,7 +61,6 @@ With a picture of the screen in the target language, or the text put into the de
 
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass. What each document and script holds: `references/files.md`. The team's own Excel, CSV or JSON is read with `scripts/project_book.py`, not by hand.
-- `references/workflow.md`: choosing a skill, the order of a translation project, the Figma and Excel handover, how to present a reply, pages of a drawn report. Read when several skills, roles or files work together, or to find the step.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/quality-model.md`: the quality model of a project: weights, points, limits, scopes by kind of text and language, sample, score, contested findings. Read before setting one up or scoring.
