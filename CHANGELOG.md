@@ -13,6 +13,7 @@ Culture of a market: how to find out, for whom a finding holds, and whether a ch
 - **One source counts once,** also when several statements name it. Figures of GLOBE and other models are stopped like those of Hofstede and Hall.
 - **Slogans made anew (transcreation):** `xnm-translation` writes them from a brief, and the review compares them with the brief. Never for warnings, prices, consent, conditions or buttons.
 - Not tried with a model or with people yet.
+- **Scripts say what is wrong:** the checks that ended in a Python error for a file that is missing or cannot be read now say so in one line and end with code 2; `--help` prints how to use them.
 
 ## 1.6.0 (2026-12-31)
 

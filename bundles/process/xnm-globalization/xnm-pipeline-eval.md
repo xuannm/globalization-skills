@@ -3148,7 +3148,14 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    if {"-h", "--help"} & set(sys.argv[1:]):
+        print(__doc__)
+        sys.exit(0)
+    try:
+        sys.exit(main(sys.argv))
+    except (OSError, UnicodeDecodeError) as why:
+        print("The file cannot be read: %s" % why)
+        sys.exit(2)
 ```
 
 ---
