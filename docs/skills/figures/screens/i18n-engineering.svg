@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="280" viewBox="0 0 480 240" role="img" aria-label="The program holds no words, only keys. Beside it lies one file for each language. A new language is a new file.">
+<style>svg{--ink:#15202b;--soft:#51606d;--line:#b9c4cd;--hair:#dbe2e7;--paper:#ffffff;--panel:#f3f6f8;--accent:#0b6b55;--fill:#0b6b55;--on:#ffffff;--bad:#b3420f}@media (prefers-color-scheme:dark){svg{--ink:#e9eef3;--soft:#a5b2bd;--line:#4b5965;--hair:#2d3842;--paper:#161d25;--panel:#1a222b;--accent:#63d2b1;--fill:#0d755d;--on:#ffffff;--bad:#ff9d6b}}
+text{font:400 15px Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}.b{font-weight:600}.s{font-size:13px}.h{font-size:21px;font-weight:600}.q{fill:var(--soft)}.a{fill:var(--accent)}.w{fill:var(--bad)}.F{fill:var(--on)}.m{text-anchor:middle}.e{text-anchor:end}.i{fill:none;stroke:var(--soft);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}</style>
+<defs><marker id="n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .8 9 5 0 9.2z" fill="var(--soft)"/></marker><marker id="ac" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .8 9 5 0 9.2z" fill="var(--accent)"/></marker><marker id="wa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 .8 9 5 0 9.2z" fill="var(--bad)"/></marker></defs>
+<rect x=".5" y=".5" width="479" height="239" rx="12" fill="var(--paper)" stroke="var(--hair)"/>
+<rect x="20" y="60" width="170" height="100" rx="8" fill="none" stroke="var(--line)" stroke-width="1.6"/>
+<path class="i" d="M194 84L256 70" style="stroke:var(--accent)" marker-end="url(#ac)"/>
+<path class="i" d="M194 110L256 110" style="stroke:var(--accent)" marker-end="url(#ac)"/>
+<path class="i" d="M194 136L256 150" style="stroke:var(--soft);stroke-dasharray:5 5" marker-end="url(#n)"/>
+<rect x="260" y="52" width="200" height="34" rx="8" fill="var(--panel)"/>
+<rect x="260" y="93" width="200" height="34" rx="8" fill="var(--panel)"/>
+<rect x="260" y="134" width="200" height="34" rx="8" fill="none" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="20" y="30" class="b">A new language is a new file</text>
+<text x="105" y="105.8" class="m">program</text>
+<text x="105" y="124.8" class="m">t(“files”, n)</text>
+<text x="360" y="73.5" class="m s">en: one, other</text>
+<text x="360" y="114.5" class="m s">pl: one, few, many, other</text>
+<text x="360" y="155.6" class="m s">next one</text>
+<text x="20" y="194">No line of the program changes.</text>
+<text x="20" y="220" class="q s">A check with each change, so that it stays so</text>
+</svg>

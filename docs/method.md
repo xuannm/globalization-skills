@@ -47,6 +47,8 @@ How the library works and why it was built like this. For everyday use you need 
 
 **Why:** a team has one design and many languages. What is repaired once in the component does not come back with the next language.
 
+**Go deeper:** [the lectures](skills/README.md) take every skill by itself, with the theory it stands on.
+
 ---
 
 © 2026 xuannm. Globalization Skills. License CC BY-ND 4.0. Origin ID: udt-d82cbdd0c0c5

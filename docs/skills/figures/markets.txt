@@ -1,0 +1,63 @@
+== four-kinds 240 | Four kinds of statement about a market, from fixed to open: law, custom, what people expect, what somebody believes. Each needs another proof.
+t 20 30 "“It is different there.” How do we know?" b
+box 20 56 100 60 "Law" a
+box 128 56 100 60 "Custom" s
+box 236 56 104 60 "Expectation" s
+box 348 56 112 60 "“They like red”" osw
+t 70 138 "look it up" msq
+t 178 138 "see it there" msq
+t 288 138 "ask them" msq
+t 404 138 "who says so?" msw
+line 20 156 460 156 q>
+t 20 176 "firm" sq
+t 460 176 "a guess" esq
+t 20 220 "What it rests on decides what may be changed for it" sq
+
+== market-profile 240 | Below lies what a public standard says for every country. Above it your own table with only what differs. An update changes the lower layer only.
+t 20 30 "Facts below, decisions above" b
+box 60 124 360 46 "shipped: currency, week, formats" s
+box 60 70 170 46 "yours: Quebec by itself" as
+box 240 70 180 46 "yours: prices with tax" as
+line 40 170 40 124 q
+t 34 152 "new" esq
+t 20 200 "An update never touches your decisions"
+t 20 224 "No market is preset, no group is advice" sq
+
+== market-culture 244 | An average of a country lies between two curves that overlap widely. Most differences are within a country, not between two.
+t 20 30 "A country is not a person" b
+line 40 160 440 160 q
+curve 40 158 100 140 170 76 230 62 290 84 350 142 410 158 af
+curve 80 159 150 144 220 84 280 66 340 82 400 140 440 158 q
+line 232 56 232 160 ad
+line 282 56 282 160 qd
+t 226 52 "A" esa
+t 290 52 "B" sq
+t 240 182 "between the averages: little. Within: a lot." ms
+t 20 212 "“They are reserved” is no finding about your user" sw
+t 20 232 "Ask this group, about this product" sq
+
+== feature-naming 240 | One name in five places: in the advertisement, in the app, on the product, in the manual, at the service. In one it is different, and there people get lost.
+t 20 30 "Heard here, searched there" b
+box 20 60 80 44 "advert" as
+box 110 60 80 44 "app" as
+box 200 60 80 44 "product" as
+box 290 60 80 44 "manual" osw
+box 380 60 80 44 "service" as
+line 60 106 60 134 420 134 420 106 a
+line 330 106 330 128 wd
+t 330 152 "another name" msw
+t 60 156 "“Cool Boost”" sa
+t 20 188 "Keep it, explain it, translate it or make it anew?" s
+t 20 220 "It must not promise more than the thing can do" sq
+
+== market-launch 240 | Topics as rows: language done with proof, payment in work, address open, law blocked. A topic nobody mentioned is open, not fine.
+t 20 30 "Nobody spoke of it, so it is open" b
+box 20 50 200 30 "Words" s
+box 20 86 200 30 "Works in the language" s
+box 20 122 200 30 "Paying" s
+box 20 158 200 30 "Returns" s
+box 236 50 224 30 "done: report, 3 May, Ana" as
+box 236 86 224 30 "in work" s
+box 236 122 224 30 "“done”, without proof" osw
+box 236 158 224 30 "nobody mentioned it" osw
+t 20 220 "It shows what is proved. People open the market." sq
