@@ -22,7 +22,7 @@
 | more than about 150 texts, or a job that broke off | `scripts/l10n_batch.py`, references/delivery.md: batches, each worked as above |
 | the same without Python | the four steps of references/handoff.md |
 
-How carefully (references/rounds.md): what the user or the project asked for, never less. "Normal" is `adaptive`, "just a draft" is `quick` or the short route, "as carefully as you can" is `high`. Nothing said: first fill `Risk` for every text (unsure: the higher), then `standard`, which gives each text what its risk asks for in references/evidence.md. Take `high` for Risk 1 (these texts at least), and for safety, health, law, money, consent, personal data, a first release in a language, pages for customers, a store listing, a release or launch. `adaptive` left more small faults than checking everything and reads a missing Risk as low. Say in half a sentence which you took, and say so if sessions or another model are missing. No workbook, no terms and no pictures are no reason to stop: translate with what is there and say what it rests on.
+How carefully (references/rounds.md): what the user or the project asked for, never less. "Normal" is `adaptive`, "just a draft" is `quick` or the short route, "as carefully as you can" is `high`. Nothing said and more than 20 texts: the depth picker, once, then wait (`depth.md` of `xnm-glob`; quick, `standard` and `high` are its levels). Nobody can answer, or "you choose": first fill `Risk` for every text (unsure: the higher), then `standard`, which gives each text what its risk asks for in references/evidence.md. `high` always for Risk 1 (these texts at least); take or advise it for safety, health, law, money, consent, personal data, a first release in a language, pages for customers, a store listing, a release or launch. `adaptive` left more small faults than checking everything and reads a missing Risk as low. Say in half a sentence which you took, and say so if sessions or another model are missing. No workbook, no terms and no pictures are no reason to stop: translate with what is there and say what it rests on.
 
 A valid translation is not rewritten without a named fault. Asked to improve one, compare before and after (`scripts/l10n_guard.py`) and keep the earlier version unless the new one is better and has lost nothing.
 
@@ -383,7 +383,7 @@ Some assistants can start sessions of their own that see only what they are give
 | Depth | For | Steps |
 |---|---|---|
 | Fast | When the user wants it quick: up to 20 strings without consequences | Short route of the translation skill; stays `DRAFT` |
-| Standard | Ordinary texts, when nothing is said | What the risk level of each string asks for (references/evidence.md) |
+| Standard | Ordinary texts | What the risk level of each string asks for (references/evidence.md) |
 | **High assurance** | Always for Risk 1; safety, health, law, money, consent, personal data, a first release in a language, pages for customers, a store listing, a release or launch; or asked for | As Standard; two candidates also for Risk 2, back-translation of the version that was chosen, the review by another model where there is one, and a list of what a person has to decide |
 
 A quicker depth never lowers what Risk 1 asks for.
@@ -3342,7 +3342,7 @@ Every part may be said in a sentence, given as `name=value`, or stand in the pro
 | `project` | the workbook or folder of the project | general rules; the answer says what was assumed |
 | `only` | `new`, `changed`, `failed`, a feature, a screen, codes | everything that is open |
 | `keep` | `approved` | always so; an approved text changes only on request, and then loses the approval |
-| `check` | `adaptive`, `standard`, `high`, `quick` | `standard`, for risky texts `high`, see rounds.md |
+| `check` | `adaptive`, `standard`, `high`, `quick` | asked once (`depth.md` of `xnm-glob`); nobody to ask: `standard`, for risky texts `high`, see rounds.md |
 | `address` | how people are addressed, for each language: `de=Sie, fr=vous` | the project; otherwise asked with the rest for a file or several languages; for a few strings one form for all, named in the answer |
 | `out` | `xlsx`, `csv`, `json`, `android`, `qt`, `xliff`, `arb`, `strings`, `xcstrings`, `po`, `yaml`, `resx` | the form the texts came in |
 | `status` | which texts may go into a file: `APPROVED`, `AI_CHECKED` | both; blocked and unchecked ones are listed, never written |
@@ -3620,7 +3620,7 @@ python scripts/l10n_rounds.py recheck translations.csv run-de      after anybody
 | repair | the present text, the fault, the record | |
 
 ## How carefully, by what is at stake
-Which one to take: the line "How carefully" of the skill `xnm-translation` (nothing said: `standard`, for risky texts `high`). `--mode high`: every text gets two translators, review, blind back translation, the comparison of meaning and a reader without the source; it is what the script does without the option, so name the mode in every call. `--mode adaptive` puts each text into a class and says why, in `Class_Reason`:
+Which one to take: the line "How carefully" of the skill `xnm-translation` (nothing said: it is asked once; nobody to ask: `standard`, for risky texts `high`). `--mode high`: every text gets two translators, review, blind back translation, the comparison of meaning and a reader without the source; it is what the script does without the option, so name the mode in every call. `--mode adaptive` puts each text into a class and says why, in `Class_Reason`:
 
 | Class | When, for instance | Who reads it |
 |---|---|---|

@@ -300,7 +300,7 @@ Some assistants can start sessions of their own that see only what they are give
 | Depth | For | Steps |
 |---|---|---|
 | Fast | When the user wants it quick: up to 20 strings without consequences | Short route of the translation skill; stays `DRAFT` |
-| Standard | Ordinary texts, when nothing is said | What the risk level of each string asks for (references/evidence.md) |
+| Standard | Ordinary texts | What the risk level of each string asks for (references/evidence.md) |
 | **High assurance** | Always for Risk 1; safety, health, law, money, consent, personal data, a first release in a language, pages for customers, a store listing, a release or launch; or asked for | As Standard; two candidates also for Risk 2, back-translation of the version that was chosen, the review by another model where there is one, and a list of what a person has to decide |
 
 A quicker depth never lowers what Risk 1 asks for.

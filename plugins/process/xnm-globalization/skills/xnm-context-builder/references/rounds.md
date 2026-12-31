@@ -25,7 +25,7 @@ python scripts/l10n_rounds.py recheck translations.csv run-de      after anybody
 | repair | the present text, the fault, the record | |
 
 ## How carefully, by what is at stake
-Which one to take: the line "How carefully" of the skill `xnm-translation` (nothing said: `standard`, for risky texts `high`). `--mode high`: every text gets two translators, review, blind back translation, the comparison of meaning and a reader without the source; it is what the script does without the option, so name the mode in every call. `--mode adaptive` puts each text into a class and says why, in `Class_Reason`:
+Which one to take: the line "How carefully" of the skill `xnm-translation` (nothing said: it is asked once; nobody to ask: `standard`, for risky texts `high`). `--mode high`: every text gets two translators, review, blind back translation, the comparison of meaning and a reader without the source; it is what the script does without the option, so name the mode in every call. `--mode adaptive` puts each text into a class and says why, in `Class_Reason`:
 
 | Class | When, for instance | Who reads it |
 |---|---|---|
