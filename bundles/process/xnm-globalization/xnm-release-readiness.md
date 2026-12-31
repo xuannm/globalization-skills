@@ -7053,6 +7053,8 @@ def main(argv=None):
             return 0
         done = rows_of(argv[2])
         if argv[0] == "review":
+            if not any(t.get("Target", "").strip() for t in done):
+                raise ValueError("%s has no translations (column Target), so nothing was compared" % argv[2])
             found = review(strings, done, relations, terms, exceptions)
             if option(argv, "--out"):
                 put(option(argv, "--out"), found, REPORT)
@@ -7293,6 +7295,8 @@ def main(argv=None):
             print(__doc__)
             return 2
         book = json.loads(pathlib.Path(argv[1]).read_text(encoding="utf-8"))
+        if not isinstance(book, dict):
+            raise ValueError("%s holds no object" % argv[1])
         bad = check(book)
         if argv[0] == "check" or bad:
             print("\n".join(bad) or "%d versions, no fault" % len(book["candidates"]))
@@ -7528,20 +7532,21 @@ def main(argv=None):
             return 0
         if argv[:1] == ["look"] and len(argv) > 1:
             rows, held, out = rows_of(argv[1]), {}, []
-            for r in rows:
-                if not r.get("Target", "").strip():
-                    continue
+            full = [r for r in rows if r.get("Target", "").strip()]
+            if not full:
+                raise ValueError("%s has no translations (column Target), so nothing was looked at" % argv[1])
+            for r in full:
                 loc = r["Locale"] = pb_locales(r["Locale"])[0]
                 held.setdefault(loc, resolve(loc, option(argv, "--project"))[0])
                 out += [{"Key": r["Key"], "Locale": loc, "Level": l, "Topic": t, "What": w, "Target": r["Target"]} for l, t, w in look(r["Target"], loc, held[loc])]
-            for loc, forms in drift([r for r in rows if r.get("Target", "").strip()]):
+            for loc, forms in drift(full):
                 few = min(forms, key=lambda f: len(forms[f]))
                 out += [{"Key": k, "Locale": loc, "Level": "ADVICE", "Topic": "drift", "What": "%s here, %s in %d other texts" % (few, " and ".join(f for f in forms if f != few), sum(len(v) for f, v in forms.items() if f != few)), "Target": next(r["Target"] for r in rows if r["Key"] == k and r["Locale"] == loc)} for k in forms[few]]
             if option(argv, "--out"):
                 put(option(argv, "--out"), out, ["Key", "Locale", "Level", "Topic", "What", "Target"])
             for x in out[:40]:
                 print("%s %s %s %s: %s" % (x["Level"], x["Locale"], x["Key"], x["Topic"], x["What"]))
-            print("%d texts, %d breaches of a rule, %d to look at. A script sees patterns, it does not read" % (len(rows), sum(x["Level"] == "RULE" for x in out), sum(x["Level"] != "RULE" for x in out)))
+            print("%d texts%s, %d breaches of a rule, %d to look at. A script sees patterns, it does not read" % (len(full), ", %d more are empty and were not looked at" % (len(rows) - len(full)) if len(rows) > len(full) else "", sum(x["Level"] == "RULE" for x in out), sum(x["Level"] != "RULE" for x in out)))
             return 1 if any(x["Level"] == "RULE" for x in out) else 0
         if argv[:1] == ["add"] and option(argv, "--out"):
             out = []
@@ -8216,6 +8221,8 @@ def main(argv=None):
                 faults += [(l, t, s) for l, s in verify(d, t["Target"], t["Locale"])]
             for l, t, s in faults[:40]:
                 print("%s %s %s: %s" % (l, t["Locale"], t["Key"], s))
+            if not n and not faults:
+                raise ValueError("%s has no translations, so nothing was checked" % argv[1])
             print("%d translations held against their policy, %d faults" % (n, sum(l == "FAIL" for l, _, _ in faults)))
             return 1 if any(l == "FAIL" for l, _, _ in faults) else 0
         print(__doc__)
@@ -11367,8 +11374,18 @@ if __name__ == "__main__":
     if len(pos) < 2:
         print(__doc__)
         sys.exit(2)
-    found = compare(pos[0], pos[1], get("--source", "en"), get("--locale", ""))
-    print("\n".join("%s %s" % f for f in found) or "every relation of the source was found")
+    if not pos[0].strip() or not pos[1].strip():
+        print("stopped: one of the two texts is empty, so nothing was compared")
+        sys.exit(2)
+    code = get("--locale", "")
+    found = compare(pos[0], pos[1], get("--source", "en"), code)
+    there = {v for v, _, _ in relations(pos[1], code)}
+    gone = [v for v, rel, _ in relations(pos[0], get("--source", "en")) if rel and v not in there and not clock(pos[0])]
+    if gone:
+        print("not compared: %s is not in the translation as a number" % ", ".join(gone))
+    if lang(code) not in WORDS:
+        print("not compared: relations in words, %s" % ("%s is not listed" % code if code else "no language was named"))
+    print("\n".join("%s %s" % f for f in found) or ("nothing found in what was compared" if gone or lang(code) not in WORDS else "every relation of the source was found"))
     sys.exit(1 if any(f[0] == "FAIL" for f in found) else 0)
 ```
 
@@ -13750,7 +13767,11 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    try:
+        sys.exit(main(sys.argv))
+    except (OSError, ValueError, KeyError) as why:
+        print("stopped: %s" % (why if not isinstance(why, KeyError) else "the column %s is missing" % why))
+        sys.exit(2)
 ```
 
 ---
@@ -13900,6 +13921,8 @@ def decide(findings, risks, context=(), functional=(), accepted=()):
     tested = set()
     for t in functional:
         done = t.get("Result", "").upper()
+        if done not in ("", "PASS", "FAIL", "BLOCKED", "NOT_RUN", "NOT_NEEDED"):
+            raise ValueError('functional QA, %s: Result "%s"; it is one of PASS, FAIL, BLOCKED, NOT_RUN, NOT_NEEDED' % (t.get("Case") or "a row", t["Result"]))
         if t.get("Evidence") and (done == "FAIL" or done == "PASS" and t.get("Build") and t.get("Tester")):       # a pass counts for a build, as in functional_qa.py
             tested.add((t.get("Locale", ""), t.get("Place", "")))
         if done == "FAIL":
@@ -13945,7 +13968,10 @@ def main(argv=None):
         risks, faults = read_risks(rows_of(a.risks))
         if faults:
             raise ValueError("; ".join(faults[:5]))
-        rows = decide([r for f in a.files for r in rows_of(f)], risks, rows_of(a.context) if a.context else (), rows_of(a.functional) if a.functional else (), rows_of(a.accepted) if a.accepted else ())
+        findings, tests = [r for f in a.files for r in rows_of(f)], rows_of(a.functional) if a.functional else ()
+        if a.functional and not tests:
+            raise ValueError("%s has no test cases. Leave --functional out when nothing was tested" % a.functional)
+        rows = decide(findings, risks, rows_of(a.context) if a.context else (), tests, rows_of(a.accepted) if a.accepted else ())
         put(a.out, rows, HEAD)
         worst = 0
         for l in sorted({x["Locale"] for x in rows}):
@@ -13955,6 +13981,8 @@ def main(argv=None):
         open_ = sum(not x["Risk_Decided_By"] for x in rows)
         if open_:
             print("%d of %d rows rest on a product risk that nobody has decided" % (open_, len(rows)))
+        if not findings:
+            print("No findings were given. That says nothing about which texts were checked")
         if not a.functional:
             print("No results of functional QA were given: what the product does in these languages is not shown")
         print("Written: %s. A person releases, not this table" % a.out)

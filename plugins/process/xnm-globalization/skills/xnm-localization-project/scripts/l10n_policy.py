@@ -316,6 +316,8 @@ def main(argv=None):
                 faults += [(l, t, s) for l, s in verify(d, t["Target"], t["Locale"])]
             for l, t, s in faults[:40]:
                 print("%s %s %s: %s" % (l, t["Locale"], t["Key"], s))
+            if not n and not faults:
+                raise ValueError("%s has no translations, so nothing was checked" % argv[1])
             print("%d translations held against their policy, %d faults" % (n, sum(l == "FAIL" for l, _, _ in faults)))
             return 1 if any(l == "FAIL" for l, _, _ in faults) else 0
         print(__doc__)

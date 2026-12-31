@@ -161,6 +161,8 @@ def main(argv=None):
             print(__doc__)
             return 2
         rows, today = rows_of(argv[1]), get("--today") or None
+        if not rows:
+            raise ValueError("%s has no statements, so nothing was compared" % argv[1])
         if argv[0] == "resolve":
             out = []
             for (question, subject), claims in subjects(rows).items():

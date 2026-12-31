@@ -140,6 +140,8 @@ def decide(findings, risks, context=(), functional=(), accepted=()):
     tested = set()
     for t in functional:
         done = t.get("Result", "").upper()
+        if done not in ("", "PASS", "FAIL", "BLOCKED", "NOT_RUN", "NOT_NEEDED"):
+            raise ValueError('functional QA, %s: Result "%s"; it is one of PASS, FAIL, BLOCKED, NOT_RUN, NOT_NEEDED' % (t.get("Case") or "a row", t["Result"]))
         if t.get("Evidence") and (done == "FAIL" or done == "PASS" and t.get("Build") and t.get("Tester")):       # a pass counts for a build, as in functional_qa.py
             tested.add((t.get("Locale", ""), t.get("Place", "")))
         if done == "FAIL":
@@ -185,7 +187,10 @@ def main(argv=None):
         risks, faults = read_risks(rows_of(a.risks))
         if faults:
             raise ValueError("; ".join(faults[:5]))
-        rows = decide([r for f in a.files for r in rows_of(f)], risks, rows_of(a.context) if a.context else (), rows_of(a.functional) if a.functional else (), rows_of(a.accepted) if a.accepted else ())
+        findings, tests = [r for f in a.files for r in rows_of(f)], rows_of(a.functional) if a.functional else ()
+        if a.functional and not tests:
+            raise ValueError("%s has no test cases. Leave --functional out when nothing was tested" % a.functional)
+        rows = decide(findings, risks, rows_of(a.context) if a.context else (), tests, rows_of(a.accepted) if a.accepted else ())
         put(a.out, rows, HEAD)
         worst = 0
         for l in sorted({x["Locale"] for x in rows}):
@@ -195,6 +200,8 @@ def main(argv=None):
         open_ = sum(not x["Risk_Decided_By"] for x in rows)
         if open_:
             print("%d of %d rows rest on a product risk that nobody has decided" % (open_, len(rows)))
+        if not findings:
+            print("No findings were given. That says nothing about which texts were checked")
         if not a.functional:
             print("No results of functional QA were given: what the product does in these languages is not shown")
         print("Written: %s. A person releases, not this table" % a.out)

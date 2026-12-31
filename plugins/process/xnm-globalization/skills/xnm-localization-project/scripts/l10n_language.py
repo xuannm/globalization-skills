@@ -200,20 +200,21 @@ def main(argv=None):
             return 0
         if argv[:1] == ["look"] and len(argv) > 1:
             rows, held, out = rows_of(argv[1]), {}, []
-            for r in rows:
-                if not r.get("Target", "").strip():
-                    continue
+            full = [r for r in rows if r.get("Target", "").strip()]
+            if not full:
+                raise ValueError("%s has no translations (column Target), so nothing was looked at" % argv[1])
+            for r in full:
                 loc = r["Locale"] = pb_locales(r["Locale"])[0]
                 held.setdefault(loc, resolve(loc, option(argv, "--project"))[0])
                 out += [{"Key": r["Key"], "Locale": loc, "Level": l, "Topic": t, "What": w, "Target": r["Target"]} for l, t, w in look(r["Target"], loc, held[loc])]
-            for loc, forms in drift([r for r in rows if r.get("Target", "").strip()]):
+            for loc, forms in drift(full):
                 few = min(forms, key=lambda f: len(forms[f]))
                 out += [{"Key": k, "Locale": loc, "Level": "ADVICE", "Topic": "drift", "What": "%s here, %s in %d other texts" % (few, " and ".join(f for f in forms if f != few), sum(len(v) for f, v in forms.items() if f != few)), "Target": next(r["Target"] for r in rows if r["Key"] == k and r["Locale"] == loc)} for k in forms[few]]
             if option(argv, "--out"):
                 put(option(argv, "--out"), out, ["Key", "Locale", "Level", "Topic", "What", "Target"])
             for x in out[:40]:
                 print("%s %s %s %s: %s" % (x["Level"], x["Locale"], x["Key"], x["Topic"], x["What"]))
-            print("%d texts, %d breaches of a rule, %d to look at. A script sees patterns, it does not read" % (len(rows), sum(x["Level"] == "RULE" for x in out), sum(x["Level"] != "RULE" for x in out)))
+            print("%d texts%s, %d breaches of a rule, %d to look at. A script sees patterns, it does not read" % (len(full), ", %d more are empty and were not looked at" % (len(rows) - len(full)) if len(rows) > len(full) else "", sum(x["Level"] == "RULE" for x in out), sum(x["Level"] != "RULE" for x in out)))
             return 1 if any(x["Level"] == "RULE" for x in out) else 0
         if argv[:1] == ["add"] and option(argv, "--out"):
             out = []

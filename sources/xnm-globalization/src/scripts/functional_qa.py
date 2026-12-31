@@ -131,7 +131,10 @@ def main(argv=None):
             return 0
         if not a.file:
             raise ValueError("which file?")
-        wrong, by, failed = read(rows_of(a.file))
+        rows = rows_of(a.file)
+        if not rows:
+            raise ValueError("%s has no cases, so nothing is shown" % a.file)
+        wrong, by, failed = read(rows)
         for w in wrong:
             print("STOP", w)
         for l, c in by.items():

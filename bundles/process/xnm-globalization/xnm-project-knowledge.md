@@ -793,8 +793,18 @@ if __name__ == "__main__":
     if len(pos) < 2:
         print(__doc__)
         sys.exit(2)
-    found = compare(pos[0], pos[1], get("--source", "en"), get("--locale", ""))
-    print("\n".join("%s %s" % f for f in found) or "every relation of the source was found")
+    if not pos[0].strip() or not pos[1].strip():
+        print("stopped: one of the two texts is empty, so nothing was compared")
+        sys.exit(2)
+    code = get("--locale", "")
+    found = compare(pos[0], pos[1], get("--source", "en"), code)
+    there = {v for v, _, _ in relations(pos[1], code)}
+    gone = [v for v, rel, _ in relations(pos[0], get("--source", "en")) if rel and v not in there and not clock(pos[0])]
+    if gone:
+        print("not compared: %s is not in the translation as a number" % ", ".join(gone))
+    if lang(code) not in WORDS:
+        print("not compared: relations in words, %s" % ("%s is not listed" % code if code else "no language was named"))
+    print("\n".join("%s %s" % f for f in found) or ("nothing found in what was compared" if gone or lang(code) not in WORDS else "every relation of the source was found"))
     sys.exit(1 if any(f[0] == "FAIL" for f in found) else 0)
 ```
 
@@ -2734,7 +2744,11 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    try:
+        sys.exit(main(sys.argv))
+    except (OSError, ValueError, KeyError) as why:
+        print("stopped: %s" % (why if not isinstance(why, KeyError) else "the column %s is missing" % why))
+        sys.exit(2)
 ```
 
 ---

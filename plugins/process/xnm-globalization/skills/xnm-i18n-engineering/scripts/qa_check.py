@@ -765,4 +765,8 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv))
+    try:
+        sys.exit(main(sys.argv))
+    except (OSError, ValueError, KeyError) as why:
+        print("stopped: %s" % (why if not isinstance(why, KeyError) else "the column %s is missing" % why))
+        sys.exit(2)

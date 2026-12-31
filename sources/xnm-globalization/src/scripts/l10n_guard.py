@@ -203,6 +203,8 @@ def main(argv=None):
             print(__doc__)
             return 2
         book = json.loads(pathlib.Path(argv[1]).read_text(encoding="utf-8"))
+        if not isinstance(book, dict):
+            raise ValueError("%s holds no object" % argv[1])
         bad = check(book)
         if argv[0] == "check" or bad:
             print("\n".join(bad) or "%d versions, no fault" % len(book["candidates"]))

@@ -278,6 +278,8 @@ def main(argv=None):
             return 0
         done = rows_of(argv[2])
         if argv[0] == "review":
+            if not any(t.get("Target", "").strip() for t in done):
+                raise ValueError("%s has no translations (column Target), so nothing was compared" % argv[2])
             found = review(strings, done, relations, terms, exceptions)
             if option(argv, "--out"):
                 put(option(argv, "--out"), found, REPORT)

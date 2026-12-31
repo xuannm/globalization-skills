@@ -263,6 +263,8 @@ def main(argv=None):
         culture, heads = read(a.culture)
         if "Statement" not in heads or "Basis" not in heads:
             raise ValueError("%s has no columns Statement and Basis" % a.culture)
+        if not culture:
+            raise ValueError("%s has no statements, so nothing was checked" % a.culture)
         if a.do == "plan":
             missing = [r for r in culture if r.get("Would_Change") and not r.get("ID")]
             if missing:
@@ -282,6 +284,8 @@ def main(argv=None):
             design, heads = read(a.design)
             if "Decision" not in heads or "Part" not in heads:
                 raise ValueError("%s has no columns Decision and Part" % a.design)
+            if not design:
+                raise ValueError("%s has no decisions, so none was checked" % a.design)
             found += decisions(design, culture)
     except (OSError, ValueError, csv.Error, UnicodeDecodeError) as e:
         print("Cannot go on: %s" % e, file=sys.stderr)

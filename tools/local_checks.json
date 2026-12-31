@@ -168,6 +168,11 @@
   ],
   [
    "skills",
+   "A check that had nothing to check does not end like a pass",
+   "sources/xnm-globalization/src/scripts/test_nothing_to_check.py"
+  ],
+  [
+   "skills",
    "Statements about a market: what may decide, what may not, what may harm and is open",
    "sources/xnm-globalization/src/scripts/test_l10n_culture.py"
   ],
