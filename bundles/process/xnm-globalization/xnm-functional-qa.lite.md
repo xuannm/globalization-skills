@@ -9,7 +9,7 @@
 # Globalization · xnm-functional-qa
 
 ## What it answers
-Does the product **work** in this language and region. Whether the words are right is the other test, Localization QA; the line between them, and whose fault something is: `references/two-tests.md`. Read it first when both were asked for, or when somebody says only "localization testing". Then give two results, never one.
+Does the product **work** in this language and region. Whether the words are right is the other test, Localization QA; the line between them: `references/two-tests.md`. Read it first when both were asked for, or when somebody says only "localization testing". Then give two results, never one.
 
 It runs nothing by itself. A case counts as tested when a person or a test tool did it in a build and left evidence. A browser, a simulator or a device that can be driven here may be used, and then the build, the device and what was seen are named. Reading code or a design is no functional test.
 
@@ -23,18 +23,20 @@ It runs nothing by itself. A case counts as tested when a person or a test tool 
 1. `python scripts/functional_qa.py read functional.csv --faults faults.csv`. A PASS without evidence, build and tester is NOT_SHOWN.
 2. Severity says how far the **task** is from being done: Critical, it cannot be done or stores something wrong; Major, only with a detour or help; Minor, seen without effect. How much the product risks there is another judgement and is not mixed in (xnm-release-readiness).
 3. Same fault in several languages: one cause, one repair, all languages run again.
-4. Wording goes to Localization QA (`Goes_To` = translation) and is not counted here.
-5. Never fill in a result nobody reported, not even as an example.
+4. **What was seen, why, and who repairs it are three things.** Before a fault goes to a developer or a translator, its cause is shown by evidence: `references/fault-cause.md`. A right text in the file rules out the translation; it does not prove a fault in the code. Not shown: `SUSPECTED` or `UNKNOWN`, `Goes_To` = triage, with the next look and who can do it. Report it at once; never wait for the cause.
+5. Wording goes to Localization QA (`Goes_To` = translation) and is not counted here.
+6. Never fill in a result or a cause nobody has seen, not even as an example.
 
 ## Answer
-For each language: what fails and which task it stops; what was not run; then what passed, in which build. Beside it, one line on Localization QA: done, open, or not asked for. Then the repairs with their owner: code, content, design, service.
+For each language: what fails and which task it stops; what was not run; then what passed, in which build. Beside it, one line on Localization QA: done, open, or not asked for. Then the repairs with their owner, for confirmed causes only; beside them the faults whose cause is open, each with its next look.
 
 ## Weak and strong
 | | Weak | Strong |
 |---|---|---|
 | Result | "German tested, OK" | "de-DE, build 2.0.14, Pixel 8: 11 of 14 passed, 1 failed, 2 not run (mail, refund)" |
 | Fault | "Numbers are wrong" | "FQ-de-DE-04: '1,5' in the amount is stored as 15. Critical. Video 3. Code" |
-| Border | "Bad plural, translator" | "The file holds the form for 2; the product takes the one for 1. Code" |
+| Border | "Bad plural, translator" | "The file of this build holds the form for 2; the log shows that the product takes the one for 1. Code" |
+| Cause | "German is in the file, so code" | "German is in the file. Package not looked at. Cause not known, to triage; next look: whoever builds" |
 | Reach | "Works in all languages" | "Run in de-DE and ar-SA. Six languages not run" |
 
 ## The result as a page
@@ -178,6 +180,91 @@ Priority when an item has several signals: `OUT_OF_SCOPE` with a reason, `BLOCKE
 
 ---
 
+## File: `references/fault-cause.md`
+
+# From what was seen to who repairs it
+
+A tester sees a sign, not a cause. English in a German page can come from the file, the settings, the build, the service or the code, and it looks the same each time. A fault sent to the wrong person comes back after days with "works here". So three things are written down apart:
+
+| | Column | Says | Filled in |
+|---|---|---|---|
+| **Sign** | `Seen` | what stood there, where, in which build, language, region and device | always, at once |
+| **Cause** | `Cause_Kind`, `Cause_State`, `Cause_Shown_By` | which link is broken, how sure that is, what shows it | as far as somebody has looked |
+| **Repair** | `Goes_To` | who changes something | only for a confirmed cause; until then `triage` |
+
+**A fault is never held back for its cause.** It is reported the moment it is seen, with its severity; severity depends on the task and not on the cause. `triage` is the person who divides the faults of this project. Nobody named: ask who it is.
+
+## How sure
+| `Cause_State` | Holds when |
+|---|---|
+| `CONFIRMED` | The broken link itself was seen, for **this** text and **this** build (the line in the file, the content of the package, the answer of the service, a log), and it explains all that was seen. Best proof: only this one thing was changed and the sign was gone |
+| `SUSPECTED` | Signs point there, or the other links are ruled out, but nobody has seen the broken one. Name the next look and who can do it |
+| `UNKNOWN` | Nothing points anywhere yet. A right and complete answer |
+
+What ruled out the others is no proof of the one left. "It is always the cache" is a memory, not a sign. [Zeller] puts it so: a cause is shown only when it was changed and the failure no longer came.
+
+## Narrow it before opening a file
+Costs a minute, needs no code. **First write down and picture the state as it is:** a new installation or an emptied cache can wipe out the only trace.
+
+| What the tester tries | If so, look first at |
+|---|---|
+| Only this text, its neighbours are right | file and key (link 1) |
+| A whole screen or feature | the part of the build with its texts (2), or the service that fills it (4) |
+| Everything, in this language only | build (2), then language in effect (3) |
+| `de-DE` right, `de-AT` wrong | fallback (3) |
+| Right after closing and opening again | the screen is not drawn anew after the change (5) |
+| Right after a new installation or with an emptied store | old texts kept on the device or in between (5) |
+| Right in the test build, wrong from the store | packing (2) |
+| Wrong only with a connection, or first right and then changing | service (4) |
+| Still English in a pseudo language, in which all texts of the files look odd | text in the code, or from a service (1, 4) |
+
+These say where to look first. They prove nothing.
+
+## The links, cheapest first
+Go down until a broken link is **seen**, then stop. A link nobody here can look at is "not looked at", never "good": pass the question on and go no further than `SUSPECTED`.
+
+| Link | Look at | Who can | Broken when | `Cause_Kind` | Usual `Goes_To` |
+|---|---|---|---|---|---|
+| 0 Sign | Do it twice. Build number, device, system, language and region of system **and** app, connection | tester | does not come again: keep it, `UNKNOWN`, with how often | | `triage` |
+| 1 Key and file | Which key does this place ask for (build that shows keys, developer, context table)? What stands under it in the file **as it was for this build**, not today's? | who keeps the files; the key often a developer | no line, empty, or still the source text | `translation` | `translation` |
+| | | | place asks for another or a renamed key | `key` | `code` |
+| | | | there is no key, the words stand in the code | `hard-coded` | `code` |
+| 2 Build | Is the file in the package that was tested, with this line? Compare version or date | who builds; a tester who can open the package | file or language missing, or older than the translation | `build` | `build` |
+| 3 Language in effect | Which language did the app take, from where (choice, account, system), and which chain of fallback follows? | tester by changing one setting; developer by log | language not switched on, wrong tag (`zh-TW`, `zh-Hant`), wrong chain | `configuration` | `configuration` |
+| 4 Service | What came back for this request, and which language was asked for? | backend, or a tester who can read the traffic | right language asked for, wrong words came | `service` | `service` |
+| | | | the entry has no text in this language in the content system | `content` | `content` |
+| | | | the app asked for no language or the wrong one | `loading` | `code` |
+| 5 Load and choose | Which file, which version, which entry did the running app take? | developer | old copy kept, or a language pack not renewed | `cache` | `code`, or `service` if the copy lies there |
+| | | | loaded too late, not drawn anew, wrong form chosen | `loading` | `code` |
+
+A text that is known to come from a service starts at link 4. For faults that are no wrong text (comma refused, wrong order, page not mirrored) the same holds, shorter: is the setting right, is the value from the service right, then `logic`, repaired in `code`. Missing letters: is the font in the build (2)? A layout that was drawn wrong is `design`. A date typed into the source text is `content`.
+
+`Goes_To` is a proposal by the usual division of work. Where a team divides otherwise, its division holds.
+
+## Traps
+- **The file is right today.** The translation came after the build was made. Compare with the state of the build, or the developer hears of a fault that is none.
+- **Android, a language chosen in the app:** a store installs by default only the languages of the device. An app with its own choice of language has to switch this off or load languages on demand. [Android-split] A package installed by hand can therefore be right while the one from the store is wrong: test the one from the store.
+- **iOS** goes through the languages of the person and takes the first one that has a folder in the app; if none has, the development language set in the app. [Apple] English can so be the second wish of the person and no fault: write down the whole list.
+- **Fallback did its work.** English for a text that is missing is what was agreed on. The fault is the missing text, not the fallback.
+- **Two broken links.** After the repair the case is run again; is the sign still there, the first cause stays and the search goes on below it.
+- **One cause, many signs.** Twelve English texts on one screen are one cause if one missing file explains them all. Look at two or three before saying so.
+
+## What the report says
+- Confirmed: "FQ-de-DE-07: 'Pay now' in English in Payment, build 2.0.14 from the store. Cause: build. `pay.now` has its German text in the file of 2.0.14; the package holds no `de` (listing of the package, picture 4). Goes to: build."
+- Suspected: "… Cause: suspected cache, right after a new installation. Next look: version of the language pack on the device, by the app developer. Goes to: triage."
+- Not known: "… Cause: not known. File looked at, the German text is there; package, language in effect and service not looked at. Goes to: triage."
+
+| Weak | Strong |
+|---|---|
+| "German is in the file, so it is a code bug" | "German is in the file. That rules out the translation and nothing else: `UNKNOWN`, next look: the package" |
+| "Probably cache" as `CONFIRMED` | `SUSPECTED`, with the look that would show it |
+| Waits three days for the cause | reported today to `triage`, cause added when somebody has seen it |
+
+## Sources
+Read December 2026. [Zeller] Causes and Effects in Computer Programs, https://arxiv.org/pdf/cs/0309047 · [Android-split] https://developer.android.com/guide/app-bundle/configure-base · [Apple] https://developer.apple.com/library/archive/qa/qa1828/_index.html. The order of the links, the table of first looks and the usual owners are practice of this library, without a source of their own.
+
+---
+
 ## File: `references/files.md`
 
 # What the files of this skill hold
@@ -191,10 +278,11 @@ Look up the line you need.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: column names of every table. Search it for the table in hand; do not read it whole.
 - `references/report.md`: a result as an HTML report: overview, figures as charts, problems in short, detail; kinds, charts, the file, the check. Read before the first line of a report.
-- `references/two-tests.md`: Localization QA and Functional QA: what each asks, who does it, whose fault something is, order and report. Read when both are concerned or only "localization testing" was said.
+- `references/two-tests.md`: Localization QA and Functional QA: what each asks, who does it, which one a fault belongs to, order and report. Read when both are concerned or only "localization testing" was said.
+- `references/fault-cause.md`: from what was seen to who repairs it: sign, cause and repair apart, how sure a cause is, the links from file to screen with who can look at each. Read before a fault gets an owner.
 
 ## Scripts
-- `scripts/functional_qa.py` makes the test cases for a running product in each language and reads the results; a pass without evidence does not count.
+- `scripts/functional_qa.py` makes the test cases for a running product in each language and reads the results; a pass without evidence does not count, nor does a cause.
 - `scripts/report_site.py` builds a report as one HTML file: overview, charts, problems in short, detail, list with filter; it checks the order and the figures.
 
 ---
@@ -425,7 +513,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **Impact**: `Key, Locale, Channel, ChangeClass, Action, Reason`
 - **Blockers**: `Key, Locale, Channel, Severity, Reason, Owner, Return_To, Target_Revision, Kind, Lifted_By` (the last three are filled for a text stopped by readers)
 - **Approvals**: `Key, Locale, Target_Revision, Approval_Level, Approved_By, Role, Date, Evidence`
-- **Functional** (`scripts/functional_qa.py` of xnm-functional-qa): `Case, Locale, Area, Place, Do, Expected, Build, Device, Tester, Date, Result, Severity, Seen, Evidence, Goes_To` (`Result`: `PASS, FAIL, BLOCKED, NOT_RUN, NOT_NEEDED`; `Goes_To`: `code, content, translation, design, service`)
+- **Functional** (`scripts/functional_qa.py` of xnm-functional-qa): `Case, Locale, Area, Place, Do, Expected, Build, Device, Tester, Date, Result, Severity, Seen, Evidence, Goes_To, Cause_Kind, Cause_State, Cause_Shown_By` (`Result`: `PASS, FAIL, BLOCKED, NOT_RUN, NOT_NEEDED`; `Goes_To`: `code, configuration, build, content, translation, design, service, triage`; `Cause_Kind`: `translation, key, hard-coded, build, configuration, service, content, cache, loading, logic, design`; `Cause_State`: `CONFIRMED, SUSPECTED, UNKNOWN`. The three `Cause_` columns may be missing in older files)
 - **ProductRisk**: `Place, Texts, Proposed, Product_Risk, Consequence, Reach, Can_Be_Undone, Decided_By` (`Place`: a key, a screen, a feature, a pattern such as `pay.*`, or `*`; `Product_Risk`: `HIGH, MEDIUM, LOW`, by a person)
 - **ReleaseDecision** (written by `scripts/release_decision.py`): `Key, Locale, Place, Kind, Severity, Product_Risk, Risk_Decided_By, Outcome, Priority, Why, Finding, Evidence, Fix, Owner, Accepted_By, Until, Reason` (`Kind`: `language, function, not tested`; `Outcome`: `STOP, DECIDE, ACCEPTED, FIX_LATER, NOTE`; `Priority`: `P1` to `P4`, the order of repair, empty for a note)
 - **ChangeLog**: `Date, Key, Locale, From, To, Reason, By`
@@ -459,15 +547,17 @@ JSON files with a field `contract`, described in `references/contracts/` of xnm-
 | Result | one row for each string | one row for each case and language |
 
 ## Where they touch
-| Seen | Whose fault |
+| Seen | Which test, and what is known by then |
 |---|---|
-| "1 Dateien" | The form is missing in the file: translation. The form is there and the product takes another: code |
+| "1 Dateien" | The form is missing in the file: Localization QA, translation. The form is there: Functional QA, cause open; the product may take another form, or an older file |
 | A cut word | Cut in the design with the real text: fit, Localization QA. Fits there and is cut on the device (font, text size): Functional QA |
-| English in the middle of a German page | No translation in the file: translation. It is there: code |
+| English in the middle of a German page | No translation in the file of this build: Localization QA, translation. It is there: Functional QA, cause open: key, settings, build, service, old copy or code |
 | "03/04/2026" | The text holds a fixed date: source. The product formats it: code |
 | A sentence that is right alone and wrong after pressing the button | Localization QA; the tester only passes it on |
 
-**In doubt** look at the file: is what should be shown in it? Yes: function. No: language. The fault has one owner and is counted once, in the result of that owner; the other result only names it.
+**In doubt** look at the file as it was for this build: is what should be shown in it? No: language. Yes: function. This decides **which test** counts the fault, **not who repairs it**: a right file rules out the translation and proves nothing about the code. Nobody can look at the file: the fault stands under Functional QA with the cause not known, and moves if the file shows otherwise. It is counted once; the other result only names it.
+
+**Before a developer or a translator gets it,** the cause is shown, not guessed: `fault-cause.md` of xnm-functional-qa. Until then it goes to whoever divides the faults, at once and with all that was seen.
 
 ## Order
 Look at code and texts before translation (xnm-i18n-readiness, a pseudo language). Then Localization QA on files and design, then a build, then Functional QA, then Localization QA once more on pictures of the build for the texts that matter. A repaired text is read again; repaired code is run again in **all** languages, because one repair for Arabic can break German.

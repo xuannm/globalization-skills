@@ -9,10 +9,11 @@ Look up the line you need.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: column names of every table. Search it for the table in hand; do not read it whole.
 - `references/report.md`: a result as an HTML report: overview, figures as charts, problems in short, detail; kinds, charts, the file, the check. Read before the first line of a report.
-- `references/two-tests.md`: Localization QA and Functional QA: what each asks, who does it, whose fault something is, order and report. Read when both are concerned or only "localization testing" was said.
+- `references/two-tests.md`: Localization QA and Functional QA: what each asks, who does it, which one a fault belongs to, order and report. Read when both are concerned or only "localization testing" was said.
+- `references/fault-cause.md`: from what was seen to who repairs it: sign, cause and repair apart, how sure a cause is, the links from file to screen with who can look at each. Read before a fault gets an owner.
 
 ## Scripts
-- `scripts/functional_qa.py` makes the test cases for a running product in each language and reads the results; a pass without evidence does not count.
+- `scripts/functional_qa.py` makes the test cases for a running product in each language and reads the results; a pass without evidence does not count, nor does a cause.
 - `scripts/report_site.py` builds a report as one HTML file: overview, charts, problems in short, detail, list with filter; it checks the order and the figures.
 
 ---

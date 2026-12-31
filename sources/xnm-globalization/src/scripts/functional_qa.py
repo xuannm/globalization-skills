@@ -5,14 +5,17 @@
   python functional_qa.py read functional.csv [--faults faults.csv]
 
 It tests nothing itself: a person or a test tool runs the cases in the product and fills in Result, Seen, Severity, Evidence, Build, Tester.
-A PASS without evidence, build and tester counts as not shown. Columns: Functional in references/schemas.md, rules in references/two-tests.md.
+A PASS without evidence, build and tester counts as not shown; a CONFIRMED cause without Cause_Shown_By counts as suspected.
+Columns: Functional in references/schemas.md, rules in references/two-tests.md and references/fault-cause.md.
 Exit code of read: 0 all cases passed with evidence, 1 something failed or is open, 2 wrong call or unreadable file.
 """
 import argparse, collections, csv, pathlib, sys
 
-HEAD = ["Case", "Locale", "Area", "Place", "Do", "Expected", "Build", "Device", "Tester", "Date", "Result", "Severity", "Seen", "Evidence", "Goes_To"]
+HEAD = ["Case", "Locale", "Area", "Place", "Do", "Expected", "Build", "Device", "Tester", "Date", "Result", "Severity", "Seen", "Evidence", "Goes_To", "Cause_Kind", "Cause_State", "Cause_Shown_By"]
 RESULTS = ("PASS", "FAIL", "BLOCKED", "NOT_RUN", "NOT_NEEDED")
-GOES_TO = ("code", "content", "translation", "design", "service")
+GOES_TO = ("code", "configuration", "build", "content", "translation", "design", "service", "triage")
+CAUSES = ("translation", "key", "hard-coded", "build", "configuration", "service", "content", "cache", "loading", "logic", "design")
+STATES = ("CONFIRMED", "SUSPECTED", "UNKNOWN")
 LEVELS = ("Critical", "Major", "Minor", "Preference")
 RTL = {"ar", "he", "fa", "ur", "ps", "yi", "ckb", "dv"}
 IME = {"ja", "zh", "ko", "vi", "th", "hi"}
@@ -51,7 +54,7 @@ def put(path, rows, heads):
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=heads, extrasaction="ignore")
         w.writeheader()
-        w.writerows({k: "'" + v if isinstance(v, str) and v[:1] in "=+@" else v for k, v in r.items()} for r in rows)
+        w.writerows({k: "'" + v if isinstance(v, str) and v.startswith(("=", "+", "@")) else v for k, v in r.items()} for r in rows)
 
 
 def start(locales, has=(), places=()):
@@ -87,9 +90,22 @@ def read(rows):
                 wrong.append("line %d: FAIL without what was seen" % i)
             if r.get("Goes_To") and r["Goes_To"] not in GOES_TO:
                 wrong.append('line %d: Goes_To "%s"; it is one of %s' % (i, r["Goes_To"], ", ".join(GOES_TO)))
+            if r.get("Cause_Kind") and r["Cause_Kind"] not in CAUSES:
+                wrong.append('line %d: Cause_Kind "%s"; it is one of %s' % (i, r["Cause_Kind"], ", ".join(CAUSES)))
+            state = r.get("Cause_State", "").upper()
+            if state and state not in STATES:
+                wrong.append('line %d: Cause_State "%s"; it is one of %s' % (i, r["Cause_State"], ", ".join(STATES)))
+            if state in ("CONFIRMED", "SUSPECTED") and not r.get("Cause_Kind"):
+                wrong.append("line %d: %s without a Cause_Kind" % (i, state))
             failed.append(r)
         by.setdefault(r.get("Locale", ""), collections.Counter())[res] += 1
     return wrong, by, failed
+
+
+def cause_state(r):
+    """How sure the cause is. Confirmed needs what shows it; what nobody wrote is not known."""
+    state = r.get("Cause_State", "").upper() or ("SUSPECTED" if r.get("Cause_Kind") else "UNKNOWN")
+    return "SUSPECTED" if state == "CONFIRMED" and not r.get("Cause_Shown_By") else state
 
 
 def main(argv=None):
@@ -123,6 +139,15 @@ def main(argv=None):
         words = [r for r in failed if r.get("Goes_To") == "translation"]
         if words:
             print("%d of the faults are wording: they go to the check of the language and are repaired there, not in the code" % len(words))
+        if failed:
+            sure = collections.Counter(cause_state(r) for r in failed)
+            print("cause of the faults: %s" % ", ".join("%s %d" % (k, sure[k]) for k in STATES if sure[k]))
+            early = [r.get("Case", "") for r in failed if cause_state(r) != "CONFIRMED" and r.get("Goes_To") not in ("triage", "", None)]
+            if early:
+                print("%d have an owner for the repair although the cause is not shown; to triage until it is: %s" % (len(early), ", ".join(early)))
+            nobody = [r.get("Case", "") for r in failed if not r.get("Goes_To")]
+            if nobody:
+                print("%d go to nobody; without a shown cause they go to triage: %s" % (len(nobody), ", ".join(nobody)))
         if a.faults:
             put(a.faults, failed, HEAD)
         if wrong:

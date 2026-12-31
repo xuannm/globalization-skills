@@ -102,7 +102,7 @@ Triggered by "how do we count faults", "be stricter with ...", "did this deliver
 ## Documents bundled with this skill
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass. What each document and script holds: `references/files.md`. The team's own Excel, CSV or JSON is read with `scripts/project_book.py`, not by hand.
 - `references/workflow.md`: choosing a skill, the order of a translation project, the Figma and Excel handover, how to present a reply, pages of a drawn report. Read when several skills, roles or files work together, or to find the step.
-- `references/two-tests.md`: Localization QA and Functional QA: what each asks, who does it, whose fault something is, order and report. Read when both are concerned or only "localization testing" was said.
+- `references/two-tests.md`: Localization QA and Functional QA: what each asks, who does it, which one a fault belongs to, order and report. Read when both are concerned or only "localization testing" was said.
 - `references/channels.md`: rules by channel (device display, mobile, web, voice) and the checks against real conditions.
 - `references/quality-models.json`: seven models to start from, read by `l10n_quality.py`. A project copies one and changes the copy.
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
@@ -262,7 +262,7 @@ Look up the line you need.
 - `references/menu.md`: the list of functions with example prompts. Read when asked how to use this.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: column names of every table. Search it for the table in hand; do not read it whole.
-- `references/two-tests.md`: Localization QA and Functional QA: what each asks, who does it, whose fault something is, order and report. Read when both are concerned or only "localization testing" was said.
+- `references/two-tests.md`: Localization QA and Functional QA: what each asks, who does it, which one a fault belongs to, order and report. Read when both are concerned or only "localization testing" was said.
 - `references/channels.md`: rules by channel (device display, mobile, web, voice) and the checks against real conditions.
 - `references/globalization.md`: locale, variables, printf, ICU, numbers, RTL, translation memory.
 - `references/handoff.md`: the four steps of a batch, separate sessions, how much is done, blind mode, the row-count gate.
@@ -3693,7 +3693,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **Impact**: `Key, Locale, Channel, ChangeClass, Action, Reason`
 - **Blockers**: `Key, Locale, Channel, Severity, Reason, Owner, Return_To, Target_Revision, Kind, Lifted_By` (the last three are filled for a text stopped by readers)
 - **Approvals**: `Key, Locale, Target_Revision, Approval_Level, Approved_By, Role, Date, Evidence`
-- **Functional** (`scripts/functional_qa.py` of xnm-functional-qa): `Case, Locale, Area, Place, Do, Expected, Build, Device, Tester, Date, Result, Severity, Seen, Evidence, Goes_To` (`Result`: `PASS, FAIL, BLOCKED, NOT_RUN, NOT_NEEDED`; `Goes_To`: `code, content, translation, design, service`)
+- **Functional** (`scripts/functional_qa.py` of xnm-functional-qa): `Case, Locale, Area, Place, Do, Expected, Build, Device, Tester, Date, Result, Severity, Seen, Evidence, Goes_To, Cause_Kind, Cause_State, Cause_Shown_By` (`Result`: `PASS, FAIL, BLOCKED, NOT_RUN, NOT_NEEDED`; `Goes_To`: `code, configuration, build, content, translation, design, service, triage`; `Cause_Kind`: `translation, key, hard-coded, build, configuration, service, content, cache, loading, logic, design`; `Cause_State`: `CONFIRMED, SUSPECTED, UNKNOWN`. The three `Cause_` columns may be missing in older files)
 - **ProductRisk**: `Place, Texts, Proposed, Product_Risk, Consequence, Reach, Can_Be_Undone, Decided_By` (`Place`: a key, a screen, a feature, a pattern such as `pay.*`, or `*`; `Product_Risk`: `HIGH, MEDIUM, LOW`, by a person)
 - **ReleaseDecision** (written by `scripts/release_decision.py`): `Key, Locale, Place, Kind, Severity, Product_Risk, Risk_Decided_By, Outcome, Priority, Why, Finding, Evidence, Fix, Owner, Accepted_By, Until, Reason` (`Kind`: `language, function, not tested`; `Outcome`: `STOP, DECIDE, ACCEPTED, FIX_LATER, NOTE`; `Priority`: `P1` to `P4`, the order of repair, empty for a note)
 - **ChangeLog**: `Date, Key, Locale, From, To, Reason, By`
@@ -3768,15 +3768,17 @@ Read the source without the translations, as somebody who does not know the prod
 | Result | one row for each string | one row for each case and language |
 
 ## Where they touch
-| Seen | Whose fault |
+| Seen | Which test, and what is known by then |
 |---|---|
-| "1 Dateien" | The form is missing in the file: translation. The form is there and the product takes another: code |
+| "1 Dateien" | The form is missing in the file: Localization QA, translation. The form is there: Functional QA, cause open; the product may take another form, or an older file |
 | A cut word | Cut in the design with the real text: fit, Localization QA. Fits there and is cut on the device (font, text size): Functional QA |
-| English in the middle of a German page | No translation in the file: translation. It is there: code |
+| English in the middle of a German page | No translation in the file of this build: Localization QA, translation. It is there: Functional QA, cause open: key, settings, build, service, old copy or code |
 | "03/04/2026" | The text holds a fixed date: source. The product formats it: code |
 | A sentence that is right alone and wrong after pressing the button | Localization QA; the tester only passes it on |
 
-**In doubt** look at the file: is what should be shown in it? Yes: function. No: language. The fault has one owner and is counted once, in the result of that owner; the other result only names it.
+**In doubt** look at the file as it was for this build: is what should be shown in it? No: language. Yes: function. This decides **which test** counts the fault, **not who repairs it**: a right file rules out the translation and proves nothing about the code. Nobody can look at the file: the fault stands under Functional QA with the cause not known, and moves if the file shows otherwise. It is counted once; the other result only names it.
+
+**Before a developer or a translator gets it,** the cause is shown, not guessed: `fault-cause.md` of xnm-functional-qa. Until then it goes to whoever divides the faults, at once and with all that was seen.
 
 ## Order
 Look at code and texts before translation (xnm-i18n-readiness, a pseudo language). Then Localization QA on files and design, then a build, then Functional QA, then Localization QA once more on pictures of the build for the texts that matter. A repaired text is read again; repaired code is run again in **all** languages, because one repair for Arabic can break German.

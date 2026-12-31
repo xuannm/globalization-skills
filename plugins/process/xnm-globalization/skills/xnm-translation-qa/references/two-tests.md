@@ -15,15 +15,17 @@
 | Result | one row for each string | one row for each case and language |
 
 ## Where they touch
-| Seen | Whose fault |
+| Seen | Which test, and what is known by then |
 |---|---|
-| "1 Dateien" | The form is missing in the file: translation. The form is there and the product takes another: code |
+| "1 Dateien" | The form is missing in the file: Localization QA, translation. The form is there: Functional QA, cause open; the product may take another form, or an older file |
 | A cut word | Cut in the design with the real text: fit, Localization QA. Fits there and is cut on the device (font, text size): Functional QA |
-| English in the middle of a German page | No translation in the file: translation. It is there: code |
+| English in the middle of a German page | No translation in the file of this build: Localization QA, translation. It is there: Functional QA, cause open: key, settings, build, service, old copy or code |
 | "03/04/2026" | The text holds a fixed date: source. The product formats it: code |
 | A sentence that is right alone and wrong after pressing the button | Localization QA; the tester only passes it on |
 
-**In doubt** look at the file: is what should be shown in it? Yes: function. No: language. The fault has one owner and is counted once, in the result of that owner; the other result only names it.
+**In doubt** look at the file as it was for this build: is what should be shown in it? No: language. Yes: function. This decides **which test** counts the fault, **not who repairs it**: a right file rules out the translation and proves nothing about the code. Nobody can look at the file: the fault stands under Functional QA with the cause not known, and moves if the file shows otherwise. It is counted once; the other result only names it.
+
+**Before a developer or a translator gets it,** the cause is shown, not guessed: `fault-cause.md` of xnm-functional-qa. Until then it goes to whoever divides the faults, at once and with all that was seen.
 
 ## Order
 Look at code and texts before translation (xnm-i18n-readiness, a pseudo language). Then Localization QA on files and design, then a build, then Functional QA, then Localization QA once more on pictures of the build for the texts that matter. A repaired text is read again; repaired code is run again in **all** languages, because one repair for Arabic can break German.

@@ -7,7 +7,7 @@ user-invocable: false
 # Globalization · xnm-functional-qa
 
 ## What it answers
-Does the product **work** in this language and region. Whether the words are right is the other test, Localization QA; the line between them, and whose fault something is: `references/two-tests.md`. Read it first when both were asked for, or when somebody says only "localization testing". Then give two results, never one.
+Does the product **work** in this language and region. Whether the words are right is the other test, Localization QA; the line between them: `references/two-tests.md`. Read it first when both were asked for, or when somebody says only "localization testing". Then give two results, never one.
 
 It runs nothing by itself. A case counts as tested when a person or a test tool did it in a build and left evidence. A browser, a simulator or a device that can be driven here may be used, and then the build, the device and what was seen are named. Reading code or a design is no functional test.
 
@@ -21,18 +21,20 @@ It runs nothing by itself. A case counts as tested when a person or a test tool 
 1. `python scripts/functional_qa.py read functional.csv --faults faults.csv`. A PASS without evidence, build and tester is NOT_SHOWN.
 2. Severity says how far the **task** is from being done: Critical, it cannot be done or stores something wrong; Major, only with a detour or help; Minor, seen without effect. How much the product risks there is another judgement and is not mixed in (xnm-release-readiness).
 3. Same fault in several languages: one cause, one repair, all languages run again.
-4. Wording goes to Localization QA (`Goes_To` = translation) and is not counted here.
-5. Never fill in a result nobody reported, not even as an example.
+4. **What was seen, why, and who repairs it are three things.** Before a fault goes to a developer or a translator, its cause is shown by evidence: `references/fault-cause.md`. A right text in the file rules out the translation; it does not prove a fault in the code. Not shown: `SUSPECTED` or `UNKNOWN`, `Goes_To` = triage, with the next look and who can do it. Report it at once; never wait for the cause.
+5. Wording goes to Localization QA (`Goes_To` = translation) and is not counted here.
+6. Never fill in a result or a cause nobody has seen, not even as an example.
 
 ## Answer
-For each language: what fails and which task it stops; what was not run; then what passed, in which build. Beside it, one line on Localization QA: done, open, or not asked for. Then the repairs with their owner: code, content, design, service.
+For each language: what fails and which task it stops; what was not run; then what passed, in which build. Beside it, one line on Localization QA: done, open, or not asked for. Then the repairs with their owner, for confirmed causes only; beside them the faults whose cause is open, each with its next look.
 
 ## Weak and strong
 | | Weak | Strong |
 |---|---|---|
 | Result | "German tested, OK" | "de-DE, build 2.0.14, Pixel 8: 11 of 14 passed, 1 failed, 2 not run (mail, refund)" |
 | Fault | "Numbers are wrong" | "FQ-de-DE-04: '1,5' in the amount is stored as 15. Critical. Video 3. Code" |
-| Border | "Bad plural, translator" | "The file holds the form for 2; the product takes the one for 1. Code" |
+| Border | "Bad plural, translator" | "The file of this build holds the form for 2; the log shows that the product takes the one for 1. Code" |
+| Cause | "German is in the file, so code" | "German is in the file. Package not looked at. Cause not known, to triage; next look: whoever builds" |
 | Reach | "Works in all languages" | "Run in de-DE and ar-SA. Six languages not run" |
 
 ## The result as a page
