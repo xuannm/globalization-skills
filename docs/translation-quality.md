@@ -38,6 +38,13 @@ The numbers of the models that ship are a start, not a measurement. A person dec
 **Vietnamese:** "Lập mô hình chất lượng cho dự án: cảnh báo khắt khe nhất, tiếp thị nặng về giọng văn, tiếng Nhật chặt hơn. Rồi chấm bản giao tuần này."
 
 ## From translation to a result
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="pictures/two-readers-narrow-dark.svg">
+  <source media="(max-width: 640px)" srcset="pictures/two-readers-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="pictures/two-readers-dark.svg">
+  <img src="pictures/two-readers.svg" alt="One session translates a warning into German. Another, which never sees the source, reads it back: “Turn the device off during the update.” Compared with the source, a “not” is missing. A script, a second translation, a reviewer and a person look at the rest.">
+</picture>
+
 ```mermaid
 flowchart TD
   X["Record: screen, role, state,<br/>what happens, who reads"] --> A["Translator A"]

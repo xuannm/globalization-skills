@@ -6,31 +6,36 @@
 <title>Meadow, loan history, after the changes</title>
 <style>
 * { box-sizing:border-box }
-body { margin:0; font:16px/1.45 Inter, Arial, sans-serif; color:#17302b; background:#fff }
+body { margin:0; font:16px/1.45 Inter, "IBM Plex Sans Arabic", "Noto Sans Arabic", Arial, sans-serif; color:#17302b; background:#fff }
 .screen { position:relative; width:360px; height:640px; overflow:hidden; background:#fff }
-h1 { font-size:22px; line-height:28px; margin:0; padding:28px 20px 12px }
+h1 { font-size:22px; line-height:28px; margin:0; padding:26px 20px 10px }
 ul { list-style:none; margin:0; padding:0 20px }
-li { padding:12px 0; border-bottom:1px solid #d5deda }
+li { display:grid; grid-template-columns:44px 1fr; column-gap:14px; align-items:center; padding:12px 0; border-bottom:1px solid #d5deda }
+li svg { width:44px; height:44px; border-radius:10px; background:#e4eeea; fill:none; stroke:#1f6b57; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
 li span { display:block; font-size:14px; color:#53665f }
-.shade { position:absolute; inset:0; background:rgba(10,25,21,.55) }
-.dialog { position:absolute; left:16px; right:16px; bottom:16px; padding:20px; border-radius:12px; background:#fff; max-height:608px; overflow:auto }
-h2 { font-size:20px; line-height:26px; margin:0 0 4px }
-.dialog p { margin:0 0 20px }
+.shade { position:absolute; inset:0; background:rgba(10,25,21,.5) }
+.dialog { position:absolute; left:16px; right:16px; bottom:16px; padding:20px; border-radius:16px; background:#fff; max-height:608px; overflow:auto }
+.mark { display:block; width:44px; height:44px; margin-bottom:12px; border-radius:50%; background:#fbe9e6; fill:none; stroke:#a3271b; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round }
+h2 { font-size:20px; line-height:27px; margin:0 0 4px }
+.dialog p { margin:0 0 20px; color:#43574f }
 .actions { display:grid; gap:12px }
-button { width:100%; min-height:48px; padding:10px 16px; border-radius:8px; font:600 16px/1.35 Inter, Arial, sans-serif; overflow-wrap:break-word; border:2px solid #1f6b57; background:#fff; color:#17302b }
-.delete { background:#1f6b57; color:#fff }
+button { width:100%; min-height:48px; padding:10px 16px; border-radius:10px; font:600 16px/1.35 Inter, "IBM Plex Sans Arabic", "Noto Sans Arabic", Arial, sans-serif; overflow-wrap:break-word; border:2px solid #1f6b57; background:#fff; color:#17302b; cursor:pointer }
+.delete { border-color:#a3271b; background:#a3271b; color:#fff }
+button:hover { background:#edf4f1 } .delete:hover { background:#86190f }
+button:focus-visible { outline:3px solid #17302b; outline-offset:2px }
 </style>
 </head>
 <body>
 <div class="screen">
   <h1 data-key="history.title"></h1>
   <ul>
-    <li><b data-key="tool.drill"></b><span data-returned="2027-04-03"></span></li>
-    <li><b data-key="tool.saw"></b><span data-returned="2027-02-11"></span></li>
-    <li><b data-key="tool.ladder"></b><span data-returned="2027-01-07"></span></li>
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 14h17l3 3v3l-3 3H10zM30 18.500h6M15 23l-2 9h8l1-9M12 32h10v3H12z"/></svg><div><b data-key="tool.drill"></b><span data-returned="2027-04-03"></span></div></li>
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 26v-7a6 6 0 0 1 6-6h11a6 6 0 0 1 6 6v7zM17 20h9M8 26h28v3H8zM29 29v7l-2-2v-5"/></svg><div><b data-key="tool.saw"></b><span data-returned="2027-02-11"></span></div></li>
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M17 9l-4 27M27 9l4 27M16.500 14h11M15.500 20h13M14.700 26h14.600M14 32h16"/></svg><div><b data-key="tool.ladder"></b><span data-returned="2027-01-07"></span></div></li>
   </ul>
   <div class="shade"></div>
-  <div class="dialog" role="alertdialog" aria-labelledby="t" aria-describedby="d">
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="t" aria-describedby="d">
+    <svg class="mark" viewBox="0 0 44 44" aria-hidden="true"><path d="M13 16h18M19 16v-3h6v3M15.500 16l1 16h11l1-16M20 21v6.500M24 21v6.500"/></svg>
     <h2 id="t" data-key="loan.delete.title"></h2>
     <p id="d" data-key="loan.delete.body"></p>
     <div class="actions">
@@ -40,17 +45,20 @@ button { width:100%; min-height:48px; padding:10px 16px; border-radius:8px; font
   </div>
 </div>
 <script>
-// An invented product. Open with ?lang=de for German.
+// An invented product. Open with ?lang=de for German, ?lang=ar for Arabic.
 const texts = {
   en: {'history.title': 'Loan history', 'tool.drill': 'Cordless drill', 'tool.saw': 'Jigsaw', 'tool.ladder': 'Ladder', 'returned': 'Returned {date}',
        'loan.delete.title': 'Permanently delete 24 past loans?', 'loan.delete.body': 'You cannot undo this.', 'loan.delete.keep': 'Keep loan history', 'loan.delete.confirm': 'Delete loan history'},
   de: {'history.title': 'Ausleihverlauf', 'tool.drill': 'Akkubohrer', 'tool.saw': 'Stichsäge', 'tool.ladder': 'Leiter', 'returned': 'Zurückgegeben am {date}',
-       'loan.delete.title': '24 frühere Ausleihen endgültig löschen?', 'loan.delete.body': 'Das kannst du nicht rückgängig machen.', 'loan.delete.keep': 'Ausleihverlauf behalten', 'loan.delete.confirm': 'Ausleihverlauf löschen'}
+       'loan.delete.title': '24 frühere Ausleihen endgültig löschen?', 'loan.delete.body': 'Das kannst du nicht rückgängig machen.', 'loan.delete.keep': 'Ausleihverlauf behalten', 'loan.delete.confirm': 'Ausleihverlauf löschen'},
+  ar: {'history.title': 'سجل الاستعارات', 'tool.drill': 'مثقاب لاسلكي', 'tool.saw': 'منشار ترددي', 'tool.ladder': 'سلّم', 'returned': 'أُعيد في {date}',
+       'loan.delete.title': 'هل تريد حذف 24 استعارة سابقة نهائيًا؟', 'loan.delete.body': 'لا يمكن التراجع عن ذلك.', 'loan.delete.keep': 'الاحتفاظ بسجل الاستعارات', 'loan.delete.confirm': 'حذف سجل الاستعارات'}
 };
-const lang = new URLSearchParams(location.search).get('lang') === 'de' ? 'de' : 'en';
+const locales = {en: 'en-GB', de: 'de-DE', ar: 'ar-AE'}, asked = new URLSearchParams(location.search).get('lang'), lang = texts[asked] ? asked : 'en';
 document.documentElement.lang = lang;
+document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
 document.querySelectorAll('[data-key]').forEach(e => e.textContent = texts[lang][e.dataset.key]);
-const date = new Intl.DateTimeFormat(lang === 'de' ? 'de-DE' : 'en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
+const date = new Intl.DateTimeFormat(locales[lang], {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC', numberingSystem: 'latn', calendar: 'gregory'});
 document.querySelectorAll('[data-returned]').forEach(e => e.textContent = texts[lang].returned.replace('{date}', date.format(new Date(e.dataset.returned))));
 </script>
 </body>

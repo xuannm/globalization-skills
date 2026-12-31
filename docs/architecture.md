@@ -1,5 +1,7 @@
 # Architecture
 
+For those who maintain or extend the library. The short way in is [the method in pictures](method.md).
+
 ## Each library alone
 ```mermaid
 flowchart TD

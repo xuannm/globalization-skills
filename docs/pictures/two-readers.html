@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>One session translates, another reads it without the source</title>
+<link rel="stylesheet" href="pictures.css">
+<style>
+.t { display:grid; grid-template-columns:1fr 58px 1fr 58px 1fr; align-items:stretch }
+.c { border-radius:14px; background:var(--panel); padding:16px 18px 18px } .c.b { background:var(--fill); color:var(--on) } .c.r { border:2px solid var(--accent); background:none; padding:14px 16px 16px }
+.c h3 { font-size:16.5px; line-height:22px; letter-spacing:-.01em } .c .s { font-size:13.5px; line-height:19px; color:var(--soft); min-height:38px } .c.b .s { color:var(--on-soft) }
+.q { font-size:17px; line-height:24px; font-weight:500; margin-top:12px } .q u { text-decoration:none; border-bottom:3px solid var(--accent); padding-bottom:1px }
+.ar { align-self:center } .ar svg { display:block; margin:auto }
+.sees { display:grid; grid-template-columns:repeat(4,1fr); column-gap:22px; margin-top:18px } .sees div { border-top:1.5px solid var(--line); padding-top:9px; font-size:13.5px; line-height:19px; color:var(--soft) } .sees b { display:block; font-size:14.5px; color:var(--ink) }
+.narrow .t { grid-template-columns:1fr } .narrow .ar svg { transform:rotate(90deg); margin:8px 0 8px 20px } .narrow .c .s { min-height:0 } .narrow .sees { grid-template-columns:1fr 1fr; row-gap:14px }
+</style>
+<body data-wide="900" data-narrow="390">
+<div class="t">
+  <div class="c"><h3>One session translates</h3><p class="s">It sees the source, the screen and your terms</p><p class="q" lang="de">„Schalte das Gerät beim Update aus.“</p></div>
+  <div class="ar"><svg width="34" height="16" viewBox="0 0 34 16" fill="none" stroke="var(--accent)" stroke-width="2.500"><path d="M1 8h31M25 2l7 6-7 6"/></svg></div>
+  <div class="c b"><h3>Another reads it back</h3><p class="s">It sees only the German sentence, never the source</p><p class="q">“Turn the device off during the update.”</p></div>
+  <div class="ar"><svg width="34" height="16" viewBox="0 0 34 16" fill="none" stroke="var(--accent)" stroke-width="2.500"><path d="M1 8h31M25 2l7 6-7 6"/></svg></div>
+  <div class="c r"><h3>Only now: the source</h3><p class="s">A “not” was lost. The text stops here and is repaired</p><p class="q">“Do <u>not</u> turn the device off during the update.”</p></div>
+</div>
+<div class="sees">
+  <div><b>A script</b>finds lost numbers, names, plural forms and length</div>
+  <div><b>A second translation</b>shows where a text can be read in two ways</div>
+  <div><b>A reviewer</b>weighs both without knowing who wrote which</div>
+  <div><b>A person</b>hears how it sounds, and alone may approve</div>
+</div>
+</body>
+</html>

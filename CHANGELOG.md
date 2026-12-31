@@ -4,6 +4,12 @@ Versions have three numbers: the last for corrections, the middle for new skills
 
 ## Not released yet
 
+The method to look at.
+
+- **Pictures of its own instead of generated diagrams** in the README, and a new page, [the method in pictures](docs/method.md): how a request is read, how skills hand on their results, and how one session translates while another reads the result without the source, each with the reason.
+- **The example drawn anew:** the dialog now has a red button for deleting, the date as a word, and Arabic as a second test of the same design ([case](docs/examples/case-delete-dialog/README.md)).
+- **A page of its own for the plugin:** the README inside the plugin, which a directory shows as its page, now has a start in a minute, a table of jobs with their names, how it works and why, and the limits. Descriptions for Claude and ChatGPT are rewritten.
+
 Culture of a market: how to find out, for whom a finding holds, and whether a change was right.
 
 - **Research in a market:** `xnm-market-culture` plans which way answers which open question, starts with what people there raise themselves, and says what a plan cannot show. New page `culture-research.md`, read only when this is asked.
