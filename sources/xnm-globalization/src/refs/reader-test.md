@@ -78,7 +78,7 @@ A dislike without a misreading is a `Suggestion`. A nicer word that three of fiv
 | one `WRONG` | 2, 3 | unchanged | a note |
 | `NOT_FOUND` | any | unchanged | ReviewQueue, to design |
 
-**Which text.** The block holds for this `Key`, this `Locale` and the words that were tested. `Version` in the table is the `Target_Revision`, or the `Target_Sha` of a run. If it does not show which words were tested, the present ones count as tested. Another language is not touched, with one exception: with the kind `source` the other languages wait (`PENDING_REVIEW`) until the owner of the source has answered.
+**Which text.** The block holds for this `Key`, this `Locale` and the words that were tested. `Version` in the table is the `Target_Revision`, or the `Target_Sha` of a run. If it does not show which words were tested, a misreading still holds, but a `RIGHT` proves nothing: the text counts as not read in its present words. The same goes for a `RIGHT` on an earlier version. Another language is not touched, with one exception: with the kind `source` the other languages wait (`PENDING_REVIEW`) until the owner of the source has answered.
 
 **Who has it.** The kind decides; the person is named in the project.
 | Kind | Owner | `Return_To` |

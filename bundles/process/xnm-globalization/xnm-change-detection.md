@@ -317,7 +317,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 ## Markets, readers, shared causes
 - **Culture**: `ID, Market, Group, Topic, Statement, Kind, Basis, Source, Date, Counter, If_Ignored, Would_Change, Test, Becomes, Decided_By` (`Kind`: `FACT, CONVENTION, ASSUMPTION, STEREOTYPE`; `Basis`: `MEASURED, OBSERVED, SOURCE, TOLD, HYPOTHESIS`; `If_Ignored`: `HARM, LOSS, FRICTION, NONE`; `Becomes`: ID of the row that takes the place of a stereotype). Without `Kind` a row counts as an assumption
 - **MarketDesign**: `ID, Area, Part, Market, Fit, Decision, Step, Reason, Change, Evidence, Basis, Source, Owner, Test, Accept, Status, Decided_By, Review_By, Group` (`Market`: `*` for a repair that goes to everybody; `Group`: for whom, empty = the whole market; `Area`: `UX, UI, CONTENT, BEHAVIOUR`; `Fit`: `FITS, RUBS, BREAKS, HARMS, UNKNOWN`; `Decision`: `SAME, VARY, TEST, ASK`; `Evidence`: IDs of Culture, with commas; `Status`: `PROPOSED, DECIDED`). Both tables: `scripts/l10n_culture.py` of xnm-market-culture
-- **ReaderTest**: `Session, Locale, Reader, Key, Version, Task, Said, Did, Probe_Answer, Read_As, Result, Kind, Round, Place_Version, Excluded_By, Why_Excluded` (`Result`: `RIGHT, PARTLY, WRONG, NOT_FOUND, NOT_ASKED`; `Kind`: `translation, source, term, layout, market, reader, none`; `Version`: the `Target_Revision` or `Target_Sha` that was read; `Round`: 1, 2, ..., empty is 1; the last two only for a reader who is left out). What it does to a status: `scripts/l10n_readers.py` of xnm-reader-test
+- **ReaderTest**: `Session, Locale, Reader, Key, Version, Task, Said, Did, Probe_Answer, Read_As, Result, Kind, Round, Place_Version, Excluded_By, Why_Excluded` (`Result`: `RIGHT, PARTLY, WRONG, NOT_FOUND, NOT_ASKED`; `Kind`: `translation, source, term, layout, market, reader, none`; `Version`: the `Target_Revision` or `Target_Sha` that was read, empty proves no `RIGHT`; `Round`: 1, 2, ..., empty is 1; the last two only for a reader who is left out). What it does to a status: `scripts/l10n_readers.py` of xnm-reader-test
 - **Causes** (written by `scripts/l10n_causes.py`): `Key, Source_Text, Languages_With_Fault, Languages_Looked_At, Locales, Faults, Look_At, Ask, Cause, Repaired_In, Defect_ID`
 
 ## Consistency, change, release
@@ -1366,7 +1366,7 @@ if __name__ == "__main__":
 """What each translation was made from and what has been checked; after a change, exactly what has to be looked at again. Standard library only.
 
   python l10n_state.py record state.db strings.csv translations.csv [--project P]            what was used, first time or after work was done
-  python l10n_state.py checked state.db results.csv [--strings strings.csv --project P]       results of checks: Key, Locale, Dimension, Verdict, Evidence
+  python l10n_state.py checked state.db results.csv [--strings strings.csv --project P]       results of checks: Key, Locale, Dimension, Verdict, Evidence, Target
   python l10n_state.py impact state.db strings.csv [--project P] [--out impact.csv] [--report Impact.xlsx] [--apply]
   python l10n_state.py todo state.db [--dimension "Visual QA"] [--out todo.csv]               what is not valid now
   python l10n_state.py release state.db --locale de-DE [--out ready.csv]                      what may go out, and what stands in the way of the rest
@@ -1555,7 +1555,7 @@ class State:
         return new
 
     def checked(self, results):
-        """Results of checks. A result for other words than the present ones does not count. Release approval needs the rest valid and a name."""
+        """Results of checks. A result for other words than the present ones does not count, and a PASS has to say in Target which words it is about. Release approval needs the rest valid and a name."""
         taken, refused = 0, []
         with self.db:
             for r in results:
@@ -1567,6 +1567,9 @@ class State:
                     continue
                 if r.get("Target") and sha(r["Target"].strip()) != row[1]:
                     refused.append((r["Key"], r["Locale"], d, "checked other words than the present ones"))
+                    continue
+                if verdict == "PASS" and not r.get("Target", "").strip():
+                    refused.append((r["Key"], r["Locale"], d, "a PASS without Target does not show which words were checked"))
                     continue
                 states, ev = json.loads(row[2]), json.loads(row[3])
                 if d == "Release approval" and verdict == "PASS":

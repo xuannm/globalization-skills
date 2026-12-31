@@ -327,6 +327,7 @@ Shorter guidance ships for Croatian, Dutch, Finnish, Hindi, Portuguese, Russian,
 ## Good to know
 
 - Your own file is changed only after your yes.
+- A check counts only for the words it was made on. When a text changes, its checks are open again. In your own tables, keep the version a test was made on.
 - AI checks can miss mistakes. Have a native speaker look at tone, and an expert at safety and law.
 - Files of the project hold its state between chats. Attach them when you go on.
 - Large files are done batch by batch.
