@@ -39,6 +39,7 @@ These six are ready-made starts. All skills stand at the end of this page.
 - **One AI session translates, another reads the result without the source.** Whoever translated a text sees what they meant. A reader who knows only the translation says what really stands there. Compared with the source, a lost "not" comes to light.
 - **The risk decides how much is checked.** A warning, a payment or a consent goes through every step, a harmless label through fewer.
 - **A text that does not fit is a fault of the design.** Shorter words repair one language. Another layout repairs all of them.
+- **A check belongs to the words it was made on.** When a text changes, its earlier checks and reader tests no longer count as passed. A fault that was found stays until it is repaired.
 - **Nothing is approved by the AI.** The highest status it can give is `AI_CHECKED`.
 
 [The method in pictures](https://github.com/xuannm/globalization-skills/blob/main/docs/method.md) · [A whole case, before and after](https://github.com/xuannm/globalization-skills/blob/main/docs/examples/case-delete-dialog/README.md)
