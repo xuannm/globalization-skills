@@ -2,7 +2,9 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
-## Not released yet
+## 1.7.1 (2026-12-31)
+
+Two corrections: a misreading in two languages is a sign and no proof, and a change for a group is held against the group its evidence speaks of. A table `market-design.csv` that passed before can now get a STOP, when the group it changes something for is surely another one than the group that was asked.
 
 - **The same misreading in two languages is a sign, no proof:** `xnm-reader-test` called it a fault of the source until shown otherwise, against `shared-causes.md`. Now it is `source` only when the source itself shows the fault, so other languages are no longer held on a suspicion. The same wording corrected in `xnm-translation-qa`, `xnm-functional-qa` and `lessons.md`.
 - **For whom a change is, against whom was asked:** the check of `market-design.csv` compares `Group` with the group of the evidence. It stops when they are surely other people (ages that do not touch, or a group with a statement of its own that is not cited); any other difference in words is shown for a person to decide. "Everyone" or the name of the market under `Group` no longer passes as a group.
