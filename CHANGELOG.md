@@ -4,6 +4,7 @@ Versions have three numbers: the last for corrections, the middle for new skills
 
 ## Not released yet
 
+- **For the Gemini app and other assistants that take one skill:** each release has a third file, `xnm-globalization-gemini.zip`, the library as one skill within the limits of that app. The README also says how to install in GitHub Copilot, VS Code, Cursor and Gemini CLI. Not tried in the Gemini app itself.
 - **The same misreading in two languages is a sign, no proof:** `xnm-reader-test` called it a fault of the source until shown otherwise, against `shared-causes.md`. Now it is `source` only when the source itself shows the fault, so other languages are no longer held on a suspicion. The same wording corrected in `xnm-translation-qa`, `xnm-functional-qa` and `lessons.md`.
 - **For whom a change is, against whom was asked:** the check of `market-design.csv` compares `Group` with the group of the evidence. It stops when they are surely other people (ages that do not touch, or a group with a statement of its own that is not cited); any other difference in words is shown for a person to decide. "Everyone" or the name of the market under `Group` no longer passes as a group.
 
