@@ -3123,7 +3123,7 @@ A dislike without a misreading is a `Suggestion`. A nicer word that three of fiv
 | one `WRONG` | 2, 3 | unchanged | a note |
 | `NOT_FOUND` | any | unchanged | ReviewQueue, to design |
 
-**Which text.** The block holds for this `Key`, this `Locale` and the words that were tested. `Version` in the table is the `Target_Revision`, or the `Target_Sha` of a run. If it does not show which words were tested, the present ones count as tested. Another language is not touched, with one exception: with the kind `source` the other languages wait (`PENDING_REVIEW`) until the owner of the source has answered.
+**Which text.** The block holds for this `Key`, this `Locale` and the words that were tested. `Version` in the table is the `Target_Revision`, or the `Target_Sha` of a run. If it does not show which words were tested, a misreading still holds, but a `RIGHT` proves nothing: the text counts as not read in its present words. The same goes for a `RIGHT` on an earlier version. Another language is not touched, with one exception: with the kind `source` the other languages wait (`PENDING_REVIEW`) until the owner of the source has answered.
 
 **Who has it.** The kind decides; the person is named in the project.
 | Kind | Owner | `Return_To` |
@@ -3411,7 +3411,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 ## Markets, readers, shared causes
 - **Culture**: `ID, Market, Group, Topic, Statement, Kind, Basis, Source, Date, Counter, If_Ignored, Would_Change, Test, Becomes, Decided_By` (`Kind`: `FACT, CONVENTION, ASSUMPTION, STEREOTYPE`; `Basis`: `MEASURED, OBSERVED, SOURCE, TOLD, HYPOTHESIS`; `If_Ignored`: `HARM, LOSS, FRICTION, NONE`; `Becomes`: ID of the row that takes the place of a stereotype). Without `Kind` a row counts as an assumption
 - **MarketDesign**: `ID, Area, Part, Market, Fit, Decision, Step, Reason, Change, Evidence, Basis, Source, Owner, Test, Accept, Status, Decided_By, Review_By, Group` (`Market`: `*` for a repair that goes to everybody; `Group`: for whom, empty = the whole market; `Area`: `UX, UI, CONTENT, BEHAVIOUR`; `Fit`: `FITS, RUBS, BREAKS, HARMS, UNKNOWN`; `Decision`: `SAME, VARY, TEST, ASK`; `Evidence`: IDs of Culture, with commas; `Status`: `PROPOSED, DECIDED`). Both tables: `scripts/l10n_culture.py` of xnm-market-culture
-- **ReaderTest**: `Session, Locale, Reader, Key, Version, Task, Said, Did, Probe_Answer, Read_As, Result, Kind, Round, Place_Version, Excluded_By, Why_Excluded` (`Result`: `RIGHT, PARTLY, WRONG, NOT_FOUND, NOT_ASKED`; `Kind`: `translation, source, term, layout, market, reader, none`; `Version`: the `Target_Revision` or `Target_Sha` that was read; `Round`: 1, 2, ..., empty is 1; the last two only for a reader who is left out). What it does to a status: `scripts/l10n_readers.py` of xnm-reader-test
+- **ReaderTest**: `Session, Locale, Reader, Key, Version, Task, Said, Did, Probe_Answer, Read_As, Result, Kind, Round, Place_Version, Excluded_By, Why_Excluded` (`Result`: `RIGHT, PARTLY, WRONG, NOT_FOUND, NOT_ASKED`; `Kind`: `translation, source, term, layout, market, reader, none`; `Version`: the `Target_Revision` or `Target_Sha` that was read, empty proves no `RIGHT`; `Round`: 1, 2, ..., empty is 1; the last two only for a reader who is left out). What it does to a status: `scripts/l10n_readers.py` of xnm-reader-test
 - **Causes** (written by `scripts/l10n_causes.py`): `Key, Source_Text, Languages_With_Fault, Languages_Looked_At, Locales, Faults, Look_At, Ask, Cause, Repaired_In, Defect_ID`
 
 ## Consistency, change, release
@@ -9881,6 +9881,11 @@ def same_words(test, text):
     return False if said and (text.get("Target_Revision") or re.fullmatch(r"[0-9a-f]{16}", said)) else None
 
 
+def read_now(tests, text):
+    """Was this text read by a reader in the words that stand there now? A result that does not show which words were read is no proof for them."""
+    return any(t["Result"] in ("RIGHT", "PARTLY", "WRONG") and not t["Out"] and same_words(t, text) for t in tests)
+
+
 def passed_again(stop, tests, text):
     """A later round on the words of today, all right, with no fewer readers than the round that stopped the text. (yes, what is missing)"""
     asked = lambda r: {t["Who"] for t in tests if t["Round"] == r and not t["Out"] and t["Result"] != "NOT_ASKED"}
@@ -9909,7 +9914,7 @@ def judge(tests, text, risk):
             new = ("PENDING_REVIEW", t, "the words were changed after a reader test and not passed by readers since (%s): %s" % (missing, said), "a later round on the present words, all RIGHT, with as many readers")
         else:
             lift = "the place or the product changed (Place_Version)" if t["Kind"] in IN_PLACE else "a repaired source text and new words" if t["Kind"] == "source" else "new words"
-            why = "reader test: %s%s" % (said, read) + ("" if now else ". Which words were tested is not shown, so the present ones count as tested")
+            why = "reader test: %s%s" % (said, read) + ("" if now else ". Which words were read is not shown: the misreading holds for the present ones until Version says otherwise")
             new = ("BLOCKED" if t["Result"] == "WRONG" else "PENDING_REVIEW", t, why, lift + ", then a later round, all RIGHT, with as many readers")
         if not worst[0] or new[0] == "BLOCKED" != worst[0]:
             worst = new
@@ -9976,9 +9981,13 @@ def gate(tests, texts, context=()):
             why = "readers of %s misread the source text; its owner has to answer first" % source[x["Key"]]
             lower(x, "PENDING_REVIEW", why)
             wait(x, why, *GOES_TO["source"][:2])
-    never = [x for x in out if highest(risk_of(x)) and not any(t["Result"] not in ("NOT_ASKED",) and not t["Out"] for t in by.get((x["Key"], x["Locale"]), ()))]
+    mine = lambda x: by.get((x["Key"], x["Locale"]), ())
+    unproven = [x for x in out if any(t["Result"] in ("RIGHT", "PARTLY", "WRONG") and not t["Out"] for t in mine(x)) and not read_now(mine(x), x)]
+    if unproven:
+        said.append("%d texts were read, but not shown to be read in their present words: Version is empty or names other words. A RIGHT there is no proof: %s" % (len(unproven), ", ".join("%s %s" % (x["Key"], x["Locale"]) for x in unproven[:10])))
+    never = [x for x in out if highest(risk_of(x)) and not read_now(mine(x), x)]
     if never:
-        said.append("%d texts of Risk 1 were read by no reader. That stops nothing and is stated in the release report" % len(never))
+        said.append("%d texts of Risk 1 were read by no reader in their present words. That stops nothing and is stated in the release report" % len(never))
     return out, blockers, queue, checks, said
 
 
@@ -10134,7 +10143,9 @@ GATES = (("Serious faults left", "no text is BLOCKED or waits for a person"), ("
 
 def readiness(path, data, visual, bench, need, readers=(), decision=None):
     risk = {r["Key"]: r.get("Risk", "") for r in data["Source strings"]}
-    seen_by = {(t["Key"], t["Locale"]) for t in readers if t.get("Result", "").upper() not in ("", "NOT_ASKED")}
+    asked = collections.defaultdict(list)
+    for t in rd.tests_of(readers):
+        asked[t["Key"], t["Locale"]].append(t)
     after = {(x["Key"], x["Locale"]): x["Target_Status"] for x in rd.gate(readers, [dict(r, Target_Status="") for r in data["Final translations"]], [{"Key": k, "Risk": v} for k, v in risk.items()])[0]} if readers else {}
     rows, detail = [["Readiness of the languages, %s" % datetime.date.today().isoformat()], ["A language is READY only if every gate of the chosen level is passed. Level: %s" % ("a person has read it" if need == "person" else "checked by assistants, for a pilot that people watch")], [], ["Language", "State", *[g[0] for g in GATES]]], []
     said = collections.defaultdict(set)
@@ -10144,7 +10155,8 @@ def readiness(path, data, visual, bench, need, readers=(), decision=None):
     for l in sorted({r["Locale"] for r in data["Final translations"]}):
         mine = [r for r in data["Final translations"] if r["Locale"] == l]
         eyes = [v for v in visual if v["Locale"] == l]
-        seen = {v["Key"] for v in eyes}
+        words = {r["Key"]: r.get("Target", "").strip() for r in mine}
+        seen = {v["Key"] for v in eyes if v.get("Target", "").strip() == words.get(v["Key"])}             # a picture of other words shows nothing about these
         waiting = [r["Key"] for r in mine if r["Target_Status"] == "PENDING_REVIEW" or r["Target_Status"] == "BLOCKED" and (r["Key"], l) not in may_go]
         weak = [r["Key"] for r in mine if r["Target_Status"] == "DRAFT" or r.get("Verification", "") not in ("CROSS_MODEL_REVIEW", "INDEPENDENT_SESSION_REVIEW")]
         other = [r["Key"] for r in mine if r.get("Verification") == "CROSS_MODEL_REVIEW"]
@@ -10156,8 +10168,9 @@ def readiness(path, data, visual, bench, need, readers=(), decision=None):
              ("PASSED" if not terms else "FAILED", "waiting: %s" % (", ".join(terms[:12]) or "none")), ("PASSED" if len(people) == len(mine) else "NOT_RUN", "%d of %d texts" % (len(people), len(mine))), ("NOT YET VERIFIED" if not bench else "SEE 03", "see 03 Vendor-Comparison" if bench else "no translations of an agency were given")]
         misread = [r["Key"] for r in mine if after.get((r["Key"], l)) in ("BLOCKED", "PENDING_REVIEW")]
         first = [r["Key"] for r in mine if rd.highest(risk.get(r["Key"]))]
-        read = [k for k in first if (k, l) in seen_by]
-        g.append(("FAILED" if misread else "NOT_RUN" if not any(loc == l for _, loc in seen_by) else "PARTLY" if len(read) < len(first) else "PASSED", "%d stopped%s; %d of %d texts of Risk 1 were read by readers" % (len(misread), ": " + ", ".join(misread[:12]) if misread else "", len(read), len(first))))
+        now = {r["Key"] for r in mine if rd.read_now(asked[r["Key"], l], r)}
+        read = [k for k in first if k in now]
+        g.append(("FAILED" if misread else "NOT_RUN" if not now else "PARTLY" if len(read) < len(first) else "PASSED", "%d stopped%s; %d of %d texts of Risk 1 were read by readers in their present words" % (len(misread), ": " + ", ".join(misread[:12]) if misread else "", len(read), len(first))))
         held = collections.Counter(x["Outcome"] for x in decision or () if x["Locale"] == l)
         g.append(("NOT_RUN" if decision is None else "FAILED" if held["STOP"] or held["DECIDE"] else "PASSED", "nobody has weighed the faults against the product risk" if decision is None else "%d STOP, %d wait for a decision, %d accepted by a person, %d for the next version" % tuple(held[k] for k in ("STOP", "DECIDE", "ACCEPTED", "FIX_LATER"))))
         must = [0, 1, 4] + ([3, 5] if need == "person" else []) + ([7] if misread else []) + ([8] if decision is not None else [])
@@ -11368,7 +11381,7 @@ if __name__ == "__main__":
 """What each translation was made from and what has been checked; after a change, exactly what has to be looked at again. Standard library only.
 
   python l10n_state.py record state.db strings.csv translations.csv [--project P]            what was used, first time or after work was done
-  python l10n_state.py checked state.db results.csv [--strings strings.csv --project P]       results of checks: Key, Locale, Dimension, Verdict, Evidence
+  python l10n_state.py checked state.db results.csv [--strings strings.csv --project P]       results of checks: Key, Locale, Dimension, Verdict, Evidence, Target
   python l10n_state.py impact state.db strings.csv [--project P] [--out impact.csv] [--report Impact.xlsx] [--apply]
   python l10n_state.py todo state.db [--dimension "Visual QA"] [--out todo.csv]               what is not valid now
   python l10n_state.py release state.db --locale de-DE [--out ready.csv]                      what may go out, and what stands in the way of the rest
@@ -11557,7 +11570,7 @@ class State:
         return new
 
     def checked(self, results):
-        """Results of checks. A result for other words than the present ones does not count. Release approval needs the rest valid and a name."""
+        """Results of checks. A result for other words than the present ones does not count, and a PASS has to say in Target which words it is about. Release approval needs the rest valid and a name."""
         taken, refused = 0, []
         with self.db:
             for r in results:
@@ -11569,6 +11582,9 @@ class State:
                     continue
                 if r.get("Target") and sha(r["Target"].strip()) != row[1]:
                     refused.append((r["Key"], r["Locale"], d, "checked other words than the present ones"))
+                    continue
+                if verdict == "PASS" and not r.get("Target", "").strip():
+                    refused.append((r["Key"], r["Locale"], d, "a PASS without Target does not show which words were checked"))
                     continue
                 states, ev = json.loads(row[2]), json.loads(row[3])
                 if d == "Release approval" and verdict == "PASS":
@@ -13884,7 +13900,7 @@ def decide(findings, risks, context=(), functional=(), accepted=()):
     tested = set()
     for t in functional:
         done = t.get("Result", "").upper()
-        if done in ("PASS", "FAIL") and t.get("Evidence"):
+        if t.get("Evidence") and (done == "FAIL" or done == "PASS" and t.get("Build") and t.get("Tester")):       # a pass counts for a build, as in functional_qa.py
             tested.add((t.get("Locale", ""), t.get("Place", "")))
         if done == "FAIL":
             add(dict(t, Key=t.get("Case", ""), Finding=t.get("Seen", "")), [t["Place"]] if t.get("Place") else [], "function", level(t.get("Severity", "")))
@@ -13896,7 +13912,7 @@ def decide(findings, risks, context=(), functional=(), accepted=()):
             for r in risks:
                 if (r["Product_Risk"] or r["Proposed"]) == "HIGH" and r["Place"] != "*" and (l, r["Place"]) not in tested:
                     out.append({"Key": "", "Locale": l, "Place": r["Place"], "Kind": "not tested", "Severity": "", "Product_Risk": "HIGH", "Risk_Decided_By": r.get("Decided_By", ""), "Outcome": "DECIDE", "Priority": "P2",
-                                "Why": "high product risk, and no test with evidence in this language", "Finding": "", "Evidence": "", "Fix": "test it", "Owner": "", "Accepted_By": "", "Until": "", "Reason": ""})
+                                "Why": "high product risk, and no test in this language with evidence, build and tester", "Finding": "", "Evidence": "", "Fix": "test it", "Owner": "", "Accepted_By": "", "Until": "", "Reason": ""})
     return sorted(out, key=lambda x: (x["Locale"], ORDER.index(x["Outcome"]), RISKS.index(x["Product_Risk"]), LEVELS.index(x["Severity"]) if x["Severity"] else 9, x["Key"]))
 
 

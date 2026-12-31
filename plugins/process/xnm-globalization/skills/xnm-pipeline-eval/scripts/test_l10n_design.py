@@ -181,7 +181,22 @@ own = lr.rows_of(TMP / "run/strings.csv")
 lr.put(TMP / "run/strings.csv", [dict(x, Risk="1") if x["Key"] == "k1" else x for x in own], list(own[0]))
 rep.main(["make", str(TMP / "books3"), str(TMP / "run"), "--need", "checked", "--readers", str(TMP / "readers.csv")])
 gates = " ".join(str(v) for s in pb.read_file(TMP / "books3" / rep.BOOKS[3])[0] for v in s.cells.values())
-case("a text of risk 1 that a reader misread makes the language not ready, also at the lower level", "NOT READY" in gates and "1 stopped: k1" in gates and "1 of 1 texts of Risk 1" in gates, gates)
+case("a text of risk 1 that a reader misread makes the language not ready, also at the lower level", "NOT READY" in gates and "1 stopped: k1" in gates and "0 of 1 texts of Risk 1" in gates, gates)
+import hashlib
+stands = {x["Key"]: x["Target"] for x in rep.lr.collect([str(TMP / "run")])[0]["Final translations"] if x["Locale"] == "de-DE"}
+
+
+def looked(name, version, target):
+    lr.put(TMP / (name + "-r.csv"), [{"Locale": "de-DE", "Reader": "R1", "Key": "k1", "Version": version, "Result": "RIGHT"}], ["Locale", "Reader", "Key", "Version", "Result"])
+    lr.put(TMP / (name + "-v.csv"), [{"Locale": "de-DE", "Key": k, "Target": target or v, "Verdict": "PASS", "Evidence": "drawn"} for k, v in stands.items()], ["Locale", "Key", "Target", "Verdict", "Evidence"])
+    rep.main(["make", str(TMP / name), str(TMP / "run"), "--need", "checked", "--readers", str(TMP / (name + "-r.csv")), "--visual", str(TMP / (name + "-v.csv"))])
+    return " ".join(str(v) for s in pb.read_file(TMP / name / rep.BOOKS[3])[0] for v in s.cells.values())
+
+
+now, old, unsaid = looked("now", hashlib.sha256(stands["k1"].encode("utf-8")).hexdigest()[:16], ""), looked("old", "0" * 16, "Other words"), looked("unsaid", "", "")
+case("readers and pictures count for the words they saw", "0 stopped; 1 of 1 texts of Risk 1" in now and "2 of 2 texts, 0 without room" in now, now)
+case("for other words they prove nothing", "0 stopped; 0 of 1 texts of Risk 1" in old and "0 of 2 texts, 0 without room" in old, old)
+case("nor does a reader test that names no version", "0 stopped; 0 of 1 texts of Risk 1" in unsaid, unsaid)
 lr.put(TMP / "run/strings.csv", own, list(own[0]))
 import l10n_quality as lq
 read, found, every = lq.from_run([TMP / "run"])
