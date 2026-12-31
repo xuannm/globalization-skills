@@ -2,7 +2,9 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
-## Not released yet
+## 1.7.0 (2026-12-31)
+
+Find out how a market thinks before a design is changed for it, and write slogans anew instead of translating them. The README has pictures of its own, and the plugin a full page inside. Same skills, same names; tables of earlier versions still work.
 
 The method to look at.
 
