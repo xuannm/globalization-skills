@@ -109,6 +109,28 @@ def statements(rows, today):
     return out
 
 
+def whole(group, market):
+    return group.lower() in WHOLE | {market.lower()}
+
+
+def people(group):
+    """(words without order, (from, to) of the first range of numbers or None)"""
+    m = re.search(r"(\d{1,3})\s*(?:-|–|to|đến|tới)\s*(\d{1,3})(?!\d)", group.lower())
+    rest = group.lower() if not m else group.lower()[:m.start()] + " " + group.lower()[m.end():]
+    return frozenset(re.findall(r"\w+", rest)), (int(m[1]), int(m[2])) if m else None
+
+
+def other_people(asked, meant, named):
+    """The group the evidence speaks of against the group of the decision: '' the same or inside, 'LOOK' the words differ, 'STOP' surely others.
+    named: the groups that have statements of their own in this market."""
+    (a, x), (b, y) = people(asked), people(meant)
+    if a == b and (x == y or x and y and x[0] <= y[0] and y[1] <= x[1]):
+        return ""
+    if a == b and x and y and (y[0] > x[1] or y[1] < x[0]):
+        return "STOP"
+    return "STOP" if (b, y) in named and not (a < b and x in (None, y)) else "LOOK"
+
+
 def reach(cited):
     """(reasons these statements can carry, words about why not more)."""
     may = {"5"}
@@ -171,8 +193,14 @@ def decisions(rows, culture):
                 stop("VARY without Accept: how does one see that it is right?")
             if r.get("Market") == "*":
                 look("goes to everybody: seen in another market that nothing gets worse there?")
-            narrow = sorted({c["Group"] for c in cited if c.get("Group", "").lower() not in WHOLE | {c.get("Market", "").lower()}})
-            if narrow and why in ("3", "4") and r.get("Market") != "*" and not r.get("Group"):
+            carry = [c for c in cited if why in reach([c])] if why in ("3", "4") and r.get("Market") != "*" else []
+            narrow = sorted({c["Group"] for c in carry}) if not any(whole(c.get("Group", ""), c.get("Market", "")) for c in carry) else []
+            if narrow and not whole(r.get("Group", ""), r.get("Market", "")):
+                named = {people(c["Group"]) for c in culture if c.get("Group") and c.get("Market") == r.get("Market") and kind(c) != "STEREOTYPE"}
+                apart = [other_people(g, r["Group"], named) for g in narrow]
+                if all(apart):
+                    (stop if all(x == "STOP" for x in apart) else look)("is for %s, its evidence speaks of %s: %s" % (r["Group"], "; ".join(narrow), "other people. Cite a statement about them, or test it with them" if all(x == "STOP" for x in apart) else "the same people? Then use the same words; otherwise test it with them"))
+            elif narrow:
                 look("speaks of %s and changes it for all of %s: name the Group, or say why it holds for all" % ("; ".join(narrow), r.get("Market") or "the market"))
             step = r.get("Step", "")[:1]
             if step == "5" and why == "4":

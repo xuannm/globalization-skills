@@ -31,7 +31,10 @@ Judge the parts of the product, never the product as a whole and never the marke
 
 Several statements do not add up: three assumptions are three assumptions. The strongest one that really speaks about this part counts.
 
-**No further than the people it speaks of.** A finding about first buyers in one region changes the product for them, or for the whole market only with a word why it holds for all. `Group` in the row says for whom.
+**No further than the people it speaks of.** A finding about first buyers in one region changes the product for them, or for the whole market only with a word why it holds for all. `Group` in the row says for whom. Use the same words for the same people in both tables; the script compares them for `VARY` with reason 3 or 4, against the statements that carry the reason:
+- `STOP`, surely other people: the ages do not touch and the rest is the same, or the group has a row of its own in `culture.csv` that is not cited.
+- `LOOK`, a person decides: any other difference in words, also a part of the group or a wider one; or no `Group` although the evidence names one.
+- Quiet: the same group, ages inside those asked, or evidence about the whole market.
 
 **The need is not the solution.** Evidence for a problem allows a small change that can be undone (steps 0 to 3). Another part or flow (steps 4 and 5) is tried with these people first: `Test`, and references/culture-research.md of xnm-market-culture, "Was the change right?".
 

@@ -278,7 +278,7 @@ An error found by the review step only fixes the string in hand. The same kind o
 - **xnm-terminology-manager**: on request, move `ACCEPTED` rows to the right place: a new term or forbidden word into Terms, a writing rule into the locale pack, then record `Status = APPLIED` with the date. A rule that belongs to `script` is written up as a proposed script change for the maintainer; the skill does not edit `qa_check.py` itself.
 
 ## A pattern that belongs to no language
-When the same text fails in two languages or more, its cause is mostly not in any of them: xnm-translation-qa, "Causes across languages". Record it with `Locale = *` and `Apply_To = context` or `terms`. A row with `*` holds for every language.
+When the same text fails in two languages or more, look first for what they share: xnm-translation-qa, "Causes across languages". Once a shared cause is shown, record it with `Locale = *` and `Apply_To = context` or `terms`. A row with `*` holds for every language.
 
 ## Limits
 - Record only patterns with evidence in `review.csv` or the script result. Do not record impressions of style.

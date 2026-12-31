@@ -20,7 +20,7 @@ It runs nothing by itself. A case counts as tested when a person or a test tool 
 ## Read the results
 1. `python scripts/functional_qa.py read functional.csv --faults faults.csv`. A PASS without evidence, build and tester is NOT_SHOWN.
 2. Severity says how far the **task** is from being done: Critical, it cannot be done or stores something wrong; Major, only with a detour or help; Minor, seen without effect. How much the product risks there is another judgement and is not mixed in (xnm-release-readiness).
-3. Same fault in several languages: one cause, one repair, all languages run again.
+3. Same fault in several languages: look for one cause first; it is a sign, no proof. Shown to be one: one repair, all languages run again.
 4. **What was seen, why, and who repairs it are three things.** Before a fault goes to a developer or a translator, its cause is shown by evidence: `references/fault-cause.md`. A right text in the file rules out the translation; it does not prove a fault in the code. Not shown: `SUSPECTED` or `UNKNOWN`, `Goes_To` = triage, with the next look and who can do it. Report it at once; never wait for the cause.
 5. Wording goes to Localization QA (`Goes_To` = translation) and is not counted here.
 6. Never fill in a result or a cause nobody has seen, not even as an example.
