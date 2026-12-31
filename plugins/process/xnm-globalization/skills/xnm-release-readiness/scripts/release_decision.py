@@ -7,7 +7,7 @@
 
 The rules stand in references/release-decision.md, the columns (ProductRisk, ReleaseDecision) in references/schemas.md.
 Severity comes from whoever checked the language or the function. Product risk comes from the owner of the product. The script keeps the two
-apart, never works one out from the other, and approves nothing: at most it says that nothing it was shown stops a language.
+apart, never works one out from the other, sets a priority of repair beside them, and approves nothing: at most it says that nothing it was shown stops a language.
 A decision file is read by findings_book.py (one row for each string) and by l10n_report.py (--decision).
 Exit code: 0 nothing stops or waits, 1 something does, 2 wrong call or unreadable file.
 """
@@ -21,13 +21,14 @@ MATRIX = {("Critical", "HIGH"): "STOP", ("Critical", "MEDIUM"): "STOP", ("Critic
 ORDER = ("STOP", "DECIDE", "ACCEPTED", "FIX_LATER", "NOTE")
 PROPOSE = {"1": "HIGH", "2": "MEDIUM", "3": "LOW"}
 RISK_HEAD = ["Place", "Texts", "Proposed", "Product_Risk", "Consequence", "Reach", "Can_Be_Undone", "Decided_By"]
-HEAD = ["Key", "Locale", "Place", "Kind", "Severity", "Product_Risk", "Risk_Decided_By", "Outcome", "Why", "Finding", "Evidence", "Fix", "Owner", "Accepted_By", "Until", "Reason"]
+HEAD = ["Key", "Locale", "Place", "Kind", "Severity", "Product_Risk", "Risk_Decided_By", "Outcome", "Priority", "Why", "Finding", "Evidence", "Fix", "Owner", "Accepted_By", "Until", "Reason"]
 MACHINE = {"ai", "assistant", "claude", "chatgpt", "gpt", "codex", "gemini", "llm"}
 
 
 def rows_of(path):
     with open(path, encoding="utf-8-sig", newline="") as f:
-        return [{k: (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(f)]
+        # up to 1.5.0 put() wrote an empty cell as an apostrophe, and a name nobody gave looked given
+        return [{k: "" if (v or "").strip() == "'" else (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(f)]
 
 
 def put(path, rows, heads):
@@ -35,7 +36,7 @@ def put(path, rows, heads):
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=heads, extrasaction="ignore")
         w.writeheader()
-        w.writerows({k: "'" + v if isinstance(v, str) and v[:1] in "=+@" else v for k, v in r.items()} for r in rows)
+        w.writerows({k: "'" + v if isinstance(v, str) and v.startswith(("=", "+", "@")) else v for k, v in r.items()} for r in rows)
 
 
 def person(name):
@@ -92,16 +93,32 @@ def level(said):
     return s
 
 
+def severities(f):
+    """(what the reviewer said, what the quality model counts it as). Tables of l10n_quality.py up to 1.5.0 had the raised one under Severity and the reviewer's under Said_Severity."""
+    said = level(f.get("Said_Severity") or f.get("Severity", ""))
+    return said, level((f["Severity"] if f.get("Said_Severity") else f.get("Counted_Severity")) or said)
+
+
+def priority(outcome, severity, risk):
+    """The order of repair. It changes neither the severity nor the outcome, and stays when a person lets something go out."""
+    return {"STOP": "P1", "DECIDE": "P2", "NOTE": ""}.get(outcome, "P3" if (severity, risk) in (("Minor", "HIGH"), ("Major", "LOW")) else "P4")
+
+
 def decide(findings, risks, context=(), functional=(), accepted=()):
     where = {r.get("Key"): r for r in context}
     before = {(x["Key"], x["Locale"], x["Kind"], x["Finding"]): x for x in accepted}
     out = []
 
-    def add(row, names, kind, severity, stopped=False):
+    def add(row, names, kind, severity, stopped=False, counted=""):
         risk, by, place = risk_at(names, risks)
         outcome = "STOP" if stopped else "NOTE" if severity == "Preference" else MATRIX[(severity, risk)]
         why = "readers misread it, and only new words and a new round lift that" if stopped else "%s fault, product risk %s%s" % (severity, risk, "" if by else " (nobody has decided it; taken as at least MEDIUM)")
-        x = {"Key": row.get("Key", ""), "Locale": row.get("Locale", ""), "Place": place or (names[-1] if names else ""), "Kind": kind, "Severity": severity, "Product_Risk": risk, "Risk_Decided_By": by, "Outcome": outcome, "Why": why,
+        if not stopped and counted and counted != severity:              # two views of the words, not of the place: a person settles it, no rule does
+            held = "NOTE" if counted == "Preference" else MATRIX[(counted, risk)]
+            if ORDER.index(held) < ORDER.index(outcome):
+                outcome = min(outcome, held if held != "STOP" else "DECIDE", key=ORDER.index)
+                why += "; the quality model counts this kind as %s. Settle the severity" % counted
+        x = {"Key": row.get("Key", ""), "Locale": row.get("Locale", ""), "Place": place or (names[-1] if names else ""), "Kind": kind, "Severity": severity, "Product_Risk": risk, "Risk_Decided_By": by, "Outcome": outcome, "Priority": priority(outcome, severity, risk), "Why": why,
              "Finding": row.get("Finding") or row.get("Reason") or row.get("Consequence") or row.get("Seen", ""), "Evidence": row.get("Evidence") or row.get("Evidence_Target", ""), "Fix": row.get("Fix", ""), "Owner": row.get("Owner", ""), "Accepted_By": "", "Until": "", "Reason": ""}
         old = before.get((x["Key"], x["Locale"], x["Kind"], x["Finding"]))
         if old and old.get("Accepted_By"):
@@ -118,7 +135,8 @@ def decide(findings, risks, context=(), functional=(), accepted=()):
         if f.get("State", "").lower() == "resolved" or f.get("Decision", "").lower() == "withdrawn":
             continue
         names = places(dict(where.get(f.get("Key"), {}), **{k: v for k, v in f.items() if v}))
-        add(f, names, "language", level(f.get("Severity", "")), bool(f.get("Lifted_By")))
+        said, counted = severities(f)
+        add(f, names, "language", said, bool(f.get("Lifted_By")), counted)
     tested = set()
     for t in functional:
         done = t.get("Result", "").upper()
@@ -133,7 +151,7 @@ def decide(findings, risks, context=(), functional=(), accepted=()):
         for l in sorted({t.get("Locale", "") for t in functional}):
             for r in risks:
                 if (r["Product_Risk"] or r["Proposed"]) == "HIGH" and r["Place"] != "*" and (l, r["Place"]) not in tested:
-                    out.append({"Key": "", "Locale": l, "Place": r["Place"], "Kind": "not tested", "Severity": "", "Product_Risk": "HIGH", "Risk_Decided_By": r.get("Decided_By", ""), "Outcome": "DECIDE",
+                    out.append({"Key": "", "Locale": l, "Place": r["Place"], "Kind": "not tested", "Severity": "", "Product_Risk": "HIGH", "Risk_Decided_By": r.get("Decided_By", ""), "Outcome": "DECIDE", "Priority": "P2",
                                 "Why": "high product risk, and no test with evidence in this language", "Finding": "", "Evidence": "", "Fix": "test it", "Owner": "", "Accepted_By": "", "Until": "", "Reason": ""})
     return sorted(out, key=lambda x: (x["Locale"], ORDER.index(x["Outcome"]), RISKS.index(x["Product_Risk"]), LEVELS.index(x["Severity"]) if x["Severity"] else 9, x["Key"]))
 

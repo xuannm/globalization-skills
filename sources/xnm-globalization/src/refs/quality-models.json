@@ -1,5 +1,11 @@
 {
- "about": "Models to start from, copied into a project by `l10n_quality.py start`. Only the points, the unit and the limit of \"even\" have a public source: the default severity multipliers 0, 1, 5, 25, equal weights, a reference of 1,000 words and the example of 10 points for it in https://arxiv.org/html/2405.16969v1 (read December 2026). Every other number is an assumption to be calibrated on deliveries the project has already judged. Nothing here claims conformity with a published scheme.",
+ "about": "Models to start from, copied into a project by `l10n_quality.py start`. Only the points, the unit and the limit of \"even\" have a public source: the default severity multipliers 0, 1, 5, 25, equal weights, a reference of 1,000 words and the example of 10 points for it in https://arxiv.org/html/2405.16969v1 (read December 2026). Every other number is an assumption to be calibrated on deliveries the project has already judged. Nothing here claims conformity with a published scheme. The rules at the top go into every model that is started, so that one fault is as severe in a warning as in a campaign; what a kind of text needs beyond that is said with points, weights, caps and limits.",
+ "rules": [
+  {"name": "a lost or turned negation", "category": "accuracy/negation", "at_least": "Critical", "why": "the text says the opposite"},
+  {"name": "a lost or changed condition", "category": "accuracy/condition", "at_least": "Critical", "why": "the text holds in another case than the source"},
+  {"name": "a button that names another action", "category": "interface/action", "at_least": "Major", "why": "it names something else than what happens"},
+  {"name": "a broken variable", "category": "technical/placeholder", "at_least": "Major", "why": "the text shows a wrong value or none"}
+ ],
  "models": {
   "even": {
    "for": "running text, or a first measurement without wishes of its own",
@@ -13,10 +19,6 @@
    "points": {"Critical": 25, "Major": 5, "Minor": 1},
    "caps": {},
    "categories": {"interface": {"weight": 1.5}, "terminology": {"weight": 1.5, "kinds": {"inconsistent": {"weight": 1.5}}}, "technical": {"weight": 1.5}, "style": {"weight": 0.5}},
-   "rules": [
-    {"name": "a button that names another action", "category": "interface/action", "at_least": "Major", "why": "people press it for something else"},
-    {"name": "a broken variable", "category": "technical/placeholder", "at_least": "Major", "why": "the text shows a wrong value or none"}
-   ],
    "scopes": [
     {"name": "Risk 1", "where": {"Risk": ["1"]}, "limit": 5, "caps": {"Major": 0}, "read": "all"}
    ]
@@ -40,22 +42,14 @@
    "unit": "words", "per": 1000, "limit": 5, "pass_mark": 90, "least": 500,
    "points": {"Critical": 25, "Major": 10, "Minor": 1},
    "caps": {"Major": 0},
-   "categories": {"accuracy": {"weight": 2}, "terminology": {"weight": 2}, "domain": {"weight": 2}, "style": {"weight": 0.25}},
-   "rules": [
-    {"name": "a changed condition or duty", "category": "accuracy/condition", "at_least": "Critical", "why": "somebody is bound to something else"},
-    {"name": "a wrong amount or date", "category": "locale/number", "at_least": "Major", "why": "the text promises something else"}
-   ]
+   "categories": {"accuracy": {"weight": 2}, "terminology": {"weight": 2}, "domain": {"weight": 2}, "locale": {"weight": 1, "kinds": {"number": {"weight": 10}}}, "style": {"weight": 0.25}}
   },
   "warnings": {
    "for": "warnings, safety, commands with consequences: every text is read",
    "unit": "texts", "per": 100, "limit": 5, "pass_mark": 90, "least": 30, "read": "all",
    "points": {"Critical": 25, "Major": 10, "Minor": 1},
    "caps": {"Major": 0},
-   "categories": {"accuracy": {"weight": 2}, "domain": {"weight": 2}, "style": {"weight": 0.25}},
-   "rules": [
-    {"name": "a lost or turned negation", "category": "accuracy/negation", "at_least": "Critical", "why": "people do what the text forbids"},
-    {"name": "a lost condition", "category": "accuracy/condition", "at_least": "Critical", "why": "people act at the wrong moment"}
-   ]
+   "categories": {"accuracy": {"weight": 2}, "domain": {"weight": 2}, "style": {"weight": 0.25}}
   },
   "voice": {
    "for": "spoken prompts and answers: heard once, not read again",

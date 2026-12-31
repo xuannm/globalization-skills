@@ -90,12 +90,23 @@ case("a repaired fault clears the gate and still counts for the delivery", (x["R
 case("corrected and not checked again is open", one(M(), [F(sev="Major", State="corrected, not checked again")])["Gate"] == "OPEN")
 
 # ---- rules and scopes
-neg = M(rules=[{"name": "neg", "category": "accuracy/negation", "where": {"Risk": ["1"]}, "at_least": "Critical", "why": "people do it"}])
+neg = M(rules=[{"name": "neg", "category": "accuracy/negation", "at_least": "Critical", "why": "people do it"}])
 x, f = lq.score(neg, texts(Risk="1"), [F(cat="accuracy/negation")])
-case("a rule raises, and the finding keeps what the reviewer said", x[0]["Critical"] == 1 and f[0]["Said_Severity"] == "Minor" and "people do it" in f[0]["Note"], f)
-case("it holds only where it says", one(neg, [F(cat="accuracy/negation")])["Critical"] == 0)
+case("a rule raises what is counted, and Severity stays what the reviewer said", x[0]["Critical"] == 1 and (f[0]["Severity"], f[0]["Counted_Severity"]) == ("Minor", "Critical") and "people do it" in f[0]["Note"], f)
+case("what the rule raised closes the gate", x[0]["Gate"] == "OPEN")
+case("the same fault is as severe at every risk, place and language", {(r["Severity"], r["Counted_Severity"]) for t in (texts(Risk="1"), texts(Risk="3"), texts(Role="warning"), texts(loc="ja-JP")) for r in lq.score(neg, t, [F(cat="accuracy/negation", loc=t[0]["Locale"])])[1]} == {("Minor", "Critical")})
+case("it holds only for its kind", one(neg, [F(cat="accuracy/omission")])["Critical"] == 0)
+again = lq.score(neg, texts(), f)[1][0]
+case("counting a counted table again changes nothing", (again["Severity"], again["Counted_Severity"], again["Points"]) == ("Minor", "Critical", f[0]["Points"]), again)
+old = [F(sev="Critical", cat="style/tone", Said_Severity="Minor")]
+case("a table of an earlier version gives back what the reviewer said, each time it is read", [(r["Severity"], r["Counted_Severity"]) for _ in "ab" for r in lq.score(neg, texts(), old)[1]] == [("Minor", "Minor")] * 2)
+by_place = M(rules=[{"name": "r", "category": "accuracy/negation", "where": {"Risk": ["1"]}, "at_least": "Critical"}])
+case("a rule for a place, a risk or a language is refused, with the way out", has(by_place, "scope") and has(by_place, "Take where out"), lq.faults(by_place))
+case("a rule without a kind is refused", has(M(rules=[{"name": "r", "at_least": "Minor"}]), "category is missing"))
+ship = lq.shipped()
+case("every model that ships has the same rules", len({json.dumps(m["rules"]) for m in ship.values()}) == 1 and len(ship["even"]["rules"]) == 4)
 taste = M(rules=[{"name": "t", "category": "fluency/unnatural", "at_least": "Minor"}])
-case("a rule for a kind can make a fault of a remark; a rule for texts cannot", one(taste, [F(sev="Suggestion", cat="sounds translated")])["Minor"] == 1 and one(M(rules=[{"name": "t", "where": {"Risk": ["3"]}, "at_least": "Minor"}]), [F(sev="Suggestion")])["Minor"] == 0)
+case("a rule for a kind can make a fault of a remark, and of no other remark", one(taste, [F(sev="Suggestion", cat="sounds translated")])["Minor"] == 1 and one(taste, [F(sev="Suggestion")])["Minor"] == 0)
 sc = M(scopes=[{"name": "Japanese voice", "where": {"Locale": ["ja"], "Channel": ["voice"]}, "limit": 2, "categories": {"fluency": {"weight": 3}}}, {"name": "Risk 1", "where": {"Risk": ["1"]}, "caps": {"Major": 0}}])
 mix = texts(50, "ja-JP", Channel="voice") + [dict(t, Key="a" + t["Key"]) for t in texts(50, "ja-JP", Channel="app")] + texts(50, "de-DE", Channel="voice")
 rows, _ = lq.score(sc, mix, [F("t1", loc="ja-JP"), F("at1", loc="ja-JP"), F("t1")])

@@ -2704,7 +2704,7 @@ Every part may be said in a sentence, given as `name=value`, or stand in the pro
 | `project` | the workbook or folder of the project | general rules; the answer says what was assumed |
 | `only` | `new`, `changed`, `failed`, a feature, a screen, codes | everything that is open |
 | `keep` | `approved` | always so; an approved text changes only on request, and then loses the approval |
-| `check` | `adaptive`, `standard`, `high`, `quick` | `standard`, for risky texts `high`, see rounds.md |
+| `check` | `adaptive`, `standard`, `high`, `quick` | asked once (`depth.md` of `xnm-glob`); nobody to ask: `standard`, for risky texts `high`, see rounds.md |
 | `address` | how people are addressed, for each language: `de=Sie, fr=vous` | the project; otherwise asked with the rest for a file or several languages; for a few strings one form for all, named in the answer |
 | `out` | `xlsx`, `csv`, `json`, `android`, `qt`, `xliff`, `arb`, `strings`, `xcstrings`, `po`, `yaml`, `resx` | the form the texts came in |
 | `status` | which texts may go into a file: `APPROVED`, `AI_CHECKED` | both; blocked and unchecked ones are listed, never written |
@@ -2789,6 +2789,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **FormatChecks**: `Key, Locale, Check, Result, Detail` (the `qa_report.csv` written by `scripts/qa_check.py` on the command line: one row per issue, or one `PASS` row; `Key` is the `Cand_ID` for a Candidates file)
 - **Findings**: `Key, Locale, Channel, Revision, Severity, Category, Evidence_Target, Consequence, Fix, Owner, Retest, State, Answer, Answer_Reason, Decision, Decided_By, Decision_Reason, Repaired_In, Finding_ID, Defect_ID`
   - `State`: `open, corrected, resolved`; empty is open, `corrected` is not checked again and still open. `Answer`: `accepted, contested`. `Decision`: `confirmed, withdrawn`, by a named person. `Finding_ID`: stays over later checks. `Defect_ID`: the same for all findings with one cause, also over languages, as in Causes. `Repaired_In`, here and in Causes, by a person: `glossary, locale-pack, design-system, source, code, translation`. A finding is a defect once it is accepted or confirmed (references/quality-model.md of xnm-translation-qa). In `translation-qa-report/1`: `finding_id`, `defect_id`, `confirmation` (`suspected, confirmed, rejected`), `decided_by`, `decision_reason`.
+- **Counted findings** (`<name>-findings.csv`, written by `scripts/l10n_quality.py`): Findings with `Severity` as the reviewer gave it, `Counted_Severity` (after the rules of the quality model), `Points`, `Points_If_Confirmed`, `Confirmation`, `Scope`, `Note`. Up to 1.5.0 `Severity` held the raised one and `Said_Severity` the one of the reviewer; both scripts still read that
 - **Sample** (written by `scripts/l10n_quality.py`): `Key, Locale, Scope, Risk, Drawn, Read, Reviewer` (`Read`: `yes` by whoever read it)
 - **Quality** (the same script): one row for each language and scope with `Result` (`PASS, FAIL, UNDECIDED, TOO_SMALL, INCOMPLETE`), `Score`, `Points_Per`, `Limit`, `Gate` (`OPEN, CLEAR`), counts, `Defects`, `Suspected`, `Contested`, `Score_If_All_Confirmed`, `Result_If_All_Confirmed`, `Model`, `Model_Sha`, `Decided_By`
 - **Read** (`<name>-read.csv`, the same script): `Key, Locale, Scope, Source_Text, Checks`
@@ -2814,7 +2815,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **Approvals**: `Key, Locale, Target_Revision, Approval_Level, Approved_By, Role, Date, Evidence`
 - **Functional** (`scripts/functional_qa.py` of xnm-functional-qa): `Case, Locale, Area, Place, Do, Expected, Build, Device, Tester, Date, Result, Severity, Seen, Evidence, Goes_To, Cause_Kind, Cause_State, Cause_Shown_By` (`Result`: `PASS, FAIL, BLOCKED, NOT_RUN, NOT_NEEDED`; `Goes_To`: `code, configuration, build, content, translation, design, service, triage`; `Cause_Kind`: `translation, key, hard-coded, build, configuration, service, content, cache, loading, logic, design`; `Cause_State`: `CONFIRMED, SUSPECTED, UNKNOWN`. The three `Cause_` columns may be missing in older files)
 - **ProductRisk**: `Place, Texts, Proposed, Product_Risk, Consequence, Reach, Can_Be_Undone, Decided_By` (`Place`: a key, a screen, a feature, a pattern such as `pay.*`, or `*`; `Product_Risk`: `HIGH, MEDIUM, LOW`, by a person)
-- **ReleaseDecision** (written by `scripts/release_decision.py`): `Key, Locale, Place, Kind, Severity, Product_Risk, Risk_Decided_By, Outcome, Why, Finding, Evidence, Fix, Owner, Accepted_By, Until, Reason` (`Kind`: `language, function, not tested`; `Outcome`: `STOP, DECIDE, ACCEPTED, FIX_LATER, NOTE`)
+- **ReleaseDecision** (written by `scripts/release_decision.py`): `Key, Locale, Place, Kind, Severity, Product_Risk, Risk_Decided_By, Outcome, Priority, Why, Finding, Evidence, Fix, Owner, Accepted_By, Until, Reason` (`Kind`: `language, function, not tested`; `Outcome`: `STOP, DECIDE, ACCEPTED, FIX_LATER, NOTE`; `Priority`: `P1` to `P4`, the order of repair, empty for a note)
 - **ChangeLog**: `Date, Key, Locale, From, To, Reason, By`
 
 ## Measuring the pipeline

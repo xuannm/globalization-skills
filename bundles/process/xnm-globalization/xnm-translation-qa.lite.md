@@ -65,7 +65,7 @@ The script counts. It proves no cause: drafts of one model share their mistakes.
 
 ## Quality model of a project
 Triggered by "how do we count faults", "be stricter with ...", "did this delivery pass", or a `quality-model.json`. Read references/quality-model.md.
-- **Set up or change:** `python scripts/l10n_quality.py start --like <model> --name "<project>" --out quality-model.json`, write in what the project wants (groups, kinds of its own, points, caps, rules, scopes by language, channel, role or risk), then `check` with the context and `show`. Say which numbers come from the user and which are a start. `decided_by` is filled by a person.
+- **Set up or change:** `python scripts/l10n_quality.py start --like <model> --name "<project>" --out quality-model.json`, write in what the project wants (groups, kinds of its own, points, caps, rules, scopes by language, channel, role or risk), then `check` with the context and `show`. Say which numbers come from the user and which are a start. A rule names a kind of fault and holds in every text; "stricter for warnings" or "for Japanese" is a scope. `decided_by` is filled by a person.
 - **Score:** `sample`, then the findings, then `score`. Report the gate and the result apart, each language by itself, with what was not read.
 - **Finding or defect:** a finding takes points only once the translator accepted it or a named person confirmed it. Give findings with one cause the same `Defect_ID`. Never confirm or withdraw one yourself.
 - **Report:** for "which language has the most faults", "what got worse since the last version", "what do we fix first", "how many faults come from the source", "which faults came back": `python scripts/l10n_quality_report.py make quality.csv --before <old>/quality.csv --out report.html`, and read references/quality-report.md before saying more than its pages. Lead with the places to repair first. Say which places a person decided and which the script proposes; fill in `Repaired_In` only with what the user decided.
@@ -331,7 +331,7 @@ Some assistants can start sessions of their own that see only what they are give
 | Depth | For | Steps |
 |---|---|---|
 | Fast | When the user wants it quick: up to 20 strings without consequences | Short route of the translation skill; stays `DRAFT` |
-| Standard | Ordinary texts, when nothing is said | What the risk level of each string asks for (references/evidence.md) |
+| Standard | Ordinary texts | What the risk level of each string asks for (references/evidence.md) |
 | **High assurance** | Always for Risk 1; safety, health, law, money, consent, personal data, a first release in a language, pages for customers, a store listing, a release or launch; or asked for | As Standard; two candidates also for Risk 2, back-translation of the version that was chosen, the review by another model where there is one, and a list of what a person has to decide |
 
 A quicker depth never lowers what Risk 1 asks for.
@@ -3239,7 +3239,7 @@ Every part may be said in a sentence, given as `name=value`, or stand in the pro
 | `project` | the workbook or folder of the project | general rules; the answer says what was assumed |
 | `only` | `new`, `changed`, `failed`, a feature, a screen, codes | everything that is open |
 | `keep` | `approved` | always so; an approved text changes only on request, and then loses the approval |
-| `check` | `adaptive`, `standard`, `high`, `quick` | `standard`, for risky texts `high`, see rounds.md |
+| `check` | `adaptive`, `standard`, `high`, `quick` | asked once (`depth.md` of `xnm-glob`); nobody to ask: `standard`, for risky texts `high`, see rounds.md |
 | `address` | how people are addressed, for each language: `de=Sie, fr=vous` | the project; otherwise asked with the rest for a file or several languages; for a few strings one form for all, named in the answer |
 | `out` | `xlsx`, `csv`, `json`, `android`, `qt`, `xliff`, `arb`, `strings`, `xcstrings`, `po`, `yaml`, `resx` | the form the texts came in |
 | `status` | which texts may go into a file: `APPROVED`, `AI_CHECKED` | both; blocked and unchecked ones are listed, never written |
@@ -3261,7 +3261,7 @@ Any other language works as well: `l10n_language.py add sw-KE --out Languages.cs
 
 # The quality model of a project
 
-Which faults count how much, in which texts, and how many are too many. Each project has its own; `quality.md` says what a fault and a severity are, this page how they are counted. The file is `quality-model.json`, checked and counted by `scripts/l10n_quality.py`.
+Which faults count how much, in which texts, and how many are too many. Each project has its own; `quality.md` says what a fault and a severity are, this page how they are counted. What a fault means for the product at its place is no part of it: that is the product risk, decided by the owner of the product for the release (release-decision.md of xnm-release-readiness). The file is `quality-model.json`, checked and counted by `scripts/l10n_quality.py`.
 Source, read December 2026: [M] "The Multi-Range Theory of Translation Quality Measurement: MQM scoring models and Statistical Quality Control", https://arxiv.org/html/2405.16969v1. Lines without a mark are practice [assumption]. Using this is no certificate for any published scheme.
 
 ## Two answers, never one
@@ -3295,19 +3295,20 @@ A **finding** is what a checker holds to be wrong. A **defect** is a finding tha
 | `points` | Critical, Major, Minor | 25, 5, 1 [M] |
 | `categories` | weight of a group, of a kind, own points for a group, own kinds with `means` | terminology 2, `inconsistent` 1.5 on top |
 | `caps` | most Major or Minor allowed, whatever the points say | Major 0 for legal texts |
-| `rules` | raise a severity for a kind, a place, a risk, a language | a lost negation at Risk 1 is at least Critical |
+| `rules` | count a kind of fault as at least this severe, in every text | a lost negation counts as at least Critical |
 | `scopes` | another limit, weight, unit or cap for some texts | Japanese voice; Risk 1; the shop |
 | `read`, `least` | which share is read, and from how many units on a score is given | all of Risk 1, 20 % of the rest, at least 100 texts |
 | `repeats` | the same wrong word, or the same `Defect_ID`, again: `each` or `once` | `once` for one wrong term in forty places. Critical is always counted each time |
 | `needs` | columns no finding may leave empty | `Evidence_Target`, `Consequence` |
 | `name`, `version`, `decided_by`, `decided_on` | who answers for it | without a name every result says "a draft" |
 
-`where` in a scope or a rule names columns of the context and their values: `Locale`, `Channel`, `Role`, `Feature`, `Screen`, `Risk`, or any column the project has. `"Locale": ["de"]` also takes `de-AT`. All columns have to match. **The first scope that fits takes the text**, so the narrower one stands first; `check` finds one that is never reached.
+`where` in a scope names columns of the context and their values: `Locale`, `Channel`, `Role`, `Feature`, `Screen`, `Risk`, or any column the project has. `"Locale": ["de"]` also takes `de-AT`. All columns have to match. **The first scope that fits takes the text**, so the narrower one stands first; `check` finds one that is never reached.
 
 ## What no project can change
 - One Critical fails. It cannot be allowed by a cap, nor made lighter by a weight.
-- Critical weighs more than Major, Major more than Minor. A Preference has no points. A rule that names a kind may say that a remark is at least Minor in some texts.
-- Rules raise a severity, never lower it. The finding keeps what the reviewer said beside it (`Said_Severity`).
+- Critical weighs more than Major, Major more than Minor. A Preference has no points. A rule may say that a remark of one kind counts as at least Minor.
+- `Severity` is what the reviewer said, and nothing overwrites it. What a rule makes of it stands beside it as `Counted_Severity`; points, caps, counts and the gate go by that one. The release decision goes by `Severity`, and has a person settle it where the two differ.
+- A rule raises, never lowers, and names a kind of fault only: no place, risk, channel or language. The same fault is as severe in a warning as on a page about the company, or two results cannot be compared and the risk is counted twice, here and in the release decision.
 - The weight of accuracy is never 0.
 - A fault of the source goes to its owner. It is listed, not counted against the translation, and an open one still keeps the gate shut.
 - Each language and each scope has a line of its own. There is no figure over all languages.
@@ -3327,11 +3328,12 @@ This is the linear calibrated score of [M]: 15.6 points with a limit of 20 and a
 
 ## Setting one up
 1. Ask in one go, with a proposal: what kinds of texts there are, what would be worst in each, whether one language or channel needs more, who decides. Take what the project says already (its sheet Project, `limits.json`, voice, risk levels).
-2. `python scripts/l10n_quality.py models`, then `start --like interface --name "<project>" --out quality-model.json`. There are `even`, `interface`, `help`, `marketing`, `legal`, `warnings`, `voice`. **Their numbers are a start and measured by nobody**; only `even` follows the figures of [M].
+2. `python scripts/l10n_quality.py models`, then `start --like interface --name "<project>" --out quality-model.json`. There are `even`, `interface`, `help`, `marketing`, `legal`, `warnings`, `voice`. All start with the same four rules (negation, condition, action of a button, variable). **Their numbers are a start and measured by nobody**; only `even` follows the figures of [M].
 3. Write the wishes in, as few as carry a difference: a weight nobody can give a reason for stays 1. Several kinds of texts in one project are scopes of one model, not several models.
 4. `check quality-model.json --context context.csv --locales de-DE,vi-VN` says whether it can be used and how many texts each scope takes. A scope with 0 texts is a typing error or a missing column.
 5. `show` prints it as tables. The person who answers for quality reads these and puts name and date in. Never fill `decided_by` yourself.
-6. **Fix it before anybody judges.** A change afterwards is a new `version`; results of two fingerprints (`Model_Sha`) are not compared, but counted again.
+6. "Stricter there" is a scope with a lower `limit`, a cap, points or weights: more is asked of the texts, and the fault keeps its severity. A model from before with `where` in a rule is refused with this advice: take `where` out, or move it into a scope. Give it a new `version`.
+7. **Fix it before anybody judges.** A change afterwards is a new `version`; results of two fingerprints (`Model_Sha`) are not compared, but counted again.
 
 **Vietnamese:** "Lập mô hình chất lượng cho dự án này: màn hình cảnh báo khắt khe nhất, tiếp thị nặng về giọng văn, tiếng Nhật chặt hơn về mức lịch sự."
 
@@ -3346,7 +3348,7 @@ Count six or more earlier deliveries with the model, let the people who took the
 5. Beside the result stand `<name>-findings.csv` and `<name>-read.csv` (the texts that were read; a column `Checks` in the read list says who looked, for a run it is filled in). **Keep the three files of every version**: nothing else shows later what changed. To explain the result to somebody: `quality-report.md`.
 6. Let people decide in `<name>-findings.csv` and count again with `--decisions <that file>`. The findings of a run come from sessions of an assistant: all are `SUSPECTED` until then.
 
-"Sounds translated" (`fluency/unnatural`): the lists in the locale packs are a reason to look. A hit is at most a `Suggestion`, unless the reader is misled or a rule of the model makes it more.
+"Sounds translated" (`fluency/unnatural`): the lists in the locale packs are a reason to look. A hit is at most a `Suggestion`, unless the reader is misled; a rule of the model may count it as more.
 
 ## Who confirms
 The translator writes `Answer`: `accepted`, or `contested` with `Answer_Reason`. A third person writes `Decision`: `confirmed` or `withdrawn`, with `Decided_By` and `Decision_Reason`. A decision stands above an answer. An assistant may lay out both sides; it neither confirms nor withdraws, and answers for no translator.
@@ -3359,7 +3361,13 @@ The translator writes `Answer`: `accepted`, or `contested` with `Answer_Reason`.
 ## File: `references/quality-models.json`
 
 {
- "about": "Models to start from, copied into a project by `l10n_quality.py start`. Only the points, the unit and the limit of \"even\" have a public source: the default severity multipliers 0, 1, 5, 25, equal weights, a reference of 1,000 words and the example of 10 points for it in https://arxiv.org/html/2405.16969v1 (read December 2026). Every other number is an assumption to be calibrated on deliveries the project has already judged. Nothing here claims conformity with a published scheme.",
+ "about": "Models to start from, copied into a project by `l10n_quality.py start`. Only the points, the unit and the limit of \"even\" have a public source: the default severity multipliers 0, 1, 5, 25, equal weights, a reference of 1,000 words and the example of 10 points for it in https://arxiv.org/html/2405.16969v1 (read December 2026). Every other number is an assumption to be calibrated on deliveries the project has already judged. Nothing here claims conformity with a published scheme. The rules at the top go into every model that is started, so that one fault is as severe in a warning as in a campaign; what a kind of text needs beyond that is said with points, weights, caps and limits.",
+ "rules": [
+  {"name": "a lost or turned negation", "category": "accuracy/negation", "at_least": "Critical", "why": "the text says the opposite"},
+  {"name": "a lost or changed condition", "category": "accuracy/condition", "at_least": "Critical", "why": "the text holds in another case than the source"},
+  {"name": "a button that names another action", "category": "interface/action", "at_least": "Major", "why": "it names something else than what happens"},
+  {"name": "a broken variable", "category": "technical/placeholder", "at_least": "Major", "why": "the text shows a wrong value or none"}
+ ],
  "models": {
   "even": {
    "for": "running text, or a first measurement without wishes of its own",
@@ -3373,10 +3381,6 @@ The translator writes `Answer`: `accepted`, or `contested` with `Answer_Reason`.
    "points": {"Critical": 25, "Major": 5, "Minor": 1},
    "caps": {},
    "categories": {"interface": {"weight": 1.5}, "terminology": {"weight": 1.5, "kinds": {"inconsistent": {"weight": 1.5}}}, "technical": {"weight": 1.5}, "style": {"weight": 0.5}},
-   "rules": [
-    {"name": "a button that names another action", "category": "interface/action", "at_least": "Major", "why": "people press it for something else"},
-    {"name": "a broken variable", "category": "technical/placeholder", "at_least": "Major", "why": "the text shows a wrong value or none"}
-   ],
    "scopes": [
     {"name": "Risk 1", "where": {"Risk": ["1"]}, "limit": 5, "caps": {"Major": 0}, "read": "all"}
    ]
@@ -3400,22 +3404,14 @@ The translator writes `Answer`: `accepted`, or `contested` with `Answer_Reason`.
    "unit": "words", "per": 1000, "limit": 5, "pass_mark": 90, "least": 500,
    "points": {"Critical": 25, "Major": 10, "Minor": 1},
    "caps": {"Major": 0},
-   "categories": {"accuracy": {"weight": 2}, "terminology": {"weight": 2}, "domain": {"weight": 2}, "style": {"weight": 0.25}},
-   "rules": [
-    {"name": "a changed condition or duty", "category": "accuracy/condition", "at_least": "Critical", "why": "somebody is bound to something else"},
-    {"name": "a wrong amount or date", "category": "locale/number", "at_least": "Major", "why": "the text promises something else"}
-   ]
+   "categories": {"accuracy": {"weight": 2}, "terminology": {"weight": 2}, "domain": {"weight": 2}, "locale": {"weight": 1, "kinds": {"number": {"weight": 10}}}, "style": {"weight": 0.25}}
   },
   "warnings": {
    "for": "warnings, safety, commands with consequences: every text is read",
    "unit": "texts", "per": 100, "limit": 5, "pass_mark": 90, "least": 30, "read": "all",
    "points": {"Critical": 25, "Major": 10, "Minor": 1},
    "caps": {"Major": 0},
-   "categories": {"accuracy": {"weight": 2}, "domain": {"weight": 2}, "style": {"weight": 0.25}},
-   "rules": [
-    {"name": "a lost or turned negation", "category": "accuracy/negation", "at_least": "Critical", "why": "people do what the text forbids"},
-    {"name": "a lost condition", "category": "accuracy/condition", "at_least": "Critical", "why": "people act at the wrong moment"}
-   ]
+   "categories": {"accuracy": {"weight": 2}, "domain": {"weight": 2}, "style": {"weight": 0.25}}
   },
   "voice": {
    "for": "spoken prompts and answers: heard once, not read again",
@@ -3444,7 +3440,7 @@ Earlier versions stand oldest first; the last one is compared, all are searched 
 |---|---|---|
 | 1 | Where to repair first? | faults by place of repair; at most three places, by Critical and Major first, then by number |
 | 2 | Which language has the most faults? | share of texts with a fault, on the same texts; without faults of the source |
-| 3 | Which kind causes the most serious faults? | kind by severity |
+| 3 | Which kind causes the most serious faults? | kind by severity, as it was counted (`Counted_Severity`) |
 | 4 | What changed since the last version? | share of texts with a fault, only on texts read in both |
 | 5 | How many faults come from the source? | known ones and possible ones apart |
 | 6 | Which repaired faults came back? | see below |
@@ -3503,7 +3499,7 @@ Used by the sessions that check, and by `scripts/l10n_rounds.py`. The groups fol
 | domain | technical meaning, state, urgency, who is responsible, direction, what the system can do |
 | source | the original itself is wrong: goes to its owner, not into the translation |
 
-A project may add kinds, weights and severity rules in its quality model (references/quality-model.md), never lower a Critical.
+A project may add kinds, weights and severity rules in its quality model (references/quality-model.md), never lower a Critical. Such a rule holds for a kind of fault in every text, and the severity the reviewer gave stays beside it.
 
 ## Severity
 How far the text is from what it should say, the same on a help page and in a warning. What a fault means for the product at its place is judged apart, by the owner of the product, and only for the release.
@@ -3610,6 +3606,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **FormatChecks**: `Key, Locale, Check, Result, Detail` (the `qa_report.csv` written by `scripts/qa_check.py` on the command line: one row per issue, or one `PASS` row; `Key` is the `Cand_ID` for a Candidates file)
 - **Findings**: `Key, Locale, Channel, Revision, Severity, Category, Evidence_Target, Consequence, Fix, Owner, Retest, State, Answer, Answer_Reason, Decision, Decided_By, Decision_Reason, Repaired_In, Finding_ID, Defect_ID`
   - `State`: `open, corrected, resolved`; empty is open, `corrected` is not checked again and still open. `Answer`: `accepted, contested`. `Decision`: `confirmed, withdrawn`, by a named person. `Finding_ID`: stays over later checks. `Defect_ID`: the same for all findings with one cause, also over languages, as in Causes. `Repaired_In`, here and in Causes, by a person: `glossary, locale-pack, design-system, source, code, translation`. A finding is a defect once it is accepted or confirmed (references/quality-model.md of xnm-translation-qa). In `translation-qa-report/1`: `finding_id`, `defect_id`, `confirmation` (`suspected, confirmed, rejected`), `decided_by`, `decision_reason`.
+- **Counted findings** (`<name>-findings.csv`, written by `scripts/l10n_quality.py`): Findings with `Severity` as the reviewer gave it, `Counted_Severity` (after the rules of the quality model), `Points`, `Points_If_Confirmed`, `Confirmation`, `Scope`, `Note`. Up to 1.5.0 `Severity` held the raised one and `Said_Severity` the one of the reviewer; both scripts still read that
 - **Sample** (written by `scripts/l10n_quality.py`): `Key, Locale, Scope, Risk, Drawn, Read, Reviewer` (`Read`: `yes` by whoever read it)
 - **Quality** (the same script): one row for each language and scope with `Result` (`PASS, FAIL, UNDECIDED, TOO_SMALL, INCOMPLETE`), `Score`, `Points_Per`, `Limit`, `Gate` (`OPEN, CLEAR`), counts, `Defects`, `Suspected`, `Contested`, `Score_If_All_Confirmed`, `Result_If_All_Confirmed`, `Model`, `Model_Sha`, `Decided_By`
 - **Read** (`<name>-read.csv`, the same script): `Key, Locale, Scope, Source_Text, Checks`
@@ -3635,7 +3632,7 @@ Every table is a UTF-8 CSV with BOM and a header row with exactly the names belo
 - **Approvals**: `Key, Locale, Target_Revision, Approval_Level, Approved_By, Role, Date, Evidence`
 - **Functional** (`scripts/functional_qa.py` of xnm-functional-qa): `Case, Locale, Area, Place, Do, Expected, Build, Device, Tester, Date, Result, Severity, Seen, Evidence, Goes_To, Cause_Kind, Cause_State, Cause_Shown_By` (`Result`: `PASS, FAIL, BLOCKED, NOT_RUN, NOT_NEEDED`; `Goes_To`: `code, configuration, build, content, translation, design, service, triage`; `Cause_Kind`: `translation, key, hard-coded, build, configuration, service, content, cache, loading, logic, design`; `Cause_State`: `CONFIRMED, SUSPECTED, UNKNOWN`. The three `Cause_` columns may be missing in older files)
 - **ProductRisk**: `Place, Texts, Proposed, Product_Risk, Consequence, Reach, Can_Be_Undone, Decided_By` (`Place`: a key, a screen, a feature, a pattern such as `pay.*`, or `*`; `Product_Risk`: `HIGH, MEDIUM, LOW`, by a person)
-- **ReleaseDecision** (written by `scripts/release_decision.py`): `Key, Locale, Place, Kind, Severity, Product_Risk, Risk_Decided_By, Outcome, Why, Finding, Evidence, Fix, Owner, Accepted_By, Until, Reason` (`Kind`: `language, function, not tested`; `Outcome`: `STOP, DECIDE, ACCEPTED, FIX_LATER, NOTE`)
+- **ReleaseDecision** (written by `scripts/release_decision.py`): `Key, Locale, Place, Kind, Severity, Product_Risk, Risk_Decided_By, Outcome, Priority, Why, Finding, Evidence, Fix, Owner, Accepted_By, Until, Reason` (`Kind`: `language, function, not tested`; `Outcome`: `STOP, DECIDE, ACCEPTED, FIX_LATER, NOTE`; `Priority`: `P1` to `P4`, the order of repair, empty for a note)
 - **ChangeLog**: `Date, Key, Locale, From, To, Reason, By`
 
 ## Measuring the pipeline

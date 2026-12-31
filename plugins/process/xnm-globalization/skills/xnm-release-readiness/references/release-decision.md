@@ -10,6 +10,8 @@
 
 Calling a fault Critical because the page is important, or a page harmless because the mistake is small, loses one of the two. A turned negation is Critical on the help page and in the warning. A missing comma is Minor in both. What differs is what follows from it.
 
+`Severity` is the word of the reviewer. A quality model may count a kind of fault as more (`Counted_Severity`, xnm-translation-qa). That never makes a STOP: where it would weigh heavier than the reviewer's word, the outcome is DECIDE until a person has settled the severity.
+
 The care level of a string (`Risk` 1, 2, 3 in the context) says how carefully a text is made and checked. It is a good first guess for the product risk and no decision about it.
 
 ## Product risk of a place
@@ -38,6 +40,23 @@ One line with the consequence stands behind every value, and a name. What nobody
 Functional QA uses the same table; severity is there how far the task is from being done: Critical, it cannot be done or stores something wrong; Major, only with a detour or help; Minor, seen without effect. Three things come from outside the table: what readers misread and stopped is STOP until new words passed a new round; a HIGH place without a test in this language is DECIDE although no fault is known; a rule of a field or a law is decided by its people and not here.
 
 **The status of the text is not touched.** A text with an open Critical or Major stays `BLOCKED` and is never called checked, also when a person lets the version go out with it.
+
+## Priority of repair
+A third column, worked out from both and written back into neither. It says what is repaired first; the outcome says what may go out.
+| `Priority` | Which |
+|---|---|
+| P1 | every STOP |
+| P2 | every DECIDE, also after a person has accepted it |
+| P3 | Minor at HIGH, Major at LOW |
+| P4 | the other Minor ones |
+
+A Preference has none. Inside P3 the owner looks at what the fault really does there.
+
+| Fault | Severity | Product risk | Outcome | Priority |
+|---|---|---|---|---|
+| a sentence about the company says the opposite | Critical | LOW | DECIDE | P2 |
+| wrong unit of the amount to pay | Critical | HIGH | STOP | P1 |
+| a small slip of style beside the payment | Minor | HIGH | FIX_LATER | P3 |
 
 ## Work
 1. `python scripts/release_decision.py start context.csv --out product_risk.csv` lists the places with a proposal. The owner fills in `Product_Risk`, `Consequence`, `Decided_By`. Never fill these in yourself; propose, with the reason.
