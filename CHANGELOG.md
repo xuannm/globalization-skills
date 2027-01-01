@@ -2,6 +2,16 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
+## 1.9.1 (2027-01-01)
+
+A review of translations begins with questions to click. Same skills, same names.
+
+- **The first reply to "check our translations" is a form:** what you want to know, where the files are, which languages, how closely, where the result goes. No plan is written before.
+- **Depth is asked once** for a whole job.
+- **"Just do it" takes away the questions, not the skills.**
+- **Shorter descriptions** of six skills that say first what the skill does.
+- **Not measured:** checked for form only; no comparison with an AI model was made for this version.
+
 ## 1.9.0 (2027-01-01)
 
 Faults in the checks and in the facts about languages are corrected, six more languages have a pack, and a table or a brief can be passed on as it is. Same skills, same names.
