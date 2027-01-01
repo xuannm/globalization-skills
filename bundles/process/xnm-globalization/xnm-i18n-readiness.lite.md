@@ -16,7 +16,7 @@
 
 ## The code and the text files
 1. `python scripts/i18n_check.py code src/` gives signs with their lines: fixed texts, sentences from pieces, plurals by hand, fixed formats, capitals by code, left and right, sorting by code, text cut by units, days counted in hours, rules that let only English letters pass. It reads web, Android, Apple, Flutter, Qt, Java and Python. A sign is no fault: read the line, drop what is right, join what has one cause.
-2. `python scripts/i18n_check.py texts en.json de.json --locale de`: missing and old keys, variables, plural forms this language needs, broken or split letters, direction marks.
+2. `python scripts/i18n_check.py texts en.json de.json --locale de`: missing and old keys, variables in every branch of a message, names of branches, plural forms this language needs, broken or split letters, direction marks.
    Built pages: `python scripts/i18n_check.py pages dist/ --base https://example.com` for the language of the page and the links between the languages.
 3. `python scripts/i18n_check.py pseudo en.json --out en-XA.json`: a test language that is longer and stands in brackets. Load it into the product: text without brackets is fixed in the code, a missing last bracket is cut text. With `--rtl` for the other direction.
 4. What needs the running product is listed as not checked: cut text, fallback, real formats, fonts; its test is xnm-functional-qa. A look into a spreadsheet or into code is never called a test of the product.
@@ -193,7 +193,7 @@ Look up the line you need.
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
 
 ## Scripts
-- `scripts/i18n_check.py` looks for what is hard to translate in source code, text files and built pages, shows only new signs beside a baseline, and makes a pseudo language.
+- `scripts/i18n_check.py` looks for what is hard to translate in source code, text files and built pages, compares the keys of the code with the file, shows only new signs beside a baseline, and makes a pseudo language.
 - `scripts/l10n_locale.py` prepares a language profile from CLDR data (package babel, if installed), samples to try, and the readiness table.
 - `scripts/project_book.py` reads the project's own Excel, CSV and JSON files with any column names, makes templates, finds contradictions, and writes single cells back safely.
 - `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.

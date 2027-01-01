@@ -1122,6 +1122,7 @@ Use the part the request needs. A short text needs none of it.
 | Take the texts out | `l10n_files.py take values/strings.xml --locale vi --out strings.csv` |
 | Put translations back into a new file | `l10n_files.py give values/strings.xml translations.csv --locale vi --out out/values-vi/strings.xml` |
 | All languages with report | `l10n_files.py package app_en.arb translations.csv --locales all --project P --out delivery` |
+| Do two files say the same, also in two forms | `l10n_files.py same en.json values/strings.xml`; for a target language its two files. Names of keys that differ: `--keys keys.csv` with From and To |
 | From Excel to another form | `take Texts.xlsx`, translate, then `give` into the developers' own file of that form |
 
 `l10n_files.py formats` says for each form what is carried and what is not. The original is never changed. Written are only texts with an allowed status, and only if variables, tags and plural forms hold; the rest stands in `mapping.csv` with its reason. Half a plural or half a list is not written. A form is not made up: without a file of the developers in Qt TS there is no Qt TS, ask for it.
@@ -1217,7 +1218,7 @@ Look up the line you need.
 - `scripts/l10n_language.py` shows what holds for a language and lists places that break a rule or sound translated.
 - `scripts/l10n_policy.py` says which texts and parts stay as they are, and finds contradictions between policy, glossary and earlier translations.
 - `scripts/l10n_batch.py` leads a large job in batches that can stop and go on.
-- `scripts/l10n_files.py` takes texts out of resource files and tables and puts translations back: Excel, CSV, JSON, Android, Qt TS, XLIFF, ARB, .strings, .xcstrings, PO, YAML, .resx.
+- `scripts/l10n_files.py` takes texts out of resource files and tables and puts translations back: Excel, CSV, JSON, Android, Qt TS, XLIFF, ARB, .strings, .xcstrings, PO, YAML, .resx; `same` compares two files, also of two forms.
 - `scripts/l10n_flow.py` compares texts that belong together: command and state, start and stop, short and long, display and voice.
 - `scripts/l10n_state.py` records what each translation was made from and says which checks a change reaches.
 

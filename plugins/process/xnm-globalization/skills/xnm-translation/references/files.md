@@ -43,7 +43,7 @@ Look up the line you need.
 - `scripts/l10n_language.py` shows what holds for a language and lists places that break a rule or sound translated.
 - `scripts/l10n_policy.py` says which texts and parts stay as they are, and finds contradictions between policy, glossary and earlier translations.
 - `scripts/l10n_batch.py` leads a large job in batches that can stop and go on.
-- `scripts/l10n_files.py` takes texts out of resource files and tables and puts translations back: Excel, CSV, JSON, Android, Qt TS, XLIFF, ARB, .strings, .xcstrings, PO, YAML, .resx.
+- `scripts/l10n_files.py` takes texts out of resource files and tables and puts translations back: Excel, CSV, JSON, Android, Qt TS, XLIFF, ARB, .strings, .xcstrings, PO, YAML, .resx; `same` compares two files, also of two forms.
 - `scripts/l10n_flow.py` compares texts that belong together: command and state, start and stop, short and long, display and voice.
 - `scripts/l10n_state.py` records what each translation was made from and says which checks a change reaches.
 - `scripts/findings_book.py` makes the workbook of a check of many texts: a dashboard whose figures are formulas, one row for each string, and the list of findings to work through.

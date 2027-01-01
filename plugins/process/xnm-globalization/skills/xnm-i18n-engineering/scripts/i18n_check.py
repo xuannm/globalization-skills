@@ -3,6 +3,7 @@
 
   python i18n_check.py code file-or-folder ...        texts in code, sentences put together, plurals by hand, fixed formats, left and right, sorting, cutting, days
   python i18n_check.py texts en.json de.json [--locale de]     keys, variables, plural forms of the language, broken letters, direction marks (JSON, ARB)
+  python i18n_check.py keys src/ en.json                       web: keys the code asks for and the file lacks, keys nobody asks for, keys made while running
   python i18n_check.py pages site/ --base https://example.com  built HTML: language of the page, links between the language versions (hreflang)
   python i18n_check.py pseudo en.json --out en-XA.json [--rtl]      longer texts with marks, to see in the running product what is fixed or cut
 
@@ -67,6 +68,9 @@ PLATFORM = [
 ]
 
 
+COUNTED = re.compile(r"\$?\{\s*(?:[\w.]+\.)?(?:n|count|total|length|size|\w+Count)\s*\}\s*\$?\{\s*(?:[\w.]+\.)?\$?t\(", re.ASCII)
+
+
 def lines_of(path, style=False):
     text = path.read_text(encoding="utf-8", errors="replace")
     away = r"(?s)/\*(?:(?!\*/|i18n-ok).)*\*/|<!--(?:(?!-->|i18n-ok).)*-->" + ("" if style else r"|<style\b.*?</style>")
@@ -116,6 +120,8 @@ def code(paths, skip=(), passed=None):
                 say("I18-04", "a currency sign beside a value: place and sign differ")
             if re.search(r"\.to(?:Upper|Lower)Case\(\)|text-transform:\s*uppercase", bare):
                 say("I18-05", "capitals by code: wrong for Turkish i, German ß, without meaning for many scripts")
+            if kind in JS and COUNTED.search(bare):
+                say("I18-02", "a number stands beside a translated text: %s. Put it into the message, with plural" % COUNTED.search(bare).group(0)[:60])
             if re.search(r"\b(?:margin|padding|border)-(?:left|right)\b|\btext-align:\s*(?:left|right)|\b(?:left|right):\s*\d|\.(?:padding|margin)(?:Left|Right)\b", bare):
                 say("I18-06", "left or right is fixed: start and end follow the direction")
             if re.search(r"\bdirection:\s*(?:rtl|ltr)", bare):
@@ -136,6 +142,8 @@ def code(paths, skip=(), passed=None):
 def flat(data, at=""):
     if isinstance(data, dict):
         return {k2: v2 for k, v in data.items() for k2, v2 in flat(v, at + "." + k if at else k).items()}
+    if isinstance(data, list):
+        return {k2: v2 for i, v in enumerate(data) for k2, v2 in flat(v, "%s[%d]" % (at, i)).items()}
     return {at: data} if isinstance(data, str) else {}
 
 
@@ -145,29 +153,6 @@ def once(pairs):
     if twice:
         raise ValueError("a key stands twice: " + ", ".join(sorted(twice)))
     return dict(pairs)
-
-
-def branches(text):
-    """The variables of a message with plural or select, once each, and all branches of it as plain text."""
-    out, depth, start = [], 0, 0
-    for i, c in enumerate(text):
-        if c == "{":
-            depth += 1
-            start = i if depth == 1 else start
-        elif c == "}":
-            depth -= 1
-            if not depth:
-                out.append(text[start:i + 1])
-    names = set()
-    for part in out:
-        m = qa.ICU.match(part)
-        if not m:
-            names.add(part)
-            continue
-        names.add("{%s, %s}" % (m.group(1), m.group(2)))
-        for inner in re.findall(r"(?:=\d+|\w+)\s*(\{(?:[^{}]|\{[^{}]*\})*\})", part[m.end():-1]):
-            names |= branches(inner[1:-1])
-    return names | set(re.findall(r"</?[A-Za-z][^<>]*>", text))
 
 
 FORM = re.compile(r"_(zero|one|two|few|many|other)$")
@@ -235,6 +220,7 @@ def texts(source, target, locale=None):
                 say("I18-10", k + "_" + f, "variables or tags differ from the source: %s" % sorted(more | lost))
             if not unicodedata.is_normalized("NFC", y):
                 say("I18-07", k + "_" + f, "letters are taken apart (not NFC): search and comparison fail")
+    icu = not str(target).endswith(".arb") and any(qa.ICU.search(v) for x in (a, b) for v in x.values())
     for k in a:
         if k not in b:
             say("I18-08", k, "is missing: the product will fall back or show the key")
@@ -254,14 +240,21 @@ def texts(source, target, locale=None):
             say("I18-09", k, "a direction mark is opened and not closed, or the other way round")
         if any(unicodedata.bidirectional(c) in ("R", "AL") for c in y) and TOKEN.search(y) and not MARKS & set(y):
             say("I18-09", k, "text from right to left with a variable: see in the product whether the order holds (isolate it)")
+        if icu and qa.quoted_away(y):
+            say("I18-10", k, "an apostrophe swallows the variable or tag behind it: %s. Write \u2019 or ''" % ", ".join(dict.fromkeys(qa.quoted_away(y))))
         if qa.ICU.search(x) or qa.ICU.search(y):
+            lost = qa.icu_faults(x, y, locale or "")
             if y.count("{") != y.count("}"):
                 say("I18-10", k, "the braces of the message do not close")
-            elif branches(x) != branches(y):
-                say("I18-10", k, "variables differ in a message with plural or choice: %s / %s" % (sorted(branches(x)), sorted(branches(y))))
+            elif qa.icu_names(x, y, locale or ""):
+                say("I18-10", k, "ICU: " + qa.icu_names(x, y, locale or ""))
             elif len(re.findall(r"(?<![\w=#])other\s*\{", y)) < len(qa.ICU.findall(y)):
                 say("I18-10", k, "the branch other is missing")
-            elif forms:
+            else:
+                for level, words in lost:
+                    say("I18-10", k, words)
+                    out[-1]["soft"] = level == "WARN"                                      # may be right in this language: shown, never stops a change
+            if forms and y.count("{") == y.count("}"):
                 for words in qa._check_plurals(y, locale):
                     say("I18-16", k, words[0].lower() + words[1:])
             continue
@@ -271,6 +264,85 @@ def texts(source, target, locale=None):
         elif [t for t in p if re.match(r"%[-+ 0#\d.]*[a-zA-Z@]", t)] != [t for t in q if re.match(r"%[-+ 0#\d.]*[a-zA-Z@]", t)] and len(set(p)) > 1:
             say("I18-10", k, "variables without numbers changed their order: %s / %s. Use %%1$s" % (p, q))
     return out
+
+
+WEB_CODE = {".js", ".jsx", ".ts", ".tsx", ".vue", ".svelte", ".mjs"}
+MAKER = re.compile(r"""(?:const|let|var)\s+(?:\{\s*t\s*(?::\s*(\w+))?[^}=]*\}|\[\s*(\w+)[^\]]*\]|(\w+))\s*=\s*(?:await\s+)?(?:useTranslations?|getTranslations)\(([^()]*)\)""")
+NAMED = re.compile(r"""(?:\bformatMessage\(\s*\{\s*id:|<FormattedMessage\b[^>]*?\bid=|\bi18nKey=|<i18n-t\b[^>]*?\bkeypath=|\bid:(?=\s*["'][^"']+["']\s*,\s*(?:defaultMessage|description):))\s*\{?\s*(["'])([^"'`]+)\1""")
+
+
+def keys(folder, files, skip=()):
+    """(findings, notes). Keys the code of a web product asks for, against the file of the source language. Only what stands in the code can be seen."""
+    have = {}
+    for f in files:
+        data = flat(json.loads(pathlib.Path(f).read_text(encoding="utf-8-sig"), object_pairs_hook=once))
+        have.update({(pathlib.Path(f).stem + ":" + k if len(files) > 1 else k): k for k in data if not k.startswith("@")})
+    bare = collections.defaultdict(set)                                     # key without file name and plural form -> names in the files
+    for name, k in have.items():
+        for x in {k, FORM.sub("", k), FORM.sub("", k).replace("_ordinal", "")}:
+            bare[x].add(name)
+            if len(files) > 1:
+                bare[name.split(":")[0] + ":" + x].add(name)
+                bare[name.split(":")[0] + "." + x].add(name)
+    used, out, made, unsure, calls = set(), [], [], [], 0
+    root = pathlib.Path(folder)
+    for f in [root] if root.is_file() else sorted(x for x in root.rglob("*") if not AWAY & set(x.relative_to(root).parts)):
+        if f.suffix.lower() not in WEB_CODE or any(fnmatch.fnmatch(f.as_posix(), s) for s in skip):
+            continue
+        rows = [re.sub(r"^\s*//.*", "", line) for line in lines_of(f)]
+        text = "\n".join(rows)
+        makers = [(m.start(), m.group(1) or m.group(2) or m.group(3) or "t", m.group(4)) for m in MAKER.finditer(text)]
+        names = "|".join(sorted({re.escape(n) for _, n, _ in makers} | {"t", r"\$t", r"\$tc"}, key=len, reverse=True))
+        found = [(m.start(), m.group(2), None) for m in NAMED.finditer(text)]
+        for m in re.finditer(r"(?<![\w$])(%s)(?:\.(?:rich|markup|raw|has))?\(\s*" % names, text):
+            before = [x for x in makers if x[0] < m.start() and x[1] == m.group(1)]
+            found.append((m.start(), text[m.end():m.end() + 300], before[-1][2] if before and text[m.start() - 1:m.start()] != "." else ""))
+        used |= {n for x in re.findall(r"""["'`]([^"'`\s]+)["'`]""", text) if x in bare for n in bare[x]}                 # the key stands there, in a table or a constant
+        for at, rest, scope in sorted(found, key=lambda x: x[0]):
+            line = text.count("\n", 0, at) + 1
+            where, prefix, space = "%s:%d" % (f, line), "", ""
+            if scope is None:
+                key = rest
+            else:
+                m = re.match(r"""(["'`])((?:(?!\1)[^\\\n])*)\1\s*([,)+?])?""", rest)
+                stem = re.match(r"""["'`]([\w.:-]*)""", rest)
+                first, kp = re.match(r"""\s*["']([^"']+)["']""", scope or ""), re.search(r"""(?:keyPrefix|namespace):\s*["']([^"']+)["']""", scope or "")
+                if re.search(r"[^\s]", scope or "") and not first and not kp:
+                    unsure.append(where)
+                    continue
+                space = first.group(1) if first else ""
+                prefix = kp.group(1) + "." if kp else ""
+                if not m or "${" in m.group(2) or m.group(3) in ("+", None):
+                    if re.match(r"[)\s]*$", rest[:1]):
+                        continue
+                    calls += 1
+                    made.append(where)
+                    start = prefix + (stem.group(1) if stem else "")
+                    if start and (stem and stem.group(1) or prefix):
+                        used |= {n for x, ns in bare.items() if x.startswith(start) or space and x.startswith(space + "." + start) for n in ns}
+                    continue
+                key = m.group(2)
+            calls += 1
+            tries = [prefix + key] + ([space + "." + prefix + key, space + ":" + prefix + key] if space else [])
+            hit = [bare[x] for x in tries if x in bare] or [ns for x, ns in bare.items() if any(x.startswith(t + "_") for t in tries)]      # context of i18next: friend_male
+            if hit:
+                used |= set().union(*hit)
+            elif scope == "" and any(x.endswith("." + key) for x in bare):
+                unsure.append(where)                                        # the function came from elsewhere: its area is not known here
+                used |= {n for x, ns in bare.items() if x.endswith("." + key) for n in ns}
+            else:
+                out.append({"code": "I18-08", "where": where, "text": "the code asks for %s%s, the file has no such key" % (prefix + key, " in %s" % space if space else ""), "file": f.as_posix(), "line": line, "source": rows[line - 1].strip()})
+    if not calls and not unsure:
+        raise ValueError("no call for a text found: t(), $t(), formatMessage, FormattedMessage, i18nKey are known")
+    idle = sorted(set(have) - used)
+    notes = ["%d calls compared with %d keys" % (calls - len(made), len(have))]
+    if made:
+        notes.append("%d keys are made while running and could not be compared: %s" % (len(made), ", ".join(made[:5]) + (" ..." if len(made) > 5 else "")))
+    if unsure:
+        notes.append("%d calls whose area is not known here: %s" % (len(unsure), ", ".join(unsure[:5]) + (" ..." if len(unsure) > 5 else "")))
+    if idle:
+        notes.append("%d keys that nobody seems to ask for (no proof: server, other repositories and keys made while running are not seen): %s" % (len(idle), ", ".join(idle[:10]) + (" ..." if len(idle) > 10 else "")))
+    return out, notes
 
 
 ACCENT = str.maketrans("aAcCdDeEiInNoOsSuUyYzZ", "åÅçÇđĐéÉîÎñÑöÖšŠûÛýÝžŽ")
@@ -453,6 +525,11 @@ def main(argv=None):
             lang = opt.get("locale") or locale_of(alone[2], flat(json.loads(pathlib.Path(alone[2]).read_text(encoding="utf-8-sig"))))
             if not forms_of(lang):
                 notes.append("plural forms NOT CHECKED: the language of the file is not known here. Name it with --locale")
+        elif alone[:1] == ["keys"] and len(alone) > 2:
+            if not pathlib.Path(alone[1]).exists():
+                raise ValueError("%s is not there" % alone[1])
+            found, notes = keys(alone[1], alone[2:], skip)
+            not_ = "between code and text file"
         elif alone[:1] == ["pages"] and len(alone) == 2:
             found, n = pages(alone[1], opt.get("base", ""))
             if not n:
@@ -494,10 +571,10 @@ def main(argv=None):
         if block and [c for c in block if not re.fullmatch(r"I18-\d\d", c)]:
             raise ValueError("--block takes codes such as I18-01,I18-10")
         for f in found:
-            f["blocks"] = block is None or f["code"] in block
+            f["blocks"] = (block is None or f["code"] in block) and not f.pop("soft", False)
         report(found, style)
         stops = sum(f["blocks"] for f in found)
-        end = "%d signs%s %s" % (len(found), ", %d of them block," % stops if block is not None else "", not_)
+        end = "%d signs%s %s" % (len(found), ", %d of them block," % stops if block is not None or stops < len(found) else "", not_)
         print("\n".join([end] + notes), file=sys.stderr if style == "json" else sys.stdout)
         return 1 if stops else 0
     except (OSError, ValueError) as err:

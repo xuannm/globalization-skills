@@ -126,6 +126,39 @@ case("ARB: what is said about a text is no text", texts({"@@locale": "en", "a": 
 case("the language of a file", [ic.locale_of(*x) for x in (("de.json", {}), ("app_pt_BR.arb", {}), ("zh-Hant/common.json", {}), ("x.arb", {"@@locale": "sr"}), ("strings.json", {}))] == ["de", "pt-BR", "zh-Hant", "sr", None])
 case("without a language the plural forms are said to be not checked", "plural forms NOT CHECKED" in run("texts", TMP / "en.json", TMP / "app_x.arb")[1] or "plural forms NOT CHECKED" in run("texts", TMP / "en.json", TMP / "no2.json")[1] or (TMP / "strings.json").write_text("{}") and "plural forms NOT CHECKED" in run("texts", TMP / "strings.json", TMP / "strings.json")[1])
 
+case("a list is read, item by item", texts({"a": ["One", "Two"]}, {"a": ["Eins"]}, "de.json") == {("I18-08", "a[1]")})
+SEL = "{g, select, male {He left} female {She left} other {They left}}"
+case("ICU: names of branches are code", texts({"a": SEL}, {"a": "{g, select, m\u00e4nnlich {Er ging} other {Sie gingen}}"}, "de.json") == {("I18-10", "a")})
+case("ICU: what may be right in a language is shown and stops nothing", (lambda _: (lambda r: r[0] == 0 and "lacks female" in r[1])(run("texts", TMP / "en.json", TMP / "de.json")))(texts({"a": SEL}, {"a": "{g, select, male {Er ging} other {Sie gingen}}"}, "de.json")))
+APO = {"n": ICU, "a": "Delete {name}"}
+FR = {"n": "{n, plural, one {# fichier} other {# fichiers}}", "a": "Suppression d'{name}"}
+case("an apostrophe swallows a variable where the file is ICU", texts(APO, FR, "fr.json") == {("I18-10", "a")})
+case("not in Flutter, and not where nothing is ICU", texts(dict(APO, **{"@@locale": "en"}), dict(FR, **{"@@locale": "fr"}), "app_fr.arb") == set() and texts({"a": APO["a"]}, {"a": FR["a"]}, "fr.json") == set())
+case("two versions of the source: a variable changed under its key", texts({"a": "Hi {name}", "b": "x"}, {"a": "Hi {first}"}, "new.json", "en") == {("I18-08", "b"), ("I18-10", "a")})
+
+# --- keys of the code against the file
+SRC = TMP / "src_keys"
+SRC.mkdir()
+(SRC / "a.tsx").write_text("""const t = useTranslations('cart');
+const tNav = useTranslations("nav");
+t('title'); t('lost'); tNav('home'); t.rich('terms', {});
+t(`state.${s}`); t(code);
+<p>{t("items", {count})}</p>
+""", encoding="utf-8")
+(SRC / "b.tsx").write_text("""export function B({t}) { return t('home') + t('nope') + split('x') }
+<FormattedMessage id="nav.about" />; intl.formatMessage({ id: "gone.key" })
+""", encoding="utf-8")
+(SRC / "c.ts").write_text("""const { t, i18n } = useTranslation('common', { keyPrefix: 'cart' });
+t('title'); t('bad'); i18n.t('friend', { context: 'male' });
+""", encoding="utf-8")
+(TMP / "keys.json").write_text(json.dumps({"cart": {"title": "T", "terms": "x", "items_one": "a", "items_other": "b", "state": {"open": "o"}}, "nav": {"home": "H", "about": "A"}, "old": {"x": "y"}, "friend_male": "m"}))
+found, notes = ic.keys(SRC, [TMP / "keys.json"])
+case("keys: asked for and not there, with the area of the function", sorted(re.search(r"asks for (\S+?)(?: in|,)", x["text"]).group(1) for x in found) == ["cart.bad", "gone.key", "lost", "nope"], found)
+case("keys: made while running are counted, not guessed", any(n.startswith("2 keys are made while running") for n in notes), notes)
+case("keys: nobody asks for one; plural forms, contexts and families of made keys are asked for", any("1 keys that nobody" in n and n.endswith("old.x") for n in notes), notes)
+case("keys: no call at all is no pass", run("keys", TMP / "keys.json", TMP / "keys.json")[0] == 2)
+case("a number beside a translated text", codes("n.tsx", "<p>{count} {t('cart.items')}</p>") == ["I18-02"] and codes("n.tsx", "<p>{name} {t('cart.items')}</p>") == [], codes("n.tsx", "<p>{count} {t('cart.items')}</p>"))
+
 # --- pseudo language
 x = ic.pseudo("{n, plural, =0 {No files} one {# file in {place}} other {# files}} left")
 case("pseudo: a message with plural stays a message", x.startswith("[{n, plural, =0 {") and " one {# fîlé" in x and "{place}" in x and " other {# " in x and "files" not in x, x)

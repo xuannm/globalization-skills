@@ -14,7 +14,7 @@ Look up the line you need.
 - `references/languages.json`: general guidance for each language in layers, read by `l10n_language.py`.
 
 ## Scripts
-- `scripts/i18n_check.py` looks for what is hard to translate in source code, text files and built pages, shows only new signs beside a baseline, and makes a pseudo language.
+- `scripts/i18n_check.py` looks for what is hard to translate in source code, text files and built pages, compares the keys of the code with the file, shows only new signs beside a baseline, and makes a pseudo language.
 - `scripts/l10n_locale.py` prepares a language profile from CLDR data (package babel, if installed), samples to try, and the readiness table.
 - `scripts/project_book.py` reads the project's own Excel, CSV and JSON files with any column names, makes templates, finds contradictions, and writes single cells back safely.
 - `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.

@@ -429,6 +429,27 @@ case("delivery", "two translations of one text are refused", "two translations" 
 case("delivery", "an unknown kind of file is refused", "not supported" in refused(lambda: lf.read(file("a.txt", "x"))))
 case("delivery", "a file that cannot be decoded is refused", "encoding" in refused(lambda: lf.read(file("b.json", b'{"a": "\xff\xfe\xfa"}'))))
 
+# ---------------------------------------------------------------- two files, two forms, one meaning
+J = file("same/en.json", json.dumps({"cart": {"items": "{count, plural, =0 {Empty} one {# item in {place}} other {# items in {place}}}", "hi": "Hello {name}, don''t go", "two": "{a} sent {b}", "left": "You have {n, plural, one {# file} other {# files}} left"}}))
+X = """<resources>
+  <plurals name="cart_items"><item quantity="one">%1$d item in %2$s</item><item quantity="other">%1$d items in %2$s</item></plurals>
+  <string name="cart_hi">Hello %1$s, don\\'t go</string>
+  <string name="cart_two">%2$s sent %1$s</string>
+  <plurals name="cart_left"><item quantity="one">You have %d file left</item><item quantity="other">You have %d files left</item></plurals>
+</resources>
+"""
+V = file("same/values/strings.xml", X)
+say = lambda a, b, **k: [(k_, w) for k_, w, _ in lf.compare(a, b, **k)[0]]
+case("same", "ICU and Android: escapes, places of variables and words round the plural are no difference; the lost text for 0 is", say(J, V) == [("cart.items", "LOST")], lf.compare(J, V)[0])
+W = file("same/turned/strings.xml", X.replace("%1$d items in %2$s", "%2$d items in %1$s").replace("Hello", "Hallo").replace("%2$s sent", "sent"))
+case("same", "variables that change their place in one branch, a word, a variable", sorted(say(J, W)) == [("cart.hi", "WORDS"), ("cart.items", "LOST"), ("cart.items", "VARIABLES"), ("cart.two", "WORDS")], lf.compare(J, W)[0])
+I = file("same/i18next.json", json.dumps({"cart": {"items_zero": "Empty", "items_one": "{{count, number}} item in {{place}}", "items_other": "{{count, number}} items in {{place}}", "hi": "Hello {{name}}, don't go", "two": "{{a}} sent {{b}}", "left_one": "You have {{count}} file left", "left_other": "You have {{count}} files left"}}))
+case("same", "ICU and i18next, where _zero is the number 0", say(J, I) == [] and say(I, J) == [], lf.compare(J, I)[0])
+case("same", "a key that is missing, one that is new", sorted(say(file("same/a.json", '{"a": "x", "b": "y"}'), file("same/b.json", '{"a": "x", "c": "y"}'))) == [("b", "MISSING"), ("c", "ADDED")])
+case("same", "names of keys from a list", say(file("same/a.json", '{"a": "x"}'), file("same/b.json", '{"c": "x"}'), keys={"a": "c"}) == [])
+case("same", "two keys that become one in the other form stop it", "two keys are one" in refused(lambda: lf.compare(file("same/a.json", '{"a.b": "x", "a_b": "y"}'), V)))
+case("same", "a form whose plurals stand by number is refused, not passed", "not compared here" in refused(lambda: lf.compare(J, file("same/a.po", 'msgid ""\nmsgstr ""\n\nmsgid "a"\nmsgstr "b"\n'))))
+
 shutil.rmtree(TMP)
 print("cases for each format: " + ", ".join("%s %d" % x for x in count.items()))
 print("%d tests: %s" % (sum(count.values()), "ALL PASSED" if not bad else "%d FAILED" % bad))

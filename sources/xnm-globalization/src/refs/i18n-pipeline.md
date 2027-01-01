@@ -7,7 +7,7 @@ The commands of `i18n_check.py` and the exit codes below were run on 2026-12-30.
 ## What stops a change, and what only speaks
 | Stop | Say | Only watch |
 |---|---|---|
-| broken text file, wrong variables, missing plural form, for languages that are **on** | new text in the code, sentence from pieces, left and right, sorting, cutting | share translated for each language, age of open texts |
+| broken text file, wrong variables (also in one branch only), missing plural form, for languages that are **on**; a key the code asks for and the source file lacks | new text in the code, sentence from pieces, left and right, sorting, cutting | share translated for each language, age of open texts |
 
 A gate that is wrong too often is switched off. Start with the left column, move a code from "say" to "stop" when two weeks brought no false alarm. [P]
 
@@ -49,11 +49,14 @@ jobs:
       - name: New signs in the code
         if: always()
         run: python tools/i18n_check.py code src/ --baseline i18n-baseline.json --block I18-01,I18-02,I18-03 --report github
+      - name: Keys of the code against the file
+        if: always()
+        run: python tools/i18n_check.py keys src/ lang/en.json --report github
       - name: Built pages
         if: always() && hashFiles('dist/**/*.html') != ''
         run: python tools/i18n_check.py pages dist/ --base https://example.com --report github
 ```
-The script needs `qa_check.py` and `l10n_signs.py` beside it and nothing else but Python: copy the three files unchanged, with their notice, to `tools/`. Any other system: exit code 0 nothing that blocks, 1 found, 2 wrong call; `--report json` for a report of your own.
+What may be right in a language (a choice it does not need, `one` without its number) is shown and never stops the run. The script needs `qa_check.py` and `l10n_signs.py` beside it and nothing else but Python: copy the three files unchanged, with their notice, to `tools/`. Any other system: exit code 0 nothing that blocks, 1 found, 2 wrong call; `--report json` for a report of your own.
 
 ## Beside it, the tools of the platform
 They know the syntax, the script knows only patterns. Where both see the same, keep the platform's one.

@@ -16,10 +16,11 @@ Look up the line you need.
 - `references/i18n-server.md`: Java, Python, errors of an interface, mail and push: language of the request, not of the machine.
 - `references/i18n-architecture.md`: keys, message formats, choice of language, fallback, loading, addresses and search engines, with sources. Read before deciding a structure.
 - `references/i18n-data.md`: time zones, sorting, search, length, names, addresses, money, both directions, with sources.
+- `references/i18n-change.md`: a key, text or variable that changes, one file format into another with what is lost, another library, which old fault first.
 - `references/i18n-pipeline.md`: checks in CI, a baseline for old code, the way of a text, the rule for switching a language on, numbers.
 
 ## Scripts
-- `scripts/i18n_check.py` looks for what is hard to translate in source code, text files and built pages, shows only new signs beside a baseline, and makes a pseudo language.
+- `scripts/i18n_check.py` looks for what is hard to translate in source code, text files and built pages, compares the keys of the code with the file, shows only new signs beside a baseline, and makes a pseudo language.
 - `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.
 - `scripts/l10n_signs.py` reads what a text says about its numbers (below, at most, from ... to, minus) in eighteen languages; `qa_check.py` uses it.
 

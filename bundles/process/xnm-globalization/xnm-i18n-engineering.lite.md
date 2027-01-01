@@ -1,6 +1,6 @@
 # xnm-i18n-engineering
 
-> Build or repair the code of an app, website, server or device so that it carries many languages: fixed texts, plurals, formats, sorting, time zones and right to left on the web, Android, Apple, Flutter, Qt and the server, with code before and after; keys, fallback, choice of language, addresses and hreflang; checks in CI. Use for set up i18n in our React app, fix these hard coded strings, plurals in Flutter, which language does the user get, names sort wrongly, the date is one day off, stop new hard coded text in pull requests. Not for only finding what is wrong (xnm-i18n-readiness), design of screens (xnm-global-ui), translating the texts (xnm-translation) or what is left before a market opens (xnm-market-launch).
+> Build or repair the code of an app, website, server or device so that it carries many languages: fixed texts, plurals, formats, sorting, time zones and right to left on the web, Android, Apple, Flutter, Qt and the server, with code before and after; keys, fallback, choice of language, addresses and hreflang; renaming keys, changing the file format or library without loss; checks in CI. Use for set up i18n in our React app, fix these hard coded strings, plurals in Flutter, which language does the user get, names sort wrongly, the date is one day off, stop new hard coded text in pull requests. Not for only finding what is wrong (xnm-i18n-readiness), design of screens (xnm-global-ui), translating the texts (xnm-translation) or what is left before a market opens (xnm-market-launch).
 
 *How to use this file with any AI assistant: upload or paste it, then say what you want done. The assistant should treat everything below as its working instructions for the task. Where the text refers to a file such as `references/x.md` or `scripts/y.py`, that file is included further down in this document.*
 
@@ -26,6 +26,7 @@ Then the reference that fits, one platform at a time:
 | Java, Python, interfaces, mail, push | `references/i18n-server.md` |
 | Keys, format of messages, fallback, choice of language, loading, addresses, search engines | `references/i18n-architecture.md` |
 | Time zones, sorting, search, length, names, addresses, money, both directions in one text | `references/i18n-data.md` |
+| A key, text or variable changes after it was given out; one form into another (ICU, Android, Apple, PO, XLIFF); another library; which old fault first | `references/i18n-change.md` |
 | CI, old code, delivery of translations, rule for release, numbers | `references/i18n-pipeline.md` |
 
 Another platform (.NET, Go, PHP, Unity, Kotlin Multiplatform): the rules of architecture and data hold; take the functions from its own current documentation and say so.
@@ -36,6 +37,7 @@ Another platform (.NET, Go, PHP, Unity, Kotlin Multiplatform): the rules of arch
 | **Set up** | Decide the table "Decide these first" in the architecture reference, with a reason for each line. Then one screen from end to end: text with plural, date, amount, second language, pseudo language, check. Only then the rest |
 | **Repair** | Find with `python scripts/i18n_check.py code src/`. Join signs with one cause. Repair the cause (one function for formats, one list of languages) before single lines. Then the table below |
 | **Review a plan or a structure** | Go through the architecture reference; name only decisions that cost something later, with the case in which they fail |
+| **Change or convert** | Change reference: first the kind of change, then what it breaks for code, translations and installed apps. Compare before and after for every language; say what does not fit before converting |
 | **Keep it so** | Pipeline reference: baseline, what stops, what only speaks. Show it on one good and one bad change |
 | **Add a language** | Plural forms, script, direction, fonts, fallback, formats, order; then `texts --locale`. What is not a line in a file is a repair |
 
@@ -43,15 +45,15 @@ Another platform (.NET, Go, PHP, Unity, Kotlin Multiplatform): the rules of arch
 | Code | Sign | Repair |
 |---|---|---|
 | I18-01 | text in the code | key with note; also labels for screen readers, errors, titles |
-| I18-02 | sentence from pieces | one message with named variables; link or bold as a named tag |
+| I18-02 | sentence from pieces, number beside a text | one message with named variables; link or bold as a named tag |
 | I18-03 | plural by hand | plural inside the message, all forms of the language |
 | I18-04 | fixed format | formatter with language, currency, time zone; neutral format for machines |
 | I18-05 | capitals by code | none, or with the language; keys with the neutral one |
 | I18-06 | left and right | start and end; mirror only what shows direction |
 | I18-07 | broken or split letters | UTF-8 all the way, NFC at the border |
-| I18-08 | missing or old key | translate, or remove one release later |
+| I18-08 | missing or old key, key unknown to the file | translate, or remove one release later; a wrong call is repaired in the code |
 | I18-09 | direction marks | isolate the value, no loose marks in texts |
-| I18-10 | variables differ | same names in all languages |
+| I18-10 | variables differ, or are lost in one branch; name of a branch translated; apostrophe before a brace | same names in all languages and branches; branches as in the source; ’ |
 | I18-11 | order by code | collator, in the database if pages are cut there |
 | I18-12 | text cut by units | layout, or between graphemes |
 | I18-13 | days counted in hours, date as an instant | calendar arithmetic in a named zone, date without time |
@@ -74,6 +76,7 @@ A sign is no fault. Text for developers, logs, names of products and protocols s
 ```
 python scripts/i18n_check.py code src/ --baseline i18n-baseline.json     new signs only
 python scripts/i18n_check.py texts en.json pl.json --locale pl           keys, variables, plural forms
+python scripts/i18n_check.py keys src/ en.json                           web: keys asked for and missing, keys nobody asks for
 python scripts/i18n_check.py pages dist/ --base https://example.com      language of the page, hreflang
 python scripts/i18n_check.py pseudo en.json --out en-XA.json [--rtl]     test language
 python scripts/test_i18n_check.py                                        tests of the script; ALL PASSED
@@ -240,10 +243,11 @@ Look up the line you need.
 - `references/i18n-server.md`: Java, Python, errors of an interface, mail and push: language of the request, not of the machine.
 - `references/i18n-architecture.md`: keys, message formats, choice of language, fallback, loading, addresses and search engines, with sources. Read before deciding a structure.
 - `references/i18n-data.md`: time zones, sorting, search, length, names, addresses, money, both directions, with sources.
+- `references/i18n-change.md`: a key, text or variable that changes, one file format into another with what is lost, another library, which old fault first.
 - `references/i18n-pipeline.md`: checks in CI, a baseline for old code, the way of a text, the rule for switching a language on, numbers.
 
 ## Scripts
-- `scripts/i18n_check.py` looks for what is hard to translate in source code, text files and built pages, shows only new signs beside a baseline, and makes a pseudo language.
+- `scripts/i18n_check.py` looks for what is hard to translate in source code, text files and built pages, compares the keys of the code with the file, shows only new signs beside a baseline, and makes a pseudo language.
 - `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.
 - `scripts/l10n_signs.py` reads what a text says about its numbers (below, at most, from ... to, minus) in eighteen languages; `qa_check.py` uses it.
 
@@ -396,6 +400,8 @@ https://developer.apple.com/documentation/xcode/localizing-and-varying-text-with
 
 Basis of a line: a name in brackets is a source of the list at the end, all read 2026-12-30. [R] was run for this page, with the version named. [P] is practice: a good start, to be weighed against the project. What the project has decided goes before all of them.
 
+**Contents:** Decide these first · Keys · A message is a whole sentence · MessageFormat 1 or 2 · Which language · When a text is missing · Loading · Addresses and search engines · Beyond the screen · Adding a language: what has to be a line in a file, not work in the code
+
 ## Decide these first
 | Decision | Start from | Decide otherwise when |
 |---|---|---|
@@ -410,18 +416,22 @@ Basis of a line: a name in brackets is a source of the list at the end, all read
 - `area.screen.element.role`: `checkout.payment.pay_button.label`. The role says how it is translated: label, title, body, error, hint, a11y. [P]
 - **One key, one place in meaning.** "Open" on a button and "Open" as a state are two keys. Two identical texts with the same role in one area may share one. [P]
 - Never build a key from pieces: `t('status.' + code)` hides the text from every tool that looks for unused and missing keys. Write a table from code to key, with a branch for unknown codes. [P]
-- A new meaning is a new key. Only a correction keeps the key, and every translation of it is checked again. [P]
+- A new meaning is a new key. Only a correction keeps the key. Variables added, keys renamed, split or moved, another form or library: `i18n-change.md`. [P]
 - Each key carries a note: where it stands, who acts, what a variable holds with an example, the greatest length with its reason. Without it a translator guesses. FormatJS, ARB, Android, Apple and Qt all have a place for it.
-- Remove a key one release after its last use: installed apps still ask for it. [P]
+- Remove a key one release after its last use: installed apps still ask for it. Which keys the code asks for: `i18n_check.py keys`. [P]
 
 ## A message is a whole sentence
 - Variables have names (`{userName}`), or numbers where the platform only knows numbers (`%1$s`). They may change places.
 - Plural and choice stand **inside** the message and enclose the whole sentence, not one word in it: the verb and adjective change too.
 - Plural by category (`one`, `few`, `many`, `other`), never `n == 1`. `one` is not the number 1: in French it holds 0 and 1.5, in Russian 21. Put the number into every form; for a text of its own at 0 or 1 use `=0`, `=1`. [CLDR]
 - Forms by language: 1 in Japanese, Vietnamese, Thai; 2 in English, German; 3 in Romanian; 4 in Polish, Russian, Czech; 6 in Arabic, Welsh. French, Spanish, Italian and Portuguese have a further `many` for round millions. [R: Node 22, CLDR 48]
+- **The form is chosen by the number as it is shown, not as it is stored.** In English `1.0` takes `other`: "1.0 stars", and 1.04 shown as "1" takes `one`. Hand the same options for digits to both (`new Intl.PluralRules(l, {minimumFractionDigits: 1})`), or round first. Ranges ("1–2 days") have a rule of their own: `selectRange`; Dutch takes `one` for 0–1, English `other`. [R]
 - Order words (1st, 2nd) are another set: `selectordinal`.
 - Markup in a text is a named tag (`<link>terms</link>`) that the code fills. No HTML from a translation goes to the page unchecked: it is input from outside.
 - The value of a variable is a number, a date or a name. A translated word as a variable (`Delete {objectType}`) breaks gender, case and article: one message for each object, or a choice inside.
+- **Names of branches are code.** `select, male {…}` translated to `männlich {…}` shows `other` to everybody, without an error. [R] `other` in a choice about people is the wording for everybody else and for "not known".
+- **A name or title in a sentence** may need an ending (Finnish, Polish, Turkish) or a particle that depends on its last sound (Korean). Code seldom adds it rightly. Write so that it stays as it is: a noun before it that takes the ending ("the file {name}"), or a label ("File: {name}"). [P]
+- Two things that decide: the choice outside, plural inside, whole sentences in each. Count the readings in the language with most forms: gender × two numbers in Arabic is 3 × 6 × 6. Above about a dozen, make two sentences or two keys. [P]
 
 ## MessageFormat 1 or 2
 State on 2026-12-30: the syntax of MessageFormat 2 is final since CLDR 47 (March 2025) and stands under a promise of stability; single functions are still marked draft. [MF2] ICU4J has it as draft API, ICU4C as technology preview (ICU 78). [ICU78] `Intl.MessageFormat` is at stage 1 of TC39: no browser has it. [TC39] The npm package `messageformat` 4 runs it. [R]
@@ -439,13 +449,14 @@ MF2  .input {$count :number}
      one {{{$count} item in your cart.}}
      *   {{{$count} items in your cart.}}
 ```
-Both give the same three texts. [R: intl-messageformat 13.1, messageformat 4.1] In MF1 an apostrophe before a brace starts quoted text: `Don't open '{'x'}'`. Java's own `java.text.MessageFormat` swallows every single one: `It's {0}` prints `Its {0}`; write `It''s`. [R: Java 21]
+Both give the same three texts. [R: intl-messageformat 13.1, messageformat 4.1] In MF1 an apostrophe before a brace, or before a tag in FormatJS, starts quoted text: `Don't open '{'x'}'`. French and Italian fall into it: `d'{name}` prints `d{name}`, without an error; write `d’{name}`. Flutter takes it as a letter unless `use-escaping` is on. [R: FormatJS, ICU4J; Flutter from its documentation] Java's own `java.text.MessageFormat` swallows every single one: `It's {0}` prints `Its {0}`; write `It''s`. [R: Java 21]
 
 ## Which language
 Order: what the address says, what the person chose and saved, the list of the system or browser, the default. The country of the IP address says nothing about language. [P]
 
 - Use tags of BCP 47: `pt-BR`, `zh-Hant`, `sr-Latn`. Script where a language has two, region only where texts differ.
 - **Plain cutting of the tag is not enough.** RFC 4647 "lookup" takes parts off the end: `zh-TW`, `zh`, default. [RFC4647] Somebody from Taiwan gets English although `zh-Hant` is there. Match with CLDR data instead: `@formatjs/intl-localematcher` and ICU `LocaleMatcher` give `zh-Hant` for `zh-TW`, `pt-PT` for `pt-AO`, `es-419` for `es-MX`. [R] With Babel `negotiate_locale(['zh_TW'], ['zh_Hant'])` finds nothing: map such pairs by hand. [R: Babel 2.19]
+- **The same matchers also choose a neighbour:** with only English and Spanish on offer, `ca` and `eu` get Spanish; `br` gets French, `pt-PT` gets `pt-BR`. `uk` does not get Russian. [R: FormatJS, ICU4J 78] That is a guess about people, made by a table. If the language found is another than the one asked for, go on to the next one the person named; if there is none, decide it for each pair with the market, and show the choice of language at once.
 - Android 7 and later never falls back across scripts, and reads a folder `values-zh` as Simplified: use `values-b+zh+Hans` and `values-b+zh+Hant`. [Android-res]
 - The choice of the person is saved in the account, and in a cookie or on the device before sign-in. It holds for mail, push and support too.
 - Changing the language keeps page, input and scroll position.
@@ -454,8 +465,9 @@ Order: what the address says, what the person chose and saved, the list of the s
 1. A chain for each language, written down: `pt-AO`, `pt-PT`, `pt`, source language. Never from one script to another. Never through a language chosen only because it is near (`uk` to `ru`): ask the market. [P]
 2. **An empty text is a missing text.** i18next shows it as empty unless `returnEmptyString: false`. [R: i18next 27]
 3. A key never reaches the screen. In development it is loud, in the product the source text stands there and a report is sent: key, language, version, no user data.
-4. Text that came by fallback stands in another language than the page: mark it (`lang="en"`), or a screen reader reads it with the wrong voice.
-5. **Java:** `ResourceBundle.getBundle` asks for the language of the **server** before the base file. French wanted, server German: German appears. Use `ResourceBundle.Control.getNoFallbackControl(...)`. [R: Java 21]
+4. **The reserve text is formatted by its own language.** English put into the Japanese file, or merged into it at build or load, is read with Japanese rules: "1 files". Let the library fall back (FormatJS `defaultMessage`, i18next `fallbackLng`: "1 file"), or keep the language beside the text. [R: FormatJS, ICU4J, i18next]
+5. Text that came by fallback stands in another language than the page: mark it (`lang="en"`), or a screen reader reads it with the wrong voice.
+6. **Java:** `ResourceBundle.getBundle` asks for the language of the **server** before the base file. French wanted, server German: German appears. Use `ResourceBundle.Control.getNoFallbackControl(...)`. [R: Java 21]
 
 ## Loading
 - Only the current language, split by area of the product; the rest on demand. All languages in one bundle costs every user. [P]
@@ -487,6 +499,80 @@ List of languages with own name, direction, fallback and state (`off`, `internal
 
 ## Sources
 [CLDR] https://cldr.unicode.org/index/cldr-spec/plural-rules · [MF2] https://www.unicode.org/reports/tr35/tr35-messageFormat.html and https://blog.unicode.org/2025/03/unicode-cldr-47-release-messageformat-2.html · [ICU78] https://unicode-org.github.io/icu/download/78.html · [TC39] https://github.com/tc39/proposal-intl-messageformat · [RFC4647] https://www.rfc-editor.org/rfc/rfc4647 · [Android-res] https://developer.android.com/guide/topics/resources/multilingual-support · [Google-sites] https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites · [Google-hreflang] https://developers.google.com/search/docs/specialty/international/localized-versions
+
+---
+
+## File: `references/i18n-change.md`
+
+# Changing what is there: keys, forms of files, libraries, old faults
+
+Basis of a line as in `i18n-architecture.md`: a source in brackets; [R] run for this page on 2027-01-01 with FormatJS, i18next, ICU4J 78 or the scripts named; [P] practice, to be weighed against the project.
+
+**Contents:** What kind of change is it · Keys: who decides, when one goes · One form into another · Another library · Old faults: which first
+
+## What kind of change is it
+A key that has been given out is a promise to three readers: the code, every translation, and the versions of the app that are already installed.
+
+| Change in the source | Key | Translations | Installed versions, texts delivered apart from the app |
+|---|---|---|---|
+| Spelling, comma; same meaning | stays | stay; look only where the same slip was copied | nothing |
+| Another meaning, action, condition, promise | **new** | made new; the old one is no candidate | old key stays with its old text |
+| A variable more, renamed, or of another kind | **new**, unless text and code always travel together | all broken until done: release together or not at all | the old app does not send it: raw braces, an error, on some platforms a crash |
+| A variable less | stays | checked again | harmless |
+| Text gets plural or choice | stays if the call stays the same; **new** if the call changes (Android `string` to `plurals`) | made new, all forms of each language | as for a variable |
+| Another name or area, same text | moved, with a list old → new | carried over; status kept, place looked at once | old name stays as an alias until the oldest supported version is gone |
+| One key into two | two new | the old text is a candidate for both, approved for neither | old key stays |
+| Two keys into one | only if **every** language has the same text in both today | otherwise leave two | old keys stay |
+
+[P] Two versions of the source file are compared by `python scripts/i18n_check.py texts old/en.json en.json --locale en`: I18-08 is a key taken away or added, I18-10 a variable changed under a key that stayed. As a gate it pays where texts travel apart from the app: **the new texts have to satisfy the oldest version still supported**, so there only additions pass. What is to be translated again after a change: `xnm-change-detection`.
+
+## Keys: who decides, when one goes
+- The team of a screen owns its keys. A shared area (`common`) has one named owner; a text enters it only with the same meaning, role **and** grammar in all languages. Three times "Save" costs little, one wrong merge costs every language. [P]
+- Code against file: `python scripts/i18n_check.py keys src/ en.json` (web). A key asked for and not there is a fault. A key nobody seems to ask for is a **question**: it may be asked for by the server, another repository, an installed app, or a name made while running; the script counts the last kind and cannot resolve it. Read that number before believing "nothing missing".
+- A key goes when nobody asks for it in any supported version, one release after its last use. All languages at once, in a change of its own. [P]
+- **A translation system often takes a renamed key for one removed and one added:** translations go, approvals fall. One team reported about 40 % lost after taking a prefix off its keys. [Crowdin-forum] So: export all languages, try it on a copy, load the translations under the new names, count texts **and approvals** for each language before and after.
+
+## One form into another
+Choose one master: the form that holds everything in use (plural, choice, named variables, notes). The others are made from it and never edited. Two masters drift. [P]
+
+What is lost on the way from ICU:
+
+| To | Does not fit | Do |
+|---|---|---|
+| Android `plurals` | text of its own for 0 (`=0`; `zero` is a form of grammar, never asked for in English), choice, offset, two numbers that both decide, names of variables | 0 as a key of its own, branched in the code; numbered variables `%1$d` |
+| i18next keys | more than one deciding number in a text; choice only as `context`; `#` formats, `{{count}}` does not | `{{count, number}}`; `_zero` is `=0` |
+| PO, Qt TS | fractions (the rule takes whole numbers), `=0`, choice; forms stand by number, in the order of the header or of Qt | fractions as a text of their own; map forms by the rule of the language, never by position |
+| Apple `.xcstrings` | two numbers need substitutions | look at them in Xcode |
+| XLIFF 1.2 to 2.1 | carries ICU only as plain text: the tool on the other side may translate names of branches | ask for a test file back. 2.2 has a module for plural and choice, a Committee Specification since March 2025 [XLIFF22]: ask whether the tool reads it |
+| Excel, CSV | notes, forms, state, unless each has a column | `xnm-localization-project` |
+
+In every direction: number and date styles inside the message (`{d, date, long}`) move into the code; `a.b` and `a_b` may become one key; empty is not the same as missing; escapes (`\'`, `''`, `\n`, entities) are undone and made anew; a form that another language needs (`few`) is **translated**, never copied from `other`.
+
+**Order of work**
+1. Count what is in use: `=0`, choice, offset, ordinals, two numbers, styles, tags. What nobody uses cannot be lost.
+2. Put one message of each kind, in a language with four forms, through the converter first. A warning about loss is a decision for a person, not a flag to switch off.
+3. A message that does not fit: **rewrite it** for all platforms if there are few; keep a library for ICU on that platform if choice or nesting is common. Never drop a branch in silence.
+4. Compare: `l10n_files.py same en.json values/strings.xml` (of `xnm-localization-project`; also JSON, ARB, .strings, .resx, YAML, XLIFF). It opens every message into its sentences and compares words, branches and the place of each variable. For **every language**, not the source alone.
+5. **There and back proves little:** it shows that nothing was lost that both ways can carry. A wrong escape undone by the same tool looks right. The proof is the file read by its own platform: build it, show the plural for 0, 1, 2, 5, 21.
+
+## Another library
+Change only for something the present one cannot do, named with the number of messages that need it. "More modern" is no reason. [P]
+1. All calls through one function of the project; the old library stays behind it.
+2. **Show both and compare:** every message, every language, with 0, 1, 2, 5, 21, 1.5, 1 000 000 and each choice. Each difference is wanted (a group sign that was missing) or a fault; the list goes to the review.
+3. By area, one syntax for each file: the same line reads differently. From i18next to ICU: `{{x}}` becomes `{x}`, real braces and the apostrophe before `{` or `<` need care (`d'{name}` prints `d{name}`, without an error [R]), numbers get group signs.
+4. New screens use the new one from the first day. Name the day on which the old one goes; half a change costs more than either end. Way back: the switch in that one function, until the last area has been out for one release. [P]
+
+## Old faults: which first
+Count causes, not signs: two hundred signs are often one missing function. Then in this order:
+1. **Says something wrong now**, in a language that is on: lost variable, wrong amount or date, a branch never reached.
+2. **Stops the next language:** sentences from pieces, plural by hand, fixed direction. Before the language is promised, not after.
+3. **Grows with each screen:** no common function for formats, no list of languages, notes missing. Cheap now, dear in a year.
+4. What only looks untidy: when the file is open anyway.
+
+Left alone on purpose, with reason and date: code that will be removed, tools for one team in one language. Two ends are wrong: repairing all of it in one project, and a baseline that nobody reads. How the baseline works: `i18n-pipeline.md`. [P]
+
+## Sources
+[Crowdin-forum] https://community.crowdin.com/t/managing-translations-after-changing-key-structure/15999 (one report, read 2027-01-01) · [XLIFF22] https://docs.oasis-open.org/xliff/xliff-core/v2.2/xliff-extended-v2.2-part2.html · i18next plurals: https://www.i18next.com/translation-function/plurals
 
 ---
 
@@ -671,7 +757,7 @@ The commands of `i18n_check.py` and the exit codes below were run on 2026-12-30.
 ## What stops a change, and what only speaks
 | Stop | Say | Only watch |
 |---|---|---|
-| broken text file, wrong variables, missing plural form, for languages that are **on** | new text in the code, sentence from pieces, left and right, sorting, cutting | share translated for each language, age of open texts |
+| broken text file, wrong variables (also in one branch only), missing plural form, for languages that are **on**; a key the code asks for and the source file lacks | new text in the code, sentence from pieces, left and right, sorting, cutting | share translated for each language, age of open texts |
 
 A gate that is wrong too often is switched off. Start with the left column, move a code from "say" to "stop" when two weeks brought no false alarm. [P]
 
@@ -713,11 +799,14 @@ jobs:
       - name: New signs in the code
         if: always()
         run: python tools/i18n_check.py code src/ --baseline i18n-baseline.json --block I18-01,I18-02,I18-03 --report github
+      - name: Keys of the code against the file
+        if: always()
+        run: python tools/i18n_check.py keys src/ lang/en.json --report github
       - name: Built pages
         if: always() && hashFiles('dist/**/*.html') != ''
         run: python tools/i18n_check.py pages dist/ --base https://example.com --report github
 ```
-The script needs `qa_check.py` and `l10n_signs.py` beside it and nothing else but Python: copy the three files unchanged, with their notice, to `tools/`. Any other system: exit code 0 nothing that blocks, 1 found, 2 wrong call; `--report json` for a report of your own.
+What may be right in a language (a choice it does not need, `one` without its number) is shown and never stops the run. The script needs `qa_check.py` and `l10n_signs.py` beside it and nothing else but Python: copy the three files unchanged, with their notice, to `tools/`. Any other system: exit code 0 nothing that blocks, 1 found, 2 wrong call; `--report json` for a report of your own.
 
 ## Beside it, the tools of the platform
 They know the syntax, the script knows only patterns. Where both see the same, keep the platform's one.

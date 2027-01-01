@@ -49,7 +49,7 @@ Each product speaks the language of its first maker, also where no word stands. 
 
 **Foundation.** [Parnas 1972](sources.md#parnas72) carried out: the program knows a key and nothing of the language behind it. *Evidence: model.* **In the skill:** whole sentences and plural rules in files, and a check at each change.
 
-**Why in this order.** What the project already uses is kept, for a second tool for the same is one too many. Whole sentences go into the files, with numbers inside and rules for the plural. Dates and sums are left to what the system knows about each country. A check at each change prevents fixed words from creeping in again.
+**Why in this order.** What the project already uses is kept, for a second tool for the same is one too many. Whole sentences go into the files, with numbers inside and rules for the plural. Dates and sums are left to what the system knows about each country. A check at each change prevents fixed words from creeping in again. And when a key, a file format or the library itself changes, it is settled first who still relies on the old one: the code, every translation, the apps already installed.
 
 - **Easy mistake:** an "s" that is added when it is more than one.
 - **Not for:** writing the texts.

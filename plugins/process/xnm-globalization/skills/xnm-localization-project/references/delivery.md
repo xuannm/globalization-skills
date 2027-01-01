@@ -17,6 +17,7 @@ Use the part the request needs. A short text needs none of it.
 | Take the texts out | `l10n_files.py take values/strings.xml --locale vi --out strings.csv` |
 | Put translations back into a new file | `l10n_files.py give values/strings.xml translations.csv --locale vi --out out/values-vi/strings.xml` |
 | All languages with report | `l10n_files.py package app_en.arb translations.csv --locales all --project P --out delivery` |
+| Do two files say the same, also in two forms | `l10n_files.py same en.json values/strings.xml`; for a target language its two files. Names of keys that differ: `--keys keys.csv` with From and To |
 | From Excel to another form | `take Texts.xlsx`, translate, then `give` into the developers' own file of that form |
 
 `l10n_files.py formats` says for each form what is carried and what is not. The original is never changed. Written are only texts with an allowed status, and only if variables, tags and plural forms hold; the rest stands in `mapping.csv` with its reason. Half a plural or half a list is not written. A form is not made up: without a file of the developers in Qt TS there is no Qt TS, ask for it.

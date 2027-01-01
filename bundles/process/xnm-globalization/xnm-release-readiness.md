@@ -1143,6 +1143,7 @@ Use the part the request needs. A short text needs none of it.
 | Take the texts out | `l10n_files.py take values/strings.xml --locale vi --out strings.csv` |
 | Put translations back into a new file | `l10n_files.py give values/strings.xml translations.csv --locale vi --out out/values-vi/strings.xml` |
 | All languages with report | `l10n_files.py package app_en.arb translations.csv --locales all --project P --out delivery` |
+| Do two files say the same, also in two forms | `l10n_files.py same en.json values/strings.xml`; for a target language its two files. Names of keys that differ: `--keys keys.csv` with From and To |
 | From Excel to another form | `take Texts.xlsx`, translate, then `give` into the developers' own file of that form |
 
 `l10n_files.py formats` says for each form what is carried and what is not. The original is never changed. Written are only texts with an allowed status, and only if variables, tags and plural forms hold; the rest stands in `mapping.csv` with its reason. Half a plural or half a list is not written. A form is not made up: without a file of the developers in Qt TS there is no Qt TS, ask for it.
@@ -1271,7 +1272,7 @@ Look up the line you need.
 - `scripts/l10n_memory.py` finds earlier translations and says what each still needs.
 - `scripts/l10n_signs.py` reads what a text says about its numbers (below, at most, from ... to, minus) in eighteen languages; `qa_check.py` uses it.
 - `scripts/l10n_guard.py` keeps the best checked version of a text: compares before and after, brings back an earlier one that still holds, shows the history.
-- `scripts/l10n_files.py` takes texts out of resource files and tables and puts translations back: Excel, CSV, JSON, Android, Qt TS, XLIFF, ARB, .strings, .xcstrings, PO, YAML, .resx.
+- `scripts/l10n_files.py` takes texts out of resource files and tables and puts translations back: Excel, CSV, JSON, Android, Qt TS, XLIFF, ARB, .strings, .xcstrings, PO, YAML, .resx; `same` compares two files, also of two forms.
 - `scripts/l10n_state.py` records what each translation was made from and says which checks a change reaches.
 - `scripts/l10n_batch.py` leads a large job in batches that can stop and go on.
 - `scripts/l10n_policy.py` says which texts and parts stay as they are, and finds contradictions between policy, glossary and earlier translations.
@@ -5593,6 +5594,7 @@ if __name__ == "__main__":
   python l10n_files.py give values/strings.xml translations.csv --locale vi-VN --out delivery/values-vi/strings.xml [--statuses APPROVED,AI_CHECKED]
   python l10n_files.py give Texts.xlsx translations.csv --locale hr_Croatian --out Texts-hr.xlsx      the same for a table of your own
   python l10n_files.py check values/strings.xml                                        can it be read, and does it come back unchanged
+  python l10n_files.py same en.json values/strings.xml [--keys keys.csv]               do two files say the same, also in two forms (after a conversion, or there and back)
   python l10n_files.py package values/strings.xml translations.csv --locales vi-VN,de-DE --out delivery [--statuses ...]     files, mapping, what is missing, report
 
 take writes Key, Source_Text, Target, Locale, Policy, Plural, Context, Notes, State, Where. give never writes over the file it was given, changes only the
@@ -5600,7 +5602,7 @@ translated places and leaves everything else as it was, byte for byte in formats
 tag, sign, plural form) is not written; it stands in the report, and the exit code is 1. What a file holds and this script does not understand is
 named; a file it cannot carry safely is refused.
 """
-import collections, csv, html, json, pathlib, re, sys
+import collections, csv, html, json, pathlib, re, sys, unicodedata
 from xml.parsers import expat
 from xml.sax.saxutils import escape
 
@@ -6547,6 +6549,96 @@ def comes_back(path):
 
 # ---- tables: CSV and Excel with any headings, read and written by project_book.py
 
+VAR = re.compile(r"\{\{\s*([\w.]+)[^{}]*\}\}|\$\{([^{}]+)\}|\{\s*([\w.]+)[^{}]*\}|%(\d+)\$(?:[-+0#]*[\d.]*)(?:l?l)?[a-zA-Z@]|%L?(\d+)|%(?:[-+0#]*[\d.]*)(?:l?l)?([a-zA-Z@])")
+I18NEXT = re.compile(r"^(.+?)(?:_(zero|one|two|few|many|other))$")
+
+
+def sentences(path, locale=""):
+    """({key: {branches: (words, [variables])}}, {key: note}, [what could not be read]): a file as the sentences it can become, whatever its form."""
+    kind, _, _, units, odd = read(path)
+    if kind in ("po", "qt") or kind == "xcstrings" and locale:
+        raise Refused("%s: %s holds plural forms by number or all languages in one place and is not compared here. Put its texts into a file of another form with `take` and `give` first" % (path, FORMATS[kind][0]))
+    if kind == "xliff" and locale:
+        odd = odd + ["%d units without a target" % n for n in [sum(not u["Target"].strip() for u in units)] if n]
+        units = [Unit(u, Source_Text=u["Target"]) for u in units if u["Target"].strip()]
+    icu = kind in ("json", "arb") and any(qa.ICU.search(u["Source_Text"]) for u in units)
+    texts, notes = collections.defaultdict(dict), {}
+    forms = collections.defaultdict(set)
+    for u in units:
+        m = I18NEXT.match(u["Key"]) if kind == "json" else None
+        if m:
+            forms[m.group(1)].add(m.group(2))
+    for u in units:
+        key, form = (u["group"], u["Plural"]) if u["Plural"] else (u["Key"], "")
+        m = I18NEXT.match(key) if kind == "json" else None
+        if m and "other" in forms[m.group(1)] and len(forms[m.group(1)]) > 1:
+            key, form = m.groups()
+            form = "=0" if form == "zero" else form                         # i18next takes it for the number 0 in every language
+        if u.get("Notes") or u.get("Context") not in ("", "string", "plurals", None):
+            notes[key] = u.get("Notes") or u.get("Context")
+        text = unicodedata.normalize("NFC", u["Source_Text"])
+        if kind == "android":
+            if text.startswith("@") and u["Policy"] != "TRANSLATE":
+                continue                                                    # a reference to another text
+            text = re.sub(r"</?xliff:g\b[^>]*>", "", text)
+        if icu:
+            try:
+                for sel, line in qa.icu_readings(qa.icu_parts(text)[0]):
+                    words = "".join(x if isinstance(x, str) else x[1] if x[0] == "tag" else "\0" for x in line)
+                    texts[key][tuple(sel.values())] = (words, [x[1] for x in line if not isinstance(x, str) and x[0] == "var"])
+                continue
+            except ValueError as err:
+                odd.append("%s: %s" % (key, err))
+        names, n = [], 0
+        for m in VAR.finditer(text):
+            name = next((g for g in m.groups()[:5] if g), None)
+            if name is None:
+                n += m.group(6) != "n"
+                name = "n" if m.group(6) == "n" else str(n)
+            names.append(name)
+        texts[key][(form,) if form else ()] = (VAR.sub("\0", text), names)
+    return texts, notes, odd
+
+
+def compare(a, b, keys=None, locale=""):
+    """(faults, notes) of b against a. Equal are words, branches and the place of each variable; names of variables and the spelling of keys may differ."""
+    x, note_x, odd_x = sentences(a, locale)
+    y, note_y, odd_y = sentences(b, locale)
+    plain = lambda k: re.sub(r"[^\w]+", "_", k).strip("_").casefold()
+    for one, name in ((x, a), (y, b)):
+        twice = [k for k, n in collections.Counter(plain(k) for k in one).items() if n > 1]
+        if twice and not keys:
+            raise Refused("%s: two keys are one without dots and capitals, such as %s. Give --keys with the columns From and To" % (name, twice[0]))
+    there = {k if keys else plain(k): k for k in y}
+    faults, met = [], set()
+    for k, mine in x.items():
+        k2 = there.get((keys.get(k, k)) if keys else plain(k))
+        if k2 is None:
+            faults.append((k, "MISSING", ""))
+            continue
+        met.add(k2)
+        other, names = y[k2], {}
+        for branch in sorted(set(mine) | set(other)):
+            at = " (%s)" % ", ".join(branch) if branch else ""
+            if branch not in other:
+                faults.append((k, "LOST", "the sentence for%s: \"%s\"" % (at or " all cases", mine[branch][0].replace("\0", "{}"))))
+                continue
+            if branch not in mine:
+                faults.append((k, "ADDED", "a sentence for%s that the other file does not have" % (at or " all cases")))
+                continue
+            (w1, v1), (w2, v2) = mine[branch], other[branch]
+            if w1 != w2:
+                space = re.sub(r"\s+", "", w1) == re.sub(r"\s+", "", w2)
+                faults.append((k, "SPACES" if space else "WORDS", "%s\"%s\" / \"%s\"" % (at.strip() + " " if at else "", w1.replace("\0", "{}"), w2.replace("\0", "{}"))))
+            for p, q in zip(v1, v2) if len(v1) == len(v2) else ():
+                if names.setdefault(p, q) != q or sum(v == q for v in names.values()) > 1:
+                    faults.append((k, "VARIABLES", "%s{%s} stands for %s here and for something else in another place" % (at.strip() + " " if at else "", p, q)))
+                    break
+    faults += [(k, "ADDED", "not in the first file") for k in y if k not in met]
+    notes = ["%d notes for translators are not in the second file" % n for n in [len({plain(k) for k in note_x} - {plain(k) for k in note_y})] if n]
+    return faults, notes + ["left as it is: " + o for o in odd_x + odd_y], len(x)
+
+
 def table_read(path, locale=""):
     """[(sheet, mapping, rows)] of the sheets that hold texts. A sheet that cannot be understood is named, not guessed."""
     import project_book as pb
@@ -6710,6 +6802,12 @@ def main(argv=None):
             for k, (name, files, how, what) in FORMATS.items():
                 print("%-10s %s; %s; %s\n           %s" % (k, name, files, how, what))
             return 0
+        if argv[:1] == ["same"] and len(argv) > 2:
+            keys = {r["From"]: r["To"] for r in rows_of(option(argv, "--keys"))} if option(argv, "--keys") else None
+            faults, notes, n = compare(argv[1], argv[2], keys, (pb_locales(option(argv, "--locale")) or [""])[0])
+            print("\n".join("%s %s %s" % (w, k, why) for k, w, why in faults))
+            print("%d texts compared, %d differences. NOT COMPARED: how numbers and dates are formatted, what the product makes of the file%s" % (n, len(faults), "".join("\n" + x for x in notes)))
+            return 1 if faults else 0
         if len(argv) < 2 or argv[0] not in ("take", "give", "check", "package"):
             print(__doc__)
             return 2
@@ -13063,6 +13161,7 @@ What the script does not know:
   or products in the terms file is left out; one that is not there can give a warning when it stands alone ("Hồ Chí Minh").
 - A decimal number after a word such as "version", "USB" or "Android" keeps its point.
 """
+import collections
 import csv
 import re
 import sys
@@ -13502,6 +13601,196 @@ def _plurals(text):
     return out
 
 
+def icu_parts(text, number=None, i=0, inside=False):
+    """An ICU message read from left to right: (parts, where it ended). A part is a str, ("var", name, whole), ("tag", tag) or
+    ("choice", name, kind, offset, {branch: parts}). Raises ValueError where it cannot be read. An apostrophe between a letter and
+    a brace is taken as a letter here (d'{name}): `quoted_away` names it."""
+    parts, word = [], ""
+    while i < len(text):
+        c, after = text[i], text[i + 1:i + 2]
+        if c == "'" and after == "'":
+            word, i = word + "'", i + 2
+            continue
+        if c == "'" and after and after in "{}" + ("#" if number else "") and not text[i - 1:i].isalnum():
+            end = text.find("'", i + 1)
+            end = len(text) if end < 0 else end
+            word, i = word + text[i + 1:end], end + 1
+            continue
+        tag = TAG.match(text, i) if c == "<" else None
+        if c not in "{}" and not tag and not (c == "#" and number):
+            word, i = word + c, i + 1
+            continue
+        if word:
+            parts.append(word)
+            word = ""
+        if tag:
+            parts.append(("tag", tag.group(0)))
+            i = tag.end()
+        elif c == "#":
+            parts.append(("var", number, "#"))
+            i += 1
+        elif c == "}":
+            if inside:
+                return parts, i + 1
+            raise ValueError("a brace closes that was never opened")
+        elif ICU.match(text, i):
+            m = ICU.match(text, i)
+            i, branches = m.end(), {}
+            shift = re.compile(r"\s*offset:\s*(\d+)").match(text, i)
+            i = shift.end() if shift else i
+            while True:
+                b = re.compile(r"\s*(=\d+|[^\s{}=]+)\s*\{").match(text, i)
+                if not b:
+                    break
+                if b.group(1) in branches:
+                    raise ValueError("the branch %s stands twice" % b.group(1))
+                branches[b.group(1)], i = icu_parts(text, number if m.group(2) == "select" else m.group(1), b.end(), True)
+            end = re.compile(r"\s*\}").match(text, i)
+            if not end:
+                raise ValueError("the branches of {%s} cannot be read" % m.group(1))
+            i = end.end()
+            parts.append(("choice", m.group(1), m.group(2), shift.group(1) if shift else "0", branches))
+        else:
+            depth, start = 0, i
+            while i < len(text):
+                depth += (text[i] == "{") - (text[i] == "}")
+                i += 1
+                if not depth:
+                    break
+            if depth:
+                raise ValueError("a brace is not closed")
+            parts.append(("var", re.sub(r"[\s,].*", "", text[start:i].strip("{} $"), flags=re.S), text[start:i]))
+    if inside:
+        raise ValueError("a brace is not closed")
+    return parts + ([word] if word else []), i
+
+
+def icu_choices(parts):
+    """Every plural and select of a message, nested ones included."""
+    for p in parts:
+        if p[0] == "choice" and not isinstance(p, str):
+            yield p
+            for inner in p[4].values():
+                yield from icu_choices(inner)
+
+
+def icu_vars(parts):
+    """Names of the variables that are printed somewhere, and the tags."""
+    return {n for p in parts if not isinstance(p, str) for n in ([p[1]] if p[0] != "choice" else set().union(*map(icu_vars, p[4].values())))}
+
+
+def icu_readings(parts):
+    """All sentences a message can become: [({variable: branch}, [parts without choices])]. ValueError above 2000."""
+    out = [({}, [])]
+    for p in parts:
+        if isinstance(p, str) or p[0] != "choice":
+            out = [(sel, line + [p]) for sel, line in out]
+            continue
+        more = []
+        for sel, line in out:
+            for name, inner in p[4].items():
+                if sel.get(p[1], name) == name:                             # the same variable chosen twice takes the same branch
+                    more += [(dict(sel, **s, **{p[1]: name}), line + l) for s, l in icu_readings(inner) if s.get(p[1], name) == name and all(sel.get(k, v) == v for k, v in s.items())]
+        out = more
+        if len(out) > 2000:
+            raise ValueError("more than 2000 readings")
+    return out
+
+
+def quoted_away(text):
+    """Places where an apostrophe swallows the variable or tag behind it, in a library that follows ICU: d'{name} prints d{name}."""
+    return [m.group(0) for m in re.finditer(r"\w'(?:\{\s*\w[^{}]*\}?|</?[A-Za-z][^<>]*>)", text)] + (re.findall(r"\w'#", text) if ICU.search(text) else [])
+
+
+def icu_names(source, target, loc):
+    """What is wrong with the variables of a message with plural or choice, as one sentence, or "". Two things are right and no fault:
+    a plural the source forgot, on a variable it has, and no plural where the language has one form and the number still stands there."""
+    try:
+        a, b = icu_parts(source)[0], icu_parts(target)[0]
+    except ValueError as err:
+        return "cannot be read: %s" % err
+    lang, names = (loc or "").replace("_", "-").split("-")[0].lower(), [icu_vars(a), icu_vars(b)]
+    old, new = ({(p[1], p[2]) for p in icu_choices(x)} for x in (a, b))
+    more = {n for n, kind in new - old if kind != "plural" or n not in names[0] or n in {m for m, _ in old}}
+    gone = {n for n, _ in old - new if not (not CARDINAL.get(lang, {"?"}) - {"other"} and (n, "plural") in old and n in names[1])}
+    strange = {n for n in names[1] - names[0] - {n for n, _ in old} if not n.startswith("<")}
+    if more | gone | strange:
+        return "variable name or type (plural/select) differs from the source: %s" % ", ".join(sorted(more | gone | strange))
+    return ""
+
+
+def icu_faults(source, target, loc):
+    """What a message with plural or choice lost against its source: [(FAIL or WARN, words)]."""
+    try:
+        a = icu_parts(source)[0]
+        before = icu_readings(a)
+    except ValueError:
+        return []                                                          # a fault of the source, or no ICU: nothing to compare with
+    try:
+        b = icu_parts(target)[0]
+    except ValueError as err:
+        return [("FAIL", "ICU: %s" % err)]
+    try:
+        now = icu_readings(b)
+    except ValueError as err:
+        return [("WARN", "ICU: %s: the branches were not compared. Nobody can read that either: make two sentences" % err)]
+    lang, out, known = (loc or "").replace("_", "-").split("-")[0].lower(), [], {}
+    for p in icu_choices(a):
+        known.setdefault(p[1], (p[2], p[3], {}))[2].update(p[4])
+    for _, name, kind, shift, branches in icu_choices(b):
+        if name not in known or known[name][0] != kind:
+            continue                                                       # said by the comparison of names and types
+        given = set(known[name][2])
+        if shift != known[name][1]:
+            out.append(("FAIL", "ICU: offset of {%s} is %s, in the source %s: the number shown is wrong" % (name, shift, known[name][1])))
+        if kind == "select":
+            new, gone = set(branches) - given - {"other"}, given - set(branches)
+            if new:
+                out.append(("FAIL", "ICU: {%s} has branches that the code never sends: %s. Their names are not translated" % (name, ", ".join(sorted(new)))))
+            elif gone and set(branches) != {"other"}:
+                out.append(("WARN", "ICU: {%s} lacks %s: right only if this language says the same as in other" % (name, ", ".join(sorted(gone)))))
+        elif "=0" in given - set(branches) and not ("zero" in branches and ONLY["zero"].get(lang) == {"0"}):
+            out.append(("WARN", "ICU: the text of its own for 0 of {%s} is gone" % name))
+    holds = lambda line: {p[1] for p in line if not isinstance(p, str)}
+
+    def like(name, branch, count):
+        """The branch of the source to hold this one against."""
+        kind, _, there = known[name]
+        if kind == "select" or not count and branch in there:
+            return branch if branch in there else "other"
+        twin = {"one": "=1", "=1": "one"}.get(branch)
+        return twin if not count and twin in there else "other"
+    numbers = {n for n, (kind, _, _) in known.items() if kind != "select"}
+    lost = collections.defaultdict(list)                                   # (variable, FAIL or WARN) -> the choices in which it is gone
+    for sel, line in now:
+        need = set()
+        for count in (False, True):
+            want = {n: like(n, b_, count) for n, b_ in sel.items() if n in known}
+            same = [holds(l) for s, l in before if all(s.get(n, w) == w for n, w in want.items())]
+            if same:
+                need |= {v for v in set.intersection(*same) if (v in numbers) == count}
+        for v in sorted(need - holds(line)):
+            branch = sel.get(v, "") if v in numbers else ""
+            only = ONLY.get(branch, {}).get(lang)
+            if branch.startswith("=") or only and (len(only) == 1 or "=0" in next(p[4] for p in icu_choices(b) if p[1] == v)) or branch in ONLY and lang not in CARDINAL:
+                continue                                                   # "one file": the branch stands for this number alone
+            if only or branch in ("one", "zero", "two"):
+                words = ("WARN", "ICU: the branch %s of {%s} has no number, and stands for more than one number in %s" % (branch, v, loc))
+                out += [words] if words not in out else []
+                continue
+            counts = [n for n in numbers & set(sel) if sel[n].startswith("=") or len(ONLY.get(sel[n], {}).get(lang) or "") == 1 or n in holds(line)]
+            shown = v not in numbers and counts and any(n.lower() in v.lower() or re.search(r"count|num|total|amount", v, re.I) for n in counts)
+            lost[v, "WARN" if shown else "FAIL"].append(sel)               # {counter} may be the number itself, written out: "one reader"
+    for (v, level), places in lost.items():
+        level = "FAIL" if (v, "FAIL") in lost else level
+        where = ["%s: %s" % (n, b_) for n in sorted({n for s in places for n in s}) for b_ in dict.fromkeys(s[n] for s in places if n in s)
+                 if all(s in places for s, _ in now if s.get(n) == b_)]
+        words = (level, "ICU: %s is lost in the branch %s%s" % (v if v.startswith("<") else "{%s}" % v, " and ".join(where) or ", ".join("%s: %s" % x for x in sorted(places[0].items())) or "other",
+                                                               ". Right only if it is the number itself" if level == "WARN" else ""))
+        out += [words] if words not in out else []
+    return out
+
+
 def _check_plurals(text, loc):
     """Messages about plural branches that the locale needs and the text lacks, or that it never selects."""
     lang, msgs = loc.split("-")[0], []
@@ -13647,13 +13936,20 @@ def check_row(row, fr, glossary=(), locale="", source_locale=""):
         add("WARN", code, msg)
     for tok in _check_decimal(en, fr, loc):
         add("WARN", "decimal", "'%s': the decimal separator of %s is a %s" % (tok, locale, convention(loc)))
+    swallowed = quoted_away(fr)
+    if swallowed:
+        add("WARN", "icu", "%s: where messages follow ICU the apostrophe swallows what stands behind it and it is printed as text. Write \u2019 or ''. "
+            "No fault in Flutter without use-escaping, and in libraries without ICU" % ", ".join(dict.fromkeys(swallowed)))
     if ICU.search(en) or ICU.search(fr):
         if en.count("{") != en.count("}") or fr.count("{") != fr.count("}") or fr.count("{") == 0:
             add("FAIL", "icu", "ICU: unbalanced braces")
-        if Counter(a for a, _ in ICU.findall(en)) != Counter(a for a, _ in ICU.findall(fr)):
-            add("FAIL", "icu", "ICU: variable name or type (plural/select) differs from the source")
+        elif icu_names(en, fr, loc):
+            add("FAIL", "icu", "ICU: " + icu_names(en, fr, loc))
         if len(re.findall(r"(?<![\w=#])other\s*\{", fr)) < len(ICU.findall(fr)):
             add("FAIL", "icu", "ICU: missing the other branch")
+        if not any(code == "icu" for _, code, _ in issues):
+            for sev, msg in icu_faults(en, fr, loc):
+                add(sev, "icu", msg)
         for msg in _check_plurals(fr, loc):
             add("WARN", "plural", msg)
         if (row.get("Max_Chars") or "").strip().isdigit():

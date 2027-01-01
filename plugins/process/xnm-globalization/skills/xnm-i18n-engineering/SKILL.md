@@ -1,6 +1,6 @@
 ---
 name: xnm-i18n-engineering
-description: "Build or repair the code of an app, website, server or device so that it carries many languages: fixed texts, plurals, formats, sorting, time zones and right to left on the web, Android, Apple, Flutter, Qt and the server, with code before and after; keys, fallback, choice of language, addresses and hreflang; checks in CI. Use for set up i18n in our React app, fix these hard coded strings, plurals in Flutter, which language does the user get, names sort wrongly, the date is one day off, stop new hard coded text in pull requests. Not for only finding what is wrong (xnm-i18n-readiness), design of screens (xnm-global-ui), translating the texts (xnm-translation) or what is left before a market opens (xnm-market-launch)."
+description: "Build or repair the code of an app, website, server or device so that it carries many languages: fixed texts, plurals, formats, sorting, time zones and right to left on the web, Android, Apple, Flutter, Qt and the server, with code before and after; keys, fallback, choice of language, addresses and hreflang; renaming keys, changing the file format or library without loss; checks in CI. Use for set up i18n in our React app, fix these hard coded strings, plurals in Flutter, which language does the user get, names sort wrongly, the date is one day off, stop new hard coded text in pull requests. Not for only finding what is wrong (xnm-i18n-readiness), design of screens (xnm-global-ui), translating the texts (xnm-translation) or what is left before a market opens (xnm-market-launch)."
 user-invocable: false
 ---
 
@@ -24,6 +24,7 @@ Then the reference that fits, one platform at a time:
 | Java, Python, interfaces, mail, push | `references/i18n-server.md` |
 | Keys, format of messages, fallback, choice of language, loading, addresses, search engines | `references/i18n-architecture.md` |
 | Time zones, sorting, search, length, names, addresses, money, both directions in one text | `references/i18n-data.md` |
+| A key, text or variable changes after it was given out; one form into another (ICU, Android, Apple, PO, XLIFF); another library; which old fault first | `references/i18n-change.md` |
 | CI, old code, delivery of translations, rule for release, numbers | `references/i18n-pipeline.md` |
 
 Another platform (.NET, Go, PHP, Unity, Kotlin Multiplatform): the rules of architecture and data hold; take the functions from its own current documentation and say so.
@@ -34,6 +35,7 @@ Another platform (.NET, Go, PHP, Unity, Kotlin Multiplatform): the rules of arch
 | **Set up** | Decide the table "Decide these first" in the architecture reference, with a reason for each line. Then one screen from end to end: text with plural, date, amount, second language, pseudo language, check. Only then the rest |
 | **Repair** | Find with `python scripts/i18n_check.py code src/`. Join signs with one cause. Repair the cause (one function for formats, one list of languages) before single lines. Then the table below |
 | **Review a plan or a structure** | Go through the architecture reference; name only decisions that cost something later, with the case in which they fail |
+| **Change or convert** | Change reference: first the kind of change, then what it breaks for code, translations and installed apps. Compare before and after for every language; say what does not fit before converting |
 | **Keep it so** | Pipeline reference: baseline, what stops, what only speaks. Show it on one good and one bad change |
 | **Add a language** | Plural forms, script, direction, fonts, fallback, formats, order; then `texts --locale`. What is not a line in a file is a repair |
 
@@ -41,15 +43,15 @@ Another platform (.NET, Go, PHP, Unity, Kotlin Multiplatform): the rules of arch
 | Code | Sign | Repair |
 |---|---|---|
 | I18-01 | text in the code | key with note; also labels for screen readers, errors, titles |
-| I18-02 | sentence from pieces | one message with named variables; link or bold as a named tag |
+| I18-02 | sentence from pieces, number beside a text | one message with named variables; link or bold as a named tag |
 | I18-03 | plural by hand | plural inside the message, all forms of the language |
 | I18-04 | fixed format | formatter with language, currency, time zone; neutral format for machines |
 | I18-05 | capitals by code | none, or with the language; keys with the neutral one |
 | I18-06 | left and right | start and end; mirror only what shows direction |
 | I18-07 | broken or split letters | UTF-8 all the way, NFC at the border |
-| I18-08 | missing or old key | translate, or remove one release later |
+| I18-08 | missing or old key, key unknown to the file | translate, or remove one release later; a wrong call is repaired in the code |
 | I18-09 | direction marks | isolate the value, no loose marks in texts |
-| I18-10 | variables differ | same names in all languages |
+| I18-10 | variables differ, or are lost in one branch; name of a branch translated; apostrophe before a brace | same names in all languages and branches; branches as in the source; ’ |
 | I18-11 | order by code | collator, in the database if pages are cut there |
 | I18-12 | text cut by units | layout, or between graphemes |
 | I18-13 | days counted in hours, date as an instant | calendar arithmetic in a named zone, date without time |
@@ -72,6 +74,7 @@ A sign is no fault. Text for developers, logs, names of products and protocols s
 ```
 python scripts/i18n_check.py code src/ --baseline i18n-baseline.json     new signs only
 python scripts/i18n_check.py texts en.json pl.json --locale pl           keys, variables, plural forms
+python scripts/i18n_check.py keys src/ en.json                           web: keys asked for and missing, keys nobody asks for
 python scripts/i18n_check.py pages dist/ --base https://example.com      language of the page, hreflang
 python scripts/i18n_check.py pseudo en.json --out en-XA.json [--rtl]     test language
 python scripts/test_i18n_check.py                                        tests of the script; ALL PASSED

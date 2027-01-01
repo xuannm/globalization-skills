@@ -15,6 +15,13 @@ Versions have three numbers: the last for corrections, the middle for new skills
 - **Deciding about terms:** a page for `xnm-terminology-manager`, opened for the case in hand: one concept or two, other words, conflicts, inheritance, taking terms out of texts, changes.
 - **Translating and checking:** what a text does and how firmly, a flow read in its order, what each kind of check cannot see, and how a disagreement of reviewers is settled.
 
+- **Messages with plural or choice are compared branch by branch.** Until now these passed every check: a translated name of a branch (`male` to `männlich`, so that everybody gets `other`), a variable, number or tag lost in one branch only, a lost `offset`. `qa_check.py` now fails them, and with it every skill that checks translations; `i18n_check.py texts` shows them too. What may be right in a language is a warning: a choice it does not need, `one` without its number, no text of its own for 0. **Projects may see failures in texts that passed before.** Nesting the other way round is no longer called a fault.
+- **The apostrophe that swallows a variable:** `d'{name}` prints `d{name}` in libraries that follow ICU. Shown as a warning, and as a fault where the file is surely ICU.
+- **Keys of the code against the file** (web): `i18n_check.py keys src/ en.json` names keys that are asked for and missing, keys nobody seems to ask for, and how many are made while running and cannot be compared. `code` also finds a number beside a translated text, `texts` reads lists.
+- **Do two files say the same, also in two forms:** `l10n_files.py same en.json values/strings.xml`, after a conversion or there and back, for JSON, ARB, Android, .strings, .resx, YAML and XLIFF.
+- **Changing what is there:** a page for `xnm-i18n-engineering`, opened for the case in hand: what a changed text, variable or key breaks for translations and installed apps, what each file format loses, another library, which old fault first.
+- **Language of the user and reserve text:** matchers that choose a neighbouring language, reserve texts read with the plural rules of the wrong language, and plural forms chosen by the number as it is shown.
+
 ## 1.7.3 (2026-12-31)
 
 The skills themselves are unchanged. Lectures explain every one of them, the README starts with how to call the library, and licences of data from others are named.

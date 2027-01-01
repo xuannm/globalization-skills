@@ -6,6 +6,7 @@
   python l10n_files.py give values/strings.xml translations.csv --locale vi-VN --out delivery/values-vi/strings.xml [--statuses APPROVED,AI_CHECKED]
   python l10n_files.py give Texts.xlsx translations.csv --locale hr_Croatian --out Texts-hr.xlsx      the same for a table of your own
   python l10n_files.py check values/strings.xml                                        can it be read, and does it come back unchanged
+  python l10n_files.py same en.json values/strings.xml [--keys keys.csv]               do two files say the same, also in two forms (after a conversion, or there and back)
   python l10n_files.py package values/strings.xml translations.csv --locales vi-VN,de-DE --out delivery [--statuses ...]     files, mapping, what is missing, report
 
 take writes Key, Source_Text, Target, Locale, Policy, Plural, Context, Notes, State, Where. give never writes over the file it was given, changes only the
@@ -13,7 +14,7 @@ translated places and leaves everything else as it was, byte for byte in formats
 tag, sign, plural form) is not written; it stands in the report, and the exit code is 1. What a file holds and this script does not understand is
 named; a file it cannot carry safely is refused.
 """
-import collections, csv, html, json, pathlib, re, sys
+import collections, csv, html, json, pathlib, re, sys, unicodedata
 from xml.parsers import expat
 from xml.sax.saxutils import escape
 
@@ -960,6 +961,96 @@ def comes_back(path):
 
 # ---- tables: CSV and Excel with any headings, read and written by project_book.py
 
+VAR = re.compile(r"\{\{\s*([\w.]+)[^{}]*\}\}|\$\{([^{}]+)\}|\{\s*([\w.]+)[^{}]*\}|%(\d+)\$(?:[-+0#]*[\d.]*)(?:l?l)?[a-zA-Z@]|%L?(\d+)|%(?:[-+0#]*[\d.]*)(?:l?l)?([a-zA-Z@])")
+I18NEXT = re.compile(r"^(.+?)(?:_(zero|one|two|few|many|other))$")
+
+
+def sentences(path, locale=""):
+    """({key: {branches: (words, [variables])}}, {key: note}, [what could not be read]): a file as the sentences it can become, whatever its form."""
+    kind, _, _, units, odd = read(path)
+    if kind in ("po", "qt") or kind == "xcstrings" and locale:
+        raise Refused("%s: %s holds plural forms by number or all languages in one place and is not compared here. Put its texts into a file of another form with `take` and `give` first" % (path, FORMATS[kind][0]))
+    if kind == "xliff" and locale:
+        odd = odd + ["%d units without a target" % n for n in [sum(not u["Target"].strip() for u in units)] if n]
+        units = [Unit(u, Source_Text=u["Target"]) for u in units if u["Target"].strip()]
+    icu = kind in ("json", "arb") and any(qa.ICU.search(u["Source_Text"]) for u in units)
+    texts, notes = collections.defaultdict(dict), {}
+    forms = collections.defaultdict(set)
+    for u in units:
+        m = I18NEXT.match(u["Key"]) if kind == "json" else None
+        if m:
+            forms[m.group(1)].add(m.group(2))
+    for u in units:
+        key, form = (u["group"], u["Plural"]) if u["Plural"] else (u["Key"], "")
+        m = I18NEXT.match(key) if kind == "json" else None
+        if m and "other" in forms[m.group(1)] and len(forms[m.group(1)]) > 1:
+            key, form = m.groups()
+            form = "=0" if form == "zero" else form                         # i18next takes it for the number 0 in every language
+        if u.get("Notes") or u.get("Context") not in ("", "string", "plurals", None):
+            notes[key] = u.get("Notes") or u.get("Context")
+        text = unicodedata.normalize("NFC", u["Source_Text"])
+        if kind == "android":
+            if text.startswith("@") and u["Policy"] != "TRANSLATE":
+                continue                                                    # a reference to another text
+            text = re.sub(r"</?xliff:g\b[^>]*>", "", text)
+        if icu:
+            try:
+                for sel, line in qa.icu_readings(qa.icu_parts(text)[0]):
+                    words = "".join(x if isinstance(x, str) else x[1] if x[0] == "tag" else "\0" for x in line)
+                    texts[key][tuple(sel.values())] = (words, [x[1] for x in line if not isinstance(x, str) and x[0] == "var"])
+                continue
+            except ValueError as err:
+                odd.append("%s: %s" % (key, err))
+        names, n = [], 0
+        for m in VAR.finditer(text):
+            name = next((g for g in m.groups()[:5] if g), None)
+            if name is None:
+                n += m.group(6) != "n"
+                name = "n" if m.group(6) == "n" else str(n)
+            names.append(name)
+        texts[key][(form,) if form else ()] = (VAR.sub("\0", text), names)
+    return texts, notes, odd
+
+
+def compare(a, b, keys=None, locale=""):
+    """(faults, notes) of b against a. Equal are words, branches and the place of each variable; names of variables and the spelling of keys may differ."""
+    x, note_x, odd_x = sentences(a, locale)
+    y, note_y, odd_y = sentences(b, locale)
+    plain = lambda k: re.sub(r"[^\w]+", "_", k).strip("_").casefold()
+    for one, name in ((x, a), (y, b)):
+        twice = [k for k, n in collections.Counter(plain(k) for k in one).items() if n > 1]
+        if twice and not keys:
+            raise Refused("%s: two keys are one without dots and capitals, such as %s. Give --keys with the columns From and To" % (name, twice[0]))
+    there = {k if keys else plain(k): k for k in y}
+    faults, met = [], set()
+    for k, mine in x.items():
+        k2 = there.get((keys.get(k, k)) if keys else plain(k))
+        if k2 is None:
+            faults.append((k, "MISSING", ""))
+            continue
+        met.add(k2)
+        other, names = y[k2], {}
+        for branch in sorted(set(mine) | set(other)):
+            at = " (%s)" % ", ".join(branch) if branch else ""
+            if branch not in other:
+                faults.append((k, "LOST", "the sentence for%s: \"%s\"" % (at or " all cases", mine[branch][0].replace("\0", "{}"))))
+                continue
+            if branch not in mine:
+                faults.append((k, "ADDED", "a sentence for%s that the other file does not have" % (at or " all cases")))
+                continue
+            (w1, v1), (w2, v2) = mine[branch], other[branch]
+            if w1 != w2:
+                space = re.sub(r"\s+", "", w1) == re.sub(r"\s+", "", w2)
+                faults.append((k, "SPACES" if space else "WORDS", "%s\"%s\" / \"%s\"" % (at.strip() + " " if at else "", w1.replace("\0", "{}"), w2.replace("\0", "{}"))))
+            for p, q in zip(v1, v2) if len(v1) == len(v2) else ():
+                if names.setdefault(p, q) != q or sum(v == q for v in names.values()) > 1:
+                    faults.append((k, "VARIABLES", "%s{%s} stands for %s here and for something else in another place" % (at.strip() + " " if at else "", p, q)))
+                    break
+    faults += [(k, "ADDED", "not in the first file") for k in y if k not in met]
+    notes = ["%d notes for translators are not in the second file" % n for n in [len({plain(k) for k in note_x} - {plain(k) for k in note_y})] if n]
+    return faults, notes + ["left as it is: " + o for o in odd_x + odd_y], len(x)
+
+
 def table_read(path, locale=""):
     """[(sheet, mapping, rows)] of the sheets that hold texts. A sheet that cannot be understood is named, not guessed."""
     import project_book as pb
@@ -1123,6 +1214,12 @@ def main(argv=None):
             for k, (name, files, how, what) in FORMATS.items():
                 print("%-10s %s; %s; %s\n           %s" % (k, name, files, how, what))
             return 0
+        if argv[:1] == ["same"] and len(argv) > 2:
+            keys = {r["From"]: r["To"] for r in rows_of(option(argv, "--keys"))} if option(argv, "--keys") else None
+            faults, notes, n = compare(argv[1], argv[2], keys, (pb_locales(option(argv, "--locale")) or [""])[0])
+            print("\n".join("%s %s %s" % (w, k, why) for k, w, why in faults))
+            print("%d texts compared, %d differences. NOT COMPARED: how numbers and dates are formatted, what the product makes of the file%s" % (n, len(faults), "".join("\n" + x for x in notes)))
+            return 1 if faults else 0
         if len(argv) < 2 or argv[0] not in ("take", "give", "check", "package"):
             print(__doc__)
             return 2

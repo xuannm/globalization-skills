@@ -1,6 +1,6 @@
 # xnm-i18n-engineering
 
-> Build or repair the code of an app, website, server or device so that it carries many languages: fixed texts, plurals, formats, sorting, time zones and right to left on the web, Android, Apple, Flutter, Qt and the server, with code before and after; keys, fallback, choice of language, addresses and hreflang; checks in CI. Use for set up i18n in our React app, fix these hard coded strings, plurals in Flutter, which language does the user get, names sort wrongly, the date is one day off, stop new hard coded text in pull requests. Not for only finding what is wrong (xnm-i18n-readiness), design of screens (xnm-global-ui), translating the texts (xnm-translation) or what is left before a market opens (xnm-market-launch).
+> Build or repair the code of an app, website, server or device so that it carries many languages: fixed texts, plurals, formats, sorting, time zones and right to left on the web, Android, Apple, Flutter, Qt and the server, with code before and after; keys, fallback, choice of language, addresses and hreflang; renaming keys, changing the file format or library without loss; checks in CI. Use for set up i18n in our React app, fix these hard coded strings, plurals in Flutter, which language does the user get, names sort wrongly, the date is one day off, stop new hard coded text in pull requests. Not for only finding what is wrong (xnm-i18n-readiness), design of screens (xnm-global-ui), translating the texts (xnm-translation) or what is left before a market opens (xnm-market-launch).
 
 *How to use this file with any AI assistant: upload or paste it, then say what you want done. The assistant should treat everything below as its working instructions for the task. Where the text refers to a file such as `references/x.md` or `scripts/y.py`, that file is included further down in this document.*
 
@@ -26,6 +26,7 @@ Then the reference that fits, one platform at a time:
 | Java, Python, interfaces, mail, push | `references/i18n-server.md` |
 | Keys, format of messages, fallback, choice of language, loading, addresses, search engines | `references/i18n-architecture.md` |
 | Time zones, sorting, search, length, names, addresses, money, both directions in one text | `references/i18n-data.md` |
+| A key, text or variable changes after it was given out; one form into another (ICU, Android, Apple, PO, XLIFF); another library; which old fault first | `references/i18n-change.md` |
 | CI, old code, delivery of translations, rule for release, numbers | `references/i18n-pipeline.md` |
 
 Another platform (.NET, Go, PHP, Unity, Kotlin Multiplatform): the rules of architecture and data hold; take the functions from its own current documentation and say so.
@@ -36,6 +37,7 @@ Another platform (.NET, Go, PHP, Unity, Kotlin Multiplatform): the rules of arch
 | **Set up** | Decide the table "Decide these first" in the architecture reference, with a reason for each line. Then one screen from end to end: text with plural, date, amount, second language, pseudo language, check. Only then the rest |
 | **Repair** | Find with `python scripts/i18n_check.py code src/`. Join signs with one cause. Repair the cause (one function for formats, one list of languages) before single lines. Then the table below |
 | **Review a plan or a structure** | Go through the architecture reference; name only decisions that cost something later, with the case in which they fail |
+| **Change or convert** | Change reference: first the kind of change, then what it breaks for code, translations and installed apps. Compare before and after for every language; say what does not fit before converting |
 | **Keep it so** | Pipeline reference: baseline, what stops, what only speaks. Show it on one good and one bad change |
 | **Add a language** | Plural forms, script, direction, fonts, fallback, formats, order; then `texts --locale`. What is not a line in a file is a repair |
 
@@ -43,15 +45,15 @@ Another platform (.NET, Go, PHP, Unity, Kotlin Multiplatform): the rules of arch
 | Code | Sign | Repair |
 |---|---|---|
 | I18-01 | text in the code | key with note; also labels for screen readers, errors, titles |
-| I18-02 | sentence from pieces | one message with named variables; link or bold as a named tag |
+| I18-02 | sentence from pieces, number beside a text | one message with named variables; link or bold as a named tag |
 | I18-03 | plural by hand | plural inside the message, all forms of the language |
 | I18-04 | fixed format | formatter with language, currency, time zone; neutral format for machines |
 | I18-05 | capitals by code | none, or with the language; keys with the neutral one |
 | I18-06 | left and right | start and end; mirror only what shows direction |
 | I18-07 | broken or split letters | UTF-8 all the way, NFC at the border |
-| I18-08 | missing or old key | translate, or remove one release later |
+| I18-08 | missing or old key, key unknown to the file | translate, or remove one release later; a wrong call is repaired in the code |
 | I18-09 | direction marks | isolate the value, no loose marks in texts |
-| I18-10 | variables differ | same names in all languages |
+| I18-10 | variables differ, or are lost in one branch; name of a branch translated; apostrophe before a brace | same names in all languages and branches; branches as in the source; ’ |
 | I18-11 | order by code | collator, in the database if pages are cut there |
 | I18-12 | text cut by units | layout, or between graphemes |
 | I18-13 | days counted in hours, date as an instant | calendar arithmetic in a named zone, date without time |
@@ -74,6 +76,7 @@ A sign is no fault. Text for developers, logs, names of products and protocols s
 ```
 python scripts/i18n_check.py code src/ --baseline i18n-baseline.json     new signs only
 python scripts/i18n_check.py texts en.json pl.json --locale pl           keys, variables, plural forms
+python scripts/i18n_check.py keys src/ en.json                           web: keys asked for and missing, keys nobody asks for
 python scripts/i18n_check.py pages dist/ --base https://example.com      language of the page, hreflang
 python scripts/i18n_check.py pseudo en.json --out en-XA.json [--rtl]     test language
 python scripts/test_i18n_check.py                                        tests of the script; ALL PASSED
@@ -238,10 +241,11 @@ Look up the line you need.
 - `references/i18n-server.md`: Java, Python, errors of an interface, mail and push: language of the request, not of the machine.
 - `references/i18n-architecture.md`: keys, message formats, choice of language, fallback, loading, addresses and search engines, with sources. Read before deciding a structure.
 - `references/i18n-data.md`: time zones, sorting, search, length, names, addresses, money, both directions, with sources.
+- `references/i18n-change.md`: a key, text or variable that changes, one file format into another with what is lost, another library, which old fault first.
 - `references/i18n-pipeline.md`: checks in CI, a baseline for old code, the way of a text, the rule for switching a language on, numbers.
 
 ## Scripts
-- `scripts/i18n_check.py` looks for what is hard to translate in source code, text files and built pages, shows only new signs beside a baseline, and makes a pseudo language.
+- `scripts/i18n_check.py` looks for what is hard to translate in source code, text files and built pages, compares the keys of the code with the file, shows only new signs beside a baseline, and makes a pseudo language.
 - `scripts/qa_check.py` checks translations: variables, tags, numbers by the locale's format, units, length, terminology, decimal separator, untranslated text, ICU structure and plural branches, French spacing, Vietnamese punctuation and title case, and the rules a project declares. It assumes no language.
 - `scripts/l10n_signs.py` reads what a text says about its numbers (below, at most, from ... to, minus) in eighteen languages; `qa_check.py` uses it.
 
@@ -394,6 +398,8 @@ https://developer.apple.com/documentation/xcode/localizing-and-varying-text-with
 
 Basis of a line: a name in brackets is a source of the list at the end, all read 2026-12-30. [R] was run for this page, with the version named. [P] is practice: a good start, to be weighed against the project. What the project has decided goes before all of them.
 
+**Contents:** Decide these first · Keys · A message is a whole sentence · MessageFormat 1 or 2 · Which language · When a text is missing · Loading · Addresses and search engines · Beyond the screen · Adding a language: what has to be a line in a file, not work in the code
+
 ## Decide these first
 | Decision | Start from | Decide otherwise when |
 |---|---|---|
@@ -408,18 +414,22 @@ Basis of a line: a name in brackets is a source of the list at the end, all read
 - `area.screen.element.role`: `checkout.payment.pay_button.label`. The role says how it is translated: label, title, body, error, hint, a11y. [P]
 - **One key, one place in meaning.** "Open" on a button and "Open" as a state are two keys. Two identical texts with the same role in one area may share one. [P]
 - Never build a key from pieces: `t('status.' + code)` hides the text from every tool that looks for unused and missing keys. Write a table from code to key, with a branch for unknown codes. [P]
-- A new meaning is a new key. Only a correction keeps the key, and every translation of it is checked again. [P]
+- A new meaning is a new key. Only a correction keeps the key. Variables added, keys renamed, split or moved, another form or library: `i18n-change.md`. [P]
 - Each key carries a note: where it stands, who acts, what a variable holds with an example, the greatest length with its reason. Without it a translator guesses. FormatJS, ARB, Android, Apple and Qt all have a place for it.
-- Remove a key one release after its last use: installed apps still ask for it. [P]
+- Remove a key one release after its last use: installed apps still ask for it. Which keys the code asks for: `i18n_check.py keys`. [P]
 
 ## A message is a whole sentence
 - Variables have names (`{userName}`), or numbers where the platform only knows numbers (`%1$s`). They may change places.
 - Plural and choice stand **inside** the message and enclose the whole sentence, not one word in it: the verb and adjective change too.
 - Plural by category (`one`, `few`, `many`, `other`), never `n == 1`. `one` is not the number 1: in French it holds 0 and 1.5, in Russian 21. Put the number into every form; for a text of its own at 0 or 1 use `=0`, `=1`. [CLDR]
 - Forms by language: 1 in Japanese, Vietnamese, Thai; 2 in English, German; 3 in Romanian; 4 in Polish, Russian, Czech; 6 in Arabic, Welsh. French, Spanish, Italian and Portuguese have a further `many` for round millions. [R: Node 22, CLDR 48]
+- **The form is chosen by the number as it is shown, not as it is stored.** In English `1.0` takes `other`: "1.0 stars", and 1.04 shown as "1" takes `one`. Hand the same options for digits to both (`new Intl.PluralRules(l, {minimumFractionDigits: 1})`), or round first. Ranges ("1–2 days") have a rule of their own: `selectRange`; Dutch takes `one` for 0–1, English `other`. [R]
 - Order words (1st, 2nd) are another set: `selectordinal`.
 - Markup in a text is a named tag (`<link>terms</link>`) that the code fills. No HTML from a translation goes to the page unchecked: it is input from outside.
 - The value of a variable is a number, a date or a name. A translated word as a variable (`Delete {objectType}`) breaks gender, case and article: one message for each object, or a choice inside.
+- **Names of branches are code.** `select, male {…}` translated to `männlich {…}` shows `other` to everybody, without an error. [R] `other` in a choice about people is the wording for everybody else and for "not known".
+- **A name or title in a sentence** may need an ending (Finnish, Polish, Turkish) or a particle that depends on its last sound (Korean). Code seldom adds it rightly. Write so that it stays as it is: a noun before it that takes the ending ("the file {name}"), or a label ("File: {name}"). [P]
+- Two things that decide: the choice outside, plural inside, whole sentences in each. Count the readings in the language with most forms: gender × two numbers in Arabic is 3 × 6 × 6. Above about a dozen, make two sentences or two keys. [P]
 
 ## MessageFormat 1 or 2
 State on 2026-12-30: the syntax of MessageFormat 2 is final since CLDR 47 (March 2025) and stands under a promise of stability; single functions are still marked draft. [MF2] ICU4J has it as draft API, ICU4C as technology preview (ICU 78). [ICU78] `Intl.MessageFormat` is at stage 1 of TC39: no browser has it. [TC39] The npm package `messageformat` 4 runs it. [R]
@@ -437,13 +447,14 @@ MF2  .input {$count :number}
      one {{{$count} item in your cart.}}
      *   {{{$count} items in your cart.}}
 ```
-Both give the same three texts. [R: intl-messageformat 13.1, messageformat 4.1] In MF1 an apostrophe before a brace starts quoted text: `Don't open '{'x'}'`. Java's own `java.text.MessageFormat` swallows every single one: `It's {0}` prints `Its {0}`; write `It''s`. [R: Java 21]
+Both give the same three texts. [R: intl-messageformat 13.1, messageformat 4.1] In MF1 an apostrophe before a brace, or before a tag in FormatJS, starts quoted text: `Don't open '{'x'}'`. French and Italian fall into it: `d'{name}` prints `d{name}`, without an error; write `d’{name}`. Flutter takes it as a letter unless `use-escaping` is on. [R: FormatJS, ICU4J; Flutter from its documentation] Java's own `java.text.MessageFormat` swallows every single one: `It's {0}` prints `Its {0}`; write `It''s`. [R: Java 21]
 
 ## Which language
 Order: what the address says, what the person chose and saved, the list of the system or browser, the default. The country of the IP address says nothing about language. [P]
 
 - Use tags of BCP 47: `pt-BR`, `zh-Hant`, `sr-Latn`. Script where a language has two, region only where texts differ.
 - **Plain cutting of the tag is not enough.** RFC 4647 "lookup" takes parts off the end: `zh-TW`, `zh`, default. [RFC4647] Somebody from Taiwan gets English although `zh-Hant` is there. Match with CLDR data instead: `@formatjs/intl-localematcher` and ICU `LocaleMatcher` give `zh-Hant` for `zh-TW`, `pt-PT` for `pt-AO`, `es-419` for `es-MX`. [R] With Babel `negotiate_locale(['zh_TW'], ['zh_Hant'])` finds nothing: map such pairs by hand. [R: Babel 2.19]
+- **The same matchers also choose a neighbour:** with only English and Spanish on offer, `ca` and `eu` get Spanish; `br` gets French, `pt-PT` gets `pt-BR`. `uk` does not get Russian. [R: FormatJS, ICU4J 78] That is a guess about people, made by a table. If the language found is another than the one asked for, go on to the next one the person named; if there is none, decide it for each pair with the market, and show the choice of language at once.
 - Android 7 and later never falls back across scripts, and reads a folder `values-zh` as Simplified: use `values-b+zh+Hans` and `values-b+zh+Hant`. [Android-res]
 - The choice of the person is saved in the account, and in a cookie or on the device before sign-in. It holds for mail, push and support too.
 - Changing the language keeps page, input and scroll position.
@@ -452,8 +463,9 @@ Order: what the address says, what the person chose and saved, the list of the s
 1. A chain for each language, written down: `pt-AO`, `pt-PT`, `pt`, source language. Never from one script to another. Never through a language chosen only because it is near (`uk` to `ru`): ask the market. [P]
 2. **An empty text is a missing text.** i18next shows it as empty unless `returnEmptyString: false`. [R: i18next 27]
 3. A key never reaches the screen. In development it is loud, in the product the source text stands there and a report is sent: key, language, version, no user data.
-4. Text that came by fallback stands in another language than the page: mark it (`lang="en"`), or a screen reader reads it with the wrong voice.
-5. **Java:** `ResourceBundle.getBundle` asks for the language of the **server** before the base file. French wanted, server German: German appears. Use `ResourceBundle.Control.getNoFallbackControl(...)`. [R: Java 21]
+4. **The reserve text is formatted by its own language.** English put into the Japanese file, or merged into it at build or load, is read with Japanese rules: "1 files". Let the library fall back (FormatJS `defaultMessage`, i18next `fallbackLng`: "1 file"), or keep the language beside the text. [R: FormatJS, ICU4J, i18next]
+5. Text that came by fallback stands in another language than the page: mark it (`lang="en"`), or a screen reader reads it with the wrong voice.
+6. **Java:** `ResourceBundle.getBundle` asks for the language of the **server** before the base file. French wanted, server German: German appears. Use `ResourceBundle.Control.getNoFallbackControl(...)`. [R: Java 21]
 
 ## Loading
 - Only the current language, split by area of the product; the rest on demand. All languages in one bundle costs every user. [P]
@@ -485,6 +497,80 @@ List of languages with own name, direction, fallback and state (`off`, `internal
 
 ## Sources
 [CLDR] https://cldr.unicode.org/index/cldr-spec/plural-rules · [MF2] https://www.unicode.org/reports/tr35/tr35-messageFormat.html and https://blog.unicode.org/2025/03/unicode-cldr-47-release-messageformat-2.html · [ICU78] https://unicode-org.github.io/icu/download/78.html · [TC39] https://github.com/tc39/proposal-intl-messageformat · [RFC4647] https://www.rfc-editor.org/rfc/rfc4647 · [Android-res] https://developer.android.com/guide/topics/resources/multilingual-support · [Google-sites] https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites · [Google-hreflang] https://developers.google.com/search/docs/specialty/international/localized-versions
+
+---
+
+## File: `references/i18n-change.md`
+
+# Changing what is there: keys, forms of files, libraries, old faults
+
+Basis of a line as in `i18n-architecture.md`: a source in brackets; [R] run for this page on 2027-01-01 with FormatJS, i18next, ICU4J 78 or the scripts named; [P] practice, to be weighed against the project.
+
+**Contents:** What kind of change is it · Keys: who decides, when one goes · One form into another · Another library · Old faults: which first
+
+## What kind of change is it
+A key that has been given out is a promise to three readers: the code, every translation, and the versions of the app that are already installed.
+
+| Change in the source | Key | Translations | Installed versions, texts delivered apart from the app |
+|---|---|---|---|
+| Spelling, comma; same meaning | stays | stay; look only where the same slip was copied | nothing |
+| Another meaning, action, condition, promise | **new** | made new; the old one is no candidate | old key stays with its old text |
+| A variable more, renamed, or of another kind | **new**, unless text and code always travel together | all broken until done: release together or not at all | the old app does not send it: raw braces, an error, on some platforms a crash |
+| A variable less | stays | checked again | harmless |
+| Text gets plural or choice | stays if the call stays the same; **new** if the call changes (Android `string` to `plurals`) | made new, all forms of each language | as for a variable |
+| Another name or area, same text | moved, with a list old → new | carried over; status kept, place looked at once | old name stays as an alias until the oldest supported version is gone |
+| One key into two | two new | the old text is a candidate for both, approved for neither | old key stays |
+| Two keys into one | only if **every** language has the same text in both today | otherwise leave two | old keys stay |
+
+[P] Two versions of the source file are compared by `python scripts/i18n_check.py texts old/en.json en.json --locale en`: I18-08 is a key taken away or added, I18-10 a variable changed under a key that stayed. As a gate it pays where texts travel apart from the app: **the new texts have to satisfy the oldest version still supported**, so there only additions pass. What is to be translated again after a change: `xnm-change-detection`.
+
+## Keys: who decides, when one goes
+- The team of a screen owns its keys. A shared area (`common`) has one named owner; a text enters it only with the same meaning, role **and** grammar in all languages. Three times "Save" costs little, one wrong merge costs every language. [P]
+- Code against file: `python scripts/i18n_check.py keys src/ en.json` (web). A key asked for and not there is a fault. A key nobody seems to ask for is a **question**: it may be asked for by the server, another repository, an installed app, or a name made while running; the script counts the last kind and cannot resolve it. Read that number before believing "nothing missing".
+- A key goes when nobody asks for it in any supported version, one release after its last use. All languages at once, in a change of its own. [P]
+- **A translation system often takes a renamed key for one removed and one added:** translations go, approvals fall. One team reported about 40 % lost after taking a prefix off its keys. [Crowdin-forum] So: export all languages, try it on a copy, load the translations under the new names, count texts **and approvals** for each language before and after.
+
+## One form into another
+Choose one master: the form that holds everything in use (plural, choice, named variables, notes). The others are made from it and never edited. Two masters drift. [P]
+
+What is lost on the way from ICU:
+
+| To | Does not fit | Do |
+|---|---|---|
+| Android `plurals` | text of its own for 0 (`=0`; `zero` is a form of grammar, never asked for in English), choice, offset, two numbers that both decide, names of variables | 0 as a key of its own, branched in the code; numbered variables `%1$d` |
+| i18next keys | more than one deciding number in a text; choice only as `context`; `#` formats, `{{count}}` does not | `{{count, number}}`; `_zero` is `=0` |
+| PO, Qt TS | fractions (the rule takes whole numbers), `=0`, choice; forms stand by number, in the order of the header or of Qt | fractions as a text of their own; map forms by the rule of the language, never by position |
+| Apple `.xcstrings` | two numbers need substitutions | look at them in Xcode |
+| XLIFF 1.2 to 2.1 | carries ICU only as plain text: the tool on the other side may translate names of branches | ask for a test file back. 2.2 has a module for plural and choice, a Committee Specification since March 2025 [XLIFF22]: ask whether the tool reads it |
+| Excel, CSV | notes, forms, state, unless each has a column | `xnm-localization-project` |
+
+In every direction: number and date styles inside the message (`{d, date, long}`) move into the code; `a.b` and `a_b` may become one key; empty is not the same as missing; escapes (`\'`, `''`, `\n`, entities) are undone and made anew; a form that another language needs (`few`) is **translated**, never copied from `other`.
+
+**Order of work**
+1. Count what is in use: `=0`, choice, offset, ordinals, two numbers, styles, tags. What nobody uses cannot be lost.
+2. Put one message of each kind, in a language with four forms, through the converter first. A warning about loss is a decision for a person, not a flag to switch off.
+3. A message that does not fit: **rewrite it** for all platforms if there are few; keep a library for ICU on that platform if choice or nesting is common. Never drop a branch in silence.
+4. Compare: `l10n_files.py same en.json values/strings.xml` (of `xnm-localization-project`; also JSON, ARB, .strings, .resx, YAML, XLIFF). It opens every message into its sentences and compares words, branches and the place of each variable. For **every language**, not the source alone.
+5. **There and back proves little:** it shows that nothing was lost that both ways can carry. A wrong escape undone by the same tool looks right. The proof is the file read by its own platform: build it, show the plural for 0, 1, 2, 5, 21.
+
+## Another library
+Change only for something the present one cannot do, named with the number of messages that need it. "More modern" is no reason. [P]
+1. All calls through one function of the project; the old library stays behind it.
+2. **Show both and compare:** every message, every language, with 0, 1, 2, 5, 21, 1.5, 1 000 000 and each choice. Each difference is wanted (a group sign that was missing) or a fault; the list goes to the review.
+3. By area, one syntax for each file: the same line reads differently. From i18next to ICU: `{{x}}` becomes `{x}`, real braces and the apostrophe before `{` or `<` need care (`d'{name}` prints `d{name}`, without an error [R]), numbers get group signs.
+4. New screens use the new one from the first day. Name the day on which the old one goes; half a change costs more than either end. Way back: the switch in that one function, until the last area has been out for one release. [P]
+
+## Old faults: which first
+Count causes, not signs: two hundred signs are often one missing function. Then in this order:
+1. **Says something wrong now**, in a language that is on: lost variable, wrong amount or date, a branch never reached.
+2. **Stops the next language:** sentences from pieces, plural by hand, fixed direction. Before the language is promised, not after.
+3. **Grows with each screen:** no common function for formats, no list of languages, notes missing. Cheap now, dear in a year.
+4. What only looks untidy: when the file is open anyway.
+
+Left alone on purpose, with reason and date: code that will be removed, tools for one team in one language. Two ends are wrong: repairing all of it in one project, and a baseline that nobody reads. How the baseline works: `i18n-pipeline.md`. [P]
+
+## Sources
+[Crowdin-forum] https://community.crowdin.com/t/managing-translations-after-changing-key-structure/15999 (one report, read 2027-01-01) · [XLIFF22] https://docs.oasis-open.org/xliff/xliff-core/v2.2/xliff-extended-v2.2-part2.html · i18next plurals: https://www.i18next.com/translation-function/plurals
 
 ---
 
@@ -669,7 +755,7 @@ The commands of `i18n_check.py` and the exit codes below were run on 2026-12-30.
 ## What stops a change, and what only speaks
 | Stop | Say | Only watch |
 |---|---|---|
-| broken text file, wrong variables, missing plural form, for languages that are **on** | new text in the code, sentence from pieces, left and right, sorting, cutting | share translated for each language, age of open texts |
+| broken text file, wrong variables (also in one branch only), missing plural form, for languages that are **on**; a key the code asks for and the source file lacks | new text in the code, sentence from pieces, left and right, sorting, cutting | share translated for each language, age of open texts |
 
 A gate that is wrong too often is switched off. Start with the left column, move a code from "say" to "stop" when two weeks brought no false alarm. [P]
 
@@ -711,11 +797,14 @@ jobs:
       - name: New signs in the code
         if: always()
         run: python tools/i18n_check.py code src/ --baseline i18n-baseline.json --block I18-01,I18-02,I18-03 --report github
+      - name: Keys of the code against the file
+        if: always()
+        run: python tools/i18n_check.py keys src/ lang/en.json --report github
       - name: Built pages
         if: always() && hashFiles('dist/**/*.html') != ''
         run: python tools/i18n_check.py pages dist/ --base https://example.com --report github
 ```
-The script needs `qa_check.py` and `l10n_signs.py` beside it and nothing else but Python: copy the three files unchanged, with their notice, to `tools/`. Any other system: exit code 0 nothing that blocks, 1 found, 2 wrong call; `--report json` for a report of your own.
+What may be right in a language (a choice it does not need, `one` without its number) is shown and never stops the run. The script needs `qa_check.py` and `l10n_signs.py` beside it and nothing else but Python: copy the three files unchanged, with their notice, to `tools/`. Any other system: exit code 0 nothing that blocks, 1 found, 2 wrong call; `--report json` for a report of your own.
 
 ## Beside it, the tools of the platform
 They know the syntax, the script knows only patterns. Where both see the same, keep the platform's one.
@@ -1263,6 +1352,7 @@ When a report, comparison or overview is drawn in a design tool or made as slide
 
   python i18n_check.py code file-or-folder ...        texts in code, sentences put together, plurals by hand, fixed formats, left and right, sorting, cutting, days
   python i18n_check.py texts en.json de.json [--locale de]     keys, variables, plural forms of the language, broken letters, direction marks (JSON, ARB)
+  python i18n_check.py keys src/ en.json                       web: keys the code asks for and the file lacks, keys nobody asks for, keys made while running
   python i18n_check.py pages site/ --base https://example.com  built HTML: language of the page, links between the language versions (hreflang)
   python i18n_check.py pseudo en.json --out en-XA.json [--rtl]      longer texts with marks, to see in the running product what is fixed or cut
 
@@ -1327,6 +1417,9 @@ PLATFORM = [
 ]
 
 
+COUNTED = re.compile(r"\$?\{\s*(?:[\w.]+\.)?(?:n|count|total|length|size|\w+Count)\s*\}\s*\$?\{\s*(?:[\w.]+\.)?\$?t\(", re.ASCII)
+
+
 def lines_of(path, style=False):
     text = path.read_text(encoding="utf-8", errors="replace")
     away = r"(?s)/\*(?:(?!\*/|i18n-ok).)*\*/|<!--(?:(?!-->|i18n-ok).)*-->" + ("" if style else r"|<style\b.*?</style>")
@@ -1376,6 +1469,8 @@ def code(paths, skip=(), passed=None):
                 say("I18-04", "a currency sign beside a value: place and sign differ")
             if re.search(r"\.to(?:Upper|Lower)Case\(\)|text-transform:\s*uppercase", bare):
                 say("I18-05", "capitals by code: wrong for Turkish i, German ß, without meaning for many scripts")
+            if kind in JS and COUNTED.search(bare):
+                say("I18-02", "a number stands beside a translated text: %s. Put it into the message, with plural" % COUNTED.search(bare).group(0)[:60])
             if re.search(r"\b(?:margin|padding|border)-(?:left|right)\b|\btext-align:\s*(?:left|right)|\b(?:left|right):\s*\d|\.(?:padding|margin)(?:Left|Right)\b", bare):
                 say("I18-06", "left or right is fixed: start and end follow the direction")
             if re.search(r"\bdirection:\s*(?:rtl|ltr)", bare):
@@ -1396,6 +1491,8 @@ def code(paths, skip=(), passed=None):
 def flat(data, at=""):
     if isinstance(data, dict):
         return {k2: v2 for k, v in data.items() for k2, v2 in flat(v, at + "." + k if at else k).items()}
+    if isinstance(data, list):
+        return {k2: v2 for i, v in enumerate(data) for k2, v2 in flat(v, "%s[%d]" % (at, i)).items()}
     return {at: data} if isinstance(data, str) else {}
 
 
@@ -1405,29 +1502,6 @@ def once(pairs):
     if twice:
         raise ValueError("a key stands twice: " + ", ".join(sorted(twice)))
     return dict(pairs)
-
-
-def branches(text):
-    """The variables of a message with plural or select, once each, and all branches of it as plain text."""
-    out, depth, start = [], 0, 0
-    for i, c in enumerate(text):
-        if c == "{":
-            depth += 1
-            start = i if depth == 1 else start
-        elif c == "}":
-            depth -= 1
-            if not depth:
-                out.append(text[start:i + 1])
-    names = set()
-    for part in out:
-        m = qa.ICU.match(part)
-        if not m:
-            names.add(part)
-            continue
-        names.add("{%s, %s}" % (m.group(1), m.group(2)))
-        for inner in re.findall(r"(?:=\d+|\w+)\s*(\{(?:[^{}]|\{[^{}]*\})*\})", part[m.end():-1]):
-            names |= branches(inner[1:-1])
-    return names | set(re.findall(r"</?[A-Za-z][^<>]*>", text))
 
 
 FORM = re.compile(r"_(zero|one|two|few|many|other)$")
@@ -1495,6 +1569,7 @@ def texts(source, target, locale=None):
                 say("I18-10", k + "_" + f, "variables or tags differ from the source: %s" % sorted(more | lost))
             if not unicodedata.is_normalized("NFC", y):
                 say("I18-07", k + "_" + f, "letters are taken apart (not NFC): search and comparison fail")
+    icu = not str(target).endswith(".arb") and any(qa.ICU.search(v) for x in (a, b) for v in x.values())
     for k in a:
         if k not in b:
             say("I18-08", k, "is missing: the product will fall back or show the key")
@@ -1514,14 +1589,21 @@ def texts(source, target, locale=None):
             say("I18-09", k, "a direction mark is opened and not closed, or the other way round")
         if any(unicodedata.bidirectional(c) in ("R", "AL") for c in y) and TOKEN.search(y) and not MARKS & set(y):
             say("I18-09", k, "text from right to left with a variable: see in the product whether the order holds (isolate it)")
+        if icu and qa.quoted_away(y):
+            say("I18-10", k, "an apostrophe swallows the variable or tag behind it: %s. Write \u2019 or ''" % ", ".join(dict.fromkeys(qa.quoted_away(y))))
         if qa.ICU.search(x) or qa.ICU.search(y):
+            lost = qa.icu_faults(x, y, locale or "")
             if y.count("{") != y.count("}"):
                 say("I18-10", k, "the braces of the message do not close")
-            elif branches(x) != branches(y):
-                say("I18-10", k, "variables differ in a message with plural or choice: %s / %s" % (sorted(branches(x)), sorted(branches(y))))
+            elif qa.icu_names(x, y, locale or ""):
+                say("I18-10", k, "ICU: " + qa.icu_names(x, y, locale or ""))
             elif len(re.findall(r"(?<![\w=#])other\s*\{", y)) < len(qa.ICU.findall(y)):
                 say("I18-10", k, "the branch other is missing")
-            elif forms:
+            else:
+                for level, words in lost:
+                    say("I18-10", k, words)
+                    out[-1]["soft"] = level == "WARN"                                      # may be right in this language: shown, never stops a change
+            if forms and y.count("{") == y.count("}"):
                 for words in qa._check_plurals(y, locale):
                     say("I18-16", k, words[0].lower() + words[1:])
             continue
@@ -1531,6 +1613,85 @@ def texts(source, target, locale=None):
         elif [t for t in p if re.match(r"%[-+ 0#\d.]*[a-zA-Z@]", t)] != [t for t in q if re.match(r"%[-+ 0#\d.]*[a-zA-Z@]", t)] and len(set(p)) > 1:
             say("I18-10", k, "variables without numbers changed their order: %s / %s. Use %%1$s" % (p, q))
     return out
+
+
+WEB_CODE = {".js", ".jsx", ".ts", ".tsx", ".vue", ".svelte", ".mjs"}
+MAKER = re.compile(r"""(?:const|let|var)\s+(?:\{\s*t\s*(?::\s*(\w+))?[^}=]*\}|\[\s*(\w+)[^\]]*\]|(\w+))\s*=\s*(?:await\s+)?(?:useTranslations?|getTranslations)\(([^()]*)\)""")
+NAMED = re.compile(r"""(?:\bformatMessage\(\s*\{\s*id:|<FormattedMessage\b[^>]*?\bid=|\bi18nKey=|<i18n-t\b[^>]*?\bkeypath=|\bid:(?=\s*["'][^"']+["']\s*,\s*(?:defaultMessage|description):))\s*\{?\s*(["'])([^"'`]+)\1""")
+
+
+def keys(folder, files, skip=()):
+    """(findings, notes). Keys the code of a web product asks for, against the file of the source language. Only what stands in the code can be seen."""
+    have = {}
+    for f in files:
+        data = flat(json.loads(pathlib.Path(f).read_text(encoding="utf-8-sig"), object_pairs_hook=once))
+        have.update({(pathlib.Path(f).stem + ":" + k if len(files) > 1 else k): k for k in data if not k.startswith("@")})
+    bare = collections.defaultdict(set)                                     # key without file name and plural form -> names in the files
+    for name, k in have.items():
+        for x in {k, FORM.sub("", k), FORM.sub("", k).replace("_ordinal", "")}:
+            bare[x].add(name)
+            if len(files) > 1:
+                bare[name.split(":")[0] + ":" + x].add(name)
+                bare[name.split(":")[0] + "." + x].add(name)
+    used, out, made, unsure, calls = set(), [], [], [], 0
+    root = pathlib.Path(folder)
+    for f in [root] if root.is_file() else sorted(x for x in root.rglob("*") if not AWAY & set(x.relative_to(root).parts)):
+        if f.suffix.lower() not in WEB_CODE or any(fnmatch.fnmatch(f.as_posix(), s) for s in skip):
+            continue
+        rows = [re.sub(r"^\s*//.*", "", line) for line in lines_of(f)]
+        text = "\n".join(rows)
+        makers = [(m.start(), m.group(1) or m.group(2) or m.group(3) or "t", m.group(4)) for m in MAKER.finditer(text)]
+        names = "|".join(sorted({re.escape(n) for _, n, _ in makers} | {"t", r"\$t", r"\$tc"}, key=len, reverse=True))
+        found = [(m.start(), m.group(2), None) for m in NAMED.finditer(text)]
+        for m in re.finditer(r"(?<![\w$])(%s)(?:\.(?:rich|markup|raw|has))?\(\s*" % names, text):
+            before = [x for x in makers if x[0] < m.start() and x[1] == m.group(1)]
+            found.append((m.start(), text[m.end():m.end() + 300], before[-1][2] if before and text[m.start() - 1:m.start()] != "." else ""))
+        used |= {n for x in re.findall(r"""["'`]([^"'`\s]+)["'`]""", text) if x in bare for n in bare[x]}                 # the key stands there, in a table or a constant
+        for at, rest, scope in sorted(found, key=lambda x: x[0]):
+            line = text.count("\n", 0, at) + 1
+            where, prefix, space = "%s:%d" % (f, line), "", ""
+            if scope is None:
+                key = rest
+            else:
+                m = re.match(r"""(["'`])((?:(?!\1)[^\\\n])*)\1\s*([,)+?])?""", rest)
+                stem = re.match(r"""["'`]([\w.:-]*)""", rest)
+                first, kp = re.match(r"""\s*["']([^"']+)["']""", scope or ""), re.search(r"""(?:keyPrefix|namespace):\s*["']([^"']+)["']""", scope or "")
+                if re.search(r"[^\s]", scope or "") and not first and not kp:
+                    unsure.append(where)
+                    continue
+                space = first.group(1) if first else ""
+                prefix = kp.group(1) + "." if kp else ""
+                if not m or "${" in m.group(2) or m.group(3) in ("+", None):
+                    if re.match(r"[)\s]*$", rest[:1]):
+                        continue
+                    calls += 1
+                    made.append(where)
+                    start = prefix + (stem.group(1) if stem else "")
+                    if start and (stem and stem.group(1) or prefix):
+                        used |= {n for x, ns in bare.items() if x.startswith(start) or space and x.startswith(space + "." + start) for n in ns}
+                    continue
+                key = m.group(2)
+            calls += 1
+            tries = [prefix + key] + ([space + "." + prefix + key, space + ":" + prefix + key] if space else [])
+            hit = [bare[x] for x in tries if x in bare] or [ns for x, ns in bare.items() if any(x.startswith(t + "_") for t in tries)]      # context of i18next: friend_male
+            if hit:
+                used |= set().union(*hit)
+            elif scope == "" and any(x.endswith("." + key) for x in bare):
+                unsure.append(where)                                        # the function came from elsewhere: its area is not known here
+                used |= {n for x, ns in bare.items() if x.endswith("." + key) for n in ns}
+            else:
+                out.append({"code": "I18-08", "where": where, "text": "the code asks for %s%s, the file has no such key" % (prefix + key, " in %s" % space if space else ""), "file": f.as_posix(), "line": line, "source": rows[line - 1].strip()})
+    if not calls and not unsure:
+        raise ValueError("no call for a text found: t(), $t(), formatMessage, FormattedMessage, i18nKey are known")
+    idle = sorted(set(have) - used)
+    notes = ["%d calls compared with %d keys" % (calls - len(made), len(have))]
+    if made:
+        notes.append("%d keys are made while running and could not be compared: %s" % (len(made), ", ".join(made[:5]) + (" ..." if len(made) > 5 else "")))
+    if unsure:
+        notes.append("%d calls whose area is not known here: %s" % (len(unsure), ", ".join(unsure[:5]) + (" ..." if len(unsure) > 5 else "")))
+    if idle:
+        notes.append("%d keys that nobody seems to ask for (no proof: server, other repositories and keys made while running are not seen): %s" % (len(idle), ", ".join(idle[:10]) + (" ..." if len(idle) > 10 else "")))
+    return out, notes
 
 
 ACCENT = str.maketrans("aAcCdDeEiInNoOsSuUyYzZ", "åÅçÇđĐéÉîÎñÑöÖšŠûÛýÝžŽ")
@@ -1713,6 +1874,11 @@ def main(argv=None):
             lang = opt.get("locale") or locale_of(alone[2], flat(json.loads(pathlib.Path(alone[2]).read_text(encoding="utf-8-sig"))))
             if not forms_of(lang):
                 notes.append("plural forms NOT CHECKED: the language of the file is not known here. Name it with --locale")
+        elif alone[:1] == ["keys"] and len(alone) > 2:
+            if not pathlib.Path(alone[1]).exists():
+                raise ValueError("%s is not there" % alone[1])
+            found, notes = keys(alone[1], alone[2:], skip)
+            not_ = "between code and text file"
         elif alone[:1] == ["pages"] and len(alone) == 2:
             found, n = pages(alone[1], opt.get("base", ""))
             if not n:
@@ -1754,10 +1920,10 @@ def main(argv=None):
         if block and [c for c in block if not re.fullmatch(r"I18-\d\d", c)]:
             raise ValueError("--block takes codes such as I18-01,I18-10")
         for f in found:
-            f["blocks"] = block is None or f["code"] in block
+            f["blocks"] = (block is None or f["code"] in block) and not f.pop("soft", False)
         report(found, style)
         stops = sum(f["blocks"] for f in found)
-        end = "%d signs%s %s" % (len(found), ", %d of them block," % stops if block is not None else "", not_)
+        end = "%d signs%s %s" % (len(found), ", %d of them block," % stops if block is not None or stops < len(found) else "", not_)
         print("\n".join([end] + notes), file=sys.stderr if style == "json" else sys.stdout)
         return 1 if stops else 0
     except (OSError, ValueError) as err:
@@ -2005,6 +2171,7 @@ What the script does not know:
   or products in the terms file is left out; one that is not there can give a warning when it stands alone ("Hồ Chí Minh").
 - A decimal number after a word such as "version", "USB" or "Android" keeps its point.
 """
+import collections
 import csv
 import re
 import sys
@@ -2444,6 +2611,196 @@ def _plurals(text):
     return out
 
 
+def icu_parts(text, number=None, i=0, inside=False):
+    """An ICU message read from left to right: (parts, where it ended). A part is a str, ("var", name, whole), ("tag", tag) or
+    ("choice", name, kind, offset, {branch: parts}). Raises ValueError where it cannot be read. An apostrophe between a letter and
+    a brace is taken as a letter here (d'{name}): `quoted_away` names it."""
+    parts, word = [], ""
+    while i < len(text):
+        c, after = text[i], text[i + 1:i + 2]
+        if c == "'" and after == "'":
+            word, i = word + "'", i + 2
+            continue
+        if c == "'" and after and after in "{}" + ("#" if number else "") and not text[i - 1:i].isalnum():
+            end = text.find("'", i + 1)
+            end = len(text) if end < 0 else end
+            word, i = word + text[i + 1:end], end + 1
+            continue
+        tag = TAG.match(text, i) if c == "<" else None
+        if c not in "{}" and not tag and not (c == "#" and number):
+            word, i = word + c, i + 1
+            continue
+        if word:
+            parts.append(word)
+            word = ""
+        if tag:
+            parts.append(("tag", tag.group(0)))
+            i = tag.end()
+        elif c == "#":
+            parts.append(("var", number, "#"))
+            i += 1
+        elif c == "}":
+            if inside:
+                return parts, i + 1
+            raise ValueError("a brace closes that was never opened")
+        elif ICU.match(text, i):
+            m = ICU.match(text, i)
+            i, branches = m.end(), {}
+            shift = re.compile(r"\s*offset:\s*(\d+)").match(text, i)
+            i = shift.end() if shift else i
+            while True:
+                b = re.compile(r"\s*(=\d+|[^\s{}=]+)\s*\{").match(text, i)
+                if not b:
+                    break
+                if b.group(1) in branches:
+                    raise ValueError("the branch %s stands twice" % b.group(1))
+                branches[b.group(1)], i = icu_parts(text, number if m.group(2) == "select" else m.group(1), b.end(), True)
+            end = re.compile(r"\s*\}").match(text, i)
+            if not end:
+                raise ValueError("the branches of {%s} cannot be read" % m.group(1))
+            i = end.end()
+            parts.append(("choice", m.group(1), m.group(2), shift.group(1) if shift else "0", branches))
+        else:
+            depth, start = 0, i
+            while i < len(text):
+                depth += (text[i] == "{") - (text[i] == "}")
+                i += 1
+                if not depth:
+                    break
+            if depth:
+                raise ValueError("a brace is not closed")
+            parts.append(("var", re.sub(r"[\s,].*", "", text[start:i].strip("{} $"), flags=re.S), text[start:i]))
+    if inside:
+        raise ValueError("a brace is not closed")
+    return parts + ([word] if word else []), i
+
+
+def icu_choices(parts):
+    """Every plural and select of a message, nested ones included."""
+    for p in parts:
+        if p[0] == "choice" and not isinstance(p, str):
+            yield p
+            for inner in p[4].values():
+                yield from icu_choices(inner)
+
+
+def icu_vars(parts):
+    """Names of the variables that are printed somewhere, and the tags."""
+    return {n for p in parts if not isinstance(p, str) for n in ([p[1]] if p[0] != "choice" else set().union(*map(icu_vars, p[4].values())))}
+
+
+def icu_readings(parts):
+    """All sentences a message can become: [({variable: branch}, [parts without choices])]. ValueError above 2000."""
+    out = [({}, [])]
+    for p in parts:
+        if isinstance(p, str) or p[0] != "choice":
+            out = [(sel, line + [p]) for sel, line in out]
+            continue
+        more = []
+        for sel, line in out:
+            for name, inner in p[4].items():
+                if sel.get(p[1], name) == name:                             # the same variable chosen twice takes the same branch
+                    more += [(dict(sel, **s, **{p[1]: name}), line + l) for s, l in icu_readings(inner) if s.get(p[1], name) == name and all(sel.get(k, v) == v for k, v in s.items())]
+        out = more
+        if len(out) > 2000:
+            raise ValueError("more than 2000 readings")
+    return out
+
+
+def quoted_away(text):
+    """Places where an apostrophe swallows the variable or tag behind it, in a library that follows ICU: d'{name} prints d{name}."""
+    return [m.group(0) for m in re.finditer(r"\w'(?:\{\s*\w[^{}]*\}?|</?[A-Za-z][^<>]*>)", text)] + (re.findall(r"\w'#", text) if ICU.search(text) else [])
+
+
+def icu_names(source, target, loc):
+    """What is wrong with the variables of a message with plural or choice, as one sentence, or "". Two things are right and no fault:
+    a plural the source forgot, on a variable it has, and no plural where the language has one form and the number still stands there."""
+    try:
+        a, b = icu_parts(source)[0], icu_parts(target)[0]
+    except ValueError as err:
+        return "cannot be read: %s" % err
+    lang, names = (loc or "").replace("_", "-").split("-")[0].lower(), [icu_vars(a), icu_vars(b)]
+    old, new = ({(p[1], p[2]) for p in icu_choices(x)} for x in (a, b))
+    more = {n for n, kind in new - old if kind != "plural" or n not in names[0] or n in {m for m, _ in old}}
+    gone = {n for n, _ in old - new if not (not CARDINAL.get(lang, {"?"}) - {"other"} and (n, "plural") in old and n in names[1])}
+    strange = {n for n in names[1] - names[0] - {n for n, _ in old} if not n.startswith("<")}
+    if more | gone | strange:
+        return "variable name or type (plural/select) differs from the source: %s" % ", ".join(sorted(more | gone | strange))
+    return ""
+
+
+def icu_faults(source, target, loc):
+    """What a message with plural or choice lost against its source: [(FAIL or WARN, words)]."""
+    try:
+        a = icu_parts(source)[0]
+        before = icu_readings(a)
+    except ValueError:
+        return []                                                          # a fault of the source, or no ICU: nothing to compare with
+    try:
+        b = icu_parts(target)[0]
+    except ValueError as err:
+        return [("FAIL", "ICU: %s" % err)]
+    try:
+        now = icu_readings(b)
+    except ValueError as err:
+        return [("WARN", "ICU: %s: the branches were not compared. Nobody can read that either: make two sentences" % err)]
+    lang, out, known = (loc or "").replace("_", "-").split("-")[0].lower(), [], {}
+    for p in icu_choices(a):
+        known.setdefault(p[1], (p[2], p[3], {}))[2].update(p[4])
+    for _, name, kind, shift, branches in icu_choices(b):
+        if name not in known or known[name][0] != kind:
+            continue                                                       # said by the comparison of names and types
+        given = set(known[name][2])
+        if shift != known[name][1]:
+            out.append(("FAIL", "ICU: offset of {%s} is %s, in the source %s: the number shown is wrong" % (name, shift, known[name][1])))
+        if kind == "select":
+            new, gone = set(branches) - given - {"other"}, given - set(branches)
+            if new:
+                out.append(("FAIL", "ICU: {%s} has branches that the code never sends: %s. Their names are not translated" % (name, ", ".join(sorted(new)))))
+            elif gone and set(branches) != {"other"}:
+                out.append(("WARN", "ICU: {%s} lacks %s: right only if this language says the same as in other" % (name, ", ".join(sorted(gone)))))
+        elif "=0" in given - set(branches) and not ("zero" in branches and ONLY["zero"].get(lang) == {"0"}):
+            out.append(("WARN", "ICU: the text of its own for 0 of {%s} is gone" % name))
+    holds = lambda line: {p[1] for p in line if not isinstance(p, str)}
+
+    def like(name, branch, count):
+        """The branch of the source to hold this one against."""
+        kind, _, there = known[name]
+        if kind == "select" or not count and branch in there:
+            return branch if branch in there else "other"
+        twin = {"one": "=1", "=1": "one"}.get(branch)
+        return twin if not count and twin in there else "other"
+    numbers = {n for n, (kind, _, _) in known.items() if kind != "select"}
+    lost = collections.defaultdict(list)                                   # (variable, FAIL or WARN) -> the choices in which it is gone
+    for sel, line in now:
+        need = set()
+        for count in (False, True):
+            want = {n: like(n, b_, count) for n, b_ in sel.items() if n in known}
+            same = [holds(l) for s, l in before if all(s.get(n, w) == w for n, w in want.items())]
+            if same:
+                need |= {v for v in set.intersection(*same) if (v in numbers) == count}
+        for v in sorted(need - holds(line)):
+            branch = sel.get(v, "") if v in numbers else ""
+            only = ONLY.get(branch, {}).get(lang)
+            if branch.startswith("=") or only and (len(only) == 1 or "=0" in next(p[4] for p in icu_choices(b) if p[1] == v)) or branch in ONLY and lang not in CARDINAL:
+                continue                                                   # "one file": the branch stands for this number alone
+            if only or branch in ("one", "zero", "two"):
+                words = ("WARN", "ICU: the branch %s of {%s} has no number, and stands for more than one number in %s" % (branch, v, loc))
+                out += [words] if words not in out else []
+                continue
+            counts = [n for n in numbers & set(sel) if sel[n].startswith("=") or len(ONLY.get(sel[n], {}).get(lang) or "") == 1 or n in holds(line)]
+            shown = v not in numbers and counts and any(n.lower() in v.lower() or re.search(r"count|num|total|amount", v, re.I) for n in counts)
+            lost[v, "WARN" if shown else "FAIL"].append(sel)               # {counter} may be the number itself, written out: "one reader"
+    for (v, level), places in lost.items():
+        level = "FAIL" if (v, "FAIL") in lost else level
+        where = ["%s: %s" % (n, b_) for n in sorted({n for s in places for n in s}) for b_ in dict.fromkeys(s[n] for s in places if n in s)
+                 if all(s in places for s, _ in now if s.get(n) == b_)]
+        words = (level, "ICU: %s is lost in the branch %s%s" % (v if v.startswith("<") else "{%s}" % v, " and ".join(where) or ", ".join("%s: %s" % x for x in sorted(places[0].items())) or "other",
+                                                               ". Right only if it is the number itself" if level == "WARN" else ""))
+        out += [words] if words not in out else []
+    return out
+
+
 def _check_plurals(text, loc):
     """Messages about plural branches that the locale needs and the text lacks, or that it never selects."""
     lang, msgs = loc.split("-")[0], []
@@ -2589,13 +2946,20 @@ def check_row(row, fr, glossary=(), locale="", source_locale=""):
         add("WARN", code, msg)
     for tok in _check_decimal(en, fr, loc):
         add("WARN", "decimal", "'%s': the decimal separator of %s is a %s" % (tok, locale, convention(loc)))
+    swallowed = quoted_away(fr)
+    if swallowed:
+        add("WARN", "icu", "%s: where messages follow ICU the apostrophe swallows what stands behind it and it is printed as text. Write \u2019 or ''. "
+            "No fault in Flutter without use-escaping, and in libraries without ICU" % ", ".join(dict.fromkeys(swallowed)))
     if ICU.search(en) or ICU.search(fr):
         if en.count("{") != en.count("}") or fr.count("{") != fr.count("}") or fr.count("{") == 0:
             add("FAIL", "icu", "ICU: unbalanced braces")
-        if Counter(a for a, _ in ICU.findall(en)) != Counter(a for a, _ in ICU.findall(fr)):
-            add("FAIL", "icu", "ICU: variable name or type (plural/select) differs from the source")
+        elif icu_names(en, fr, loc):
+            add("FAIL", "icu", "ICU: " + icu_names(en, fr, loc))
         if len(re.findall(r"(?<![\w=#])other\s*\{", fr)) < len(ICU.findall(fr)):
             add("FAIL", "icu", "ICU: missing the other branch")
+        if not any(code == "icu" for _, code, _ in issues):
+            for sev, msg in icu_faults(en, fr, loc):
+                add(sev, "icu", msg)
         for msg in _check_plurals(fr, loc):
             add("WARN", "plural", msg)
         if (row.get("Max_Chars") or "").strip().isdigit():

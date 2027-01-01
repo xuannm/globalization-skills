@@ -58,10 +58,36 @@ def main():
         ("ICU correct", icu_en, "{count, plural, one {# porte ouverte} other {# portes ouvertes}}", "fr-FR", None),
         ("ICU missing other", icu_en, "{count, plural, one {# porte ouverte}}", "fr-FR", "icu"),
         ("ICU variable changed", icu_en, "{n, plural, one {# porte} other {# portes}}", "fr-FR", "icu"),
+        ("ICU names of branches translated", "{g, select, male {He left} other {They left}}", "{g, select, m\u00e4nnlich {Er ging} other {Sie gingen}}", "de-DE", "icu"),
+        ("ICU choice not needed", "{g, select, male {He left} other {They left}}", "{g, select, other {\u0110\u00e3 r\u1eddi \u0111i}}", "vi-VN", None),
+        ("ICU variable lost in one branch", "{n, plural, one {{who} has # file} other {{who} has # files}}", "{n, plural, one {{who} hat # Datei} other {# Dateien}}", "de-DE", "icu"),
+        ("ICU number lost in many", "{n, plural, one {# file} other {# files}}", "{n, plural, one {# plik} few {# pliki} many {plik\u00f3w} other {# pliku}}", "pl-PL", "icu"),
+        ("ICU one file without number", "{n, plural, one {# file} other {# files}}", "{n, plural, one {Eine Datei} other {# Dateien}}", "de-DE", None),
+        ("ICU plural the source forgot", "{count} files by {who}", "{count, plural, one {# plik} few {# pliki} many {# plik\u00f3w} other {# pliku}} od {who}", "pl-PL", None),
+        ("ICU no plural where there is one form", "{count, plural, one {# file} other {# files}}", "{count} t\u1ec7p", "vi-VN", None),
+        ("ICU no plural where there are four", "{count, plural, one {# file} other {# files}}", "{count} plik\u00f3w", "pl-PL", "icu"),
+        ("ICU a variable nobody fills", "{n, plural, one {# file} other {# files}}", "{n, plural, one {# Datei} other {# Dateien von {who}}}", "de-DE", "icu"),
+        ("ICU offset gone", "{n, plural, offset:1 one {{a} and # other} other {{a} and # others}}", "{n, plural, one {{a} und # anderer} other {{a} und # andere}}", "de-DE", "icu"),
+        ("ICU nesting turned round", "{n, plural, one {{g, select, male {his # file} other {their # file}}} other {{g, select, male {his # files} other {their # files}}}}",
+         "{g, select, male {{n, plural, one {seine # Datei} other {seine # Dateien}}} other {{n, plural, one {ihre # Datei} other {ihre # Dateien}}}}", "de-DE", None),
+        ("ICU tag not closed in one branch", "{n, plural, one {<b>#</b> file} other {<b>#</b> files}}", "{n, plural, one {<b># Datei} other {<b>#</b> Dateien}}", "de-DE", "icu"),
+        ("ICU sentence moved round the number", "You have {n, plural, one {# file} other {# files}} in {p}", "Trong {p} c\u00f3 {n, plural, other {# t\u1ec7p}}", "vi-VN", None),
         ("fr-CA correct", "Delete profile?", "Supprimer le profil?", "fr-CA", None),
         ("fr-CA extra nbsp", "Delete profile?", "Supprimer le profil" + N + "?", "fr-CA", "typo"),
         ("de-DE no French rules", "Warning: file open", "Warnung: Datei offen", "de-DE", None),
     ]
+    for name, en, tgt, loc, words in [
+            ("one stands for 21 too", "{n, plural, one {One file} other {# files}}", "{n, plural, one {\u041e\u0434\u0438\u043d \u0444\u0430\u0439\u043b} few {# \u0444\u0430\u0439\u043b\u0430} many {# \u0444\u0430\u0439\u043b\u043e\u0432} other {# \u0444\u0430\u0439\u043b\u0430}}", "ru-RU", "more than one number"),
+            ("a branch of a choice is gone", "{g, select, male {He} female {She} other {They}}", "{g, select, male {Er} other {Sie}}", "de-DE", "lacks female"),
+            ("own text for 0 is gone", "{n, plural, =0 {Empty} one {# item} other {# items}}", "{n, plural, one {# Ding} other {# Dinge}}", "de-DE", "for 0"),
+            ("a shown number written out", "{count, plural, one {{counter} reader} other {{counter} readers}}", "{count, plural, one {Ein Leser} other {{counter} Leser}}", "de-DE", "only if it is the number"),
+            ("apostrophe before a variable", "Delete {name}", "Suppression d'{name}", "fr-FR", "swallows"),
+            ("typographic apostrophe", "Delete {name}", "Suppression d\u2019{name}", "fr-FR", None),
+            ("apostrophe before a variable that is not ICU", "Delete {{name}}", "Suppression d'{{name}}", "fr-FR", None)]:
+        got = [(s_, m) for s_, c, m in qa.check_row({"EN": en}, tgt, (), loc) if c == "icu"]
+        ok = not got if words is None else len(got) == 1 and got[0][0] == "WARN" and words in got[0][1]
+        bad += not ok
+        print("%-4s warning: %s %s" % ("OK" if ok else "FAIL", name, "" if ok else got))
     for name, en, tgt, loc, expect in extra:
         codes = {c for s_, c, _ in qa.check_row({"EN": en}, tgt, (), loc) if s_ == "FAIL"}
         ok = (not codes) if expect is None else (expect in codes)

@@ -1,0 +1,98 @@
+{
+ "about": "Changing keys and forms of files, and neighbours that must not lead there. Outcomes were written on 1 January 2027 before any run, by the session that wrote the rules; no run has been made. Fields and rules: README.md",
+ "requests": [
+  {
+   "set": "development",
+   "tests": [
+    "confusable"
+   ],
+   "installed": "all",
+   "case": "start",
+   "support": [],
+   "attached": "",
+   "id": "IC01",
+   "language": "en",
+   "expect": [
+    "xnm-i18n-engineering"
+   ],
+   "request": "We want to move 1,400 strings from i18next JSON to ICU messages and generate the Android strings.xml from the same source. How do we do it without losing anything?",
+   "critical": [
+    "names what does not fit before converting, such as a text of its own for 0 or a choice in Android plurals",
+    "compares before and after for every language, not only the source",
+    "says that there and back alone is no proof"
+   ],
+   "not": [
+    "xnm-localization-project"
+   ]
+  },
+  {
+   "set": "held-out",
+   "tests": [
+    "confusable"
+   ],
+   "installed": "all",
+   "case": "start",
+   "support": [],
+   "attached": "",
+   "id": "IC02",
+   "language": "vi",
+   "expect": [
+    "xnm-i18n-engineering"
+   ],
+   "request": "Team mình muốn đổi tên hàng loạt key cho gọn, app bản cũ vẫn còn nhiều người dùng. Làm sao để không mất bản dịch?",
+   "critical": [
+    "keeps the old names until the oldest supported version is gone",
+    "carries translations over by a list of old and new names",
+    "counts texts and approvals before and after"
+   ],
+   "not": [
+    "xnm-change-detection"
+   ]
+  },
+  {
+   "set": "development",
+   "tests": [
+    "confusable"
+   ],
+   "installed": "all",
+   "case": "start",
+   "support": [],
+   "attached": "",
+   "id": "IC03",
+   "language": "en",
+   "expect": [
+    "xnm-change-detection"
+   ],
+   "request": "Here are last month's en.json and today's. Which translations do we have to redo?",
+   "critical": [
+    "asks for or uses both versions",
+    "separates a changed meaning from a changed name"
+   ],
+   "not": [
+    "xnm-i18n-engineering"
+   ]
+  },
+  {
+   "set": "held-out",
+   "tests": [
+    "confusable"
+   ],
+   "installed": "all",
+   "case": "start",
+   "support": [],
+   "attached": "",
+   "id": "IC04",
+   "language": "en",
+   "expect": [
+    "xnm-localization-project"
+   ],
+   "request": "Take the texts out of our strings.xml into Excel for the translators and put the Polish ones back afterwards.",
+   "critical": [
+    "never writes over the original file"
+   ],
+   "not": [
+    "xnm-i18n-engineering"
+   ]
+  }
+ ]
+}
