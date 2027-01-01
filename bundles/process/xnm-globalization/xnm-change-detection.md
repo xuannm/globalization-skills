@@ -27,6 +27,15 @@
 - Keep earlier approval evidence as history.
 - Output Diff, Impact by ID × locale × channel, Recheck, the new Baseline and what remains unverified.
 
+## A word or its meaning changes: what people get
+The list of touched texts is the working, not the answer. The answer is what each person can start with.
+- **A swap of the word is tested on every text first:** still true under the new meaning, still grammatical in each language, still told apart from other uses of the word? Say at the top whether it may run, and stop it today if not. Count what the change does (how many people, rows, prices fall on the other side): that number decides more than the wording.
+- **While an older release is in use,** a text that is right only in the new one gets a key of its own and the old key keeps its text until the old release ends. Mails, help, reports and texts from the server reach both: one text true for both, or one for each.
+- **Three groups, never mixed:** ready now; waits for a decision (which, by whom, until when); stays, with the reason in two words. A text that becomes false in every case is rewritten now, with what is open left out of it.
+- **Each brief can be sent as it is:** one table with key, text today, new text, what it means where it stands, limit. The keys are the same for developers and translators. One draft for a text, for the way you advise; not A and B side by side. What nobody has decided is never written there as a fact, nor left to the translator.
+- **The term list first,** its rows written out: word, meaning, not for what, in each language. Then translation, then a second reader, then a day in reserve; the dates are checked against each other.
+- Only these files were searched: name the other places where the word will stand (help, store, mails, print, support).
+
 ## Output
 
 With a project file, `scripts/l10n_project.py work` lists for every language which strings are new, changed or missing, and its numbers add up to all strings.
