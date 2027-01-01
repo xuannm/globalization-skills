@@ -2,7 +2,7 @@
 
 Versions have three numbers: the last for corrections, the middle when something is added, or renamed or removed with a replacement that is named here, the first when something goes without a replacement or your files can no longer be read.
 
-## Unreleased
+## 1.10.0 (2027-01-01)
 
 Two commands instead of seven, and one way to open a market.
 
