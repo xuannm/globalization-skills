@@ -18,7 +18,7 @@ LIBRARY = " ".join(w.upper() if len(w) <= 3 else w.capitalize() for w in _market
 INDUSTRY = (
     "Written for any industry. One is named or shown (`--fintech`, `Industry: health`, the product itself): apply on top each pack that is "
     "there, `xnm-<industry>-pack` or a file the user attached: its `references/{skill}.md`, else its `references/domain-brief.md`. The "
-    "stricter rule wins, a problem is reported once, packs are named. No pack: say so, go on, list what a specialist should check. Ask "
+    "stricter rule wins, a problem is reported once, No pack: go on, and say in plain words what a specialist should check; the reader never hears of packs. Ask "
     "only if the industry is unclear and changes the result, once.")
 # How a result is told: for its reader, as long as the job needs.
 ANSWER = (
