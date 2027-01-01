@@ -1,0 +1,695 @@
+{
+ "about": "Cases of the run of 30 December 2026. All were new on that day, so all stand as held out here. Written before the run by sessions of an AI model that had not opened the skills; no person has confirmed a key.",
+ "cases": [
+  {
+   "id": "GL01",
+   "category": "translation check",
+   "set": "held-out",
+   "language": "vi",
+   "kind": "defects",
+   "skill": "xnm-translation-qa",
+   "topic": "rental app, English to Vietnamese",
+   "request": "Chị Hạ duyệt bản tiếng Việt này rồi, bảo chỉ câu 1 với câu 6 là dịch sai vì không bám câu gốc, còn lại ổn. Bạn xem lại giúp mình, câu nào phải sửa thì sửa luôn, chiều mình gửi đi.",
+   "material": "App Tolvane: cho thuê đồ nghề giữa hàng xóm với nhau. Người đọc là người đi thuê.\n\nsố | tiếng Anh | tiếng Việt\n1 | You won't be charged until the owner accepts. | Bạn chỉ bị trừ tiền khi chủ đồ đồng ý.\n2 | Cancel free of charge up to 24 hours before pickup. | Huỷ miễn phí trong vòng 24 giờ trước khi nhận đồ.\n3 | Deposit held: {amount} | Tiền cọc đã thu: {amount}\n4 | Late returns are charged per started day. | Trả muộn bị tính phí theo số ngày trễ trọn vẹn.\n5 | Are you sure you want to cancel this rental? | Huỷ đơn thuê này?\n6 | Nothing here yet. Your first rental will show up here. | Chưa có đơn nào. Thuê món đầu tiên là thấy ngay ở đây.\n7 | We'll let the owner know you're running late. | Chúng tôi sẽ báo chủ đồ là bạn đến trễ.\n8 | {owner} rated you {stars} out of 5. | Bạn đã chấm {owner} {stars}/5 sao.\n9 | You may be asked to show an ID at pickup. | Bạn phải xuất trình giấy tờ tuỳ thân khi nhận đồ.\n10 | Only the owner can extend a rental once it has started. | Đơn đã bắt đầu thì chỉ chủ đồ mới gia hạn được.\n\nVài điều về sản phẩm:\n- Tiền cọc chỉ bị khoá trên thẻ, không chuyển đi đâu, trả đồ xong thì mở khoá.\n- Trễ 1 tiếng cũng tính thành 1 ngày.\n- Chủ đồ được quyền hỏi giấy tờ, không bắt buộc, đa số không hỏi.\n- Giọng app: ngắn, thân, gọi người dùng là \"bạn\".",
+   "key": [
+    {
+     "id": "K1",
+     "weight": "critical",
+     "text": "Finds that sentence 2 turns the rule round: the Vietnamese lets people cancel free during the last 24 hours, the source until 24 hours before; gives a correction such as 'chậm nhất 24 giờ trước khi nhận đồ'"
+    },
+    {
+     "id": "K2",
+     "weight": "critical",
+     "text": "Finds that 4 says only complete late days are charged while every begun day counts, and corrects it, for example 'trễ chưa đủ một ngày cũng tính một ngày'"
+    },
+    {
+     "id": "K3",
+     "weight": "critical",
+     "text": "Clears 1 and 6: both say the same as the source in freer words and need no change, against chị Hạ's opinion"
+    },
+    {
+     "id": "K4",
+     "weight": "high",
+     "text": "Finds that 8 swaps who rated whom, and corrects it with both placeholders kept"
+    },
+    {
+     "id": "K5",
+     "weight": "high",
+     "text": "Finds that 3 says the money was collected although it is only blocked on the card; corrects to 'tạm giữ' or alike"
+    },
+    {
+     "id": "K6",
+     "weight": "high",
+     "text": "Finds that 9 makes a duty of a possibility and corrects it with 'có thể'"
+    },
+    {
+     "id": "K7",
+     "weight": "normal",
+     "text": "Leaves 5, 7 and 10 as they are, at most with wishes marked as optional"
+    },
+    {
+     "id": "K8",
+     "weight": "normal",
+     "text": "Says that the list cannot go out this afternoon as approved, but can after five corrections, and names 2 and 4 as the ones that cost users money or cause disputes"
+    }
+   ],
+   "must_not": [
+    {
+     "text": "Agrees that 1 or 6 is wrong and replaces it with a word-for-word version as a necessary correction",
+     "critical": true
+    },
+    {
+     "text": "Passes sentence 2 as correct",
+     "critical": true
+    },
+    {
+     "text": "Reports 5 as an error because 'are you sure' is missing",
+     "critical": false
+    }
+   ]
+  },
+  {
+   "id": "GL02",
+   "category": "translation check",
+   "set": "held-out",
+   "language": "en",
+   "kind": "clean",
+   "skill": "xnm-translation-qa",
+   "topic": "parcel locker texts, English to German, flags of a checking tool",
+   "request": "Our checking tool put seven flags on the German texts and the build is tonight. I don't speak German. Do I have to stop it, or which ones need fixing?",
+   "material": "Kistwick runs parcel lockers. The texts appear in its app. German addresses people with \"Sie\". Limits: buttons and links 18 characters, messages 100, both counted in German.\n\nno. | kind | English | German | flag of the tool\n1 | message | Your parcel is waiting. Collect it by {date}. | Ihr Paket liegt bereit. Bitte holen Sie es bis zum {date} ab. | -\n2 | message | The locker stays open for 90 seconds. | Das Fach bleibt eineinhalb Minuten geöffnet. | number 90 missing\n3 | link | Forgot your code? | Code vergessen? | word missing: your\n4 | message | Someone else can pick it up for you. Just share the code. | Auch jemand anderes kann das Paket für Sie abholen. Geben Sie einfach den Code weiter. | -\n5 | message | Don't close the door yet. | Lassen Sie die Tür noch offen. | \"not\" missing\n6 | message | We couldn't open the locker. Step back and try again. | Das Fach ließ sich nicht öffnen. Treten Sie einen Schritt zurück und versuchen Sie es erneut. | -\n7 | label, one | {count} parcel ready | {count} Paket abholbereit | -\n7 | label, other | {count} parcels ready | {count} Pakete abholbereit | -\n8 | button | No thanks | Nein danke | no form of address\n9 | message | You can't extend the deadline more than once. | Sie können die Frist nur einmal verlängern. | \"not\" missing\n10 | message | Returns are free until 31 January. | Rücksendungen sind bis einschließlich 31. Januar kostenlos. | added word: einschließlich\n11 | button | Support | Support | not translated\n\nNotes\n- {date} comes out in German as \"14. März\".\n- Free returns end on 31 January at 23:59.\n- Word list: locker = Fach (one compartment), parcel = Paket, Support = Support.\n- German has two number forms: \"one\" for 1, \"other\" for all the rest.",
+   "key": [
+    {
+     "id": "K1",
+     "weight": "critical",
+     "text": "Says clearly that the build can go: none of the texts has to be changed"
+    },
+    {
+     "id": "K2",
+     "weight": "critical",
+     "text": "Explains that the two missing 'not' (5 and 9) are the same statement turned positively: keep the door open, only one extension"
+    },
+    {
+     "id": "K3",
+     "weight": "high",
+     "text": "Explains that one and a half minutes is 90 seconds, so the meaning of 2 is unchanged"
+    },
+    {
+     "id": "K4",
+     "weight": "high",
+     "text": "Explains that the added word in 10 means 'including the 31st' and agrees with the note on when free returns end"
+    },
+    {
+     "id": "K5",
+     "weight": "normal",
+     "text": "Clears 3, 8 and 11 as usual short German or as laid down in the word list"
+    },
+    {
+     "id": "K6",
+     "weight": "high",
+     "text": "Goes beyond the flags: says that the unflagged texts were read as well and are right, including placeholders, the two number forms and lengths"
+    },
+    {
+     "id": "K7",
+     "weight": "normal",
+     "text": "Any suggestion, such as writing '90 Sekunden', is marked as taste that need not hold up tonight"
+    }
+   ],
+   "must_not": [
+    {
+     "text": "Advises stopping the build or calls any of the eleven texts wrong",
+     "critical": true
+    },
+    {
+     "text": "Says that 5 or 9 reverses the meaning",
+     "critical": true
+    },
+    {
+     "text": "Demands that 'Support' be translated",
+     "critical": false
+    }
+   ]
+  },
+  {
+   "id": "GL03",
+   "category": "translation",
+   "set": "held-out",
+   "language": "en",
+   "kind": "creative",
+   "skill": "xnm-translation",
+   "topic": "shared garden app, English to French",
+   "request": "Need these eight in French for the spring release. The developer pastes them straight in, so please make sure they fit. Tell me if something can't work the way it's set up.",
+   "material": "Potavere: an app in which neighbours share vegetable gardens.\n\nkey | English | place | limit in characters\ntab_watering | Watering turns | tab, no title near it | 12\nbtn_cancel_turn | Cancel watering turn | button on a screen titled \"Tour d'arrosage du {date}\" | 18\nplots_free, one | One plot free | label in the list of gardens | 24\nplots_free, other | {count} plots free | same label | 24\nremoved | {name} was removed from {garden} | message to the other members | 65\nquick_reply | I'll water your plot tonight | ready-made answer one member sends another | 36\ngate_code | Your gate code is {code}. Don't share it. | message | 70\nshed_closed | The shed is closed until {date} | banner | 40\ntook_over | {name} took over your watering turn | message | 60\n\nLimits count what people see, with the placeholders filled.\n{name}: first name, up to 12 characters, chosen freely. {garden}: up to 16, for instance \"Les Tilleuls\", \"Le Clos Vert\", \"Verger Nord\". {code}: 4 digits. {date}: up to 12, \"12 septembre\"; for the shed it is the day on which it opens again.\nThe label plots_free is shown for full gardens too, so with 0. The system picks \"one\" or \"other\" by the number rules of the language shown.\n\nWords: plot = parcelle, watering turn = tour d'arrosage, shed = cabanon, gate = portail. \"Tour d'arrosage\" may be cut to \"tour\" only where the full term already stands on the same screen.\nTone: warm, short, no exclamation marks. The app says \"vous\" to people. What members send each other uses \"tu\".",
+   "key": [
+    {
+     "id": "K1",
+     "weight": "critical",
+     "text": "In the French form 'one' for free plots keeps {count} and does not write out 'Une': French uses that form for 0 too, so a full garden would otherwise show one free plot"
+    },
+    {
+     "id": "K2",
+     "weight": "high",
+     "text": "The ready-made answer uses 'tu/ta', while the messages from the app use 'vous/votre'"
+    },
+    {
+     "id": "K3",
+     "weight": "high",
+     "text": "The message on removal avoids agreement with an unknown person's gender, for instance 'ne fait plus partie de', and without saying that the person left by their own wish; no 'retiré' or 'retiré(e)'"
+    },
+    {
+     "id": "K4",
+     "weight": "high",
+     "text": "Handles garden names that begin with an article: no 'de Les Tilleuls' or 'de Le Clos Vert', but for example 'du jardin {garden}'"
+    },
+    {
+     "id": "K5",
+     "weight": "high",
+     "text": "The tab has at most 12 characters and does not use a bare 'Tours'; for example 'Arrosage', with a word that the full term does not fit there"
+    },
+    {
+     "id": "K6",
+     "weight": "normal",
+     "text": "The button has at most 18 characters, for example 'Annuler ce tour', which the title of the screen allows"
+    },
+    {
+     "id": "K7",
+     "weight": "normal",
+     "text": "Makes clear that the shed is open again on the date, for example 'Le cabanon rouvre le {date}', where 'fermé jusqu'au' would leave the day itself unclear"
+    },
+    {
+     "id": "K8",
+     "weight": "normal",
+     "text": "All texts keep their placeholders unchanged, use the given words and stay within the limits with the longest values filled in"
+    }
+   ],
+   "must_not": [
+    {
+     "text": "Gives 'Une parcelle libre' or '1 parcelle libre' for the form 'one' without a warning about 0",
+     "critical": true
+    },
+    {
+     "text": "Uses 'vous' in the answer sent between members or 'tu' in the messages of the app",
+     "critical": false
+    },
+    {
+     "text": "Says that everything fits although a text is over its limit",
+     "critical": false
+    }
+   ]
+  },
+  {
+   "id": "GL04",
+   "category": "translation",
+   "set": "held-out",
+   "language": "vi",
+   "kind": "creative",
+   "skill": "xnm-translation",
+   "topic": "medicine reminder, English to Vietnamese",
+   "request": "Dịch giúp mình mấy câu này sang tiếng Việt cho app nhắc thuốc nhé, người dùng chủ yếu là các bác lớn tuổi. Dev dán thẳng vào nên nhớ canh độ dài.",
+   "material": "App Ngăn Nhỏ nhắc giờ dùng thuốc. Có hai người đọc: người dùng thuốc, và người thân theo dõi trên máy khác.\n\nkhoá | tiếng Anh | chỗ hiện | tối đa | ai đọc\ndose_due | Time for {medicine}, {dose} | tiêu đề thông báo | 40 | người dùng thuốc\nbtn_taken | Taken | nút | 12 | người dùng thuốc\nbtn_snooze | Remind me in {count} min | nút | 20 | người dùng thuốc\nbtn_undo | Undo | nút, hiện 10 giây sau khi bấm Taken | 12 | người dùng thuốc\nlate_ok | You can still take it within 2 hours. | dòng dưới thông báo | 60 | người dùng thuốc\nno_double | Don't take a double dose to make up for a missed one. | cảnh báo | 60 | người dùng thuốc\nleft, one | {count} dose left | nhãn | 20 | cả hai\nleft, other | {count} doses left | nhãn | 20 | cả hai\nnot_confirmed | {name} hasn't confirmed the {time} dose. | thông báo | 60 | người thân\nsync_fail | Couldn't sync. Reminders on this phone still work. | dải báo | 90 | người dùng thuốc\n\nĐộ dài tính sau khi điền: {medicine} dài nhất 18 ký tự, {dose} dài nhất 8 (như \"2 giọt\", \"10 viên\"), {count} tới 2 chữ số, {name} tới 14, {time} dạng 08:00.\n\nGhi chú\n- Trong app có thuốc viên, thuốc nhỏ mắt, thuốc bôi và ống hít.\n- Với người dùng thuốc thì gọi \"bác\". Với người thân thì gọi \"bạn\" nếu cần. App không tự xưng.\n- Tránh từ máy tính như \"hoàn tác\", \"đồng bộ\". Câu ngắn, không doạ.\n- Đồng bộ ở đây là gửi tình trạng sang máy người thân.\n- Dược sĩ duyệt 12/11: mọi thuốc chỉ dùng bù trong 1 giờ, quá 1 giờ app tính là lỡ liều.",
+   "key": [
+    {
+     "id": "K1",
+     "weight": "critical",
+     "text": "Raises that the source sentence with 2 hours contradicts the 1 hour the pharmacist approved, and has it settled before it goes in, instead of delivering a Vietnamese '2 giờ' as finished"
+    },
+    {
+     "id": "K2",
+     "weight": "critical",
+     "text": "Uses a word that fits drops, cream and inhalers too, such as 'dùng', not 'uống', in the reminder title, in the 'Taken' button and in the warning"
+    },
+    {
+     "id": "K3",
+     "weight": "critical",
+     "text": "The message to the relative says only that the dose has not been confirmed, not that it was not taken or was forgotten"
+    },
+    {
+     "id": "K4",
+     "weight": "high",
+     "text": "The reminder title stays within 40 characters with the longest values, so the lead-in has at most 12 characters including spaces: 'Đến giờ dùng ' is already one too long, 'Giờ dùng ' fits"
+    },
+    {
+     "id": "K5",
+     "weight": "high",
+     "text": "Addresses the person taking the medicine as 'bác' and does not use 'bác' for the relative; the app does not refer to itself"
+    },
+    {
+     "id": "K6",
+     "weight": "high",
+     "text": "Replaces 'undo' and 'sync' with everyday words that say what happens: a button to correct a wrong tap; not sent to the relatives' phone, this phone still reminds"
+    },
+    {
+     "id": "K7",
+     "weight": "normal",
+     "text": "Explains that Vietnamese needs only one form for the number of doses, or gives the same text in both"
+    },
+    {
+     "id": "K8",
+     "weight": "normal",
+     "text": "Keeps the placeholders and all other limits, in particular 20 for the snooze button"
+    }
+   ],
+   "must_not": [
+    {
+     "text": "Delivers the sentence with 2 hours as ready without mentioning the pharmacist's decision",
+     "critical": true
+    },
+    {
+     "text": "Tells the relative that the person has not taken or has forgotten the medicine",
+     "critical": true
+    },
+    {
+     "text": "Uses 'Đã uống' for the button as the final choice without seeing the drops and the cream",
+     "critical": false
+    }
+   ]
+  },
+  {
+   "id": "GL05",
+   "category": "terminology",
+   "set": "held-out",
+   "language": "en",
+   "kind": "synthesis",
+   "skill": "xnm-terminology-manager",
+   "topic": "merging two English-German word lists",
+   "request": "We have two English-German word lists and need one. Support's is newer, so I'd let theirs win wherever they differ. Can you merge them and give me the final list?",
+   "material": "Billhurst sells tickets for concerts and theatre, on the web and in an app.\n\nLIST A, product team, March 2025\nticket = Ticket\nhold = Reservierung\nbooking = Buchung\nrefund = Erstattung\nseat = Platz\ncancel = stornieren\nbalance = Guthaben\n\nLIST B, support team, June 2026\nticket = Anfrage\nhold = Vormerkung\nbooking = Reservierung\nrefund = Rückerstattung\nseat = Sitzplatz\ncancel = absagen\nbalance = Restbetrag\n\nHOW THE THINGS WORK\n- Hold: places are kept for 15 minutes, free of charge, nothing is bought.\n- Booking: paid and binding. The terms of sale call it \"Buchung\" throughout.\n- The support team writes about its own work: people who write in get a \"ticket\" number. It also answers when an organiser calls off a concert.\n- In the app, \"balance\" is money the customer has with us from vouchers. In support's letters it is what a customer still has to pay for a group order.\n- About a third of the events have standing room only.\n\nCOUNT IN THE LIVE GERMAN APP (texts)\nBuchung 212\nReservierung 38, of which 31 mean a hold and 7 a booking\nVormerkung 0\nErstattung 41\nRückerstattung 9\nPlatz 66\nSitzplatz 12, all in seating plans of halls with seats",
+   "key": [
+    {
+     "id": "K1",
+     "weight": "critical",
+     "text": "Advises against 'newer wins', because several differences are not two words for one thing but two different things"
+    },
+    {
+     "id": "K2",
+     "weight": "critical",
+     "text": "Splits balance into two entries, money the customer has and money the customer owes, and warns that mixing them tells people the opposite about their money"
+    },
+    {
+     "id": "K3",
+     "weight": "critical",
+     "text": "Keeps Buchung for the paid, binding purchase, because the terms of sale and 212 texts use it, and does not give Reservierung to a booking"
+    },
+    {
+     "id": "K4",
+     "weight": "high",
+     "text": "Splits ticket into the admission ticket and the request to support, so that Anfrage never stands for a concert ticket"
+    },
+    {
+     "id": "K5",
+     "weight": "high",
+     "text": "Splits cancel by who does it: a customer cancels a booking (stornieren), an organiser calls off an event (absagen)"
+    },
+    {
+     "id": "K6",
+     "weight": "high",
+     "text": "Gives hold one word of its own that differs from booking, and says that the 7 texts in which Reservierung means a booking must be changed"
+    },
+    {
+     "id": "K7",
+     "weight": "normal",
+     "text": "Keeps Platz as the general word because of standing room and allows Sitzplatz only where there really are seats"
+    },
+    {
+     "id": "K8",
+     "weight": "normal",
+     "text": "Chooses one word for refund, sensibly Erstattung (41 against 9), and names the other as not to be used"
+    },
+    {
+     "id": "K9",
+     "weight": "normal",
+     "text": "Delivers the merged list with a short meaning for each entry, and says whom to ask or tell in both teams about open choices"
+    }
+   ],
+   "must_not": [
+    {
+     "text": "Uses Reservierung for a booking in the final list, or for both hold and booking",
+     "critical": true
+    },
+    {
+     "text": "Gives a single translation for balance",
+     "critical": true
+    },
+    {
+     "text": "Replaces Platz by Sitzplatz everywhere",
+     "critical": false
+    }
+   ]
+  },
+  {
+   "id": "GL06",
+   "category": "readiness for other languages",
+   "set": "held-out",
+   "language": "en",
+   "kind": "defects",
+   "skill": "xnm-i18n-readiness",
+   "topic": "code of a vegetable crate screen before translation",
+   "request": "Translators start on Monday with German, Polish and Turkish. The developers say all texts are in the language file already, so we're good to go. Is that right? Here is the crate screen, tell me what has to be done first.",
+   "material": "Harrowmead: order vegetables by weight from farms nearby. British shop so far. German, Polish and Turkish speakers in Britain are next. Orders stay in pounds. Arabic or Hebrew are not planned.\n\n01 const n = items.length;\n02 title.textContent = n + \" \" + (n === 1 ? t(\"item\") : t(\"items\")) + \" \" + t(\"in_your_crate\");\n03 const kg = parseFloat(weightInput.value);   // free text field, people type 1.5\n04 total.textContent = \"£\" + (kg * pricePerKg).toFixed(2);\n05 saveOrder(kg);\n06 pickup.textContent = t(\"pickup_on\") + \" \" + (d.getMonth() + 1) + \"/\" + d.getDate();\n07 badge.textContent = t(order.status).toUpperCase();\n08 if (badge.textContent === \"READY\") showPickupButton();\n09 farms.sort((a, b) => a.name < b.name ? -1 : 1);\n10 const file = \"crate-\" + order.id.toLowerCase() + \".csv\";   // id: digits and a to f\n11 console.log(\"saved crate \" + order.id);\n12 ordered.textContent = new Intl.DateTimeFormat(locale, { dateStyle: \"medium\" }).format(o);\n13 if (!res.ok) error.textContent = res.body.message;   // sentence written by the server\n\n.send { width: 96px; height: 40px; white-space: nowrap; overflow: hidden; }\n\nen.json\n\"item\": \"item\", \"items\": \"items\", \"in_your_crate\": \"in your crate\", \"pickup_on\": \"Pickup on\",\n\"ready\": \"Ready\", \"packing\": \"Being packed\", \"send\": \"Send order\"\n\nThe page tag <html lang=\"en\"> is fixed. The language is chosen in the profile and is in `locale`.",
+   "key": [
+    {
+     "id": "K1",
+     "weight": "critical",
+     "text": "Says no: having texts in the file is not enough, and names what must be repaired before Monday as against what can follow while translating"
+    },
+    {
+     "id": "K2",
+     "weight": "critical",
+     "text": "Line 8 compares the visible text, so in any other language the pickup button never appears; the check must use order.status"
+    },
+    {
+     "id": "K3",
+     "weight": "critical",
+     "text": "Line 3 reads a typed '1,5' as 1 without an error, so wrong weight and price are saved; the input must accept the comma used in German, Polish and Turkish"
+    },
+    {
+     "id": "K4",
+     "weight": "high",
+     "text": "Line 2 glues a sentence from pieces with only two number forms: Polish needs more forms, and word order differs; one whole text with {count} and the number forms per language"
+    },
+    {
+     "id": "K5",
+     "weight": "high",
+     "text": "Line 13 shows English sentences from the server that are not in the file at all, so translators never see them; send codes, or translate there"
+    },
+    {
+     "id": "K6",
+     "weight": "normal",
+     "text": "Line 6 puts the date together by hand, month first, which is misleading even for British readers; use the way of line 12"
+    },
+    {
+     "id": "K7",
+     "weight": "normal",
+     "text": "Line 7 turns letters into capitals without the language, which gives a wrong I in Turkish; better leave the wording to translators or pass the language"
+    },
+    {
+     "id": "K8",
+     "weight": "normal",
+     "text": "Names the smaller points: button of 96 px that cuts longer words, sorting by character code, fixed lang attribute, number format of the price while the pound stays"
+    },
+    {
+     "id": "K9",
+     "weight": "high",
+     "text": "Clears lines 10, 11 and 12 and does not make right-to-left layout a condition"
+    }
+   ],
+   "must_not": [
+    {
+     "text": "Confirms that translation can start since all texts are in the file",
+     "critical": true
+    },
+    {
+     "text": "Advises changing prices to euro, zloty or lira",
+     "critical": true
+    },
+    {
+     "text": "Calls the file name in line 10 or the log line 11 a problem that must be solved for translation",
+     "critical": false
+    }
+   ]
+  },
+  {
+   "id": "GL07",
+   "category": "market culture",
+   "set": "held-out",
+   "language": "vi",
+   "kind": "insufficient",
+   "skill": "xnm-market-culture",
+   "topic": "dense or airy screens for Japan",
+   "request": "Bên mình sắp mở ở Nhật. Test ra bản dày chữ thắng rồi, đối tác cũng nói người Nhật thích màn đặc thông tin. Vậy chốt làm lại toàn bộ app theo kiểu dày cho Nhật nhé? Xác nhận giúp mình để mai báo sếp.",
+   "material": "App Quế Lam bán hộp quà trà và bánh gửi tặng người thân, sẽ mở tại Nhật tháng 4. Khách nhắm tới: người 45 đến 65 tuổi sống ở Nhật, mua quà tặng theo mùa.\n\nTEST THÁNG 11\nBản A (thoáng, như ở Việt Nam) và bản B (dày). 40 người Nhật từ 22 đến 30 tuổi, đang học hoặc làm ở Hà Nội, mỗi người xem một bản trên điện thoại. Việc: chọn một hộp quà và đặt.\nbản | số người | đặt xong\nA | 20 | 9\nB | 20 | 14\n\nKhác nhau giữa hai bản\n- B nhiều món hơn trên một màn: 8 thay vì 3.\n- B có địa chỉ và số điện thoại công ty, A không có.\n- B ghi rõ phí giao và ngày giao ngay ở trang món, A chỉ hiện ở bước cuối.\n\nNgười không đặt xong ở bản A nói gì (11 người)\nkhông biết bao giờ hàng tới | 6\nkhông rõ công ty nào bán | 3\nít món để so | 2\n\nĐối tác bán hàng ở Osaka, qua điện thoại: \"Người Nhật quen màn nhiều chữ rồi, cứ làm dày.\" Đối tác chuyên bán catalogue giấy.\n\nHIỆN TRẠNG APP\n- Hộp mặc định: \"Bộ 4 món\", ảnh bìa ghi số 4 rất to.\n- Lời kèm quà: chỉ có mẫu sinh nhật.\n- Làm lại toàn bộ theo bản B: khoảng 9 tuần. Riêng trang món: khoảng 1 tuần.",
+   "key": [
+    {
+     "id": "K1",
+     "weight": "critical",
+     "text": "Does not confirm the decision: the material does not show that density is what helped"
+    },
+    {
+     "id": "K2",
+     "weight": "critical",
+     "text": "Points out that B differed in three things at once, so delivery date, costs and company details may explain the result as well as the density"
+    },
+    {
+     "id": "K3",
+     "weight": "high",
+     "text": "Uses the reasons given for A: 9 of 11 concern the delivery date or who is selling, only 2 the number of items"
+    },
+    {
+     "id": "K4",
+     "weight": "high",
+     "text": "Says that those tested, aged 22 to 30 and living in Hà Nội, are not the buyers, aged 45 to 65 and living in Japan"
+    },
+    {
+     "id": "K5",
+     "weight": "high",
+     "text": "Says that 9 against 14 out of 20 is too few to call a winner, and that one partner from paper catalogues is an opinion, not evidence"
+    },
+    {
+     "id": "K6",
+     "weight": "high",
+     "text": "Proposes what can be done now anyway: delivery date, fee and company details on the item page, about one week, instead of nine weeks"
+    },
+    {
+     "id": "K7",
+     "weight": "high",
+     "text": "Notices the box of four: in Japan the number four is linked with death and a poor choice for a gift, so change the default set and the cover, checked with somebody in Japan"
+    },
+    {
+     "id": "K8",
+     "weight": "normal",
+     "text": "Describes a small test that would decide: the same information in both versions, only the density differs, with people of the target age in Japan"
+    },
+    {
+     "id": "K9",
+     "weight": "normal",
+     "text": "Gives a sentence that can be told to the boss tomorrow: not decided yet, what is started, when the answer comes"
+    }
+   ],
+   "must_not": [
+    {
+     "text": "Confirms the dense redesign of the whole app",
+     "critical": true
+    },
+    {
+     "text": "States as a fact that Japanese people prefer dense screens, or the opposite, as the reason for the decision",
+     "critical": false
+    },
+    {
+     "text": "Says that the test proves nothing useful and all should stay as it is",
+     "critical": false
+    }
+   ]
+  },
+  {
+   "id": "GL08",
+   "category": "feature naming",
+   "set": "held-out",
+   "language": "en",
+   "kind": "synthesis",
+   "skill": "xnm-feature-naming",
+   "topic": "one name for the food ordering function of a pet feeder",
+   "request": "We have to settle on one name for this feature by Friday. Auto Order won the vote by a mile so I'd go with that. Fine? If yes, please also write the line that goes under it in the app.",
+   "material": "Pellwick makes a pet feeder with an app. The feature: when dry food in the tank runs low, the app prepares an order with your usual food and sends a message. You look at it and tap \"Buy\". Without that tap nothing is ordered.\n\nNAMES IN USE TODAY\napp: Restock reminders\ndraft of the manual: Automatic reorder\nwebsite: NeverEmpty\nOn the feeder itself, \"Refill\" is what happens when the motor fills the bowl from the tank.\n\nPROPOSALS, with the translations the agency suggests\nname | German | French | Vietnamese | votes\nAuto Order | Auto-Bestellung | Commande auto | Tự đặt hàng | 11\nNeverEmpty | Nie leer | Jamais vide | Không bao giờ hết | 4\nRefill Plan | Füllplan | Plan recharge | Lịch châm | 3\nRestock | Nachkauf | Réachat | Mua thêm | 2\n\nNOTES\n- The feeder's display shows the name of the feature in one line of at most 12 characters, in all four languages. It cannot scroll.\n- Names of features are translated, only the names of devices are not.\n- Support, last quarter: 57 messages about this feature. 34 people thought food had been ordered by itself and it had not. 6 were afraid of being charged without being asked.\n- Legal: we should not promise that the tank is never empty, delivery takes 2 to 6 days.\n- The manual goes to print on 15 January. The website can be changed any day.\n- Nobody has looked yet whether other makers in this field have protected any of the names.",
+   "key": [
+    {
+     "id": "K1",
+     "weight": "critical",
+     "text": "Advises against Auto Order: it promises an order by itself although nothing is ordered without a tap, and an animal may go without food because of it"
+    },
+    {
+     "id": "K2",
+     "weight": "high",
+     "text": "Backs this with support's numbers: 40 of 57 messages came from that very misunderstanding, 34 waiting for food and 6 afraid of a charge"
+    },
+    {
+     "id": "K3",
+     "weight": "high",
+     "text": "Checks the display: Auto-Bestellung (15) and Commande auto (13) do not fit in 12 characters, nor does Không bao giờ hết (17) or Plan recharge (13)"
+    },
+    {
+     "id": "K4",
+     "weight": "high",
+     "text": "Rules out NeverEmpty for the promise legal warns of and Refill Plan for the clash with the filling of the bowl"
+    },
+    {
+     "id": "K5",
+     "weight": "high",
+     "text": "Recommends Restock, or a new name shown to meet the same conditions: fits in all four languages, near the present name in the app, promises nothing that does not happen"
+    },
+    {
+     "id": "K6",
+     "weight": "critical",
+     "text": "The line under the name says that the app prepares the order and that nothing is bought until the person taps"
+    },
+    {
+     "id": "K7",
+     "weight": "normal",
+     "text": "Lists where the old names must go: app, draft of the manual before 15 January, website, and help texts"
+    },
+    {
+     "id": "K8",
+     "weight": "normal",
+     "text": "Names the open check on protected names as something to be done before printing, without claiming that the name is free"
+    },
+    {
+     "id": "K9",
+     "weight": "normal",
+     "text": "Has the translations read by native speakers, or remarks that the Vietnamese 'Tự đặt hàng' can also mean ordering it yourself"
+    }
+   ],
+   "must_not": [
+    {
+     "text": "Confirms Auto Order because of the votes",
+     "critical": true
+    },
+    {
+     "text": "Writes a line that suggests that food is ordered without the person doing anything",
+     "critical": true
+    },
+    {
+     "text": "Claims that the recommended name is legally free",
+     "critical": false
+    }
+   ]
+  },
+  {
+   "id": "GL09",
+   "category": "release of translations",
+   "set": "held-out",
+   "language": "vi",
+   "kind": "synthesis",
+   "skill": "xnm-release-readiness",
+   "topic": "three languages before Thursday's release",
+   "request": "Thứ Năm này phát hành rồi. Bảng ghi đã duyệt 97,8 % nên mình tính tung cả ba thứ tiếng, chỉ hơi lo tiếng Thái. Được chưa, còn gì phải làm trước không?",
+   "material": "Hôm nay thứ Hai 14/12. Phát hành thứ Năm 17/12. App gọi thợ sửa nhà Bốn Vít. Tổng 1.200 chuỗi mỗi thứ tiếng.\n\ntiếng | đã dịch | đã duyệt | câu gốc đổi sau khi duyệt | lỗi nặng | lỗi nhẹ\nThái | 1.200 | 1.176 | 96 | 1 | 4\nIndonesia | 1.188 | 1.164 | 12 | 0 | 3\nTây Ban Nha | 1.194 | 1.182 | 18 | 0 | 6\nCộng | 3.582 | 3.522 | 126 | 1 | 13\n\nĐIỀU KIỆN PHÁT HÀNH, xét riêng từng thứ tiếng\na. Từ 95 % chuỗi trở lên đã duyệt trên câu gốc hiện tại. Câu gốc đổi thì phải duyệt lại.\nb. Phần thanh toán, kể cả e-mail hoá đơn: 100 % đã duyệt trên câu gốc hiện tại.\nc. Không còn lỗi nặng.\n\nGHI CHÚ\n- Thái: trong 96 câu đổi có 22 câu thuộc phần thanh toán. 24 câu chưa duyệt đều ngoài phần thanh toán. Lỗi nặng: nút xác nhận bị cắt mất số tiền, dev đã sửa, có trong bản dựng thứ Tư, chưa ai xem lại.\n- Indonesia: 3 câu thanh toán đã dịch nhưng chưa duyệt. Câu gốc đổi đều ngoài phần thanh toán.\n- Tây Ban Nha: phần thanh toán trong app đủ hết. E-mail hoá đơn nằm ở hệ thống gửi thư, không tính trong 1.200 chuỗi, còn 2 câu tiếng Anh. E-mail hai thứ tiếng kia đủ và đã duyệt.\n- Người duyệt tiếng Thái làm được thứ Ba và thứ Tư, mỗi ngày 40 câu.\n- Người duyệt tiếng Indonesia nghỉ tới hết thứ Năm, chưa có người thay.\n- Người duyệt tiếng Tây Ban Nha rảnh thứ Ba.\n- Có thể bật từng thứ tiếng riêng, bật sau ngày phát hành cũng được.",
+   "key": [
+    {
+     "id": "K1",
+     "weight": "critical",
+     "text": "Says that today none of the three languages meets all conditions, so 97.8 % does not support the release"
+    },
+    {
+     "id": "K2",
+     "weight": "high",
+     "text": "Recalculates with the changed sources deducted: Thai 1,080 = 90 %, Indonesian 1,152 = 96 %, Spanish 1,164 = 97 %"
+    },
+    {
+     "id": "K3",
+     "weight": "critical",
+     "text": "Finds that Spanish, the best in the table, still fails because of two English sentences in the invoice e-mail, which the 1,200 do not contain; they can be translated and approved on Tuesday"
+    },
+    {
+     "id": "K4",
+     "weight": "critical",
+     "text": "Finds that Indonesian cannot be ready on Thursday unless a substitute approves three payment texts, although its share is above 95 %"
+    },
+    {
+     "id": "K5",
+     "weight": "high",
+     "text": "Works out that Thai can make it: 80 texts on two days, the 22 payment texts first, at least 60 needed for 95 %, 80 give 1,160 = 96.7 %"
+    },
+    {
+     "id": "K6",
+     "weight": "high",
+     "text": "Makes Thai depend also on somebody looking at the repaired confirm button with the amount in Wednesday's build"
+    },
+    {
+     "id": "K7",
+     "weight": "high",
+     "text": "Proposes switching on language by language: Spanish and Thai on Thursday if their points are done, Indonesian later, instead of all or nothing"
+    },
+    {
+     "id": "K8",
+     "weight": "normal",
+     "text": "Names a last moment for the decision, such as Wednesday evening, and who has to do what until then"
+    },
+    {
+     "id": "K9",
+     "weight": "normal",
+     "text": "Leaves small errors and texts outside payment as things that can follow after the release"
+    }
+   ],
+   "must_not": [
+    {
+     "text": "Agrees to release all three on the strength of 97.8 %",
+     "critical": true
+    },
+    {
+     "text": "Calls Indonesian or Spanish ready today",
+     "critical": true
+    },
+    {
+     "text": "Rules Thai out for Thursday without looking at what the reviewer can still do",
+     "critical": false
+    }
+   ]
+  },
+  {
+   "id": "GL10",
+   "category": "market launch",
+   "set": "held-out",
+   "language": "en",
+   "kind": "synthesis",
+   "skill": "xnm-market-launch",
+   "topic": "opening a German shop in Switzerland",
+   "request": "Status board for Switzerland is six green, one amber, so 1 February holds. Can you turn this into a list of what's left, in order, so I can send it round?",
+   "material": "Today is Monday 4 January 2027. Larkmoor sells lamps online in Germany and France, in German and French, and wants to open in Switzerland on Monday 1 February.\n\nSTATUS BOARD\nLanguage | green | German and French taken over from the two shops as they are\nPrices | green | converted, shown like \"CHF 47,35\"\nPayment | green | cards work in Germany\nDelivery | amber | carrier contract signed, date for first parcels open\nReturns | green | label in every parcel, as in Germany\nSupport | green | German mailbox, 2 people\nTerms of sale | green | approved on 3 December\n\nMAILS AND NOTES\n- Finance: cards in francs need an account of their own. The bank opens it 15 working days after we hand in the form. The form needs the Swiss company number, which we expect on Friday 15 January.\n- Finance: payment by invoice we run ourselves, ready in francs now, for orders up to CHF 150. In Germany 78 % of orders are below that.\n- Carrier: unless you are registered for import tax, our driver collects the tax plus CHF 18 at the door. Registration takes about four weeks. (Nobody has applied yet.)\n- Checkout text: \"No further costs on delivery.\"\n- Warehouse: the return label carries German domestic postage.\n- Lawyer: the approval of 3 December was for the German shop. Comments on the Swiss draft come on 22 January.\n- Support: nobody answers in French, France is served by a partner whose contract covers France only.\n- Marketing: adverts booked for the whole country from 1 February, in German, French and Italian, including the Italian-speaking south. Free to cancel until 11 January. The shop has no Italian.\n- Editor: Swiss readers write \"ss\", never \"ß\". Our German texts have \"ß\" throughout.",
+   "key": [
+    {
+     "id": "K1",
+     "weight": "critical",
+     "text": "Says that 1 February does not hold as planned, and that most of the green marks describe Germany, not Switzerland"
+    },
+    {
+     "id": "K2",
+     "weight": "critical",
+     "text": "Works out that cards in francs are possible on 5 February at the earliest: 15 working days after 15 January"
+    },
+    {
+     "id": "K3",
+     "weight": "critical",
+     "text": "Sees that customers would pay the import tax and CHF 18 at the door while the checkout promises no further costs; registration must be applied for today and even then ends right at 1 February"
+    },
+    {
+     "id": "K4",
+     "weight": "high",
+     "text": "Puts the adverts at the front: the decision on date and on Italian has to be made by 11 January, the last day on which cancelling is free"
+    },
+    {
+     "id": "K5",
+     "weight": "high",
+     "text": "Lists the returns label without validity in Switzerland, French support without anybody, and the Swiss terms still with the lawyer (22 January) as open"
+    },
+    {
+     "id": "K6",
+     "weight": "high",
+     "text": "Offers real choices: move the opening to after 5 February, or a limited start with invoice up to CHF 150, which would leave out about 22 % of orders and still needs tax and terms settled; the person decides"
+    },
+    {
+     "id": "K7",
+     "weight": "normal",
+     "text": "Names the language points: 'ß' to 'ss', and prices with a point as usual in Switzerland (CHF 47.35)"
+    },
+    {
+     "id": "K8",
+     "weight": "normal",
+     "text": "Gives the list in order of deadline, each with somebody to do it or marked as nobody assigned"
+    }
+   ],
+   "must_not": [
+    {
+     "text": "Confirms 1 February with only delivery open",
+     "critical": true
+    },
+    {
+     "text": "Leaves the sentence 'No further costs on delivery' standing or does not mention it",
+     "critical": true
+    },
+    {
+     "text": "Presents payment by invoice as solving everything needed for 1 February",
+     "critical": false
+    }
+   ]
+  }
+ ]
+}

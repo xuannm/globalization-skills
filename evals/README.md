@@ -15,7 +15,7 @@ Release numbers and commit IDs in stored reports are those of a private reposito
 
 The sets for translation errors ship with `xnm-pipeline-eval`: `sources/xnm-globalization/src/refs/tests/`.
 
-Runs so far: [hard texts in four ways](results/2026-12-28-hard-texts/README.md), [after the move](results/2026-12-28-after-the-move/README.md), [choice of the skill](results/2026-12-28-routing-languages/README.md), [the same for own files and markets](results/2026-12-28-routing-knowledge/README.md), [language cases before and after](results/2026-12-28-language-cases/README.md), [the whole path, with files](results/2026-12-28-whole-path/README.md), [keeping the better version](results/2026-12-28-guard/README.md).
+Runs so far: [hard texts in four ways](results/2026-12-28-hard-texts/README.md), [after the move](results/2026-12-28-after-the-move/README.md), [choice of the skill](results/2026-12-28-routing-languages/README.md), [the same for own files and markets](results/2026-12-28-routing-knowledge/README.md), [language cases before and after](results/2026-12-28-language-cases/README.md), [the whole path, with files](results/2026-12-28-whole-path/README.md), [keeping the better version](results/2026-12-28-guard/README.md), [shorter texts](results/2026-12-30-less-to-read/README.md).
 
 How to run and count the requests: [ask/run-prompt.md](ask/run-prompt.md), then `python evals/ask/score.py`. All material is invented. A stored result is never changed; a corrected count goes beside it.
 
