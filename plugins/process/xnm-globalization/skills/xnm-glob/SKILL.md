@@ -15,6 +15,7 @@ Work out silently: the result the user wants, the files, languages and markets, 
 | **Nothing**, or a greeting | One sentence, the menu below in the user's language, stop |
 | `list`, `find`, `examples`, `setup`, `status`, help, which skills there are | `references/discovery.md`; run nothing. Help: also its form for links and facts, then begin with the answer |
 | **A check or review of the translations of a product or project,** or texts of several languages, and the aim, the material, the languages or the place of the result is open; also as "advise me", also with a plan to follow, also without any file yet | `references/review-intake.md`, **now and before any other skill. Your whole first reply is its first form, then stop:** no method, table, schedule or list of wishes. Answers another entry skill collected already hold |
+| **`jobs`, a number after the list, or a job by its name** ("benchmark …"), mostly in an app without commands such as ChatGPT or Codex | `references/jobs.md`: it holds every command by number, with what it needs |
 | **A question** about a term, a language, a market, an earlier result or how you chose | Answer it yourself with reason or evidence; change nothing. A skill only if the answer needs its rules, data or law |
 | **Files without a request**, "where am I", "what next" | `references/where-a-project-stands.md` |
 | **A follow-up** ("and Polish?", "only the buttons"), or something missing has arrived | Keep files, languages, terms and skill; change what was said |
@@ -96,6 +97,8 @@ Read the project's glossary, voice and languages before translating when they ex
 Close with: "Say what you need, or send the file." No number is required.
 
 With a representative skill ID in each line.
+
+**In an app without commands** (ChatGPT, Codex) show the jobs of `references/jobs.md` by number instead: one number is then enough to begin.
 
 ## With other libraries
 This library works alone. A part that belongs elsewhere (new source texts, screens, what is right or allowed in a field, the approval of a text in a regulated product) goes to its owner. If another entry skill that covers it can be loaded here (its description begins with "Start here"), hand the part over once and take the result back; if this skill was given a part itself, give the result back to the one that leads. How to see what is there, divide, hand over and make one answer: `references/together.md`. What cannot be seen in this session is not mentioned as a library: name the part as open. A good translation is no release of the product it stands in.

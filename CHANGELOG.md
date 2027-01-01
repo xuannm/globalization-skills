@@ -10,6 +10,8 @@ Two commands instead of seven, and one way to open a market.
 - **New command `xnm-open-new-market`** takes the place of `xnm-prepare-screens`, `xnm-compare-markets` and `xnm-before-launch`.
 - **`xnm-translate` also checks translations** and takes the place of `xnm-check-translations`.
 - **Removed commands, use `xnm-glob`:** `xnm-set-up-terms` and the old name `xnm-loc`. Their skills are all there.
+- **A command asks for what is missing:** each names what it needs; what was not typed comes as one form, one field each, also when nothing was typed. Each field has suggestions to click and "You choose"; apps without boxes get the same as 1A, 2C.
+- **In ChatGPT and Codex the same jobs by number:** the entry alone shows the list, a number or a name begins one (`jobs.md`, generated from the commands).
 - **`help` after any command** says what it gives, with an example, and opens a form for the links and facts it needs.
 - **Documents in English:** files and documents are written in English, also when the talk is in another language, unless the project is set up in another language or the user names one. The reply stays in the user's language.
 - **One look for every deck** a result is drawn as: cover, faces, colours, tables and foot, with the sizes for reading and for a room

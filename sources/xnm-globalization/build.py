@@ -13,6 +13,7 @@ import json, pathlib, re, shutil, sys, zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT / "src"
+HERE_GUIDE = pathlib.Path(__file__).resolve().parents[2] / "docs" / "quick-guide.md"
 NAME = "xnm-globalization"
 DIST = ROOT.parent.parent / "plugins" / "process" / NAME
 VERSION = (ROOT.parent.parent / "VERSION").read_text(encoding="utf-8").strip()
@@ -181,6 +182,28 @@ FORMS = {"xnm-market-profile": "analysis", "xnm-market-culture": "analysis", "xn
          "xnm-competitor-benchmark": "benchmark", "xnm-global-ui": "review", "xnm-pipeline-eval": "analysis", "xnm-translation-qa": "", "xnm-consistency-checker": "", "xnm-visual-qa": "", "xnm-translation-check": ""}
 
 
+def jobs_page(commands, guide, entry, credit):
+    """The commands as one page of the entry skill. ChatGPT and Codex get no commands, so the entry does the same jobs there by number or by name.
+    Order: as the commands stand in docs/quick-guide.md, then by name."""
+    said = guide.read_text(encoding="utf-8") if guide.exists() else ""
+    place = lambda f: (said.find(":%s`" % f.stem) if ":%s`" % f.stem in said else len(said), f.name)
+    rows, parts = [], []
+    for n, f in enumerate(sorted(commands.glob("*.md"), key=place), 1):
+        head, body = f.read_text(encoding="utf-8").split("---\n", 2)[1:]
+        what = re.search(r'(?m)^description: "(.*)"$', head).group(1)
+        name = f.stem[4:].replace("-", " ")
+        needs = re.search(r"(?m)^Needs: (.*?)\. A part missing", body)
+        rows.append("| %d | %s | %s | %s |" % (n, name, what, needs.group(1) if needs else ""))
+        keep = [x for x in body.strip().split("\n\n") if not x.startswith(("Material: $ARGUMENTS", "Needs: ", "Reply in the user's language"))]
+        parts.append("## %d %s\n%s" % (n, name.capitalize(), "\n\n".join(keep)))
+    return ("# The jobs by number\n\nGenerated from the commands of the plugin. Read this in an app without commands (ChatGPT, Codex), or when somebody asks for the jobs, sends a "
+            "number after the list, or begins with the name of a job.\n\n**Contents:** the list · a number or a name · table of the jobs · one part for each job.\n\n**The list:** number, job and what it gives, in the user's language, in the order below, a line each; leave out the "
+            "column Needs. Close with: \"Send a number. Add your link or file if you have it.\" No list when the message already says what is wanted.\n\n**A number or a name:** read its part "
+            "below and do it. What it needs and is not there is asked once, as \"Help with a form\" in `references/discovery.md` says: numbered, with suggestions as A, B, C, so that `1A 2C` is a "
+            "full answer. Then begin. The next step at the end of a result is offered as 1, 2 or 3 too.\n\n| Number | Job | Gives | Needs |\n|---|---|---|---|\n" + "\n".join(rows)
+            + "\n\n" + "\n\n".join(parts) + "\n\n---\n\n" + credit + "\n")
+
+
 def form(name):
     """Which form the result of a skill has; a state of a release has both."""
     if name not in FORMS:
@@ -232,11 +255,12 @@ def build():
             ref = ref.rstrip(".")
             if "<" in ref:
                 continue
-            if not (out / ref).exists():
+            if not (out / ref).exists() and ref != "references/jobs.md":
                 problems.append("%s: mentions %s but it is not bundled" % (name, ref))
     # a command: a short way in, naming skills of this plugin only
     if (SRC / "commands").exists():
         shutil.copytree(SRC / "commands", DIST / "commands")
+        (DIST / "skills" / "xnm-glob" / "references" / "jobs.md").write_text(jobs_page(DIST / "commands", HERE_GUIDE, "xnm-glob", CREDIT), encoding="utf-8")
     # standalone skills: copied as they are, without the shared contract
     extra_skills = sorted(p.name for p in (SRC / "standalone").iterdir() if p.is_dir()) if (SRC / "standalone").exists() else []
     for name in extra_skills:

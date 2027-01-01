@@ -18,6 +18,7 @@ Work out silently: the result the user wants, the files, languages and markets, 
 | **Nothing**, or a greeting | One sentence, the menu below in the user's language, stop |
 | `list`, `find`, `examples`, `setup`, `status`, help, which skills there are | `references/discovery.md`; run nothing. Help: also its form for links and facts, then begin with the answer |
 | **A check or review of the translations of a product or project,** or texts of several languages, and the aim, the material, the languages or the place of the result is open; also as "advise me", also with a plan to follow, also without any file yet | `references/review-intake.md`, **now and before any other skill. Your whole first reply is its first form, then stop:** no method, table, schedule or list of wishes. Answers another entry skill collected already hold |
+| **`jobs`, a number after the list, or a job by its name** ("benchmark …"), mostly in an app without commands such as ChatGPT or Codex | `references/jobs.md`: it holds every command by number, with what it needs |
 | **A question** about a term, a language, a market, an earlier result or how you chose | Answer it yourself with reason or evidence; change nothing. A skill only if the answer needs its rules, data or law |
 | **Files without a request**, "where am I", "what next" | `references/where-a-project-stands.md` |
 | **A follow-up** ("and Polish?", "only the buttons"), or something missing has arrived | Keep files, languages, terms and skill; change what was said |
@@ -99,6 +100,8 @@ Read the project's glossary, voice and languages before translating when they ex
 Close with: "Say what you need, or send the file." No number is required.
 
 With a representative skill ID in each line.
+
+**In an app without commands** (ChatGPT, Codex) show the jobs of `references/jobs.md` by number instead: one number is then enough to begin.
 
 ## With other libraries
 This library works alone. A part that belongs elsewhere (new source texts, screens, what is right or allowed in a field, the approval of a text in a regulated product) goes to its owner. If another entry skill that covers it can be loaded here (its description begins with "Start here"), hand the part over once and take the result back; if this skill was given a part itself, give the result back to the one that leads. How to see what is there, divide, hand over and make one answer: `references/together.md`. What cannot be seen in this session is not mentioned as a library: name the part as open. A good translation is no release of the product it stands in.
@@ -318,13 +321,19 @@ Handle explicit discovery requests before normal task routing. Accept plain text
 - On ChatGPT, search for XNM using the host plugin picker if supported; on Claude, Claude Code, Codex, Cursor or other skill hosts, use their available plugin or skill picker. Plain-language requests such as "Use XNM Globalization to find skills for my task" are the portable fallback. Do not claim host-specific syntax works unless verified.
 
 ## Help with a form
-For `help` after this entry or after one of its commands:
-1. Two or three lines in the user's language: what it gives, when to take it, one example to send. For the entry: the short menu.
-2. **In the same reply a form,** with `AskUserQuestion`, so that the user can begin at once. One field for each thing the command needs, at most four, the one it cannot do without first: a text field for a link (the design file, a document, a page) or for the task in a sentence; choices to click for what has a few answers, such as which kind of review, which markets, how deep. Each field says what goes in and that it may stay empty. Links go into the field; files are attached in the chat: say so once.
-3. Only ask what this command needs; what the conversation already holds is not asked again.
-4. The answer comes back: begin the command with it, without a second form for the same things. Closed or left empty: stop there, run nothing.
+For `help` after this entry or one of its commands, and whenever a command is called with a part of its "Needs" missing:
+1. Only for `help`: two or three lines in the user's language: what it gives, when to take it, one example to send. For the entry: the short menu.
+2. **A form with one field for each part under "Needs" that is missing,** with `AskUserQuestion`, in the first reply, all in one round, named as they stand there. What the request, its files or the conversation already hold is not asked again: two of three given, one field. A text field for a link (the design file, a document, a page) or a sentence; choices to click for what has a few answers. Each field says what goes in; the one the command cannot do without is marked, the others may stay empty. Links go into the field; files are attached in the chat: say so once.
+3. **Nothing typed after the command:** the same form at once, without the lines of point 1. Nothing missing: no form, begin. A command with a form of its own, such as a review, puts these fields into that form instead of showing two. "You choose" or "no questions": begin, and say what was assumed.
+4. The answer comes back: begin the command with it, without a second form for the same things. Closed, or the marked field left empty: say in a line what is missing, and stop.
 
-Only boxes to click, no text field: offer "I paste the link" and "I attach files" as choices, so that the link goes into the free answer. No form at all: a short list to copy and fill in.
+**For those who do not like to type,** every field can be answered with a click:
+- Two or three suggestions of your own in each field, the likeliest first and marked, with half a line why. Take them from this conversation, the files and links in it, the project, the card of a topic, the present month; otherwise from what is usual for such a product. A suggestion is a guess and looks like one: no invented link, name, date or number.
+- For a link or a file: one that was already seen here, "I attach it in the chat", or "begin without it", with what the result then cannot say.
+- The last choice is "You choose": take the first suggestion, say it in the answer, go on. Free typing stays possible in each field.
+- All clicked and nothing typed must be enough to begin, except where only the user has the material.
+
+**Where the app shows no boxes** (ChatGPT, Codex and others), the same in text: each part numbered, its suggestions as A, B, C, the likeliest first, and "answer like 1A 2C, or write". Where commands do not exist, a job named in plain words is treated as its command would be: what it needs is asked in this way.
 
 ---
 
@@ -601,6 +610,43 @@ Only when the user explicitly asks. Still create candidates, run the script and 
 
 ## State lives in files, not in memory
 `progress.csv` and the `translations.csv` files are the source of truth about progress. If unsure which step you are at, call the xnm-glob skill and attach the files you have. When asked about progress or asked to continue, read these files. Never rely on chat history to say which batch is done.
+
+---
+
+## File: `references/jobs.md`
+
+# The jobs by number
+
+Generated from the commands of the plugin. Read this in an app without commands (ChatGPT, Codex), or when somebody asks for the jobs, sends a number after the list, or begins with the name of a job.
+
+**Contents:** the list · a number or a name · table of the jobs · one part for each job.
+
+**The list:** number, job and what it gives, in the user's language, in the order below, a line each; leave out the column Needs. Close with: "Send a number. Add your link or file if you have it." No list when the message already says what is wanted.
+
+**A number or a name:** read its part below and do it. What it needs and is not there is asked once, as "Help with a form" in `references/discovery.md` says: numbered, with suggestions as A, B, C, so that `1A 2C` is a full answer. Then begin. The next step at the end of a result is offered as 1, 2 or 3 too.
+
+| Number | Job | Gives | Needs |
+|---|---|---|---|
+| 1 | translate | Translate texts, or check a translation against its source and the design. | texts or file · languages · design link |
+| 2 | open new market | Open a new market: what differs, what of the design has to change, and what is left. | market · product or design link · texts |
+
+## 1 Translate
+Translate: a few texts `xnm-translation`; a file, several languages or texts with consequences first `xnm-localization-project`, then `xnm-translation` and `xnm-translation-qa`. Check what is there: `xnm-translation-check` against the design, `xnm-translation-qa` for the meaning. Glossary and voice: `xnm-project-knowledge`.
+
+1. Keep IDs, variables, order and approved translations.
+2. Return the texts, or one row for each fault: text, problem, evidence, proposal. What does not fit its place gets a shorter wording first.
+3. Say which checks ran, which did not, and what a native speaker has to confirm.
+
+Close with one next step, as a sentence the user can send back, for example "Check these translations against the design."
+
+## 2 Open new market
+Use the skill `xnm-market-launch`, page `references/market-entry.md`.
+
+1. Say where this market stands and begin with the first step that is missing: differences, rules, design, trial before translation, translation, real texts in the screens, documents, go or not.
+2. Return what of the design has to change, with place and reason, apart from what only a person of that market can confirm.
+3. Only a comparison, a check of screens or the open points are wanted: give that and no more.
+
+Close with one next step, as a sentence the user can send back, for example "Try our screens with long texts and right to left."
 
 ---
 
