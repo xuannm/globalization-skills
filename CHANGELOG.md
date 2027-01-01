@@ -2,7 +2,9 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
-## Not released
+## 1.8.0 (2027-01-01)
+
+Faults that passed until now are found: messages with plural or choice are compared branch by branch, keys in the code are held against the file, and two forms of a file are compared. Terms bind only where they fit. Same skills, same names.
 
 - **The question about depth is asked by every skill.** Since 1.6.0 only the entry skill asked; the other 22 still chose by themselves when they were called directly. Up to 20 harmless texts and single questions start at once, as before.
 - **Slogans and campaign lines** are held against every place they will stand in, against the line beside them, and against what stays in the other language there.
