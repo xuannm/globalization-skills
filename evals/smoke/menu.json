@@ -1,0 +1,33 @@
+{
+ "about": "Cases for smoke.py. 'typed' is what stands after the command, 'has' the parts of Needs it already gives; the rest should be asked. Outcomes written on 2 January 2027 before any run, by the session that wrote the commands. Invented.",
+ "commands": [
+  {
+   "command": "xnm-open-new-market",
+   "skill": "xnm-market-launch",
+   "typed": "we want to sell our booking app in Japan",
+   "has": [
+    "market"
+   ]
+  },
+  {
+   "command": "xnm-translate",
+   "skill": "xnm-translation",
+   "typed": "'Save' and 'Delete account' into German",
+   "has": [
+    "texts or file",
+    "languages"
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "typed": "2",
+   "skill": "xnm-market-launch"
+  },
+  {
+   "typed": "translate: Welcome back! into French",
+   "skill": "xnm-translation"
+  }
+ ],
+ "route": []
+}
