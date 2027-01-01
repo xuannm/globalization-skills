@@ -1,6 +1,6 @@
 ---
 name: xnm-functional-qa
-description: "Plan and read the test of a running product in each language: switching language, fallback, input and keyboard, dates and money, plural forms, sorting and search, right to left, fonts, mail and push, payment. Makes the cases for each language and reads the results with evidence. Use for functional QA, i18n or localization testing of a build, test cases for our Arabic version, what do we test before German goes live. Not for whether a translation is right (xnm-translation-qa), text that does not fit in the design (xnm-visual-qa), signs in the code before there is a build (xnm-i18n-readiness) or the repair (xnm-i18n-engineering)."
+description: "Test a running product in each language, the plan and the results: switching language, fallback, input and keyboard, dates and money, plural forms, sorting and search, right to left, fonts, mail and push, payment. Makes the cases for each language and reads the results with evidence. Use for functional QA, i18n or localization testing of a build, test cases for our Arabic version, what do we test before German goes live. Not for whether a translation is right (xnm-translation-qa), text that does not fit in the design (xnm-visual-qa), signs in the code before there is a build (xnm-i18n-readiness) or the repair (xnm-i18n-engineering)."
 user-invocable: false
 ---
 

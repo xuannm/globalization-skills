@@ -9,6 +9,7 @@ Look up the line you need.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: column names of every table. Search it for the table in hand; do not read it whole.
 - `references/cases.md`: several goals, a request with two readings, something missing, the usual next step.
+- `references/review-intake.md`: what is asked, in forms, before the translations of a product or project are checked, and which skills look.
 - `references/depth.md`: the depth picker: when it is shown, its three levels, which one is advised.
 - `references/discovery.md`: how a list, a search, examples, setup and status are answered.
 - `references/guiding.md`: leading somebody who brings only an intention: easy questions, the way, each step, one table at the end. Read before the first questions of a larger job.
