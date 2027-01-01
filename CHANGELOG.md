@@ -11,6 +11,8 @@ Two commands instead of seven, and one way to open a market.
 - **`xnm-translate` also checks translations** and takes the place of `xnm-check-translations`.
 - **Removed commands, use `xnm-glob`:** `xnm-set-up-terms` and the old name `xnm-loc`. Their skills are all there.
 - **`help` after any command** says what it gives, with an example, and opens a form for the links and facts it needs.
+- **Documents in English:** files and documents are written in English, also when the talk is in another language, unless the project is set up in another language or the user names one. The reply stays in the user's language.
+- **One look for every deck** a result is drawn as: cover, faces, colours, tables and foot, with the sizes for reading and for a room
 - **Not measured:** checked for form only; no comparison with an AI model was made.
 
 ## 1.9.1 (2027-01-01)
