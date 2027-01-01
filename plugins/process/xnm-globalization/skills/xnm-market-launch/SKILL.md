@@ -48,6 +48,7 @@ First what stops a market now, and which. Then for each market: shown, open, blo
 Read a file when the step in hand needs it. If a file is missing, state the limit and do not confirm a pass. What each document and script holds: `references/files.md`. The team's own Excel, CSV or JSON is read with `scripts/project_book.py`, not by hand.
 - `references/workflow.md`: choosing a skill, the order of a translation project, the Figma and Excel handover, how to present a reply, pages of a drawn report. Read when several skills, roles or files work together, or to find the step.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
+- `references/market-entry.md`: opening a market from the first look to go or not: the steps, their skills, the order of repair, what is handed on. Read when somebody wants to be led.
 - `references/globalization-readiness.md`: languages and markets: the basis of a statement, adding a language, states of a profile, questions for a market, readiness.
 - `references/markets.json`: what a public standard says about every country, groups to start from, questions with an official source; read by `l10n_market.py`. Never edited by a project.
 - `references/store-limits.json`: how long the texts of a store listing may be, with source and day; read by `store_check.py`.

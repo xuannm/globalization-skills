@@ -28,7 +28,7 @@ NEEDS = {
     "xnm-reader-test": ["report.md", "reader-test.md", "shared-causes.md", "locales", "scripts:l10n_readers,report_site"],
     "xnm-global-ui": ["report.md", "globalization-ui.md", "market-design.md", "market-culture.md", "culture-decisions.md", "globalization.md", "markets.json", "scripts:l10n_market,project_book,l10n_culture,report_site"],
     "xnm-feature-naming": ["scripts:l10n_impact,qa_check,project_book,l10n_signs"],
-    "xnm-market-launch": ["report.md", "market-launch.md", "globalization-readiness.md", "markets.json", "store-limits.json", "scripts:l10n_market,store_check,project_book,report_site"],
+    "xnm-market-launch": ["report.md", "market-entry.md", "market-launch.md", "globalization-readiness.md", "markets.json", "store-limits.json", "scripts:l10n_market,store_check,project_book,report_site"],
     "xnm-glob": ["cases.md", "review-intake.md", "depth.md", "discovery.md", "guiding.md", "guiding-example.md", "where-a-project-stands.md", "handoff.md", "parameters.md", "together.md", "scripts:together,test_together"],
     "xnm-context-builder": ["channels.md", "rounds.md", "source-check.md", "context-sufficiency.md", "scripts:context_sufficiency,test_context_sufficiency,context_check,source_check,l10n_evidence,figma_context,figma_context.js"],
     "xnm-competitor-benchmark": ["report.md", "sources.md", "scripts:report_site"],
@@ -43,6 +43,7 @@ NEEDS = {
     "xnm-release-readiness": ["report.md", "two-tests.md", "release-decision.md", "demo.md", "reader-test.md", "quality-model.md", "quality-report.md", "quality-models.json", "globalization-readiness.md", "contracts", "parameters.md", "delivery.md", "languages.json", "scripts:release_decision,test_release_decision,l10n_readers,l10n_quality,l10n_quality_report,export_xlsx,l10n_contract,l10n_project,qa_check,l10n_locale,project_book,l10n_report,book_charts,l10n_rounds,l10n_benchmark,l10n_memory,l10n_signs,l10n_guard,l10n_files,l10n_state,l10n_batch,l10n_policy,l10n_flow,l10n_language,findings_book,report_site"],
 }
 ABOUT = {
+    "market-entry.md": "opening a market from the first look to go or not: the steps, their skills, the order of repair, what is handed on. Read when somebody wants to be led.",
     "contract.md": "the shared data contract: sources, records and IDs, batches, files, statuses, images, industry packs. Read before the first project file.",
     "workflow.md": "choosing a skill, the order of a translation project, the Figma and Excel handover, how to present a reply, pages of a drawn report. Read when several skills, roles or files work together, or to find the step.",
     "menu.md": "the list of functions with example prompts. Read when asked how to use this.",

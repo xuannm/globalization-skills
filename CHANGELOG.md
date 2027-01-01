@@ -2,6 +2,17 @@
 
 Versions have three numbers: the last for corrections, the middle when something is added, or renamed or removed with a replacement that is named here, the first when something goes without a replacement or your files can no longer be read.
 
+## Unreleased
+
+Two commands instead of seven, and one way to open a market.
+
+- **New: opening a market, the whole way** (`market-entry.md` of `xnm-market-launch`): differences, rules, what of the design changes, a trial before translation, translation, real texts in the screens, documents, go or not.
+- **New command `xnm-open-new-market`** takes the place of `xnm-prepare-screens`, `xnm-compare-markets` and `xnm-before-launch`.
+- **`xnm-translate` also checks translations** and takes the place of `xnm-check-translations`.
+- **Removed commands, use `xnm-glob`:** `xnm-set-up-terms` and the old name `xnm-loc`. Their skills are all there.
+- **`help` after any command** says what it gives, with an example, and opens a form for the links and facts it needs.
+- **Not measured:** checked for form only; no comparison with an AI model was made.
+
 ## 1.9.1 (2027-01-01)
 
 A review of translations begins with questions to click. Same skills, same names.

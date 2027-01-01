@@ -234,11 +234,10 @@ Find the line that looks like your situation. Say it in your own words, or use t
 | You have | You get | Say, for example | Command |
 | --- | --- | --- | --- |
 | Texts or a file | The same in other languages | "Translate this file into Japanese and Polish." | `xnm-translate` |
-| A finished translation | A list of what is wrong | "Is this translation right, and does it fit the design?" | `xnm-check-translations` |
-| A glossary, a style guide, or nothing yet | Terms and voice for every translation | "Put our terms into one Excel file." | `xnm-set-up-terms` |
-| Screens or code before translation | What breaks in other languages | "Does this page hold in Arabic and German?" | `xnm-prepare-screens` |
-| A list of countries | What differs, and what people expect | "What is different in Brazil and Korea?" | `xnm-compare-markets` |
-| A language or country about to go live | What is still open, and who decides | "Can Thai go out?" | `xnm-before-launch` |
+| A finished translation | A list of what is wrong | "Is this translation right, and does it fit the design?" | `xnm-translate` |
+| A new market | What has to change in the design, step by step to the launch | "We go to Saudi Arabia. What of our design has to change?" | `xnm-open-new-market` |
+| A language or country about to go live | What is still open, and who decides | "Can Thai go out?" | `xnm-open-new-market` |
+| A glossary, code, or anything else | The right start | "Put our terms into one Excel file." | `xnm-glob` |
 
 In Claude the full command is `/xnm-globalization:` and the name in the last column. In other apps say the sentence.
 

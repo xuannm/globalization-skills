@@ -31,12 +31,11 @@ Often it starts without being called. Called alone, it shows a menu and says whe
 
 | You want | You get | Name it directly |
 | --- | --- | --- |
-| Choose countries | What differs for your product, side by side, with sources | `xnm-compare-markets` |
-| Prepare design or code | What breaks in other languages, before anything is translated | `xnm-prepare-screens` |
-| Speak with one voice | A glossary and a brand voice, also from your own Excel file | `xnm-set-up-terms` |
-| Translate | Texts with the meaning settled first, each with its status and what was checked | `xnm-translate` |
-| Check translations | What is missing, wrong or too long, the worst first | `xnm-check-translations` |
-| Open a market | What is left to do, who has to do it, and the proof for what is done | `xnm-before-launch` |
+| Open a market | What differs, what of the design has to change, what breaks, what is left, step by step | `xnm-open-new-market` |
+| Translate | Texts or files in the languages you name, with the checks that ran | `xnm-translate` |
+| Check translations | What is missing, wrong or too long, the worst first | `xnm-translate` |
+| Speak with one voice | A glossary and a brand voice, also from your own Excel file | `xnm-glob` |
+| Prepare code | What blocks other languages, before anything is translated | `xnm-glob` |
 
 These six are ready-made starts. All skills stand at the end of this page.
 

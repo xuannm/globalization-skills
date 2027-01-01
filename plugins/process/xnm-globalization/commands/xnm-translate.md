@@ -1,16 +1,18 @@
 ---
-description: "Translate texts into one or more languages, with checks."
-argument-hint: "[texts or file] to=vi,fr-CA,hr project=... check=high out=android"
+description: "Translate texts, or check a translation against its source and the design."
+argument-hint: "[texts or file, languages, design link]"
 ---
 
 Material: $ARGUMENTS
 
-A few strings: use the skill `xnm-translation`; short route only if quick. A file, several languages or strings with consequences: use `xnm-localization-project` first, then `xnm-translation` and `xnm-translation-qa`.
+"help" alone: "Help with a form" in `references/discovery.md` of `xnm-glob`.
 
-1. Read the parameters: to (languages in any form, or all of the project), from, project, only, check, address, out, status; a plain sentence does as well. Ask what would change the result, one to four at a time, with choices; wait.
+Translate: a few texts `xnm-translation`; a file, several languages or texts with consequences first `xnm-localization-project`, then `xnm-translation` and `xnm-translation-qa`. Check what is there: `xnm-translation-check` against the design, `xnm-translation-qa` for the meaning. Glossary and voice: `xnm-project-knowledge`.
+
+1. Languages or file missing: ask in one form and stop.
 2. Keep IDs, variables, order and approved translations.
-3. Say which checks ran, in which session, and which did not. Never call a check independent that ran in this session.
-4. Show open decisions apart, each with the question and who can answer it.
+3. Return the texts, or one row for each fault: text, problem, evidence, proposal. What does not fit its place gets a shorter wording first.
+4. Say which checks ran, which did not, and what a native speaker has to confirm.
 
 Close with one next step, as a sentence the user can send back, for example "Check these translations against the design."
 

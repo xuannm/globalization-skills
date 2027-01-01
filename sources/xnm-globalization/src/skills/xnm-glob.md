@@ -1,6 +1,6 @@
 ---
 name: xnm-glob
-description: "Start here for globalization, localization and translation: say what you need in plain words, in any language, or call xnm-glob alone for a short menu. Discovery: xnm-glob help, list, find, status. Translates texts and files (Excel, CSV, app resources), adds or removes languages, reads your glossary and brand voice, cross-checks translations, checks fit in the design, finds what changed, prepares screens and code for other languages, compares markets, names features and shows what is left before a market opens. Use when somebody types xnm-glob or its earlier name xnm-loc, asks for any of this and no other skill clearly fits, hands over translation files without a clear request, or asks where am I, what next. To set up or change the languages of a project, xnm-localization-project does it directly. Not for writing new texts in one language, designing screens from nothing, or deciding whether a text is right for a regulated product."
+description: "Start here for globalization, localization and translation: say what you need in plain words, in any language, or call xnm-glob alone for a short menu. Discovery: xnm-glob help, list, find, status. Translates texts and files (Excel, CSV, app resources), adds or removes languages, reads your glossary and brand voice, cross-checks translations, checks fit in the design, finds what changed, prepares screens and code for other languages, compares markets, names features and shows what is left before a market opens. Use when somebody types xnm-glob, asks for any of this and no other skill clearly fits, hands over translation files without a clear request, or asks where am I, what next. To set up or change the languages of a project, xnm-localization-project does it directly. Not for writing new texts in one language, designing screens from nothing, or deciding whether a text is right for a regulated product."
 ---
 
 # Globalization · xnm-glob
@@ -13,7 +13,7 @@ Work out silently: the result the user wants, the files, languages and markets, 
 | The request | Do |
 |---|---|
 | **Nothing**, or a greeting | One sentence, the menu below in the user's language, stop |
-| `list`, `find`, `examples`, `setup`, `status`, help, which skills there are | `references/discovery.md`; run nothing |
+| `list`, `find`, `examples`, `setup`, `status`, help, which skills there are | `references/discovery.md`; run nothing. Help: also its form for links and facts, then begin with the answer |
 | **A check or review of the translations of a product or project,** or texts of several languages, and the aim, the material, the languages or the place of the result is open; also as "advise me", also with a plan to follow, also without any file yet | `references/review-intake.md`, **now and before any other skill. Your whole first reply is its first form, then stop:** no method, table, schedule or list of wishes. Answers another entry skill collected already hold |
 | **A question** about a term, a language, a market, an earlier result or how you chose | Answer it yourself with reason or evidence; change nothing. A skill only if the answer needs its rules, data or law |
 | **Files without a request**, "where am I", "what next" | `references/where-a-project-stands.md` |
@@ -75,6 +75,7 @@ A part with a risk goes deep whatever was picked: one warning among fifty labels
 | Whether code and text files can take another language | `xnm-i18n-readiness` |
 | The code built or repaired for many languages, checks with every change | `xnm-i18n-engineering` |
 | One name for a feature everywhere, in each market | `xnm-feature-naming` |
+| A product taken to a new market, design included, step by step | `xnm-market-launch`, page `market-entry.md` |
 | What is left before a market opens, the store listing | `xnm-market-launch` |
 | What brands write | `xnm-competitor-benchmark` |
 | Which languages can go out, what is open, whether a fault stops the release | `xnm-release-readiness` |

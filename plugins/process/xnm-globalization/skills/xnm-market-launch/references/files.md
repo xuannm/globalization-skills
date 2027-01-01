@@ -9,6 +9,7 @@ Look up the line you need.
 - `references/evidence.md`: error severity, risk level of a string, the status table, rules when there is no human reviewer.
 - `references/schemas.md`: column names of every table. Search it for the table in hand; do not read it whole.
 - `references/report.md`: a result as an HTML report: overview, figures as charts, problems in short, detail; kinds, charts, the file, the check. Read before the first line of a report.
+- `references/market-entry.md`: opening a market from the first look to go or not: the steps, their skills, the order of repair, what is handed on. Read when somebody wants to be led.
 - `references/market-launch.md`: questions for each topic before a market opens, what counts as proof, and the listing in an app store.
 - `references/globalization-readiness.md`: languages and markets: the basis of a statement, adding a language, states of a profile, questions for a market, readiness.
 - `references/markets.json`: what a public standard says about every country, groups to start from, questions with an official source; read by `l10n_market.py`. Never edited by a project.

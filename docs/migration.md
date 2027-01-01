@@ -5,7 +5,7 @@ The plugin `xnm-localization` is now called `xnm-globalization`. It holds everyt
 
 | Stays the same | Changes |
 | --- | --- |
-| names of all other skills | the start `xnm-loc` is now `xnm-glob`. In Claude Code `/xnm-loc` still leads there; elsewhere the skill knows its earlier name, but a list shows only the new one |
+| names of all other skills | the start `xnm-loc` is now `xnm-glob`. the earlier name is gone |
 | your files, their columns and statuses, the contracts | name of the plugin, and so the long form of a call: `/xnm-globalization:xnm-glob` |
 | | name of the marketplace: `globalization-skills`, earlier `localization-skills` |
 | | version numbers start again at 1.0.0, so 1.0.0 is newer than 1.x and 2.0.0 of the old address |
@@ -69,7 +69,7 @@ Uploaded archives: replace the old one of `xnm-ux-writing` and of `xnm-review`, 
 | --- | --- | --- |
 | `xnm-translation`, `xnm-translation-qa`, `xnm-terminology-manager`, `xnm-context-builder`, `xnm-project-navigator`, `xnm-consistency-checker`, `xnm-change-detection`, `xnm-visual-qa`, `xnm-competitor-benchmark`, `xnm-pipeline-eval`, `xnm-release-readiness` | `xnm-ux-writing` | `xnm-globalization` |
 | `xnm-translation-check` | `xnm-review` | `xnm-globalization` |
-| command `xnm-check-translations` | `xnm-review` | `xnm-globalization` |
+| command `xnm-translate` | `xnm-review` | `xnm-globalization` |
 | `xnm-localization-project` | none | `xnm-globalization`, new |
 
 `xnm-ux-writing`, `xnm-writing-review` and `xnm-figma-english-editor` stay in Product Design Skills: they write and polish source texts.
