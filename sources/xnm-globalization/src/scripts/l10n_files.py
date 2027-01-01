@@ -29,7 +29,7 @@ FORMATS = {
     "arb": ("Flutter ARB", "one file for each language", "written anew in the same order and indent", "ICU messages, @key with description and placeholders, @@locale"),
     "xcstrings": ("Apple .xcstrings (version 1.0)", "all languages in one file", "written anew in the same order and indent", "stringUnit, variations by plural, shouldTranslate, comments, extractionState. Variations by device and substitutions are named and left as they are"),
     "strings": ("Apple .strings", "one file for each language", "in place", "comments, escapes, UTF-8 and UTF-16. .stringsdict is not supported"),
-    "po": ("PO, POT", "source and translation in one file", "in place", "msgctxt, plurals, comments, references, fuzzy, texts over several lines, obsolete entries. Plural-Forms has to be in the header for plural entries"),
+    "po": ("PO, POT", "source and translation in one file", "in place", "msgctxt, plurals, comments, references, fuzzy, texts over several lines, obsolete entries. Plural-Forms with its formula has to be in the header for plural entries: it says which number is which form"),
     "yaml": ("YAML, nested keys with plain, quoted or | > texts", "one file for each language", "in place", "comments and order stay. Files with anchors, aliases, tags, flow maps or several documents are refused"),
     "table": ("XLSX, CSV", "one table, a column or a row for each language", "in place, by project_book.py", "any headings that can be recognised; other sheets, columns, formulas, styles and macros stay as they are; macros are never run"),
     "resx": (".resx, .resw", "one file for each language", "in place", "data with value and comment. Entries with type or mimetype (pictures, objects) stay as they are"),
@@ -636,15 +636,16 @@ def po_entries(text):
 
 def po_read(text):
     units, odd, seen = [], [], set()
-    n = 0
+    n, rule = 0, ""
     for e in po_entries(text):
         f = e["fields"]
         if e["old"] or "msgid" not in f:
             odd += ["an obsolete entry stays as it is"] if e["old"] else []
             continue
         if f["msgid"][0] == "":
-            m = re.search(r"nplurals\s*=\s*(\d+)", f.get("msgstr", [""])[0])
-            n = int(m.group(1)) if m else 0
+            head = f.get("msgstr", [""])[0]
+            m, r = re.search(r"nplurals\s*=\s*(\d+)", head), re.search(r"\bplural\s*=([^;\n]+)", head)
+            n, rule = int(m.group(1)) if m else 0, r.group(1).strip() if r else ""
             continue
         key = (f["msgctxt"][0] + "|" if "msgctxt" in f else "") + f["msgid"][0]
         if key in seen:
@@ -653,7 +654,7 @@ def po_read(text):
         flags = " ".join(c for c, _, _ in e["comments"] if c.startswith("#,"))
         base = dict(Policy="TRANSLATE", Context=f.get("msgctxt", [""])[0], Notes=" | ".join(c[2:].strip() for c, _, _ in e["comments"] if c.startswith(("#.", "# "))), State="fuzzy" if "fuzzy" in flags else "", Where=" ".join(c[2:].strip() for c, _, _ in e["comments"] if c.startswith("#:")), entry=e)
         if "msgid_plural" in f:
-            units.append(Unit(base, Key=key, Source_Text=f["msgid_plural"][0], Singular=f["msgid"][0], Target="", Plural="nplurals=%d" % n, group=key))
+            units.append(Unit(base, Key=key, Source_Text=f["msgid_plural"][0], Singular=f["msgid"][0], Target="", Plural="nplurals=%d" % n, Rule=rule, group=key))
         else:
             units.append(Unit(base, Key=key, Source_Text=f["msgid"][0], Target=f.get("msgstr", [""])[0], Plural=""))
     return units, odd
@@ -665,21 +666,121 @@ def po_quote(t):
     return '"%s"' % quoted_out(t)
 
 
-# gettext forms of languages where the order of CLDR names is the usual order of the forms
+# ---- plural forms by number. Gettext calls them 0, 1, 2 ...; which number is which form, only the formula in the header says.
+
+# What whole numbers take in each language, CLDR 48, written as gettext writes it. Names in the order of the results. Fractions are left out: gettext has none.
+WHOLE = {}
+for _langs, _names, _rule in (
+        ("vi th id ms ja ko zh km lo my", "other", "0"),
+        ("en de nl sv da nb nn no fi et gl eu el hu tr bg ta te mr ur ml ne sw az kk ka uz ky af lb sq", "one other", "n!=1"),
+        ("fa hi bn gu kn pa si am hy", "one other", "n>1"), ("fr pt", "one many other", "n<=1 ? 0 : n%1000000==0 ? 1 : 2"),
+        ("es it ca", "one many other", "n==1 ? 0 : n!=0 && n%1000000==0 ? 1 : 2"), ("is mk", "one other", "!(n%10==1 && n%100!=11)"),
+        ("fil", "one other", "n%10==4 || n%10==6 || n%10==9"),
+        ("ru uk be", "one few many", "n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2"),
+        ("pl", "one few many", "n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2"),
+        ("hr sr bs", "one few other", "n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2"),
+        ("cs sk", "one few other", "n==1 ? 0 : n>=2 && n<=4 ? 1 : 2"),
+        ("lt", "one few other", "n%10==1 && (n%100<11 || n%100>19) ? 0 : n%10>=2 && (n%100<11 || n%100>19) ? 1 : 2"),
+        ("lv", "zero one other", "n%10==0 || (n%100>=11 && n%100<=19) ? 0 : n%10==1 ? 1 : 2"),
+        ("ro", "one few other", "n==1 ? 0 : n==0 || (n%100>=1 && n%100<=19) ? 1 : 2"),
+        ("sl", "one two few other", "n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3"),
+        ("he", "one two other", "n==1 ? 0 : n==2 ? 1 : 2"),
+        ("ar", "zero one two few many other", "n<=2 ? n : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5"),
+        ("cy", "zero one two few many other", "n<=3 ? n : n==6 ? 4 : 5"), ("ga", "one two few many other", "n==1 ? 0 : n==2 ? 1 : n>=3 && n<=6 ? 2 : n>=7 && n<=10 ? 3 : 4"),
+        ("gd", "one two few other", "n==1 || n==11 ? 0 : n==2 || n==12 ? 1 : n>=3 && n<=19 ? 2 : 3"),
+        ("mt", "one two few many other", "n==1 ? 0 : n==2 ? 1 : n==0 || (n%100>=3 && n%100<=10) ? 2 : n%100>=11 && n%100<=19 ? 3 : 4"),
+        ("br", "one two few many other", "n%10==1 && n%100!=11 && n%100!=71 && n%100!=91 ? 0 : n%10==2 && n%100!=12 && n%100!=72 && n%100!=92 ? 1 : (n%10==3 || n%10==4 || n%10==9) && (n%100<10 || n%100>19) && (n%100<70 || n%100>79) && n%100<90 ? 2 : n!=0 && n%1000000==0 ? 3 : 4")):
+    WHOLE.update({l: (_names.split(), _rule) for l in _langs.split()})
+TRIED = list(range(0, 1001)) + [1000000, 2000000]
+
+
+def c_rule(text):
+    """A plural formula as a function of n. It is read sign by sign and never run as code."""
+    signs = re.findall(r"\d+|n|\|\||&&|[=!<>]=|[-+*/%<>!?:()]|\S", text)
+    at = [0]
+    def see():
+        return signs[at[0]] if at[0] < len(signs) else ""
+    def take(want=None):
+        s = see()
+        if not s or want and s != want:
+            raise ValueError("%s expected, %s found" % (want or "a number", s or "the end"))
+        at[0] += 1
+        return s
+    levels = [("||",), ("&&",), ("==", "!="), ("<", ">", "<=", ">="), ("+", "-"), ("*", "/", "%")]
+    do = {"||": lambda a, b: int(bool(a or b)), "&&": lambda a, b: int(bool(a and b)), "==": lambda a, b: int(a == b), "!=": lambda a, b: int(a != b), "<": lambda a, b: int(a < b), ">": lambda a, b: int(a > b),
+          "<=": lambda a, b: int(a <= b), ">=": lambda a, b: int(a >= b), "+": lambda a, b: a + b, "-": lambda a, b: a - b, "*": lambda a, b: a * b, "/": lambda a, b: a // b, "%": lambda a, b: a % b}
+    def choice():
+        cond = binary(0)
+        if see() != "?":
+            return cond
+        take()
+        yes = choice()
+        take(":")
+        no = choice()
+        return lambda n: yes(n) if cond(n) else no(n)
+    def binary(level):
+        if level == len(levels):
+            return single()
+        left = binary(level + 1)
+        while see() in levels[level]:
+            left = (lambda f, a, b: lambda n: f(a(n), b(n)))(do[take()], left, binary(level + 1))
+        return left
+    def single():
+        s = take()
+        if s == "!":
+            inner = single()
+            return lambda n: int(not inner(n))
+        if s == "(":
+            inner = choice()
+            take(")")
+            return inner
+        if s == "n":
+            return lambda n: n
+        if s.isdigit():
+            return lambda n, v=int(s): v
+        raise ValueError("%s has no place there" % s)
+    if len(signs) > 400:
+        raise ValueError("it is too long")
+    out = choice()
+    if see():
+        raise ValueError("%s has no place there" % see())
+    return out
+
+
+def po_forms(unit, locale):
+    """The CLDR name of msgstr[0], msgstr[1] ...: for each number the form whose numbers it shares most."""
+    lang, n, rule = locale.lower().split("-")[0], int(unit["Plural"].split("=")[1]), unit.get("Rule", "")
+    if lang not in WHOLE:
+        raise Refused("the plural forms of %s are not known here: %s cannot be written" % (locale, unit["Key"]))
+    names, own = WHOLE[lang]
+    if not n or not rule:
+        raise Refused("%s: Plural-Forms in the header gives no %s. Without it nobody knows which number is which form" % (unit["Key"], "nplurals" if not n else "formula plural="))
+    try:
+        spot, mine = c_rule(rule), c_rule(own)
+        at, called = {x: spot(x) for x in TRIED}, {x: names[mine(x)] for x in TRIED}
+    except (ValueError, ZeroDivisionError, RecursionError) as err:
+        raise Refused("%s: the formula in Plural-Forms cannot be read: %s" % (unit["Key"], err))
+    used = set(at.values())
+    if used != set(range(n)):
+        raise Refused("%s: the header says nplurals=%d, its formula gives %s. Correct Plural-Forms first" % (unit["Key"], n, ", ".join(map(str, sorted(used)))))
+    of = lambda table, v: {x for x in TRIED if table[x] == v}
+    out = [max(names, key=lambda c: len(of(at, i) & of(called, c)) / len(of(at, i) | of(called, c))) for i in range(n)]
+    lost = [c for c in names if c not in out and not (c == "many" and lang in qa.MANY_OPTIONAL)]
+    if lost:
+        raise Refused("%s: the header has nplurals=%d, and %s needs %d: no number of its formula stands for %s. Correct Plural-Forms first" % (unit["Key"], n, locale, len(names) - ("many" in names and lang in qa.MANY_OPTIONAL), ", ".join(lost)))
+    return out
+
+
 def po_write(text, new, locale, units, drop):
     changes = {}
     for u in units:
         f = u["entry"]["fields"]
         if u["Plural"]:
-            n, cats = int(u["Plural"].split("=")[1]), forms_for(locale)
-            cats = [c for c in cats or [] if c != "many" or locale.split("-")[0] not in qa.MANY_OPTIONAL]
-            if locale.lower().split("-")[0] in ("pl", "ru", "uk", "be"):
-                cats = ["one", "few", "many"]
-            mine = [new.get("%s#%s" % (u["Key"], c)) for c in cats]
-            if any(m is None for m in mine) or not mine:
+            if not any("%s#%s" % (u["Key"], c) in new for c in PLURALS):
                 continue
-            if n != len(mine):
-                raise Refused("%s: the header says nplurals=%d, %s needs %d. Correct Plural-Forms first" % (u["Key"], n, locale, len(mine)))
+            mine = [new.get("%s#%s" % (u["Key"], c)) for c in po_forms(u, locale)]
+            if any(m is None for m in mine):
+                continue
             spots = [k for k in f if k.startswith("msgstr")]
             if not spots:
                 continue
@@ -823,7 +924,7 @@ def needed(unit, kind, locale):
     if kind == "qt":
         forms = qt_forms(locale)
     elif kind == "po":
-        forms = ["one", "few", "many"] if locale.lower().split("-")[0] in ("pl", "ru", "uk", "be") else [c for c in forms_for(locale) or [] if c != "many" or locale.split("-")[0] not in qa.MANY_OPTIONAL]
+        forms = list(dict.fromkeys(po_forms(unit, locale)))
     else:
         forms = [c for c in forms_for(locale) or [] if c != "many" or locale.split("-")[0] not in qa.MANY_OPTIONAL]
     if not forms:
@@ -961,7 +1062,7 @@ def comes_back(path):
 
 # ---- tables: CSV and Excel with any headings, read and written by project_book.py
 
-VAR = re.compile(r"\{\{\s*([\w.]+)[^{}]*\}\}|\$\{([^{}]+)\}|\{\s*([\w.]+)[^{}]*\}|%(\d+)\$(?:[-+0#]*[\d.]*)(?:l?l)?[a-zA-Z@]|%L?(\d+)|%(?:[-+0#]*[\d.]*)(?:l?l)?([a-zA-Z@])")
+VAR = re.compile(r"\{\{\s*([\w.]+)[^{}]*\}\}|\$\{([^{}]+)\}|\{\s*([\w.]+)[^{}]*\}|%(\d+)\$(?:[-+0#]*[\d.]*)(?:l?l)?[a-zA-Z@]|%L?(\d+)|(?<!\d)%(?:[-+0#]*[\d.]*)(?:l?l)?([a-zA-Z@])")
 I18NEXT = re.compile(r"^(.+?)(?:_(zero|one|two|few|many|other))$")
 
 

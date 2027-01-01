@@ -1903,13 +1903,43 @@ Look up the line you need.
     "topic": "capitals",
     "level": "RULE",
     "basis": "STANDARD",
-    "text": "Only the first word and names."
+    "text": "Only the first word and names; days and months in small letters: 21 de dezembro."
+   },
+   {
+    "topic": "plural",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Brazil: 0 and 1 take the singular; Portugal: only 1. Round millions take de: 1 milhão de arquivos."
+   },
+   {
+    "topic": "spelling",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "No trema; ideia, voo, enjoo without accent; a prefix joins before another vowel: autoatendimento."
+   },
+   {
+    "topic": "crase",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "à only before a feminine word with its article; never before a verb or a masculine word: a partir de, voltar ao início."
+   },
+   {
+    "topic": "contraction",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "de, em, a, por join the article, so put a noun before a variable: no arquivo {name}, na pasta {folder}."
+   },
+   {
+    "topic": "falsefriends",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "atualmente is \"currently\", eventualmente \"occasionally\", pretender \"intend\", puxar \"pull\", resumir \"summarise\"; \"apply for\" is candidatar-se a or solicitar."
    },
    {
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: \"seu/sua\" everywhere, passive with \"foi\", gerund in Portugal. Before: A foto foi excluída pelo administrador. After: O administrador excluiu a foto."
+    "text": "Signs of a translation: \"com sucesso\" for every success, \"seu/sua\" everywhere, \"foi ... por\" naming who did it, gerund in Portugal. Before: A foto foi excluída pelo administrador. After: O administrador excluiu a foto. Without an actor the passive is right: A foto foi excluída."
    }
   ],
   "pt-BR": [
@@ -1917,7 +1947,37 @@ Look up the line you need.
     "topic": "words",
     "level": "ADVICE",
     "basis": "GUIDE",
-    "text": "Words of Brazil: tela, arquivo, usuário, celular, baixar, senha."
+    "text": "Words of Brazil: tela, arquivo, usuário, celular, senha, baixar, salvar, excluir, compartilhar, registro."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons and menus in the infinitive: Salvar alterações. Instructions in the imperative of você: Verifique a conexão."
+   },
+   {
+    "topic": "gender",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Do not show the gender of the reader: Boas-vindas, not Bem-vindo; Sessão iniciada, not Você está logado."
+   },
+   {
+    "topic": "gerund",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "Progress in the gerund: Baixando…, not \"está a baixar\" (Portugal). Not \"vamos estar enviando\" for one act: enviaremos."
+   },
+   {
+    "topic": "pronouns",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "No pronoun opens a sentence: Conecte-se. Before the verb after não, que, quando, já: Não se esqueça."
+   },
+   {
+    "topic": "formats",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "1.234,5; 80% without a space; R$ 1.250,00 with one; 14:30 in tables, 14h30 in a sentence."
    }
   ],
   "pt-PT": [
@@ -1939,7 +1999,7 @@ Look up the line you need.
     "topic": "agreement",
     "level": "RULE",
     "basis": "STANDARD",
-    "text": "After 3 to 10 the plural, from 11 the singular; six plural branches."
+    "text": "The last two digits decide: 3 to 10 take the plural, 11 to 99 and round hundreds the singular (103 like 3, 111 like 11); six plural branches."
    },
    {
     "topic": "marks",
@@ -2171,7 +2231,7 @@ Look up the line you need.
     "topic": "compound",
     "level": "RULE",
     "basis": "STANDARD",
-    "text": "Compounds are one word or hyphenated: software-update, accountinstellingen."
+    "text": "Compounds are one word, those with English parts too: accountinstellingen, internetverbinding. A hyphen where vowels clash and with letters, digits, initialisms: radio-uitzending, pdf-bestand."
    },
    {
     "topic": "command",
@@ -2183,7 +2243,7 @@ Look up the line you need.
     "topic": "capitals",
     "level": "RULE",
     "basis": "STANDARD",
-    "text": "Only the first word and names; IJ is one letter at the start: IJsland."
+    "text": "Only the first word and names; languages take a capital, days and months do not; IJ is one letter at the start: IJsland."
    },
    {
     "topic": "order",
@@ -2193,15 +2253,63 @@ Look up the line you need.
    },
    {
     "topic": "apostrophe",
-    "level": "ADVICE",
+    "level": "RULE",
     "basis": "STANDARD",
-    "text": "Plural of words ending in a vowel with an apostrophe: foto's."
+    "text": "Plural with 's only after a long vowel written with one letter and after initialisms: foto's, menu's, baby's, pdf's. Otherwise none: apps, updates, cafés, cadeaus."
+   },
+   {
+    "topic": "email",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "e-mail with its hyphen, compounds in one word: e-mailadres."
+   },
+   {
+    "topic": "verbs",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "English verbs keep their stem and take Dutch endings: gedownload, geüpdatet, geüpgraded."
+   },
+   {
+    "topic": "dt",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "No -t before je or jij as subject: word je, heb jij. With a noun as subject it stays: wordt je account."
+   },
+   {
+    "topic": "formats",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "1.234,5; 80% without a space; € 1.250,00 with one; 14:30 in tables, 14.30 uur in a sentence."
+   },
+   {
+    "topic": "plural",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "0 takes the plural: 0 bestanden."
+   },
+   {
+    "topic": "units",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "After a number euro, uur, jaar, kilo, keer stay singular: 3 uur. Dagen, minuten, weken do not."
+   },
+   {
+    "topic": "article",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "de or het decides deze/dit and the adjective: put a noun before a variable: Bestand {name}, never \"de {name}\"."
+   },
+   {
+    "topic": "falsefriends",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "eventueel is \"possibly\", actueel \"current\", controleren \"check\"; typed characters are tekens, not karakters; \"make sense\" is not \"zin maken\"."
    },
    {
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: \"succesvol\" for every success, \"alstublieft\" in instructions, \"u kunt\" before every verb. Before: Het bestand is succesvol opgeslagen. After: Bestand opgeslagen."
+    "text": "Signs of a translation: \"succesvol\" for every success, \"alstublieft\" in instructions, \"zullen\" for every future, \"dit\" as subject, \"u kunt\" before every verb. Before: Het bestand is succesvol opgeslagen. After: Bestand opgeslagen."
    }
   ],
   "ru": [
@@ -2209,31 +2317,31 @@ Look up the line you need.
     "topic": "address",
     "level": "RULE",
     "basis": "GUIDE",
-    "text": "вы (small letter in interfaces) or ты, one of them in the whole product."
+    "text": "вы or ты, one of them in the whole product; вы, ваш in small letters in interfaces. A capital is allowed in a letter to one person."
    },
    {
     "topic": "command",
     "level": "ADVICE",
-    "basis": "GUIDE",
-    "text": "Buttons in the infinitive: Сохранить. Instructions in the imperative: Нажмите."
+    "basis": "ASSISTANT",
+    "text": "Buttons in the infinitive, perfective for one finished action: Сохранить, not Сохранять. Instructions in the imperative: Нажмите. A ban takes the imperfective: Не выключайте."
    },
    {
     "topic": "agreement",
     "level": "RULE",
     "basis": "STANDARD",
-    "text": "After a number the case changes: 1 файл, 2 файла, 5 файлов; variables with nouns need all branches."
+    "text": "After a number the case changes, and the last two digits decide: 1, 21 файл, 2 файла, 5, 11, 111 файлов, 1,5 файла. All branches, the verb inside of them, no endings in brackets."
    },
    {
     "topic": "gender",
     "level": "ADVICE",
     "basis": "GUIDE",
-    "text": "Avoid the past tense about the reader, it shows the gender; describe the state."
+    "text": "The past tense shows the gender after ты and after a name; with вы it is plural and safe. Put a noun before a name: Пользователь {name} добавил."
    },
    {
     "topic": "quotes",
     "level": "RULE",
     "basis": "STANDARD",
-    "text": "Quotation marks « »; a dash with spaces — not a hyphen."
+    "text": "Quotation marks « », inside them „ “."
    },
    {
     "topic": "script",
@@ -2244,14 +2352,38 @@ Look up the line you need.
    {
     "topic": "yo",
     "level": "ADVICE",
-    "basis": "GUIDE",
-    "text": "ё everywhere or only where it is needed to tell words apart, one of them."
+    "basis": "STANDARD",
+    "text": "ё everywhere, or only where a word would be misread (все, всё) and in names; one of them."
+   },
+   {
+    "topic": "case",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "A variable has no case: a noun before it carries the case, в папке «{name}»."
+   },
+   {
+    "topic": "dash",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "A dash — with spaces, no hyphen in its place."
+   },
+   {
+    "topic": "comma",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "A comma before что, чтобы, если, который, and after пожалуйста."
+   },
+   {
+    "topic": "capitals",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Only the first word and names; months, weekdays and languages in small letters."
    },
    {
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: является, Ваш before every noun, chains of nouns in the genitive, успешно in every message. Before: Ваш файл был успешно сохранён. After: Файл сохранён."
+    "text": "Signs of a translation: является, ваш before every noun, данный for this, chains of nouns in the genitive, успешно in every message. Before: Ваш файл был успешно сохранён. After: Файл сохранён."
    }
   ],
   "hi": [
@@ -2283,7 +2415,7 @@ Look up the line you need.
     "topic": "loan",
     "level": "ADVICE",
     "basis": "GUIDE",
-    "text": "Everyday English words in Devanagari (फ़ाइल, पासवर्ड) are usual; rare Sanskrit words are not clearer."
+    "text": "Everyday English words in Devanagari (फ़ाइल, पासवर्ड) are usual, without an English plural s; rare Sanskrit words are not clearer."
    },
    {
     "topic": "clusters",
@@ -2295,25 +2427,49 @@ Look up the line you need.
     "topic": "marks",
     "level": "ADVICE",
     "basis": "STANDARD",
-    "text": "End of a sentence । or a full stop, one of them throughout."
+    "text": "A sentence ends with ।, not with |, and has no space before it. A project that writes a full stop instead does so everywhere. None on buttons."
    },
    {
     "topic": "digits",
     "level": "ADVICE",
     "basis": "STANDARD",
-    "text": "123 or १२३, one of them; 123 is usual in products."
+    "text": "0 to 9, the official form too; १२३ only where the project asks for it, never both."
    },
    {
     "topic": "font",
     "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Marks stand above and below: line height from about 1.4; never cut inside a syllable."
+   },
+   {
+    "topic": "formats",
+    "level": "RULE",
     "basis": "STANDARD",
-    "text": "Marks stand above and below: line height at least 1.4."
+    "text": "Groups of lakh and crore: 1,00,000 and 12,34,567.5; 80%, ₹1,250.00."
+   },
+   {
+    "topic": "number",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "0 and 1 take the branch one: 1 फ़ाइल, 3 फ़ाइलें; the verb agrees. Before a postposition the oblique form: 3 फ़ाइलों में."
+   },
+   {
+    "topic": "case",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "A postposition stands apart from a noun and joins a pronoun: फ़ाइल में, आपको. Behind a variable a known noun: {name} फ़ोल्डर में."
+   },
+   {
+    "topic": "nukta",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "One way for the project: ज़ and फ़ where they are heard (ज़रूरी, फ़ाइल), never in फिर, सफल. ड़ and ढ़ always keep the dot."
    },
    {
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: द्वारा for every \"by\", कृपया in every sentence, a passive for every message. Before: फ़ाइल व्यवस्थापक द्वारा हटाई गई. After: व्यवस्थापक ने फ़ाइल हटाई."
+    "text": "Signs of a translation: द्वारा for every \"by\", सफलतापूर्वक, कृपया in every sentence, को after every object, यह as an actor. Before: फ़ाइल व्यवस्थापक द्वारा हटाई गई। After: व्यवस्थापक ने फ़ाइल हटाई।"
    }
   ],
   "fi": [
@@ -2630,8 +2786,8 @@ Look up the line you need.
    {
     "topic": "height",
     "level": "ADVICE",
-    "basis": "STANDARD",
-    "text": "Marks stand high and low: line height at least 1.4; letters join, no letter spacing."
+    "basis": "ASSISTANT",
+    "text": "Marks stand high and low: line height from about 1.4; letters join at the top line, so no spacing between them."
    }
   ],
   "script:Cyrl": [
@@ -2648,6 +2804,148 @@ Look up the line you need.
     "level": "ADVICE",
     "basis": "STANDARD",
     "text": "A no-break space before % in Spain; none in Mexico."
+   }
+  ],
+  "pl": [
+   {
+    "topic": "address",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "Second person singular without the pronoun (Sprawdź hasło) or Pan/Pani, one of them in the whole product. Twój or twój, one form."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons in the imperative, perfective for one finished action: Zapisz zmiany, not Zapisać. Lasting actions and bans take the imperfective: Zarządzaj, Nie wyłączaj."
+   },
+   {
+    "topic": "number",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "1 plik, 2 pliki, 5 plików, and 21, 101 plików: only 1 is one. 12 to 14 are like 5. 1,5 pliku. All branches, the verb inside of them, no endings in brackets."
+   },
+   {
+    "topic": "case",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "A variable has no case: a noun before it carries the case, w folderze „{name}”."
+   },
+   {
+    "topic": "gender",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "The past tense and adjectives show the gender of the reader: Nie pamiętasz hasła? for Zapomniałeś hasła? The form in -no, -to is neutral: Zapisano zmiany."
+   },
+   {
+    "topic": "quotes",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Quotation marks „ ”; the full stop stands after them."
+   },
+   {
+    "topic": "capitals",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Only the first word and names; months, weekdays and languages in small letters."
+   },
+   {
+    "topic": "comma",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "A comma before że, który, żeby, aby, jeśli."
+   },
+   {
+    "topic": "nie",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "nie is joined to every participle that declines, without exception since 2026: niezapisane zmiany. Apart from verbs: nie zapisano."
+   },
+   {
+    "topic": "letters",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "ą ć ę ł ń ó ś ź ż are kept: Usuń, not Usun."
+   },
+   {
+    "topic": "space",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "80% without a space is usual, standards of measurement ask for 80 %; one form. A no-break space before units and after words of one letter (w, z, i)."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: pomyślnie in every message, twój or swój before every noun, proszę in every request, przez for who did it. Before: Plik został pomyślnie zapisany. After: Zapisano plik."
+   }
+  ],
+  "tr": [
+   {
+    "topic": "address",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "Siz through its endings (hesabınız, girin), not mixed with sen; the word siz is mostly left out."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons: the bare verb, object first: Dosyayı aç, Kaydet. It looks like sen and is neutral on a button."
+   },
+   {
+    "topic": "letters",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "i has the capital İ, ı has the capital I: İPTAL, IŞIK. Set the language before changing case; keys and file names without it."
+   },
+   {
+    "topic": "case",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Endings follow the sound of the word: build sentences so that a variable needs none, with a noun behind it: {name} dosyasını sil."
+   },
+   {
+    "topic": "number",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "After a number the noun stays in the singular: 3 dosya."
+   },
+   {
+    "topic": "formats",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "%80 and ₺1.250,00: the sign before the number, without a space. 1.234,5."
+   },
+   {
+    "topic": "apostrophe",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Before the case ending of a name, number or abbreviation: İzmir’de, 8’inci; not after an institution: Sağlık Bakanlığına."
+   },
+   {
+    "topic": "capitals",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Commands and titles of sections: only the first word and names; months and weekdays with a capital only in a full date."
+   },
+   {
+    "topic": "apart",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "The question word mi, mı, mu, mü stands apart: Silinsin mi? So do her şey and hoş geldiniz."
+   },
+   {
+    "topic": "order",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "The verb stands at the end; the condition or purpose goes first. No sentences from pieces."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: başarıyla in every message, lütfen in every request, tarafından for every \"by\", sahipsiniz for \"you have\", bu as an actor. Before: Dosya yönetici tarafından silindi. After: Dosyayı yönetici sildi."
    }
   ]
  }
@@ -2694,7 +2992,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
 - Stop or go: Does this error stop the release, or can it wait for the next version?
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
-Detailed guidance ships for ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, id-ID, it-IT, ja-JP, ko-KR, th-TH, ur-PK, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
+Detailed guidance ships for ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, hi-IN, id-ID, it-IT, ja-JP, ko-KR, nl-NL, pl-PL, pt-BR, ru-RU, th-TH, tr-TR, ur-PK, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
 
 ---
 
@@ -2728,7 +3026,7 @@ Every part may be said in a sentence, given as `name=value`, or stand in the pro
 4. A name without a region stays without one: `es`, `pt`, `ar`. Ask for the region only where it changes the text.
 
 ## What is known about a language
-`references/languages.json` holds short general guidance in layers (all languages, language, script, region) for ar, de, en, es, fa, fi, fr, fr-CA, he, hi, hr, id, it, ja, ko, nl, pt, ru, sl, th, ur, uz, vi, zh. `python scripts/l10n_language.py show hr` prints what holds and where from; `look translations.csv` lists places to look at. RULE: a breach is a fault. ADVICE: a reason to look. Basis: STANDARD, GUIDE or ASSISTANT; **no speaker has confirmed any line**. The locale packs in the translation skills go further for eighteen locales. The project's sheet Languages goes before all of it, and a locked line of the brand before a narrower one.
+`references/languages.json` holds short general guidance in layers (all languages, language, script, region) for ar, de, en, es, fa, fi, fr, fr-CA, he, hi, hr, id, it, ja, ko, nl, pl, pt, ru, sl, th, tr, ur, uz, vi, zh. `python scripts/l10n_language.py show hr` prints what holds and where from; `look translations.csv` lists places to look at. RULE: a breach is a fault. ADVICE: a reason to look. Basis: STANDARD, GUIDE or ASSISTANT; **no speaker has confirmed any line**. The locale packs in the translation skills go further for eighteen locales. The project's sheet Languages goes before all of it, and a locked line of the brand before a narrower one.
 
 Any other language works as well: `l10n_language.py add sw-KE --out Languages.csv` gives a table of proposals to correct, in Excel, without a change of code. Drafts never wait for it; say that the language is not described.
 

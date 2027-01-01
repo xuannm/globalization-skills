@@ -21,7 +21,7 @@ A translation does not have to wait for the end of this way. It says on which st
 **Vietnamese:** "App mình bán ở Đức được chưa, còn vướng gì?"
 
 ## A language in detail
-Eighteen locales have a pack of their own: address, wording for each kind of text with good and weak examples, marks, numbers, signs of a translated text. Each line says what it rests on.
+Twenty-four locales have a pack of their own: address, wording for each kind of text with good and weak examples, marks, numbers, signs of a translated text. Each line says what it rests on.
 
 **Right to left:** Arabic, Hebrew, Persian and Urdu. Arabic is written alike in all countries, but digits, months and money differ: the pack is for Saudi Arabia, and a table says what changes for the Emirates, Egypt and Morocco.
 

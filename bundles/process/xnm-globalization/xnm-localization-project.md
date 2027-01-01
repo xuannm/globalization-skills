@@ -1918,13 +1918,43 @@ Look up the line you need.
     "topic": "capitals",
     "level": "RULE",
     "basis": "STANDARD",
-    "text": "Only the first word and names."
+    "text": "Only the first word and names; days and months in small letters: 21 de dezembro."
+   },
+   {
+    "topic": "plural",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Brazil: 0 and 1 take the singular; Portugal: only 1. Round millions take de: 1 milhão de arquivos."
+   },
+   {
+    "topic": "spelling",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "No trema; ideia, voo, enjoo without accent; a prefix joins before another vowel: autoatendimento."
+   },
+   {
+    "topic": "crase",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "à only before a feminine word with its article; never before a verb or a masculine word: a partir de, voltar ao início."
+   },
+   {
+    "topic": "contraction",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "de, em, a, por join the article, so put a noun before a variable: no arquivo {name}, na pasta {folder}."
+   },
+   {
+    "topic": "falsefriends",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "atualmente is \"currently\", eventualmente \"occasionally\", pretender \"intend\", puxar \"pull\", resumir \"summarise\"; \"apply for\" is candidatar-se a or solicitar."
    },
    {
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: \"seu/sua\" everywhere, passive with \"foi\", gerund in Portugal. Before: A foto foi excluída pelo administrador. After: O administrador excluiu a foto."
+    "text": "Signs of a translation: \"com sucesso\" for every success, \"seu/sua\" everywhere, \"foi ... por\" naming who did it, gerund in Portugal. Before: A foto foi excluída pelo administrador. After: O administrador excluiu a foto. Without an actor the passive is right: A foto foi excluída."
    }
   ],
   "pt-BR": [
@@ -1932,7 +1962,37 @@ Look up the line you need.
     "topic": "words",
     "level": "ADVICE",
     "basis": "GUIDE",
-    "text": "Words of Brazil: tela, arquivo, usuário, celular, baixar, senha."
+    "text": "Words of Brazil: tela, arquivo, usuário, celular, senha, baixar, salvar, excluir, compartilhar, registro."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons and menus in the infinitive: Salvar alterações. Instructions in the imperative of você: Verifique a conexão."
+   },
+   {
+    "topic": "gender",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Do not show the gender of the reader: Boas-vindas, not Bem-vindo; Sessão iniciada, not Você está logado."
+   },
+   {
+    "topic": "gerund",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "Progress in the gerund: Baixando…, not \"está a baixar\" (Portugal). Not \"vamos estar enviando\" for one act: enviaremos."
+   },
+   {
+    "topic": "pronouns",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "No pronoun opens a sentence: Conecte-se. Before the verb after não, que, quando, já: Não se esqueça."
+   },
+   {
+    "topic": "formats",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "1.234,5; 80% without a space; R$ 1.250,00 with one; 14:30 in tables, 14h30 in a sentence."
    }
   ],
   "pt-PT": [
@@ -1954,7 +2014,7 @@ Look up the line you need.
     "topic": "agreement",
     "level": "RULE",
     "basis": "STANDARD",
-    "text": "After 3 to 10 the plural, from 11 the singular; six plural branches."
+    "text": "The last two digits decide: 3 to 10 take the plural, 11 to 99 and round hundreds the singular (103 like 3, 111 like 11); six plural branches."
    },
    {
     "topic": "marks",
@@ -2186,7 +2246,7 @@ Look up the line you need.
     "topic": "compound",
     "level": "RULE",
     "basis": "STANDARD",
-    "text": "Compounds are one word or hyphenated: software-update, accountinstellingen."
+    "text": "Compounds are one word, those with English parts too: accountinstellingen, internetverbinding. A hyphen where vowels clash and with letters, digits, initialisms: radio-uitzending, pdf-bestand."
    },
    {
     "topic": "command",
@@ -2198,7 +2258,7 @@ Look up the line you need.
     "topic": "capitals",
     "level": "RULE",
     "basis": "STANDARD",
-    "text": "Only the first word and names; IJ is one letter at the start: IJsland."
+    "text": "Only the first word and names; languages take a capital, days and months do not; IJ is one letter at the start: IJsland."
    },
    {
     "topic": "order",
@@ -2208,15 +2268,63 @@ Look up the line you need.
    },
    {
     "topic": "apostrophe",
-    "level": "ADVICE",
+    "level": "RULE",
     "basis": "STANDARD",
-    "text": "Plural of words ending in a vowel with an apostrophe: foto's."
+    "text": "Plural with 's only after a long vowel written with one letter and after initialisms: foto's, menu's, baby's, pdf's. Otherwise none: apps, updates, cafés, cadeaus."
+   },
+   {
+    "topic": "email",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "e-mail with its hyphen, compounds in one word: e-mailadres."
+   },
+   {
+    "topic": "verbs",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "English verbs keep their stem and take Dutch endings: gedownload, geüpdatet, geüpgraded."
+   },
+   {
+    "topic": "dt",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "No -t before je or jij as subject: word je, heb jij. With a noun as subject it stays: wordt je account."
+   },
+   {
+    "topic": "formats",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "1.234,5; 80% without a space; € 1.250,00 with one; 14:30 in tables, 14.30 uur in a sentence."
+   },
+   {
+    "topic": "plural",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "0 takes the plural: 0 bestanden."
+   },
+   {
+    "topic": "units",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "After a number euro, uur, jaar, kilo, keer stay singular: 3 uur. Dagen, minuten, weken do not."
+   },
+   {
+    "topic": "article",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "de or het decides deze/dit and the adjective: put a noun before a variable: Bestand {name}, never \"de {name}\"."
+   },
+   {
+    "topic": "falsefriends",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "eventueel is \"possibly\", actueel \"current\", controleren \"check\"; typed characters are tekens, not karakters; \"make sense\" is not \"zin maken\"."
    },
    {
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: \"succesvol\" for every success, \"alstublieft\" in instructions, \"u kunt\" before every verb. Before: Het bestand is succesvol opgeslagen. After: Bestand opgeslagen."
+    "text": "Signs of a translation: \"succesvol\" for every success, \"alstublieft\" in instructions, \"zullen\" for every future, \"dit\" as subject, \"u kunt\" before every verb. Before: Het bestand is succesvol opgeslagen. After: Bestand opgeslagen."
    }
   ],
   "ru": [
@@ -2224,31 +2332,31 @@ Look up the line you need.
     "topic": "address",
     "level": "RULE",
     "basis": "GUIDE",
-    "text": "вы (small letter in interfaces) or ты, one of them in the whole product."
+    "text": "вы or ты, one of them in the whole product; вы, ваш in small letters in interfaces. A capital is allowed in a letter to one person."
    },
    {
     "topic": "command",
     "level": "ADVICE",
-    "basis": "GUIDE",
-    "text": "Buttons in the infinitive: Сохранить. Instructions in the imperative: Нажмите."
+    "basis": "ASSISTANT",
+    "text": "Buttons in the infinitive, perfective for one finished action: Сохранить, not Сохранять. Instructions in the imperative: Нажмите. A ban takes the imperfective: Не выключайте."
    },
    {
     "topic": "agreement",
     "level": "RULE",
     "basis": "STANDARD",
-    "text": "After a number the case changes: 1 файл, 2 файла, 5 файлов; variables with nouns need all branches."
+    "text": "After a number the case changes, and the last two digits decide: 1, 21 файл, 2 файла, 5, 11, 111 файлов, 1,5 файла. All branches, the verb inside of them, no endings in brackets."
    },
    {
     "topic": "gender",
     "level": "ADVICE",
     "basis": "GUIDE",
-    "text": "Avoid the past tense about the reader, it shows the gender; describe the state."
+    "text": "The past tense shows the gender after ты and after a name; with вы it is plural and safe. Put a noun before a name: Пользователь {name} добавил."
    },
    {
     "topic": "quotes",
     "level": "RULE",
     "basis": "STANDARD",
-    "text": "Quotation marks « »; a dash with spaces — not a hyphen."
+    "text": "Quotation marks « », inside them „ “."
    },
    {
     "topic": "script",
@@ -2259,14 +2367,38 @@ Look up the line you need.
    {
     "topic": "yo",
     "level": "ADVICE",
-    "basis": "GUIDE",
-    "text": "ё everywhere or only where it is needed to tell words apart, one of them."
+    "basis": "STANDARD",
+    "text": "ё everywhere, or only where a word would be misread (все, всё) and in names; one of them."
+   },
+   {
+    "topic": "case",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "A variable has no case: a noun before it carries the case, в папке «{name}»."
+   },
+   {
+    "topic": "dash",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "A dash — with spaces, no hyphen in its place."
+   },
+   {
+    "topic": "comma",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "A comma before что, чтобы, если, который, and after пожалуйста."
+   },
+   {
+    "topic": "capitals",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Only the first word and names; months, weekdays and languages in small letters."
    },
    {
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: является, Ваш before every noun, chains of nouns in the genitive, успешно in every message. Before: Ваш файл был успешно сохранён. After: Файл сохранён."
+    "text": "Signs of a translation: является, ваш before every noun, данный for this, chains of nouns in the genitive, успешно in every message. Before: Ваш файл был успешно сохранён. After: Файл сохранён."
    }
   ],
   "hi": [
@@ -2298,7 +2430,7 @@ Look up the line you need.
     "topic": "loan",
     "level": "ADVICE",
     "basis": "GUIDE",
-    "text": "Everyday English words in Devanagari (फ़ाइल, पासवर्ड) are usual; rare Sanskrit words are not clearer."
+    "text": "Everyday English words in Devanagari (फ़ाइल, पासवर्ड) are usual, without an English plural s; rare Sanskrit words are not clearer."
    },
    {
     "topic": "clusters",
@@ -2310,25 +2442,49 @@ Look up the line you need.
     "topic": "marks",
     "level": "ADVICE",
     "basis": "STANDARD",
-    "text": "End of a sentence । or a full stop, one of them throughout."
+    "text": "A sentence ends with ।, not with |, and has no space before it. A project that writes a full stop instead does so everywhere. None on buttons."
    },
    {
     "topic": "digits",
     "level": "ADVICE",
     "basis": "STANDARD",
-    "text": "123 or १२३, one of them; 123 is usual in products."
+    "text": "0 to 9, the official form too; १२३ only where the project asks for it, never both."
    },
    {
     "topic": "font",
     "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Marks stand above and below: line height from about 1.4; never cut inside a syllable."
+   },
+   {
+    "topic": "formats",
+    "level": "RULE",
     "basis": "STANDARD",
-    "text": "Marks stand above and below: line height at least 1.4."
+    "text": "Groups of lakh and crore: 1,00,000 and 12,34,567.5; 80%, ₹1,250.00."
+   },
+   {
+    "topic": "number",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "0 and 1 take the branch one: 1 फ़ाइल, 3 फ़ाइलें; the verb agrees. Before a postposition the oblique form: 3 फ़ाइलों में."
+   },
+   {
+    "topic": "case",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "A postposition stands apart from a noun and joins a pronoun: फ़ाइल में, आपको. Behind a variable a known noun: {name} फ़ोल्डर में."
+   },
+   {
+    "topic": "nukta",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "One way for the project: ज़ and फ़ where they are heard (ज़रूरी, फ़ाइल), never in फिर, सफल. ड़ and ढ़ always keep the dot."
    },
    {
     "topic": "translationese",
     "level": "ADVICE",
     "basis": "ASSISTANT",
-    "text": "Signs of a translation: द्वारा for every \"by\", कृपया in every sentence, a passive for every message. Before: फ़ाइल व्यवस्थापक द्वारा हटाई गई. After: व्यवस्थापक ने फ़ाइल हटाई."
+    "text": "Signs of a translation: द्वारा for every \"by\", सफलतापूर्वक, कृपया in every sentence, को after every object, यह as an actor. Before: फ़ाइल व्यवस्थापक द्वारा हटाई गई। After: व्यवस्थापक ने फ़ाइल हटाई।"
    }
   ],
   "fi": [
@@ -2645,8 +2801,8 @@ Look up the line you need.
    {
     "topic": "height",
     "level": "ADVICE",
-    "basis": "STANDARD",
-    "text": "Marks stand high and low: line height at least 1.4; letters join, no letter spacing."
+    "basis": "ASSISTANT",
+    "text": "Marks stand high and low: line height from about 1.4; letters join at the top line, so no spacing between them."
    }
   ],
   "script:Cyrl": [
@@ -2663,6 +2819,148 @@ Look up the line you need.
     "level": "ADVICE",
     "basis": "STANDARD",
     "text": "A no-break space before % in Spain; none in Mexico."
+   }
+  ],
+  "pl": [
+   {
+    "topic": "address",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "Second person singular without the pronoun (Sprawdź hasło) or Pan/Pani, one of them in the whole product. Twój or twój, one form."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons in the imperative, perfective for one finished action: Zapisz zmiany, not Zapisać. Lasting actions and bans take the imperfective: Zarządzaj, Nie wyłączaj."
+   },
+   {
+    "topic": "number",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "1 plik, 2 pliki, 5 plików, and 21, 101 plików: only 1 is one. 12 to 14 are like 5. 1,5 pliku. All branches, the verb inside of them, no endings in brackets."
+   },
+   {
+    "topic": "case",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "A variable has no case: a noun before it carries the case, w folderze „{name}”."
+   },
+   {
+    "topic": "gender",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "The past tense and adjectives show the gender of the reader: Nie pamiętasz hasła? for Zapomniałeś hasła? The form in -no, -to is neutral: Zapisano zmiany."
+   },
+   {
+    "topic": "quotes",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Quotation marks „ ”; the full stop stands after them."
+   },
+   {
+    "topic": "capitals",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Only the first word and names; months, weekdays and languages in small letters."
+   },
+   {
+    "topic": "comma",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "A comma before że, który, żeby, aby, jeśli."
+   },
+   {
+    "topic": "nie",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "nie is joined to every participle that declines, without exception since 2026: niezapisane zmiany. Apart from verbs: nie zapisano."
+   },
+   {
+    "topic": "letters",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "ą ć ę ł ń ó ś ź ż are kept: Usuń, not Usun."
+   },
+   {
+    "topic": "space",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "80% without a space is usual, standards of measurement ask for 80 %; one form. A no-break space before units and after words of one letter (w, z, i)."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: pomyślnie in every message, twój or swój before every noun, proszę in every request, przez for who did it. Before: Plik został pomyślnie zapisany. After: Zapisano plik."
+   }
+  ],
+  "tr": [
+   {
+    "topic": "address",
+    "level": "RULE",
+    "basis": "GUIDE",
+    "text": "Siz through its endings (hesabınız, girin), not mixed with sen; the word siz is mostly left out."
+   },
+   {
+    "topic": "command",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Buttons: the bare verb, object first: Dosyayı aç, Kaydet. It looks like sen and is neutral on a button."
+   },
+   {
+    "topic": "letters",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "i has the capital İ, ı has the capital I: İPTAL, IŞIK. Set the language before changing case; keys and file names without it."
+   },
+   {
+    "topic": "case",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "Endings follow the sound of the word: build sentences so that a variable needs none, with a noun behind it: {name} dosyasını sil."
+   },
+   {
+    "topic": "number",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "After a number the noun stays in the singular: 3 dosya."
+   },
+   {
+    "topic": "formats",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "%80 and ₺1.250,00: the sign before the number, without a space. 1.234,5."
+   },
+   {
+    "topic": "apostrophe",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "Before the case ending of a name, number or abbreviation: İzmir’de, 8’inci; not after an institution: Sağlık Bakanlığına."
+   },
+   {
+    "topic": "capitals",
+    "level": "ADVICE",
+    "basis": "GUIDE",
+    "text": "Commands and titles of sections: only the first word and names; months and weekdays with a capital only in a full date."
+   },
+   {
+    "topic": "apart",
+    "level": "RULE",
+    "basis": "STANDARD",
+    "text": "The question word mi, mı, mu, mü stands apart: Silinsin mi? So do her şey and hoş geldiniz."
+   },
+   {
+    "topic": "order",
+    "level": "ADVICE",
+    "basis": "STANDARD",
+    "text": "The verb stands at the end; the condition or purpose goes first. No sentences from pieces."
+   },
+   {
+    "topic": "translationese",
+    "level": "ADVICE",
+    "basis": "ASSISTANT",
+    "text": "Signs of a translation: başarıyla in every message, lütfen in every request, tarafından for every \"by\", sahipsiniz for \"you have\", bu as an actor. Before: Dosya yönetici tarafından silindi. After: Dosyayı yönetici sildi."
    }
   ]
  }
@@ -2710,7 +3008,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
 - Stop or go: Does this error stop the release, or can it wait for the next version?
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
-Detailed guidance ships for ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, id-ID, it-IT, ja-JP, ko-KR, th-TH, ur-PK, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
+Detailed guidance ships for ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, hi-IN, id-ID, it-IT, ja-JP, ko-KR, nl-NL, pl-PL, pt-BR, ru-RU, th-TH, tr-TR, ur-PK, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
 
 ---
 
@@ -2744,7 +3042,7 @@ Every part may be said in a sentence, given as `name=value`, or stand in the pro
 4. A name without a region stays without one: `es`, `pt`, `ar`. Ask for the region only where it changes the text.
 
 ## What is known about a language
-`references/languages.json` holds short general guidance in layers (all languages, language, script, region) for ar, de, en, es, fa, fi, fr, fr-CA, he, hi, hr, id, it, ja, ko, nl, pt, ru, sl, th, ur, uz, vi, zh. `python scripts/l10n_language.py show hr` prints what holds and where from; `look translations.csv` lists places to look at. RULE: a breach is a fault. ADVICE: a reason to look. Basis: STANDARD, GUIDE or ASSISTANT; **no speaker has confirmed any line**. The locale packs in the translation skills go further for eighteen locales. The project's sheet Languages goes before all of it, and a locked line of the brand before a narrower one.
+`references/languages.json` holds short general guidance in layers (all languages, language, script, region) for ar, de, en, es, fa, fi, fr, fr-CA, he, hi, hr, id, it, ja, ko, nl, pl, pt, ru, sl, th, tr, ur, uz, vi, zh. `python scripts/l10n_language.py show hr` prints what holds and where from; `look translations.csv` lists places to look at. RULE: a breach is a fault. ADVICE: a reason to look. Basis: STANDARD, GUIDE or ASSISTANT; **no speaker has confirmed any line**. The locale packs in the translation skills go further for eighteen locales. The project's sheet Languages goes before all of it, and a locked line of the brand before a narrower one.
 
 Any other language works as well: `l10n_language.py add sw-KE --out Languages.csv` gives a table of proposals to correct, in Excel, without a change of code. Drafts never wait for it; say that the language is not described.
 
@@ -4072,7 +4370,7 @@ FORMATS = {
     "arb": ("Flutter ARB", "one file for each language", "written anew in the same order and indent", "ICU messages, @key with description and placeholders, @@locale"),
     "xcstrings": ("Apple .xcstrings (version 1.0)", "all languages in one file", "written anew in the same order and indent", "stringUnit, variations by plural, shouldTranslate, comments, extractionState. Variations by device and substitutions are named and left as they are"),
     "strings": ("Apple .strings", "one file for each language", "in place", "comments, escapes, UTF-8 and UTF-16. .stringsdict is not supported"),
-    "po": ("PO, POT", "source and translation in one file", "in place", "msgctxt, plurals, comments, references, fuzzy, texts over several lines, obsolete entries. Plural-Forms has to be in the header for plural entries"),
+    "po": ("PO, POT", "source and translation in one file", "in place", "msgctxt, plurals, comments, references, fuzzy, texts over several lines, obsolete entries. Plural-Forms with its formula has to be in the header for plural entries: it says which number is which form"),
     "yaml": ("YAML, nested keys with plain, quoted or | > texts", "one file for each language", "in place", "comments and order stay. Files with anchors, aliases, tags, flow maps or several documents are refused"),
     "table": ("XLSX, CSV", "one table, a column or a row for each language", "in place, by project_book.py", "any headings that can be recognised; other sheets, columns, formulas, styles and macros stay as they are; macros are never run"),
     "resx": (".resx, .resw", "one file for each language", "in place", "data with value and comment. Entries with type or mimetype (pictures, objects) stay as they are"),
@@ -4679,15 +4977,16 @@ def po_entries(text):
 
 def po_read(text):
     units, odd, seen = [], [], set()
-    n = 0
+    n, rule = 0, ""
     for e in po_entries(text):
         f = e["fields"]
         if e["old"] or "msgid" not in f:
             odd += ["an obsolete entry stays as it is"] if e["old"] else []
             continue
         if f["msgid"][0] == "":
-            m = re.search(r"nplurals\s*=\s*(\d+)", f.get("msgstr", [""])[0])
-            n = int(m.group(1)) if m else 0
+            head = f.get("msgstr", [""])[0]
+            m, r = re.search(r"nplurals\s*=\s*(\d+)", head), re.search(r"\bplural\s*=([^;\n]+)", head)
+            n, rule = int(m.group(1)) if m else 0, r.group(1).strip() if r else ""
             continue
         key = (f["msgctxt"][0] + "|" if "msgctxt" in f else "") + f["msgid"][0]
         if key in seen:
@@ -4696,7 +4995,7 @@ def po_read(text):
         flags = " ".join(c for c, _, _ in e["comments"] if c.startswith("#,"))
         base = dict(Policy="TRANSLATE", Context=f.get("msgctxt", [""])[0], Notes=" | ".join(c[2:].strip() for c, _, _ in e["comments"] if c.startswith(("#.", "# "))), State="fuzzy" if "fuzzy" in flags else "", Where=" ".join(c[2:].strip() for c, _, _ in e["comments"] if c.startswith("#:")), entry=e)
         if "msgid_plural" in f:
-            units.append(Unit(base, Key=key, Source_Text=f["msgid_plural"][0], Singular=f["msgid"][0], Target="", Plural="nplurals=%d" % n, group=key))
+            units.append(Unit(base, Key=key, Source_Text=f["msgid_plural"][0], Singular=f["msgid"][0], Target="", Plural="nplurals=%d" % n, Rule=rule, group=key))
         else:
             units.append(Unit(base, Key=key, Source_Text=f["msgid"][0], Target=f.get("msgstr", [""])[0], Plural=""))
     return units, odd
@@ -4708,21 +5007,121 @@ def po_quote(t):
     return '"%s"' % quoted_out(t)
 
 
-# gettext forms of languages where the order of CLDR names is the usual order of the forms
+# ---- plural forms by number. Gettext calls them 0, 1, 2 ...; which number is which form, only the formula in the header says.
+
+# What whole numbers take in each language, CLDR 48, written as gettext writes it. Names in the order of the results. Fractions are left out: gettext has none.
+WHOLE = {}
+for _langs, _names, _rule in (
+        ("vi th id ms ja ko zh km lo my", "other", "0"),
+        ("en de nl sv da nb nn no fi et gl eu el hu tr bg ta te mr ur ml ne sw az kk ka uz ky af lb sq", "one other", "n!=1"),
+        ("fa hi bn gu kn pa si am hy", "one other", "n>1"), ("fr pt", "one many other", "n<=1 ? 0 : n%1000000==0 ? 1 : 2"),
+        ("es it ca", "one many other", "n==1 ? 0 : n!=0 && n%1000000==0 ? 1 : 2"), ("is mk", "one other", "!(n%10==1 && n%100!=11)"),
+        ("fil", "one other", "n%10==4 || n%10==6 || n%10==9"),
+        ("ru uk be", "one few many", "n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2"),
+        ("pl", "one few many", "n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2"),
+        ("hr sr bs", "one few other", "n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2"),
+        ("cs sk", "one few other", "n==1 ? 0 : n>=2 && n<=4 ? 1 : 2"),
+        ("lt", "one few other", "n%10==1 && (n%100<11 || n%100>19) ? 0 : n%10>=2 && (n%100<11 || n%100>19) ? 1 : 2"),
+        ("lv", "zero one other", "n%10==0 || (n%100>=11 && n%100<=19) ? 0 : n%10==1 ? 1 : 2"),
+        ("ro", "one few other", "n==1 ? 0 : n==0 || (n%100>=1 && n%100<=19) ? 1 : 2"),
+        ("sl", "one two few other", "n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3"),
+        ("he", "one two other", "n==1 ? 0 : n==2 ? 1 : 2"),
+        ("ar", "zero one two few many other", "n<=2 ? n : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5"),
+        ("cy", "zero one two few many other", "n<=3 ? n : n==6 ? 4 : 5"), ("ga", "one two few many other", "n==1 ? 0 : n==2 ? 1 : n>=3 && n<=6 ? 2 : n>=7 && n<=10 ? 3 : 4"),
+        ("gd", "one two few other", "n==1 || n==11 ? 0 : n==2 || n==12 ? 1 : n>=3 && n<=19 ? 2 : 3"),
+        ("mt", "one two few many other", "n==1 ? 0 : n==2 ? 1 : n==0 || (n%100>=3 && n%100<=10) ? 2 : n%100>=11 && n%100<=19 ? 3 : 4"),
+        ("br", "one two few many other", "n%10==1 && n%100!=11 && n%100!=71 && n%100!=91 ? 0 : n%10==2 && n%100!=12 && n%100!=72 && n%100!=92 ? 1 : (n%10==3 || n%10==4 || n%10==9) && (n%100<10 || n%100>19) && (n%100<70 || n%100>79) && n%100<90 ? 2 : n!=0 && n%1000000==0 ? 3 : 4")):
+    WHOLE.update({l: (_names.split(), _rule) for l in _langs.split()})
+TRIED = list(range(0, 1001)) + [1000000, 2000000]
+
+
+def c_rule(text):
+    """A plural formula as a function of n. It is read sign by sign and never run as code."""
+    signs = re.findall(r"\d+|n|\|\||&&|[=!<>]=|[-+*/%<>!?:()]|\S", text)
+    at = [0]
+    def see():
+        return signs[at[0]] if at[0] < len(signs) else ""
+    def take(want=None):
+        s = see()
+        if not s or want and s != want:
+            raise ValueError("%s expected, %s found" % (want or "a number", s or "the end"))
+        at[0] += 1
+        return s
+    levels = [("||",), ("&&",), ("==", "!="), ("<", ">", "<=", ">="), ("+", "-"), ("*", "/", "%")]
+    do = {"||": lambda a, b: int(bool(a or b)), "&&": lambda a, b: int(bool(a and b)), "==": lambda a, b: int(a == b), "!=": lambda a, b: int(a != b), "<": lambda a, b: int(a < b), ">": lambda a, b: int(a > b),
+          "<=": lambda a, b: int(a <= b), ">=": lambda a, b: int(a >= b), "+": lambda a, b: a + b, "-": lambda a, b: a - b, "*": lambda a, b: a * b, "/": lambda a, b: a // b, "%": lambda a, b: a % b}
+    def choice():
+        cond = binary(0)
+        if see() != "?":
+            return cond
+        take()
+        yes = choice()
+        take(":")
+        no = choice()
+        return lambda n: yes(n) if cond(n) else no(n)
+    def binary(level):
+        if level == len(levels):
+            return single()
+        left = binary(level + 1)
+        while see() in levels[level]:
+            left = (lambda f, a, b: lambda n: f(a(n), b(n)))(do[take()], left, binary(level + 1))
+        return left
+    def single():
+        s = take()
+        if s == "!":
+            inner = single()
+            return lambda n: int(not inner(n))
+        if s == "(":
+            inner = choice()
+            take(")")
+            return inner
+        if s == "n":
+            return lambda n: n
+        if s.isdigit():
+            return lambda n, v=int(s): v
+        raise ValueError("%s has no place there" % s)
+    if len(signs) > 400:
+        raise ValueError("it is too long")
+    out = choice()
+    if see():
+        raise ValueError("%s has no place there" % see())
+    return out
+
+
+def po_forms(unit, locale):
+    """The CLDR name of msgstr[0], msgstr[1] ...: for each number the form whose numbers it shares most."""
+    lang, n, rule = locale.lower().split("-")[0], int(unit["Plural"].split("=")[1]), unit.get("Rule", "")
+    if lang not in WHOLE:
+        raise Refused("the plural forms of %s are not known here: %s cannot be written" % (locale, unit["Key"]))
+    names, own = WHOLE[lang]
+    if not n or not rule:
+        raise Refused("%s: Plural-Forms in the header gives no %s. Without it nobody knows which number is which form" % (unit["Key"], "nplurals" if not n else "formula plural="))
+    try:
+        spot, mine = c_rule(rule), c_rule(own)
+        at, called = {x: spot(x) for x in TRIED}, {x: names[mine(x)] for x in TRIED}
+    except (ValueError, ZeroDivisionError, RecursionError) as err:
+        raise Refused("%s: the formula in Plural-Forms cannot be read: %s" % (unit["Key"], err))
+    used = set(at.values())
+    if used != set(range(n)):
+        raise Refused("%s: the header says nplurals=%d, its formula gives %s. Correct Plural-Forms first" % (unit["Key"], n, ", ".join(map(str, sorted(used)))))
+    of = lambda table, v: {x for x in TRIED if table[x] == v}
+    out = [max(names, key=lambda c: len(of(at, i) & of(called, c)) / len(of(at, i) | of(called, c))) for i in range(n)]
+    lost = [c for c in names if c not in out and not (c == "many" and lang in qa.MANY_OPTIONAL)]
+    if lost:
+        raise Refused("%s: the header has nplurals=%d, and %s needs %d: no number of its formula stands for %s. Correct Plural-Forms first" % (unit["Key"], n, locale, len(names) - ("many" in names and lang in qa.MANY_OPTIONAL), ", ".join(lost)))
+    return out
+
+
 def po_write(text, new, locale, units, drop):
     changes = {}
     for u in units:
         f = u["entry"]["fields"]
         if u["Plural"]:
-            n, cats = int(u["Plural"].split("=")[1]), forms_for(locale)
-            cats = [c for c in cats or [] if c != "many" or locale.split("-")[0] not in qa.MANY_OPTIONAL]
-            if locale.lower().split("-")[0] in ("pl", "ru", "uk", "be"):
-                cats = ["one", "few", "many"]
-            mine = [new.get("%s#%s" % (u["Key"], c)) for c in cats]
-            if any(m is None for m in mine) or not mine:
+            if not any("%s#%s" % (u["Key"], c) in new for c in PLURALS):
                 continue
-            if n != len(mine):
-                raise Refused("%s: the header says nplurals=%d, %s needs %d. Correct Plural-Forms first" % (u["Key"], n, locale, len(mine)))
+            mine = [new.get("%s#%s" % (u["Key"], c)) for c in po_forms(u, locale)]
+            if any(m is None for m in mine):
+                continue
             spots = [k for k in f if k.startswith("msgstr")]
             if not spots:
                 continue
@@ -4866,7 +5265,7 @@ def needed(unit, kind, locale):
     if kind == "qt":
         forms = qt_forms(locale)
     elif kind == "po":
-        forms = ["one", "few", "many"] if locale.lower().split("-")[0] in ("pl", "ru", "uk", "be") else [c for c in forms_for(locale) or [] if c != "many" or locale.split("-")[0] not in qa.MANY_OPTIONAL]
+        forms = list(dict.fromkeys(po_forms(unit, locale)))
     else:
         forms = [c for c in forms_for(locale) or [] if c != "many" or locale.split("-")[0] not in qa.MANY_OPTIONAL]
     if not forms:
@@ -5004,7 +5403,7 @@ def comes_back(path):
 
 # ---- tables: CSV and Excel with any headings, read and written by project_book.py
 
-VAR = re.compile(r"\{\{\s*([\w.]+)[^{}]*\}\}|\$\{([^{}]+)\}|\{\s*([\w.]+)[^{}]*\}|%(\d+)\$(?:[-+0#]*[\d.]*)(?:l?l)?[a-zA-Z@]|%L?(\d+)|%(?:[-+0#]*[\d.]*)(?:l?l)?([a-zA-Z@])")
+VAR = re.compile(r"\{\{\s*([\w.]+)[^{}]*\}\}|\$\{([^{}]+)\}|\{\s*([\w.]+)[^{}]*\}|%(\d+)\$(?:[-+0#]*[\d.]*)(?:l?l)?[a-zA-Z@]|%L?(\d+)|(?<!\d)%(?:[-+0#]*[\d.]*)(?:l?l)?([a-zA-Z@])")
 I18NEXT = re.compile(r"^(.+?)(?:_(zero|one|two|few|many|other))$")
 
 
@@ -5755,15 +6154,18 @@ LOOK = {
     "id": [("person", W(r"\banda\b", 0), "anda without a capital"), ("plural", W(r"\b\d+ (\w+)-\1\b"), "a doubled noun after a number"), ("di", W(r"\bdi (?:hapus|simpan|unduh|unggah|kirim|batalkan|perbarui|tambahkan|pasang|aktifkan|nonaktifkan|ubah|pilih|buat)\b|\bdi(?:sini|sana|situ|mana)\b"), "di split from its verb, or joined to a place"), ("translationese", W(r"\bberhasil di\w+"), "\"berhasil\" before the verb")],
     "es": [("marks", W(r"^[^¿]*\?"), "no ¿ before the question"), ("marks", W(r"^[^¡]*!"), "no ¡ before the exclamation"), ("capitals", W(r"(?<=\w )(?:Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo|Enero|Febrero|Marzo|Abril|Mayo|Junio|Julio|Agosto|Septiembre|Octubre|Noviembre|Diciembre)\b", 0), "a weekday or month with a capital"), ("translationese", W(r"\bcon éxito\b|\bexitosamente\b"), "\"con éxito\" or \"exitosamente\"")],
     "es-ES": [("space", W(r"\d%"), "no space before %")],
-    "nl": [("compound", W(r"\b(?:software|account|systeem|wachtwoord|gebruikers|online) (?:update|instellingen|fout|naam|winkel)\b"), "a compound in two words"), ("capitals", W(r"\bIj(?=[a-z])", 0), "IJ is one letter at the start"), ("translationese", W(r"\bsuccesvol\b"), "\"succesvol\"")],
-    "ru": [("quotes", W(r"[\"\u201c\u201d][^\"\u201c\u201d]+[\"\u201c\u201d]"), "other quotation marks than \u00ab \u00bb"), ("script", W(r"(?<!\w)(?=\w*[а-яё])(?=\w*[a-z])\w+(?!\w)"), "Latin and Russian letters in one word"), ("address", W(r"(?<=[а-яё,] )(?:Вы|Вас|Вам|Ваш\w*)(?!\w)", 0), "\u0412\u044b with a capital inside of a sentence"), ("translationese", W(r"(?<!\w)явля[ею]тся(?!\w)"), "\u044f\u0432\u043b\u044f\u0435\u0442\u0441\u044f")],
-    "hi": [("clusters", W("(?:^|\\s)[\u093a-\u094f]"), "a mark without its consonant"), ("clusters", W("[a-z][\u0904-\u0939]|[\u0904-\u094f][a-z]"), "Latin letters inside of a Hindi word"), ("translationese", W("के द्वारा"), "\u0915\u0947 \u0926\u094d\u0935\u093e\u0930\u093e")],
+    "nl": [("compound", W("\\b(?:e-?mail (?:adres|adressen|bericht|berichten)|(?:software|systeem|beveiligings) updates?|(?:account|privacy|systeem|cookie|meldings|netwerk|taal) instellingen|gebruikers (?:naam|namen|account|accounts)|internet verbinding(?:en)?|wi-?fi (?:netwerk|netwerken|wachtwoord)|privacy (?:verklaring|beleid)|profiel foto(?:['’]s)?|batterij niveau|telefoon nummers?|bestands (?:naam|namen|grootte)|(?:systeem|netwerk|server) fout(?:en)?)\\b"), "a compound in two words"), ("email", W('(?<![@./\\w-])email(?:s|adres|adressen|bericht|berichten)?(?![\\w@./-])'), "email without its hyphen"), ("apostrophe", W('\\b(?:foto|video|auto|pagina|agenda|menu|camera|thema|taxi|radio|studio|demo|memo|firma|risico|kilo|programma)s\\b'), "a plural that needs 's"), ("apostrophe", W("\\b(?:app|account|update|download|link|file|cookie|browser|film|game|tablet|server|website|widget|computer|e-mail|sticker)['’]s\\b"), "a plural with an apostrophe it does not take"), ("capitals", W('\\bIj(?=[a-z])', 0), "IJ is one letter at the start"), ("capitals", W('\\b\\d{1,2} (?:Januari|Februari|Maart|April|Mei|Juni|Juli|Augustus|September|Oktober|November|December) \\d{4}\\b', 0), "a month with a capital"), ("capitals", W('\\bin het (?:nederlands|engels|duits|frans|spaans|italiaans|turks|arabisch|chinees)\\b', 0), "a language without its capital"), ("verbs", W('\\bge-?[uü]pdate\\b|\\bge-?[uü]pdated\\b|\\bgeupdatete?\\b|\\bge-?[uü]pgradet\\b|\\bgeupgraded\\b|\\bgedownloaded\\b'), "the participle of an English verb"), ("dt", W('\\b(?:wordt|vindt|houdt|hebt|krijgt|wilt|kunt|zult) jij\\b'), "-t before jij"), ("falsefriends", W('\\b(?:minimaal|maximaal|minstens|hoogstens|ten ?minste|nog) \\d+ karakters\\b'), "karakters for tekens"), ("falsefriends", W('\\bmaakt geen zin\\b'), "\"maakt geen zin\""), ("translationese", W('\\bsuccesvol (?:opgeslagen|verwijderd|bijgewerkt|gewijzigd|toegevoegd|verzonden|verstuurd|aangemaakt|geïnstalleerd|ingelogd|aangemeld|gekoppeld|gedownload|geüpload|geüpdatet)\\b'), "\"succesvol\" before the participle")],
+    "ru": [("quotes", W(r"(?<!\d)[\"\u201c\u201d][^\"\u201c\u201d\u201e]+[\"\u201c\u201d]"), "other quotation marks than \u00ab \u00bb"), ("script", W(r"(?<!\w)(?=\w*[а-яё])(?=\w*[a-z])\w+(?!\w)"), "Latin and Russian letters in one word"), ("address", W(r"(?<=[а-яё,] )(?:Вы|Вас|Вам|Ваш\w*)(?!\w)", 0), "\u0412\u044b with a capital inside of a sentence"), ("translationese", W(r"(?<!\w)явля[ею]тся(?!\w)"), "\u044f\u0432\u043b\u044f\u0435\u0442\u0441\u044f"), ("dash", W('[а-яё»)] - (?=[а-яё«])'), "a hyphen used as a dash"), ("comma", W('(?<!\\w)(?:убедитесь|проверьте|помните|уверены|означает|учтите) что(?!\\w)|^пожалуйста [а-яё]+(?:те|тесь)(?!\\w)'), "a comma is missing"), ("agreement", W('(?<![\\d.,:/-])(?:\\d*[02-9])?1[ \\u00a0](?:файлов|сообщений|элементов|минут|дней|часов|устройств|писем|пользователей|заказов|фотографий)(?=$|[.,!?)])|[а-яё]\\((?:ов|ев|ей|ы|и)\\)'), "number and noun do not agree, or an ending in brackets"), ("gender", W('(?<!фай)(?:л|лся)\\((?:а|ла|ась)\\)|шёл\\(шла\\)'), "two genders with brackets"), ("capitals", W('\\d[ \\u00a0](?:Января|Февраля|Марта|Апреля|Мая|Июня|Июля|Августа|Сентября|Октября|Ноября|Декабря)[ \\u00a0]\\d{4}|(?<!\\w)(?:Настройки|Удалить|Сохранить|Изменить|Добавить|Отправить|Создать) (?:Аккаунта?|Изменения|Пароль|Файлы?|Сообщение|Папку|Фото|Профиля?)(?!\\w)', 0), "a capital in the middle"), ("translationese", W('(?<!\\w)успешно (?:(?:сохран|удал|обновл|добавл|отправл|загруж|установл|измен)(?:[её]н|ен[аоы])|создан[аоы]?)(?!\\w| \\d)'), "\"успешно\" before the participle"), ("translationese", W('(?<!\\w)данн(?:ый|ая|ое|ого|ой|ую|ому|ом|ым) (?:файл|приложени|функци|действи|устройств|страниц|раздел|настройк|сервис)\\w*'), "\"данный\" for \"этот\"")],
+    "hi": [("clusters", W("(?:^|\\s)[\u093a-\u094f]"), "a mark without its consonant"), ("clusters", W("[a-z][\u0904-\u0939]|[\u0904-\u094f][a-z]"), "Latin letters inside of a Hindi word"), ("translationese", W("के द्वारा"), "\u0915\u0947 \u0926\u094d\u0935\u093e\u0930\u093e"), ("marks", W('[\\u0900-\\u097f]\\|(?=\\s|$)', 0), "| typed for ।"), ("formats", W('(?<![\\d,.])(?:\\d{1,3},\\d{3},\\d{3}|\\d{3},\\d{3})(?![\\d,])', 0), "groups of three digits instead of lakh"), ("digits", W('[0-9].*[\\u0966-\\u096f]|[\\u0966-\\u096f].*[0-9]', 0), "two sets of digits"), ("case", W('(?:^|\\s)(?:आप|उस|इस) (?:को|ने|का|के|की(?! ?बोर्ड))(?=$|[\\s।.,!?])', 0), "a pronoun split from its postposition"), ("nukta", W('(?:^|\\s)(?:फ़िर(?:(?=$|[\\s।.,!?])| )|फ़ल(?=$|[\\s।.,!?])|(?:अ)?सफ़ल)', 0), "a nukta where the word has none"), ("loan", W('(?:फ़ाइल्स|फाइल्स|फ़ोटोज|फोटोज|मैसेजेस|मैसेजेज|पासवर्ड्स|अकाउंट्स|ईमेल्स|डिवाइसेस|डिवाइसेज|नोटिफ़िकेशन्स|नोटिफिकेशन्स)', 0), "an English plural s on a loanword"), ("address", W('(?:^|\\s)(?:करो|चुनो|डालो|खोलो|दबाओ|भेजो|हटाओ|सहेजो|देखो|बदलो|लिखो)(?=$|[\\s।.,!?])', 0), "a familiar command"), ("slash", W('([\\u0900-\\u097f]+)(?:(?:ता|ते)/-?(?:\\1)?ती|(?:हा|हे)/-?(?:\\1)?ही|(?:गा|गे)/-?(?:\\1)?गी|(?:या|ए)/-?(?:\\1)?ई)(?=$|[\\s।.,!?])', 0), "two genders with a slash"), ("translationese", W('सफलतापूर्वक', 0), "सफलतापूर्वक")],
     "fi": [("case", W(r"(?:\}|%s|%\d\$s)(?::?(?:n|ssa|ssä|sta|stä|lla|llä|lle|lta|ltä|ksi))\b"), "an ending on a variable"), ("compound", W(r"\b(?:ohjelmisto|käyttäjä|järjestelmä|verkko) (?:päivitys|tunnus|virhe|kauppa|asetukset)\b"), "a compound in two words"), ("translationese", W(r"\btoimesta\b"), "\"toimesta\"")],
     "it": [("accents", W(r"\b(?:perche|piu|puo|cioe|gia|cosi|citta)(?:'|\u2019)?(?!\w)|(?<!\w)[Ee]['\u2019](?=\s)", 0), "an accent is missing"), ("translationese", W(r"\bcon successo\b"), "\"con successo\""), ("translationese", W(r"\bsi prega di\b"), "\"si prega di\""), ("translationese", W(r"\bsi è sicuri di\b"), "\"si è sicuri di\""), ("plural", W(r"\b(?:files|cookies|plugins|browsers|servers|passwords)\b"), "a loan word with a plural s")],
     "sl": [("space", W(r"\d%"), "no space before %"), ("translationese", W(r"\bs strani\b"), "\"s strani\"")],
     "hr": [("translationese", W(r"\bod strane\b"), "\"od strane\""), ("words", W(r"\b(?:hiljad\w*|opšt\w*|fajl\w*)\b"), "a word of a neighbouring language")],
     "uz": [("letters", W(r"[og]['`\u2018\u2019](?=\w|\b|\s|$)"), "o\u02bb or g\u02bb written with another sign"), ("number", W(r"\b\d+ (?:ta )?[^\W\d_]+lar(?!\w)"), "a plural after a number"), ("case", W(r"\}(?:ni|ga|da|dan|ning)(?!\w)"), "an ending on a variable"), ("translationese", W(r"\btomonidan\b"), "\"tomonidan\"")],
     "pt": [("translationese", W(r"\bcom sucesso\b"), "\"com sucesso\"")],
+    "pt-BR": [("gerund", W('\\b(?:vou|vai|vamos|vão|irei|irá|iremos|irão) estar (?:enviando|entrando|ligando|verificando|encaminhando|retornando|confirmando|solicitando|cancelando|adicionando|removendo)\\b'), "\"vamos estar\" with a gerund for one act"), ("gerund", W('\\best(?:á|ão|ou|amos) a (?:carregar|transferir|baixar|guardar|salvar|enviar|processar|atualizar|instalar|sincronizar|verificar|descarregar)\\b'), "\"está a\" with an infinitive, as in Portugal"), ("crase", W('\\bà (?:partir|seguir|salvar|excluir|enviar|pagar|receber|fazer|baixar|editar)\\b'), "à before a verb"), ("spelling", W('\\b(?:idéias?|vôos?|enjôos?|assembléias?|platéias?|voçês?|carácteres|caractéres|(?:fre|se|conse)qü[eê]n\\w+|tranqüil\\w+|lingü[ií]\\w+)\\b'), "an old or wrong accent"), ("capitals", W('\\b\\d{1,2}º? de (?:Janeiro|Fevereiro|Março|Abril|Maio|Junho|Julho|Agosto|Setembro|Outubro|Novembro|Dezembro) de \\d{4}\\b', 0), "a month with a capital"), ("gender", W('^Bem-vind[oa]s?\\b(?! ?[(/])', 0), "\"Bem-vindo\" shows the gender of the reader"), ("falsefriends", W('\\b(?:aplicar|aplique|aplicou|aplicando)(?:-se)? para uma? (?:vaga|bolsa|emprego|empréstimo|cartão|visto)\\b'), "\"aplicar para\" for \"apply for\"")],
+    "pl": [("quotes", W('(?<!\\d)[\\"\\u201c][^\\"\\u201c\\u201d\\u201e]+[\\"\\u201d]|\\u201e[^\\u201d\\u201c\\u201e]+[\\u201c\\"]'), "other quotation marks than „ ”"), ("number", W('(?<![\\d.,:/-])(?<!\\d[ \\u00a0])1[ \\u00a0](?:plików|elementów|minut|dni|godzin|użytkowników|zdjęć|urządzeń|folderów)(?=$|[.,!?)])|(?<![\\d.,:/-])(?:\\d*1[2-4]|\\d*[015-9])[ \\u00a0](?:pliki|elementy|foldery)(?=$|[.,!?)]| zostały(?!\\w))|(?<![\\d.,:/-])(?:\\d*1[2-4]|\\d*[05-9])[ \\u00a0](?:zdjęcia|urządzenia)(?=$|[.,!?)])|[a-ząćęłńóśźż]\\((?:i|y|ów|ami)\\)'), "number and noun do not agree, or an ending in brackets"), ("gender", W('(?<!\\w)jesteś (?:już |teraz )?(?:zalogowan[ya]|wylogowan[ya]|pewien|pewny|pewna|gotow[ya]|zapisan[ya]|połączon[ya])(?!\\w)|(?<!\\w)[a-ząćęłńóśźż]{2,}(?:łeś|łaś|łbyś|łabyś)(?!\\w)|(?:ł|[nt]y)\\(a\\)|(?:łeś|[nt]y)/-?a[śs]?(?!\\w)'), "the form shows the gender of the reader"), ("nie", W('(?<!\\w)nie (?:zapisan|przeczytan|odczytan|wysłan|używan|podpisan|zakończon|potwierdzon|obsługiwan|przypisan|opłacon)(?:y|a|e|ego|ej|ym|ych|ymi|ą)(?!\\w)'), "nie apart from a participle"), ("comma", W('(?<!\\w)(?:upewnij się|sprawdź|pamiętaj|oznacza|uważaj|wygląda na to) że(?!\\w)'), "no comma before że"), ("letters", W('(?<![\\w/@.-])(?:usun|zdjecie|zdjecia|haslo|hasla|sie|wiecej|blad|polaczenie|wyslij|zmien|jezyk|plikow|wiadomosc|uzytkownik\\w*)(?![\\w/@-]|\\.\\w)'), "Polish letters are missing"), ("capitals", W('\\d[ \\u00a0](?:Stycznia|Lutego|Marca|Kwietnia|Maja|Czerwca|Lipca|Sierpnia|Września|Października|Listopada|Grudnia)[ \\u00a0]\\d{4}|(?<!\\w)(?:Ustawienia|Zmień|Usuń|Zapisz|Dodaj|Wyślij) (?:Konta|Konto|Hasło|Zmiany|Plik|Wiadomość|Folder|Zdjęcie)(?!\\w)', 0), "a capital in the middle"), ("translationese", W('(?<!\\w)pomyślnie (?:zapisan|usunięt|zaktualizowan|dodan|wysłan|zmienion|utworzon|pobran|zainstalowan)[yaeo](?!\\w| \\d)|(?<!\\w)(?:zapisan|usunięt|zaktualizowan|dodan|wysłan|zmienion|utworzon|pobran|zainstalowan)[yaeo] pomyślnie(?!\\w)'), "\"pomyślnie\" in a message"), ("translationese", W('(?<!\\w)permanentnie (?:usu|zablok)\\w+'), "\"permanentnie\" for \"trwale\"")],
+    "tr": [("letters", W('\\bI(?:ptal|ndir(?!ect)|leri|let|zin|sim|mza|çerik|stek|şlem|ncele)|\\b(?:IPTAL|INDIR|ILERI|IZIN|GIRIŞ|GIRIS|BITIR|SILINDI|DEĞIŞTIR|YENILE)\\b|i\\u0307', 0), "I for İ, or an i with a second dot"), ("case", W("(?:^\\s|\\s\\s)['’](?:[ny]?[ıiuüae]|[ıiuü]n|n[ıiuü]n|[dt][ae]n?|y?l[ae]|l[ae]r)(?=$|[\\s.,;:!?])"), "an ending on a variable"), ("number", W('(?:^|[.!?] |(?<!\\w)[a-zçğıöşü]+ |\\b(?:Bu|Son|Toplam|Seçili|Minimum|Maksimum) )(?!(?:19|20)\\d\\d )\\d+ (?:dosya|klasör|fotoğraf|resim|video|öge|öğe|mesaj|ileti|bildirim|gün|saat|dakika|saniye|kullanıcı|cihaz|kişi|hesap|sipariş|ürün|karakter|sayfa|uygulama)l[ae]r(?!\\w)', 0), "a plural after a number"), ("formats", W('\\d%(?!\\d)|\\d %(?=$|[.,;!?])', 0), "% behind the number"), ("formats", W('\\d₺(?!\\d)|\\d ₺(?=$|[.,;!?]| [a-zçğıöşü])', 0), "₺ behind the amount"), ("apostrophe", W("(?:Kurumu|Bakanlığı|Müdürlüğü|Başkanlığı|Üniversitesi|Belediyesi)['’](?=[a-zçğıöşü])", 0), "an apostrophe after an institution"), ("apart", W('(?:[aeıioöuü]r|[dt][ıiuü]|[ae]c[ae]k|\\bemin)m[ıiuü]s[ıiuü]n[ıiuü]z(?!\\w)|\\w{2}s[ıiuü]nm[ıiuü](?!\\w)|\\bherşey|\\bhoşgeldin'), "mi, her şey or hoş geldiniz in one word"), ("translationese", W('\\bbaşarıyla(?: \\w+){0,2} \\w*[ln](?:d[ıiuü]|m[ıiuü]şt[ıiuü]r)(?!\\w)'), "\"başarıyla\" in a message")],
     "ar": [("marks", W("[\u0621-\u064a]\\s?[,;?]"), ", ; or ? instead of ، ؛ ؟"), ("space", W("[\u0621-\u064a]\\s+[\u060c\u061b\u061f]"), "a space before the mark"), ("letters", W("[\u06cc\u06a9\u06c1\u06be]"), "a Persian or Urdu letter that looks like an Arabic one"),
            ("translationese", W("(?:^|\\s)(?:قم|قومي) ب"), "قم بـ before a verb"), ("translationese", W("(?:^|\\s)تمت? [^.\u060c\u061b\u061f]{1,40} من قبل(?=\\s)"), "تم ... من قبل"), ("translationese", W("[\u0621-\u0652] بنجاح(?=$|[\\s.!])"), "بنجاح"), ("translationese", W("الخاصة? ب(?:ك|كم)(?![\u0621-\u064a])"), "الخاص بك for a possessive"), ("shaping", W("\u0640{2}"), "stretched letters")],
     "fa": [("marks", W("[\u0621-\u064a\u0671-\u06d3]\\s?[,;?]"), ", ; or ? instead of ، ؛ ؟"), ("letters", W("[\u064a\u0649\u0643]"), "Arabic ي, ى or ك instead of ی or ک"), ("digits", W("[\u0660-\u0669]"), "Arabic digits instead of ۰ to ۹"),
@@ -5774,10 +6176,12 @@ LOOK = {
     "he": [("gender", W("[א-ת]/(?:י|ת|ה|ים|ות|נה)(?![א-ת])"), "two genders with a slash"), ("gender", W("(?<![א-ת])ש?אתה(?![א-ת])"), "אתה: the reader is taken for a man"), ("niqqud", W("(?:[\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c7][^\u05b0-\u05bd]{0,3}){4}"), "vowel signs in running text"),
            ("prefix", W("(?<![א-ת\"״׳'])[בלמהוכש](?=[a-z])"), "a prefix right before Latin letters"), ("agreement", W("(?<![\\d.,:/-])1 [א-ת]{2,}(?:ים|ות)(?![א-ת])"), "a plural after 1"), ("translationese", W("על[ \u05be-]ידי"), "על ידי"), ("translationese", W("[א-ת] בהצלחה"), "בהצלחה")],
 }
-WORDS = {"zh-Hans": "軟體|資訊|預設|登入|網路|登陆|缺省|信箱", "zh-Hant": "软件|信息|默认|视频|登陸", "zh-TW": "軟件|默認|視頻|屏幕|打印|網絡", "en-GB": r"\b(?:color|favorite|center|canceled|canceling|gray|zip code)s?\b", "en-US": r"\b(?:colour|favourite|centre|behaviour|catalogue|postcode)s?\b", "pt-BR": r"\becrã\b|\bficheiros?\b|\butilizador|\btelemóvel\b|\bpalavra-passe\b", "pt-PT": r"\btela\b|\barquivos?\b|\busuári[oa]s?\b|\bcelular\b", "es-ES": r"\bcomputadora\b|\bcelular\b", "es-MX": r"\bordenador\b|\bmóvil\b|\bvosotros\b"}
+WORDS = {"zh-Hans": "軟體|資訊|預設|登入|網路|登陆|缺省|信箱", "zh-Hant": "软件|信息|默认|视频|登陸", "zh-TW": "軟件|默認|視頻|屏幕|打印|網絡", "en-GB": r"\b(?:color|favorite|center|canceled|canceling|gray|zip code)s?\b", "en-US": r"\b(?:colour|favourite|centre|behaviour|catalogue|postcode)s?\b", "pt-BR": r"\b(?:ecrãs?|ficheiros?|utilizador(?:es|as?)?|telemóve(?:l|is)|palavras?-passe)\b", "pt-PT": r"\btela\b|\barquivos?\b|\busuári[oa]s?\b|\bcelular\b", "es-ES": r"\bcomputadora\b|\bcelular\b", "es-MX": r"\bordenador\b|\bmóvil\b|\bvosotros\b"}
 # forms of address and speech levels: more than one of them across the texts is a drift
 ADDRESS = {"de": {"du": r"\b(?:du|dich|dir|dein\w*)\b", "Sie": r"(?<!^)(?<![.!?] )\b(?:Sie|Ihnen|Ihr\w*)\b"}, "fr": {"tu": r"\b(?:tu|toi|ton|ta|tes)\b", "vous": r"\b(?:vous|votre|vos)\b"}, "es": {"tú": r"\b(?:tú|tu|tus|contigo)\b", "usted": r"\b(?:usted|ustedes|su cuenta)\b"}, "vi": {"bạn": r"\bbạn\b", "quý khách": r"\bquý khách\b"}, "id": {"Anda": r"\bAnda\b", "kamu": r"\bkamu\b"}, "zh": {"你": "你", "您": "您"},
-           "ja": {"です/ます": "(?:です|ます|ません|ました)(?:。|$)", "だ/である": "(?:である|だ|だった)(?:。|$)"}, "ko": {"합니다": r"(?:니다|십시오)[.!?]?$", "해요": r"(?:해요|세요|어요|아요|예요|이에요)[.!?]?$"}, "nl": {"je": r"\b(?:je|jij|jouw|jou)\b", "u": r"\b(?:u|uw)\b"}, "ru": {"вы": r"(?<!\w)(?:вы|вас|вам|ваш\w*)(?!\w)", "ты": r"(?<!\w)(?:ты|тебя|тебе|тво[йяёеи]\w*)(?!\w)"}, "hi": {"आप": "(?:^|\\s)(?:आप|आपक[ाेी])(?=\\s|$)", "तुम": "(?:^|\\s)(?:तुम|तुम्हार[ाेी])(?=\\s|$)"}, "fi": {"sinä": r"\b(?:sinä|sinun|sinua|sinulle)\b", "te": r"\b(?:te|teidän|teitä|teille)\b"}, "it": {"tu": r"\b(?:tu|tuo|tua|tuoi|tue|ti)\b", "Lei": r"(?<!^)(?<![.!?] )\b(?:Lei|Suo|Sua|Suoi|Sue|Le)\b"}, "sl": {"vi": r"\b(?:vi|vas|vam|vaš\w*)\b", "ti": r"\b(?:tvoj\w*|tebi|tebe)\b"}, "hr": {"vi": r"\b(?:vi|vas|vam|vaš\w*)\b", "ti": r"\b(?:tvoj\w*|tebi|tebe)\b"}, "uz": {"siz": r"\b(?:siz|sizning|sizga)\b", "sen": r"\b(?:sen|sening|senga)\b"}, "pt": {"você": r"\bvocê\b", "tu": r"\b(?:tu|teu|tua|teus|tuas)\b"},
+           "ja": {"です/ます": "(?:です|ます|ません|ました)(?:。|$)", "だ/である": "(?:である|だ|だった)(?:。|$)"}, "ko": {"합니다": r"(?:니다|십시오)[.!?]?$", "해요": r"(?:해요|세요|어요|아요|예요|이에요)[.!?]?$"}, "nl": {"je": '\\b(?:je|jij|jou|jouw)\\b', "u": '\\b(?:u|uw|uzelf)\\b'}, "ru": {"вы": '(?<!\\w)(?:вы|вас|вам|вами|ваш\\w*|нажмите|введите|выберите|проверьте|попробуйте|подтвердите|убедитесь)(?!\\w)', "ты": '(?<!\\w)(?:ты|тебя|тебе|тобой|тво[йяёеи]\\w*|нажми|введи|выбери|проверь|попробуй|подтверди|убедись)(?!\\w)'}, "hi": {"आप": '(?:^|\\s)आप(?:क[ाेी]|को|से|ने|में|पर)?(?=$|[\\s।.,!?])', "तुम": '(?:^|\\s)(?:तुम(?:को|से|ने|में|पर)?|तुम्हें|तुम्हार[ाेी])(?=$|[\\s।.,!?])'}, "fi": {"sinä": r"\b(?:sinä|sinun|sinua|sinulle)\b", "te": r"\b(?:te|teidän|teitä|teille)\b"}, "it": {"tu": r"\b(?:tu|tuo|tua|tuoi|tue|ti)\b", "Lei": r"(?<!^)(?<![.!?] )\b(?:Lei|Suo|Sua|Suoi|Sue|Le)\b"}, "sl": {"vi": r"\b(?:vi|vas|vam|vaš\w*)\b", "ti": r"\b(?:tvoj\w*|tebi|tebe)\b"}, "hr": {"vi": r"\b(?:vi|vas|vam|vaš\w*)\b", "ti": r"\b(?:tvoj\w*|tebi|tebe)\b"}, "uz": {"siz": r"\b(?:siz|sizning|sizga)\b", "sen": r"\b(?:sen|sening|senga)\b"}, "pt": {"você": '\\b(?:você|vocês)\\b', "tu": '\\b(?:tu|ti|contigo|teus?|tuas?)\\b', "o senhor": '\\b(?:o senhor|a senhora|o\\(a\\) senhor\\(a\\))(?!\\w)'},
+           "pl": {"ty": '(?<!\\w)(?:tw(?:ój|oj\\w*|ych|ym|ymi|ego|emu)|ciebie|tobie|tobą|masz|chcesz|możesz|jesteś)(?!\\w)', "Pan/Pani": '(?<!\\w)(?:Pan|Pana|Panu|Panem|Pani|Panią|Państwa (?:konto|dane|hasło|zamówienie|adres))(?!\\w)'},
+           "tr": {"siz": '\\b(?:siz|sizi|size|sizin|sizde|sizden)\\b|\\w[ıiuü]n[ıiuü]z(?:[ıiuüae]|[ıiuü]n|[dt][ae]n?|l[ae])?\\b', "sen": '\\b(?:sen|seni|sana|senin|sende|senden)\\b|\\w[ıiuü]yorsun\\b|\\w[ae]bilirsin\\b|\\bm[ıiuü]s[ıiuü]n\\b'},
            "ar": {}, "fa": {"شما": "(?:^|\\s)شما(?=$|[\\s.،؟])", "تو": "(?:^|\\s)تو(?=$|[\\s.،؟])"}, "ur": {"آپ": "(?:^|\\s)آپ(?=$|[\\s۔،؟])", "تم": "(?:^|\\s)(?:تم|تمہیں|تمہار[اےی])(?=$|[\\s۔،؟])"}, "he": {"שלך": "(?<![א-ת])(?:שלך|לך)(?![א-ת])", "שלכם": "(?<![א-ת])(?:שלכם|לכם)(?![א-ת])"}, "th": {"โปรด": "โปรด", "กรุณา": "กรุณา"}, "en": {"-ise, -our": r"\b\w+(?:ise|ised|ising|isation)\b|\bcolour|\bcentre\b", "-ize, -or": r"\b\w+(?:ize|ized|izing|ization)\b|\bcolor\b|\bcenter\b"}}
 SAME = r"\b(?:rise|wise|otherwise|exercise|advise|surprise|promise|size|prize|raise|noise|precise|advertise)\w*\b"
 
@@ -6460,7 +6864,8 @@ ALIASES = {"traditional chinese": "zh-Hant", "simplified chinese": "zh-Hans", "t
 SCRIPT = {("zh", "TW"): "Hant", ("zh", "HK"): "Hant", ("zh", "MO"): "Hant", ("zh", "CN"): "Hans", ("zh", "SG"): "Hans", ("zh", "MY"): "Hans", ("sr", ""): "", ("pa", "PK"): "Arab"}
 RTL_LANG, RTL_SCRIPT = {"ar", "he", "fa", "ur", "yi", "ps", "sd", "ug", "dv", "ckb", "syr"}, {"Arab", "Hebr", "Thaa", "Syrc", "Nkoo", "Adlm"}
 PACKS = {"fr-FR": "pack", "fr-CA": "pack"}                # references/locales/ of the translation skills
-PACKS.update({x: "pack with the basis of each line, not confirmed by a native speaker" for x in "vi-VN en-US en-GB de-DE ja-JP ko-KR zh-CN zh-TW es-ES it-IT id-ID th-TH ar-SA he-IL fa-IR ur-PK".split()})
+PACKS.update({x: "pack with the basis of each line, not confirmed by a native speaker" for x in "vi-VN en-US en-GB de-DE ja-JP ko-KR zh-CN zh-TW es-ES it-IT id-ID th-TH ar-SA he-IL fa-IR ur-PK "
+              "pt-BR nl-NL ru-RU pl-PL tr-TR hi-IN".split()})
 NEAR = {x: ("ar-SA", "pack ar-SA with its table for other Arab countries, not confirmed by a native speaker") for x in ("ar", "ar-AE", "ar-EG", "ar-MA")}      # one pack that names the differences of these
 MEASURED = {"fr-FR": "90 seeded cases", "vi-VN": "80 seeded cases, not confirmed by a native speaker"}
 STATES = ("active", "disabled", "removed")
@@ -8889,11 +9294,13 @@ def _units(text):
     return found
 
 
-def fix_typo(fr, nbsp="\u202f", locale=""):
-    """Fix spacing automatically for the locale. Never changes wording. Every locale but French is returned unchanged."""
+def fix_typo(fr, nbsp=None, locale=""):
+    """Fix spacing automatically for the locale. Never changes wording. Every locale but French is returned unchanged.
+    France: a narrow no-break space before ; ! ? and units, a normal one before : and % and inside « ». Canada: normal ones. nbsp: this one everywhere."""
     if not fr or not locale.lower().startswith("fr") or ICU.search(fr):
         return fr
     high = locale.lower() != "fr-ca"          # fr-CA: no space before ; ! ?
+    wide, thin = nbsp or "\u00a0", nbsp or ("\u202f" if high else "\u00a0")
     parts, out, pos = [], [], 0
     for m in re.finditer(PLACEHOLDER.pattern + "|" + TAG.pattern + r"|https?://\S+", fr):
         parts.append((fr[pos:m.start()], False))
@@ -8903,14 +9310,14 @@ def fix_typo(fr, nbsp="\u202f", locale=""):
     for text, keep in parts:
         if not keep:
             if high:
-                text = re.sub(r"(?<=[^\s\u00a0\u202f])[ \u00a0\u202f]*([;!?])", nbsp + r"\1", text)
+                text = re.sub(r"(?<=[^\s\u00a0\u202f])[ \u00a0\u202f]*([;!?])", thin + r"\1", text)
             else:
                 text = re.sub(r"(?<=[^\s\u00a0\u202f])[ \u00a0\u202f]+([;!?])", r"\1", text)
-            text = re.sub(r"(?<=[^\s\u00a0\u202f\d])[ \u00a0\u202f]*:(?!\S*//)", nbsp + ":", text)
-            text = re.sub(r"(?<=\d)[ \u00a0\u202f]*:(?!\d)", nbsp + ":", text)
-            text = re.sub(r"«[ \u00a0\u202f]*", "«" + nbsp, text)
-            text = re.sub(r"[ \u00a0\u202f]*»", nbsp + "»", text)
-            text = UNIT_AFTER_NUM.sub(lambda m: m.group(1) + nbsp + m.group(3), text)
+            text = re.sub(r"(?<=[^\s\u00a0\u202f\d])[ \u00a0\u202f]*:(?!\S*//)", wide + ":", text)
+            text = re.sub(r"(?<=\d)[ \u00a0\u202f]*:(?!\d)", wide + ":", text)
+            text = re.sub(r"«[ \u00a0\u202f]*", "«" + wide, text)
+            text = re.sub(r"[ \u00a0\u202f]*»", wide + "»", text)
+            text = UNIT_AFTER_NUM.sub(lambda m: m.group(1) + (wide if m.group(3) == "%" else thin) + m.group(3), text)
         out.append(text)
     return "".join(out)
 

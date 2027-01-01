@@ -26,7 +26,8 @@ import qa_check as qa
 CODE = {".js", ".jsx", ".ts", ".tsx", ".vue", ".svelte", ".html", ".htm", ".swift", ".kt", ".java", ".dart", ".py", ".qml", ".xml", ".css", ".scss", ".less",
         ".cpp", ".cc", ".cxx", ".h", ".hpp", ".m", ".mm"}
 AWAY = {"node_modules", "dist", "build", ".git", "Pods", ".dart_tool", ".next", "DerivedData"}
-TOKEN = re.compile(r"\{\{[^{}]*\}\}|\$\{[^{}]*\}|\{[^{}\s][^{}]*\}|%(?:\d+\$)?[-+ 0#]*\d*(?:\.\d+)?(?:l?l)?[a-zA-Z@%]|</?[A-Za-z][^<>]*>|&\w+;")
+# As in qa_check.py: no space flag ("50% off" is not "% o"), and a percent sign straight after a digit is a percentage, unless it is doubled or has a position.
+TOKEN = re.compile(r"\{\{[^{}]*\}\}|\$\{[^{}]*\}|\{[^{}\s][^{}]*\}|(?<!\d)%(?:\d+\$)?[-+0#]*\d*(?:\.\d+)?(?:l?l)?[a-zA-Z@%]|(?<=\d)%(?:%|\d+\$[a-zA-Z@])|</?[A-Za-z][^<>]*>|&\w+;")
 ATTR = re.compile(r"""\b(?:placeholder|title|alt|aria-label|label)\s*=\s*(["'])((?:(?!\1).)*[^\W\d_]{2}(?:(?!\1).)*)\1""")
 MARKS = {"\u200e", "\u200f", "\u061c", "\u202a", "\u202b", "\u202c", "\u202d", "\u202e", "\u2066", "\u2067", "\u2068", "\u2069"}
 
@@ -261,7 +262,7 @@ def texts(source, target, locale=None):
         p, q = TOKEN.findall(x), TOKEN.findall(y)
         if collections.Counter(p) != collections.Counter(q):
             say("I18-10", k, "variables or tags differ: %s / %s" % (p, q))
-        elif [t for t in p if re.match(r"%[-+ 0#\d.]*[a-zA-Z@]", t)] != [t for t in q if re.match(r"%[-+ 0#\d.]*[a-zA-Z@]", t)] and len(set(p)) > 1:
+        elif [t for t in p if re.match(r"%[-+0#\d.]*[a-zA-Z@]", t)] != [t for t in q if re.match(r"%[-+0#\d.]*[a-zA-Z@]", t)] and len(set(p)) > 1:
             say("I18-10", k, "variables without numbers changed their order: %s / %s. Use %%1$s" % (p, q))
     return out
 

@@ -231,7 +231,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
 - Stop or go: Does this error stop the release, or can it wait for the next version?
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
-Detailed guidance ships for ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, id-ID, it-IT, ja-JP, ko-KR, th-TH, ur-PK, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
+Detailed guidance ships for ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, hi-IN, id-ID, it-IT, ja-JP, ko-KR, nl-NL, pl-PL, pt-BR, ru-RU, th-TH, tr-TR, ur-PK, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
 
 ---
 
@@ -2258,11 +2258,13 @@ def _units(text):
     return found
 
 
-def fix_typo(fr, nbsp="\u202f", locale=""):
-    """Fix spacing automatically for the locale. Never changes wording. Every locale but French is returned unchanged."""
+def fix_typo(fr, nbsp=None, locale=""):
+    """Fix spacing automatically for the locale. Never changes wording. Every locale but French is returned unchanged.
+    France: a narrow no-break space before ; ! ? and units, a normal one before : and % and inside « ». Canada: normal ones. nbsp: this one everywhere."""
     if not fr or not locale.lower().startswith("fr") or ICU.search(fr):
         return fr
     high = locale.lower() != "fr-ca"          # fr-CA: no space before ; ! ?
+    wide, thin = nbsp or "\u00a0", nbsp or ("\u202f" if high else "\u00a0")
     parts, out, pos = [], [], 0
     for m in re.finditer(PLACEHOLDER.pattern + "|" + TAG.pattern + r"|https?://\S+", fr):
         parts.append((fr[pos:m.start()], False))
@@ -2272,14 +2274,14 @@ def fix_typo(fr, nbsp="\u202f", locale=""):
     for text, keep in parts:
         if not keep:
             if high:
-                text = re.sub(r"(?<=[^\s\u00a0\u202f])[ \u00a0\u202f]*([;!?])", nbsp + r"\1", text)
+                text = re.sub(r"(?<=[^\s\u00a0\u202f])[ \u00a0\u202f]*([;!?])", thin + r"\1", text)
             else:
                 text = re.sub(r"(?<=[^\s\u00a0\u202f])[ \u00a0\u202f]+([;!?])", r"\1", text)
-            text = re.sub(r"(?<=[^\s\u00a0\u202f\d])[ \u00a0\u202f]*:(?!\S*//)", nbsp + ":", text)
-            text = re.sub(r"(?<=\d)[ \u00a0\u202f]*:(?!\d)", nbsp + ":", text)
-            text = re.sub(r"«[ \u00a0\u202f]*", "«" + nbsp, text)
-            text = re.sub(r"[ \u00a0\u202f]*»", nbsp + "»", text)
-            text = UNIT_AFTER_NUM.sub(lambda m: m.group(1) + nbsp + m.group(3), text)
+            text = re.sub(r"(?<=[^\s\u00a0\u202f\d])[ \u00a0\u202f]*:(?!\S*//)", wide + ":", text)
+            text = re.sub(r"(?<=\d)[ \u00a0\u202f]*:(?!\d)", wide + ":", text)
+            text = re.sub(r"«[ \u00a0\u202f]*", "«" + wide, text)
+            text = re.sub(r"[ \u00a0\u202f]*»", wide + "»", text)
+            text = UNIT_AFTER_NUM.sub(lambda m: m.group(1) + (wide if m.group(3) == "%" else thin) + m.group(3), text)
         out.append(text)
     return "".join(out)
 

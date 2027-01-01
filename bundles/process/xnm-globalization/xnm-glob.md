@@ -629,7 +629,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
 - Stop or go: Does this error stop the release, or can it wait for the next version?
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
-Detailed guidance ships for ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, id-ID, it-IT, ja-JP, ko-KR, th-TH, ur-PK, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
+Detailed guidance ships for ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, hi-IN, id-ID, it-IT, ja-JP, ko-KR, nl-NL, pl-PL, pt-BR, ru-RU, th-TH, tr-TR, ur-PK, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
 
 ---
 
@@ -663,7 +663,7 @@ Every part may be said in a sentence, given as `name=value`, or stand in the pro
 4. A name without a region stays without one: `es`, `pt`, `ar`. Ask for the region only where it changes the text.
 
 ## What is known about a language
-`references/languages.json` holds short general guidance in layers (all languages, language, script, region) for ar, de, en, es, fa, fi, fr, fr-CA, he, hi, hr, id, it, ja, ko, nl, pt, ru, sl, th, ur, uz, vi, zh. `python scripts/l10n_language.py show hr` prints what holds and where from; `look translations.csv` lists places to look at. RULE: a breach is a fault. ADVICE: a reason to look. Basis: STANDARD, GUIDE or ASSISTANT; **no speaker has confirmed any line**. The locale packs in the translation skills go further for eighteen locales. The project's sheet Languages goes before all of it, and a locked line of the brand before a narrower one.
+`references/languages.json` holds short general guidance in layers (all languages, language, script, region) for ar, de, en, es, fa, fi, fr, fr-CA, he, hi, hr, id, it, ja, ko, nl, pl, pt, ru, sl, th, tr, ur, uz, vi, zh. `python scripts/l10n_language.py show hr` prints what holds and where from; `look translations.csv` lists places to look at. RULE: a breach is a fault. ADVICE: a reason to look. Basis: STANDARD, GUIDE or ASSISTANT; **no speaker has confirmed any line**. The locale packs in the translation skills go further for eighteen locales. The project's sheet Languages goes before all of it, and a locked line of the brand before a narrower one.
 
 Any other language works as well: `l10n_language.py add sw-KE --out Languages.csv` gives a table of proposals to correct, in Excel, without a change of code. Drafts never wait for it; say that the language is not described.
 

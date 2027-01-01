@@ -167,6 +167,11 @@
    "evals/language/check_language.py"
   ],
   [
+   "skills",
+   "Plural forms, decimal signs and the packs say what CLDR 48 says",
+   "evals/language/check_cldr.py"
+  ],
+  [
    "repository",
    "200 hard texts: form, sets kept apart, frozen criteria",
    "evals/challenge/check_challenge.py"
@@ -178,7 +183,7 @@
   ],
   [
    "skills",
-   "Language guidance in layers, eighteen languages by the names people write",
+   "Language guidance in layers, languages by the names people write",
    "sources/xnm-globalization/src/scripts/test_l10n_language.py"
   ],
   [

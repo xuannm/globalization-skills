@@ -2,6 +2,19 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
+## Not released
+
+Faults in the checks and in the facts about languages are corrected, and six more languages have a pack. Same skills, same names.
+
+- **Six packs:** Brazilian Portuguese (pt-BR), Russian (ru-RU), Polish (pl-PL), Turkish (tr-TR), Hindi (hi-IN) and Dutch (nl-NL, with what changes for Flanders). Address, good and weak wording for each kind of text, marks, numbers, plural forms, signs of a translated text. Each line says what it rests on; **no native speaker has confirmed them.** `l10n_language.py look` finds more in these languages, and Polish and Turkish for the first time.
+- **A percentage is no variable:** `i18n_check.py texts` read "Save 50% off" as if `% o` were a variable and could stop a right translation. It now reads percent signs as `qa_check.py` does.
+- **Plural forms in PO files:** which number is which form is read from the formula in `Plural-Forms`, no longer taken from a fixed order. Latvian forms stood in the wrong places without a word; Czech, Slovak and Lithuanian files were refused; headers that count in another order are right now. A header without its formula, or with a formula that does not fit `nplurals`, is refused with the reason.
+- **Arabic:** from 100 on the last two digits decide the plural form: 103 is like 3, 111 like 11. The pack said "100 and more" for the last form.
+- **French (France):** the pack and the short guidance said different things. Both now: vous or tu, one of them, vous without an answer; a narrow no-break space before `; ! ?`, a normal one before `:` and inside « ». `fix_typo` writes these two widths; given one space, it writes that one everywhere as before.
+- **German:** `sensible Daten` is right for "sensitive data"; the pack had sent it to `vertraulich`, which is "confidential".
+- **Dutch, Hindi, Russian, Portuguese:** lines of the short guidance corrected, among them the plural with an apostrophe, the gender in the Russian past tense, and `online winkel`, which was reported as a fault and is right.
+- **A check against CLDR:** `evals/language/check_cldr.py` compares the plural tables, decimal signs, number samples and plural tables of the packs with CLDR 48, so that such faults are found before a release.
+
 ## 1.8.0 (2027-01-01)
 
 Faults that passed until now are found: messages with plural or choice are compared branch by branch, keys in the code are held against the file, and two forms of a file are compared. Terms bind only where they fit. Same skills, same names.

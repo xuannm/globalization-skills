@@ -47,16 +47,16 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - Digits inside a number run left to right. [S] A range is safer in words: `من ١٠ إلى ٢٠ سبتمبر`. [G]
 
 ## Number and noun
-Six branches: zero, one, two, few (3 to 10), many (11 to 99), other (100 and more). [C]
+Six branches, and from 100 on the last two digits decide: 103 is few like 3, 111 is many like 11. Only 100 to 102, 200 to 202 and so on are other. [C]
 
-| Branch | Text for "files" | Note |
-|---|---|---|
-| zero | لا توجد ملفات | a sentence, not "0" |
-| one | ملف واحد | the word, without a digit |
-| two | ملفان | the dual; after a verbal noun `ملفين` |
-| few | {count} ملفات | plural |
-| many | {count} ملفًا | singular with tanwin |
-| other | {count} ملف | singular |
+| Branch | Numbers | Text for "files" | Note |
+|---|---|---|---|
+| zero | 0 | لا توجد ملفات | a sentence, not "0" |
+| one | 1 | ملف واحد | the word, without a digit |
+| two | 2 | ملفان | the dual; after a verbal noun `ملفين` |
+| few | 3 to 10, 103 to 110, 1003 | {count} ملفات | plural |
+| many | 11 to 99, 111 to 199, 1011 | {count} ملفًا | singular with tanwin |
+| other | 100 to 102, 200 to 202, 1000 | {count} ملف | singular |
 
 [C for the branches; G for writing 1 and 2 in words; L for the forms] The number itself is mostly shown as a digit, so the reversed gender of 3 to 10 shows only when it is written in words: `ثلاث صور`, `ثلاثة ملفات`. [G2]
 

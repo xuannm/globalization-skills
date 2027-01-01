@@ -326,6 +326,33 @@ case("po", "a lost %s is refused", ("Hello %s", "BROKEN") in [x[:2] for x in rep
 case("po", "a doubled entry is refused", "twice" in refused(lambda: lf.read(file("t.po", 'msgid "a"\nmsgstr "b"\n\nmsgid "a"\nmsgstr "c"\n'))))
 case("po", "a broken line is refused", "no PO" in refused(lambda: lf.read(file("u.po", 'msgid "a\nmsgstr "b"\n'))))
 
+# which number is which form: only the formula says
+SIGNS = {"zero": "Z", "one": "O", "two": "T", "few": "F", "many": "M", "other": "R"}
+def po_order(loc, head):
+    q = file("h.po", 'msgid ""\nmsgstr ""\n"Plural-Forms: %s\\n"\n\nmsgid "%%d file"\nmsgid_plural "%%d files"\nmsgstr[0] ""\n' % head)
+    out = give(q, [{"Key": "%d file#" + c, "Target": "%d " + s} for c, s in SIGNS.items()], loc)[1]
+    return "".join(re.findall(r'^msgstr\[\d\] "%d (.)"', out, re.M))
+SLAV = "n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2"
+for what, loc, head, want in (
+        ("Latvian, the header most files have", "lv-LV", "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : 2);", "ORZ"),
+        ("Latvian, the order of CLDR", "lv-LV", "nplurals=3; plural=(n % 10 == 0 || n % 100 >= 11 && n % 100 <= 19) ? 0 : ((n % 10 == 1 && n % 100 != 11) ? 1 : 2);", "ZOR"),
+        ("Czech, three forms for whole numbers", "cs-CZ", "nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;", "OFR"),
+        ("Lithuanian", "lt-LT", "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2);", "OFR"),
+        ("Croatian, the last form is other", "hr-HR", "nplurals=3; plural=(%s);" % SLAV, "OFR"), ("Russian", "ru-RU", "nplurals=3; plural=(%s);" % SLAV, "OFM"),
+        ("Russian with a form for exactly 1", "ru-RU", "nplurals=4; plural=(n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);", "OFMO"),
+        ("Polish", "pl-PL", "nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);", "OFM"),
+        ("Slovenian, counted from the last", "sl-SI", "nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n%100==4 ? 3 : 0);", "ROTF"),
+        ("Arabic", "ar-SA", "nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);", "ZOTFMR"),
+        ("Turkish, 0 with 1", "tr-TR", "nplurals=2; plural=(n > 1);", "OR"), ("Turkish, 0 with the rest", "tr-TR", "nplurals=2; plural=(n != 1);", "OR"),
+        ("Brazil", "pt-BR", "nplurals=2; plural=(n > 1);", "OR"), ("Hindi", "hi-IN", "nplurals=2; plural=(n != 1);", "OR"), ("Dutch", "nl-NL", "nplurals=2; plural=(n != 1);", "OR"),
+        ("French with a form for millions", "fr-FR", "nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;", "OMR"), ("Vietnamese", "vi-VN", "nplurals=1; plural=0;", "R")):
+    got = po_order(loc, head)
+    case("po", "forms by number, " + what, got == want, (got, want))
+for what, loc, head, want in (("too few forms", "pl-PL", "nplurals=2; plural=(n != 1);", "needs 3"), ("no formula", "de-DE", "nplurals=2;", "no formula"), ("a number nobody reaches", "de-DE", "nplurals=3; plural=(n != 1);", "its formula gives"),
+                              ("code in the formula", "de-DE", "nplurals=2; plural=__import__('os');", "cannot be read"), ("division by nothing", "de-DE", "nplurals=2; plural=n/0;", "cannot be read")):
+    said = refused(lambda: po_order(loc, head))
+    case("po", "a header is refused: " + what, want in said, said)
+
 # ---------------------------------------------------------------- YAML
 Y = '''# Texts
 en:

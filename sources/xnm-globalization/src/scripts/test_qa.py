@@ -183,6 +183,10 @@ def main():
     ok = qa.fix_typo("Supprimer le profil ?", locale="fr-CA") == "Supprimer le profil?" and qa.fix_typo("Tür: offen", locale="de-DE") == "Tür: offen"
     bad += not ok
     print("%-4s fix_typo by locale" % ("OK" if ok else "FAIL"))
+    ok = (qa.fix_typo("Attention: «Eco» actif; 20% à 80km/h!", locale="fr-FR") == "Attention\u00a0: «\u00a0Eco\u00a0» actif\u202f; 20\u00a0% à 80\u202fkm/h\u202f!"
+          and qa.fix_typo("Attention: 20%", locale="fr-CA") == "Attention\u00a0: 20\u00a0%" and qa.fix_typo("Prêt!", "\u00a0", "fr-FR") == "Prêt\u00a0!")
+    bad += not ok
+    print("%-4s fix_typo: narrow before ; ! ?, normal before : and inside quotation marks, or the one that is given" % ("OK" if ok else "FAIL"))
     G2 = [{"Term_EN": "saved card", "Term_Target": "carte enregistrée", "Forbidden_Target": "carte sauvée"},
           {"Term_EN": "active filter", "Term_Target": "filtre actif"},
           {"Term_EN": "USB port", "Term_Target": "port USB"},

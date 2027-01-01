@@ -71,7 +71,7 @@ Triggered by "how do we count faults", "be stricter with ...", "did this deliver
 - An open Critical or Major stops a text whatever the score, confirmed or not. Never change the model to make a delivery pass: a new version, decided by a name, and everything counted again.
 
 ## The language itself
-`python scripts/l10n_language.py look translations.csv --project P` lists breaches of a rule (letters of another script, lost marks, two sets of digits) and signs of a translated text for eighteen languages and more, and texts that address people in another way than the rest. A RULE is a fault. ADVICE is only a place to read: say why it is wrong here, or leave it. `show <language>` prints what holds; `references/parameters.md` says how languages may be named.
+`python scripts/l10n_language.py look translations.csv --project P` lists breaches of a rule (letters of another script, lost marks, two sets of digits) and signs of a translated text for 25 languages, and texts that address people in another way than the rest. A RULE is a fault. ADVICE is only a place to read: say why it is wrong here, or leave it. `show <language>` prints what holds; `references/parameters.md` says how languages may be named.
 
 ## Weak and strong
 | | Weak | Strong |

@@ -319,16 +319,16 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 - Digits inside a number run left to right. [S] A range is safer in words: `من ١٠ إلى ٢٠ سبتمبر`. [G]
 
 ## Number and noun
-Six branches: zero, one, two, few (3 to 10), many (11 to 99), other (100 and more). [C]
+Six branches, and from 100 on the last two digits decide: 103 is few like 3, 111 is many like 11. Only 100 to 102, 200 to 202 and so on are other. [C]
 
-| Branch | Text for "files" | Note |
-|---|---|---|
-| zero | لا توجد ملفات | a sentence, not "0" |
-| one | ملف واحد | the word, without a digit |
-| two | ملفان | the dual; after a verbal noun `ملفين` |
-| few | {count} ملفات | plural |
-| many | {count} ملفًا | singular with tanwin |
-| other | {count} ملف | singular |
+| Branch | Numbers | Text for "files" | Note |
+|---|---|---|---|
+| zero | 0 | لا توجد ملفات | a sentence, not "0" |
+| one | 1 | ملف واحد | the word, without a digit |
+| two | 2 | ملفان | the dual; after a verbal noun `ملفين` |
+| few | 3 to 10, 103 to 110, 1003 | {count} ملفات | plural |
+| many | 11 to 99, 111 to 199, 1011 | {count} ملفًا | singular with tanwin |
+| other | 100 to 102, 200 to 202, 1000 | {count} ملف | singular |
 
 [C for the branches; G for writing 1 and 2 in words; L for the forms] The number itself is mostly shown as a digit, so the reversed gender of 3 to 10 shows only when it is written in words: `ثلاث صور`, `ثلاثة ملفات`. [G2]
 
@@ -384,7 +384,7 @@ Eastern or Western digits for this product; verbal noun or imperative on buttons
 # de-DE locale pack (Germany)
 
 Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
-**[C]** CLDR 48, formatted by ICU 78. **[S]** Amtliches Regelwerk der deutschen Rechtschreibung 2024, https://www.rechtschreibrat.com/DOX/RfdR_Amtliches-Regelwerk_2024.pdf (read in parts). **[S2]** DIN 5008 as summed up by the University of Passau, https://www.uni-passau.de/fileadmin/dokumente/beschaeftigte/kommunikation_marketing/webredaktion/DIN_5008.pdf. **[G]** Mozilla style guide German, https://mozilla-l10n.github.io/styleguides/de/. All read December 2026.
+**[C]** CLDR 48, formatted by ICU 78. **[S]** Amtliches Regelwerk der deutschen Rechtschreibung 2024, https://www.rechtschreibrat.com/DOX/RfdR_Amtliches-Regelwerk_2024.pdf (read in parts). **[S2]** DIN 5008 as summed up by the University of Passau, https://www.uni-passau.de/fileadmin/dokumente/beschaeftigte/kommunikation_marketing/webredaktion/DIN_5008.pdf. **[S3]** GDPR, recital 10 of the German text, read at https://www.activemind.legal/de/gesetze/dsgvo/erwaegungsgrund-10/. **[G]** Mozilla style guide German, https://mozilla-l10n.github.io/styleguides/de/. All read December 2026.
 
 ## Form of address and sentence form
 - **Sie** or **du**: one of them in the whole product, with its possessives and imperatives. The project decides; ask once. Without an answer use Sie and say so. [G for Sie in software, J as default]
@@ -425,7 +425,7 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 ## Wording
 - Verbs instead of noun chains: `prüfen`, not `eine Überprüfung durchführen`. [J]
 - Loanwords that everybody uses stay and take German grammar: `App`, `Update`, `Cookie`. German where the word is alive: `herunterladen`, `Einstellungen`, `Startseite`, `Schaltfläche`. [G]
-- False friends: `eventuell` is "possibly", `aktuell` is "current", `sensibel` is "sensitive" of people (data: `vertraulich`), `Chef` is "boss". [L]
+- False friends: `eventuell` is "possibly", `aktuell` is "current", `sensibel` is "sensitive", never "sensible" (`vernünftig`), `Chef` is "boss". [L] "Sensitive data" is `sensible Daten`, as the German text of the GDPR says it [S3]; `vertraulich` is "confidential".
 - Persons: prefer words without gender, `Team`, `Person`, `Mitglied`, `alle`. For `:`, `*` or pairs follow the project and use one form. [J]
 - Austria and Switzerland are packs of their own. Known differences: de-AT writes `€ 1.250,00` and `Jänner`; de-CH writes `1’234.50`, `80%`, never ß. [C for formats, L for words]
 
@@ -783,22 +783,22 @@ The other signs stand in `fr-FR.md` and hold here too. English is near in Canada
 Applies to every channel unless the project's approved glossary or writing guidelines say otherwise. These are writing conventions, not legal evidence.
 
 ## Form of address and sentence form
-- Address the user as **vous**. Never tu.
+- Address: **vous** or **tu**, one of them in the whole product, with its possessives and imperatives. The project decides; without an answer use vous and say so. The forms below are those of vous.
 - Buttons and commands: infinitive. `Désactiver`, `Verrouiller les portes`.
 - States: past participle or adjective, agreeing in gender and number with the object. `Désactivé`, `Portes verrouillées`.
 - Titles and labels: noun phrase, no leading article for a short label. `Limite de recharge`.
-- Instructions to the user in a warning: imperative in the vous form.
+- Instructions to the user in a warning: imperative in the chosen form of address.
 - System messages: full sentence, present tense. Avoid long passives.
 - One source string used for both a button and a state (for example "Off") needs two French versions. If there is only one String ID, record `HOLD` and suggest splitting the ID.
 
 ## Spelling and punctuation
-- Narrow no-break space (U+202F) before `; : ! ?` and inside `« »`. If the product font lacks U+202F, use U+00A0 and say so in the report.
+- A no-break space before `; : ! ?` and inside `« »`, always. Its width: narrow (U+202F) before `; ! ?`, normal (U+00A0) before `:` and inside `« »`, after the rules of the Imprimerie nationale as the University of Liège teaches them (https://orbi.uliege.be/handle/2268/298446). One width for all of them is also usual; the project takes one way. If the product font lacks U+202F, use U+00A0 and say so in the report.
 - Typographic apostrophe `’` in display text. Quotation marks are `« »`.
 - Capitalize only the first word of a sentence and proper names. No English-style title case. Keep accents on capitals: `État`, `À propos`.
 - No final full stop on labels, buttons and titles. A final full stop on full sentences in body text.
 
 ## Numbers, units, time
-- The decimal separator is a comma: `2,5 bar`. The thousands separator is a no-break space: `1 000 km`.
+- The decimal separator is a comma: `2,5 bar`. The thousands separator is a narrow no-break space (CLDR 48): `1 000 km`.
 - No-break space between number and unit, including `%` and `°C`: `80 %`, `21 °C`, `50 km/h`, `11 kW`.
 - Metric units. Never convert units or values on your own; if the source uses miles or °F, ask.
 - 24-hour clock. Choose one form for the whole project, `14:30` or `14 h 30`, per the guidelines; where there are none, use `14:30` on screen.
@@ -831,7 +831,7 @@ The long question fits where the loss is great. A passive with `par` is right wh
 - Plurals: 0 and 1 take the singular in French. In ICU plural, the `one` branch includes 0.
 
 ## What the QA script applies for this locale
-`scripts/qa_check.py` with `locale="fr-FR"` checks and fixes spacing before punctuation, inside `« »`, and between number and unit; it warns about a decimal point, straight quotes and Canadian wording. When matching terminology, the script accepts common plural and feminine forms.
+`scripts/qa_check.py` with `locale="fr-FR"` checks and fixes spacing before punctuation, inside `« »`, and between number and unit (either no-break space passes; the fix writes the widths named above); it warns about a decimal point, straight quotes and Canadian wording. When matching terminology, the script accepts common plural and feminine forms.
 
 ---
 
@@ -916,6 +916,97 @@ Plural or wording without gender for this brand; which terms stay English; `־` 
 
 ## What the scripts apply for this locale
 `qa_check.py`: numbers, the plural branches one, two, other. `l10n_language.py look`: two genders with a slash, `אתה`, vowel signs in running text, a prefix right before Latin letters, a plural after 1, `על ידי`, `בהצלחה`; `drift`: `שלך` and `שלכם`. The gender of a verb form is not seen by a script: `שמור` can be a command or an adjective.
+
+---
+
+## File: `references/locales/hi-IN.md`
+
+# hi-IN locale pack (India)
+
+Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78. **[S]** Central Hindi Directorate (केंद्रीय हिंदी निदेशालय), standard of Devanagari and Hindi spelling, edition 2024, https://chd.education.gov.in/sites/default/files/devanagarilipiandhindivartanikamankikaran.pdf. **[S2]** W3C, Indic Layout Requirements, https://www.w3.org/TR/ilreq. **[G]** Mozilla style guide Hindi, https://www.github.com/mozilla-l10n/styleguides/blob/main/docs/hi-IN/README.md. **[G2]** Unbabel, language guidelines Hindi, https://help.unbabel.com/hc/en-us/articles/360008922813-Language-Guidelines-Hindi. **[G3]** Proton, guidance for Hindi, https://localize.proton.me/t/guidance-for-hindi/751. **[G4]** R. Ishida, Devanagari (Hindi) orthography notes, https://r12a.github.io/scripts/deva/hi. All read January 2027. W3C, Devanagari Script Resources (https://www.w3.org/TR/deva-lreq/) was read too: it asks the questions on lines and spacing and gives no figures.
+
+## Form of address and sentence form
+- **आप** with its verb forms, never beside `तुम`. [G] A guide for a chat product chooses a familiar form; that is a decision about the voice, not a default. [J]
+- Buttons and instructions: polite imperative in `-एँ`/`-ें`: `सहेजें`, `हटाएँ`. [G] Not `सहेजो`, not the infinitive `सहेजना`. One ending on all buttons. [J]
+- **Verbs show the gender of the reader**: `आप जारी रखना चाहते हैं` speaks to a man or to people in general. Write about the thing, or ask briefly: `जारी रखें?` [G2, G3] No `चाहते/चाहती`. [J]
+- States: `है` or `हो गया`/`हो गई` that agrees with the noun: `कैमरा बंद है`, `फ़ाइल सहेजी गई`, `बदलाव सहेजे गए`. One ID for several nouns: `HOLD`, and suggest splitting it. [L]
+- The verb stands at the end. [L]
+
+## By kind of text
+| Kind | Source | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | Save changes | बदलाव सहेजें | बदलावों को बचाओ | polite form; बचाना is to rescue |
+| State | Signed in | साइन इन किया हुआ है | हस्ताक्षरित | that is a signed paper |
+| Progress | Downloading… | डाउनलोड हो रहा है… | डाउनलोड करें… | reads as the button |
+| Error | Couldn't save. Check your connection. | बदलाव सहेजे नहीं जा सके। इंटरनेट कनेक्शन जाँचें। | उफ़! कुछ गलत हो गया। | what failed and what helps |
+| Warning | This permanently deletes your account. | आपका खाता हमेशा के लिए मिट जाएगा। इसे वापस नहीं लाया जा सकेगा। | यह आपके खाते को स्थायी रूप से हटाता है। | यह as an actor copies the English |
+| Form field | Email address | ईमेल पता | इलेक्ट्रॉनिक डाक पता | nobody says it |
+| Form help | At least 8 characters | कम से कम 8 वर्ण | कम से कम 8 चरित्र | चरित्र is a person's character |
+| Question | Delete 3 photos? | 3 फ़ोटो हटाएँ? | क्या आप 3 फ़ोटोज़ को हटाना चाहते हैं? | no gender of the reader, no English plural |
+| Notification | Your order has shipped | आपका ऑर्डर भेज दिया गया है | आपका आदेश भेजा गया | आदेश is a command |
+
+## Spelling and punctuation
+- A sentence ends with `।`, not with `|`. [G, G2, G3] No space before it, one after. [G2, G4] Many products write a full stop instead; then everywhere. [J] None on titles and buttons. [G3] The other marks are those of English. [S]
+- Colon: the standard sets it a little apart from the word, so that it is not read as the letter `ः` [S]; [G2] has no space before any mark, [G3] a no-break space. One form, and never `ः` typed for a colon.
+- No comma before `और` and `या`. [G2, G3] The list format of CLDR has one: `A, B, और C`. [C] Check what the formatter gives.
+- **Postpositions** stand apart from a noun and join a pronoun: `फ़ाइल में`, `आपको`, `उसने`; of two, the first joins: `आपके लिए`. Parts of a verb stand apart: `किया जा सकता है`. [S]
+- `गया, गई, गए`; `अर्थात्`; `कॉलेज`, `ऑफिस` with `ॉ`. [S] `नई`, `नए` for the adjective is what most products write. [J]
+- **Chandrabindu** where no sign stands above the line, otherwise a dot: `हटाएँ`, `जाँचें`, `में`. [S] [G3] and many products write only the dot: `हटाएं`. One way for the project.
+- **Nukta**: the standard leaves it out of words that Hindi has absorbed (`कलम`, `दाग`) [S]; [G2] writes it for the sounds of क़ ख़ ग़ ज़ फ़; [G3] only in `ज़`. Without an answer: `ज़` and `फ़` where they are heard (`फ़ाइल`, `ज़रूरी`), never in `फिर`, `सफल`, `फल`. [J; फिर G2] `ड़` and `ढ़` are letters of their own and always keep the dot. [L]
+
+## Numbers, units, time
+- **Groups of lakh and crore**: `12,34,567.5`, `1,00,000`, not `100,000`. [C, G, G3, G4]
+- Digits 0 to 9, the official form too [S]; not ०१२ [G, G2, G3]. `80%`, no space. [C, G2]
+- `21.5 कि॰ग्रा॰`, `21.5°से॰` [C]; `किग्रा` or `kg` is usual on screens [J].
+- `₹1,250.00` [C]; [G2, G3] put a space after the sign. Large amounts in words: `12 लाख`. [C]
+- `21 दिसंबर 2026`; short `21/12/26` [C], better with the full year where it matters [J].
+- **Clock**: `2:30 pm` [C], with Latin letters. In a sentence `2:30 बजे` [G for बजे], with the part of the day `दोपहर 2:30` [C]; [G3] takes 24 hours. Decide, do not mix.
+
+| Branch | Numbers | Text for "files" | Note |
+|---|---|---|---|
+| one | 0 to 1 | {count} फ़ाइल | for 0 better a sentence: कोई फ़ाइल नहीं |
+| other | 2 to 1000 | {count} फ़ाइलें | the verb agrees too |
+
+[C for the branches, L for the forms] 0 is in `one`, not in `other`; so is a part of one, such as 0.5. [C] The noun after a number:
+- feminine, plural form: `3 फ़ाइलें हटाई गईं`; masculine in -ा: `3 महीने`; other masculine nouns do not change, the verb does: `3 संदेश हटाए गए`. [L]
+- **Before a postposition the oblique form**: `3 फ़ाइलों में`, `3 संदेशों को`, `1 महीने में`. Two sentences with the same noun need two texts. [L]
+
+## Wording
+- Everyday English words in Devanagari: `फ़ाइल`, `पासवर्ड`, `डाउनलोड`, `सेटिंग`. [G3] Names of products and firms stay in Latin letters. [G, G2] A hard term is explained or transliterated. [G]
+- One word never mixes both scripts; with a space it is right: `PIN डालें`, `Wi-Fi बंद है`. [L]
+- No English plural s on a loanword: `3 ईमेल`, not `3 ईमेल्स`. [G3]
+- Each loanword needs a gender in the glossary: speakers differ (`ईमेल`, `फ़ोटो`). [J]
+- `सहेजें` or `सेव करें`, `हटाएँ` or `मिटाएँ`: one of each pair. [J]
+
+## Signs of a translated text
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| के द्वारा for every "by" | फ़ाइल व्यवस्थापक के द्वारा हटाई गई। | व्यवस्थापक ने फ़ाइल हटाई। |
+| सफलतापूर्वक for "successfully" | फ़ाइल सफलतापूर्वक अपलोड हो गई। | फ़ाइल अपलोड हो गई। |
+| कृपया in every request | कृपया अपना नाम डालें। | अपना नाम डालें। |
+| "this" as subject | यह आपकी सभी फ़ाइलों को मिटा देगा। | इससे आपकी सभी फ़ाइलें मिट जाएँगी। |
+| एक for "a" | जारी रखने के लिए एक फ़ाइल को चुनें। | जारी रखने के लिए फ़ाइल चुनें। |
+| को after every object | इस संदेश को हटाएँ | यह संदेश हटाएँ |
+| "your" before every noun | अपने फ़ोन को अपने फ़िंगरप्रिंट से सुरक्षित करें | फ़ोन को फ़िंगरप्रिंट से सुरक्षित करें |
+| the order of an English clause | वह फ़ाइल, जिसे आपने चुना है, बहुत बड़ी है। | आपकी चुनी हुई फ़ाइल बहुत बड़ी है। |
+
+`द्वारा` is right in formal texts and where the doer is the news; `को` where one certain thing is meant; `कृपया` where people must wait. Basis: [J]. A sign is a place to look, no fault by itself.
+
+## Points easily missed when translating into Hindi
+- "Your" is `अपना` when the reader is the one who acts: `अपना पासवर्ड बदलें`, not `आपका पासवर्ड बदलें`. It agrees with the thing: `अपनी फ़ाइल`, `अपने खाते में`. [L]
+- A variable does not show its gender. With `ने` the verb follows the object, so the doer stays open: `{name} ने फ़ाइल हटाई`. `{name} शामिल हुआ` takes a man for granted; `{name} अब ग्रुप में है` does not. [L]
+- Before a postposition a noun changes: put a known one behind the variable: `{name} फ़ोल्डर में`. [L]
+- **Joined letters** (`क्ष`, `द्ध`, `ट्ट`) and vowel signs belong to one syllable: never cut inside it for a line, a shortened text or a first letter; no line starts with `।`. [S2] Spacing between letters breaks the line on top. [G4]
+- Signs stand above and below the letters, higher than in Latin. [G4] Line height from about 1.4, and look at `हूँ`, `ट्ठ`, `र्कृ` in the picture. [J] A circle instead of a letter, or a sign beside its letter, is a font or encoding fault. [L]
+- No capitals and no italics to stress a word: use weight. [J]
+- Roughly as long as English, but taller. [J]
+
+## Ask a native speaker
+How many English words; nukta and chandrabindu; `।` or a full stop; gender of the central loanwords; `सहेजें` or `सेव करें`.
+
+## What the scripts apply for this locale
+`qa_check.py`: numbers, plural branches. `l10n_language.py look`: a vowel sign without its letter, Latin letters inside a Hindi word, `|` or a space at the end of a sentence, groups of three digits, two sets of digits, a pronoun split from its postposition, `फ़िर`, two genders with a slash, an English plural s, `के द्वारा`, `सफलतापूर्वक`; `drift`: आप and तुम. Gender, the oblique form and joined letters in the picture are read by a person or an assistant.
 
 ---
 
@@ -1215,6 +1306,374 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 
 ---
 
+## File: `references/locales/nl-NL.md`
+
+# nl-NL locale pack (Netherlands, with what changes for Flanders)
+
+Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78. **[S]** Leidraad of the Taalunie, as published in the Staatscourant 2006, 49, https://zoek.officielebekendmakingen.nl/stcrt-2006-49-p12-SC73416.pdf (read in parts). **[S2]** Flemish government, De regels op een rij: Spelling, with the mark "Officiële spelling" and after the word list of 2015, https://publicaties.vlaanderen.be/view-file/51624 (read in parts). **[G]** Onze Taal, https://onzetaal.nl/taalloket/tijden-noteren and https://onzetaal.nl/taalloket/datumnotatie. **[G2]** Team Taaladvies, Flemish government, pages gradenteken-spatie, eenheden-en-symbolen-spatie and, under woordgebruik/standaardtaal, standaardtaal-verschillen-tussen-belgie-en-nederland of https://www.vlaanderen.be/team-taaladvies/taaladviezen/; https://www.vlaanderen.be/taaladvies/taaladviezen/euro-eur-eu; https://www.vlaanderen.be/intern/werkplek/ondersteuning/heerlijk-helder/u-of-je. **[G3]** Proton, https://localize.proton.me/t/guidance-for-dutch/122. **[G4]** Unbabel, https://help.unbabel.com/hc/en-us/articles/360006354814-Language-Guidelines-Dutch. **[G5]** IPLO, Dutch government, https://iplo.nl/digitaal-stelsel/toepasbare-regels/maken-testen/schrijfwijzer/juiste-spelling-interpunctie/. All read January 2027. The pages of taaladvies.net and woordenlijst.org were not read.
+
+## Form of address and sentence form
+- **je** or **u**: one of them in the whole product. [G2] Proton takes u [G3], many consumer products je. The project decides; without an answer je for a consumer product, u for a bank or an authority, and say so. [J]
+- Possessives follow: `je` or `jouw`, `uw`. [G2] `je` is the plain form; `jij`, `jou`, `jouw` only with stress. [G2] `u`, `uw` in small letters. [S2, G3]
+- Buttons and commands: infinitive, object first: `Wijzigingen opslaan`, `Annuleren`. This needs no address at all. [J]
+- States: participle or adjective: `Ingelogd`, `Uit`, `Verbonden`. [J]
+- Instructions in a sentence: imperative, the stem of the verb: `Controleer de verbinding`. Separable verbs split: `Log in`, `Meld je aan`, `Vul je naam in`. [L]
+
+## By kind of text
+| Kind | Source | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | Save changes | Wijzigingen opslaan | Sla wijzigingen op | infinitive, object first |
+| State | Signed in | Ingelogd | Je bent succesvol ingelogd | a state needs no sentence and no "successfully" |
+| Progress | Downloading… | Bezig met downloaden… | Downloaden… | the infinitive alone reads as the button; fine beside a moving bar |
+| Error | Couldn't save. Check your connection. | De wijzigingen zijn niet opgeslagen. Controleer je internetverbinding. | Oeps! Er ging iets mis. | what failed and what helps |
+| Warning | This permanently deletes your account. | Je account wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt. | Dit zal je account permanent verwijderen. | "dit zal" copies the English; "permanent" is lasting, not final |
+| Form field | Email address | E-mailadres | Email adres | one word, with the hyphen of e-mail |
+| Form help | At least 8 characters | Minimaal 8 tekens | Tenminste 8 karakters | false friend; "ten minste" is two words |
+| Question | Delete 3 photos? | 3 foto's verwijderen? | Weet je zeker dat je 3 foto's wilt verwijderen? | short, and the verb is seen sooner |
+| Notification | Your order has shipped | Je bestelling is onderweg | Je order is verscheept | "verscheept" means by ship |
+
+## Spelling and punctuation
+- Compounds are one word, those with English parts too: `accountinstellingen`, `internetverbinding`. [S 6.2, 12.1] Never a space.
+- A hyphen where vowels clash (`foto-upload`, `radio-uitzending`), with letters, digits and initialisms (`e-mail`, `pdf-bestand`, `24-uursservice`); allowed where a long word is hard to read. [S 6.3, 7.2; S2]
+- Plural with `'s` only after a long vowel written with one letter: `foto's`, `pagina's`, `menu's`, `baby's`; and after initialisms: `pdf's`. Not after other endings: `accounts`, `updates`, `apps`, `cookies`, `cafés`, `cadeaus`. [S 13.2, S2; L for the examples]
+- Trema where vowels clash inside one word: `geüpload`, `reünie`, `tweeën`. [S 7.2]
+- English verbs take Dutch endings on the English stem: `downloaden, gedownload`; `updaten, geüpdatet`; `upgraden, geüpgraded`. [S 12.2, S2; L for updaten]
+- No -t before `je` or `jij` as subject: `Heb je …?`, `Word je …?`; but `Wordt je account …?`, where the account is the subject. [S2]
+- Capitals for the first word and names only, no title case. [G3] Languages take a capital (`het Nederlands`), days and months do not (`maandag`, `mei`). [S 16.3, 16.4] `IJ` is one letter: `IJsland`, and `IJs` at the start. [S2]
+- Quotation marks: “ ” [G3], or ‘ ’ for names and mentions [G4]. One form in the project. `één` with accents where it means the number. [G4]
+
+## Numbers, units, time
+- `1.234.567,5`, four digits with the point too: `1.234,5`. `80%`, `21,5°C`, `21,5 kg`, `€ 1.250,00`. [C] After `€` stands a no-break space; before a unit in your own texts too. [G3]
+- **%**: no space. [C, G3, G4] Scientific texts put one. [G4]
+- **°C**: CLDR writes no space; ISO asks for one, `21,5 °C`, above all in technical texts. In other texts both are accepted. [G2] Units: a space, `30 cm`; none inside a compound, `12V-lader`. [G2]
+- **Money**: sign first, then a space. [C, G2, G5] Whole amounts often end in `,-` in the Netherlands: `€ 30,-`, less so in Belgium. [G2]
+- **Time**: CLDR writes `14:30`, fit for clocks, lists and tables. [C, G] In a sentence Onze Taal prefers `14.30 uur`, with a point. [G]
+- `21-12-2026`, `21 december 2026`. [C] CLDR keeps the zero, `01-01-2027`; without it is as correct and somewhat more usual. [G]
+- "Billion" is `miljard`, "trillion" `biljoen`. [G4]
+
+Plural:
+
+| Branch | Numbers | Text for "files" | Note |
+|---|---|---|---|
+| one | 1 | {count} bestand | the verb is singular: `1 bestand is verwijderd` |
+| other | 0, 2 to 999, 1000, 1000000 | {count} bestanden | `0 bestanden`; `Geen bestanden` in a branch `=0` reads better [J] |
+
+[C for the branches, L for the forms] After a number these stay singular: `euro`, `uur`, `jaar`, `kilo`, `keer`: `3 uur`, `5 euro`. These do not: `3 dagen`, `5 minuten`, `2 weken`, `6 maanden`. [L] Most nouns take -en (`bestanden`, `berichten`), those in -el, -en, -er, -je and most loanwords -s (`sleutels`, `computers`, `berichtjes`, `links`). [L]
+
+## Wording
+- Loanwords that everybody uses stay: `app`, `account`, `update`, `downloaden`. Dutch where the word is alive: `instellingen`, `wachtwoord`, `bestand`, `map`, `scherm`. [J]
+- False friends: `eventueel` is "possibly" ("eventually": `uiteindelijk`); `actueel` is "current" ("actual": `werkelijk`); `controleren` is "check" ("control": `beheren`, `bedienen`); `karakter` is "nature" ("character" typed: `teken`). [L] "Apply for" is `aanvragen`, "apply" on a button `Toepassen`. [L]
+- For a person not known avoid `hij` and `zijn`: plural, or the name again. [J]
+- **Flanders, nl-BE**: same spelling, mostly the same words; choose a word that both use. [G2] Dates `21/12/2026`. [C] `gsm` for `mobiel`, postcodes of four digits without letters. [L] `'s middags` is around noon in Belgium, the whole afternoon in the Netherlands: write the hour. [G2]
+
+## Signs of a translated text
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| succesvol for every success | De app is succesvol bijgewerkt. | De app is bijgewerkt. |
+| alsjeblieft, alstublieft in instructions | Voer alsjeblieft je wachtwoord in. | Voer je wachtwoord in. |
+| "will" as zullen | We zullen je een e-mail sturen. | We sturen je een e-mail. |
+| "this" as subject | Dit zal al je foto's verwijderen. | Hiermee verwijder je al je foto's. |
+| a passive that names who did it | De foto is verwijderd door de beheerder. | De beheerder heeft de foto verwijderd. |
+| "once" as eenmaal | Eenmaal opgeslagen, verschijnt het bestand hier. | Zodra het bestand is opgeslagen, zie je het hier. |
+| the -ing title as a noun | Het wijzigen van je wachtwoord | Wachtwoord wijzigen |
+| "make sense" | Dat maakt geen zin. | Dat is niet logisch. |
+
+`succesvol` is right as a plain adjective: `een succesvol bedrijf`. `je` before a noun is usual in Dutch and no sign by itself. Basis: [J] except that `maakt geen zin` is no Dutch idiom [L]. A sign is a place to look, no fault by itself.
+
+## Points easily missed when translating into Dutch
+- **de or het** decides `deze/dit`, `die/dat`, `welke/welk` and the adjective: `een nieuw bestand`, `een nieuwe map`. Before a variable write the noun that carries them: `Bestand {name} verwijderen?`, `in de map {folder}`. Never `de {name}`. [L]
+- **Order**: the verb is second in a main clause, also after an opening part: `Na de update start het apparaat opnieuw.` In a subordinate clause it goes to the end: `als je het apparaat uitschakelt`. [L]
+- **Separable verbs**: one word as infinitive and participle, `inloggen`, `ingelogd`; two in the imperative, `Log in`; with te in between, `om in te loggen`. [L]
+- The plural changes the verb too: `{count, plural, one {# bestand is verwijderd} other {# bestanden zijn verwijderd}}`. [L]
+- A name in the genitive: `Anna's foto's`, but `Max' foto's`. Before a variable use van: `De foto's van {name}`. [L]
+- A quarter to a third longer than English, with long words that do not wrap. [J]
+
+## Ask a native speaker
+je or u for this brand; `inloggen` or `aanmelden`; which English words stay; tone of errors; one Dutch for both countries or two.
+
+## What the scripts apply for this locale
+`qa_check.py`: decimal comma, numbers, plural branches. `l10n_language.py look`: common compounds in two words, `email`, `fotos` and `app's`, `geupdate`, `wordt jij`, `Ijsland`, months with a capital, `succesvol`, `karakters` in a length; `drift`: je and u. Articles, verb order and -d or -t are read.
+
+---
+
+## File: `references/locales/pl-PL.md`
+
+# pl-PL locale pack (Poland)
+
+Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78. **[S]** Rada Języka Polskiego, Zasady pisowni i interpunkcji polskiej, in force since 1 January 2026, https://rjp.pan.pl/app/uploads/2026/02/2_zalacznik-do-komunikatu-Zasady-pisowni-07-10-2024.pdf, and its notice of the changes, https://sjp.pwn.pl/zasady/komunikat-rady-jezyka-polskiego-w-sprawie-zmian-w-ortografii-od-stycznia-2026-r;3866473.html. **[S2]** PWN spelling rules, https://sjp.pwn.pl/zasady: rules 98 and 98.D.1 (quotation marks), 90.A.2 (comma), 20.2 (months), dates in digits. **[S3]** Główny Urząd Miar, writing of SI values, https://www2.gum.gov.pl/download/1/7064/8ZasadyzapisuwielkosciwyrazonychwjednostkachSI.pdf. **[G]** Mozilla, SUMO guide Polish, https://mozilla-l10n.github.io/styleguides/pl/sumo.html. **[G2]** Proton, guidance for Polish, https://localize.proton.me/t/guidance-for-polish/118. **[G3]** Sailfish OS, style guide Polish, https://docs.sailfishos.org/Develop/L10n/Style_Guides/Polish/. **[G4]** Unbabel, guidelines Polish, https://help.unbabel.com/hc/en-us/articles/360006833594-Language-Guidelines-Polish. All read January 2027, [S] in parts.
+
+## Form of address and sentence form
+- Second person singular, familiar, without the pronoun `ty`: `Sprawdź hasło`, `Masz 3 wiadomości`. Usual in software. [G, G2, G3] Or sentences without a person. **Pan/Pani** needs the gender of the reader and verbs in the third person; for letters and very formal services. [G4, J] One of them in the whole product.
+- `Twój` or `twój`: the capital is a courtesy, free to the writer. [S 8.1.3] One form throughout. [J]
+- Buttons: imperative, `Zapisz`, `Usuń plik`. [G, G3] Never the infinitive `Zapisać`. [J]
+- Aspect: one finished action is perfective, `Wyślij`, `Dodaj`; a lasting one is not, `Zarządzaj subskrypcją`, `Przeglądaj`. A ban takes the imperfective: `Nie wyłączaj urządzenia`. [L]
+- Titles of tasks: a noun, often in -anie, -enie: `Zmiana hasła`, `Generowanie kluczy`. [G2, L]
+- What was done: the form in -no, -to, `Zapisano zmiany`, `Usunięto plik`: no person, no gender. [L] Negated, the object turns to the genitive: `Nie zapisano zmian`. [G4, L]
+- States agree with their noun: `Kamera wyłączona`, `Mikrofon wyłączony`, `Powiadomienia wyłączone`. A lone "Off" needs its noun, or `HOLD`. [L]
+
+## By kind of text
+| Kind | Source | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | Save changes | Zapisz zmiany | Zapisać zmiany; Zapisuj zmiany | imperative, perfective |
+| State | Signed in | Zalogowano | Jesteś zalogowany | the ending takes the reader for a man |
+| Progress | Downloading… | Pobieranie… | Pobierając… | a form in -ąc cannot stand alone |
+| Error | Couldn't save. Check your connection. | Nie udało się zapisać zmian. Sprawdź połączenie z internetem. | Ups! Coś poszło nie tak. | what failed and what helps |
+| Warning | This permanently deletes your account. | Konto zostanie trwale usunięte. Tej operacji nie można cofnąć. | To permanentnie usunie Twoje konto. | "to" as an actor copies the English |
+| Form field | Email address | Adres e-mail | Email adres | word order |
+| Form help | At least 8 characters | Co najmniej 8 znaków | Co najmniej 8 charakterów | false friend |
+| Question | Delete 3 photos? | Usunąć 3 zdjęcia? | Czy jesteś pewien, że chcesz usunąć 3 zdjęcia? | short, and no gender |
+| Notification | Your order has shipped | Zamówienie zostało wysłane | Twoje zamówienie zostało pomyślnie wysłane przez nas | no "successfully", no "by us" |
+
+## Spelling and punctuation
+- Quotation marks „ ”, not straight ones and not “ ”. [S2, G2] The full stop stands after the closing mark. [S2]
+- A comma before `że`, `który`, `żeby`, `aby`, `jeśli`, `gdy`. [S2 for the list of words, L] None before `i`, `lub`, `oraz` that join two things. [G2, G3]
+- Dash – with spaces in a sentence, ranges without: `10–20`. [G2, C] Never a hyphen. [G2]
+- Capitals only for the first word and names, never for each word. [G2, G3] Months, weekdays [S 8.2] and languages [G2] in small letters.
+- No full stop on titles, buttons, check boxes [G2] and single short texts; with two sentences both have one. [G3]
+- No-break space after a word of one letter, `w`, `z`, `i`, `o`, `a`, `u`: it must not end a line. [G3] Also between number and unit. [G2]
+- An abbreviation takes its ending after a hyphen [S 7.1]: `SMS-a`, `w PDF-ie`. [L] ą ć ę ł ń ó ś ź ż are spelling: `Usuń`, not `Usun`. [L]
+
+**Changed on 1 January 2026**, as far as screens show it [S]:
+- `nie` is always joined to participles that decline, without the old exceptions: `niezapisane zmiany`, `jeszcze nieprzeczytane`; to compared adjectives too: `nienajlepszy`. Separate stay verbs and the forms in -no, -to, -ąc: `nie zapisano` [L], `nie zapisując`.
+- One item of a brand keeps the capital: `czerwony Ford`; a brand name that became a word for the kind does not: `adidasy`.
+- People of a town take a capital: `Warszawianin`. In names of places (maps, addresses) the first word does too: `Plac Zbawiciela`, `Most Poniatowskiego`, but `ulica Długa`.
+- `super`, `mini`, `eko`, `mega` and the like may stand apart or joined: `miniaplikacja` or `mini aplikacja`, one form in the glossary.
+
+## Numbers, units, time
+- `1 234 567,5`, four digits without a gap: `1234,5`; `80%`; `21,5 kg`; `1250,00 zł`. [C] The unit comes with a plain space: make it a no-break space where the line can wrap. [J]
+- **Percent**: CLDR and the guides write `80%` [C, G2, G3, G4]; the metrology office asks for the space, `80 %` [S3]. `80%` unless the project is technical or official. [J]
+- **Temperature**: CLDR's short form is `21,5 st. C`. [C] The symbol is `°C`: `21,5 °C` with a space by the office's general rule for units [S3, L]; do not show `st. C` beside other symbols. [J]
+- `21.12.2026`, `21 grudnia 2026`, `14:30`. [C] In a sentence usually with `r.`: `21 grudnia 2026 r.`; the month in the genitive. [L] Dots and the order day, month, year; no hyphens or slashes. [S2]
+
+Plural, whole numbers; **only 1 is one**, 21 and 101 are many:
+
+| Branch | Numbers | Text for "files" | Note |
+|---|---|---|---|
+| one | 1 | {count} plik | nominative singular |
+| few | 2 to 4, 22 to 24, 102 to 104, 122 to 124 | {count} pliki | nominative plural |
+| many | 0, 5 to 21, 25 to 31, 100, 101, 111 to 114, 1000 | {count} plików | genitive plural; for 0 better `Brak plików` |
+| other | - | {count} pliku | fractions: `1,5 pliku` |
+
+[C for the branches, L for the forms]
+- The verb changes too: `1 plik został usunięty`, `2 pliki zostały usunięte`, `5 plików zostało usuniętych`. With -to it stays: `Usunięto 1 plik`, `Usunięto 2 pliki`, `Usunięto 5 plików`. [L]
+- Men and mixed groups take the genitive from 2 on, with a singular verb: `2 użytkowników dołączyło`. [L]
+- After a preposition other forms: `z 1 pliku`, `z 2 plików`, `w 5 plikach`. [L]
+
+## Wording
+- `pobrać` is download, `przesłać` upload; `zaloguj się`, with `się`, when the reader signs in himself or herself. [L] `link` or `odnośnik`: one in the glossary. [J]
+- A loanword that everybody uses stays, without an English plural -s. [G2]
+- False friends: `aktualnie` is "currently", `ewentualnie` is "possibly", `charakter` is no character of a text. [L]
+
+## Signs of a translated text
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| pomyślnie in every message | Plik został pomyślnie zapisany. | Zapisano plik. |
+| "your" before every noun [G2] | Wpisz swój adres e-mail i swoje hasło | Wpisz adres e-mail i hasło |
+| proszę in every request [G2] | Proszę wpisać hasło. | Wpisz hasło. |
+| "this" as subject | To usunie wszystkie zdjęcia. | Wszystkie zdjęcia zostaną usunięte. |
+| a passive that names who did it | Plik został usunięty przez administratora. | Administrator usunął plik. |
+| nouns instead of verbs | Dokonaj wyboru języka aplikacji | Wybierz język aplikacji |
+| a classifying adjective before its noun | Mobilna aplikacja | Aplikacja mobilna |
+| the pronoun that the verb already says [G2] | Jeśli ty chcesz zmienić język, otwórz ustawienia. | Jeśli chcesz zmienić język, otwórz ustawienia. |
+
+`Twój` is right where the thing could belong to somebody else, `proszę` in letters and in the formal style. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
+
+## Points easily missed when translating into Polish
+- A variable has no case. Write a noun that carries it: `Usunąć plik „{name}”?`, `w folderze „{folder}”`, `dla użytkownika {name}`. `w` or `we`, `z` or `ze` also depend on the next word. [L]
+- The past tense and adjectives show the gender of the reader: not `Zapomniałeś hasła?` but `Nie pamiętasz hasła?`; not `Czy jesteś pewien` but `Czy na pewno`. [G, G2 for neutral forms; L]
+- The same for a name: not `{name} dodał zdjęcie` but `Użytkownik {name} dodał zdjęcie`, where the verb agrees with the noun. [L]
+- `Brak` and `nie ma` take the genitive: `Brak nowych wiadomości`. [L]
+- Often a fifth to a third longer than English. [J]
+
+## Ask a native speaker
+ty or Pan/Pani; `Twój` or `twój`; `link` or `odnośnik`; tone of errors.
+
+## What the scripts apply for this locale
+`qa_check.py`: numbers, decimal comma, the plural branches of CLDR. `l10n_language.py look`: other quotation marks, `nie` apart from a participle, missing commas and Polish letters, `1 plików`, `5 pliki`, endings in brackets, forms that show the gender of the reader, capitals, `pomyślnie`; `drift`: ty and Pan/Pani. Cases, aspect and no-break spaces are read.
+
+---
+
+## File: `references/locales/pt-BR.md`
+
+# pt-BR locale pack (Brazil)
+
+Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78. **[S]** Acordo Ortográfico, text in Decreto 6.583/2008, https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/decreto/D6583.htm (bases IX, XIV, XVI, XIX). **[S2]** Inmetro, Portaria 615/2023, https://www.normasbrasil.com.br/norma/portaria-615-2023_453815.html. **[S3]** Manual de Redação da Presidência da República, 3rd edition, copy of the UFGD, read in parts: https://files.ufgd.edu.br/arquivos/arquivos/78/PROTOCOLO/Normas%20Internas/Manual%20de%20Reda%C3%A7%C3%A3o%20da%20Presid%C3%AAncia%20da%20Rep%C3%BAblica%20-%203%C2%AA%20edi%C3%A7%C3%A3o,%20revista,%20atualizada%20e%20ampliada.pdf. **[G]** Federal Senate, Manual de Comunicação, https://www12.senado.leg.br/manualdecomunicacao/estilos/ (pages crase, porcentagem, estrangeirismo, estrangeirismos-grafados-sem-italico-ou-aspas) and https://www12.senado.leg.br/manualdecomunicacao/manual_comunicacao.pdf (the entries on hours). **[G2]** Unbabel, https://help.unbabel.com/hc/en-us/articles/115000788474-Language-Guidelines-Portuguese-BR. **[G3]** Discourse, https://meta.discourse.org/t/portuguese-brazil-translation-style-guide/419967/1?tl=en-7. **[G4]** Proton, https://localize.proton.me/t/guidance-for-portuguese-brazilian/116. All read January 2027. The word list of the Academia (VOLP) was not read.
+
+## Form of address and sentence form
+- **você** with the verb in the third person, never `tu`. [G3, G4; G2 for informal texts] `o senhor`, `a senhora` only in very formal texts where the gender is known. [G2] The pronoun is often not needed: `Altere a senha`. [J]
+- Possessives are `seu`, `sua`. `teu`, `te`, `contigo` belong to tu and do not mix with você in writing. [L]
+- Buttons, menu items: infinitive without article, `Salvar alterações`. Instructions in a sentence: imperative in the você form, `Verifique a conexão`. [G3]
+- States: participle or adjective that agrees with its noun: `Câmera desativada`, `Wi-Fi desativado`. A lone "Off" needs its noun. [L]
+- Progress: gerund, `Carregando…`. [G3]
+
+## By kind of text
+| Kind | Source | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | Save changes | Salvar alterações | Guardar alterações | `guardar` for a file is Portugal; infinitive, no article |
+| State | Signed in | Sessão iniciada | Você está logado | `logado` shows the gender of the reader |
+| Progress | Downloading… | Baixando… | Está sendo baixado | the short gerund is enough |
+| Error | Couldn't save. Check your connection. | Não foi possível salvar as alterações. Verifique a conexão com a internet. | Ops! Algo deu errado. | what failed and what helps |
+| Warning | This permanently deletes your account. | Sua conta será excluída definitivamente. Não é possível desfazer essa ação. | Isso irá deletar permanentemente a sua conta. | "isso" as an actor and the heavy future copy the English |
+| Form field | Email address | E-mail | Endereço de email | `e-mail` also names the address; with a hyphen [G] |
+| Form help | At least 8 characters | No mínimo 8 caracteres | Pelo menos 8 caractéres | the plural is caracteres, without accent |
+| Question | Delete 3 photos? | Excluir 3 fotos? | Você tem certeza de que deseja excluir 3 fotos? | short, and the verb is seen at once |
+| Notification | Your order has shipped | Seu pedido foi enviado | Sua ordem foi enviada | an order of goods is a pedido |
+
+## Spelling and punctuation
+- Capitals only for the first word and names. [G3, G4] Days and months in small letters [S], languages and nationalities too [G2, G4].
+- No trema: `frequente`, `tranquilo`. No accent on `ideia`, `voo`, nor on `para` from parar. [S] `você`, never `voçê`. [L]
+- Prefixes: joined before another vowel, `autoatendimento`; hyphen where two equal vowels meet, `micro-ondas`; `pré-` with its accent keeps the hyphen, `pré-visualização`. [S] `reenviar` is one word. [L]
+- `à` is `a` + `a`: only before a feminine word that takes the article, `Voltar à página inicial`. None before a verb or a masculine word: `a partir de`, `a seguir`, `Voltar a editar`, `Voltar ao início`. [G] With hours: `às 14h30`. [G]
+- `por que` in a question, `porque` in the answer. [L]
+- Quotation marks “ ” in print, " " on many screens [G3 has the straight ones]; one form for the project. [J]
+
+## Numbers, units, time
+- `1.234.567,5`, four digits with the point too: `1.234,5`. `80%`, `21,5 °C`, `21,5 kg`, `R$ 1.250,00`. [C] After `R$` stands a no-break space; before a unit in your own texts too. [J]
+- **%**: no space, in CLDR and in the guides [C, G, G2]. The rule of the Inmetro asks for a space between number and unit but does not name %. [S2]
+- **Time**: CLDR writes `14:30`, fit for clocks, lists and tables. [C] In a sentence the guides want `14h30`, and `14h` for the full hour. [G, G2, G4] One form for each of the two places. [J]
+- `21/12/2026`, `21 de dezembro de 2026`. [C] On the first of a month CLDR writes `1 de janeiro`; official letters write `1º de janeiro` [S3], and so do most people [J].
+- Large numbers: `1,2 milhão`, `2,5 milhões`. [C for the first, L] "Billion" is `bilhão`. [L]
+
+Plural:
+
+| Branch | Numbers | Text for "files" | Note |
+|---|---|---|---|
+| one | 0, 1 | {count} arquivo | 0 takes the singular too; `Nenhum arquivo` in a branch `=0` reads better [J] |
+| many | 1000000 | {count} de arquivos | round millions; `de` is needed where the number ends in the word: `1 milhão de arquivos` |
+| other | 2 to 999 | {count} arquivos | and every other number |
+
+[C for the branches, L for the forms] Article, adjective, participle and verb change as well: `1 arquivo foi excluído`, `3 arquivos foram excluídos`. In pt-PT `one` holds only 1. [C]
+
+## Wording
+- Brazil, not Portugal: `tela` (ecrã), `arquivo` (ficheiro), `usuário` (utilizador), `celular` (telemóvel), `senha` (palavra-passe), `baixar` (transferir), `salvar` (guardar), `excluir` (eliminar), `compartilhar` (partilhar), `registro` (registo), `conexão` (ligação). [L; G3 for usuário, senha, excluir, salvar]
+- Portugal says `está a carregar`; Brazil `está carregando`. [G3]
+- A Portuguese word where there is one. [G] Usual as they are: `site`, `link`, `backup`, `download`, `e-mail`. [G]
+- False friends: `atualmente` is "currently" ("actually": `na verdade`); `eventualmente` is "occasionally" ("eventually": `por fim`); `pretender` is "intend"; `assistir` is "watch"; `puxar` is "pull"; `resumir` is "summarise" ("resume": `retomar`); `suportar` is first "endure" ("supported formats": `formatos compatíveis`). [L]
+
+## Signs of a translated text
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| com sucesso | O aplicativo foi atualizado com sucesso. | O aplicativo foi atualizado. |
+| gerundismo: ir + estar + gerund for one act [G2] | Vamos estar enviando um código para você. | Enviaremos um código para você. |
+| por favor in every request [G3] | Por favor, insira sua senha. | Digite sua senha. |
+| "your" before every noun | Proteja seu celular com sua digital | Proteja o celular com a digital |
+| a passive that names who did it | A foto foi excluída pelo administrador. | O administrador excluiu a foto. |
+| "this" as subject | Isso apagará suas fotos. | Suas fotos serão apagadas. |
+| "you cannot" [G3] | Você não pode abrir este arquivo. | Não é possível abrir este arquivo. |
+| a false friend | Aplicar para uma vaga | Candidatar-se a uma vaga |
+| capitals in each word [G3] | Configurações da Conta | Configurações da conta |
+
+A passive without an actor is right: `A foto foi excluída.` `vamos estar` is right for something that goes on: `Amanhã à tarde vamos estar viajando.` `seu` is right where the thing could belong to somebody else. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
+
+## Points easily missed when translating into Brazilian Portuguese
+- **Gender of the reader**: `Boas-vindas` for `Bem-vindo` [G3]; `Você entrou` or `Sessão iniciada` for `conectado`. Where nothing neutral exists: the plural [G4] or `(a)` [G3]; the project chooses. A company thanks with `Agradecemos`. [G3]
+- **Pronouns**: none opens a sentence in writing: `Conecte-se`, `Inscreva-se`. After `não`, `que`, `quando`, `já` they go before the verb: `Não se esqueça`, `quando você se inscrever`. [G2, L] Forms such as `enviar-lhe-emos` are out of use. [G2]
+- **Before a variable**: `de`, `em`, `a`, `por` join the article (`do`, `na`, `ao`, `pela`), and its gender is not known. A noun first: `no arquivo {name}`, `na pasta {folder}`. [L] Before the name of a user no article: `Mensagem de {name}`. [G3] `Enviar para {name}` avoids the choice between `a`, `ao` and `à`. [L]
+- `todos`, `todas`, `nenhum`, `nenhuma`, `novo`, `nova` need their noun: ask what a lone "All" or "None" means. [L]
+- About a quarter longer than English. [J]
+
+## Ask a native speaker
+`excluir`, `apagar` or `remover` for delete and remove; `(a)` or neutral wording only; `14:30` or `14h30` in messages; how friendly errors may sound.
+
+## What the scripts apply for this locale
+`qa_check.py`: decimal comma, numbers, plural branches. `l10n_language.py look`: words of Portugal, `com sucesso`, `vamos estar enviando`, `à` before a verb, old accents and trema, months with a capital in a date, `Bem-vindo`, `aplicar para`; `drift`: você, tu and o senhor. Clitics, agreement and the gender of a variable are read.
+
+---
+
+## File: `references/locales/ru-RU.md`
+
+# ru-RU locale pack (Russia)
+
+Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78. **[S]** Rules of Russian spelling and punctuation, academic handbook edited by V. V. Lopatin, § 2, 5, 19, 115, 159, 179, 202, as published at https://gramota.ru/biblioteka/spravochniki/pravila-russkoy-orfografii-i-punktuatsii, and the textbook there on the dash, https://gramota.ru/uchebnik/pravila/tire-mezhdu-podlezhashchim-i-skazuemym. **[S2]** ГОСТ 8.417-2002, units, section 8, https://meganorm.ru/Data1/11/11594/index.htm. **[G]** Ozon style guide, https://docs.ozon.ru/styleguide/writing/spelling/ with the pages voice-and-tone, syntax and glossary beside it. **[G2]** Fedora, translation guidelines Russian, https://fedoraproject.org/wiki/Translation_Guidelines/ru. **[G3]** Sailfish OS, style guide Russian, https://docs.sailfishos.org/Develop/L10n/Style_Guides/Russian/. **[G4]** Unbabel, guidelines Russian, https://help.unbabel.com/hc/en-us/articles/360006329414-Language-Guidelines-Russian. All read January 2027, the handbook and the ГОСТ in parts.
+
+## Form of address and sentence form
+- **вы**, or sentences without a person; **ты** only if the brand asks for it. One of them in the whole product. [G, G2, G3]
+- `вы`, `ваш` in small letters: a screen speaks to everybody. [G2, G4] The rule keeps the capital for a letter to one person, but also names forms and leaflets [S § 202]: a project that writes `Вы` there makes no mistake. Never both forms in one product. [J]
+- Buttons: infinitive, `Сохранить`, `Удалить файл`. [J; no guide read states it]
+- Aspect: one finished action is perfective, `Отправить`, `Добавить`; a lasting one is not, `Управлять подпиской`. A ban takes the imperfective: `Не выключайте устройство`. [L]
+- Instructions: imperative, `Введите код`. [G, G3] Titles: noun, `Смена пароля`, or the infinitive, one pattern. [J]
+- States: short participle that agrees with its noun: `Камера выключена`, `Микрофон выключен`, `Уведомления выключены`. A lone "Off" needs its noun, or `HOLD`. [L]
+
+## By kind of text
+| Kind | Source | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | Save changes | Сохранить изменения | Сохранять изменения; Сохраните изменения | perfective infinitive |
+| State | Signed in | Вход выполнен | Вы залогинены | no jargon |
+| Progress | Downloading… | Скачивание… | Скачивая… | a form in -я cannot stand alone |
+| Error | Couldn't save. Check your connection. | Не удалось сохранить изменения. Проверьте подключение к интернету. | Упс! Что-то пошло не так. | what failed and what helps |
+| Warning | This permanently deletes your account. | Аккаунт будет удалён навсегда. Отменить это действие нельзя. | Это перманентно удалит ваш аккаунт. | "это" as an actor copies the English |
+| Form field | Email address | Электронная почта | Email адрес | Russian term [G]; two nouns side by side are English |
+| Form help | At least 8 characters | Не менее 8 символов | Минимум 8 букв | digits and signs count too |
+| Question | Delete 3 photos? | Удалить 3 фотографии? | Вы уверены, что хотите удалить 3 фотографии? | short, the verb first |
+| Notification | Your order has shipped | Заказ отправлен | Ваш заказ был успешно отправлен | three words too many |
+
+## Spelling and punctuation
+- Quotation marks « », inside them „ “. [S, G, G4] Names in Latin letters take none. [G4] A full stop or comma stands after the closing mark, `?` and `!` inside only if they belong to the quoted words. [S § 159]
+- Dash — with spaces, never a hyphen in its place. [G2, G3] It stands between two nouns and before `это`: `Пароль — это ключ к аккаунту`; not after a pronoun. [S] Ranges in digits: `10–20` [C, G], no spaces.
+- **ё**: everywhere, or only where a word would be misread (`все`, `всё`), in rare words and in names. Both are allowed. [S § 5] For interfaces two guides take it everywhere [G, G2]. One policy, also in the glossary. [J]
+- A comma before `что`, `чтобы`, `если`, `который` and around `пожалуйста`. [S § 115, G4]
+- Capitals only for the first word and names, never for each word. [G2] Months, weekdays [S § 179] and languages [G4] in small letters.
+- No full stop after a title of one sentence [S § 2] or after a single short text; with two sentences both have one. [G3]
+- No-break space after short prepositions and conjunctions (`в`, `с`, `и`, `не`), before a unit and around a number with its noun. [G] Before the dash too. [J]
+
+## Numbers, units, time
+- `1 234 567,5`, `1 234,5`; `80 %`; `21,5 °C`, `21,5 кг`; `1 250,00 ₽`. [C] The units come with a plain space: make it a no-break space where the line can wrap. [J]
+- **Percent**: the standard has the space, `80 %` [S2, C]; product guides leave it out, `80%` [G, G3, G4]. One form, and let the formatter write it. [J]
+- `21.12.2026`, `21 декабря 2026 г.`, `14:30`. [C] The month stands in the genitive with a day, in the nominative alone: `декабрь 2026 г.` [C] In a sentence `в 2026 году`. [L]
+
+Plural, whole numbers; the last two digits decide, 11 to 14 are always many:
+
+| Branch | Numbers | Text for "files" | Note |
+|---|---|---|---|
+| one | 1, 21, 101, 121 | {count} файл | **not only 1**: always show the number |
+| few | 2 to 4, 22 to 24, 102 to 104, 122 to 124 | {count} файла | genitive singular |
+| many | 0, 5 to 20, 25 to 30, 100, 111 to 114, 1000 | {count} файлов | genitive plural; for 0 better `Нет файлов` |
+| other | - | {count} файла | fractions: `1,5 файла` |
+
+[C for the branches, L for the forms]
+- The verb changes too: `Удалён 21 файл`, `Удалено 5 файлов`; for 2 to 4 `Удалено 2 файла` or `Удалены 2 файла`. Put the whole sentence into each branch. [L]
+- As an object a feminine noun changes in `one`: `Удалить 21 фотографию?` An adjective after 2 to 4 is plural: `2 новых файла`. [L]
+- After a preposition other forms: `из 21 файла`, `из 2 файлов`, `в 5 файлах`. [L]
+
+## Wording
+- `скачать` is download, `загрузить` may be download, upload or load: for upload say where to, `Загрузить на сервер`. [J]
+- `аккаунт` or `учётная запись`, `настройки` or `параметры`: one each, in the glossary. `нажмите`, not `кликните`; `кеш`, `тег` with е. [G]
+- `этот`, not `данный`. [J]
+- False friends: `аккуратный` is "tidy", not "accurate" (`точный`); `перманентный` is "constant". [L]
+
+## Signs of a translated text
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| является for "is" | Этот файл является доступным только для чтения. | Этот файл доступен только для чтения. |
+| успешно in every message | Файл был успешно сохранён. | Файл сохранён. |
+| "your" before every noun [G4] | Введите ваш номер телефона и ваш пароль | Введите номер телефона и пароль |
+| пожалуйста in every request [G2] | Пожалуйста, введите пароль. | Введите пароль. |
+| "this" as subject | Это удалит все фотографии. | Все фотографии будут удалены. |
+| nouns instead of verbs | Выполните проверку наличия обновлений | Проверьте, есть ли обновления |
+| a passive that names who did it [G] | Файл был удалён администратором. | Файл удалил администратор. |
+| the new thing first, as in English | Новое сообщение получено | Получено новое сообщение |
+| вы можете in a chain | Вы можете изменить язык в настройках. | Язык можно изменить в настройках. |
+
+`ваш` is right where the thing could belong to somebody else, `является` in definitions and legal texts. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
+
+## Points easily missed when translating into Russian
+- A variable has no case. Write a noun that carries it: `Удалить файл «{name}»?`, `в папке «{folder}»`, `для пользователя {name}`. `в` or `во`, `с` or `со` also depend on the next word. [L]
+- Gender: with `вы` the past tense is plural and shows nothing, `Вы вышли из аккаунта`. With `ты` (`ты вышел`, `ты вышла`) and after a name it shows: not `{name} добавил фото` but `Пользователь {name} добавил фото`, where the verb agrees with the noun. [L]
+- `Нет` takes the genitive: `Нет новых сообщений`. Letters that look alike (а, е, о, р, с, х) typed in Latin break search. [L]
+- Often a fifth to a third longer than English. [J]
+
+## Ask a native speaker
+вы or ты; ё everywhere or not; `аккаунт` or `учётная запись`; a space before % or not; tone of errors.
+
+## What the scripts apply for this locale
+`qa_check.py`: numbers, decimal comma, the plural branches of CLDR. `l10n_language.py look`: other quotation marks, Latin letters in a word, `Вы` with a capital in a sentence, a hyphen for the dash, `является`, `успешно`, `данный`, missing commas, capitals, `1 файлов`, endings in brackets; `drift`: вы and ты. Cases, aspect and no-break spaces are read.
+
+---
+
 ## File: `references/locales/th-TH.md`
 
 # th-TH locale pack (Thailand)
@@ -1283,6 +1742,91 @@ Politeness; Buddhist or common era; loanword or Thai word for central terms; lin
 
 ## What the scripts apply for this locale
 `qa_check.py`: numbers, plural branches. `l10n_language.py look`: marks without their consonant, a full stop at the end, `ทำการ`, `มัน`; `drift`: โปรด and กรุณา. Word breaks are seen only in the picture.
+
+---
+
+## File: `references/locales/tr-TR.md`
+
+# tr-TR locale pack (Türkiye)
+
+Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
+**[C]** CLDR 48, formatted by ICU 78. **[S]** Türk Dil Kurumu (TDK), the language authority, spelling rules: https://tdk.gov.tr/icerik/yazim-kurallari/ with the pages `kesme-isareti/`, `buyuk-harflerin-kullanildigi-yerler/`, `sayilarin-yazilisi/`, `noktalama-isaretleri-aciklamalar/`, `kisaltmalar/`, `soru-eki-mi-mi-mu-munun-yazilisi/`; the sounds, https://yazim.tdk.gov.tr/content/02-sesler-ve-ses-uyumlari.html; and four answers at https://tdk.gov.tr/icerik/sikca-sorulan-sorular/: `saatlerin-yazimi-nasil-olmalidir-dogru-olan-13-30-mu-yoksa-1330-mudur/`, `c-derece-santigrat-isaretiyle-sayi-arasinda-bosluk-birakilir-mi/`, `yuzde-isaretiyle-sayi-arasinda-bosluk-birakilir-mi-2/`, `yabanci-ozel-adlara-ekler-nasil-getirilir-2/`. **[S2]** Central bank, the lira sign, https://tcmb.gov.tr/wps/wcm/connect/TR/TCMB%2BTR/Main%2BMenu/Banka%2BHakkinda/Sikca%2BSorulan%2BSorular/TL%2BSimgesi. **[S3]** W3C, CSS Text 3, https://www.w3.org/TR/css-text-3/. **[G]** Mozilla style guide Turkish, https://mozilla-l10n.github.io/styleguides/tr/. **[G2]** Proton, guidance for Turkish, https://localize.proton.me/t/guidance-for-turkish/111. **[G3]** Onetime Secret, notes for Turkish, https://docs.onetimesecret.com/tr/translations/export-guide/. All read January 2027.
+
+## Form of address and sentence form
+- **siz** with its endings, `sen` nowhere beside it. [G3] `sen` only when the voice of the product asks for it. [J] The endings say it; the word `siz` itself is mostly left out. [L]
+- Buttons: the bare verb, object first: `Dosyayı aç`, `Kaydet`. [G, G3] It has the form of `sen` and is still neutral on a button; it does not clash with `siz` in the sentences. [J]
+- Instructions in a sentence: `-in`, `-ın`: `Parolanızı girin.` `-iniz` (`giriniz`) is stiffer; one of them. [J]
+- States: adjective or finished passive: `Kamera kapalı`, `Bağlandı`. `Kapat` is the command. [L] Messages about what happened: passive past, `Dosya silindi`. [G3]
+- The verb stands at the end; "if", "when" and "to do this" go before the main clause: `Devam etmek için bir dosya seçin.` [L]
+
+## By kind of text
+| Kind | Source | Good | Weak | Why |
+|---|---|---|---|---|
+| Button | Save changes | Değişiklikleri kaydet | Değişiklikleri Kaydediniz | bare verb; capital only at the start [G] |
+| State | Signed in | Oturum açık | İmzalandı | that is a signed paper |
+| Progress | Downloading… | İndiriliyor… | İndirme… | -iyor shows that it runs |
+| Error | Couldn't save. Check your connection. | Değişiklikler kaydedilemedi. İnternet bağlantınızı kontrol edin. | Hata! Bir şeyler yanlış gitti. | what failed and what helps |
+| Warning | This permanently deletes your account. | Hesabınız kalıcı olarak silinecek. Bu işlem geri alınamaz. | Bu, hesabınızı kalıcı olarak siler. | "bu" as an actor copies the English |
+| Form field | Email address | E-posta adresi | Email adresi | the Turkish word is usual |
+| Form help | At least 8 characters | En az 8 karakter | Minimum 8 karakterler | singular after a number |
+| Question | Delete 3 photos? | 3 fotoğraf silinsin mi? | 3 fotoğrafları sil? | a question needs mi |
+| Notification | Your order has shipped | Siparişiniz kargoya verildi | Siparişiniz gemiye yüklendi | "shipped" has nothing to do with a ship |
+
+## Spelling and punctuation
+- **Two letters i**: `i` has the capital `İ`, `ı` has the capital `I`. `iptal` → `İPTAL`, `ışık` → `IŞIK`. `Iptal` and `INDIR` are faults. [L] Code must know the language: `lang="tr"` for CSS [S3], `toLocaleUpperCase("tr")`; file names, keys and tags are changed without the Turkish rule, or `FILE` becomes `fıle`. [L]
+- **Apostrophe** between a name, a number or an abbreviation and its case ending: `İzmir’de`, `21 Aralık’a kadar`, `8’inci`, `km’ye`. None after names of institutions and firms (`Sağlık Bakanlığına`), nor before the plural and endings that make a new word (`İzmirli`). [S] Products often keep it after a brand: `Chrome’u aç`. Decide once. [J] The form ’ [G].
+- The ending follows the sound: for a foreign name as it is pronounced, `Google’da`; for capitals the last letter as it is read, `USB’ye`; for small abbreviations the full word, `km’ye`. [S for the rule]
+- Capitals: only the first word of a command, an option, a button. [G, G2] Window titles: each word [G] or only the first [G2]; decide. In such titles `ve`, `ile`, `veya`, `mi` stay small. [S] Languages and nations take a capital; months and weekdays only in a full date: `21 Aralık 2026 Pazartesi`, but `her pazartesi`. [S]
+- The question word stands apart and follows the vowel before it: `Silinsin mi?`, `Kapatılsın mı?`, `Emin misiniz?` [S] Apart too: `her şey`, `hoş geldiniz`, and `de`, `da` for "also" (`Ayarlar da` "the settings too", `Ayarlarda` "in the settings"). [L]
+- No comma before or after `ve`, `veya`. [S] `&` becomes `ve`. [G, G2] No space before a mark [S], no full stop on buttons and titles [G2].
+- `â` only where the meaning asks: `kâr` profit, `kar` snow. [L]
+
+## Numbers, units, time
+- `1.234.567,5`, four digits with a point too: `1.234,5`. [C, S]
+- **Percent before the number, no space**: `%80`. [C, S] With an ending `%80’i`. Before a variable the sign is text: `%{count}`; in printf it is `%%%d`. [L]
+- `21,5 kg` [C, S]. Degrees: CLDR `21,5°C` [C], TDK a space, `21,5 °C` [S]; one form.
+- `₺1.250,00` [C]: the sign to the left, no space [S2]. In shops also `1.250,00 TL`. [J]
+- `21.12.2026`, `21 Aralık 2026`. [C]
+- **Clock**: `14:30` [C]. TDK wants a point, `14.30` [S]. Screens mostly follow CLDR: let the formatter write it, use the point where official spelling is asked for. [J]
+
+| Branch | Numbers | Text for "files" | Note |
+|---|---|---|---|
+| one | 1 | {count} dosya | the same text as other |
+| other | 0, 2 to 1000 | {count} dosya | singular after every number |
+
+[C for the branches, G2 and L for the singular] The same after `birkaç` and `kaç`: `birkaç dosya`. Without a number the plural is right: `Dosyalar silindi`. The verb stays singular: `3 dosya silindi`. Case endings go on the noun: `3 dosyayı sil`. [L]
+
+## Wording
+- Turkish word where people know it: `parola` or `şifre`, `bilgisayar`, `indir`, `yükle`; one word for one thing. `yükle` is used for upload, load and install: say which. [J]
+- Feature names written with capitals in English are small in Turkish; product names stay as they are. [G]
+- No English plural s on a loanword. [G2]
+
+## Signs of a translated text
+| Sign | Sounds translated | Written here |
+|---|---|---|
+| başarıyla in every message | Dosya başarıyla yüklendi. | Dosya yüklendi. |
+| lütfen in every request | Lütfen adınızı girin. | Adınızı girin. |
+| tarafından for "by" | Dosya yönetici tarafından silindi. | Dosyayı yönetici sildi. |
+| sahip olmak for "have" | 3 yeni mesaja sahipsiniz. | 3 yeni mesajınız var. |
+| "this" as subject | Bu, tüm fotoğraflarınızı siler. | Tüm fotoğraflarınız silinir. |
+| "your" before every noun [G2] | Telefonunuzu parmak izinizle koruyun | Telefonu parmak iziyle koruyun |
+| a verb made into a noun | Silme işlemini gerçekleştir | Sil |
+| capitals in each word [G] | Yeni Klasör Oluştur | Yeni klasör oluştur |
+
+`lütfen` is right where the user is asked for a favour or must wait; `tarafından` where the doer is the news. Basis: [J] except where marked. A sign is a place to look, no fault by itself.
+
+## Points easily missed when translating into Turkish
+- **Endings on a variable** change with its last vowel and consonant: `Ankara’da`, `İzmir’de`, `Sinop’ta`. [S] Put a noun after the variable and give it the ending: `{name} dosyasını sil`, `{date} tarihine kadar`, not `{name}’i sil`. [G, G2] The same for numbers: `3’e`, `6’ya`. [L]
+- **Chains of nouns**: the last one takes the ending, `hesap ayarları`, `kullanıcı adı`, not `hesap ayarlar`. More than three nouns: split. [L, J]
+- No gender, no article. `bir` only for "one" or "a certain": `Dosya seçin` and `Bir dosya seçin` are both right. [L]
+- Texts put together from pieces break, because object and verb change places: whole sentences only. [L]
+- Few but long words: look at narrow buttons and tabs. [J]
+
+## Ask a native speaker
+siz or sen for this voice; capitals in window titles; the apostrophe after brand and firm names; `parola` or `şifre`; `14:30` or `14.30`.
+
+## What the scripts apply for this locale
+`qa_check.py`: numbers, plural branches. `l10n_language.py look`: `Iptal` for `İptal`, an ending on a variable, a plural noun after a number, % behind the number, ₺ behind the amount, the apostrophe after an institution, `mi` joined to its word, `başarıyla`; `drift`: siz and sen. Vowel harmony, noun chains and the order of the sentence are read by a person or an assistant.
 
 ---
 
@@ -1649,7 +2193,7 @@ Say it in your own words; no skill has to be named. When the sources are already
 - Lessons: Show the recurring error patterns and proposed rules in lessons.csv.
 - Stop or go: Does this error stop the release, or can it wait for the next version?
 - Release: Which languages are ready, what is open, and who decides? Or run the demo.
-Detailed guidance ships for ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, id-ID, it-IT, ja-JP, ko-KR, th-TH, ur-PK, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
+Detailed guidance ships for ar-SA, de-DE, en-GB, en-US, es-ES, fa-IR, fr-CA, fr-FR, he-IL, hi-IN, id-ID, it-IT, ja-JP, ko-KR, nl-NL, pl-PL, pt-BR, ru-RU, th-TH, tr-TR, ur-PK, vi-VN, zh-CN and zh-TW; it says which lines have a source and which are judgement. No native speaker has confirmed it yet. Any other language can be added; its guidance is drafted first and marked as such. Every country is known with its usual formats; no market is preset. This list is functions on request, not background processes.
 
 ---
 

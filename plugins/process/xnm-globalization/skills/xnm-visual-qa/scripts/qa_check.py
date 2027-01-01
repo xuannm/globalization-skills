@@ -283,11 +283,13 @@ def _units(text):
     return found
 
 
-def fix_typo(fr, nbsp="\u202f", locale=""):
-    """Fix spacing automatically for the locale. Never changes wording. Every locale but French is returned unchanged."""
+def fix_typo(fr, nbsp=None, locale=""):
+    """Fix spacing automatically for the locale. Never changes wording. Every locale but French is returned unchanged.
+    France: a narrow no-break space before ; ! ? and units, a normal one before : and % and inside « ». Canada: normal ones. nbsp: this one everywhere."""
     if not fr or not locale.lower().startswith("fr") or ICU.search(fr):
         return fr
     high = locale.lower() != "fr-ca"          # fr-CA: no space before ; ! ?
+    wide, thin = nbsp or "\u00a0", nbsp or ("\u202f" if high else "\u00a0")
     parts, out, pos = [], [], 0
     for m in re.finditer(PLACEHOLDER.pattern + "|" + TAG.pattern + r"|https?://\S+", fr):
         parts.append((fr[pos:m.start()], False))
@@ -297,14 +299,14 @@ def fix_typo(fr, nbsp="\u202f", locale=""):
     for text, keep in parts:
         if not keep:
             if high:
-                text = re.sub(r"(?<=[^\s\u00a0\u202f])[ \u00a0\u202f]*([;!?])", nbsp + r"\1", text)
+                text = re.sub(r"(?<=[^\s\u00a0\u202f])[ \u00a0\u202f]*([;!?])", thin + r"\1", text)
             else:
                 text = re.sub(r"(?<=[^\s\u00a0\u202f])[ \u00a0\u202f]+([;!?])", r"\1", text)
-            text = re.sub(r"(?<=[^\s\u00a0\u202f\d])[ \u00a0\u202f]*:(?!\S*//)", nbsp + ":", text)
-            text = re.sub(r"(?<=\d)[ \u00a0\u202f]*:(?!\d)", nbsp + ":", text)
-            text = re.sub(r"«[ \u00a0\u202f]*", "«" + nbsp, text)
-            text = re.sub(r"[ \u00a0\u202f]*»", nbsp + "»", text)
-            text = UNIT_AFTER_NUM.sub(lambda m: m.group(1) + nbsp + m.group(3), text)
+            text = re.sub(r"(?<=[^\s\u00a0\u202f\d])[ \u00a0\u202f]*:(?!\S*//)", wide + ":", text)
+            text = re.sub(r"(?<=\d)[ \u00a0\u202f]*:(?!\d)", wide + ":", text)
+            text = re.sub(r"«[ \u00a0\u202f]*", "«" + wide, text)
+            text = re.sub(r"[ \u00a0\u202f]*»", wide + "»", text)
+            text = UNIT_AFTER_NUM.sub(lambda m: m.group(1) + (wide if m.group(3) == "%" else thin) + m.group(3), text)
         out.append(text)
     return "".join(out)
 

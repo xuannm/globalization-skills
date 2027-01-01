@@ -3,22 +3,22 @@
 Applies to every channel unless the project's approved glossary or writing guidelines say otherwise. These are writing conventions, not legal evidence.
 
 ## Form of address and sentence form
-- Address the user as **vous**. Never tu.
+- Address: **vous** or **tu**, one of them in the whole product, with its possessives and imperatives. The project decides; without an answer use vous and say so. The forms below are those of vous.
 - Buttons and commands: infinitive. `Désactiver`, `Verrouiller les portes`.
 - States: past participle or adjective, agreeing in gender and number with the object. `Désactivé`, `Portes verrouillées`.
 - Titles and labels: noun phrase, no leading article for a short label. `Limite de recharge`.
-- Instructions to the user in a warning: imperative in the vous form.
+- Instructions to the user in a warning: imperative in the chosen form of address.
 - System messages: full sentence, present tense. Avoid long passives.
 - One source string used for both a button and a state (for example "Off") needs two French versions. If there is only one String ID, record `HOLD` and suggest splitting the ID.
 
 ## Spelling and punctuation
-- Narrow no-break space (U+202F) before `; : ! ?` and inside `« »`. If the product font lacks U+202F, use U+00A0 and say so in the report.
+- A no-break space before `; : ! ?` and inside `« »`, always. Its width: narrow (U+202F) before `; ! ?`, normal (U+00A0) before `:` and inside `« »`, after the rules of the Imprimerie nationale as the University of Liège teaches them (https://orbi.uliege.be/handle/2268/298446). One width for all of them is also usual; the project takes one way. If the product font lacks U+202F, use U+00A0 and say so in the report.
 - Typographic apostrophe `’` in display text. Quotation marks are `« »`.
 - Capitalize only the first word of a sentence and proper names. No English-style title case. Keep accents on capitals: `État`, `À propos`.
 - No final full stop on labels, buttons and titles. A final full stop on full sentences in body text.
 
 ## Numbers, units, time
-- The decimal separator is a comma: `2,5 bar`. The thousands separator is a no-break space: `1 000 km`.
+- The decimal separator is a comma: `2,5 bar`. The thousands separator is a narrow no-break space (CLDR 48): `1 000 km`.
 - No-break space between number and unit, including `%` and `°C`: `80 %`, `21 °C`, `50 km/h`, `11 kW`.
 - Metric units. Never convert units or values on your own; if the source uses miles or °F, ask.
 - 24-hour clock. Choose one form for the whole project, `14:30` or `14 h 30`, per the guidelines; where there are none, use `14:30` on screen.
@@ -51,4 +51,4 @@ The long question fits where the loss is great. A passive with `par` is right wh
 - Plurals: 0 and 1 take the singular in French. In ICU plural, the `one` branch includes 0.
 
 ## What the QA script applies for this locale
-`scripts/qa_check.py` with `locale="fr-FR"` checks and fixes spacing before punctuation, inside `« »`, and between number and unit; it warns about a decimal point, straight quotes and Canadian wording. When matching terminology, the script accepts common plural and feminine forms.
+`scripts/qa_check.py` with `locale="fr-FR"` checks and fixes spacing before punctuation, inside `« »`, and between number and unit (either no-break space passes; the fix writes the widths named above); it warns about a decimal point, straight quotes and Canadian wording. When matching terminology, the script accepts common plural and feminine forms.

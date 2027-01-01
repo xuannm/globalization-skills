@@ -1,7 +1,7 @@
 # de-DE locale pack (Germany)
 
 Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_template.md`. Confirmed by a person: none.
-**[C]** CLDR 48, formatted by ICU 78. **[S]** Amtliches Regelwerk der deutschen Rechtschreibung 2024, https://www.rechtschreibrat.com/DOX/RfdR_Amtliches-Regelwerk_2024.pdf (read in parts). **[S2]** DIN 5008 as summed up by the University of Passau, https://www.uni-passau.de/fileadmin/dokumente/beschaeftigte/kommunikation_marketing/webredaktion/DIN_5008.pdf. **[G]** Mozilla style guide German, https://mozilla-l10n.github.io/styleguides/de/. All read December 2026.
+**[C]** CLDR 48, formatted by ICU 78. **[S]** Amtliches Regelwerk der deutschen Rechtschreibung 2024, https://www.rechtschreibrat.com/DOX/RfdR_Amtliches-Regelwerk_2024.pdf (read in parts). **[S2]** DIN 5008 as summed up by the University of Passau, https://www.uni-passau.de/fileadmin/dokumente/beschaeftigte/kommunikation_marketing/webredaktion/DIN_5008.pdf. **[S3]** GDPR, recital 10 of the German text, read at https://www.activemind.legal/de/gesetze/dsgvo/erwaegungsgrund-10/. **[G]** Mozilla style guide German, https://mozilla-l10n.github.io/styleguides/de/. All read December 2026.
 
 ## Form of address and sentence form
 - **Sie** or **du**: one of them in the whole product, with its possessives and imperatives. The project decides; ask once. Without an answer use Sie and say so. [G for Sie in software, J as default]
@@ -42,7 +42,7 @@ Meaning of the marks [C] [S] [G] [L] [J] and which status is possible: `_templat
 ## Wording
 - Verbs instead of noun chains: `prüfen`, not `eine Überprüfung durchführen`. [J]
 - Loanwords that everybody uses stay and take German grammar: `App`, `Update`, `Cookie`. German where the word is alive: `herunterladen`, `Einstellungen`, `Startseite`, `Schaltfläche`. [G]
-- False friends: `eventuell` is "possibly", `aktuell` is "current", `sensibel` is "sensitive" of people (data: `vertraulich`), `Chef` is "boss". [L]
+- False friends: `eventuell` is "possibly", `aktuell` is "current", `sensibel` is "sensitive", never "sensible" (`vernünftig`), `Chef` is "boss". [L] "Sensitive data" is `sensible Daten`, as the German text of the GDPR says it [S3]; `vertraulich` is "confidential".
 - Persons: prefer words without gender, `Team`, `Person`, `Mitglied`, `alle`. For `:`, `*` or pairs follow the project and use one form. [J]
 - Austria and Switzerland are packs of their own. Known differences: de-AT writes `€ 1.250,00` and `Jänner`; de-CH writes `1’234.50`, `80%`, never ß. [C for formats, L for words]
 

@@ -126,6 +126,12 @@ case("ARB: what is said about a text is no text", texts({"@@locale": "en", "a": 
 case("the language of a file", [ic.locale_of(*x) for x in (("de.json", {}), ("app_pt_BR.arb", {}), ("zh-Hant/common.json", {}), ("x.arb", {"@@locale": "sr"}), ("strings.json", {}))] == ["de", "pt-BR", "zh-Hant", "sr", None])
 case("without a language the plural forms are said to be not checked", "plural forms NOT CHECKED" in run("texts", TMP / "en.json", TMP / "app_x.arb")[1] or "plural forms NOT CHECKED" in run("texts", TMP / "en.json", TMP / "no2.json")[1] or (TMP / "strings.json").write_text("{}") and "plural forms NOT CHECKED" in run("texts", TMP / "strings.json", TMP / "strings.json")[1])
 
+for what, en, loc, right in (("a percent sign before a word", "Save 50% off", "de", "50 % Rabatt sichern"), ("in French", "100% deductible", "fr", "D\u00e9ductible \u00e0 100\u00a0%"), ("without a space", "50%OFF", "ja", "50%\u30aa\u30d5"),
+                             ("beside a variable", "Save 20% on %s", "de", "20 % auf %s sparen"), ("doubled for printf", "%d%% done", "de", "%d\u00a0%% fertig")):
+    case("percent, %s: a right translation is no fault" % what, texts({"a": en}, {"a": right}, loc + ".json") == set(), texts({"a": en}, {"a": right}, loc + ".json"))
+for what, en, wrong in (("lost %s", "Save 20% on %s", "20 % sparen"), ("lost %1$d behind a digit", "5%1$d files", "5 Dateien"), ("a doubled sign made single", "100%% of %d", "100 % von %d"), ("lost %@", "Hello %@", "Hallo")):
+    case("percent, %s is still found" % what, texts({"a": en}, {"a": wrong}, "de.json") == {("I18-10", "a")})
+case("the pseudo language keeps a percentage and a variable apart", "%s" in ic.pseudo("50% of %s") and "% of" not in ic.pseudo("50% of %s"), ic.pseudo("50% of %s"))
 case("a list is read, item by item", texts({"a": ["One", "Two"]}, {"a": ["Eins"]}, "de.json") == {("I18-08", "a[1]")})
 SEL = "{g, select, male {He left} female {She left} other {They left}}"
 case("ICU: names of branches are code", texts({"a": SEL}, {"a": "{g, select, m\u00e4nnlich {Er ging} other {Sie gingen}}"}, "de.json") == {("I18-10", "a")})
