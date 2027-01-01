@@ -14,6 +14,7 @@ user-invocable: false
 | Situation | Route |
 |---|---|
 | up to 20 texts of low risk that go nowhere yet, or that the user wants quick or as a draft | short route below |
+| up to about 40 texts wanted as one table in the answer | as their risk asks, in the form of "One table that somebody pastes in" |
 | a batch, and sessions can be started here, or the user opens new chats | `scripts/l10n_rounds.py`, references/rounds.md: it hands every role only what it may see, and leads repair and second check |
 | more than about 150 texts, or a job that broke off | `scripts/l10n_batch.py`, references/delivery.md: batches, each worked as above |
 | the same without Python | the four steps of references/handoff.md |
@@ -40,6 +41,14 @@ For a quick answer in one chat, without files, when the user asked for one or a 
 4. Compare each string with the source once more: negation, "up to", "from", time, who does what, button or state.
 5. Answer with one table: `Source | Role | Target | Note`. Write directly above it: "Short route: translated and checked in the same session, no blind back-translation, no independent review. Status: DRAFT." With 21 strings or more, or when the user wants a higher status, offer the four steps.
 These strings stay `DRAFT` and do not enter the translation memory.
+
+## One table that somebody pastes in
+Up to about 40 texts wanted as one table in the answer, for people who cannot read the languages. The care of the text stays as its risk asks; this is the form of the answer. Whoever pastes sees only the table, so the table alone has to be safe.
+- **Columns:** key, source text, each language, and a last one: `Ready` or `Waits for <name>`. No marks, footnotes or reasons inside the texts.
+- **Every cell can go live as it stands:** it fits the limit with the longest value in it and is right on its own. Where the right or approved text does not fit, or a fact is missing, the cell holds the most careful text that fits and is true either way, and the row waits. Below the table stands which text replaces it for each answer.
+- **Read every text with its real values,** 0, 1, 2, 5, 21, the longest name, today and another day: a sentence that is wrong for one of them is changed, in all languages, or it waits.
+- **Below the table, in this order:** what has to be answered, each with the name, the question, what stands there meanwhile, and what changes; never a question that the notes already answer. Then, one line each, where you left the source or the term list on purpose, also for a fault in the source. Then the line for the developer, only what goes wrong on pasting. Then one sentence: nobody who reads the language has checked this, and the few texts to have read first.
+- No defence of ordinary choices, no list of rules followed.
 
 ## Translate mode (step 1)
 1. Read references/channels.md for the batch's channel, and the locale pack. If `lessons.csv` exists, apply the `ACCEPTED` rows of this locale as mandatory rules (references/lessons.md).
