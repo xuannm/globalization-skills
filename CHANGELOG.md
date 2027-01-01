@@ -2,12 +2,12 @@
 
 Versions have three numbers: the last for corrections, the middle for new skills, the first when a skill is renamed or removed.
 
-## Not released
+## 1.9.0 (2027-01-01)
 
-Faults in the checks and in the facts about languages are corrected, and six more languages have a pack. Same skills, same names.
+Faults in the checks and in the facts about languages are corrected, six more languages have a pack, and a table or a brief can be passed on as it is. Same skills, same names.
 
-- **A table somebody pastes in:** up to about 40 texts wanted as one table now come with every cell safe to go live, a column that says what still waits for whom, and every text read with its real values. On two new tasks it was preferred to the version before in 6 of 8 readings and to no skill in 5 of 8; AI wrote, ran and judged them, no native reader.
-- **A word changes its meaning:** `xnm-change-detection` now gives each person a brief that can be sent as it is: may the swap run, what is ready, what waits for whom, keys of their own while an older release is in use, the term list first. On two new tasks it was preferred to the version before in 7 of 8 readings and to no skill in 4 of 8 (3 against); AI wrote, ran and judged them.
+- **A table somebody pastes in:** up to about 40 texts wanted as one table now come with every cell safe to go live, a column that says what still waits for whom, and every text read with its real values. On new tasks it was mostly preferred to no skill; no native reader saw the texts.
+- **A word changes its meaning:** `xnm-change-detection` now gives each person a brief that can be sent as it is: may the swap run, what is ready, what waits for whom, keys of their own while an older release is in use, the term list first. Clearly preferred to the version before, and **only narrowly to no skill.**
 - **Six packs:** Brazilian Portuguese (pt-BR), Russian (ru-RU), Polish (pl-PL), Turkish (tr-TR), Hindi (hi-IN) and Dutch (nl-NL, with what changes for Flanders). Address, good and weak wording for each kind of text, marks, numbers, plural forms, signs of a translated text. Each line says what it rests on; **no native speaker has confirmed them.** `l10n_language.py look` finds more in these languages, and Polish and Turkish for the first time.
 - **A percentage is no variable:** `i18n_check.py texts` read "Save 50% off" as if `% o` were a variable and could stop a right translation. It now reads percent signs as `qa_check.py` does.
 - **Plural forms in PO files:** which number is which form is read from the formula in `Plural-Forms`, no longer taken from a fixed order. Latvian forms stood in the wrong places without a word; Czech, Slovak and Lithuanian files were refused; headers that count in another order are right now. A header without its formula, or with a formula that does not fit `nplurals`, is refused with the reason.
@@ -16,6 +16,7 @@ Faults in the checks and in the facts about languages are corrected, and six mor
 - **German:** `sensible Daten` is right for "sensitive data"; the pack had sent it to `vertraulich`, which is "confidential".
 - **Dutch, Hindi, Russian, Portuguese:** lines of the short guidance corrected, among them the plural with an apostrophe, the gender in the Russian past tense, and `online winkel`, which was reported as a fault and is right.
 - **A check against CLDR:** `evals/language/check_cldr.py` compares the plural tables, decimal signs, number samples and plural tables of the packs with CLDR 48, so that such faults are found before a release.
+- **How far the comparisons of this version carry:** they were made with Claude only, on two to four invented tasks for a skill; AI wrote the tasks, ran them and judged them without knowing which answer was which. They say nothing about other assistants, and not that a skill beats working without one everywhere.
 
 ## 1.8.0 (2027-01-01)
 
