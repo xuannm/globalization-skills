@@ -4,7 +4,7 @@ Versions have three numbers: the last for corrections, the middle when something
 
 ## Unreleased
 
-- **A small pale `xnm`** in the corner at the bottom right of HTML reports. `"watermark": false` leaves it out.
+- **A small pale `XNM`** in the corner at the bottom right of HTML reports. `"watermark": false` leaves it out.
 
 ## 1.10.1 (2027-01-02)
 
