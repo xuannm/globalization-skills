@@ -1,11 +1,11 @@
 ---
 description: "Translate texts, or check a translation against its source and the design."
-argument-hint: "[texts or file · languages · design link]"
+argument-hint: "[texts or file* · languages* · design link]"
 ---
 
 Material: $ARGUMENTS
 
-Needs: texts or file · languages · design link. A part missing, or "help": "Help with a form" in `references/discovery.md` of `xnm-glob`.
+Needs: texts or file* · languages* · design link. A part missing, or "help": "Help with a form" in `references/discovery.md` of `xnm-glob`.
 
 Translate: a few texts `xnm-translation`; a file, several languages or texts with consequences first `xnm-localization-project`, then `xnm-translation` and `xnm-translation-qa`. Check what is there: `xnm-translation-check` against the design, `xnm-translation-qa` for the meaning. Glossary and voice: `xnm-project-knowledge`.
 

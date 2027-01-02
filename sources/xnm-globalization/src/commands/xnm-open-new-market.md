@@ -1,11 +1,11 @@
 ---
 description: "Open a new market: what differs, what of the design has to change, and what is left."
-argument-hint: "[market · product or design link · texts]"
+argument-hint: "[market* · product or design link · texts]"
 ---
 
 Material: $ARGUMENTS
 
-Needs: market · product or design link · texts. A part missing, or "help": "Help with a form" in `references/discovery.md` of `xnm-glob`.
+Needs: market* · product or design link · texts. A part missing, or "help": "Help with a form" in `references/discovery.md` of `xnm-glob`.
 
 Use the skill `xnm-market-launch`, page `references/market-entry.md`.
 

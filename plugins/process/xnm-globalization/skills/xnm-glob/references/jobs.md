@@ -10,8 +10,8 @@ Generated from the commands of the plugin. Read this in an app without commands 
 
 | Number | Job | Gives | Needs |
 |---|---|---|---|
-| 1 | translate | Translate texts, or check a translation against its source and the design. | texts or file · languages · design link |
-| 2 | open new market | Open a new market: what differs, what of the design has to change, and what is left. | market · product or design link · texts |
+| 1 | translate | Translate texts, or check a translation against its source and the design. | texts or file* · languages* · design link |
+| 2 | open new market | Open a new market: what differs, what of the design has to change, and what is left. | market* · product or design link · texts |
 
 ## 1 Translate
 Translate: a few texts `xnm-translation`; a file, several languages or texts with consequences first `xnm-localization-project`, then `xnm-translation` and `xnm-translation-qa`. Check what is there: `xnm-translation-check` against the design, `xnm-translation-qa` for the meaning. Glossary and voice: `xnm-project-knowledge`.

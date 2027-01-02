@@ -325,7 +325,7 @@ Handle explicit discovery requests before normal task routing. Accept plain text
 ## Help with a form
 For `help` after this entry or one of its commands, and whenever a command is called with a part of its "Needs" missing:
 1. Only for `help`: two or three lines in the user's language: what it gives, when to take it, one example to send. For the entry: the short menu.
-2. **A form with one field for each part under "Needs" that is missing,** with `AskUserQuestion`, in the first reply, all in one round, named as they stand there. What the request, its files or the conversation already hold is not asked again: two of three given, one field. A text field for a link (the design file, a document, a page) or a sentence; choices to click for what has a few answers. Each field says what goes in; the one the command cannot do without is marked, the others may stay empty. Links go into the field; files are attached in the chat: say so once.
+2. **A form with one field for each part under "Needs" that is missing,** with `AskUserQuestion`, in the first reply, all in one round and before the skill the command names is loaded (a form that stands on a skill page is read first), named as they stand there. What the request, its files or the conversation already hold is not asked again: two of three given, one field. A text field for a link (the design file, a document, a page) or a sentence; choices to click for what has a few answers. Each field says what goes in; a part with * under "Needs" is one the command cannot do without: its field is marked as required, the others may stay empty. Links go into the field; files are attached in the chat: say so once.
 3. **Nothing typed after the command:** the same form at once, without the lines of point 1. Nothing missing: no form, begin. A command with a form of its own, such as a review, puts these fields into that form instead of showing two. "You choose" or "no questions": begin, and say what was assumed.
 4. The answer comes back: begin the command with it, without a second form for the same things. Closed, or the marked field left empty: say in a line what is missing, and stop.
 
@@ -629,8 +629,8 @@ Generated from the commands of the plugin. Read this in an app without commands 
 
 | Number | Job | Gives | Needs |
 |---|---|---|---|
-| 1 | translate | Translate texts, or check a translation against its source and the design. | texts or file · languages · design link |
-| 2 | open new market | Open a new market: what differs, what of the design has to change, and what is left. | market · product or design link · texts |
+| 1 | translate | Translate texts, or check a translation against its source and the design. | texts or file* · languages* · design link |
+| 2 | open new market | Open a new market: what differs, what of the design has to change, and what is left. | market* · product or design link · texts |
 
 ## 1 Translate
 Translate: a few texts `xnm-translation`; a file, several languages or texts with consequences first `xnm-localization-project`, then `xnm-translation` and `xnm-translation-qa`. Check what is there: `xnm-translation-check` against the design, `xnm-translation-qa` for the meaning. Glossary and voice: `xnm-project-knowledge`.
