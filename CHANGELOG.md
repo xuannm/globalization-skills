@@ -2,6 +2,10 @@
 
 Versions have three numbers: the last for corrections, the middle when something is added, or renamed or removed with a replacement that is named here, the first when something goes without a replacement or your files can no longer be read.
 
+## Unreleased
+
+- **A small pale `xnm`** in the corner at the bottom right of HTML reports. `"watermark": false` leaves it out.
+
 ## 1.10.1 (2027-01-02)
 
 - Each command marks with * what it cannot do without, also in the hint behind its name; the form asks for it before the skill is loaded.
