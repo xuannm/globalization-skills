@@ -2,7 +2,9 @@
 
 Versions have three numbers: the last for corrections, the middle when something is added, or renamed or removed with a replacement that is named here, the first when something goes without a replacement or your files can no longer be read.
 
-## Unreleased
+## 1.11.0 (2027-01-02)
+
+A small mark in the corner of HTML reports.
 
 - **A small pale `XNM`** in the corner at the bottom right of HTML reports. `"watermark": false` leaves it out.
 
